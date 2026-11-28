@@ -12,17 +12,21 @@ const BTN_CLASS =
 type Props = {
   guide: SiteGuideEntry;
   guideId: SiteGuideId;
+  /** Libellé du bouton (défaut : téléchargement avec taille PDF). */
+  buttonLabel?: string;
+  className?: string;
 };
 
-export function DownloadButton({ guide, guideId }: Props) {
+export function DownloadButton({ guide, guideId, buttonLabel, className }: Props) {
   const fileName = siteGuidePdfFileName(guide);
-  const label = `Télécharger le guide gratuit (PDF, ${guide.pdfSize})`;
+  const label = buttonLabel ?? `Télécharger le guide gratuit (PDF, ${guide.pdfSize})`;
+  const btnClass = className ? `${BTN_CLASS} ${className}` : BTN_CLASS;
 
   return (
     <Link
       href={guide.pdfPath}
       download={fileName}
-      className={BTN_CLASS}
+      className={btnClass}
       aria-label={`${label} — ${guide.title}`}
       onClick={() => {
         trackFileDownload({ file_name: fileName, guide: guideId });

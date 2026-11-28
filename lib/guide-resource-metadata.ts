@@ -9,13 +9,13 @@ import {
 } from '@/utils/metadata';
 
 const GUIDE_TITLE_SEGMENT: Record<SiteGuideId, string> = {
-  claude: 'Guide Claude BTP : conducteur de travaux',
+  claude: 'Guide Claude BTP gratuit : 10 prompts et tutoriels IA',
   chatgpt: 'Guide ChatGPT BTP : conducteur de travaux',
 };
 
 const GUIDE_META_DESCRIPTION: Record<SiteGuideId, string> = {
   claude:
-    'Guide gratuit de 25 pages : prompts, projets, skills, connecteurs et Claude in Chrome pour le conducteur de travaux. Captures d’écran et 10 prompts.',
+    'Téléchargez gratuitement le guide Claude pour le BTP : 25 pages, 10 prompts métier, projets, skills et connecteurs pour les pros du chantier.',
   chatgpt:
     'Guide gratuit de 24 pages : prompts, projets, skills, plugins, mode Work et Codex pour le conducteur de travaux. Captures d’écran et 10 prompts.',
 };

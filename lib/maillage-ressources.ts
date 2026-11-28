@@ -434,6 +434,40 @@ export const MAILLAGE_RESSOURCES_BY_PATH: Readonly<Record<string, MaillageRessou
       TUTO_CR,
     ],
   },
+  [LINKS.guideClaudeBtpConducteur]: {
+    pilier: PILIER_CLAUDE,
+    soeurs: [
+      {
+        href: LINKS.guideChatgptBtpConducteur,
+        label: 'Guide ChatGPT BTP — V9, 10 prompts',
+      },
+      {
+        href: LINKS.guideConducteurTravauxIaBtp,
+        label: 'Guide conducteur de travaux — édition 2',
+      },
+      {
+        href: LINKS.guideChefDeChantierOfc,
+        label: 'Guide du chef de chantier — 6 skills Claude',
+      },
+    ],
+  },
+  [LINKS.guideChatgptBtpConducteur]: {
+    pilier: {
+      href: LINKS.formationIaBtpNiveau1BatimentTp,
+      label: 'Formation IA pour les pros du BTP — niveau 1',
+    },
+    soeurs: [
+      {
+        href: LINKS.guideClaudeBtpConducteur,
+        label: 'Le guide Claude BTP — V9, 10 prompts',
+      },
+      {
+        href: LINKS.guideConducteurTravauxIaBtp,
+        label: 'Guide conducteur de travaux — édition 2',
+      },
+      TUTO_CR,
+    ],
+  },
   [LINKS.guideAssistantsTravauxOfc]: {
     pilier: {
       href: LINKS.formationIaAssistanteTravaux,

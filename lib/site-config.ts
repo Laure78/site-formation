@@ -465,11 +465,15 @@ export const GUIDES = {
     pages: 25,
     version: 'V9',
     datePublished: '2026-11-28',
-    dateModified: '2026-11-28',
+    dateModified: '2026-11-29',
     changelog: [
       {
         date: '2026-11-28',
         text: 'V9 : tarifs des abonnements, sécurité et RGPD, Microsoft 365, comparatif Claude / ChatGPT',
+      },
+      {
+        date: '2026-11-29',
+        text: 'Refonte de la page web : structure alignée sur le guide conducteur de travaux, sommaire PDF et 10 prompts à copier.',
       },
     ],
   },
@@ -486,11 +490,15 @@ export const GUIDES = {
     pages: 24,
     version: 'V9',
     datePublished: '2026-11-28',
-    dateModified: '2026-11-28',
+    dateModified: '2026-11-29',
     changelog: [
       {
         date: '2026-11-28',
         text: 'V9 : tarifs des abonnements, sécurité et RGPD, Microsoft 365, comparatif Claude / ChatGPT',
+      },
+      {
+        date: '2026-11-29',
+        text: 'Refonte de la page web : structure alignée sur le guide conducteur de travaux, sommaire PDF et 10 prompts à copier.',
       },
     ],
   },
