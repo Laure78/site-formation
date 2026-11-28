@@ -23,15 +23,22 @@ export type BuildGuidePageGraphParams = {
   readonly faq: readonly GuideFaqItem[];
 };
 
-/** JSON-LD `@graph` — Article, LearningResource, FAQPage, BreadcrumbList, Person, Organization. */
+const GUIDE_ABOUT: Record<SiteGuideId, readonly string[]> = {
+  claude: ['Claude', 'BTP', 'conducteur de travaux'],
+  chatgpt: ['ChatGPT', 'BTP', 'conducteur de travaux'],
+};
+
+/** JSON-LD `@graph` — WebPage, Article, LearningResource, FAQPage, BreadcrumbList, Person, Organization. */
 export function buildGuidePageGraphJsonLd(params: BuildGuidePageGraphParams): Record<string, unknown> {
   const guide = getSiteGuide(params.guideId);
   const base = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
   const pageUrl = `${base}${guide.path}`;
   const pdfAbsolute = `${base}${guide.pdfPath}`;
   const imageAbsolute = `${base}${guide.ogImage}`;
+  const websiteId = `${base}/#website`;
   const orgId = siteSchemaOrganizationId(base);
   const personId = siteSchemaPersonId(base);
+  const webpageId = `${pageUrl}#webpage`;
   const articleId = `${pageUrl}#article`;
   const faqId = `${pageUrl}#faq`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
@@ -51,6 +58,40 @@ export function buildGuidePageGraphJsonLd(params: BuildGuidePageGraphParams): Re
     sameAs: [...sitePersonSchemaSameAs()],
   };
 
+  const breadcrumbNode = {
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Ressources', item: `${base}${LINKS.ressources}` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: guide.title,
+        item: pageUrl,
+      },
+    ],
+  };
+
+  const webPageNode = {
+    '@type': 'WebPage',
+    '@id': webpageId,
+    url: pageUrl,
+    name: params.headline,
+    description: params.description,
+    inLanguage: 'fr-FR',
+    isPartOf: { '@id': websiteId },
+    breadcrumb: { '@id': breadcrumbId },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: imageAbsolute,
+      width: 1200,
+      height: 630,
+    },
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+  };
+
   const articleLearningNode = {
     '@type': ['Article', 'LearningResource'],
     '@id': articleId,
@@ -64,10 +105,12 @@ export function buildGuidePageGraphJsonLd(params: BuildGuidePageGraphParams): Re
     image: imageAbsolute,
     author: { '@id': personId },
     publisher: { '@id': orgId },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': webpageId },
     isAccessibleForFree: true,
     learningResourceType: 'Guide',
     educationalLevel: 'Débutant',
+    version: guide.version,
+    about: GUIDE_ABOUT[params.guideId].map((name) => ({ '@type': 'Thing', name })),
     audience: {
       '@type': 'Audience',
       audienceType: 'Conducteurs de travaux et PME du BTP',
@@ -90,24 +133,16 @@ export function buildGuidePageGraphJsonLd(params: BuildGuidePageGraphParams): Re
     })),
   };
 
-  const breadcrumbNode = {
-    '@type': 'BreadcrumbList',
-    '@id': breadcrumbId,
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: base },
-      { '@type': 'ListItem', position: 2, name: 'Ressources', item: `${base}${LINKS.ressources}` },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: guide.title,
-        item: pageUrl,
-      },
-    ],
-  };
-
   return {
     '@context': 'https://schema.org',
-    '@graph': [organizationNode, personNode, articleLearningNode, faqNode, breadcrumbNode],
+    '@graph': [
+      organizationNode,
+      personNode,
+      webPageNode,
+      articleLearningNode,
+      faqNode,
+      breadcrumbNode,
+    ],
   };
 }
 
@@ -117,10 +152,11 @@ export function siteGuidePdfFileName(guide: SiteGuideEntry): string {
 }
 
 export function siteGuideOgAlt(guide: SiteGuideEntry): string {
-  const baseAlt = `${guide.title} — couverture PDF gratuit conducteur de travaux BTP`;
+  const baseAlt = `${guide.title} : couverture PDF gratuit, conducteur de travaux BTP`;
   return baseAlt.length <= 125 ? baseAlt : baseAlt.slice(0, 122) + '…';
 }
 
+/** @deprecated Préférer la ligne auteur dans GuidePage. */
 export function siteGuideAuthorLine(guide: SiteGuideEntry): string {
-  return `Par ${SITE.marque}, formatrice IA spécialisée BTP · Mis à jour le ${formatSiteGuideDateFr(guide.dateModified)} · ${guide.pages} pages · ${guide.version}`;
+  return `Par ${SITE.marque} et l’équipe ${SITE.raisonSociale} · Mis à jour le ${formatSiteGuideDateFr(guide.dateModified)} · ${guide.pages} pages · ${guide.version}`;
 }

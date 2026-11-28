@@ -20,6 +20,10 @@ import {
   SITEMAP_TIER1_STATIC_PATHS,
 } from '@/lib/sitemap-tiers';
 import { resolveSitemapLastModified } from '@/lib/sitemap-last-modified';
+import { GUIDES } from '@/lib/site-config';
+
+const GUIDE_SITEMAP_CHANGE_FREQUENCY = 'monthly' as const;
+const GUIDE_SITEMAP_PRIORITY = 0.7;
 
 function normUrl(u: string): string {
   return u.replace(/\/$/, '');
@@ -105,10 +109,22 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     LINKS.blogGuideSkillIaConducteurTravaux,
   ];
 
-  return paths.map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: resolveSitemapLastModified(path),
-  }));
+  const guidePagePaths = new Set<string>([GUIDES.claude.path, GUIDES.chatgpt.path]);
+
+  return paths.map((path) => {
+    const entry: MetadataRoute.Sitemap[number] = {
+      url: `${baseUrl}${path}`,
+      lastModified: resolveSitemapLastModified(path),
+    };
+    if (guidePagePaths.has(path)) {
+      return {
+        ...entry,
+        changeFrequency: GUIDE_SITEMAP_CHANGE_FREQUENCY,
+        priority: GUIDE_SITEMAP_PRIORITY,
+      };
+    }
+    return entry;
+  });
 }
 
 function buildBlogSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {

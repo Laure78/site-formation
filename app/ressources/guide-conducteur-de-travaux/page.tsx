@@ -263,6 +263,18 @@ export default function SkillIaConducteurTravauxPage() {
                 </Link>
                 , où chaque fiche reprend un livrable et un PDF dédié — le hub ressources est aussi lié en bas de page.
               </p>
+              <p className="leading-relaxed text-slate-700">
+                Complément utile : les guides page web{' '}
+                <Link href={LINKS.guideClaudeBtpConducteur} className="font-semibold text-[#377CF3] hover:underline">
+                  Claude BTP
+                </Link>{' '}
+                et{' '}
+                <Link href={LINKS.guideChatgptBtpConducteur} className="font-semibold text-[#377CF3] hover:underline">
+                  ChatGPT BTP
+                </Link>{' '}
+                (V9, 10 prompts à copier) pour l&apos;outil que votre équipe utilise au quotidien — distincts de ce pack
+                TRAVAUX orienté skills et tutos.
+              </p>
             </div>
           </div>
         </div>

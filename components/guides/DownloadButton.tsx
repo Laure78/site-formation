@@ -14,20 +14,22 @@ type Props = {
   guideId: SiteGuideId;
 };
 
-export function GuideDownloadButton({ guide, guideId }: Props) {
+export function DownloadButton({ guide, guideId }: Props) {
   const fileName = siteGuidePdfFileName(guide);
+  const label = `Télécharger le guide gratuit (PDF, ${guide.pdfSize})`;
 
   return (
     <Link
       href={guide.pdfPath}
       download={fileName}
       className={BTN_CLASS}
+      aria-label={`${label} — ${guide.title}`}
       onClick={() => {
         trackFileDownload({ file_name: fileName, guide: guideId });
       }}
     >
       <Download className="h-5 w-5 shrink-0" aria-hidden />
-      Télécharger le guide gratuit (PDF)
+      {label}
     </Link>
   );
 }

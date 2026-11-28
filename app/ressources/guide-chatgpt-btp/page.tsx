@@ -2,18 +2,18 @@ import Link from 'next/link';
 import { GuidePage } from '@/components/guides/GuidePage';
 import { JsonLd } from '@/components/JsonLd';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { GUIDE_CONDUCTEUR_PROMPTS } from '@/lib/guides-conducteur-btp-prompts';
 import { LINKS } from '@/lib/internal-links';
-import { buildPageMetadata, SITE_CONFIG } from '@/lib/seo';
-import { GUIDES, SITE_TARIFS } from '@/lib/site-config';
+import { buildMetadata } from '@/lib/seo';
+import { GUIDES } from '@/lib/site-config';
 import { buildGuidePageGraphJsonLd, type GuideFaqItem } from '@/lib/schema/guide';
 
 const guide = GUIDES.chatgpt;
 const PATH = guide.path;
-const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 const META_DESCRIPTION =
   'Guide gratuit de 24 pages : prompts, projets, skills, plugins, mode Work et Codex pour le conducteur de travaux. Captures d’écran et 10 prompts.';
 
-export const metadata = buildPageMetadata({
+export const metadata = buildMetadata({
   title: 'Guide ChatGPT BTP : conducteur de travaux',
   description: META_DESCRIPTION,
   descriptionFinal: true,
@@ -24,42 +24,54 @@ export const metadata = buildPageMetadata({
     url: guide.ogImage,
     width: 1200,
     height: 630,
-    alt: 'Guide ChatGPT BTP — conducteur de travaux, PDF gratuit',
+    alt: 'Guide ChatGPT BTP : conducteur de travaux, PDF gratuit',
   },
-  alternates: { canonical: CANONICAL },
+  article: {
+    publishedTime: guide.datePublished,
+    modifiedTime: guide.dateModified,
+    section: 'Ressources IA BTP',
+  },
 });
 
 const EN_BREF =
   'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en entreprise.';
 
+const A_RETENIR = [
+  'Un projet ChatGPT par chantier regroupe instructions, fichiers et conversations.',
+  'Le mode Work enchaîne seul les étapes d’une tâche longue.',
+  'Dans notre test, ChatGPT a ajouté une action absente des notes : chaque ligne d’un CR doit être relue.',
+  'Les références citées par l’IA doivent toujours être vérifiées.',
+  'Pour une PME, l’offre Business convient dès 2 utilisateurs.',
+] as const;
+
 const FAQ_SCHEMA: GuideFaqItem[] = [
   {
     question: 'Le guide ChatGPT BTP est-il gratuit ?',
-    answer: 'Oui : téléchargement direct du PDF, sans compte ni formulaire.',
+    answer: 'Oui, en PDF, sans inscription.',
   },
   {
     question: 'Quelle offre ChatGPT pour une PME du BTP ?',
-    answer: 'ChatGPT Business, dès deux utilisateurs ; tarifs relevés le 28/11/2026 dans le guide.',
+    answer: 'ChatGPT Business, dès 2 utilisateurs. Tarifs relevés le 28 novembre 2026 dans le guide.',
   },
   {
     question: 'Qu’est-ce que le mode Work de ChatGPT ?',
     answer:
-      'C’est le mode où ChatGPT enchaîne les étapes d’une tâche longue avec vos fichiers et plugins.',
+      'Le mode où ChatGPT enchaîne seul les étapes d’une tâche longue, avec vos fichiers et vos plugins.',
   },
   {
     question: 'ChatGPT ou Claude : lequel choisir ?',
     answer:
-      'Le guide propose un comparatif d’une page : le critère n°1 reste l’outil que vos équipes utiliseront vraiment.',
+      'Le guide contient un comparatif d’une page. Le premier critère est l’outil que vos équipes utiliseront vraiment.',
   },
   {
     question: 'Existe-t-il le même guide pour Claude ?',
-    answer: 'Oui — le guide Claude BTP pour conducteur de travaux est disponible sur laureolivie.fr.',
+    answer: 'Oui, le guide Claude BTP.',
   },
 ];
 
 const jsonLd = buildGuidePageGraphJsonLd({
   guideId: 'chatgpt',
-  headline: `${guide.title} — ${guide.subtitle}`,
+  headline: `${guide.title} : ${guide.subtitle}`,
   description: META_DESCRIPTION,
   faq: FAQ_SCHEMA,
 });
@@ -72,8 +84,11 @@ export default function GuideChatgptBtpPage() {
         guide={guide}
         guideId="chatgpt"
         enBref={EN_BREF}
+        aRetenir={A_RETENIR}
+        prompts={GUIDE_CONDUCTEUR_PROMPTS}
         relatedLinks={[
-          { href: LINKS.guideClaudeBtpConducteur, label: 'Le guide Claude BTP (PDF gratuit)' },
+          { href: LINKS.guideClaudeBtpConducteur, label: 'Le guide Claude BTP (gratuit, PDF)' },
+          { href: LINKS.guideConducteurTravauxIaBtp, label: 'Guide conducteur de travaux — skills et tutos' },
           { href: LINKS.formationIaConducteurDeTravaux, label: 'Formation IA conducteur de travaux' },
           { href: LINKS.iaCompteRenduChantier, label: 'Compte rendu de chantier avec l’IA' },
           { href: LINKS.formations, label: 'Formations IA BTP en présentiel' },
@@ -87,67 +102,70 @@ export default function GuideChatgptBtpPage() {
             question: FAQ_SCHEMA[4].question,
             answer: (
               <>
-                Oui : consultez{' '}
+                Oui :{' '}
                 <Link href={LINKS.guideClaudeBtpConducteur} className={OFC_LINK}>
                   le guide Claude BTP
-                </Link>{' '}
-                pour les mêmes cas d’usage avec Claude.
+                </Link>
+                .
               </>
             ),
           },
         ]}
         sections={[
           {
+            id: 'contenu',
             title: 'Que contient le guide ChatGPT BTP ?',
             content: (
               <>
                 <p>
-                  Le PDF détaille la prise en main de ChatGPT (modes Chat et Work), la méthode CRAFT appliquée au
-                  chantier, une démonstration de compte rendu, dix prompts à copier-coller, puis l’organisation
-                  avancée : projets, skills, Espace partagé, plugins, navigation assistée, application de bureau,
-                  Codex et usages dans Excel, Word et PowerPoint.
+                  Vous y trouvez la prise en main (Chat et Work), la méthode CRAFT, une démonstration de compte rendu,
+                  dix prompts chantier, puis projets, skills, Espace partagé, plugins, navigation assistée, application
+                  de bureau, Codex et usages dans Excel, Word et PowerPoint.
                 </p>
                 <p>
-                  Des chapitres dédiés traitent la sécurité des données, le RGPD, les grilles tarifaires et un plan
-                  sur 30 jours pour installer des routines fiables dans l’équipe travaux.
+                  Des chapitres dédiés couvrent la sécurité des données, le RGPD, un comparatif Claude / ChatGPT, les
+                  grilles tarifaires relevées fin novembre 2026 et un plan sur 30 jours pour installer des routines
+                  fiables dans l’équipe travaux.
                 </p>
               </>
             ),
           },
           {
+            id: 'pour-qui',
             title: 'Pour qui est ce guide ?',
             content: (
               <p>
-                Conducteurs de travaux, chefs de chantier, chargés d’affaires, assistants travaux et dirigeants de
-                PME du BTP qui veulent structurer leurs échanges (MOE, MOA, entreprises) sans déléguer la
-                responsabilité des contenus. Le guide reste accessible : pas de code, uniquement des consignes en
-                français et des exemples issus du terrain.
+                Conducteurs de travaux, chefs de chantier, chargés d’affaires, assistants travaux et dirigeants de PME du
+                BTP qui structurent leurs échanges écrits (MOE, MOA, entreprises) sans déléguer la responsabilité des
+                contenus. Le guide reste accessible : consignes en français, captures d’écran, aucune ligne de code.
               </p>
             ),
           },
           {
+            id: 'piege',
             title: 'Le piège à connaître : relire chaque ligne',
             content: (
               <p>
-                Dans la démonstration du guide, ChatGPT ajoute parfois une action qui ne figurait pas dans vos notes
-                de réunion — formulation plausible, mais fausse. C’est pourquoi la relecture ligne par ligne reste
-                obligatoire : validez les faits, les dates, les entreprises citées et les réserves avant tout envoi
-                ou archivage dans le dossier chantier.
+                Dans la démonstration du guide, ChatGPT ajoute parfois une action qui ne figurait pas dans vos notes —
+                formulation plausible, mais fausse. La relecture ligne par ligne reste obligatoire : validez les faits,
+                les dates, les entreprises citées et les réserves avant tout envoi ou archivage dans le dossier chantier.
               </p>
             ),
           },
           {
+            id: 'prudence',
             title: 'Les règles de prudence',
             content: (
               <p>
-                Comptes entreprise, interdiction des pièces confidentielles non anonymisées, vérification des
-                références réglementaires et double contrôle des montants ou des délais : ces règles sont rappelées
-                dans le guide et valent pour chaque livrable IA, du courrier à la synthèse de CCTP.
+                Comptes entreprise, interdiction des pièces confidentielles non anonymisées, double contrôle des montants
+                ou des délais, vérification des références réglementaires : ces règles valent pour chaque livrable IA, du
+                courrier à la synthèse de CCTP.
               </p>
             ),
           },
           {
-            title: 'Aller plus loin : la formation en présentiel en Île-de-France',
+            id: 'formation',
+            title: 'Se former en présentiel en Île-de-France',
             content: (
               <>
                 <p>
@@ -155,10 +173,8 @@ export default function GuideChatgptBtpPage() {
                   <Link href={LINKS.formationConduiteTravauxSuiviChantier} className={OFC_LINK}>
                     IA et conduite de travaux
                   </Link>{' '}
-                  et le catalogue OFC permettent de pratiquer en présentiel en Île-de-France sur vos dossiers
-                  anonymisés. Les tarifs catalogue commencent à {SITE_TARIFS.participant4hNiveau1} € HT (4 h) et{' '}
-                  {SITE_TARIFS.participant7hJournee} € HT (journée 7 h) par participant, avec prise en charge
-                  OPCO/Constructys selon éligibilité.
+                  et le catalogue OFC permettent de pratiquer en présentiel en Île-de-France sur vos dossiers anonymisés
+                  — Débutant, Avancé et Approfondi, inter ou intra. Prise en charge OPCO/Constructys selon éligibilité.
                 </p>
                 <p>
                   Parcourir toutes les sessions sur{' '}

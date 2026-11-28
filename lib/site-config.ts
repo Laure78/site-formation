@@ -425,6 +425,11 @@ export function buildSiteAProposPersonSchemaNode(siteUrl: string): Record<string
 /** Identifiant logique — guides PDF conducteur de travaux (V9, nov. 2026). */
 export type SiteGuideId = 'claude' | 'chatgpt';
 
+export type SiteGuideChangelogEntry = {
+  readonly date: string;
+  readonly text: string;
+};
+
 export type SiteGuideEntry = {
   readonly id: SiteGuideId;
   readonly slug: string;
@@ -432,11 +437,13 @@ export type SiteGuideEntry = {
   readonly title: string;
   readonly subtitle: string;
   readonly pdfPath: string;
+  readonly pdfSize: string;
   readonly ogImage: string;
   readonly pages: number;
   readonly version: string;
   readonly datePublished: string;
   readonly dateModified: string;
+  readonly changelog: readonly SiteGuideChangelogEntry[];
 };
 
 /**
@@ -451,11 +458,18 @@ export const GUIDES = {
     title: 'Le guide Claude BTP',
     subtitle: 'Le conducteur de travaux augmenté par l’IA',
     pdfPath: '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+    pdfSize: '2,4 Mo',
     ogImage: '/images/guides/guide-claude-btp-og.webp',
     pages: 25,
     version: 'V9',
     datePublished: '2026-11-28',
     dateModified: '2026-11-28',
+    changelog: [
+      {
+        date: '2026-11-28',
+        text: 'V9 : tarifs des abonnements, sécurité et RGPD, Microsoft 365, comparatif Claude / ChatGPT',
+      },
+    ],
   },
   chatgpt: {
     id: 'chatgpt',
@@ -464,11 +478,18 @@ export const GUIDES = {
     title: 'Le guide ChatGPT BTP',
     subtitle: 'Le conducteur de travaux augmenté par ChatGPT',
     pdfPath: '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+    pdfSize: '1,9 Mo',
     ogImage: '/images/guides/guide-chatgpt-btp-og.webp',
     pages: 24,
     version: 'V9',
     datePublished: '2026-11-28',
     dateModified: '2026-11-28',
+    changelog: [
+      {
+        date: '2026-11-28',
+        text: 'V9 : tarifs des abonnements, sécurité et RGPD, Microsoft 365, comparatif Claude / ChatGPT',
+      },
+    ],
   },
 } as const satisfies Record<SiteGuideId, SiteGuideEntry>;
 

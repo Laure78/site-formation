@@ -52,8 +52,8 @@
 - Analyse de DCE avec l'IA : https://www.laureolivie.fr/ia-analyse-dce-btp
 - Mémoire technique avec l'IA : https://www.laureolivie.fr/blog/ia-memoire-technique-appel-offres-guide-2026
 - Compte rendu de chantier avec l'IA : https://www.laureolivie.fr/ia-compte-rendu-chantier
-- [Le guide Claude BTP (gratuit, PDF, 25 p.)](https://www.laureolivie.fr/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux, mis à jour le 28/11/2026
-- [Le guide ChatGPT BTP (gratuit, PDF, 24 p.)](https://www.laureolivie.fr/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux, mis à jour le 28/11/2026
+- [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux
+- [Le guide ChatGPT BTP (gratuit, PDF, 24 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux
 - Études de cas : https://www.laureolivie.fr/etudes-de-cas
 - Baromètre IA BTP Île-de-France 2026 : https://www.laureolivie.fr/barometre-ia-btp-ile-de-france
 - Blog IA × BTP : https://www.laureolivie.fr/blog

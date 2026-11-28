@@ -116,6 +116,31 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
+        /** Guides conducteur V9 — canonique HTML + cache (anti-cannibalisation, PDF indexable). */
+        source: '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+        headers: [
+          {
+            key: 'Link',
+            value:
+              '<https://www.laureolivie.fr/ressources/guide-claude-btp>; rel="canonical"',
+          },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'index, follow' },
+        ],
+      },
+      {
+        source: '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+        headers: [
+          {
+            key: 'Link',
+            value:
+              '<https://www.laureolivie.fr/ressources/guide-chatgpt-btp>; rel="canonical"',
+          },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'index, follow' },
+        ],
+      },
+      {
         source: '/invitation/:path*',
         headers: [
           { key: 'Referrer-Policy', value: 'no-referrer' },
@@ -847,6 +872,31 @@ const nextConfig: NextConfig = {
       { source: '/formation-ia-entreprise-batiment-paris/', destination: '/formation-ia-paris', permanent: true },
 
       // Cannibalisation SEO — consolidation oct. 2026 (permanent: true = 308)
+      {
+        source: '/formation-ia-appels-offres-btp',
+        destination: '/formations/ia-appels-offre-btp',
+        permanent: true,
+      },
+      {
+        source: '/formation-ia-appels-offres-btp/',
+        destination: '/formations/ia-appels-offre-btp',
+        permanent: true,
+      },
+      {
+        source: '/formation-ia-appels-offres-btp/:path*',
+        destination: '/formations/ia-appels-offre-btp',
+        permanent: true,
+      },
+      {
+        source: '/ia-memoire-technique-btp',
+        destination: '/blog/ia-memoire-technique-appel-offres-guide-2026',
+        permanent: true,
+      },
+      {
+        source: '/ia-memoire-technique-btp/',
+        destination: '/blog/ia-memoire-technique-appel-offres-guide-2026',
+        permanent: true,
+      },
       { source: '/formation-ia-btp-paris', destination: '/formation-ia-paris', permanent: true },
       { source: '/formation-ia-btp-paris/', destination: '/formation-ia-paris', permanent: true },
       { source: '/formation-claude-ai-batiment', destination: '/formations/maitriser-claude-ai-btp', permanent: true },

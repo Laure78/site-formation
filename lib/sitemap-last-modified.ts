@@ -148,6 +148,7 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/formations/ia-appels-offre-btp': [
     'app/formations/ia-appels-offre-btp/page.tsx',
     'lib/formation-ia-appels-offres-btp-landing.ts',
+    'src/data/formations.ts',
   ],
   '/formations/maitriser-claude-ai-btp': ['app/formations/maitriser-claude-ai-btp/page.tsx', 'lib/formations/maitriser-claude-ai-btp-landing.ts'],
   '/formation-ia-btp-paris': [
@@ -361,7 +362,6 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'app/formations/ia-batiment-travaux-publics/page.tsx',
     'src/data/formations.ts',
   ],
-  '/formations/ia-appels-offre-btp': ['app/formations/ia-appels-offre-btp/page.tsx', 'src/data/formations.ts'],
   '/formations/ia-conduite-travaux-suivi-chantier': [
     'app/formations/ia-conduite-travaux-suivi-chantier/page.tsx',
     'lib/formations-catalogue-display.ts',
