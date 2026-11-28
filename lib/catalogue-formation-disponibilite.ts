@@ -71,7 +71,10 @@ export function catalogueEntryTarifLines(ref: string): string | null {
     return parcours;
   }
 
-  if (ref === 'NIV-11' || ref === 'NIV-12') {
+  if (ref === 'NIV-11') {
+    return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} — session 7 h (1 journée)`;
+  }
+  if (ref === 'NIV-12') {
     return `Sur demande — grille inter ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (session 4 h)`;
   }
 

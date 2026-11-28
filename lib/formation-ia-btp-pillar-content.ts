@@ -35,8 +35,7 @@ export const FORMATION_IA_BTP_METIERS = [
   { href: LINKS.formationChargeAffairesBtp, label: "Chargé d'affaires" },
   { href: LINKS.formationIaDirigeantBtp, label: 'Dirigeant de PME BTP' },
   { href: LINKS.formationIaDirigeantPmeBtp, label: 'PME du bâtiment et des travaux publics' },
-  { href: LINKS.formationIaAssistanteBtp, label: 'Assistant(e) administrative' },
-  { href: LINKS.formationIaAssistanteBtp, label: 'Assistant(e) administratif / gestion' },
+  { href: LINKS.formationIaAssistanteBtp, label: 'Assistant(e) administratif(ve)' },
 ] as const;
 
 const DEPT_LABELS: Record<string, string> = {

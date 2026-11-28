@@ -30,7 +30,7 @@ import { getCatalogueFormationsCount, getFormationsCatalogue } from '@/lib/forma
 import { FormationsCatalogueInteractive } from '@/components/formations/FormationsCatalogueInteractive';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { LIBELLE_EFFECTIF_GROUPE_NIV02 } from '@/lib/tarifs-sessions';
-import { FORMATION_IA_BTP_METIERS } from '@/lib/formation-ia-btp-pillar-content';
+import { FORMATION_IA_BTP_GEO_LINKS, FORMATION_IA_BTP_METIERS } from '@/lib/formation-ia-btp-pillar-content';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
@@ -215,6 +215,34 @@ export default function FormationIaBtpIleDeFrancePage() {
             <div className="mt-10">
               <FormationsCatalogueInteractive formations={catalogueFormations} catalogueCount={catalogueCount} />
             </div>
+          </div>
+        </section>
+
+        <section className={OFC_SEC.white} aria-labelledby="departements-idf-heading">
+          <div className="ofc-section-inner max-w-4xl">
+            <h2 id="departements-idf-heading" className="font-display text-2xl font-bold text-slate-900 md:text-2xl">
+              Formation IA BTP par département
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
+              Huit départements d&apos;Île-de-France — Paris en tête, puis petite et grande couronne. Chaque page
+              département renvoie vers ce hub et vers{' '}
+              <Link href={LINKS.formationIaParis} className={OFC_LINK}>
+                la formation IA à Paris
+              </Link>
+              .
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {FORMATION_IA_BTP_GEO_LINKS.filter((l) => l.href !== LINKS.formationIleDeFrance).map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="block rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-sm hover:border-[#377CF3]/40"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

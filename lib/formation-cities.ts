@@ -99,7 +99,7 @@ export const ILE_DE_FRANCE = {
     { num: '91', nom: 'Essonne', contenu: 'Évry, Corbeil, Massy, Palaiseau' },
     { num: '95', nom: "Val-d'Oise", contenu: 'Argenteuil, Sarcelles, Cergy, Pontoise' },
   ],
-  departements: ['Yvelines (78)', 'Paris (75)', 'Hauts-de-Seine (92)', 'Seine-Saint-Denis (93)', 'Val-de-Marne (94)', 'Seine-et-Marne (77)', 'Essonne (91)', "Val-d'Oise (95)"],
+  departements: ['Paris (75)', 'Seine-et-Marne (77)', 'Yvelines (78)', 'Essonne (91)', 'Hauts-de-Seine (92)', 'Seine-Saint-Denis (93)', 'Val-de-Marne (94)', "Val-d'Oise (95)"],
   areaServed: ['Île-de-France', 'Yvelines', 'Paris', 'Hauts-de-Seine', 'Seine-Saint-Denis', 'Val-de-Marne', 'Seine-et-Marne', 'Essonne', "Val-d'Oise"],
 };
 

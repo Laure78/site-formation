@@ -1,9 +1,14 @@
 import Link from 'next/link';
-import { OFC_IDENTITE, QUALIOPI_CONTACTS } from '@/lib/qualiopi-info';
+import { OFC_IDENTITE, QUALIOPI_CONTACTS, QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
 import { MARQUE_COMMERCIALE, MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
 import { createPageMetadata } from '@/lib/seo';
 import { SITE_HEBERGEMENT } from '@/lib/site-hebergement';
-import { siteIdentifiantsOrganismeLine, siteRcsLibelle, siteSirenDisplay } from '@/lib/site-config';
+import {
+  SITE,
+  siteIdentifiantsOrganismeLine,
+  siteRcsLibelle,
+  siteSirenDisplay,
+} from '@/lib/site-config';
 
 export const revalidate = 3600;
 export const metadata = createPageMetadata({
@@ -54,26 +59,17 @@ export default function MentionsLegalesPage() {
               Date d&apos;immatriculation d&apos;origine :{' '}
               {OFC_IDENTITE.dateImmatriculationOrigine.split('-').reverse().join('/')}
             </li>
-            <li>N° de déclaration d&apos;activité : 11 78 85 15 078</li>
-            <li className="italic">
-              Enregistré sous le numéro 11788515078 auprès du préfet de région Île-de-France. Cet
-              enregistrement ne vaut pas agrément de l&apos;État.
-            </li>
+            <li>N° de déclaration d&apos;activité : {SITE.nda}</li>
+            <li className="italic">{QUALIOPI_LEGAL.ndaExactMention}</li>
             <li>
-              Organisme certifié Qualiopi : Certificat n° 520911-1, valide du 16/01/2025 au
-              15/01/2028
+              Organisme certifié Qualiopi : Certificat n° {SITE.qualiopi.numero}, valide{' '}
+              {QUALIOPI_LEGAL.certificatValidite}
             </li>
             <li>
               La certification qualité a été délivrée au titre de la catégorie d&apos;actions suivante
               : ACTIONS DE FORMATION
             </li>
           </ul>
-          {!OFC_IDENTITE.siret ? (
-            <p className="mt-4 text-sm text-slate-500">
-              Le SIRET de l&apos;établissement siège à Paris sera publié dès sa mise à disposition
-              dans les registres officiels (SIREN {siteSirenDisplay()}, {siteRcsLibelle()}).
-            </p>
-          ) : null}
         </section>
 
         <section>

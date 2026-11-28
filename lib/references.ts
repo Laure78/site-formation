@@ -25,6 +25,11 @@ export const REFERENCES: readonly SiteReference[] = [
     relation: 'intervention',
   },
   {
+    name: 'FFB Artisans',
+    url: 'https://www.ffbatiment.fr/',
+    relation: 'intervention',
+  },
+  {
     name: 'CSFE (FFB)',
     url: 'https://www.csfe.fr/',
     relation: 'intervention',
@@ -32,16 +37,6 @@ export const REFERENCES: readonly SiteReference[] = [
   {
     name: 'CPB (FFB)',
     url: PARTNER_WEBSITES.cpb,
-    relation: 'intervention',
-  },
-  {
-    name: 'CAPEB',
-    url: 'https://www.capeb.fr/',
-    relation: 'intervention',
-  },
-  {
-    name: 'CNAM Entreprise IDF',
-    url: 'https://www.cnam-idf.fr/',
     relation: 'intervention',
   },
   {

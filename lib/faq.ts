@@ -36,6 +36,8 @@ import {
   FINANCEMENT_PAGE_LINK_LABEL,
   FINANCEMENT_FAQ_PARTIELLE_CORPS,
   FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE,
+  formatFinancementConstructysFaqCourte,
+  formatFinancementConstructysPlafondsRenvoiHtml,
 } from '@/lib/financement-copy';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { formatNoteSatisfactionAffichageComplet, formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
@@ -214,7 +216,7 @@ export const FAQ_GEO: FAQItem[] = [
   },
   {
     q: "Comment financer une formation IA avec OPCO Constructys ?",
-    a: `Les entreprises BTP de moins de 50 salariés peuvent mobiliser un financement Constructys ou OPCO pour leur formation IA selon éligibilité : 24€ HT/heure/stagiaire pour le coût pédagogique, 15€ HT/heure pour les salaires (entreprises -11 salariers). Dossier à soumettre 15 jours avant via eGestion. Détails : <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA appliquée au bâtiment</a>. ${OFC_IDENTITE.raisonSociale} (marque ${MARQUE_COMMERCIALE}) est certifié Qualiopi, éligible au financement.`,
+    a: `${formatFinancementConstructysFaqCourte()} Dossier eGestion à déposer au moins 15 jours avant le début, selon les règles Constructys. ${OFC_IDENTITE.raisonSociale} (marque ${MARQUE_COMMERCIALE}) est certifié Qualiopi.`,
   },
   {
     q: "Qui forme les entreprises BTP à ChatGPT en Île-de-France ?",
@@ -278,9 +280,18 @@ export const FAQ_CATALOGUE_PAGE: readonly FAQItem[] = [
   },
 ];
 
-/** FAQ catalogue visible — 8 questions (orientation + pratique, NIV-03 non citée). */
-export function getFaqCataloguePage(_at: Date = new Date()): readonly FAQItem[] {
-  return FAQ_CATALOGUE_PAGE;
+/** FAQ catalogue visible — 8 questions (orientation + pratique). */
+export function getFaqCataloguePage(at: Date = new Date()): readonly FAQItem[] {
+  const count = getCatalogueFormationsCount(at);
+  return FAQ_CATALOGUE_PAGE.map((item) => {
+    if (item.q === 'Quelles formations en intelligence artificielle pour le BTP propose Laure Olivié ?') {
+      return {
+        ...item,
+        a: `Laure Olivié propose ${count} formations IA pour le BTP au catalogue public (niveau 1 en 4 h, sessions métier en 7 h, parcours approfondi 14 h selon les fiches). Toutes les actions sont en présentiel en Île-de-France — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
+      };
+    }
+    return item;
+  });
 }
 
 /** FAQ page catalogue `/formations` — alignée JSON-LD FAQPage (legacy / autres usages). */
@@ -368,7 +379,7 @@ export const FAQ_TARIFS: FAQItem[] = [
   },
   {
     q: "Comment financer ma formation IA ?",
-    a: `Via l'OPCO Constructys pour les entreprises du BTP, selon éligibilité. ${FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE} Plafond pédagogique indicatif : 24 € HT/heure/stagiaire, soit 96 € HT pour 4 h. Les entreprises de moins de 11 salariés peuvent également bénéficier d'une prise en charge partielle des salaires (15 € HT/heure), selon conditions. Page dédiée : <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a>.`,
+    a: `Via l'OPCO Constructys pour les entreprises du BTP, selon éligibilité. ${FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE} ${formatFinancementConstructysPlafondsRenvoiHtml()}`,
   },
   {
     q: "Faut-il avancer des frais ?",
@@ -398,7 +409,7 @@ export const FAQ_FINANCEMENT: FAQItem[] = [
   },
   {
     q: "Quel plafond pour les coûts pédagogiques ?",
-    a: 'Plafond standard : 24€ HT/heure/stagiaire. Limite de 840€ HT/jour/groupe pour les sessions intra-entreprise. Pour les entreprises de moins de 11 salariés : 15€ HT/heure pour la prise en charge des salaires — voir aussi <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA appliquée au bâtiment</a>.',
+    a: formatFinancementConstructysPlafondsRenvoiHtml(),
   },
   {
     q: "Quels documents fournir pour le financement ?",
@@ -414,11 +425,11 @@ export const FAQ_FINANCEMENT_IA_BTP: FAQItem[] = [
   },
   {
     q: "Quel est le montant maximum remboursé ?",
-    a: 'Le plafond pédagogique dépend de l\'effectif depuis le 1er juin 2026 : 24 € HT/heure/stagiaire pour les entreprises de moins de 11 salariés (limite 840 € HT/jour/groupe en intra) et 19 € HT/heure/stagiaire de 11 à moins de 50 salariés (limite 665 € HT/jour/groupe). Le reste à charge dépend de la taille de l\'entreprise et des barèmes salaires en vigueur — synthèse sur <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a>.',
+    a: `Les plafonds dépendent de l'effectif et des barèmes Constructys en vigueur. ${formatFinancementConstructysPlafondsRenvoiHtml()}`,
   },
   {
     q: "Le plafond Constructys a-t-il changé en 2026 ?",
-    a: 'Oui. Pour toutes les demandes de financement reçues à partir du 1er juin 2026, Constructys abaisse le plafond pédagogique horaire de 24 € à 19 € HT/heure/stagiaire pour les entreprises du Bâtiment de 11 à moins de 300 salariés. Les entreprises de moins de 11 salariés conservent 24 € HT/heure. Le dépôt eGestion reste exigé au moins 15 jours avant le début — détails sur <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a>.',
+    a: `Oui, les barèmes Constructys évoluent selon l'effectif et la date de dépôt du dossier. ${formatFinancementConstructysPlafondsRenvoiHtml()} Dépôt eGestion au moins 15 jours avant le début, selon les règles en vigueur.`,
   },
   {
     q: "Combien de temps avant la formation faut-il déposer le dossier ?",
@@ -593,7 +604,7 @@ export const FAQ_IA_BTP_PARIS: FAQItem[] = [
   },
   {
     q: "La formation IA Paris est-elle finançable ?",
-    a: 'Financement partiel possible via Constructys ou votre OPCO selon statut, branche et conditions en vigueur. Plafond pédagogique indicatif : 24 € HT/heure/stagiaire — détails sur <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a>.',
+    a: `Financement partiel possible via Constructys ou votre OPCO selon statut, branche et conditions en vigueur. ${formatFinancementConstructysPlafondsRenvoiHtml()}`,
   },
   {
     q: "Quel est le format de la formation IA pour le BTP Paris ?",

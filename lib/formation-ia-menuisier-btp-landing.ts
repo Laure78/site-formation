@@ -41,7 +41,7 @@ export const MENUISERIE_SEO = {
   description:
     'Formation IA menuiserie extérieure : devis, CCTP, offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Réservez votre visio découverte gratuite.',
   h1: 'Formation IA pour les entreprises de menuiserie et d’agencement',
-  openGraphTitle: 'Formation IA menuiserie extérieure & agencement BTP',
+  openGraphTitle: 'Formation IA menuiserie ext. et agencement',
   heroAccroche:
     'Fenêtres, portes, volets, devis, CCTP et suivi de pose : formez vos équipes à ChatGPT et Claude sur vos documents métier, en présentiel en Île-de-France.',
 } as const;

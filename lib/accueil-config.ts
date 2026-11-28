@@ -15,7 +15,6 @@ import {
 } from '@/lib/formation-developpement-web-ia-content';
 import { catalogueCardAnchorId } from '@/lib/formations-catalogue-page-config';
 import {
-  ALT_LOGO_CNAM_ENTREPRISES,
   ALT_LOGO_CSFE,
   ALT_LOGO_FFB_OFFICIEL,
   ALT_LOGO_MONITEUR_FORMATIONS,
@@ -262,16 +261,6 @@ export const ACCUEIL_LOGOS_PARTENAIRES = [
     linkTitle: 'Site officiel FFB Île-de-France',
   },
   CLIENT_LOGOS_MARQUEE.find((l) => l.id === 'csfe')!,
-  {
-    id: 'cnam-accueil',
-    name: 'CNAM Entreprises',
-    alt: ALT_LOGO_CNAM_ENTREPRISES,
-    src: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-    width: 220,
-    height: 80,
-    href: PARTNER_WEBSITES.cnamIdf,
-    linkTitle: 'Site officiel CNAM Entreprises Île-de-France',
-  },
   ...(showLeMoniteur ? [ACCUEIL_LOGO_LE_MONITEUR] : []),
 ];
 

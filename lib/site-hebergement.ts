@@ -3,9 +3,8 @@
  * Source unique : ne pas dupliquer l’adresse ailleurs.
  */
 export const SITE_HEBERGEMENT = {
-  raisonSociale: 'Vercel Inc.',
-  adresse: '440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis',
-  /** Numéro public indiqué par Vercel pour le support entreprise. */
-  telephone: '+1 (559) 288-7060',
-  siteWeb: 'https://vercel.com',
+  raisonSociale: 'Cloudflare, Inc.',
+  adresse: '101 Townsend St, San Francisco, CA 94107, États-Unis',
+  telephone: '+1 (888) 993-5273',
+  siteWeb: 'https://www.cloudflare.com',
 } as const;

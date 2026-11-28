@@ -19,6 +19,7 @@
     "audit:sitemap": "node scripts/audit-sitemap-routes.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:meta": "node scripts/check-meta-lengths.mjs",
+    "check:meta-routes": "npx tsx scripts/check-meta.ts",
     "audit:meta-lengths": "node scripts/audit-page-metadata.mjs && node scripts/check-meta-lengths.mjs",
     "audit:meta-descriptions": "node scripts/audit-meta-descriptions-quality.mjs",
     "audit:faq": "node scripts/audit-faq-pages.mjs",

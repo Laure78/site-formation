@@ -3,6 +3,8 @@
  * Ne pas promettre un financement garanti — toujours conditionner à l'éligibilité.
  */
 
+import { LINKS } from '@/lib/internal-links';
+
 /**
  * Ancien libellé « 100 % » — conservé comme alias vers la formulation prudente
  * pour ne pas casser les imports, sans promesse absolue.
@@ -44,13 +46,29 @@ export const FINANCEMENT_STAT_VAL = 'OPCO';
 /** Réponse FAQ type « est-ce finançable ? » */
 export const FINANCEMENT_FAQ_FINANÇABLE_REPONSE = `${FINANCEMENT_FORMULATION_PRUDENTE} ${FINANCEMENT_FORMULATION_COURTE}`;
 
-/** Complément barèmes Constructys (plafonds, sans promesse de couverture totale) */
-export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_COURT =
-  'Plafonds indicatifs Constructys : 24 € HT/heure/stagiaire (pédagogie), soit 96 € HT/stagiaire pour 4 h — jusqu\'à 840 € HT/jour/groupe en intra. La prise en charge est partielle au-delà d\'un certain effectif, selon barèmes et dossier en vigueur.';
+/** Renvoi éditorial — sans chiffre plafond en dur (barèmes évolutifs). */
+export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI =
+  'Plafonds et conditions selon les règles Constructys en vigueur — voir notre page financement Constructys formation IA pour le BTP.';
+
+export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI_HTML =
+  'Plafonds et conditions selon les règles Constructys en vigueur — voir notre page <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a>.';
+
+/** Variante avec URL depuis {@link LINKS.financement}. */
+export function formatFinancementConstructysPlafondsRenvoiHtml(): string {
+  return `Plafonds et conditions selon les règles Constructys en vigueur — voir notre page <a href="${LINKS.financement}">${FINANCEMENT_PAGE_LINK_LABEL}</a>.`;
+}
+
+/** FAQ / landings — Constructys sans montant horaire en dur. */
+export function formatFinancementConstructysFaqCourte(): string {
+  return `${FINANCEMENT_FORMULATION_PRUDENTE} ${formatFinancementConstructysPlafondsRenvoiHtml()}`;
+}
+
+/** @deprecated Préférer {@link FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI}. */
+export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_COURT = FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI;
 
 /**
  * Corps FAQ home / catalogue — partielle + lien page financement (selon éligibilité conservé).
  * Le href est injecté côté `lib/faq.ts` via LINKS.financement.
  */
 export const FINANCEMENT_FAQ_PARTIELLE_CORPS =
-  `Oui : ${FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE} Plafond pédagogique indicatif : 24 € HT/heure/stagiaire (96 € HT pour 4 h) — selon barèmes et dossier.`;
+  `Oui : ${FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE} ${FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI}`;

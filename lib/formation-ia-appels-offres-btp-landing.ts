@@ -10,7 +10,8 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import type { SeoClusterPageConfig } from '@/lib/seo-cluster-landing-types';
 
-export const FORMATION_IA_APPELS_OFFRES_BTP_PATH = '/formation-ia-appels-offres-btp' as const;
+/** Canonique catalogue — ancienne landing `/formation-ia-appels-offres-btp` en 301. */
+export const FORMATION_IA_APPELS_OFFRES_BTP_PATH = '/formations/ia-appels-offre-btp' as const;
 
 export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_IA_APPELS_OFFRES_BTP_PATH,

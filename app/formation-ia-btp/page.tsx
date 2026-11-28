@@ -638,18 +638,12 @@ export default function FormationIaBtpPillarPage() {
             et les conditions en vigueur.
           </p>
           <p>
-            <strong>Barèmes indicatifs Constructys</strong> (Plan de Développement des Compétences) — à
-            confirmer sur votre dossier :
+            <strong>Barèmes Constructys</strong> (plan de développement des compétences) —{' '}
+            <Link href={LINKS.financement} className="font-semibold text-[var(--accent)] hover:underline">
+              plafonds et conditions selon les règles en vigueur
+            </Link>
+            , à confirmer sur votre dossier.
           </p>
-          <ul className="list-inside list-disc space-y-1">
-            <li>
-              Plafond pédagogique : <strong>24 € HT/heure/participant</strong>
-            </li>
-            <li>
-              Exemple indicatif : prise en charge pédagogique plafonnée selon effectif et durée de session
-            </li>
-            <li>Modalités de facturation : selon convention et dossier OPCO accepté</li>
-          </ul>
           <p className="font-semibold text-slate-900">Comment ça marche :</p>
           <ol className="list-inside list-decimal space-y-1">
             <li>Vous contactez Laure pour définir la formation adaptée à votre équipe</li>

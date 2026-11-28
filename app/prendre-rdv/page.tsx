@@ -8,6 +8,7 @@ import { PrendreRdvAgenda } from '@/components/prendre-rendez-vous/PrendreRdvAge
 import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreRdvLeadTracker';
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
 import { RdvStickyMobileCta } from '@/components/prendre-rendez-vous/RdvStickyMobileCta';
+import { PrendreRdvCalendlyServerFallback } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyServerFallback';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata, getFAQSchema } from '@/lib/seo';
@@ -151,16 +152,17 @@ export default function PrendreRendezVousPage() {
             <h2 className="sr-only">{PRENDRE_RDV_CALENDLY_SECTION_TITLE}</h2>
             <Suspense
               fallback={
-                <div
-                  className="flex min-h-[400px] items-center justify-center rounded-xl bg-slate-50 text-sm text-slate-500"
-                  aria-busy="true"
-                >
-                  Chargement de l’agenda…
+                <div className="space-y-3" aria-busy="true">
+                  <div className="flex min-h-[400px] items-center justify-center rounded-xl bg-slate-50 text-sm text-slate-500">
+                    Chargement de l’agenda…
+                  </div>
+                  <PrendreRdvCalendlyServerFallback />
                 </div>
               }
             >
               <PrendreRdvAgenda compactFooter />
             </Suspense>
+            <PrendreRdvCalendlyServerFallback className="mt-3" />
           </div>
 
           <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 sm:mt-5">
@@ -268,6 +270,7 @@ export default function PrendreRendezVousPage() {
           <div className="mx-auto mt-8 max-w-[720px]">
             <RdvBookingFlowIsland />
           </div>
+          <PrendreRdvCalendlyServerFallback className="mt-4" />
         </div>
       </section>
 
