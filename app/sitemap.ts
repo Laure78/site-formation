@@ -76,6 +76,10 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     '/ressources/guide-assistants-travaux-ofc',
     '/ressources/bibliotheque-prompts-btp-par-metier',
     '/ressources/guide-claude-btp-ofc',
+    '/ressources/guide-claude-btp',
+    '/ressources/guide-chatgpt-btp',
+    '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+    '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
     '/ressources/guide-dirigeant-btp-ofc',
     '/ressources/guide-chef-de-chantier-ofc',
     '/ressources/guide-rh-btp-ia-ofc',
@@ -88,7 +92,7 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     LINKS.formations,
     LINKS.formationChatgptBtp,
     LINKS.formationIaConducteurDeTravaux,
-    LINKS.formationIaAppelsOffresBtp,
+    LINKS.formationAO,
     LINKS.formationMaitriserClaudeAiBtp,
     '/formations/ia-btp-saint-quentin-en-yvelines',
     // Pages conformité : voir getComplianceSitemapRoutes
@@ -298,7 +302,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (/^\/blog\/categorie\/[^/]+\/\d+$/.test(pathOnly)) return false;
     // Fichiers statiques / ancres : jamais dans le sitemap HTML
     if (pathOnly.includes('#')) return false;
-    if (/\.(txt|pdf)$/i.test(pathOnly)) return false;
+    if (/\.(txt|pdf)$/i.test(pathOnly)) {
+      if (
+        pathOnly === '/guides/guide-claude-btp-conducteur-de-travaux.pdf' ||
+        pathOnly === '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf'
+      ) {
+        return true;
+      }
+      return false;
+    }
     return true;
   });
 }

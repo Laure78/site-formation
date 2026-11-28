@@ -239,6 +239,52 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     thumbnail: RESSOURCES_MINIATURES.guideConducteurTravaux,
   },
   {
+    href: LINKS.guideClaudeBtpConducteur,
+    pdfHref: LINKS.pdfGuideClaudeBtpConducteur,
+    title: 'Le guide Claude BTP',
+    promise:
+      '25 pages pour le conducteur de travaux : CR, courriers, CCTP, skills et connecteurs Claude.',
+    description:
+      'Guide V9 — prompts chantier, projets, skills, Claude in Chrome : PDF gratuit, sans inscription.',
+    audience: 'Conducteurs de travaux · Chefs de chantier',
+    fonctionId: 'conducteur-travaux',
+    categories: ['conduite-travaux', 'chantier', 'toute-equipe'],
+    categoryLabel: 'Conduite de travaux',
+    highlights: ['25 pages · V9', '10 prompts', 'Claude AI BTP'],
+    fileKind: 'pdf',
+    downloadLabel: 'Télécharger le PDF',
+    primaryActionLabel: 'Lire le guide',
+    thumbnail: {
+      src: '/images/guides/guide-claude-btp-og.webp',
+      alt: 'Couverture guide Claude BTP conducteur de travaux — PDF gratuit formation IA BTP',
+      width: 1200,
+      height: 630,
+    },
+  },
+  {
+    href: LINKS.guideChatgptBtpConducteur,
+    pdfHref: LINKS.pdfGuideChatgptBtpConducteur,
+    title: 'Le guide ChatGPT BTP',
+    promise:
+      '24 pages : ChatGPT pour CR, devis, réserves — mode Work, skills et plugins pour le chantier.',
+    description:
+      'Guide V9 conducteur de travaux : captures, 10 prompts et comparatif ChatGPT / Claude.',
+    audience: 'Conducteurs de travaux · Chargés d’affaires',
+    fonctionId: 'conducteur-travaux',
+    categories: ['conduite-travaux', 'chantier', 'toute-equipe'],
+    categoryLabel: 'Conduite de travaux',
+    highlights: ['24 pages · V9', 'Mode Work', 'ChatGPT BTP'],
+    fileKind: 'pdf',
+    downloadLabel: 'Télécharger le PDF',
+    primaryActionLabel: 'Lire le guide',
+    thumbnail: {
+      src: '/images/guides/guide-chatgpt-btp-og.webp',
+      alt: 'Couverture guide ChatGPT BTP conducteur de travaux — prompts chantier gratuits',
+      width: 1200,
+      height: 630,
+    },
+  },
+  {
     href: LINKS.guideChefDeChantierOfc,
     pdfHref: LINKS.pdfGuideChefDeChantierOfc,
     title: 'Guide du chef de chantier',

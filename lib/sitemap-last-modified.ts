@@ -145,8 +145,8 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'app/formation-ia-conducteur-de-travaux-btp/page.tsx',
     'lib/formation-ia-conducteur-de-travaux-btp-landing.ts',
   ],
-  '/formation-ia-appels-offres-btp': [
-    'app/formation-ia-appels-offres-btp/page.tsx',
+  '/formations/ia-appels-offre-btp': [
+    'app/formations/ia-appels-offre-btp/page.tsx',
     'lib/formation-ia-appels-offres-btp-landing.ts',
   ],
   '/formations/maitriser-claude-ai-btp': ['app/formations/maitriser-claude-ai-btp/page.tsx', 'lib/formations/maitriser-claude-ai-btp-landing.ts'],
@@ -307,6 +307,20 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'app/ressources/bibliotheque-prompts-btp-par-metier/page.tsx',
   ],
   '/ressources/guide-claude-btp-ofc': ['app/ressources/guide-claude-btp-ofc/page.tsx'],
+  '/ressources/guide-claude-btp': [
+    'app/ressources/guide-claude-btp/page.tsx',
+    'public/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+  ],
+  '/ressources/guide-chatgpt-btp': [
+    'app/ressources/guide-chatgpt-btp/page.tsx',
+    'public/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+  ],
+  '/guides/guide-claude-btp-conducteur-de-travaux.pdf': [
+    'public/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+  ],
+  '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf': [
+    'public/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+  ],
   '/ressources/charte-ia-btp': [
     'app/ressources/charte-ia-btp/page.tsx',
     'public/ressources/pdf/charte-ia-pme-batiment.pdf',
@@ -331,7 +345,9 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   ],
   '/ia-devis-batiment': ['app/ia-devis-batiment/page.tsx'],
   '/ia-analyse-dce-btp': ['app/ia-analyse-dce-btp/page.tsx'],
-  '/ia-memoire-technique-btp': ['app/ia-memoire-technique-btp/page.tsx'],
+  '/blog/ia-memoire-technique-appel-offres-guide-2026': [
+    'content/blog/ia-memoire-technique-appel-offres-guide-2026.mdx',
+  ],
   '/ia-compte-rendu-chantier': ['app/ia-compte-rendu-chantier/page.tsx'],
   '/formation-ia-marche-public-travaux': [
     'app/formation-ia-marche-public-travaux/page.tsx',

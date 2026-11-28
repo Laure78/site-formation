@@ -92,8 +92,10 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - Claude AI pour le BTP : ${BASE}/claude-ai-btp
 - Devis et chiffrage avec l'IA : ${BASE}/ia-devis-batiment
 - Analyse de DCE avec l'IA : ${BASE}/ia-analyse-dce-btp
-- Mémoire technique avec l'IA : ${BASE}/ia-memoire-technique-btp
+- Mémoire technique avec l'IA : ${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026
 - Compte rendu de chantier avec l'IA : ${BASE}/ia-compte-rendu-chantier
+- [Le guide Claude BTP (gratuit, PDF, 25 p.)](${BASE}/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux, mis à jour le 28/11/2026
+- [Le guide ChatGPT BTP (gratuit, PDF, 24 p.)](${BASE}/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux, mis à jour le 28/11/2026
 - Études de cas : ${BASE}/etudes-de-cas
 - Baromètre IA BTP Île-de-France 2026 : ${BASE}/barometre-ia-btp-ile-de-france
 - Blog IA × BTP : ${BASE}/blog

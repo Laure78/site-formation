@@ -50,8 +50,10 @@
 - Claude AI pour le BTP : https://www.laureolivie.fr/claude-ai-btp
 - Devis et chiffrage avec l'IA : https://www.laureolivie.fr/ia-devis-batiment
 - Analyse de DCE avec l'IA : https://www.laureolivie.fr/ia-analyse-dce-btp
-- Mémoire technique avec l'IA : https://www.laureolivie.fr/ia-memoire-technique-btp
+- Mémoire technique avec l'IA : https://www.laureolivie.fr/blog/ia-memoire-technique-appel-offres-guide-2026
 - Compte rendu de chantier avec l'IA : https://www.laureolivie.fr/ia-compte-rendu-chantier
+- [Le guide Claude BTP (gratuit, PDF, 25 p.)](https://www.laureolivie.fr/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux, mis à jour le 28/11/2026
+- [Le guide ChatGPT BTP (gratuit, PDF, 24 p.)](https://www.laureolivie.fr/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux, mis à jour le 28/11/2026
 - Études de cas : https://www.laureolivie.fr/etudes-de-cas
 - Baromètre IA BTP Île-de-France 2026 : https://www.laureolivie.fr/barometre-ia-btp-ile-de-france
 - Blog IA × BTP : https://www.laureolivie.fr/blog
@@ -76,7 +78,7 @@
 Publics : dirigeants de PME BTP, conducteurs de travaux, chargés d'affaires, maîtres d'œuvre (MOE/MOEX/OPC), bureaux d'études, AMO, fonctions support.
 
 ## Références
-FFB Grand Paris · FFB Île-de-France · CSFE (FFB) · CPB (FFB) · CAPEB · CNAM Entreprise IDF · Le Moniteur Formations
+FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB) · Le Moniteur Formations
 
 ## Contact
 Laure Olivié · OFC Création d'Entreprise · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18

@@ -288,6 +288,17 @@ export default function IaCompteRenduChantierPage() {
               </Link>
               .
             </p>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Deux guides PDF gratuits détaillent les prompts conducteur de travaux :{' '}
+              <Link href={LINKS.guideClaudeBtpConducteur} className={OFC_LINK}>
+                le guide Claude BTP
+              </Link>{' '}
+              et{' '}
+              <Link href={LINKS.guideChatgptBtpConducteur} className={OFC_LINK}>
+                le guide ChatGPT BTP
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

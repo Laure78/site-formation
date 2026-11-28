@@ -138,6 +138,19 @@ export function trackDownloadGuide(params: {
   });
 }
 
+/** Téléchargement guide conducteur Claude / ChatGPT — événement recommandé GA4 `file_download`. */
+export function trackFileDownload(params: {
+  file_name: string;
+  guide: 'claude' | 'chatgpt';
+  page_path?: string;
+}): void {
+  sendGa4Event('file_download', {
+    file_name: params.file_name,
+    guide: params.guide,
+    page_path: params.page_path ?? getPagePath(),
+  });
+}
+
 /** Conversion — article blog lu à ≥ 90 % de scroll. */
 export function trackBlogReadComplete(articleSlug: string, pagePath?: string): void {
   sendGa4Event('blog_read_complete', {

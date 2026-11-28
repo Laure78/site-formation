@@ -39,11 +39,8 @@ export type SiteConfig = {
   readonly raisonSociale: string;
   /** SIREN (9 chiffres) — identifiant unité légale. */
   readonly siren: string;
-  /**
-   * SIRET de l’établissement siège (14 chiffres), une fois publié par l’INSEE.
-   * `null` : ne pas afficher de SIRET.
-   */
-  readonly siretSiege: string | null;
+  /** SIRET de l’établissement siège (14 chiffres) — Paris 12e. */
+  readonly siretSiege: string;
   readonly rcsGreffe: string;
   readonly rcsNumero: string;
   readonly nda: string;
@@ -270,15 +267,14 @@ export function siteSirenDisplay(): string {
   return SITE.siren;
 }
 
-/** SIRET siège formaté — `null` si non publié. */
-export function siteSiretSiegeFormatted(): string | null {
+/** SIRET siège formaté (905 244 281 00028). */
+export function siteSiretSiegeFormatted(): string {
   return SITE.siretSiege;
 }
 
-/** SIRET siège sans espaces — `null` si non publié. */
-export function siteSiretSiegeDigits(): string | null {
-  const s = SITE.siretSiege;
-  return s ? s.replace(/\s/g, '') : null;
+/** SIRET siège sans espaces. */
+export function siteSiretSiegeDigits(): string {
+  return SITE.siretSiege.replace(/\s/g, '');
 }
 
 /**
@@ -298,14 +294,14 @@ export function siteRcsLibelle(): string {
   return `RCS ${SITE.rcsGreffe} ${SITE.rcsNumero}`;
 }
 
-/** Ligne identifiants publics (sans SIRET tant que `siretSiege` est null). */
+/** Ligne identifiants publics (SIREN · SIRET · RCS · NDA). */
 export function siteIdentifiantsOrganismeLine(): string {
-  const parts = [`SIREN ${siteSirenDisplay()}`, siteRcsLibelle(), `NDA ${SITE.nda}`];
-  const siret = siteSiretSiegeFormatted();
-  if (siret) {
-    parts.splice(1, 0, `SIRET ${siret}`);
-  }
-  return parts.join(' · ');
+  return [
+    `SIREN ${siteSirenDisplay()}`,
+    `SIRET ${siteSiretSiegeFormatted()}`,
+    siteRcsLibelle(),
+    `NDA ${SITE.nda}`,
+  ].join(' · ');
 }
 
 /** Bloc court « Organisme certifié Qualiopi · … » (pieds de page formations). */
@@ -424,4 +420,67 @@ export function buildSiteAProposPersonSchemaNode(siteUrl: string): Record<string
     worksFor: { '@id': siteSchemaOrganizationId(base) },
     sameAs: [...sitePersonSchemaSameAs()],
   };
+}
+
+/** Identifiant logique — guides PDF conducteur de travaux (V9, nov. 2026). */
+export type SiteGuideId = 'claude' | 'chatgpt';
+
+export type SiteGuideEntry = {
+  readonly id: SiteGuideId;
+  readonly slug: string;
+  readonly path: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly pdfPath: string;
+  readonly ogImage: string;
+  readonly pages: number;
+  readonly version: string;
+  readonly datePublished: string;
+  readonly dateModified: string;
+};
+
+/**
+ * Guides gratuits conducteur de travaux — source unique (pages `/ressources/guide-*-btp`).
+ * Chemins PDF : `public/guides/` · visuels OG : `public/images/guides/`.
+ */
+export const GUIDES = {
+  claude: {
+    id: 'claude',
+    slug: 'guide-claude-btp',
+    path: '/ressources/guide-claude-btp',
+    title: 'Le guide Claude BTP',
+    subtitle: 'Le conducteur de travaux augmenté par l’IA',
+    pdfPath: '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+    ogImage: '/images/guides/guide-claude-btp-og.webp',
+    pages: 25,
+    version: 'V9',
+    datePublished: '2026-11-28',
+    dateModified: '2026-11-28',
+  },
+  chatgpt: {
+    id: 'chatgpt',
+    slug: 'guide-chatgpt-btp',
+    path: '/ressources/guide-chatgpt-btp',
+    title: 'Le guide ChatGPT BTP',
+    subtitle: 'Le conducteur de travaux augmenté par ChatGPT',
+    pdfPath: '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+    ogImage: '/images/guides/guide-chatgpt-btp-og.webp',
+    pages: 24,
+    version: 'V9',
+    datePublished: '2026-11-28',
+    dateModified: '2026-11-28',
+  },
+} as const satisfies Record<SiteGuideId, SiteGuideEntry>;
+
+export function getSiteGuide(id: SiteGuideId): SiteGuideEntry {
+  return GUIDES[id];
+}
+
+/** Date « Mis à jour le … » — affichage français long (SSR). */
+export function formatSiteGuideDateFr(isoDate: string): string {
+  return new Date(`${isoDate}T12:00:00`).toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 }

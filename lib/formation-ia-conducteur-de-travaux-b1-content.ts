@@ -131,6 +131,8 @@ export function getConducteurFormationChoix() {
 export const CONDUCTEUR_LANDING_MAILLAGE = [
   { href: LINKS.iaCompteRenduChantier, label: 'IA et compte rendu de chantier — méthode terrain' },
   { href: LINKS.guideConducteurTravauxIaBtp, label: 'Guide IA conducteur de travaux (PDF gratuit)' },
+  { href: LINKS.guideClaudeBtpConducteur, label: 'Le guide Claude BTP (PDF gratuit, 25 p.)' },
+  { href: LINKS.guideChatgptBtpConducteur, label: 'Le guide ChatGPT BTP (PDF gratuit, 24 p.)' },
   { href: LINKS.iaAnalyseDce, label: 'IA et analyse de DCE bâtiment' },
 ] as const;
 

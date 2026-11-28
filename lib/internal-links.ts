@@ -100,7 +100,8 @@ export const LINKS = {
   /** Cluster SEO — formation IA conducteur de travaux (métier) — canon `-btp` */
   formationIaConducteurDeTravaux: '/formation-ia-conducteur-de-travaux',
   /** Cluster SEO — formation IA appels d'offres BTP (processus AO/DCE) */
-  formationIaAppelsOffresBtp: '/formation-ia-appels-offres-btp',
+  /** @deprecated Préférer {@link LINKS.formationAO} — 301 depuis `/formation-ia-appels-offres-btp`. */
+  formationIaAppelsOffresBtp: '/formations/ia-appels-offre-btp',
   /** @deprecated Doublon — 301 → `formationMaitriserClaudeAiBtp` */
   formationClaudeBtp: '/formations/maitriser-claude-ai-btp',
   /** @deprecated Doublon Paris — 308 → `formationIaParis` */
@@ -259,7 +260,7 @@ export const LINKS = {
   /** Méthode transactionnelle — analyser un DCE (CCTP, CCAP, RC) avec l'IA */
   iaAnalyseDce: '/ia-analyse-dce-btp',
   /** Méthode transactionnelle — rédiger un mémoire technique BTP avec l'IA */
-  iaMemoireTechnique: '/ia-memoire-technique-btp',
+  iaMemoireTechnique: '/blog/ia-memoire-technique-appel-offres-guide-2026',
   /** Méthode transactionnelle — comptes rendus de chantier avec l'IA */
   iaCompteRenduChantier: '/ia-compte-rendu-chantier',
   /** Canonique SEO — formation IA conducteur de travaux */
@@ -488,6 +489,14 @@ export const LINKS = {
   guideClaudeBtpOfc: '/ressources/guide-claude-btp-ofc',
   /** PDF gratuit — Guide Claude BTP OFC (édition 2026) */
   pdfGuideClaudeBtpOfc: '/ressources/pdf/guide-claude-btp-ofc.pdf',
+  /** Guide gratuit conducteur de travaux — Claude (V9, page SEO) */
+  guideClaudeBtpConducteur: '/ressources/guide-claude-btp',
+  /** PDF — Le guide Claude BTP conducteur de travaux (V9) */
+  pdfGuideClaudeBtpConducteur: '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
+  /** Guide gratuit conducteur de travaux — ChatGPT (V9, page SEO) */
+  guideChatgptBtpConducteur: '/ressources/guide-chatgpt-btp',
+  /** PDF — Le guide ChatGPT BTP conducteur de travaux (V9) */
+  pdfGuideChatgptBtpConducteur: '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
   /** Lead magnet — Guide du dirigeant BTP OFC (6 leviers + 24 prompts) */
   guideDirigeantBtpOfc: '/ressources/guide-dirigeant-btp-ofc',
   /** PDF gratuit — Guide du dirigeant BTP OFC (~20 p.) */
@@ -588,7 +597,7 @@ export const LINKS = {
   tutoPvLeveeReserves: '/ressources/tuto-pv-levee-reserves',
 
   /** AO BTP — landing SEO cluster (fiche catalogue : `formationAO`) */
-  repondreAoLanding: '/formation-ia-appels-offres-btp',
+  repondreAoLanding: '/formations/ia-appels-offre-btp',
   /**
    * Alias historique analyse CCTP/DCE → fiche catalogue NIV-02.
    * L’ancienne URL `/formations/formation-ia-cctp-analyse-dce-btp` redirige en 308.
