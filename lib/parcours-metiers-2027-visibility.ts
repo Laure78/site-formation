@@ -15,8 +15,7 @@ import { LINKS } from '@/lib/internal-links';
 /** Parcours en ligne (édition progressive — nov. 2026). */
 export const PARCOURS_METIERS_PUBLISHED_IDS: readonly ParcoursId[] = [
   'conducteur-de-travaux',
-  /** Assistance / admin chantier — libellé marketing « assistante travaux » */
-  'assistant-de-gestion-btp',
+  // 'assistant-de-gestion-btp', // assistante travaux — masqué (republier quand prêt)
 ] as const;
 
 export function isParcoursMetierPublished(id: ParcoursId | string): boolean {

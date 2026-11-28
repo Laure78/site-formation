@@ -38,7 +38,7 @@ export function buildLlmsTxtContent(): string {
     ];
   }).join('');
   const parcoursGeoLine = parcoursVisible
-    ? `- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — conducteur de travaux et assistante travaux en ligne ; autres parcours publiés progressivement. Hub : ${BASE}/parcours-metiers\n`
+    ? `- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux en ligne ; autres parcours (assistante travaux, etc.) publiés progressivement. Hub : ${BASE}/parcours-metiers\n`
     : '';
   const parcoursPagesLines = parcoursVisible
     ? `- Parcours métiers BTP modulaires (parcours complet ou modules à la carte) : ${BASE}/parcours-metiers\n${publishedParcoursLines}`
