@@ -4,34 +4,14 @@ import { JsonLd } from '@/components/JsonLd';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { GUIDE_CONDUCTEUR_PROMPTS } from '@/lib/guides-conducteur-btp-prompts';
 import { LINKS } from '@/lib/internal-links';
-import { buildMetadata } from '@/lib/seo';
 import { GUIDES } from '@/lib/site-config';
+import { buildGuideResourceMetadata, guideResourceMetaDescription } from '@/lib/guide-resource-metadata';
 import { buildGuidePageGraphJsonLd, type GuideFaqItem } from '@/lib/schema/guide';
 
 const guide = GUIDES.chatgpt;
-const PATH = guide.path;
-const META_DESCRIPTION =
-  'Guide gratuit de 24 pages : prompts, projets, skills, plugins, mode Work et Codex pour le conducteur de travaux. Captures d’écran et 10 prompts.';
+const META_DESCRIPTION = guideResourceMetaDescription('chatgpt');
 
-export const metadata = buildMetadata({
-  title: 'Guide ChatGPT BTP : conducteur de travaux',
-  description: META_DESCRIPTION,
-  descriptionFinal: true,
-  path: PATH,
-  appendAuthorSuffix: false,
-  openGraphType: 'article',
-  image: {
-    url: guide.ogImage,
-    width: 1200,
-    height: 630,
-    alt: 'Guide ChatGPT BTP : conducteur de travaux, PDF gratuit',
-  },
-  article: {
-    publishedTime: guide.datePublished,
-    modifiedTime: guide.dateModified,
-    section: 'Ressources IA BTP',
-  },
-});
+export const metadata = buildGuideResourceMetadata('chatgpt');
 
 const EN_BREF =
   'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en entreprise.';

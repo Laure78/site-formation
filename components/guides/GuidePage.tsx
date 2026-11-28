@@ -93,7 +93,7 @@ export function GuidePage({
         >
           <div className="relative mx-auto aspect-[1200/630] w-full max-w-sm shrink-0 overflow-hidden rounded-lg shadow-md md:max-w-xs">
             <Image
-              src={guide.ogImage}
+              src={guide.ogImageWebp}
               alt={siteGuideOgAlt(guide)}
               fill
               className="object-cover"

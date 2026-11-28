@@ -438,7 +438,8 @@ export type SiteGuideEntry = {
   readonly subtitle: string;
   readonly pdfPath: string;
   readonly pdfSize: string;
-  readonly ogImage: string;
+  readonly ogImageJpg: string;
+  readonly ogImageWebp: string;
   readonly pages: number;
   readonly version: string;
   readonly datePublished: string;
@@ -459,7 +460,8 @@ export const GUIDES = {
     subtitle: 'Le conducteur de travaux augmenté par l’IA',
     pdfPath: '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
     pdfSize: '2,4 Mo',
-    ogImage: '/images/guides/guide-claude-btp-og.webp',
+    ogImageJpg: '/images/guides/guide-claude-btp-og.jpg',
+    ogImageWebp: '/images/guides/guide-claude-btp-og.webp',
     pages: 25,
     version: 'V9',
     datePublished: '2026-11-28',
@@ -479,7 +481,8 @@ export const GUIDES = {
     subtitle: 'Le conducteur de travaux augmenté par ChatGPT',
     pdfPath: '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
     pdfSize: '1,9 Mo',
-    ogImage: '/images/guides/guide-chatgpt-btp-og.webp',
+    ogImageJpg: '/images/guides/guide-chatgpt-btp-og.jpg',
+    ogImageWebp: '/images/guides/guide-chatgpt-btp-og.webp',
     pages: 24,
     version: 'V9',
     datePublished: '2026-11-28',

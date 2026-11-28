@@ -34,7 +34,7 @@ export function buildGuidePageGraphJsonLd(params: BuildGuidePageGraphParams): Re
   const base = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
   const pageUrl = `${base}${guide.path}`;
   const pdfAbsolute = `${base}${guide.pdfPath}`;
-  const imageAbsolute = `${base}${guide.ogImage}`;
+  const imageAbsolute = `${base}${guide.ogImageJpg}`;
   const websiteId = `${base}/#website`;
   const orgId = siteSchemaOrganizationId(base);
   const personId = siteSchemaPersonId(base);
@@ -154,6 +154,12 @@ export function siteGuidePdfFileName(guide: SiteGuideEntry): string {
 export function siteGuideOgAlt(guide: SiteGuideEntry): string {
   const baseAlt = `${guide.title} : couverture PDF gratuit, conducteur de travaux BTP`;
   return baseAlt.length <= 125 ? baseAlt : baseAlt.slice(0, 122) + '…';
+}
+
+/** Alt partage lien (Open Graph / Twitter) — spec guides V9. */
+export function siteGuideShareOgAlt(guide: SiteGuideEntry): string {
+  const alt = `Couverture du guide gratuit ${guide.title} pour les conducteurs de travaux`;
+  return alt.length <= 125 ? alt : alt.slice(0, 122) + '…';
 }
 
 /** @deprecated Préférer la ligne auteur dans GuidePage. */

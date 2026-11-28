@@ -1,4 +1,6 @@
 import { LINKS } from '@/lib/internal-links';
+import { GUIDES } from '@/lib/site-config';
+import { siteGuideOgAlt } from '@/lib/schema/guide';
 import { RESSOURCES_MINIATURES, type RessourceMiniature } from '@/lib/ressources-miniatures';
 
 /** Fonction métier dans l’organigramme type d’une entreprise BTP. */
@@ -255,8 +257,8 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     downloadLabel: 'Télécharger le PDF',
     primaryActionLabel: 'Lire le guide',
     thumbnail: {
-      src: '/images/guides/guide-claude-btp-og.webp',
-      alt: 'Couverture guide Claude BTP conducteur de travaux — PDF gratuit formation IA BTP',
+      src: GUIDES.claude.ogImageWebp,
+      alt: siteGuideOgAlt(GUIDES.claude),
       width: 1200,
       height: 630,
     },
@@ -278,8 +280,8 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     downloadLabel: 'Télécharger le PDF',
     primaryActionLabel: 'Lire le guide',
     thumbnail: {
-      src: '/images/guides/guide-chatgpt-btp-og.webp',
-      alt: 'Couverture guide ChatGPT BTP conducteur de travaux — prompts chantier gratuits',
+      src: GUIDES.chatgpt.ogImageWebp,
+      alt: siteGuideOgAlt(GUIDES.chatgpt),
       width: 1200,
       height: 630,
     },

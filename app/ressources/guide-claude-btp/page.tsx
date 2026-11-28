@@ -4,34 +4,14 @@ import { JsonLd } from '@/components/JsonLd';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { GUIDE_CONDUCTEUR_PROMPTS } from '@/lib/guides-conducteur-btp-prompts';
 import { LINKS } from '@/lib/internal-links';
-import { buildMetadata } from '@/lib/seo';
 import { GUIDES } from '@/lib/site-config';
+import { buildGuideResourceMetadata, guideResourceMetaDescription } from '@/lib/guide-resource-metadata';
 import { buildGuidePageGraphJsonLd, type GuideFaqItem } from '@/lib/schema/guide';
 
 const guide = GUIDES.claude;
-const PATH = guide.path;
-const META_DESCRIPTION =
-  'Guide gratuit de 25 pages : prompts, projets, skills, connecteurs et Claude in Chrome pour le conducteur de travaux. Captures d’écran et 10 prompts.';
+const META_DESCRIPTION = guideResourceMetaDescription('claude');
 
-export const metadata = buildMetadata({
-  title: 'Guide Claude BTP : conducteur de travaux',
-  description: META_DESCRIPTION,
-  descriptionFinal: true,
-  path: PATH,
-  appendAuthorSuffix: false,
-  openGraphType: 'article',
-  image: {
-    url: guide.ogImage,
-    width: 1200,
-    height: 630,
-    alt: 'Guide Claude BTP : conducteur de travaux, PDF gratuit',
-  },
-  article: {
-    publishedTime: guide.datePublished,
-    modifiedTime: guide.dateModified,
-    section: 'Ressources IA BTP',
-  },
-});
+export const metadata = buildGuideResourceMetadata('claude');
 
 const EN_BREF =
   'Le guide Claude BTP explique, en 25 pages et avec des captures d’écran, comment un conducteur de travaux utilise Claude au quotidien : comptes rendus de chantier, courriers, synthèse de CCTP, planning et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en entreprise.';
