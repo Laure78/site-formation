@@ -279,7 +279,7 @@ export function BlogIndexView({
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-700">
             <li>{allCount} articles publiés sur l&apos;IA dans le BTP (guides, prompts, cas d&apos;usage).</li>
             <li>Contenus alignés Qualiopi, Constructys et méthode terrain (OFC).</li>
-            <li>Plafond Constructys 2026 (repère) : 24 € HT/h participant — voir le guide financement.</li>
+            <li>Financement Constructys : barèmes et plafonds sur la page dédiée du site.</li>
             <li>Temps de lecture moyen : environ 8 minutes par article (estimation).</li>
           </ul>
         </section>

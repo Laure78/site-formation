@@ -52,7 +52,7 @@ const PAGES_DATA: { path: string; title: string; content: string }[] = [
   { path: '/contact', title: 'Contact', content: `Contact : ${SITE_CONFIG.email}. Laure Olivié, ${siteAdresseLigne()}.` },
   { path: '/prendre-rdv', title: 'Prendre rendez-vous', content: 'Réservez un échange d\'environ 30 minutes pour une formation sur-mesure. Créneau via Calendly (visio découverte).' },
   { path: '/financement-constructys-formation-ia-btp', title: 'Financement formation IA OPCO Constructys', content: `Sessions ${SESSION_DUREE_LIBELLE} : ${libelleTarifsDualCourt(4)}. Prise en charge partielle OPCO Constructys selon barèmes et éligibilité. Qualiopi. eGestion, délais 15 jours.` },
-  { path: '/financement-constructys-formation-ia-btp', title: 'Financement Constructys', content: 'OPCO Constructys finance les formations BTP. Plan de développement des compétences. Prise en charge selon barèmes et éligibilité. 24€ HT/heure/stagiaire.' },
+  { path: '/financement-constructys-formation-ia-btp', title: 'Financement Constructys', content: 'OPCO Constructys finance les formations BTP. Plan de développement des compétences. Prise en charge selon barèmes et éligibilité (plafonds détaillés sur cette page).' },
   { path: '/formations/ia-batiment-travaux-publics', title: 'ChatGPT pour entreprises BTP', content: 'Formation ChatGPT pour dirigeants et équipes du bâtiment et des travaux publics. Devis, emails, CR chantier. 4h pratiques.' },
   {
     path: '/formations/ia-appels-offre-btp',

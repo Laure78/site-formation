@@ -4,7 +4,6 @@
  */
 import {
   ALT_LOGO_ARFAB,
-  ALT_LOGO_CNAM_ENTREPRISES,
   ALT_LOGO_CPB,
   ALT_LOGO_CSFE,
   ALT_LOGO_FFB_GRAND_PARIS_IDF,
@@ -70,7 +69,7 @@ export type PartenaireReference = {
   category: PartenaireOrganizationCategory;
   organizationType: PartenaireOrganizationType;
   relationshipLabel: PartenaireRelationshipLabel;
-  logo: PartenaireReferenceLogo;
+  logo?: PartenaireReferenceLogo;
   officialUrl: string;
   /** Libellé du CTA externe (défaut : « Site officiel — {shortName|name} »). */
   officialLinkLabel?: string;
@@ -371,12 +370,6 @@ export const PARTENAIRES_REFERENCES: readonly PartenaireReference[] = [
     category: 'autres',
     organizationType: 'Institut de formation',
     relationshipLabel: 'Formatrice invitée',
-    logo: {
-      src: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-      alt: ALT_LOGO_CNAM_ENTREPRISES,
-      width: 220,
-      height: 72,
-    },
     officialUrl: PARTNER_WEBSITES.cnamIdf,
     interventionSummary:
       'Modules IA appliquée pour des stagiaires inscrits via le dispositif CNAM Entreprise en Île-de-France.',

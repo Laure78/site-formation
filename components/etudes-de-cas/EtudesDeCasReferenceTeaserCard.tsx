@@ -12,24 +12,30 @@ export function EtudesDeCasReferenceTeaserCard({ reference }: Props) {
       className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm"
       aria-labelledby={`etudes-ref-${reference.id}-name`}
     >
-      <div
-        className={`mb-4 flex items-center justify-center rounded-lg bg-[#F8FAFC] px-4 ${
-          reference.logo.imageClassName ? 'h-24' : 'h-16'
-        }`}
-      >
-        <Image
-          src={reference.logo.src}
-          alt={reference.logo.alt}
-          width={reference.logo.width}
-          height={reference.logo.height}
-          className={`w-auto max-w-full object-contain ${
-            reference.logo.imageClassName ?? 'max-h-12'
-          }`.trim()}
-          sizes="(max-width: 640px) 50vw, 160px"
-          loading="lazy"
-          quality={70}
-        />
-      </div>
+      {reference.logo ? (
+        <div
+          className={`mb-4 flex items-center justify-center rounded-lg bg-[#F8FAFC] px-4 ${
+            reference.logo.imageClassName ? 'h-24' : 'h-16'
+          }`}
+        >
+          <Image
+            src={reference.logo.src}
+            alt={reference.logo.alt}
+            width={reference.logo.width}
+            height={reference.logo.height}
+            className={`w-auto max-w-full object-contain ${
+              reference.logo.imageClassName ?? 'max-h-12'
+            }`.trim()}
+            sizes="(max-width: 640px) 50vw, 160px"
+            loading="lazy"
+            quality={70}
+          />
+        </div>
+      ) : (
+        <div className="mb-4 flex h-16 items-center justify-center rounded-lg border border-slate-200 bg-[#F8FAFC] px-4">
+          <span className="text-center text-sm font-semibold text-slate-900">{reference.name}</span>
+        </div>
+      )}
 
       <span className="inline-flex w-fit rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
         {reference.relationshipLabel}

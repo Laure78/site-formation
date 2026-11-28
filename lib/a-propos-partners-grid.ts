@@ -1,5 +1,4 @@
 import {
-  ALT_LOGO_CNAM_ENTREPRISES,
   ALT_LOGO_CSFE,
   ALT_LOGO_FFB_OFFICIEL,
   ALT_LOGO_IFRB,
@@ -68,13 +67,6 @@ export const A_PROPOS_PARTNERS_GRID: AProposPartner[] = [
     href: PARTNER_WEBSITES.afortech,
     logo: '/images/partenaires/logo-afortech-formation-btp.png',
     alt: ALT_LOGO_AFORTECH,
-  },
-  {
-    name: 'CNAM Entreprise',
-    subtitle: 'Formation professionnelle',
-    href: 'https://www.cnam-idf.fr/',
-    logo: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-    alt: ALT_LOGO_CNAM_ENTREPRISES,
   },
   {
     name: 'Le Moniteur Formations',

@@ -330,12 +330,12 @@ export function HomeProgrammeFaqSections() {
                     {
                       icon: Award,
                       title: 'Prise en charge partielle',
-                      desc: "Coût pédagogique : plafond indicatif 24 € HT/heure/stagiaire (96 € HT pour 4 h). Sessions intra : 840 € HT/jour maximum — selon barèmes Constructys et éligibilité.",
+                      desc: "Coût pédagogique : plafonds selon effectif et barèmes Constructys en vigueur. Un reste à charge peut subsister — voir la page financement dédiée.",
                     },
                     {
                       icon: Target,
                       title: 'Salaires remboursés',
-                      desc: 'Pour les entreprises de moins de 11 salariés : 15€ HT/heure/stagiaire. Éligible si formation « gestion d\'entreprise ».',
+                      desc: "Pour certaines TPE, une prise en charge partielle des salaires peut s'appliquer selon les règles de branche — à confirmer dans votre dossier eGestion.",
                     },
                     {
                       icon: Check,

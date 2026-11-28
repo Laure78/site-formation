@@ -129,7 +129,7 @@ export const CONDUCTEUR_TRAVAUX_FAQ = [
   },
   {
     q: 'La formation est-elle finançable Constructys ?',
-    a: 'Oui, selon éligibilité et dossier eGestion (OFC certifié Qualiopi). Plafonds 24 € HT/h/participant, max 840 € HT/jour/groupe intra — détails dans la section financement ci-dessous.',
+    a: 'Oui, selon éligibilité et dossier eGestion (OFC certifié Qualiopi). Plafonds selon barèmes Constructys — détails sur la page financement Constructys.',
   },
 ] as const;
 

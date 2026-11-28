@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import {
-  ALT_LOGO_CNAM_ENTREPRISES,
   ALT_LOGO_CSFE,
   ALT_LOGO_FFB_GRAND_PARIS_IDF,
   ALT_LOGO_FFB_OFFICIEL,
@@ -192,12 +191,6 @@ export const PARTENAIRES_PAGE_SECTIONS: PartenairePageSection[] = [
     subtitle: 'Conservatoire national des arts et métiers — offre entreprises',
     officialHref: PARTNER_WEBSITES.cnamIdf,
     officialLabel: 'Site officiel CNAM Entreprises Île-de-France',
-    logo: {
-      src: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-      alt: ALT_LOGO_CNAM_ENTREPRISES,
-      width: 220,
-      height: 72,
-    },
     paragraphs: [
       <>
         Le CNAM Entreprise (Conservatoire national des arts et métiers, offre destinée

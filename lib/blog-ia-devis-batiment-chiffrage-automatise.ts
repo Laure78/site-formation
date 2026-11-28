@@ -85,7 +85,7 @@ export const blogArticleIaDevisBatimentChiffrageAutomatise: BlogArticle = {
         "L'IA ne remplace ni votre bibliothèque de prix ni votre validation métier : elle structure, rédige et sécurise la trame.",
         'La méthode terrain tient en 5 étapes : brief, trame, décomposition poste par poste, contrôle anti-oubli, mise en forme.',
         "Trois prompts couvrent 90 % des devis courants : tous corps d'état, électricité, vérification anti-oublis.",
-        `Le module est éligible à un financement selon dossier 2026 (24 € HT/h/stagiaire). Indicateurs publiés : ${formatProsFormesEtNoteQualiopi()}.`,
+        `Le module peut être financé selon éligibilité Constructys (barèmes sur la page financement du site). Indicateurs publiés : ${formatProsFormesEtNoteQualiopi()}.`,
       ],
     },
     {

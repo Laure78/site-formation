@@ -1,7 +1,6 @@
 import { PillarConversionCta } from '@/components/pillar/PillarConversionCta';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { calendlyClaudeBtpGuideUrl } from '@/lib/calendly';
-import { SOCIAL_PROOF } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 
 /**
@@ -19,10 +18,10 @@ export function ClaudeBtpConversionCta() {
         </>
       }
       bullets={[
-        "Jusqu'à 24 € HT/h/stagiaire (plafonds Constructys)",
-        'Entreprises < 11 sal. : prise en charge salaires (15 € HT/h)',
+        'Financement Constructys selon éligibilité et barèmes en vigueur',
+        'Dépôt eGestion : anticipez le dossier avant le début de session',
       ]}
-      footnote={`FFB Grand Paris, FFB IDF, CSFE, CNAM, Le Moniteur Formations · +$· `}
+      footnote="FFB Grand Paris, FFB IDF, CSFE, CNAM Entreprise, Le Moniteur Formations"
       primaryCta={{ href: calendlyClaudeBtpGuideUrl('bottom-cta'), label: CTA_RDV_LABEL }}
       secondaryCta={{ href: LINKS.contact, label: 'Contact formation IA appliquée au bâtiment', external: false }}
     />

@@ -28,7 +28,10 @@ import {
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV01_HT,
 } from '@/lib/tarifs-catalogue-participant';
-import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
+import {
+  FINANCEMENT_FORMULATION_PRUDENTE,
+  formatFinancementConstructysPlafondsRenvoiHtml,
+} from '@/lib/financement-copy';
 import {
   getAllMdxBlogSlugs,
   getMdxFrontmatter,
@@ -968,7 +971,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Combien coûte une formation IA pour les pros du BTP ?',
-        content: `<p class="text-slate-600 leading-relaxed">Les sessions catalogue sont calibrées sur 4 h : bases ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}, jusqu'à 12 participants. ${FINANCEMENT_FORMULATION_PRUDENTE} Barèmes indicatifs Constructys : 24€ HT/heure/stagiaire pour le coût pédagogique, 15€ HT/heure pour les salaires (entreprises de moins de 11 salariés). Le dossier doit être soumis 15 jours avant via la plateforme eGestion. Le montage OPCO est détaillé dans mon <a href="${LINKS.blogFinancerFormationIaBtpConstructys}" class="text-[var(--accent)] font-medium underline">guide Constructys pour financer une formation IA BTP</a>. OFC Création d'Entreprise accompagne les entreprises dans les démarches administratives.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Les sessions catalogue sont calibrées sur 4 h : bases ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}, jusqu'à 12 participants. ${FINANCEMENT_FORMULATION_PRUDENTE} Le dossier doit être soumis 15 jours avant via la plateforme eGestion. ${formatFinancementConstructysPlafondsRenvoiHtml()} Le montage OPCO est détaillé dans mon <a href="${LINKS.blogFinancerFormationIaBtpConstructys}" class="text-[var(--accent)] font-medium underline">guide Constructys pour financer une formation IA BTP</a>. OFC Création d'Entreprise accompagne les entreprises dans les démarches administratives.</p>`,
       },
       {
         type: 'paragraph',
@@ -1163,7 +1166,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         content: [
           'L’OPCO Constructys accompagne le secteur de la construction, des travaux publics et le négoce de matériaux — vérifiez votre rattachement en cas d’activité mixte.',
           'Missions principales : financer la formation professionnelle, accompagner les entreprises sur les compétences et orienter vers les bons dispositifs selon l’effectif et la convention collective.',
-          'Les barèmes et plafonds évoluent : pour le catalogue et les entreprises éligibles, les règles de prise en charge (dont le plafond couramment cité de 24 € HT par heure et par stagiaire pour le coût pédagogique, dans la limite des montants en vigueur) doivent être confirmées au moment du dossier.',
+          'Les barèmes et plafonds évoluent : pour le catalogue et les entreprises éligibles, les règles de prise en charge doivent être confirmées au moment du dossier sur la page financement Constructys du site.',
         ],
       },
       {
@@ -1413,7 +1416,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Comment se former à l’automatisation des comptes rendus de chantier',
-        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié propose une formation IA pour les pros du BTP de 4 heures, certifiée Qualiopi, avec un module dédié aux comptes rendus : prompts personnalisés, exercices sur vos documents réels, modèles réutilisables et rappels sur la confidentialité. Le cas d'usage dédié est sur la page <a href="${LINKS.iaCompteRenduChantier}" class="text-[var(--accent)] font-medium underline">IA compte-rendu de chantier</a> ; pour le gain de temps côté conduite de travaux, voir aussi comment <a href="${LINKS.blogCommentIaGagne5hConducteursTravaux}" class="text-[var(--accent)] font-medium underline">l'IA fait gagner 5 h aux conducteurs de travaux</a>. Sessions en présentiel en Île-de-France ; formations intra (dans vos locaux) ou inter sur devis. Financement : vos droits à la formation et les dispositifs entreprise (dont Constructys) sont mobilisables selon les barèmes et plafonds en vigueur au moment du dossier — jusqu'à 24 € HT par heure et par stagiaire dans le cadre du plan de développement des compétences lorsque les conditions sont réunies.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié propose une formation IA pour les pros du BTP de 4 heures, certifiée Qualiopi, avec un module dédié aux comptes rendus : prompts personnalisés, exercices sur vos documents réels, modèles réutilisables et rappels sur la confidentialité. Le cas d'usage dédié est sur la page <a href="${LINKS.iaCompteRenduChantier}" class="text-[var(--accent)] font-medium underline">IA compte-rendu de chantier</a> ; pour le gain de temps côté conduite de travaux, voir aussi comment <a href="${LINKS.blogCommentIaGagne5hConducteursTravaux}" class="text-[var(--accent)] font-medium underline">l'IA fait gagner 5 h aux conducteurs de travaux</a>. Sessions en présentiel en Île-de-France ; formations intra (dans vos locaux) ou inter sur devis. Financement : vos droits à la formation et les dispositifs entreprise (dont Constructys) sont mobilisables selon les barèmes et plafonds en vigueur au moment du dossier. ${formatFinancementConstructysPlafondsRenvoiHtml()}</p>`,
       },
       {
         type: 'paragraph',
@@ -1804,7 +1807,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Peut-on s’appuyer sur ChatGPT gratuit ? — Possible pour des essais courts, avec limites : chargement de PDF, fenêtre de contexte, politique de confidentialité. Pour un usage professionnel régulier sur des DCE, une offre payante ou entreprise est en général plus adaptée.',
           'L’IA remplace-t-elle le chargé d’affaires ? — Non. Elle accélère la lecture et l’extraction ; le métier reste indispensable sur la faisabilité, le prix, la stratégie de réponse et la relation avec le maître d’ouvrage.',
           'Combien de temps pour analyser un CCTP avec l’IA ? — Avec la méthode en cinq étapes et des PDF exploitables, comptez souvent 20 à 50 minutes pour un CCTP d’environ 80 pages selon la complexité, plus votre temps de relecture.',
-          'La formation IA appliquée au bâtiment est-elle financement possible selon éligibilité (Constructys) ? — Les actions certifiées Qualiopi d’OFC Création d’Entreprise peuvent être financées dans le cadre du plan de développement des compétences selon les règles Constructys et votre situation (plafonds, dont le plafond couramment cité de 24 € HT par heure et par stagiaire pour le coût pédagogique — à confirmer au moment du dossier). Les très petites entreprises disposent aussi de règles spécifiques sur la prise en charge des frais de salaires (par exemple 15 € HT par heure et par stagiaire dans les cas prévus par la branche).',
+          'La formation IA appliquée au bâtiment est-elle financement possible selon éligibilité (Constructys) ? — Les actions certifiées Qualiopi d’OFC Création d’Entreprise peuvent être financées dans le cadre du plan de développement des compétences selon les règles Constructys et votre situation (plafonds à confirmer au moment du dossier sur la page financement du site). Les très petites entreprises disposent aussi de règles spécifiques sur la prise en charge des frais de salaires selon la branche.',
           'Comment monter un dossier Constructys ? — Le dossier se dépose sur eGestion ; un délai minimum de quinze jours avant le début de l’action est habituellement requis. Nous vous guidons sur le programme et les pièces — prenez rendez-vous pour un premier échange.',
         ],
       },

@@ -486,33 +486,11 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="financement" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">Financement Constructys 2026</h2>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[480px] border-collapse border border-slate-200 text-left text-sm">
-              <thead>
-                <tr className="bg-slate-100">
-                  <th className="border border-slate-200 p-3 font-semibold">Entreprise</th>
-                  <th className="border border-slate-200 p-3 font-semibold">Coût pédagogique</th>
-                  <th className="border border-slate-200 p-3 font-semibold">Salaires</th>
-                  <th className="border border-slate-200 p-3 font-semibold">Max intra/jour</th>
-                </tr>
-              </thead>
-              <tbody className="text-slate-700">
-                <tr>
-                  <td className="border border-slate-200 p-3">&lt; 11 salariés</td>
-                  <td className="border border-slate-200 p-3">24 € HT/h/stagiaire</td>
-                  <td className="border border-slate-200 p-3">15 € HT/h/stagiaire</td>
-                  <td className="border border-slate-200 p-3">840 € HT/groupe</td>
-                </tr>
-                <tr>
-                  <td className="border border-slate-200 p-3">11 à 50 salariés</td>
-                  <td className="border border-slate-200 p-3">24 € HT/h/stagiaire</td>
-                  <td className="border border-slate-200 p-3">10 € HT/h/stagiaire</td>
-                  <td className="border border-slate-200 p-3">840 € HT/groupe</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 className="font-display text-2xl font-bold text-slate-900">Financement Constructys</h2>
+          <p className="mt-4 text-slate-600 leading-relaxed">
+            Prise en charge possible selon éligibilité, effectif et barèmes Constructys en vigueur. Un reste à
+            charge peut s&apos;appliquer — le détail des plafonds et un exemple de calcul sont sur la page dédiée.
+          </p>
           <p className="mt-6 text-slate-600 leading-relaxed">
             <strong>Condition :</strong> demande déposée sur eGestion (services.constructys.fr) au minimum
             15 jours avant la formation. OFC accompagne chaque client dans la constitution du dossier.

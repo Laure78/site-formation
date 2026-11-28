@@ -165,16 +165,6 @@ export const CLIENT_LOGOS_MARQUEE: ClientLogoItem[] = [
     linkTitle: 'Site officiel CSFE — Chambre Syndicale Française de l’Étanchéité',
   },
   {
-    id: 'cnam',
-    name: 'le CNAM entreprises',
-    alt: ALT_LOGO_CNAM_ENTREPRISES,
-    src: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-    width: 220,
-    height: 72,
-    href: PARTNER_WEBSITES.cnamIdf,
-    linkTitle: 'Site officiel CNAM entreprises Île-de-France',
-  },
-  {
     id: 'arfab',
     name: 'ARFAB',
     alt: ALT_LOGO_ARFAB,

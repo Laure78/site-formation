@@ -119,7 +119,7 @@ const TEASER_BY_ID: readonly TeaserContent[] = [
 export type EtudesDeCasReferenceTeaser = {
   id: string;
   name: string;
-  logo: PartenaireReferenceLogo;
+  logo?: PartenaireReferenceLogo;
   relationshipLabel: PartenaireRelationshipLabel;
   hubDescription: string;
   relatedLink?: { href: string; label: string };

@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import {
-  ALT_LOGO_CNAM_ENTREPRISES,
   ALT_LOGO_CSFE,
   ALT_LOGO_FFB_GRAND_PARIS_IDF,
   ALT_LOGO_FFB_OFFICIEL,
@@ -38,15 +37,6 @@ const LOGOS = [
     height: 120,
     href: PARTNER_WEBSITES.csfe,
     linkTitle: 'Site officiel CSFE — Chambre Syndicale Française de l’Étanchéité',
-  },
-  {
-    id: 'cnam',
-    src: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-    alt: ALT_LOGO_CNAM_ENTREPRISES,
-    width: 220,
-    height: 72,
-    href: PARTNER_WEBSITES.cnamIdf,
-    linkTitle: 'Site officiel CNAM entreprises Île-de-France',
   },
   {
     id: 'moniteur-formations',

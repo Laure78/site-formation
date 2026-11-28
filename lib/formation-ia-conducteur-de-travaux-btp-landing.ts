@@ -184,7 +184,7 @@ export const CDT_BTP_FAQ = [
   },
   {
     q: 'La formation est-elle finançable Constructys ?',
-    a: `Financement OPCO possible selon éligibilité et dossier eGestion (OFC certifié Qualiopi). Plafonds 24 € HT/h/participant, max 840 € HT/jour/groupe intra — voir le <a href="${LINKS.financement}">guide financement Constructys</a>.`,
+    a: `Financement OPCO possible selon éligibilité et dossier eGestion (OFC certifié Qualiopi). Plafonds selon barèmes Constructys en vigueur — voir le <a href="${LINKS.financement}">guide financement Constructys</a>.`,
   },
   {
     q: 'Combien de temps pour être opérationnel après la session ?',

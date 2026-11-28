@@ -216,14 +216,6 @@ export const A_PROPOS_REFERENCES_LOGOS = [
     height: 120,
   },
   {
-    id: 'cnam',
-    name: 'CNAM Entreprise',
-    src: '/images/partenaires/logo-cnam-formation-continue-ia-btp.webp',
-    alt: 'Logo CNAM Entreprises',
-    width: 220,
-    height: 72,
-  },
-  {
     id: 'moniteur-formations',
     name: 'Le Moniteur Formations',
     src: LOGO_MONITEUR_FORMATIONS.src,

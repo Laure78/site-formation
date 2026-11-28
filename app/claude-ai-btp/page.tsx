@@ -181,7 +181,7 @@ const relatedQuestions = [
   },
   {
     q: 'Combien coûte une formation Claude AI BTP finançable ?',
-    a: 'Le coût dépend du nombre de stagiaires, du format (inter / intra) et du financement OPCO. Le plafond Constructys 2026 sert de repère public : 24 € HT/h/stagiaire dans le cadre du plan de développement des compétences, avec possibilité de prise en charge des salaires pour les TPE. Un devis personnalisé précise le reste à charge.',
+    a: `Le coût dépend du nombre de stagiaires, du format (inter / intra) et du financement OPCO. Prise en charge possible selon éligibilité, plafonds Constructys et accord du financeur — barèmes détaillés sur la page <a href="${LINKS.financement}">financement Constructys formation IA pour le BTP</a>. Un devis personnalisé précise le reste à charge.`,
   },
   {
     q: 'Claude AI peut-il remplacer mon logiciel de chiffrage ?',
