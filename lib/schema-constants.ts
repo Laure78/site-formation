@@ -49,7 +49,7 @@ export const SCHEMA_GOOGLE_BUSINESS_PROFILE_SHARE_URL =
 
 /** Iframe « intégrer une carte » — repli si API Places indisponible (fiche + accès avis Google Maps). */
 export const SCHEMA_GOOGLE_MAPS_EMBED_SRC =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4220!2d2.0158343!3d48.7759459!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e68551fca64273%3A0x5570e501e07a466e!2sFormation%20Intelligence%20Artificielle%20BTP%20I%20Laure%20Olivie!5e0!3m2!1sfr!2sfr!4v1732552800000!5m2!1sfr!2sfr' as const;
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.991625!2d2.3701351!3d48.8505861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8b2f8c0b5e6a1f3c!2s61%20Rue%20de%20Lyon%2C%2075012%20Paris!5e0!3m2!1sfr!2sfr!4v1732552800000!5m2!1sfr!2sfr' as const;
 
 /** Lien direct pour déposer un avis sur Google Business Profile. */
 export const SCHEMA_GOOGLE_REVIEW_SUBMIT_URL =

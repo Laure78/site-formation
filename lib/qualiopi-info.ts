@@ -56,7 +56,7 @@ export const QUALIOPI_FICHE_VERSION = QUALIOPI_FICHE_META.version;
 export const QUALIOPI_LEGAL = {
   raisonSociale: OFC_IDENTITE.raisonSociale,
   formeJuridique: OFC_IDENTITE.formeJuridique,
-  /** SIRET siège — `null` tant que non publié INSEE (ne pas réutiliser l’ancien établissement Guyancourt). */
+  /** SIRET siège — `null` tant que non publié INSEE. */
   siret: OFC_IDENTITE.siret,
   siren: OFC_IDENTITE.siren,
   rcsLibelle: OFC_IDENTITE.rcsLibelle,

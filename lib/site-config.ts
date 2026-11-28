@@ -41,7 +41,7 @@ export type SiteConfig = {
   readonly siren: string;
   /**
    * SIRET de l’établissement siège (14 chiffres), une fois publié par l’INSEE.
-   * `null` : ne pas afficher de SIRET (l’ancien 905 244 281 00010 = Guyancourt).
+   * `null` : ne pas afficher de SIRET.
    */
   readonly siretSiege: string | null;
   readonly rcsGreffe: string;
@@ -68,8 +68,8 @@ export const SITE = {
   marque: 'Laure Olivié',
   raisonSociale: "OFC Création d'Entreprise",
   siren: '905 244 281',
-  /** En attente publication INSEE post-transfert siège (Kbis 03/11/2026 — Paris). */
-  siretSiege: null as string | null,
+  /** Siège Paris 12e — Kbis / INSEE (transfert depuis ancien établissement IDF). */
+  siretSiege: '905 244 281 00028',
   rcsGreffe: 'Paris',
   rcsNumero: '905 244 281',
   nda: '11788515078',
@@ -282,7 +282,7 @@ export function siteSiretSiegeDigits(): string | null {
 }
 
 /**
- * taxID Schema.org — SIRET siège si connu, sinon SIREN (ne pas réutiliser l’ancien SIRET Guyancourt).
+ * taxID Schema.org — SIRET siège si connu, sinon SIREN.
  */
 export function siteTaxIdSchema(): string {
   return siteSiretSiegeDigits() ?? siteSirenDigits();

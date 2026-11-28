@@ -317,8 +317,8 @@ export function Footer() {
         <div className="border-t border-white/15 py-4">
           <div className="flex flex-col gap-3 text-xs text-white/70 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <p className="min-w-0 leading-relaxed">
-              © {year} {SITE.name} – {SITE.legalName} | SIREN : {siren} | {siteRcsLibelle()} | NDA :{' '}
-              {SITE.nda}
+              © {year} {SITE.name} – {SITE.legalName} | SIREN : {siren}
+              {SITE.siret ? ` | SIRET : ${SITE.siret}` : ''} | {siteRcsLibelle()} | NDA : {SITE.nda}
             </p>
             <p className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1">
               <Link

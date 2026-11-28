@@ -1,9 +1,10 @@
-import { SITE } from '@/lib/site-config';
+import { SITE, siteSiretSiegeFormatted, siteSirenDisplay } from '@/lib/site-config';
 import { SCHEMA_CONTACT, SCHEMA_GEO } from '@/lib/schema-constants';
 
 /** Pied de page planning anonymisé candidats (texte réglementaire fixe). */
 export function recruitmentPdfFooterLine(): string {
-  const siret = SCHEMA_CONTACT.siretFormatted ?? '905 244 281 00010';
+  const siretFormatted = siteSiretSiegeFormatted();
+  const identifiant = siretFormatted ? `SIRET ${siretFormatted}` : `SIREN ${siteSirenDisplay()}`;
   const addr = `${SCHEMA_GEO.streetAddress}, ${SCHEMA_GEO.postalCode} ${SCHEMA_GEO.addressLocality}`;
-  return `${SITE.raisonSociale} · SIRET ${siret} · NDA ${SCHEMA_CONTACT.nda} · ${addr} · ${SITE.contact.tel} · ${SITE.contact.email}`;
+  return `${SITE.raisonSociale} · ${identifiant} · NDA ${SCHEMA_CONTACT.nda} · ${addr} · ${SITE.contact.tel} · ${SITE.contact.email}`;
 }

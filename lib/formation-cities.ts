@@ -90,7 +90,7 @@ export const ILE_DE_FRANCE = {
     'Qualiopi · OPCO Constructys',
   ],
   zones: [
-    { num: '78', nom: 'Yvelines', contenu: `Guyancourt, Versailles, Saint-Quentin • Siège OFC à ${siteSiegeCourt()}` },
+    { num: '78', nom: 'Yvelines', contenu: `Versailles, Saint-Quentin-en-Yvelines, Poissy, Mantes • Siège OFC à ${siteSiegeCourt()}` },
     { num: '75', nom: 'Paris', contenu: 'Tous arrondissements • Sessions en présentiel' },
     { num: '92', nom: 'Hauts-de-Seine', contenu: 'Nanterre, Boulogne, Courbevoie, Levallois, Issy' },
     { num: '93', nom: 'Seine-Saint-Denis', contenu: 'Bobigny, Saint-Denis, Montreuil, Aubervilliers' },
@@ -100,7 +100,7 @@ export const ILE_DE_FRANCE = {
     { num: '95', nom: "Val-d'Oise", contenu: 'Argenteuil, Sarcelles, Cergy, Pontoise' },
   ],
   departements: ['Yvelines (78)', 'Paris (75)', 'Hauts-de-Seine (92)', 'Seine-Saint-Denis (93)', 'Val-de-Marne (94)', 'Seine-et-Marne (77)', 'Essonne (91)', "Val-d'Oise (95)"],
-  areaServed: ['Île-de-France', 'Guyancourt', 'Yvelines', 'Paris', 'Hauts-de-Seine', 'Seine-Saint-Denis', 'Val-de-Marne', 'Seine-et-Marne', 'Essonne', "Val-d'Oise"],
+  areaServed: ['Île-de-France', 'Yvelines', 'Paris', 'Hauts-de-Seine', 'Seine-Saint-Denis', 'Val-de-Marne', 'Seine-et-Marne', 'Essonne', "Val-d'Oise"],
 };
 
 export const MORANGIS = FORMATION_CITIES.morangis;
