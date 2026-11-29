@@ -19,6 +19,7 @@ import { blogArticlesLsrAoModules } from '@/lib/blog-lsr-ao-modules-articles';
 import { blogArticleFormationIaCctpAnalyseDceBtp } from '@/lib/blog-formation-ia-cctp-pillar';
 import { blogArticleIaDevisBatimentChiffrageAutomatise } from '@/lib/blog-ia-devis-batiment-chiffrage-automatise';
 import { blogArticleClaudeIaMaitriseOeuvre } from '@/lib/blog-claude-ia-maitrise-oeuvre-article';
+import { blogArticleFse2027FormationIaBtp } from '@/lib/blog-fse-2027-article';
 import {
   AO_DCE_CLUSTER_BLOG,
   clusterMaillageHtmlSection,
@@ -252,6 +253,7 @@ export function getBlogCTAMidInsertAfterIndex(
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  blogArticleFse2027FormationIaBtp,
   blogArticleClaudeIaMaitriseOeuvre,
   blogArticleIaDevisBatimentChiffrageAutomatise,
   blogArticleFormationIaCctpAnalyseDceBtp, ...blogArticlesClaudeBtp2026, ...blogArticlesLsrAoModules,
@@ -2160,7 +2162,15 @@ export function getArticleCategory(slug: string): BlogCategoryId {
   const s = slug.toLowerCase();
   if (s.includes('cours-gratuits-claude')) return 'chatgpt';
   if (s.includes('appels-d-offres') || s.includes('appels-offres') || s.includes('cctp') || s.includes('ccap') || s.includes('memoire-reclamation') || s.includes('reclamation-btp') || s.includes('memoire-technique') || s.includes('repondre-appel') || s.includes('analyse-dce')) return 'appels-offres';
-  if (s.includes('financement') || s.includes('financer-formation') || s.includes('formation-ia-btp-ce-qu-il') || s.includes('intra-btp-constructys') || s.includes('dossier-constructys')) return 'financement';
+  if (
+    s.includes('financement') ||
+    s.includes('financer-formation') ||
+    s.includes('formation-ia-btp-ce-qu-il') ||
+    s.includes('intra-btp-constructys') ||
+    s.includes('dossier-constructys') ||
+    s.includes('fse-2026')
+  )
+    return 'financement';
   if (s.includes('recrutement')) return 'rh';
   if (s.includes('conducteur-travaux-usages')) return 'metiers';
   if (s.includes('conducteurs-travaux') || s.includes('comment-ia-gagne-5h-conducteurs')) return 'metiers';

@@ -37,6 +37,8 @@ export const LINKS = {
   /** Article — subrogation Constructys, trésorerie & eGestion J-15 (2026) */
   blogSubrogationConstructysFinancementIaBtp:
     '/blog/subrogation-constructys-financement-formation-ia-btp-2026',
+  /** Article — FSE+ 2026-2027 et financement formation IA BTP (Constructys) */
+  blogFse2027FormationIaBtp: '/blog/fse-2026-2027-formation-ia-btp',
   /** Article — méthode IA pour gagner 5 h/semaine (conducteurs de travaux BTP) */
   blogCommentIaGagne5hConducteursTravaux: '/blog/comment-ia-gagne-5h-conducteurs-travaux',
   /** Article — comment choisir une formation IA à Paris (BTP, présentiel) */

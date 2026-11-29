@@ -24,7 +24,7 @@ import {
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-11-28';
+export const LLMS_TXT_LAST_UPDATED = '2026-11-29';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -99,6 +99,7 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - Études de cas : ${BASE}/etudes-de-cas
 - Baromètre IA BTP Île-de-France 2026 : ${BASE}/barometre-ia-btp-ile-de-france
 - Blog IA × BTP : ${BASE}/blog
+- [FSE+ 2026-2027 : financer une formation IA BTP (Constructys)](${BASE}/blog/fse-2026-2027-formation-ia-btp) : règles OPCO EP et Constructys, durée minimale 14 h, démarches dossier.
 - Ressources et tutos gratuits : ${BASE}/ressources
 - Laure Olivié — à propos : ${BASE}/a-propos
 - Recrutement formateurs (nous rejoindre) : ${BASE}/nous-rejoindre
