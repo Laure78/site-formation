@@ -123,6 +123,8 @@ function blogSlugs({ publishableOnly = false } = {}) {
     'lib/blog.ts',
     'lib/blog-claude-btp-2026-articles.ts',
     'lib/blog-lsr-ao-modules-articles.ts',
+    'lib/blog-fse-2027-article.ts',
+    'lib/blog-claude-ia-maitrise-oeuvre-article.ts',
   ]) {
     if (!existsSync(path.join(ROOT, rel))) continue;
     const txt = read(rel);
@@ -248,9 +250,9 @@ function rebuildSitemapPaths() {
     }
   }
 
-  // IA tasks
-  for (const p of ['/ia-devis-batiment', '/ia-analyse-dce-btp', '/ia-memoire-technique-btp', '/ia-compte-rendu-chantier']) {
-    add(p);
+  // IA tasks (aligné getSitemapIaTaskPaths / LINKS)
+  for (const k of ['iaDevis', 'iaAnalyseDce', 'iaMemoireTechnique', 'iaCompteRenduChantier']) {
+    if (links[k]) add(links[k]);
   }
 
   // Départements

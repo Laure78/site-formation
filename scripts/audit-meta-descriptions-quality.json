@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-11T14:28:13.625Z",
+  "generatedAt": "2026-11-29T21:11:13.401Z",
   "totals": {
-    "analyzed": 234,
-    "ok": 174,
-    "issues": 60,
-    "exactDuplicates": 66,
+    "analyzed": 241,
+    "ok": 176,
+    "issues": 65,
+    "exactDuplicates": 68,
     "similarPairs": 36
   },
   "exactDuplicates": [
@@ -13,7 +13,7 @@
         "/a-propos",
         "/a-propos"
       ],
-      "preview": "organisme de formation ia btp certifié qualiopi : 7 ans de btp, ex-dirigeante d'alia btp. devis, dce"
+      "preview": "organisme certifié qualiopi, laure olivié accompagne les pme du btp avec une équipe de formateurs en"
     },
     {
       "urls": [
@@ -45,6 +45,13 @@
     },
     {
       "urls": [
+        "/auth/portail",
+        "/auth/portail"
+      ],
+      "preview": "choisissez votre espace : client stagiaire, extranet formateur ou administration lms — laure olivié "
+    },
+    {
+      "urls": [
         "/avis-clients",
         "/avis-clients"
       ],
@@ -69,7 +76,7 @@
         "/claude-ai-btp",
         "/claude-ai-btp"
       ],
-      "preview": "guide claude ai pour le btp : chat, cowork, code et chrome. prompts chantier, dce et cr. formation i"
+      "preview": "guide claude ai pour le btp : chat, cowork, code et chrome. prompts chantier, dce et cr. formation p"
     },
     {
       "urls": [
@@ -91,6 +98,13 @@
         "/cours/[slug]"
       ],
       "preview": "cours formation ia pour le btp : module pratique présentiel idf, supports qualiopi ofc. constructys "
+    },
+    {
+      "urls": [
+        "/dates-et-lieux",
+        "/dates-et-lieux"
+      ],
+      "preview": "consultez les dates et lieux des formations ia pour les pme du btp en île-de-france. sessions en pré"
     },
     {
       "urls": [
@@ -132,7 +146,7 @@
         "/financement-constructys-formation-ia-btp",
         "/financement-constructys-formation-ia-btp"
       ],
-      "preview": "financer votre formation ia btp avec constructys : conditions, plafonds et démarches pas à pas. pris"
+      "preview": "formation ia pour les pme du btp : découvrez les barèmes constructys, les conditions de prise en cha"
     },
     {
       "urls": [
@@ -160,7 +174,7 @@
         "/formation-ia-assistante-travaux",
         "/formation-ia-assistante-travaux"
       ],
-      "preview": "formation ia assistante travaux : ppsps, cr, doe et dc4 plus rapides au bureau, sous validation méti"
+      "preview": "formation ia assistante travaux : ppsps, cr, doe et dc4 au bureau, sous validation métier. présentie"
     },
     {
       "urls": [
@@ -181,7 +195,7 @@
         "/formation-ia-conducteur-de-travaux",
         "/formation-ia-conducteur-de-travaux"
       ],
-      "preview": "formation ia conducteur de travaux : comptes rendus, ppsps, doe, analyse cctp et courriers chantier."
+      "preview": "formation ia conducteur de travaux en idf : cr, ppsps, doe et courriers chantier avec chatgpt et cla"
     },
     {
       "urls": [
@@ -230,7 +244,7 @@
         "/formations",
         "/formations"
       ],
-      "preview": "formations ia pour les professionnels du btp : devis, appels d’offres, conduite de travaux. programm"
+      "preview": "catalogue ia btp : devis, ao et chantier, présentiel idf. qualiopi. prise en charge opco/constructys"
     },
     {
       "urls": [
@@ -258,7 +272,7 @@
         "/informations-reglementaires",
         "/informations-reglementaires"
       ],
-      "preview": "informations réglementaires laure olivié (ofc création d'entreprise), organisme de formation : livre"
+      "preview": "infos réglementaires ofc : livret d'accueil, règlement intérieur, réclamations, accessibilité et qua"
     },
     {
       "urls": [
@@ -321,7 +335,7 @@
         "/nous-rejoindre",
         "/nous-rejoindre"
       ],
-      "preview": "formation ia pour le btp : recrutement 2027 de formateurs indépendants (2 ans d’expérience métier). "
+      "preview": "recrutement formateurs ia btp 2027 : indépendants avec 2 ans d’expérience métier. missions rémunérée"
     },
     {
       "urls": [
@@ -363,7 +377,7 @@
         "/politique-confidentialite",
         "/politique-confidentialite"
       ],
-      "preview": "politique de confidentialité laure olivié : responsable de traitement ofc création d'entreprise, rgp"
+      "preview": "politique de confidentialité laure olivié : ofc création d'entreprise, rgpd, droits d'accès et cooki"
     },
     {
       "urls": [
@@ -426,21 +440,21 @@
         "/ressources/guide-conducteur-de-travaux/merci",
         "/ressources/guide-conducteur-de-travaux/merci"
       ],
-      "preview": "téléchargez le guide pdf « créez votre 1er skill ia » pour conducteurs de travaux btp : prompts et m"
+      "preview": "téléchargez le guide pdf skill ia pour conducteurs de travaux btp : prompts claude et relecture méti"
     },
     {
       "urls": [
         "/ressources/guide-conducteur-de-travaux",
         "/ressources/guide-conducteur-de-travaux"
       ],
-      "preview": "formation ia pour le btp : guide pdf gratuit conducteur de travaux — dce, ppsps, cr, doe. six tutos "
+      "preview": "guide ia conducteur de travaux : 6 skills claude, tuto connecteurs, dce à doe. pdf édition 2, 62 pag"
     },
     {
       "urls": [
         "/ressources/guide-maitrise-oeuvre-ia",
         "/ressources/guide-maitrise-oeuvre-ia"
       ],
-      "preview": "guide gratuit maîtrise d'œuvre × ia : 12 missions classées ia/mixte/humain, checklist et méthode. fo"
+      "preview": "guide gratuit maîtrise d'œuvre × ia : 12 missions classées ia, mixte ou humain, checklist et méthode"
     },
     {
       "urls": [
@@ -461,7 +475,7 @@
         "/ressources",
         "/ressources"
       ],
-      "preview": "guides, tutoriels, prompts et modèles ia gratuits pour le btp : analyser un dce, mémoire technique, "
+      "preview": "guides, tutoriels et modèles ia gratuits pour le btp : dce, mémoire technique, devis et chantier. qu"
     },
     {
       "urls": [
@@ -715,10 +729,34 @@
       "ref": "ETUDES_DE_CAS_SEO"
     },
     {
-      "url": "/formation-chatgpt-btp",
-      "file": "app/formation-chatgpt-btp/page.tsx",
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
-      "ref": "FORMATION_CHATGPT_BTP_CONFIG"
+      "ref": "LAURE_OLIVIE_METADATA"
+    },
+    {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "LAURE_OLIVIE_METADATA"
+    },
+    {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "MARC_DELCOURT_METADATA"
+    },
+    {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "MANUEL_GOMEZ_METADATA"
+    },
+    {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "THOMAS_GARNIER_METADATA"
     },
     {
       "url": "/formation-chatgpt-btp",
@@ -727,16 +765,34 @@
       "ref": "FORMATION_CHATGPT_BTP_CONFIG"
     },
     {
-      "url": "/formation-ia-appels-offres-btp",
-      "file": "app/formation-ia-appels-offres-btp/page.tsx",
+      "url": "/formation-chatgpt-btp",
+      "file": "app/formation-chatgpt-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "FORMATION_IA_APPELS_OFFRES_BTP_CONFIG"
+      "ref": "FORMATION_CHATGPT_BTP_CONFIG"
     },
     {
-      "url": "/formation-ia-appels-offres-btp",
-      "file": "app/formation-ia-appels-offres-btp/page.tsx",
-      "status": "ref_unresolved",
-      "ref": "FORMATION_IA_APPELS_OFFRES_BTP_CONFIG"
+      "url": "/formation-ia-assistante-travaux",
+      "file": "app/formation-ia-assistante-travaux/page.tsx",
+      "description": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 au bureau, sous validation métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "length": 168,
+      "descriptionFinal": true,
+      "appendAuthorSuffix": false,
+      "problems": [
+        "longue (168)"
+      ],
+      "status": "issue"
+    },
+    {
+      "url": "/formation-ia-assistante-travaux",
+      "file": "app/formation-ia-assistante-travaux/page.tsx",
+      "description": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 au bureau, sous validation métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "length": 168,
+      "descriptionFinal": true,
+      "appendAuthorSuffix": false,
+      "problems": [
+        "longue (168)"
+      ],
+      "status": "issue"
     },
     {
       "url": "/formation-ia-chef-chantier-tp",
@@ -751,6 +807,30 @@
       "ref": "FORMATION_IA_CHEF_CHANTIER_TP_SEO"
     },
     {
+      "url": "/formation-ia-conducteur-de-travaux",
+      "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
+      "description": "Formation IA conducteur de travaux en IDF : CR, PPSPS, DOE et courriers chantier avec ChatGPT et Claude. Présentiel Qualiopi. Réservez votre visio découverte gratuite.",
+      "length": 167,
+      "descriptionFinal": true,
+      "appendAuthorSuffix": false,
+      "problems": [
+        "longue (167)"
+      ],
+      "status": "issue"
+    },
+    {
+      "url": "/formation-ia-conducteur-de-travaux",
+      "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
+      "description": "Formation IA conducteur de travaux en IDF : CR, PPSPS, DOE et courriers chantier avec ChatGPT et Claude. Présentiel Qualiopi. Réservez votre visio découverte gratuite.",
+      "length": 167,
+      "descriptionFinal": true,
+      "appendAuthorSuffix": false,
+      "problems": [
+        "longue (167)"
+      ],
+      "status": "issue"
+    },
+    {
       "url": "/formation-ia-construction",
       "file": "app/formation-ia-construction/page.tsx",
       "status": "ref_unresolved",
@@ -761,30 +841,6 @@
       "file": "app/formation-ia-construction/page.tsx",
       "status": "ref_unresolved",
       "ref": "FORMATION_IA_CONSTRUCTION_SEO"
-    },
-    {
-      "url": "/formations",
-      "file": "app/formations/page.tsx",
-      "description": "Formations IA pour les professionnels du BTP : devis, appels d’offres, conduite de travaux. Programmes en présentiel en Île-de-France. Réservez une visio découverte gratuite ou demandez un devis.",
-      "length": 195,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (195)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/formations",
-      "file": "app/formations/page.tsx",
-      "description": "Formations IA pour les professionnels du BTP : devis, appels d’offres, conduite de travaux. Programmes en présentiel en Île-de-France. Réservez une visio découverte gratuite ou demandez un devis.",
-      "length": 195,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (195)"
-      ],
-      "status": "issue"
     },
     {
       "url": "/formations/agents-ia-autonomes-btp",
@@ -843,6 +899,18 @@
     {
       "url": "/formations/assistants-ia-personnalises-btp",
       "file": "app/formations/assistants-ia-personnalises-btp/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "CATALOGUE_SEO"
+    },
+    {
+      "url": "/formations/automatiser-ses-taches-ia-btp",
+      "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "CATALOGUE_SEO"
+    },
+    {
+      "url": "/formations/automatiser-ses-taches-ia-btp",
+      "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
       "status": "ref_unresolved",
       "ref": "CATALOGUE_SEO"
     },
@@ -957,24 +1025,24 @@
     {
       "url": "/informations-reglementaires",
       "file": "app/informations-reglementaires/page.tsx",
-      "description": "Informations réglementaires Laure Olivié (OFC Création d'Entreprise), organisme de formation : livret d'accueil, règlement intérieur, réclamations, accessibilité, Qualiopi.",
-      "length": 172,
+      "description": "Infos réglementaires OFC : livret d'accueil, règlement intérieur, réclamations, accessibilité et Qualiopi. Organisme de formation Laure Olivié, certification actions de formation.",
+      "length": 179,
       "descriptionFinal": true,
       "appendAuthorSuffix": false,
       "problems": [
-        "longue (172)"
+        "longue (179)"
       ],
       "status": "issue"
     },
     {
       "url": "/informations-reglementaires",
       "file": "app/informations-reglementaires/page.tsx",
-      "description": "Informations réglementaires Laure Olivié (OFC Création d'Entreprise), organisme de formation : livret d'accueil, règlement intérieur, réclamations, accessibilité, Qualiopi.",
-      "length": 172,
+      "description": "Infos réglementaires OFC : livret d'accueil, règlement intérieur, réclamations, accessibilité et Qualiopi. Organisme de formation Laure Olivié, certification actions de formation.",
+      "length": 179,
       "descriptionFinal": true,
       "appendAuthorSuffix": false,
       "problems": [
-        "longue (172)"
+        "longue (179)"
       ],
       "status": "issue"
     },
@@ -999,30 +1067,6 @@
       "appendAuthorSuffix": false,
       "problems": [
         "courte (69)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/nous-rejoindre",
-      "file": "app/nous-rejoindre/page.tsx",
-      "description": "Formation IA pour le BTP : recrutement 2027 de formateurs indépendants (2 ans d’expérience métier). Missions rémunérées en présentiel en Île-de-France. Candidature en ligne.",
-      "length": 173,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (173)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/nous-rejoindre",
-      "file": "app/nous-rejoindre/page.tsx",
-      "description": "Formation IA pour le BTP : recrutement 2027 de formateurs indépendants (2 ans d’expérience métier). Missions rémunérées en présentiel en Île-de-France. Candidature en ligne.",
-      "length": 173,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (173)"
       ],
       "status": "issue"
     },

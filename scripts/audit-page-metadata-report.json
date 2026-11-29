@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-11T14:27:57.571Z",
+  "generatedAt": "2026-11-29T21:05:52.147Z",
   "rows": [
     {
       "url": "/a-propos",
       "file": "app/a-propos/page.tsx",
-      "title": "—",
-      "titleFinal": "—",
-      "titleLen": 0,
-      "segLen": 0,
+      "title": "Organisme de formation IA BTP certifié Qualiopi",
+      "titleFinal": "Organisme de formation IA BTP certifié | Laure Olivié",
+      "titleLen": 53,
+      "segLen": 47,
       "desc": "—",
       "descLen": 0,
       "problems": [
-        "title source non extrait",
-        "description source non extraite"
+        "description source non extraite",
+        "title segment trop long (47>45) → troncature"
       ],
       "helper": true,
       "finalFlag": true
@@ -895,6 +895,22 @@
       "skipFix": true
     },
     {
+      "url": "/auth/portail",
+      "file": "app/auth/portail/page.tsx",
+      "title": "Portail de connexion — plateforme OFC",
+      "titleFinal": "Portail de connexion — plateforme OFC | Laure Olivié",
+      "titleLen": 52,
+      "segLen": 37,
+      "desc": "Choisissez votre espace : client stagiaire, extranet formateur ou administration LMS — Laure Olivié (OFC Qualiopi).",
+      "descLen": 115,
+      "problems": [
+        "desc trop courte (115)",
+        "sans descriptionFinal — enrich peut modifier"
+      ],
+      "helper": true,
+      "finalFlag": false
+    },
+    {
       "url": "/auth/reset-password",
       "file": "app/auth/reset-password/page.tsx",
       "title": "(generateMetadata dynamique / absent)",
@@ -1001,6 +1017,37 @@
       "finalFlag": false
     },
     {
+      "url": "/blog/claude-ia-maitrise-oeuvre",
+      "file": "app/blog/claude-ia-maitrise-oeuvre/page.tsx",
+      "title": "Claude pour la maîtrise d'œuvre : 12 usages | Laure Olivié",
+      "titleFinal": "Claude pour la maîtrise d'œuvre : 12 usages | Laure Olivié",
+      "titleLen": 58,
+      "segLen": 43,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
+      "url": "/blog/fse-2026-2027-formation-ia-btp",
+      "file": "app/blog/fse-2026-2027-formation-ia-btp/page.tsx",
+      "title": "FSE+ 2026-2027 : financer une formation IA dans le BTP | Laure Olivié",
+      "titleFinal": "FSE+ 2026-2027 : financer une formation IA | Laure Olivié",
+      "titleLen": 57,
+      "segLen": 54,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "description source non extraite",
+        "title segment trop long (54>45) → troncature"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/blog/page/[page]",
       "file": "app/blog/page/[page]/page.tsx",
       "title": "—",
@@ -1072,8 +1119,8 @@
       "titleFinal": "Claude AI pour le BTP : Chat, Cowork, Code, | Laure Olivié",
       "titleLen": 58,
       "segLen": 50,
-      "desc": "Guide Claude AI pour le BTP : Chat, Cowork, Code et Chrome. Prompts chantier, DCE et CR. Formation IA pour le BTP, usages concrets, présentiel Île-de-France.",
-      "descLen": 157,
+      "desc": "Guide Claude AI pour le BTP : Chat, Cowork, Code et Chrome. Prompts chantier, DCE et CR. Formation présentiel IDF. Réservez une visio découverte gratuite.",
+      "descLen": 154,
       "problems": [
         "title segment trop long (50>45) → troncature"
       ],
@@ -1115,6 +1162,22 @@
     {
       "url": "/cours/[slug]",
       "file": "app/cours/[slug]/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
+      "url": "/dates-et-lieux",
+      "file": "app/dates-et-lieux/page.tsx",
       "title": "—",
       "titleFinal": "—",
       "titleLen": 0,
@@ -1190,8 +1253,32 @@
       "skipFix": true
     },
     {
+      "url": "/espace-formateurs/agenda",
+      "file": "app/espace-formateurs/(app)/agenda/page.tsx",
+      "title": "(generateMetadata dynamique / absent)",
+      "titleLen": 0,
+      "desc": "(dynamique / absent)",
+      "descLen": 0,
+      "problems": [
+        "metadata non-statique (generateMetadata ou absent)"
+      ],
+      "skipFix": true
+    },
+    {
       "url": "/espace-formateurs/charte",
       "file": "app/espace-formateurs/(app)/charte/page.tsx",
+      "title": "(generateMetadata dynamique / absent)",
+      "titleLen": 0,
+      "desc": "(dynamique / absent)",
+      "descLen": 0,
+      "problems": [
+        "metadata non-statique (generateMetadata ou absent)"
+      ],
+      "skipFix": true
+    },
+    {
+      "url": "/espace-formateurs/conformite",
+      "file": "app/espace-formateurs/(app)/conformite/page.tsx",
       "title": "(generateMetadata dynamique / absent)",
       "titleLen": 0,
       "desc": "(dynamique / absent)",
@@ -1414,6 +1501,22 @@
       "finalFlag": true
     },
     {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/formateurs",
       "file": "app/formateurs/page.tsx",
       "title": "Les formateurs qui vous accompagnent | Laure Olivié",
@@ -1523,22 +1626,6 @@
       "finalFlag": true
     },
     {
-      "url": "/formation-ia-appels-offres-btp",
-      "file": "app/formation-ia-appels-offres-btp/page.tsx",
-      "title": "—",
-      "titleFinal": "—",
-      "titleLen": 0,
-      "segLen": 0,
-      "desc": "—",
-      "descLen": 0,
-      "problems": [
-        "title source non extrait",
-        "description source non extraite"
-      ],
-      "helper": true,
-      "finalFlag": true
-    },
-    {
       "url": "/formation-ia-assistante-administrative-btp",
       "file": "app/formation-ia-assistante-administrative-btp/page.tsx",
       "title": "IA admin & gestion BTP — courriers",
@@ -1561,10 +1648,10 @@
       "titleFinal": "Formation IA assistante travaux BTP | Laure Olivié",
       "titleLen": 50,
       "segLen": 35,
-      "desc": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 plus rapides au bureau, sous validation métier. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.",
-      "descLen": 163,
+      "desc": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 au bureau, sous validation métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 168,
       "problems": [
-        "desc trop longue (163)"
+        "desc trop longue (168)"
       ],
       "helper": true,
       "finalFlag": true
@@ -1800,10 +1887,10 @@
       "titleFinal": "IA pour chargé d'affaires BTP IDF | Laure Olivié",
       "titleLen": 48,
       "segLen": 33,
-      "desc": "Formation ChatGPT et Claude AI pour chargés d'affaires BTP : pré-chiffrage devis, mémoire technique, analyse DCE, relances prospects, argumentaires prix. Organisme certifié Qualiopi. Financement possible selon éligibilité. Présentiel Île-de-France.",
-      "descLen": 248,
+      "desc": "Formation IA chargés d'affaires BTP : devis, mémoires, DCE et relances avec ChatGPT. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      "descLen": 182,
       "problems": [
-        "desc trop longue (248)",
+        "desc trop longue (182)",
         "canonical absent (pas via buildMetadata)",
         "twitter absent"
       ],
@@ -1871,22 +1958,26 @@
       "titleFinal": "Formation IA Clôturiste BTP Île-de-France | Laure Olivié",
       "titleLen": 56,
       "segLen": 41,
-      "desc": "Formation IA clôturiste BTP : devis clôtures, portails et grillages plus rapides, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.",
-      "descLen": 156,
-      "problems": [],
+      "desc": "Formation IA clôturiste BTP : devis clôtures, portails et grillages, sous relecture métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 169,
+      "problems": [
+        "desc trop longue (169)"
+      ],
       "helper": true,
       "finalFlag": true
     },
     {
       "url": "/formation-ia-conducteur-de-travaux",
       "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
-      "title": "Formation IA Conducteur de Travaux BTP | Laure Olivié",
-      "titleFinal": "Formation IA Conducteur de Travaux BTP | Laure Olivié",
-      "titleLen": 53,
-      "segLen": 38,
-      "desc": "Formation IA conducteur de travaux : comptes rendus, PPSPS, DOE, analyse CCTP et courriers chantier. Présentiel Île-de-France, organisme certifié Qualiopi.",
-      "descLen": 155,
-      "problems": [],
+      "title": "${FORMATION_IA_CONDUCTEUR_B1_TITLE} | Laure Olivié",
+      "titleFinal": "${FORMATION_IA_CONDUCTEUR_B1_TITLE} | Laure Olivié",
+      "titleLen": 50,
+      "segLen": 35,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "description source non extraite"
+      ],
       "helper": true,
       "finalFlag": true
     },
@@ -2056,9 +2147,10 @@
       "titleFinal": "IA ferrailleur BTP : plans et devis | Laure Olivié",
       "titleLen": 50,
       "segLen": 35,
-      "desc": "Formation IA ferrailleur BTP : structurer plans, devis et bons de commande acier, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.",
-      "descLen": 156,
+      "desc": "Formation IA ferrailleur BTP : plans, devis et bons de commande acier, sous relecture métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 171,
       "problems": [
+        "desc trop longue (171)",
         "canonical absent (pas via buildMetadata)",
         "twitter absent"
       ],
@@ -2290,9 +2382,11 @@
       "titleFinal": "Formation IA Paysagiste BTP Île-de-France | Laure Olivié",
       "titleLen": 56,
       "segLen": 41,
-      "desc": "Formation IA paysagiste BTP : devis, briefs clients et plans d’aménagement avec ChatGPT. Présentiel Île-de-France, Qualiopi, financement OPCO selon éligibilité.",
-      "descLen": 160,
-      "problems": [],
+      "desc": "Formation IA paysagiste BTP : devis, briefs et plans d’aménagement avec ChatGPT. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      "descLen": 178,
+      "problems": [
+        "desc trop longue (178)"
+      ],
       "helper": true,
       "finalFlag": false
     },
@@ -2319,9 +2413,11 @@
       "titleFinal": "Formation IA Pisciniste BTP Île-de-France | Laure Olivié",
       "titleLen": 56,
       "segLen": 41,
-      "desc": "Formation IA pisciniste BTP : devis, fiches techniques et relances clients avec l’IA. Présentiel Île-de-France, Qualiopi, financement OPCO selon éligibilité.",
-      "descLen": 157,
-      "problems": [],
+      "desc": "Formation IA pisciniste BTP : devis, fiches techniques et relances avec l’IA. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      "descLen": 175,
+      "problems": [
+        "desc trop longue (175)"
+      ],
       "helper": true,
       "finalFlag": false
     },
@@ -2413,9 +2509,10 @@
       "titleFinal": "IA vitrier : devis vitrage et relevés | Laure Olivié",
       "titleLen": 52,
       "segLen": 37,
-      "desc": "Formation IA vitrier BTP : devis vitrage, relevés et réponses clients plus clairs, sous contrôle métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.",
-      "descLen": 156,
+      "desc": "Formation IA vitrier BTP : devis vitrage, relevés et réponses clients, sous contrôle métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 170,
       "problems": [
+        "desc trop longue (170)",
         "canonical absent (pas via buildMetadata)",
         "twitter absent"
       ],
@@ -2515,6 +2612,22 @@
       "finalFlag": false
     },
     {
+      "url": "/formations/automatiser-ses-taches-ia-btp",
+      "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/formations/developpement-web-ia-sans-coder",
       "file": "app/formations/developpement-web-ia-sans-coder/page.tsx",
       "title": "—",
@@ -2549,13 +2662,14 @@
     {
       "url": "/formations/ia-assistance-maitrise-ouvrage",
       "file": "app/formations/ia-assistance-maitrise-ouvrage/page.tsx",
-      "title": "Formation IA Assistant Maîtrise d\\",
-      "titleFinal": "Formation IA Assistant Maîtrise d\\ | Laure Olivié",
-      "titleLen": 49,
-      "segLen": 34,
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
       "desc": "—",
       "descLen": 0,
       "problems": [
+        "title source non extrait",
         "description source non extraite"
       ],
       "helper": true,
@@ -2649,13 +2763,14 @@
     {
       "url": "/formations/ia-maitrise-oeuvre",
       "file": "app/formations/ia-maitrise-oeuvre/page.tsx",
-      "title": "Formation IA Maître d'œuvre Île-de-France | Laure Olivié",
-      "titleFinal": "Formation IA Maître d'œuvre Île-de-France | Laure Olivié",
-      "titleLen": 56,
-      "segLen": 41,
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
       "desc": "—",
       "descLen": 0,
       "problems": [
+        "title source non extrait",
         "description source non extraite"
       ],
       "helper": true,
@@ -2769,9 +2884,11 @@
       "titleFinal": "IA et analyse de DCE dans le BTP | Laure Olivié",
       "titleLen": 47,
       "segLen": 32,
-      "desc": "Analyse DCE (CCTP, CCAP, RC) avec l'IA : méthode, vigilance et confidentialité. Formation IA pour le BTP en présentiel IDF, Qualiopi, OPCO selon éligibilité.",
-      "descLen": 157,
-      "problems": [],
+      "desc": "Analyse DCE (CCTP, CCAP, RC) avec l'IA : méthode et points de vigilance. Formation IA BTP en présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 170,
+      "problems": [
+        "desc trop longue (170)"
+      ],
       "helper": true,
       "finalFlag": true
     },
@@ -2817,19 +2934,6 @@
       "finalFlag": true
     },
     {
-      "url": "/ia-memoire-technique-btp",
-      "file": "app/ia-memoire-technique-btp/page.tsx",
-      "title": "Mémoire technique BTP avec l'IA",
-      "titleFinal": "Mémoire technique BTP avec l'IA | Laure Olivié",
-      "titleLen": 46,
-      "segLen": 31,
-      "desc": "Rédigez un mémoire technique BTP gagnant avec l'IA : plan, méthodologie, moyens et références structurés. Vous validez le contenu. Présentiel IDF. RDV gratuit.",
-      "descLen": 159,
-      "problems": [],
-      "helper": true,
-      "finalFlag": true
-    },
-    {
       "url": "/indicateurs-de-resultats",
       "file": "app/indicateurs-de-resultats/page.tsx",
       "title": "(generateMetadata dynamique / absent)",
@@ -2864,10 +2968,10 @@
       "titleFinal": "Informations réglementaires | Laure Olivié",
       "titleLen": 42,
       "segLen": 27,
-      "desc": "Informations réglementaires Laure Olivié (OFC Création d'Entreprise), organisme de formation : livret d'accueil, règlement intérieur, réclamations, accessibilité, Qualiopi.",
-      "descLen": 172,
+      "desc": "Infos réglementaires OFC : livret d'accueil, règlement intérieur, réclamations, accessibilité et Qualiopi. Organisme de formation Laure Olivié, certification actions de formation.",
+      "descLen": 179,
       "problems": [
-        "desc trop longue (172)"
+        "desc trop longue (179)"
       ],
       "helper": true,
       "finalFlag": true
@@ -3085,11 +3189,9 @@
       "titleFinal": "Recrutement formateurs IA BTP 2027 | Laure Olivié",
       "titleLen": 49,
       "segLen": 34,
-      "desc": "Formation IA pour le BTP : recrutement 2027 de formateurs indépendants (2 ans d’expérience métier). Missions rémunérées en présentiel en Île-de-France. Candidature en ligne.",
-      "descLen": 173,
-      "problems": [
-        "desc trop longue (173)"
-      ],
+      "desc": "Recrutement formateurs IA BTP 2027 : indépendants avec 2 ans d’expérience métier. Missions rémunérées en présentiel IDF. Postulez en ligne sur Laure Olivié.",
+      "descLen": 156,
+      "problems": [],
       "helper": true,
       "finalFlag": true
     },
@@ -3157,11 +3259,9 @@
       "titleFinal": "Formations IA pour le BTP | Laure Olivié",
       "titleLen": 40,
       "segLen": 25,
-      "desc": "Formation IA BTP en Île-de-France : parcours métiers et sessions catalogue 4 h ou 14 h (2 jours) pour devis, DCE et chantiers. Présentiel, Qualiopi, OPCO selon éligibilité. Visio offerte.",
-      "descLen": 187,
-      "problems": [
-        "desc trop longue (187)"
-      ],
+      "desc": "Formation IA BTP IDF : devis, DCE, chantier 4 h/14 h. Présentiel Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio gratuite.",
+      "descLen": 155,
+      "problems": [],
       "helper": true,
       "finalFlag": true
     },
@@ -3204,10 +3304,10 @@
       "titleFinal": "Politique de confidentialité | Laure Olivié",
       "titleLen": 43,
       "segLen": 28,
-      "desc": "Politique de confidentialité Laure Olivié : responsable de traitement OFC Création d'Entreprise, RGPD, droits d'accès. Stagiaires et prospects formations IA BTP.",
-      "descLen": 161,
+      "desc": "Politique de confidentialité Laure Olivié : OFC Création d'Entreprise, RGPD, droits d'accès et cookies. Stagiaires et prospects formations IA BTP en Île-de-France.",
+      "descLen": 163,
       "problems": [
-        "desc trop longue (161)"
+        "desc trop longue (163)"
       ],
       "helper": true,
       "finalFlag": false
@@ -3409,6 +3509,25 @@
       "finalFlag": true
     },
     {
+      "url": "/ressources/guide-chatgpt-btp",
+      "file": "app/ressources/guide-chatgpt-btp/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite",
+        "canonical absent (pas via buildMetadata)",
+        "openGraph absent",
+        "twitter absent"
+      ],
+      "helper": false,
+      "finalFlag": false
+    },
+    {
       "url": "/ressources/guide-chef-de-chantier-ofc",
       "file": "app/ressources/guide-chef-de-chantier-ofc/page.tsx",
       "title": "Guide chef de chantier : 6 skills Claude",
@@ -3422,14 +3541,33 @@
       "finalFlag": true
     },
     {
+      "url": "/ressources/guide-claude-btp",
+      "file": "app/ressources/guide-claude-btp/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite",
+        "canonical absent (pas via buildMetadata)",
+        "openGraph absent",
+        "twitter absent"
+      ],
+      "helper": false,
+      "finalFlag": false
+    },
+    {
       "url": "/ressources/guide-claude-btp-ofc",
       "file": "app/ressources/guide-claude-btp-ofc/page.tsx",
       "title": "Guide Claude BTP : Projets, Skills, MCP",
       "titleFinal": "Guide Claude BTP : Projets, Skills, MCP | Laure Olivié",
       "titleLen": 54,
       "segLen": 39,
-      "desc": "Guide PDF Claude BTP : Projets, Skills, MCP, Cowork pour l’admin chantier. Formation IA appliquée au bâtiment, présentiel Île-de-France, Qualiopi — gratuit.",
-      "descLen": 156,
+      "desc": "Guide PDF Claude BTP : Projets, Skills, MCP et Cowork pour l’admin chantier. PDF gratuit Qualiopi. Formation IA BTP en présentiel IDF — réservez une visio.",
+      "descLen": 155,
       "problems": [],
       "helper": true,
       "finalFlag": true
@@ -3441,8 +3579,8 @@
       "titleFinal": "Merci — votre guide Skill IA est prêt | Laure Olivié",
       "titleLen": 52,
       "segLen": 37,
-      "desc": "Téléchargez le guide PDF « Créez votre 1er Skill IA » pour conducteurs de travaux BTP : prompts et méthode Claude, avec relecture métier avant usage chantier.",
-      "descLen": 158,
+      "desc": "Téléchargez le guide PDF Skill IA pour conducteurs de travaux BTP : prompts Claude et relecture métier avant usage chantier. Gratuit OFC Laure Olivié.",
+      "descLen": 150,
       "problems": [],
       "helper": true,
       "finalFlag": false
@@ -3450,13 +3588,15 @@
     {
       "url": "/ressources/guide-conducteur-de-travaux",
       "file": "app/ressources/guide-conducteur-de-travaux/page.tsx",
-      "title": "Guide conducteur travaux — PDF Claude",
-      "titleFinal": "Guide conducteur travaux — PDF Claude | Laure Olivié",
-      "titleLen": 52,
-      "segLen": 37,
-      "desc": "Formation IA pour le BTP : guide PDF gratuit conducteur de travaux — DCE, PPSPS, CR, DOE. Six tutos Claude, prompts inclus. Téléchargement immédiat PDF.",
+      "title": "Guide IA conducteur de travaux : 7 tutos Claude",
+      "titleFinal": "Guide IA conducteur de travaux : 7 tutos | Laure Olivié",
+      "titleLen": 55,
+      "segLen": 47,
+      "desc": "Guide IA conducteur de travaux : 6 skills Claude, tuto connecteurs, DCE à DOE. PDF édition 2, 62 pages — gratuit, sans inscription. Méthode terrain BTP.",
       "descLen": 152,
-      "problems": [],
+      "problems": [
+        "title segment trop long (47>45) → troncature"
+      ],
       "helper": true,
       "finalFlag": true
     },
@@ -3508,8 +3648,8 @@
       "titleFinal": "Guide RH BTP : 18 cas d’usage IA | Laure Olivié",
       "titleLen": 47,
       "segLen": 32,
-      "desc": "Guide RH BTP : 18 cas d’usage IA (recrutement, onboarding, droit social). Formation IA pour les pros du BTP, présentiel Île-de-France, Qualiopi — PDF gratuit.",
-      "descLen": 158,
+      "desc": "Guide RH BTP : 18 cas d’usage IA (recrutement, onboarding, droit social). PDF gratuit OFC Qualiopi. Formation IA BTP en présentiel IDF — réservez une visio.",
+      "descLen": 156,
       "problems": [],
       "helper": true,
       "finalFlag": true
@@ -3547,10 +3687,10 @@
       "titleFinal": "Ressources IA BTP : guides et tutos | Laure Olivié",
       "titleLen": 50,
       "segLen": 35,
-      "desc": "Guides, tutoriels, prompts et modèles IA gratuits pour le BTP : analyser un DCE, mémoire technique, devis, chantier et DOE. Ressources OFC Qualiopi Île-de-France.",
-      "descLen": 162,
+      "desc": "Guides, tutoriels et modèles IA gratuits pour le BTP : DCE, mémoire technique, devis et chantier. Ressources OFC Qualiopi. Téléchargez ou réservez une visio découverte.",
+      "descLen": 168,
       "problems": [
-        "desc trop longue (162)"
+        "desc trop longue (168)"
       ],
       "helper": true,
       "finalFlag": true
@@ -3631,32 +3771,17 @@
   ],
   "withIssues": [
     {
-      "url": "/",
-      "file": "app/page.tsx",
-      "title": "Formations IA pour le BTP",
-      "titleFinal": "Formations IA pour le BTP | Laure Olivié",
-      "titleLen": 40,
-      "segLen": 25,
-      "desc": "Formation IA BTP en Île-de-France : parcours métiers et sessions catalogue 4 h ou 14 h (2 jours) pour devis, DCE et chantiers. Présentiel, Qualiopi, OPCO selon éligibilité. Visio offerte.",
-      "descLen": 187,
-      "problems": [
-        "desc trop longue (187)"
-      ],
-      "helper": true,
-      "finalFlag": true
-    },
-    {
       "url": "/a-propos",
       "file": "app/a-propos/page.tsx",
-      "title": "—",
-      "titleFinal": "—",
-      "titleLen": 0,
-      "segLen": 0,
+      "title": "Organisme de formation IA BTP certifié Qualiopi",
+      "titleFinal": "Organisme de formation IA BTP certifié | Laure Olivié",
+      "titleLen": 53,
+      "segLen": 47,
       "desc": "—",
       "descLen": 0,
       "problems": [
-        "title source non extrait",
-        "description source non extraite"
+        "description source non extraite",
+        "title segment trop long (47>45) → troncature"
       ],
       "helper": true,
       "finalFlag": true
@@ -4526,6 +4651,22 @@
       "skipFix": true
     },
     {
+      "url": "/auth/portail",
+      "file": "app/auth/portail/page.tsx",
+      "title": "Portail de connexion — plateforme OFC",
+      "titleFinal": "Portail de connexion — plateforme OFC | Laure Olivié",
+      "titleLen": 52,
+      "segLen": 37,
+      "desc": "Choisissez votre espace : client stagiaire, extranet formateur ou administration LMS — Laure Olivié (OFC Qualiopi).",
+      "descLen": 115,
+      "problems": [
+        "desc trop courte (115)",
+        "sans descriptionFinal — enrich peut modifier"
+      ],
+      "helper": true,
+      "finalFlag": false
+    },
+    {
       "url": "/auth/reset-password",
       "file": "app/auth/reset-password/page.tsx",
       "title": "(generateMetadata dynamique / absent)",
@@ -4650,6 +4791,37 @@
       "finalFlag": false
     },
     {
+      "url": "/blog/claude-ia-maitrise-oeuvre",
+      "file": "app/blog/claude-ia-maitrise-oeuvre/page.tsx",
+      "title": "Claude pour la maîtrise d'œuvre : 12 usages | Laure Olivié",
+      "titleFinal": "Claude pour la maîtrise d'œuvre : 12 usages | Laure Olivié",
+      "titleLen": 58,
+      "segLen": 43,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
+      "url": "/blog/fse-2026-2027-formation-ia-btp",
+      "file": "app/blog/fse-2026-2027-formation-ia-btp/page.tsx",
+      "title": "FSE+ 2026-2027 : financer une formation IA dans le BTP | Laure Olivié",
+      "titleFinal": "FSE+ 2026-2027 : financer une formation IA | Laure Olivié",
+      "titleLen": 57,
+      "segLen": 54,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "description source non extraite",
+        "title segment trop long (54>45) → troncature"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/blog/page/[page]",
       "file": "app/blog/page/[page]/page.tsx",
       "title": "—",
@@ -4690,8 +4862,8 @@
       "titleFinal": "Claude AI pour le BTP : Chat, Cowork, Code, | Laure Olivié",
       "titleLen": 58,
       "segLen": 50,
-      "desc": "Guide Claude AI pour le BTP : Chat, Cowork, Code et Chrome. Prompts chantier, DCE et CR. Formation IA pour le BTP, usages concrets, présentiel Île-de-France.",
-      "descLen": 157,
+      "desc": "Guide Claude AI pour le BTP : Chat, Cowork, Code et Chrome. Prompts chantier, DCE et CR. Formation présentiel IDF. Réservez une visio découverte gratuite.",
+      "descLen": 154,
       "problems": [
         "title segment trop long (50>45) → troncature"
       ],
@@ -4733,6 +4905,22 @@
     {
       "url": "/cours/[slug]",
       "file": "app/cours/[slug]/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
+      "url": "/dates-et-lieux",
+      "file": "app/dates-et-lieux/page.tsx",
       "title": "—",
       "titleFinal": "—",
       "titleLen": 0,
@@ -4807,8 +4995,32 @@
       "skipFix": true
     },
     {
+      "url": "/espace-formateurs/agenda",
+      "file": "app/espace-formateurs/(app)/agenda/page.tsx",
+      "title": "(generateMetadata dynamique / absent)",
+      "titleLen": 0,
+      "desc": "(dynamique / absent)",
+      "descLen": 0,
+      "problems": [
+        "metadata non-statique (generateMetadata ou absent)"
+      ],
+      "skipFix": true
+    },
+    {
       "url": "/espace-formateurs/charte",
       "file": "app/espace-formateurs/(app)/charte/page.tsx",
+      "title": "(generateMetadata dynamique / absent)",
+      "titleLen": 0,
+      "desc": "(dynamique / absent)",
+      "descLen": 0,
+      "problems": [
+        "metadata non-statique (generateMetadata ou absent)"
+      ],
+      "skipFix": true
+    },
+    {
+      "url": "/espace-formateurs/conformite",
+      "file": "app/espace-formateurs/(app)/conformite/page.tsx",
       "title": "(generateMetadata dynamique / absent)",
       "titleLen": 0,
       "desc": "(dynamique / absent)",
@@ -5008,6 +5220,22 @@
       "finalFlag": true
     },
     {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/formation-chatgpt-btp",
       "file": "app/formation-chatgpt-btp/page.tsx",
       "title": "—",
@@ -5102,22 +5330,6 @@
       "finalFlag": true
     },
     {
-      "url": "/formation-ia-appels-offres-btp",
-      "file": "app/formation-ia-appels-offres-btp/page.tsx",
-      "title": "—",
-      "titleFinal": "—",
-      "titleLen": 0,
-      "segLen": 0,
-      "desc": "—",
-      "descLen": 0,
-      "problems": [
-        "title source non extrait",
-        "description source non extraite"
-      ],
-      "helper": true,
-      "finalFlag": true
-    },
-    {
       "url": "/formation-ia-assistante-administrative-btp",
       "file": "app/formation-ia-assistante-administrative-btp/page.tsx",
       "title": "IA admin & gestion BTP — courriers",
@@ -5140,10 +5352,10 @@
       "titleFinal": "Formation IA assistante travaux BTP | Laure Olivié",
       "titleLen": 50,
       "segLen": 35,
-      "desc": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 plus rapides au bureau, sous validation métier. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.",
-      "descLen": 163,
+      "desc": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 au bureau, sous validation métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 168,
       "problems": [
-        "desc trop longue (163)"
+        "desc trop longue (168)"
       ],
       "helper": true,
       "finalFlag": true
@@ -5353,10 +5565,10 @@
       "titleFinal": "IA pour chargé d'affaires BTP IDF | Laure Olivié",
       "titleLen": 48,
       "segLen": 33,
-      "desc": "Formation ChatGPT et Claude AI pour chargés d'affaires BTP : pré-chiffrage devis, mémoire technique, analyse DCE, relances prospects, argumentaires prix. Organisme certifié Qualiopi. Financement possible selon éligibilité. Présentiel Île-de-France.",
-      "descLen": 248,
+      "desc": "Formation IA chargés d'affaires BTP : devis, mémoires, DCE et relances avec ChatGPT. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      "descLen": 182,
       "problems": [
-        "desc trop longue (248)",
+        "desc trop longue (182)",
         "canonical absent (pas via buildMetadata)",
         "twitter absent"
       ],
@@ -5412,6 +5624,36 @@
       "descLen": 0,
       "problems": [
         "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
+      "url": "/formation-ia-cloturiste-btp",
+      "file": "app/formation-ia-cloturiste-btp/page.tsx",
+      "title": "Formation IA Clôturiste BTP Île-de-France",
+      "titleFinal": "Formation IA Clôturiste BTP Île-de-France | Laure Olivié",
+      "titleLen": 56,
+      "segLen": 41,
+      "desc": "Formation IA clôturiste BTP : devis clôtures, portails et grillages, sous relecture métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 169,
+      "problems": [
+        "desc trop longue (169)"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
+      "url": "/formation-ia-conducteur-de-travaux",
+      "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
+      "title": "${FORMATION_IA_CONDUCTEUR_B1_TITLE} | Laure Olivié",
+      "titleFinal": "${FORMATION_IA_CONDUCTEUR_B1_TITLE} | Laure Olivié",
+      "titleLen": 50,
+      "segLen": 35,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
         "description source non extraite"
       ],
       "helper": true,
@@ -5557,9 +5799,10 @@
       "titleFinal": "IA ferrailleur BTP : plans et devis | Laure Olivié",
       "titleLen": 50,
       "segLen": 35,
-      "desc": "Formation IA ferrailleur BTP : structurer plans, devis et bons de commande acier, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.",
-      "descLen": 156,
+      "desc": "Formation IA ferrailleur BTP : plans, devis et bons de commande acier, sous relecture métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 171,
       "problems": [
+        "desc trop longue (171)",
         "canonical absent (pas via buildMetadata)",
         "twitter absent"
       ],
@@ -5746,6 +5989,21 @@
       "finalFlag": true
     },
     {
+      "url": "/formation-ia-paysagiste-btp",
+      "file": "app/formation-ia-paysagiste-btp/page.tsx",
+      "title": "Formation IA Paysagiste BTP Île-de-France",
+      "titleFinal": "Formation IA Paysagiste BTP Île-de-France | Laure Olivié",
+      "titleLen": 56,
+      "segLen": 41,
+      "desc": "Formation IA paysagiste BTP : devis, briefs et plans d’aménagement avec ChatGPT. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      "descLen": 178,
+      "problems": [
+        "desc trop longue (178)"
+      ],
+      "helper": true,
+      "finalFlag": false
+    },
+    {
       "url": "/formation-ia-peintre-btp",
       "file": "app/formation-ia-peintre-btp/page.tsx",
       "title": "Formation IA peintre BTP en Île-de-France",
@@ -5760,6 +6018,21 @@
       ],
       "helper": false,
       "finalFlag": true
+    },
+    {
+      "url": "/formation-ia-pisciniste-btp",
+      "file": "app/formation-ia-pisciniste-btp/page.tsx",
+      "title": "Formation IA Pisciniste BTP Île-de-France",
+      "titleFinal": "Formation IA Pisciniste BTP Île-de-France | Laure Olivié",
+      "titleLen": 56,
+      "segLen": 41,
+      "desc": "Formation IA pisciniste BTP : devis, fiches techniques et relances avec l’IA. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      "descLen": 175,
+      "problems": [
+        "desc trop longue (175)"
+      ],
+      "helper": true,
+      "finalFlag": false
     },
     {
       "url": "/formation-ia-plaquiste-btp",
@@ -5836,9 +6109,10 @@
       "titleFinal": "IA vitrier : devis vitrage et relevés | Laure Olivié",
       "titleLen": 52,
       "segLen": 37,
-      "desc": "Formation IA vitrier BTP : devis vitrage, relevés et réponses clients plus clairs, sous contrôle métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.",
-      "descLen": 156,
+      "desc": "Formation IA vitrier BTP : devis vitrage, relevés et réponses clients, sous contrôle métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 170,
       "problems": [
+        "desc trop longue (170)",
         "canonical absent (pas via buildMetadata)",
         "twitter absent"
       ],
@@ -5954,6 +6228,22 @@
       "finalFlag": false
     },
     {
+      "url": "/formations/automatiser-ses-taches-ia-btp",
+      "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/formations/developpement-web-ia-sans-coder",
       "file": "app/formations/developpement-web-ia-sans-coder/page.tsx",
       "title": "—",
@@ -5988,13 +6278,14 @@
     {
       "url": "/formations/ia-assistance-maitrise-ouvrage",
       "file": "app/formations/ia-assistance-maitrise-ouvrage/page.tsx",
-      "title": "Formation IA Assistant Maîtrise d\\",
-      "titleFinal": "Formation IA Assistant Maîtrise d\\ | Laure Olivié",
-      "titleLen": 49,
-      "segLen": 34,
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
       "desc": "—",
       "descLen": 0,
       "problems": [
+        "title source non extrait",
         "description source non extraite"
       ],
       "helper": true,
@@ -6075,13 +6366,14 @@
     {
       "url": "/formations/ia-maitrise-oeuvre",
       "file": "app/formations/ia-maitrise-oeuvre/page.tsx",
-      "title": "Formation IA Maître d'œuvre Île-de-France | Laure Olivié",
-      "titleFinal": "Formation IA Maître d'œuvre Île-de-France | Laure Olivié",
-      "titleLen": 56,
-      "segLen": 41,
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
       "desc": "—",
       "descLen": 0,
       "problems": [
+        "title source non extrait",
         "description source non extraite"
       ],
       "helper": true,
@@ -6160,6 +6452,21 @@
       "skipFix": true
     },
     {
+      "url": "/ia-analyse-dce-btp",
+      "file": "app/ia-analyse-dce-btp/page.tsx",
+      "title": "IA et analyse de DCE dans le BTP",
+      "titleFinal": "IA et analyse de DCE dans le BTP | Laure Olivié",
+      "titleLen": 47,
+      "segLen": 32,
+      "desc": "Analyse DCE (CCTP, CCAP, RC) avec l'IA : méthode et points de vigilance. Formation IA BTP en présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
+      "descLen": 170,
+      "problems": [
+        "desc trop longue (170)"
+      ],
+      "helper": true,
+      "finalFlag": true
+    },
+    {
       "url": "/ia-conducteur-travaux",
       "file": "app/ia-conducteur-travaux/page.tsx",
       "title": "(generateMetadata dynamique / absent)",
@@ -6222,10 +6529,10 @@
       "titleFinal": "Informations réglementaires | Laure Olivié",
       "titleLen": 42,
       "segLen": 27,
-      "desc": "Informations réglementaires Laure Olivié (OFC Création d'Entreprise), organisme de formation : livret d'accueil, règlement intérieur, réclamations, accessibilité, Qualiopi.",
-      "descLen": 172,
+      "desc": "Infos réglementaires OFC : livret d'accueil, règlement intérieur, réclamations, accessibilité et Qualiopi. Organisme de formation Laure Olivié, certification actions de formation.",
+      "descLen": 179,
       "problems": [
-        "desc trop longue (172)"
+        "desc trop longue (179)"
       ],
       "helper": true,
       "finalFlag": true
@@ -6354,21 +6661,6 @@
       "skipFix": true
     },
     {
-      "url": "/nous-rejoindre",
-      "file": "app/nous-rejoindre/page.tsx",
-      "title": "Recrutement formateurs IA BTP 2027 | Laure Olivié",
-      "titleFinal": "Recrutement formateurs IA BTP 2027 | Laure Olivié",
-      "titleLen": 49,
-      "segLen": 34,
-      "desc": "Formation IA pour le BTP : recrutement 2027 de formateurs indépendants (2 ans d’expérience métier). Missions rémunérées en présentiel en Île-de-France. Candidature en ligne.",
-      "descLen": 173,
-      "problems": [
-        "desc trop longue (173)"
-      ],
-      "helper": true,
-      "finalFlag": true
-    },
-    {
       "url": "/nous-rejoindre/[slug]",
       "file": "app/nous-rejoindre/[slug]/page.tsx",
       "title": "Offre d’emploi",
@@ -6469,10 +6761,10 @@
       "titleFinal": "Politique de confidentialité | Laure Olivié",
       "titleLen": 43,
       "segLen": 28,
-      "desc": "Politique de confidentialité Laure Olivié : responsable de traitement OFC Création d'Entreprise, RGPD, droits d'accès. Stagiaires et prospects formations IA BTP.",
-      "descLen": 161,
+      "desc": "Politique de confidentialité Laure Olivié : OFC Création d'Entreprise, RGPD, droits d'accès et cookies. Stagiaires et prospects formations IA BTP en Île-de-France.",
+      "descLen": 163,
       "problems": [
-        "desc trop longue (161)"
+        "desc trop longue (163)"
       ],
       "helper": true,
       "finalFlag": false
@@ -6512,10 +6804,10 @@
       "titleFinal": "Ressources IA BTP : guides et tutos | Laure Olivié",
       "titleLen": 50,
       "segLen": 35,
-      "desc": "Guides, tutoriels, prompts et modèles IA gratuits pour le BTP : analyser un DCE, mémoire technique, devis, chantier et DOE. Ressources OFC Qualiopi Île-de-France.",
-      "descLen": 162,
+      "desc": "Guides, tutoriels et modèles IA gratuits pour le BTP : DCE, mémoire technique, devis et chantier. Ressources OFC Qualiopi. Téléchargez ou réservez une visio découverte.",
+      "descLen": 168,
       "problems": [
-        "desc trop longue (162)"
+        "desc trop longue (168)"
       ],
       "helper": true,
       "finalFlag": true
@@ -6583,6 +6875,59 @@
       ],
       "helper": false,
       "finalFlag": false
+    },
+    {
+      "url": "/ressources/guide-chatgpt-btp",
+      "file": "app/ressources/guide-chatgpt-btp/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite",
+        "canonical absent (pas via buildMetadata)",
+        "openGraph absent",
+        "twitter absent"
+      ],
+      "helper": false,
+      "finalFlag": false
+    },
+    {
+      "url": "/ressources/guide-claude-btp",
+      "file": "app/ressources/guide-claude-btp/page.tsx",
+      "title": "—",
+      "titleFinal": "—",
+      "titleLen": 0,
+      "segLen": 0,
+      "desc": "—",
+      "descLen": 0,
+      "problems": [
+        "title source non extrait",
+        "description source non extraite",
+        "canonical absent (pas via buildMetadata)",
+        "openGraph absent",
+        "twitter absent"
+      ],
+      "helper": false,
+      "finalFlag": false
+    },
+    {
+      "url": "/ressources/guide-conducteur-de-travaux",
+      "file": "app/ressources/guide-conducteur-de-travaux/page.tsx",
+      "title": "Guide IA conducteur de travaux : 7 tutos Claude",
+      "titleFinal": "Guide IA conducteur de travaux : 7 tutos | Laure Olivié",
+      "titleLen": 55,
+      "segLen": 47,
+      "desc": "Guide IA conducteur de travaux : 6 skills Claude, tuto connecteurs, DCE à DOE. PDF édition 2, 62 pages — gratuit, sans inscription. Méthode terrain BTP.",
+      "descLen": 152,
+      "problems": [
+        "title segment trop long (47>45) → troncature"
+      ],
+      "helper": true,
+      "finalFlag": true
     },
     {
       "url": "/ressources/guide-repondre-ao-btp-ofc-2026",
