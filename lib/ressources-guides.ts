@@ -1,6 +1,4 @@
 import { LINKS } from '@/lib/internal-links';
-import { GUIDES } from '@/lib/site-config';
-import { siteGuideOgAlt } from '@/lib/schema/guide';
 import { RESSOURCES_MINIATURES, type RessourceMiniature } from '@/lib/ressources-miniatures';
 
 /** Fonction métier dans l’organigramme type d’une entreprise BTP. */
@@ -300,12 +298,7 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     fileKind: 'pdf',
     downloadLabel: 'Télécharger le PDF',
     primaryActionLabel: 'Lire le guide',
-    thumbnail: {
-      src: GUIDES.claude.ogImageWebp,
-      alt: siteGuideOgAlt(GUIDES.claude),
-      width: 1200,
-      height: 630,
-    },
+    thumbnail: RESSOURCES_MINIATURES.guideClaudeBtpConducteur,
   },
   {
     href: LINKS.guideChatgptBtpConducteur,
@@ -323,12 +316,7 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     fileKind: 'pdf',
     downloadLabel: 'Télécharger le PDF',
     primaryActionLabel: 'Lire le guide',
-    thumbnail: {
-      src: GUIDES.chatgpt.ogImageWebp,
-      alt: siteGuideOgAlt(GUIDES.chatgpt),
-      width: 1200,
-      height: 630,
-    },
+    thumbnail: RESSOURCES_MINIATURES.guideChatgptBtpConducteur,
   },
   {
     href: LINKS.guideChefDeChantierOfc,

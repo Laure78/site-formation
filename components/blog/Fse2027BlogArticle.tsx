@@ -36,10 +36,10 @@ import {
 import { blogArticleFse2027FormationIaBtp } from '@/lib/blog-fse-2027-article';
 
 const BTN_PRIMARY =
-  'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[10px] border-2 border-[#2563EB] bg-[#2563EB] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+  'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[10px] border-2 border-[#2563EB] bg-[#2563EB] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
 const BTN_OUTLINE =
-  'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[10px] border-2 border-[#2563EB] bg-white px-5 py-3 text-[15px] font-semibold text-[#2563EB] transition-colors hover:bg-[#EEF4FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+  'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[10px] border-2 border-[#2563EB] bg-white px-5 py-3 text-base font-semibold text-[#2563EB] transition-colors hover:bg-[#EEF4FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
 const SECTION_SCROLL = 'scroll-mt-24';
 
@@ -76,9 +76,9 @@ export function Fse2027BlogArticle() {
   const rdvCta = buildPrendreRdvHref('blog-fse-2027-formation-associee');
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 pb-16 pt-0">
+    <div className="mx-auto w-full max-w-[1320px] px-3 pb-16 pt-0 sm:px-4 md:px-5">
       {/* Fil d'Ariane */}
-      <nav aria-label="Fil d'Ariane" className="py-5 text-[12.5px] text-[#64748B]">
+      <nav aria-label="Fil d'Ariane" className="py-5 text-sm text-[#64748B]">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
             <Link href={LINKS.home} className={OFC_LINK}>
@@ -114,10 +114,10 @@ export function Fse2027BlogArticle() {
           <span className="inline-block rounded-[7px] bg-[#EEF4FF] px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[#0B1B3F]">
             Financement · BTP
           </span>
-          <h1 className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-[42px]">
+          <h1 className="mt-4 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-[46px]">
             FSE+ 2026-2027 : comment financer une formation IA quand on est une entreprise du BTP
           </h1>
-          <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-[#334155]">
+          <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-[#334155] sm:text-xl">
             OPCO EP vient de valider son FSE+ 2026-2027, avec une prise en charge pouvant aller jusqu&apos;à
             100 % des coûts pédagogiques sous 50 salariés. Mais dans le bâtiment et les travaux publics, ce
             n&apos;est pas OPCO EP qui finance vos formations : c&apos;est Constructys.
@@ -132,7 +132,7 @@ export function Fse2027BlogArticle() {
               <ArrowRight className="h-[18px] w-[18px]" aria-hidden />
             </Link>
           </div>
-          <p className="mt-4 text-[13px] text-[#64748B]">
+          <p className="mt-4 text-[15px] text-[#64748B]">
             Par Laure OLIVIÉ · Mis à jour le 29 novembre 2026 · Lecture 7 min
           </p>
         </div>
@@ -142,11 +142,11 @@ export function Fse2027BlogArticle() {
           aria-hidden
         >
           <div className="pointer-events-none absolute -bottom-20 -right-[60px] h-80 w-80 rounded-full bg-white/25" />
-          <div className="absolute left-4 top-4 flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-[#0F172A] shadow-lg">
+          <div className="absolute left-4 top-4 flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0F172A] shadow-lg">
             <CheckCircle2 className="h-[18px] w-[18px] text-[#2563EB]" aria-hidden />
             Transition numérique
           </div>
-          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-[#0F172A] shadow-lg">
+          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0F172A] shadow-lg">
             <Shield className="h-[18px] w-[18px] text-[#2563EB]" aria-hidden />
             Organisme certifié Qualiopi
           </div>
@@ -155,8 +155,8 @@ export function Fse2027BlogArticle() {
               QUI FINANCE ?
             </span>
             <p className="mt-3 text-[21px] font-extrabold leading-tight text-[#0F172A]">Votre formation IA</p>
-            <p className="text-[12.5px] italic text-[#64748B]">L&apos;OPCO dépend de votre convention collective</p>
-            <dl className="mt-3 text-[13px]">
+            <p className="text-sm italic text-[#64748B]">L&apos;OPCO dépend de votre convention collective</p>
+            <dl className="mt-3 text-[15px]">
               {[
                 ['Bâtiment, TP, second œuvre', 'Constructys'],
                 ['Entreprises de proximité', 'OPCO EP'],
@@ -209,8 +209,8 @@ export function Fse2027BlogArticle() {
               <stat.icon className="h-[22px] w-[22px] stroke-[#2563EB]" aria-hidden />
             </IconCircle>
             <div>
-              <strong className="block text-[23px] font-bold leading-tight text-[#0F172A]">{stat.title}</strong>
-              <span className="text-[13px] leading-snug text-[#334155]">{stat.sub}</span>
+              <strong className="block text-2xl font-bold leading-tight text-[#0F172A] sm:text-[26px]">{stat.title}</strong>
+              <span className="text-[15px] leading-snug text-[#334155]">{stat.sub}</span>
             </div>
           </div>
         ))}
@@ -219,10 +219,10 @@ export function Fse2027BlogArticle() {
       {/* En bref + sommaire */}
       <div className="-mt-4 mb-14 grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
         <div className="rounded-[18px] border border-[#DCE6FB] bg-white p-6">
-          <h2 className="text-[17px] font-bold text-[#0F172A]">En bref</h2>
+          <h2 className="text-lg font-bold text-[#0F172A]">En bref</h2>
           <ul className="mt-2 space-y-1">
             {(blogArticleFse2027FormationIaBtp.enBref as string[]).map((line) => (
-              <li key={line} className="flex gap-2.5 text-[14.5px] leading-relaxed text-[#334155]">
+              <li key={line} className="flex gap-2.5 text-base leading-relaxed text-[#334155]">
                 <span className="font-bold text-[#2563EB]" aria-hidden>
                   →
                 </span>
@@ -235,12 +235,12 @@ export function Fse2027BlogArticle() {
           aria-label="Sommaire"
           className="rounded-[18px] border border-[#DCE6FB] bg-white p-6"
         >
-          <h2 className="text-[17px] font-bold text-[#0F172A]">Sommaire</h2>
+          <h2 className="text-lg font-bold text-[#0F172A]">Sommaire</h2>
           {TOC_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="block border-t border-[#E2E8F0] py-2 text-[14px] text-[#0F172A] hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+              className="block border-t border-[#E2E8F0] py-2 text-base text-[#0F172A] hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             >
               {item.label}
             </Link>
@@ -250,10 +250,10 @@ export function Fse2027BlogArticle() {
 
       {/* OPCO EP */}
       <section id="opco-ep" className={`mb-14 ${SECTION_SCROLL}`}>
-        <h2 className="text-center text-[30px] font-extrabold tracking-tight text-[#0F172A]">
+        <h2 className="text-center text-[32px] md:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
           Ce qu&apos;OPCO EP vient d&apos;annoncer
         </h2>
-        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-[#334155]">
+        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-base text-[#334155] md:text-lg">
           Le FSE+ est le principal outil de l&apos;Union européenne pour financer les compétences des salariés.
           Voici les conditions d&apos;OPCO EP, l&apos;OPCO des entreprises de proximité.
         </p>
@@ -262,9 +262,9 @@ export function Fse2027BlogArticle() {
             <span className="inline-block rounded-[7px] bg-[#EEF4FF] px-3 py-1 text-[11.5px] font-bold uppercase text-[#0B1B3F]">
               TPE · PME
             </span>
-            <h3 className="mt-2 text-[20px] font-extrabold text-[#0F172A]">Moins de 50 salariés</h3>
+            <h3 className="mt-2 text-[22px] font-extrabold text-[#0F172A]">Moins de 50 salariés</h3>
             <p className="text-[40px] font-extrabold leading-none text-[#2563EB]">jusqu&apos;à 100 %</p>
-            <p className="mt-1 text-[13.5px] text-[#334155]">
+            <p className="mt-1 text-base text-[#334155]">
               des coûts pédagogiques : 50 % FSE+ et 50 % OPCO EP
             </p>
             <ul className="mt-3 divide-y divide-[#E2E8F0]">
@@ -273,7 +273,7 @@ export function Fse2027BlogArticle() {
                 { text: 'Forfait rémunération : 12 € HT / heure / stagiaire, selon les cas', Icon: Euro },
                 { text: 'Durée minimale : 14 heures', Icon: Clock },
               ].map(({ text, Icon }) => (
-                <li key={text} className="flex gap-2.5 py-2.5 text-[14px]">
+                <li key={text} className="flex gap-2.5 py-2.5 text-base">
                   <Icon className="mt-0.5 h-[22px] w-[22px] shrink-0 text-[#2563EB]" aria-hidden />
                   <span>{text}</span>
                 </li>
@@ -284,16 +284,16 @@ export function Fse2027BlogArticle() {
             <span className="inline-block rounded-[7px] bg-[#EEF4FF] px-3 py-1 text-[11.5px] font-bold uppercase text-[#0B1B3F]">
               PME · ETI
             </span>
-            <h3 className="mt-2 text-[20px] font-extrabold text-[#0F172A]">50 salariés et plus</h3>
+            <h3 className="mt-2 text-[22px] font-extrabold text-[#0F172A]">50 salariés et plus</h3>
             <p className="text-[40px] font-extrabold leading-none text-[#2563EB]">jusqu&apos;à 50 %</p>
-            <p className="mt-1 text-[13.5px] text-[#334155]">des coûts pédagogiques par le FSE+</p>
+            <p className="mt-1 text-base text-[#334155]">des coûts pédagogiques par le FSE+</p>
             <ul className="mt-3 divide-y divide-[#E2E8F0]">
               {[
                 'Plafond : 25 € HT / heure / stagiaire, 1 250 € / jour',
                 'Forfait rémunération : 12 € HT / heure / stagiaire, selon les cas',
                 'Durée minimale : 14 heures',
               ].map((text) => (
-                <li key={text} className="flex gap-2.5 py-2.5 text-[14px]">
+                <li key={text} className="flex gap-2.5 py-2.5 text-base">
                   <Gauge className="mt-0.5 h-[22px] w-[22px] shrink-0 text-[#2563EB]" aria-hidden />
                   <span>{text.split(/(\d[\d €/h,.]+)/).map((part, i) =>
                     /^\d/.test(part) ? (
@@ -309,7 +309,7 @@ export function Fse2027BlogArticle() {
             </ul>
           </div>
         </div>
-        <p className="mt-4 text-center text-[13.5px] text-[#64748B]">
+        <p className="mt-4 text-center text-base text-[#64748B]">
           La transition numérique fait partie des 8 thématiques retenues : c&apos;est le cadre d&apos;une formation
           IA. Sous réserve d&apos;éligibilité du dossier et de disponibilité des fonds.
         </p>
@@ -321,8 +321,8 @@ export function Fse2027BlogArticle() {
               </span>
               <div>
                 <h3 className="text-[15px] font-bold leading-snug text-[#0F172A]">{step.title}</h3>
-                <p className="text-[13px] font-bold text-[#2563EB]">{step.date}</p>
-                <p className="mt-1 text-[13px] leading-snug text-[#334155]">{step.text}</p>
+                <p className="text-[15px] font-bold text-[#2563EB]">{step.date}</p>
+                <p className="mt-1 text-[15px] leading-snug text-[#334155]">{step.text}</p>
               </div>
             </div>
           ))}
@@ -350,15 +350,15 @@ export function Fse2027BlogArticle() {
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {FSE_2027_BTP_GRID.map((cell) => (
-                <div key={cell.title} className="rounded-[14px] border border-white/10 bg-white/5 p-4 text-[13.5px] leading-relaxed">
-                  <h4 className="mb-1 text-[14.5px] font-semibold text-white">{cell.title}</h4>
+                <div key={cell.title} className="rounded-[14px] border border-white/10 bg-white/5 p-4 text-base leading-relaxed">
+                  <h4 className="mb-1 text-base font-semibold text-white">{cell.title}</h4>
                   <p>{cell.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
-        <div className="mt-4 flex gap-3 rounded-[14px] border border-[#FCD9A8] bg-[#FFF8EE] p-4 text-[14px] text-[#7A4A12]">
+        <div className="mt-4 flex gap-3 rounded-[14px] border border-[#FCD9A8] bg-[#FFF8EE] p-4 text-base text-[#7A4A12]">
           <XCircle className="mt-0.5 h-[22px] w-[22px] shrink-0 stroke-[#C2741B]" aria-hidden />
           <p>
             <strong className="text-[#5B3409]">À vérifier :</strong> à la date de cet article, Constructys
@@ -372,8 +372,8 @@ export function Fse2027BlogArticle() {
               <Layers className="h-[22px] w-[22px]" aria-hidden />
             </CardIconSoft>
             <div>
-              <h3 className="text-[15.5px] font-bold text-[#0F172A]">Hors FSE+ : le plan de développement</h3>
-              <p className="mt-0.5 text-[13px] leading-snug text-[#334155]">
+              <h3 className="text-lg font-bold text-[#0F172A]">Hors FSE+ : le plan de développement</h3>
+              <p className="mt-0.5 text-[15px] leading-snug text-[#334155]">
                 Bâtiment, coûts pédagogiques : 24 € HT/h/stagiaire sous 11 salariés, 19 € HT/h pour les 11 à 49
                 salariés depuis le 1er juin 2026. Travaux publics : 32 € HT/h (critères 2026).
               </p>
@@ -384,8 +384,8 @@ export function Fse2027BlogArticle() {
               <FileText className="h-[22px] w-[22px]" aria-hidden />
             </CardIconSoft>
             <div>
-              <h3 className="text-[15.5px] font-bold text-[#0F172A]">Bureau d&apos;études, MOE, géomètre ?</h3>
-              <p className="mt-0.5 text-[13px] leading-snug text-[#334155]">
+              <h3 className="text-lg font-bold text-[#0F172A]">Bureau d&apos;études, MOE, géomètre ?</h3>
+              <p className="mt-0.5 text-[15px] leading-snug text-[#334155]">
                 Votre OPCO dépend de votre convention collective : Constructys, Atlas ou OPCO EP selon les cas.
                 Vérifiez sur votre bulletin de paie ou auprès de votre expert-comptable.
               </p>
@@ -396,10 +396,10 @@ export function Fse2027BlogArticle() {
 
       {/* Règles */}
       <section id="regles" className={`mb-14 ${SECTION_SCROLL}`}>
-        <h2 className="text-center text-[30px] font-extrabold tracking-tight text-[#0F172A]">
+        <h2 className="text-center text-[32px] md:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
           Les règles FSE+ à connaître avant de vous lancer
         </h2>
-        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-[#334155]">
+        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-base text-[#334155] md:text-lg">
           Quel que soit l&apos;OPCO, le FSE+ obéit à des règles communes.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -411,8 +411,8 @@ export function Fse2027BlogArticle() {
                   <Icon className="h-[22px] w-[22px]" aria-hidden />
                 </CardIconSoft>
                 <div>
-                  <h3 className="text-[15.5px] font-bold text-[#0F172A]">{card.title}</h3>
-                  <p className="mt-0.5 text-[13px] leading-snug text-[#334155]">{card.text}</p>
+                  <h3 className="text-lg font-bold text-[#0F172A]">{card.title}</h3>
+                  <p className="mt-0.5 text-[15px] leading-snug text-[#334155]">{card.text}</p>
                 </div>
               </article>
             );
@@ -427,10 +427,10 @@ export function Fse2027BlogArticle() {
             <span className="inline-block rounded-[7px] bg-[#EEF4FF] px-3 py-1 text-[11.5px] font-bold uppercase text-[#0B1B3F]">
               Le bon format
             </span>
-            <h2 className="mt-2 text-left text-[27px] font-extrabold text-[#0F172A]">
+            <h2 className="mt-2 text-left text-[30px] font-extrabold text-[#0F172A]">
               Quelle formation IA monter pour être éligible ?
             </h2>
-            <p className="mt-2 text-[16px] leading-relaxed text-[#334155]">
+            <p className="mt-2 text-lg leading-relaxed text-[#334155]">
               Avec un formateur (pas d&apos;e-learning ni d&apos;asynchrone) et suffisamment longue : une
               sensibilisation de 2 heures ne passera pas. C&apos;est le format de notre parcours{' '}
               <strong className="text-[#0F172A]">Approfondi (14 h)</strong>, en Île-de-France, en intra dans vos
@@ -442,7 +442,7 @@ export function Fse2027BlogArticle() {
                 "Jour 2 – L'IA sur vos dossiers : devis et chiffrage, lecture d'un DCE, mémoire technique, communication et réseaux sociaux",
                 'Chaque participant repart avec ses propres prompts, construits sur ses documents de chantier',
               ].map((line) => (
-                <li key={line} className="flex gap-3 text-[14.5px] text-[#0F172A]">
+                <li key={line} className="flex gap-3 text-base text-[#0F172A]">
                   <span
                     className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#2563EB] text-[12px] font-bold text-white"
                     aria-hidden
@@ -453,7 +453,7 @@ export function Fse2027BlogArticle() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[14px] leading-relaxed text-[#334155]">
+            <p className="mt-4 text-base leading-relaxed text-[#334155]">
               Vous débutez ? Les parcours Débutant (4 h) et Avancé (7 h) restent finançables dans le cadre du plan de
               développement des compétences Constructys, hors FSE+, selon éligibilité. Avec les plafonds horaires (24
               ou 19 € HT/h dans le Bâtiment), un reste à charge est possible : faites-le chiffrer par votre conseiller.
@@ -467,12 +467,12 @@ export function Fse2027BlogArticle() {
               ['Modalité', 'Intra ou inter'],
               ['Tarif par participant', '620 € HT'],
             ].map(([k, v]) => (
-              <div key={k} className="flex justify-between border-t border-[#E2E8F0] py-2 text-[13.5px]">
+              <div key={k} className="flex justify-between border-t border-[#E2E8F0] py-2 text-base">
                 <span>{k}</span>
                 <strong className="text-[#0F172A]">{v}</strong>
               </div>
             ))}
-            <div className="mt-2 rounded-[10px] bg-[#EEF4FF] p-3 text-[13px]">
+            <div className="mt-2 rounded-[10px] bg-[#EEF4FF] p-3 text-[15px]">
               Prise en charge
               <strong className="mt-0.5 block text-[18px] text-[#2563EB]">OPCO/Constructys selon éligibilité</strong>
             </div>
@@ -483,10 +483,10 @@ export function Fse2027BlogArticle() {
 
       {/* Plan d'action */}
       <section className="mb-14">
-        <h2 className="text-center text-[30px] font-extrabold tracking-tight text-[#0F172A]">
+        <h2 className="text-center text-[32px] md:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
           Votre plan d&apos;action en 5 étapes
         </h2>
-        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-[#334155]">
+        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-base text-[#334155] md:text-lg">
           De l&apos;identification de votre OPCO au dépôt du dossier.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -494,11 +494,11 @@ export function Fse2027BlogArticle() {
             const icons = [Layers, Phone, Clock, FileText, CheckCircle2] as const;
             const Icon = icons[i] ?? Layers;
             return (
-              <div key={step.title} className="flex gap-2.5 rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-[13.5px]">
+              <div key={step.title} className="flex gap-2.5 rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-base">
                 <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#2563EB]" aria-hidden />
                 <div>
                   <strong className="block text-[#0F172A]">{step.title}</strong>
-                  <span className="mt-0.5 block text-[12.5px] font-normal text-[#334155]">{step.sub}</span>
+                  <span className="mt-0.5 block text-sm font-normal text-[#334155]">{step.sub}</span>
                 </div>
               </div>
             );
@@ -508,10 +508,10 @@ export function Fse2027BlogArticle() {
 
       {/* Liens officiels */}
       <section className="mb-14">
-        <h2 className="text-center text-[30px] font-extrabold tracking-tight text-[#0F172A]">
+        <h2 className="text-center text-[32px] md:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
           Liens officiels utiles
         </h2>
-        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-[#334155]">
+        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-base text-[#334155] md:text-lg">
           Les pages et documents à garder sous la main pour votre dossier.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -520,12 +520,12 @@ export function Fse2027BlogArticle() {
             { title: 'OPCO EP et FSE+', links: FSE_2027_OPCO_EP_LINKS },
           ].map((col) => (
             <div key={col.title} className="rounded-[18px] border border-[#E2E8F0] bg-white p-5 sm:p-6">
-              <h3 className="text-[17px] font-bold text-[#0F172A]">{col.title}</h3>
+              <h3 className="text-lg font-bold text-[#0F172A]">{col.title}</h3>
               {col.links.map((link) => (
                 <ExternalLinkAnchor
                   key={link.label}
                   href={link.href}
-                  className="flex min-h-11 items-center gap-2.5 border-t border-[#E2E8F0] py-2 text-[14px] text-[#0F172A] hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                  className="flex min-h-11 items-center gap-2.5 border-t border-[#E2E8F0] py-2 text-base text-[#0F172A] hover:text-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
                 >
                   <ArrowRight className="h-[18px] w-[18px] shrink-0 text-[#2563EB]" aria-hidden />
                   {link.label}
@@ -538,10 +538,10 @@ export function Fse2027BlogArticle() {
 
       {/* FAQ */}
       <section id="faq" className={`mb-14 ${SECTION_SCROLL}`}>
-        <h2 className="text-center text-[30px] font-extrabold tracking-tight text-[#0F172A]">
+        <h2 className="text-center text-[32px] md:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
           Questions fréquentes
         </h2>
-        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-[#334155]">
+        <p className="mx-auto mt-1.5 max-w-[720px] text-center text-base text-[#334155] md:text-lg">
           Les réponses aux questions qu&apos;on me pose le plus en formation.
         </p>
         <div className="mx-auto mt-6 max-w-[860px]">
@@ -551,13 +551,13 @@ export function Fse2027BlogArticle() {
               open={i === 0}
               className="mb-3 rounded-[14px] border border-[#E2E8F0] bg-white px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
             >
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[15.5px] font-semibold text-[#0F172A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold text-[#0F172A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]">
                 {item.question}
                 <span className="text-[22px] leading-none text-[#2563EB]" aria-hidden>
                   +
                 </span>
               </summary>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[#334155]">{item.answer}</p>
+              <p className="mt-2 text-base leading-relaxed text-[#334155]">{item.answer}</p>
             </details>
           ))}
         </div>
@@ -573,15 +573,15 @@ export function Fse2027BlogArticle() {
             LO
           </span>
           <div>
-            <h2 className="text-[17px] font-bold text-[#0F172A]">Laure OLIVIÉ, formatrice IA spécialisée BTP</h2>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#334155]">
+            <h2 className="text-lg font-bold text-[#0F172A]">Laure OLIVIÉ, formatrice IA spécialisée BTP</h2>
+            <p className="mt-1 text-base leading-relaxed text-[#334155]">
               7 ans d&apos;expérience dans le BTP, ancienne dirigeante d&apos;une entreprise de travaux publics en
               Île-de-France, formatrice LinkedIn Learning. Plus de 1 500 professionnels formés à l&apos;IA, note de
               satisfaction de 4,45/5.
             </p>
             <ExternalLinkAnchor
               href={SCHEMA_LINKEDIN_PROFILE_URL}
-              className="mt-2 inline-flex min-h-11 items-center text-[14px] font-semibold text-[#2563EB] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+              className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-[#2563EB] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             >
               Voir le profil LinkedIn →
             </ExternalLinkAnchor>
@@ -616,13 +616,13 @@ export function Fse2027BlogArticle() {
           </div>
           <div>
             <p className="text-[12px] font-bold uppercase tracking-wide text-[#2563EB]">FORMATION ASSOCIÉE</p>
-            <h2 className="mt-1 text-left text-[30px] font-extrabold text-[#0F172A]">
+            <h2 className="mt-1 text-left text-[32px] md:text-[34px] font-extrabold text-[#0F172A]">
               Vous voulez former vos équipes à l&apos;IA en 2027 ?
             </h2>
             <p className="mt-2 text-[#334155]">
               Je vous aide à choisir le bon parcours et à préparer les pièces demandées par votre OPCO.
             </p>
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-[#0F172A]">
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-base text-[#0F172A]">
               {[
                 { icon: MapPin, text: 'Présentiel — Île-de-France' },
                 { icon: Home, text: 'Intra et inter' },
@@ -651,7 +651,7 @@ export function Fse2027BlogArticle() {
       {/* Sources */}
       <footer className="mx-auto max-w-[820px]">
         <h2 className="text-[15px] font-bold text-[#0F172A]">Sources</h2>
-        <ul className="mt-2 list-disc pl-5 text-[13px] text-[#64748B]">
+        <ul className="mt-2 list-disc pl-5 text-[15px] text-[#64748B]">
           {FSE_2027_SOURCES.map((src) => (
             <li key={src.href} className="my-1">
               <ExternalLinkAnchor href={src.href} className="text-[#2563EB] underline hover:text-[#1D4ED8]">
@@ -660,7 +660,7 @@ export function Fse2027BlogArticle() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[12.5px] italic text-[#64748B]">
+        <p className="mt-3 text-sm italic text-[#64748B]">
           Prise en charge OPCO/Constructys selon éligibilité. Conditions susceptibles d&apos;évoluer : seule la
           validation de votre conseiller OPCO fait foi.
         </p>

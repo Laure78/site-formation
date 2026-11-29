@@ -37,6 +37,20 @@ export const RESSOURCES_MINIATURES = {
     width: 1024,
     height: 576,
   },
+  /** Hub `#guides-pdf` — guide conducteur V9 Claude (même vignette que le pack CDT). */
+  guideClaudeBtpConducteur: {
+    src: `${BASE}/miniature-guide-conducteur-travaux.jpg`,
+    alt: 'Conducteur de travaux casque et gilet, tablette et plans — guide Claude BTP PDF gratuit',
+    width: 1024,
+    height: 1024,
+  },
+  /** Hub `#guides-pdf` — guide conducteur V9 ChatGPT. */
+  guideChatgptBtpConducteur: {
+    src: `${BASE}/miniature-guide-chatgpt-btp.jpg`,
+    alt: 'Chargé d’affaires BTP devant écran et plans — guide ChatGPT BTP PDF gratuit',
+    width: 1200,
+    height: 675,
+  },
   skillsClaudeBtp: {
     src: `${BASE}/miniature-skills-claude-btp.jpg`,
     alt: 'Tuto offert Skills Claude BTP — créer ses assistants métier, PDF gratuit formation IA bâtiment',
