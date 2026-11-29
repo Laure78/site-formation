@@ -9,7 +9,11 @@ import {
 } from '@/lib/bibliotheque-skills';
 import { LINKS } from '@/lib/internal-links';
 import { RESSOURCES_LEXIQUE } from '@/lib/ressources-lexique';
-import { RESSOURCES_GUIDES, type RessourceGuideFonctionId } from '@/lib/ressources-guides';
+import {
+  getGuidesLibraryEntries,
+  RESSOURCES_GUIDES,
+  type RessourceGuideFonctionId,
+} from '@/lib/ressources-guides';
 import { TUTOS, type TutoCategoryId, type TutoData } from '@/lib/tutos';
 import { tutoDownloadLabel } from '@/lib/tutos/types';
 import { RESSOURCES_MINIATURES, type RessourceMiniature } from '@/lib/ressources-miniatures';
@@ -531,7 +535,7 @@ function buildSpecialEntries(): RessourceCatalogEntry[] {
 export function getRessourcesCatalog(options?: {
   includeArchived?: boolean;
 }): readonly RessourceCatalogEntry[] {
-  const guides = RESSOURCES_GUIDES.map(guideFromEntry);
+  const guides = getGuidesLibraryEntries().map(guideFromEntry);
   const tutos = TUTOS.map(tutoFromEntry);
   const special = buildSpecialEntries();
 

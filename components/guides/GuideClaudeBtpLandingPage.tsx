@@ -134,8 +134,8 @@ export function GuideClaudeBtpLandingPage() {
           aria-hidden
           className="guide-hero-orb guide-hero-orb--delay pointer-events-none absolute -right-10 bottom-4 h-56 w-56 rounded-full bg-[#377CF3]/10 blur-3xl"
         />
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 py-10 sm:px-6 md:py-12 lg:px-8`}>
-          <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,0.5fr)]">
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16`}>
+          <div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1.08fr)_minmax(20rem,36rem)]">
             <RevealShell className="min-w-0" distance={14}>
               <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
                 {GUIDE_CLAUDE_BTP_HERO_LABEL}
@@ -193,13 +193,12 @@ export function GuideClaudeBtpLandingPage() {
               </p>
             </RevealShell>
 
-            <RevealShell className="lg:justify-self-end" delay={90} distance={18}>
-              <GuideEbookMockupVisual
-                visual={MOCKUP_HERO}
-                variant="hero"
-                priority
-                className="guide-ebook-mockup--prerendered"
-              />
+            <RevealShell
+              className="flex w-full min-w-0 justify-center pt-4 sm:pt-6 lg:justify-center lg:pt-0 xl:justify-end"
+              delay={90}
+              distance={18}
+            >
+              <GuideEbookMockupVisual visual={MOCKUP_HERO} variant="hero" heroScale="large" priority />
             </RevealShell>
           </div>
         </div>

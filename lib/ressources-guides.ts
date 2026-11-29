@@ -132,13 +132,57 @@ export type RessourceGuidesByFonction = {
 export function getRessourcesGuidesByFonction(): readonly RessourceGuidesByFonction[] {
   return RESSOURCES_GUIDE_FONCTIONS.map((fonction) => ({
     fonction,
-    guides: RESSOURCES_GUIDES.filter((guide) => guide.fonctionId === fonction.id),
+    guides: sortGuidesByDisplayOrder(
+      RESSOURCES_GUIDES.filter((guide) => guide.fonctionId === fonction.id),
+    ),
   })).filter((group) => group.guides.length > 0);
 }
 
-export function getGuidesLibraryEntries(): readonly RessourceGuideEntry[] {
-  return RESSOURCES_GUIDES;
+/**
+ * Ordre d’affichage commercial — section hub `#guides-pdf` (« Tous les guides et outils »).
+ * Les 3 premiers = première ligne desktop + ressources à la une.
+ */
+export const GUIDE_LIBRARY_DISPLAY_ORDER = [
+  LINKS.guideChatgptBtpConducteur,
+  LINKS.guideClaudeBtpConducteur,
+  LINKS.guideConducteurTravauxIaBtp,
+  LINKS.guideRepondreAoBtpOfc2026,
+  LINKS.guideChargeAffairesOfc,
+  LINKS.guideDirigeantBtpOfc,
+  LINKS.guideChefDeChantierOfc,
+  LINKS.guideMaitriseOeuvreIa,
+  LINKS.guideAssistantsTravauxOfc,
+  LINKS.guideRhBtpIaOfc,
+  LINKS.guideClaudeBtpOfc,
+  LINKS.skillsChatgptBtp,
+  LINKS.skillsClaudeBtp,
+  LINKS.bibliothequePromptsBtpParMetier,
+  LINKS.charteIaBtp,
+] as const satisfies readonly string[];
+
+const GUIDE_DISPLAY_ORDER_INDEX = new Map<string, number>(
+  GUIDE_LIBRARY_DISPLAY_ORDER.map((href, index) => [href, index]),
+);
+
+function sortGuidesByDisplayOrder(
+  guides: readonly RessourceGuideEntry[],
+): readonly RessourceGuideEntry[] {
+  return [...guides].sort(
+    (a, b) =>
+      (GUIDE_DISPLAY_ORDER_INDEX.get(a.href) ?? 999) - (GUIDE_DISPLAY_ORDER_INDEX.get(b.href) ?? 999),
+  );
 }
+
+export function getGuidesLibraryEntries(): readonly RessourceGuideEntry[] {
+  return sortGuidesByDisplayOrder(RESSOURCES_GUIDES);
+}
+
+/** Identifiants stables (`guideIdFromHref`) — bloc « Ressources à la une » (`#guides-pdf`). */
+export const RESSOURCES_GUIDES_FEATURED_IDS = [
+  'guide-chatgpt-btp',
+  'guide-claude-btp',
+  'guide-conducteur-de-travaux',
+] as const;
 
 export function filterGuidesByCategory(
   guides: readonly RessourceGuideEntry[],

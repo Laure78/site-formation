@@ -14,6 +14,8 @@ type GuideEbookVisual = {
 type GuideEbookMockupVisualProps = {
   visual: GuideEbookVisual;
   variant?: 'hero' | 'compact';
+  /** Hero plus large (landing guide Claude). */
+  heroScale?: 'default' | 'large';
   priority?: boolean;
   className?: string;
   /** Inclinaison 3D au survol (désactivée si prefers-reduced-motion). */
@@ -24,6 +26,7 @@ type GuideEbookMockupVisualProps = {
 export function GuideEbookMockupVisual({
   visual,
   variant = 'hero',
+  heroScale = 'default',
   priority = false,
   className,
   interactive = true,
@@ -67,8 +70,17 @@ export function GuideEbookMockupVisual({
 
   const sizeClass =
     variant === 'hero'
-      ? 'guide-ebook-mockup--hero max-w-[min(100%,24rem)]'
+      ? heroScale === 'large'
+        ? 'guide-ebook-mockup--hero guide-ebook-mockup--hero-lg'
+        : 'guide-ebook-mockup--hero max-w-[min(100%,24rem)]'
       : 'guide-ebook-mockup--compact max-w-[10.5rem]';
+
+  const imageSizes =
+    variant === 'hero'
+      ? heroScale === 'large'
+        ? '(max-width: 640px) 88vw, (max-width: 1024px) 42vw, 480px'
+        : '(max-width: 1024px) 88vw, 384px'
+      : '168px';
 
   return (
     <figure className={cn('guide-ebook-mockup relative mx-auto w-full', sizeClass, className)}>
@@ -91,7 +103,7 @@ export function GuideEbookMockupVisual({
           width={visual.width}
           height={visual.height}
           className="guide-ebook-mockup__book relative z-[1] h-auto w-full select-none"
-          sizes={variant === 'hero' ? '(max-width: 1024px) 88vw, 384px' : '168px'}
+          sizes={imageSizes}
           priority={priority}
           quality={variant === 'hero' ? 88 : 82}
           draggable={false}

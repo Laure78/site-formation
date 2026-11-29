@@ -608,8 +608,8 @@ export const PHOTOS = {
     src: '/images/guides/guide-claude-btp-mockup-hero.webp',
     alt: 'Guide Claude pour le BTP — couverture 3D V9, conducteur de travaux augmenté par l’IA',
     title: 'Guide Claude BTP — maquette couverture 3D — Laure Olivié · Qualiopi',
-    width: 400,
-    height: 348,
+    width: 864,
+    height: 1152,
   },
 
   /** Landing guide Claude — miniature bandeau CTA */

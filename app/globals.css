@@ -2376,6 +2376,35 @@
     opacity: 0.55;
   }
 
+  /* Hero guide Claude — mockup portrait pleine résolution (aligné ChatGPT) */
+  .accueil-maquette .guide-ebook-mockup.guide-ebook-mockup--hero-lg {
+    max-width: min(88vw, 21.5rem);
+  }
+
+  @media (min-width: 640px) {
+    .accueil-maquette .guide-ebook-mockup.guide-ebook-mockup--hero-lg {
+      max-width: 24rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .accueil-maquette .guide-ebook-mockup.guide-ebook-mockup--hero-lg {
+      max-width: 26rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .accueil-maquette .guide-ebook-mockup.guide-ebook-mockup--hero-lg {
+      max-width: 28rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .accueil-maquette .guide-ebook-mockup.guide-ebook-mockup--hero-lg {
+      max-width: 30rem;
+    }
+  }
+
   .accueil-maquette .guide-ebook-mockup--on-dark .guide-ebook-mockup__glow {
     background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22), transparent 68%);
   }

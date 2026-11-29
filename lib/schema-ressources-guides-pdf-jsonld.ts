@@ -22,7 +22,7 @@ export function buildGuidesPdfItemListJsonLd(): Record<string, unknown> {
       'Bibliothèque de guides PDF, packs ZIP skills Claude et fichier Excel de prompts IA pour les métiers du BTP — gratuits, sans inscription.',
     url: SECTION_URL,
     numberOfItems: guides.length,
-    itemListOrder: 'https://schema.org/ItemListUnordered',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
     itemListElement: guides.map((guide, index) => {
       const pageUrl = `${SITE_BASE}${guide.href}`;
       const fileUrl = `${SITE_BASE}${guide.pdfHref}`;

@@ -190,7 +190,12 @@ export function GuideChatgptBtpLandingPage() {
             </RevealShell>
 
             <RevealShell className="lg:justify-self-end" delay={90} distance={18}>
-              <GuideEbookMockupVisual visual={MOCKUP_VISUAL} variant="hero" priority />
+              <GuideEbookMockupVisual
+                visual={MOCKUP_VISUAL}
+                variant="hero"
+                priority
+                className="guide-ebook-mockup--prerendered"
+              />
             </RevealShell>
           </div>
         </div>
@@ -435,7 +440,7 @@ export function GuideChatgptBtpLandingPage() {
                   visual={MOCKUP_VISUAL}
                   variant="compact"
                   interactive={false}
-                  className="guide-ebook-mockup--on-dark"
+                  className="guide-ebook-mockup--on-dark guide-ebook-mockup--prerendered"
                 />
               </RevealShell>
               <RevealShell className="min-w-0 text-center lg:text-left" delay={60} distance={12}>

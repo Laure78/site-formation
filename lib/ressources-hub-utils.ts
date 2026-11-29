@@ -1,6 +1,6 @@
-import { RESSOURCES_HUB_SPOTLIGHT_IDS } from '@/lib/ressources-catalog';
 import {
   getGuidesLibraryEntries,
+  RESSOURCES_GUIDES_FEATURED_IDS,
   type GuideLibraryFilterId,
   type RessourceGuideEntry,
 } from '@/lib/ressources-guides';
@@ -16,7 +16,7 @@ function guideIdFromHref(href: string): string {
 export function getHubFeaturedGuides(): readonly RessourceGuideEntry[] {
   const guides = getGuidesLibraryEntries();
   const picked: RessourceGuideEntry[] = [];
-  for (const id of RESSOURCES_HUB_SPOTLIGHT_IDS) {
+  for (const id of RESSOURCES_GUIDES_FEATURED_IDS) {
     const guide = guides.find((g) => guideIdFromHref(g.href) === id);
     if (guide) picked.push(guide);
   }

@@ -63,7 +63,7 @@ export function RessourcesGuidesPdfLibrary({
             id="ressources-featured-heading"
             className="mb-6"
             title="Les ressources à la une"
-            description="Trois ressources pour démarrer : appels d&apos;offres, conduite de travaux et skills Claude BTP."
+            description="Trois guides incontournables pour utiliser l’IA au quotidien dans le BTP."
           />
           <ul className="grid list-none gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {featuredVisible.map((guide) => (

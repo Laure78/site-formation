@@ -11,7 +11,11 @@ import {
   getFeaturedRessources,
 } from '../lib/ressources-catalog';
 import { TUTOS } from '../lib/tutos';
-import { RESSOURCES_GUIDES } from '../lib/ressources-guides';
+import {
+  getGuidesLibraryEntries,
+  GUIDE_LIBRARY_DISPLAY_ORDER,
+  RESSOURCES_GUIDES,
+} from '../lib/ressources-guides';
 
 const catalog = getRessourcesCatalog();
 const counts = getRessourcesCounts();
@@ -46,6 +50,18 @@ for (const guide of RESSOURCES_GUIDES) {
     assert.ok(existsSync(filePath), `PDF guide absent: ${guide.pdfHref}`);
   }
 }
+
+assert.equal(RESSOURCES_GUIDES.length, GUIDE_LIBRARY_DISPLAY_ORDER.length, 'ordre commercial ≠ nombre de guides');
+const guideHrefs = new Set(RESSOURCES_GUIDES.map((g) => g.href));
+for (const href of GUIDE_LIBRARY_DISPLAY_ORDER) {
+  assert.ok(guideHrefs.has(href), `GUIDE_LIBRARY_DISPLAY_ORDER : href inconnu ${href}`);
+}
+const ordered = getGuidesLibraryEntries();
+assert.deepEqual(
+  ordered.map((g) => g.href),
+  [...GUIDE_LIBRARY_DISPLAY_ORDER],
+  'getGuidesLibraryEntries() ne respecte pas GUIDE_LIBRARY_DISPLAY_ORDER',
+);
 
 for (const tuto of TUTOS) {
   const filePath = path.join(process.cwd(), 'public', 'ressources', 'pdf', tuto.pdfFile);
