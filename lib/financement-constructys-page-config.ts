@@ -19,12 +19,12 @@ import {
 export const FINANCEMENT_PAGE_H1 =
   'Financer votre formation IA BTP avec Constructys' as const;
 
-/** Segment title — suffixe « | Laure Olivié » ajouté par buildTitle (total 57 car.). */
+/** Segment title — suffixe « | Laure Olivié » ajouté par buildTitle (total 60 car.). */
 export const FINANCEMENT_PAGE_META_TITLE =
-  'Formation IA BTP : financement Constructys' as const;
+  'Formation IA BTP: prise en charge Constructys' as const;
 
 export const FINANCEMENT_PAGE_META_DESCRIPTION =
-  'Financer votre formation IA BTP avec Constructys : conditions, plafonds et démarches pas à pas. Prise en charge selon éligibilité, organisme certifié Qualiopi.' as const;
+  'Formation IA pour les PME du BTP : barèmes Constructys, prise en charge selon éligibilité, démarches et reste à charge. Présentiel Île-de-France, Qualiopi.' as const;
 
 /** Sources officielles Constructys — URLs stables. */
 export const CONSTRUCTYS_SOURCES = {

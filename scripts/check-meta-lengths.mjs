@@ -86,9 +86,9 @@ const PAGES = [
   },
   {
     path: '/financement-constructys-formation-ia-btp',
-    titleSegment: 'Formation IA BTP : financement Constructys',
+    titleSegment: 'Formation IA BTP: prise en charge Constructys',
     description:
-      'Financer votre formation IA BTP avec Constructys : conditions, plafonds et démarches pas à pas. Prise en charge selon éligibilité, organisme certifié Qualiopi.',
+      'Formation IA pour les PME du BTP : barèmes Constructys, prise en charge selon éligibilité, démarches et reste à charge. Présentiel Île-de-France, Qualiopi.',
   },
   {
     path: '/a-propos',
