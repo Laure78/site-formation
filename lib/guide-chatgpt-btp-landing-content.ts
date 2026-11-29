@@ -14,7 +14,7 @@ export const GUIDE_CHATGPT_BTP_INTRO_SECOND =
 export const GUIDE_CHATGPT_BTP_FORMATION_CODE = 'NIV-03' as const;
 
 export const GUIDE_CHATGPT_BTP_EN_BREF =
-  'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en entreprise.';
+  'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en présentiel en Île-de-France.';
 
 export const GUIDE_CHATGPT_BTP_A_RETENIR = [
   'Un projet ChatGPT par chantier regroupe instructions, fichiers et conversations.',
@@ -99,11 +99,59 @@ export const GUIDE_CHATGPT_BTP_AUDIENCE = [
   },
 ] as const;
 
+export const GUIDE_CHATGPT_BTP_HERO_LABEL = 'Guide gratuit' as const;
+
+/** Bandeau chiffres — « pages » et « pdf » interpolés côté page. */
 export const GUIDE_CHATGPT_BTP_STATS = [
-  { k: '24 pages', v: 'Guide pratique illustré' },
-  { k: '0 €', v: 'Gratuit, sans inscription' },
-  { k: '10 prompts', v: "Cas d'usage métier" },
-  { k: 'V9', v: 'Édition novembre 2026' },
+  { k: 'pages', v: 'Guide pratique illustré' },
+  { k: '10 prompts métier', v: 'Prêts à copier dans le PDF' },
+  { k: '100 % gratuit', v: 'Sans inscription' },
+  { k: 'pdf', v: 'Téléchargement direct' },
+] as const;
+
+/** Cartes « Nouveautés V9 » (maquette landing). */
+export const GUIDE_CHATGPT_BTP_V9_CARDS = [
+  {
+    title: 'Tarifs et abonnements',
+    text: 'Grilles ChatGPT observées fin novembre 2026 pour cadrer le budget PME.',
+  },
+  {
+    title: 'Sécurité et RGPD',
+    text: 'Bonnes pratiques sur les données chantier, plugins et relecture.',
+  },
+  {
+    title: 'Microsoft 365',
+    text: 'Excel, Word et PowerPoint : intégrations utiles au BTP.',
+  },
+  {
+    title: 'Comparatif Claude / ChatGPT',
+    text: 'Choisir l’outil selon vos usages documentaires et vos équipes.',
+  },
+] as const;
+
+/** Sommaire visuel — 4 parties (maquette). */
+export const GUIDE_CHATGPT_BTP_CHAPTERS = [
+  { n: 1, title: 'Prendre en main ChatGPT', text: 'Interface, Chat, mode Work et méthode CRAFT.' },
+  { n: 2, title: 'Utiliser ChatGPT au quotidien', text: 'Compte rendu, 10 prompts et tâches planifiées.' },
+  { n: 3, title: 'Fonctionnalités avancées', text: 'Projets, skills, Espace, plugins et Codex.' },
+  { n: 4, title: 'Déployer en entreprise', text: 'Sécurité, tarifs, comparatif et plan sur 30 jours.' },
+] as const;
+
+export const GUIDE_CHATGPT_BTP_FINAL_CTA = {
+  title: 'Téléchargez gratuitement le guide ChatGPT BTP',
+  text: 'PDF illustré, 10 prompts métier et démonstration de compte rendu — pour intégrer ChatGPT dans vos routines chantier, avec relecture humaine.',
+} as const;
+
+/** Libellés compacts — bandeau 8 fonctionnalités (maquette). */
+export const GUIDE_CHATGPT_BTP_FEATURE_STRIP = [
+  { key: 'Le prompt', label: 'Prompts' },
+  { key: 'Le projet', label: 'Projets' },
+  { key: 'Le skill', label: 'Skills' },
+  { key: 'L’Espace', label: 'Espace' },
+  { key: 'Plugins (connecteurs)', label: 'Plugins' },
+  { key: 'Mode Work', label: 'Mode Work' },
+  { key: 'Images et visuels', label: 'Images' },
+  { key: 'Tâches planifiées', label: 'Tâches planifiées' },
 ] as const;
 
 export const GUIDE_CHATGPT_BTP_V9_NOUVEAUTES = [

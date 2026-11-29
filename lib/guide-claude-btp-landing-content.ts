@@ -107,12 +107,100 @@ export const GUIDE_CLAUDE_BTP_SOMMAIRE = [
   },
 ] as const;
 
+/** Bandeau chiffres — la clé « pages » est interpolée côté page avec `GUIDES.claude.pages`. */
 export const GUIDE_CLAUDE_BTP_STATS = [
-  { k: '25 pages', v: 'Guide pratique illustré' },
-  { k: '0 €', v: 'Téléchargement sans inscription' },
-  { k: '10 prompts', v: 'Cas d’usage métier BTP' },
-  { k: 'V9', v: 'Édition novembre 2026' },
+  { k: 'pages', v: 'Guide pratique illustré' },
+  { k: '10 prompts métier', v: 'Prêts à copier dans le PDF' },
+  { k: 'Version V9', v: 'Édition novembre 2026' },
+  { k: 'Accès 100 % gratuit', v: 'Sans inscription' },
 ] as const;
+
+export const GUIDE_CLAUDE_BTP_HERO_LABEL = 'Guide gratuit' as const;
+
+export const GUIDE_CLAUDE_BTP_TRUST_PILLS = [
+  { title: 'Concret et opérationnel', text: 'Captures d’écran et démonstrations pas à pas.' },
+  { title: 'Pensé métier', text: 'Conducteur de travaux, chefs de chantier et équipes travaux.' },
+  { title: 'À jour', text: 'Tarifs, RGPD et Microsoft 365 relevés en novembre 2026.' },
+  { title: 'Approuvé par le terrain', text: 'Conçu à partir des formations OFC en Île-de-France.' },
+] as const;
+
+/** Cartes « Nouveautés V9 » (maquette landing). */
+export const GUIDE_CLAUDE_BTP_V9_CARDS = [
+  {
+    title: 'Tarifs et abonnements',
+    text: 'Grilles Claude observées fin novembre 2026 pour cadrer le budget PME.',
+  },
+  {
+    title: 'Sécurité et RGPD',
+    text: 'Bonnes pratiques sur les données chantier, connecteurs et relecture.',
+  },
+  {
+    title: 'Microsoft 365',
+    text: 'Périmètre des intégrations utiles au BTP et limites à connaître.',
+  },
+  {
+    title: 'Comparatif d’outils',
+    text: 'Claude et ChatGPT : comment choisir selon vos usages documentaires.',
+  },
+] as const;
+
+/** Cartes « Claude au quotidien » (maquette — 4 usages). */
+export const GUIDE_CLAUDE_BTP_QUOTIDIEN = [
+  {
+    title: 'Comptes rendus de chantier',
+    text: 'Structurer présents, avancement, observations et tableau d’actions à partir de vos notes.',
+    anchor: 'prompts-claude-btp',
+  },
+  {
+    title: 'Courriers et relances',
+    text: 'Constats de retard, réponses riverains et relances entreprises avec un ton professionnel.',
+    anchor: 'prompts-claude-btp',
+  },
+  {
+    title: 'Analyse de CCTP',
+    text: 'Synthèse des contraintes, essais et points d’arrêt — chaque point cité avec son article.',
+    anchor: 'prompts-claude-btp',
+  },
+  {
+    title: 'Suivi des réserves',
+    text: 'Tableaux de réserves, DOE et courriers de levée — modèles à adapter et valider.',
+    anchor: 'prompts-claude-btp',
+  },
+] as const;
+
+/** Focus maquette — 4 briques (le détail complet reste dans le PDF). */
+export const GUIDE_CLAUDE_BTP_FEATURES_FOCUS = ['Projets', 'Skills', 'Artefacts', 'Connecteurs'] as const;
+
+/** Sommaire visuel — 6 chapitres (colonne gauche maquette). */
+export const GUIDE_CLAUDE_BTP_CHAPTERS = [
+  { n: 1, title: 'Prendre en main Claude', text: 'Interface, premiers réglages et méthode CRAFT.' },
+  { n: 2, title: 'Compte rendu de chantier', text: 'Démonstration complète sur un cas fictif.' },
+  { n: 3, title: 'Bibliothèque de 10 prompts', text: 'CR, CCTP, devis, PPSPS, réserves, DOE…' },
+  {
+    n: 4,
+    title: 'Fonctionnalités avancées',
+    text: 'Projets, skills, artefacts, connecteurs, Claude Code et M365.',
+  },
+  {
+    n: 5,
+    title: 'Déployer Claude en entreprise',
+    text: 'Sécurité, comparatif, tarifs et plan sur 30 jours.',
+  },
+  { n: 6, title: 'Checklist de prudence', text: 'Relire et valider chaque livrable avant envoi.' },
+] as const;
+
+export const GUIDE_CLAUDE_BTP_FINAL_CTA = {
+  title: 'Téléchargez gratuitement le Guide Claude pour le BTP',
+  text: 'PDF illustré, 10 prompts métier et méthode CRAFT — pour intégrer Claude dans vos routines chantier, avec relecture humaine.',
+} as const;
+
+/** Exemple fictif du PDF (chantier « Groupe scolaire des Tilleuls ») — légendes sous visuels avant/après. */
+export const GUIDE_CLAUDE_BTP_AVANT_APRES = {
+  avant:
+    'Notes brutes : « Réunion MOE 14h — retard cloison lot 3 — réserve fuite hall — manque plan VMC — SSI à confirmer ».',
+  apres:
+    'Compte rendu structuré : présents, avancement par lot, observations, tableau d’actions. Les zones « À confirmer » signalent ce que le conducteur doit valider avant envoi.',
+} as const;
 
 export const GUIDE_CLAUDE_BTP_V9_NOUVEAUTES = [
   'Tarifs des abonnements Claude (relevés fin novembre 2026).',

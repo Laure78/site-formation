@@ -2305,6 +2305,136 @@
     box-shadow: 0 1px 2px rgba(16, 25, 54, 0.08);
   }
 
+  /* Guides BTP — mockup ebook 3D (hero + CTA) */
+  @keyframes guide-ebook-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes guide-ebook-glow-pulse {
+    0%,
+    100% {
+      opacity: 0.42;
+      transform: scale(0.96);
+    }
+    50% {
+      opacity: 0.78;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes guide-hero-orb-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(12px, -8px) scale(1.06);
+    }
+  }
+
+  .accueil-maquette .guide-ebook-mockup__stage {
+    transform-style: preserve-3d;
+    transition: transform 0.4s var(--ofc-ease-out);
+  }
+
+  .accueil-maquette .guide-ebook-mockup__glow {
+    position: absolute;
+    inset: 8% 0 -6%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(55, 124, 243, 0.38), transparent 68%);
+    animation: guide-ebook-glow-pulse 4.8s ease-in-out infinite;
+  }
+
+  .accueil-maquette .guide-ebook-mockup__floor {
+    position: absolute;
+    bottom: -4%;
+    left: 12%;
+    right: 12%;
+    z-index: 0;
+    height: 14%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(7, 27, 66, 0.16), transparent 72%);
+  }
+
+  .accueil-maquette .guide-ebook-mockup__book {
+    filter: drop-shadow(0 26px 36px rgba(7, 27, 66, 0.2));
+  }
+
+  /* Visuels déjà rendus en 3D (fichiers maquette) — ombre allégée */
+  .accueil-maquette .guide-ebook-mockup--prerendered .guide-ebook-mockup__book {
+    filter: drop-shadow(0 18px 28px rgba(7, 27, 66, 0.14));
+  }
+
+  .accueil-maquette .guide-ebook-mockup--prerendered .guide-ebook-mockup__glow {
+    opacity: 0.55;
+  }
+
+  .accueil-maquette .guide-ebook-mockup--on-dark .guide-ebook-mockup__glow {
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22), transparent 68%);
+  }
+
+  .accueil-maquette .guide-ebook-mockup--on-dark .guide-ebook-mockup__book {
+    filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.45));
+  }
+
+  .accueil-maquette .guide-hero-orb {
+    animation: guide-hero-orb-drift 9s ease-in-out infinite;
+  }
+
+  .accueil-maquette .guide-hero-orb--delay {
+    animation-delay: -3.5s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .accueil-maquette .guide-ebook-mockup--hero .guide-ebook-mockup__book {
+      animation: guide-ebook-float 5.6s ease-in-out infinite;
+    }
+
+    .accueil-maquette .guide-ebook-mockup--compact .guide-ebook-mockup__book {
+      animation: guide-ebook-float 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+  }
+
+  @keyframes guide-avant-apres-enter {
+    from {
+      opacity: 0.92;
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .accueil-maquette .guide-avant-apres-panel {
+      animation: guide-avant-apres-enter 0.65s var(--ofc-ease-out) both;
+    }
+
+    .accueil-maquette .guide-avant-apres-panel--after {
+      animation-delay: 0.12s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accueil-maquette .guide-ebook-mockup__glow,
+    .accueil-maquette .guide-hero-orb {
+      animation: none !important;
+    }
+
+    .accueil-maquette .guide-ebook-mockup__glow {
+      opacity: 0.55;
+    }
+  }
+
   /* Hub /formateurs — hero épuré, cartes statiques, filtre catalogue */
   .formateurs-hub-hero {
     padding-top: 0.75rem;

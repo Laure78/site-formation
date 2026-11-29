@@ -603,6 +603,56 @@ export const PHOTOS = {
     height: 1684,
   },
 
+  /** Landing /ressources/guide-claude-btp — mockup ebook 3D (hero) */
+  guideClaudeBtpMockupHero2026: {
+    src: '/images/guides/guide-claude-btp-mockup-hero.webp',
+    alt: 'Guide Claude pour le BTP — couverture 3D V9, conducteur de travaux augmenté par l’IA',
+    title: 'Guide Claude BTP — maquette couverture 3D — Laure Olivié · Qualiopi',
+    width: 400,
+    height: 348,
+  },
+
+  /** Landing guide Claude — miniature bandeau CTA */
+  guideClaudeBtpMockupCompact2026: {
+    src: '/images/guides/guide-claude-btp-mockup-compact.webp',
+    alt: 'Miniature du guide Claude BTP V9',
+    width: 159,
+    height: 175,
+  },
+
+  /** Landing /ressources/guide-chatgpt-btp — mockup ebook 3D (hero + CTA) */
+  guideChatgptBtpMockupHero2026: {
+    src: '/images/guides/guide-chatgpt-btp-mockup-hero.webp',
+    alt: 'Maquette 3D du guide ChatGPT BTP V9 — conducteur de travaux augmenté par l’IA (PDF gratuit)',
+    title: 'Le guide ChatGPT BTP — maquette couverture 3D — Laure Olivié · Qualiopi',
+    width: 864,
+    height: 1152,
+  },
+
+  /** Couverture plate — maquette éditeur (référence visuelle) */
+  guideChatgptBtpCouverture2026: {
+    src: '/images/guides/guide-chatgpt-btp-couverture.webp',
+    alt: 'Couverture du guide ChatGPT BTP V9 — conducteur de travaux augmenté',
+    width: 355,
+    height: 359,
+  },
+
+  /** Exemple concret — notes manuscrites « avant » */
+  guideChatgptBtpAvantNotes2026: {
+    src: '/images/guides/guide-chatgpt-btp-avant-notes.webp',
+    alt: 'Notes manuscrites de chantier sur carnet spirale — avant structuration avec ChatGPT',
+    width: 214,
+    height: 96,
+  },
+
+  /** Exemple concret — compte rendu structuré « après » */
+  guideChatgptBtpApresCr2026: {
+    src: '/images/guides/guide-chatgpt-btp-apres-cr.webp',
+    alt: 'Aperçu d’un compte rendu de chantier structuré — après aide ChatGPT, à valider',
+    width: 202,
+    height: 99,
+  },
+
   /** Page catalogue /formations — hero affiche catalogue (IA BTP, présentiel IDF) */
   formationsCatalogueHero2026: {
     src: '/images/formations/hero-formations-ia-btp.webp',
