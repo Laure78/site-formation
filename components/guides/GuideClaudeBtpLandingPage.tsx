@@ -198,7 +198,13 @@ export function GuideClaudeBtpLandingPage() {
               delay={90}
               distance={18}
             >
-              <GuideEbookMockupVisual visual={MOCKUP_HERO} variant="hero" heroScale="large" priority />
+              <GuideEbookMockupVisual
+                visual={MOCKUP_HERO}
+                variant="hero"
+                heroScale="large"
+                priority
+                className="guide-ebook-mockup--prerendered"
+              />
             </RevealShell>
           </div>
         </div>
