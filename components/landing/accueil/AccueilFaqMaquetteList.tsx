@@ -1,16 +1,23 @@
 import { ChevronDown, CircleHelp } from 'lucide-react';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import type { FAQItem } from '@/lib/faq';
+import type { GuideFaqItem } from '@/lib/schema/guide';
 
 type AccueilFaqMaquetteListProps = {
-  items: readonly FAQItem[];
+  items: readonly (FAQItem | GuideFaqItem)[];
 };
+
+function faqMaquetteRow(item: FAQItem | GuideFaqItem): FAQItem {
+  return 'q' in item ? item : { q: item.question, a: item.answer };
+}
 
 /** FAQ accueil maquette — pastilles avec ? et chevron. */
 export function AccueilFaqMaquetteList({ items }: AccueilFaqMaquetteListProps) {
   return (
     <div className="flex flex-col gap-2.5">
-      {items.map((item) => (
+      {items.map((raw) => {
+        const item = faqMaquetteRow(raw);
+        return (
         <details
           key={item.q}
           className="accueil-maquette-faq__item group rounded-full border border-ofc-border bg-white shadow-sm open:rounded-2xl"
@@ -34,7 +41,8 @@ export function AccueilFaqMaquetteList({ items }: AccueilFaqMaquetteListProps) {
             <FAQAnswer content={item.a} />
           </div>
         </details>
-      ))}
+        );
+      })}
     </div>
   );
 }

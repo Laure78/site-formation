@@ -498,7 +498,7 @@ export const GUIDES = {
       },
       {
         date: '2026-11-29',
-        text: 'Refonte de la page web : structure alignée sur le guide conducteur de travaux, sommaire PDF et 10 prompts à copier.',
+        text: 'Refonte UX/UI de la page web : alignement graphique sur les guides Claude BTP et conducteur de travaux.',
       },
     ],
   },

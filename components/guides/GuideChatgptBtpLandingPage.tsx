@@ -1,21 +1,68 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, HardHat } from 'lucide-react';
-import { CtaDevis } from '@/components/CtaDevis';
-import { GuideChatgptBtpDownloadCard } from '@/components/guides/GuideChatgptBtpDownloadCard';
-import { GuidePromptsList } from '@/components/guides/GuidePromptsList';
+import type { LucideIcon } from 'lucide-react';
+import {
+  ArrowRight,
+  Box,
+  Briefcase,
+  Building2,
+  ClipboardCheck,
+  ClipboardList,
+  Download,
+  FileText,
+  FolderKanban,
+  Gift,
+  HardHat,
+  Layers,
+  MapPin,
+  MessageSquare,
+  Palette,
+  Plug,
+  Timer,
+  UserCog,
+  Users,
+  Wand2,
+} from 'lucide-react';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
+import { CtaDevis } from '@/components/CtaDevis';
+import { GuideClaudePromptsMaquette } from '@/components/guides/GuideClaudePromptsMaquette';
+import {
+  ACCUEIL_MAQUETTE_ICON_STROKE,
+  ACCUEIL_MOTION_REVEAL,
+} from '@/components/landing/accueil/accueil-maquette-icons';
+import { AccueilMaquetteArrowButton } from '@/components/landing/accueil/AccueilMaquetteArrowButton';
+import { AccueilFaqMaquetteList } from '@/components/landing/accueil/AccueilFaqMaquetteList';
+import {
+  AccueilMaquetteHeading,
+  AccueilMaquetteSection,
+} from '@/components/landing/accueil/AccueilMaquetteSection';
+import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import { RdvLink } from '@/components/RdvLink';
+import {
+  formationHref,
+  getFormationByCode,
+  libelleDureeFormation,
+  libelleEffectifFormation,
+} from '@/data/formations';
+import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { GUIDE_CONDUCTEUR_PROMPTS } from '@/lib/guides-conducteur-btp-prompts';
+import type { FAQItem } from '@/lib/faq';
 import {
   GUIDE_CHATGPT_BTP_A_RETENIR,
+  GUIDE_CHATGPT_BTP_AUDIENCE,
   GUIDE_CHATGPT_BTP_AUTHOR_BIO,
   GUIDE_CHATGPT_BTP_AVANT_APRES,
   GUIDE_CHATGPT_BTP_CHECKLIST,
   GUIDE_CHATGPT_BTP_EDITIONS_ANTERIEURES,
   GUIDE_CHATGPT_BTP_EN_BREF,
-  GUIDE_CHATGPT_BTP_FEATURES,
   GUIDE_CHATGPT_BTP_FAQ,
+  GUIDE_CHATGPT_BTP_FEATURES,
+  GUIDE_CHATGPT_BTP_FORMATION_CODE,
+  GUIDE_CHATGPT_BTP_H1,
+  GUIDE_CHATGPT_BTP_INTRO,
+  GUIDE_CHATGPT_BTP_INTRO_SECOND,
+  GUIDE_CHATGPT_BTP_PARCOURS,
+  GUIDE_CHATGPT_BTP_PATH,
   GUIDE_CHATGPT_BTP_RESSOURCES_LINKS,
   GUIDE_CHATGPT_BTP_SOMMAIRE_PDF,
   GUIDE_CHATGPT_BTP_STATS,
@@ -24,200 +71,436 @@ import {
 } from '@/lib/guide-chatgpt-btp-landing-content';
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
+import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
-import { siteGuideOgAlt } from '@/lib/schema/guide';
-import { GUIDES, formatSiteGuideDateFr, SITE } from '@/lib/site-config';
-import { OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
+import { siteGuideOgAlt, siteGuidePdfFileName } from '@/lib/schema/guide';
+import { GUIDES, formatSiteGuideDateFr } from '@/lib/site-config';
 
 const guide = GUIDES.chatgpt;
-const PATH = guide.path;
-const H1 = `${guide.title} : ${guide.subtitle}`;
+const PATH = GUIDE_CHATGPT_BTP_PATH;
 
-const HERO_BENEFITS = [
-  GUIDE_CHATGPT_BTP_A_RETENIR[0],
-  GUIDE_CHATGPT_BTP_A_RETENIR[1],
+const BTN_PRIMARY =
+  'inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0755E8] px-5 py-2.5 text-sm font-semibold text-white motion-safe:transition-[transform,background-color] motion-safe:duration-200 motion-safe:hover:-translate-y-px motion-safe:hover:bg-[#0648c7] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0755E8] sm:w-auto';
+
+const BTN_SECONDARY =
+  'inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0755E8] bg-white px-5 py-2.5 text-sm font-semibold text-[#0755E8] motion-safe:transition-[transform,background-color] motion-safe:duration-200 motion-safe:hover:-translate-y-px motion-safe:hover:bg-[#F5F9FF] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0755E8] sm:w-auto';
+
+const BANDEAU_ICONS = [FileText, Layers, Gift, FileText] as const;
+
+const AUDIENCE_ICONS = [HardHat, Users, Briefcase, ClipboardList, UserCog, Building2] as const;
+
+const FEATURE_ICON_BY_NAME: Record<string, LucideIcon> = {
+  'Le prompt': MessageSquare,
+  'Le projet': FolderKanban,
+  'Le skill': Wand2,
+  'L’Espace': Box,
+  'Plugins (connecteurs)': Plug,
+  'Mode Work': Briefcase,
+  'Images et visuels': Palette,
+  'Tâches planifiées': Timer,
+};
+
+const PRESENTATION_BULLETS = [
+  'Prise en main Chat et mode Work avec la méthode CRAFT.',
+  'Démonstration pas à pas d’un compte rendu de chantier.',
   'Dix prompts métier prêts à copier pour les livrables récurrents.',
+  'Projets, skills, Espace, plugins et tâches planifiées sur des cas chantier.',
+  'Sécurité, RGPD, comparatif Claude / ChatGPT et plan sur 30 jours.',
 ] as const;
+
+const NOUVEAUTES_VISUAL = {
+  src: guide.ogImageWebp,
+  alt: 'Couverture du guide ChatGPT BTP — conducteur de travaux augmenté',
+  width: 1200,
+  height: 630,
+} as const;
+
+function editionFooterLabel(): string {
+  const raw = formatSiteGuideDateFr(guide.datePublished);
+  const parts = raw.split(' ');
+  if (parts.length >= 3) {
+    const month = parts[1];
+    const year = parts[2];
+    return `${month.charAt(0).toUpperCase()}${month.slice(1)} ${year}`;
+  }
+  return raw;
+}
+
+function guideChatgptFaqItems(): readonly FAQItem[] {
+  return GUIDE_CHATGPT_BTP_FAQ.map((item) => ({
+    q: item.question,
+    a:
+      item.question === 'Existe-t-il le même guide pour Claude ?'
+        ? `Oui : <a href="${LINKS.guideClaudeBtpConducteur}">le guide Claude BTP</a> (gratuit, PDF).`
+        : item.answer,
+  }));
+}
 
 export function GuideChatgptBtpLandingPage() {
   const maillage = getMaillageRessourceConfig(PATH);
-  const authorLine = `Par ${SITE.marque} et l’équipe ${SITE.raisonSociale} · Mis à jour le ${formatSiteGuideDateFr(guide.dateModified)} · ${guide.pages} pages · ${guide.version}`;
+  const formation = getFormationByCode(GUIDE_CHATGPT_BTP_FORMATION_CODE);
+  const pdfFileName = siteGuidePdfFileName(guide);
+  const editionLabel = `${guide.version} · ${editionFooterLabel()}`;
 
   return (
-    <div className="ofc-editorial min-h-screen bg-white" style={{ color: '#1A1A1A' }}>
-      <section className="bg-[#377CF3] text-white" aria-labelledby="hero-guide-chatgpt-btp">
-        <div className="ofc-section-inner grid gap-10 py-10 md:items-start md:gap-12 md:py-12 lg:grid-cols-2">
-          <div className="min-w-0">
-            <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-              Guide gratuit — Édition V9
-            </p>
-            <h1
-              id="hero-guide-chatgpt-btp"
-              className="mt-4 font-display text-2xl font-bold leading-tight md:text-2xl lg:text-2xl"
-            >
-              {H1}
-            </h1>
-            <p className="mt-5 max-w-none text-lg leading-relaxed text-white/95 lg:max-w-[42rem] xl:max-w-none">
-              Prompts, projets, skills, Espace partagé, plugins, mode Work et tâches planifiées : des exemples tirés
-              de nos formations en entreprise pour gagner du temps sur le chantier.
-            </p>
-            <p className="mt-3 text-sm text-white/85">{authorLine}</p>
-            <ul className="mt-8 space-y-3 text-base">
-              {HERO_BENEFITS.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <Check className="mt-0.5 h-6 w-6 shrink-0 text-white" strokeWidth={2} aria-hidden />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 xl:top-28">
-            <figure className="mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-[320px]">
-              <div className="overflow-hidden rounded-full shadow-[0_20px_48px_-16px_rgba(0,0,0,0.25)] ring-4 ring-white/30">
+    <div className="accueil-maquette min-h-screen bg-white">
+      {/* Hero */}
+      <section
+        id="guide-chatgpt-hero"
+        className="relative overflow-hidden bg-white"
+        aria-labelledby="hero-guide-chatgpt-btp"
+      >
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 py-8 sm:px-6 md:py-10 lg:px-8`}>
+          <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:gap-10">
+            <div className="min-w-0">
+              <p className="inline-block rounded-full bg-[#EAF3FF] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#081A3D] sm:text-[11px]">
+                Ressource gratuite · BTP
+              </p>
+              <h1
+                id="hero-guide-chatgpt-btp"
+                className="mt-3 font-display text-[clamp(1.35rem,1rem+1.35vw,2.25rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance"
+              >
+                {GUIDE_CHATGPT_BTP_H1}
+              </h1>
+              <p className="mt-3 max-w-xl text-[0.9375rem] leading-[1.65] text-ofc-ink-muted md:text-base">
+                {GUIDE_CHATGPT_BTP_INTRO}
+              </p>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ofc-ink-muted">
+                {GUIDE_CHATGPT_BTP_INTRO_SECOND}
+              </p>
+              <p
+                id="en-bref"
+                className="mt-4 rounded-xl border border-[#DAE3F0] bg-[#F8FAFC] px-4 py-3 text-sm leading-relaxed text-[#081A3D]"
+              >
+                <span className="font-display text-xs font-bold uppercase tracking-wide text-[#0755E8]">En bref</span>
+                <span className="mt-1 block">{GUIDE_CHATGPT_BTP_EN_BREF}</span>
+              </p>
+              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                <a
+                  href={guide.pdfPath}
+                  download={pdfFileName}
+                  className={BTN_PRIMARY}
+                  data-cta="guide-chatgpt-download-hero"
+                >
+                  <Download className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                  Télécharger le guide PDF
+                </a>
+                <Link href={LINKS.formations} className={BTN_SECONDARY} data-cta="guide-chatgpt-formations-hero">
+                  Découvrir les formations
+                  <ArrowRight className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                </Link>
+              </div>
+              <p className="mt-3 text-xs text-ofc-ink-muted">
+                Gratuit · Sans inscription · {editionLabel} · {guide.pages} pages · PDF {guide.pdfSize}
+              </p>
+            </div>
+
+            <figure className="relative mx-auto w-full max-w-[300px] lg:mx-0 lg:max-w-[360px]">
+              <div className="absolute -inset-4 overflow-hidden rounded-3xl" aria-hidden>
+                <Image
+                  src={PHOTOS.aProposExperienceChantier.src}
+                  alt=""
+                  width={PHOTOS.aProposExperienceChantier.width}
+                  height={PHOTOS.aProposExperienceChantier.height}
+                  className="h-full w-full object-cover"
+                  sizes="360px"
+                />
+                <div className="absolute inset-0 bg-[#EAF3FF]/85" />
+              </div>
+              <div className="relative rotate-[-2deg] overflow-hidden rounded-2xl bg-[#F5F9FF] shadow-ofc-md ring-1 ring-[#DAE3F0] motion-safe:transition-transform motion-safe:hover:rotate-0">
                 <Image
                   src={guide.ogImageWebp}
                   alt={siteGuideOgAlt(guide)}
                   width={1200}
                   height={630}
                   className="h-auto w-full object-cover"
-                  sizes="(max-width: 1024px) 280px, 320px"
+                  sizes="(max-width: 1024px) 300px, 360px"
                   priority
-                  quality={75}
+                  quality={80}
                 />
               </div>
             </figure>
-            <GuideChatgptBtpDownloadCard />
           </div>
         </div>
       </section>
 
-      <section className="py-10 md:py-12" aria-labelledby="en-bref-guide-chatgpt">
-        <div className="ofc-section-inner">
-          <div className="rounded-xl border border-slate-200 bg-[#F2F2F2] px-5 py-4">
-            <h2 id="en-bref-guide-chatgpt" className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
-              En bref
-            </h2>
-            <p className="mt-2 text-base leading-relaxed text-slate-800">{GUIDE_CHATGPT_BTP_EN_BREF}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-6 md:pb-8" aria-labelledby="guide-sommaire-web">
-        <div className="ofc-section-inner">
-          <nav className="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="guide-sommaire-web">
-            <h2 id="guide-sommaire-web" className="font-display text-lg font-bold text-slate-900">
-              Sommaire de la page
-            </h2>
-            <ol className="mt-3 list-decimal space-y-1 pl-5 text-base">
-              {GUIDE_CHATGPT_BTP_WEB_SOMMAIRE.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className={OFC_LINK}>
-                    {item.label}
-                  </a>
+      {/* Bandeau chiffres clés */}
+      <section
+        className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-4 md:py-5"
+        aria-label="Le guide en un coup d’œil"
+      >
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+          <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-0">
+            {GUIDE_CHATGPT_BTP_STATS.map(({ k, v }, idx) => {
+              const Icon = BANDEAU_ICONS[idx] ?? FileText;
+              return (
+                <li
+                  key={k}
+                  className="flex min-w-0 items-start gap-3 md:border-r md:border-[#377CF3]/15 md:px-4 last:md:border-r-0"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15">
+                    <Icon className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold text-[#101936] md:text-base">{k}</p>
+                    <p className="mt-0.5 text-xs leading-snug text-ofc-ink-muted md:text-sm">{v}</p>
+                  </div>
                 </li>
-              ))}
-            </ol>
-          </nav>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      <section className="pb-10 md:pb-12" aria-labelledby="contenu">
-        <div className="ofc-section-inner">
-          <h2 id="contenu" className="scroll-mt-24 font-display text-2xl font-bold text-slate-900 md:text-2xl">
+      {/* Sommaire page */}
+      <AccueilMaquetteSection tone="white" aria-labelledby="guide-sommaire-web">
+        <nav className="mx-auto max-w-3xl rounded-xl border border-[#DAE3F0] bg-white p-5 shadow-sm">
+          <h2 id="guide-sommaire-web" className="font-display text-base font-bold text-[#081A3D]">
+            Sommaire de la page
+          </h2>
+          <ol className="mt-3 columns-1 gap-x-8 text-sm sm:columns-2">
+            {GUIDE_CHATGPT_BTP_WEB_SOMMAIRE.map((item) => (
+              <li key={item.id} className="mb-1.5 break-inside-avoid">
+                <a href={`#${item.id}`} className={`${OFC_LINK} font-medium`}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </AccueilMaquetteSection>
+
+      {/* Présentation */}
+      <AccueilMaquetteSection
+        id="presentation-guide-chatgpt"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="presentation-guide-chatgpt-title"
+      >
+        <div className="mx-auto max-w-3xl">
+          <h2
+            id="presentation-guide-chatgpt-title"
+            className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl"
+          >
             Que contient le guide ChatGPT BTP ?
           </h2>
-          <div className="mt-6 xl:grid xl:grid-cols-2 xl:gap-x-12 xl:gap-y-6">
-            <p className="leading-relaxed text-slate-700">
+          <div className="mt-6 space-y-4 text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">
+            <p>
               Vous y trouvez la prise en main (Chat et Work), la méthode CRAFT, une démonstration de compte rendu, dix
               prompts chantier, puis projets, skills, Espace partagé, plugins, navigation assistée, application de
               bureau, Codex et usages dans Excel, Word et PowerPoint.
             </p>
-            <p className="mt-4 leading-relaxed text-slate-700 xl:mt-0">
+            <ul className="list-disc space-y-2 pl-5 text-[#081A3D]">
+              {PRESENTATION_BULLETS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>
               Des chapitres dédiés couvrent la sécurité des données, le RGPD, un comparatif Claude / ChatGPT, les grilles
               tarifaires relevées fin novembre 2026 et un plan sur 30 jours pour installer des routines fiables dans
               l&apos;équipe travaux.
             </p>
+            <p className="text-xs text-ofc-ink-subtle">
+              Mis à jour le {formatSiteGuideDateFr(guide.dateModified)} — {guide.version} — {guide.pages} pages.
+            </p>
           </div>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section className="border-b bg-[#F2F2F2] ofc-band" aria-labelledby="why-guide-chatgpt">
-        <div className="ofc-section-inner">
-          <h2 id="why-guide-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
-            Pourquoi ce guide ?
-          </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {GUIDE_CHATGPT_BTP_STATS.map((c) => (
-              <div key={c.k} className="rounded-2xl border-2 border-[#377CF3] bg-white p-5 shadow-sm">
-                <p className="font-display text-2xl font-bold text-[#377CF3]">{c.k}</p>
-                <p className="mt-2 text-sm text-slate-700">{c.v}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="ofc-band" aria-labelledby="nouveautes-v9-chatgpt">
-        <div className="ofc-section-inner">
-          <h2 id="nouveautes-v9-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
-            Nouveautés de la version 9
-          </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {GUIDE_CHATGPT_BTP_V9_NOUVEAUTES.map((t) => (
-              <div key={t} className="rounded-2xl p-6" style={{ backgroundColor: '#D4E3FC' }}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">Nouveau en V9</p>
-                <p className="mt-2 font-medium text-slate-900">{t}</p>
-              </div>
-            ))}
-            {GUIDE_CHATGPT_BTP_EDITIONS_ANTERIEURES.map((t) => (
-              <div key={t} className="rounded-2xl border border-slate-200 bg-white p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Déjà au cœur du guide</p>
-                <p className="mt-2 font-medium text-slate-800">{t}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-slate-200 bg-[#F8FAFC] ofc-band" aria-labelledby="fonctionnalites-chatgpt">
-        <div className="ofc-section-inner">
-          <h2 id="fonctionnalites-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
-            Les fonctionnalités de ChatGPT appliquées au BTP
-          </h2>
-          <p className="mt-3 max-w-3xl text-slate-600">Synthèse alignée sur le chapitre « La boîte à outils ChatGPT » du PDF.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {GUIDE_CHATGPT_BTP_FEATURES.map((row) => (
-              <article key={row.name} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h3 className="font-display text-lg font-semibold text-slate-900">{row.name}</h3>
-                <p className="mt-2 text-slate-700">{row.usage}</p>
-                <p className="mt-3 text-xs text-slate-500">{row.note}</p>
+      {/* Fonctionnalités */}
+      <AccueilMaquetteSection
+        id="fonctionnalites-chatgpt"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="fonctionnalites-chatgpt-title"
+      >
+        <AccueilMaquetteHeading
+          id="fonctionnalites-chatgpt-title"
+          title="Les fonctionnalités de ChatGPT appliquées au BTP"
+          description="Des usages concrets et opérationnels pour vos missions de chantier et vos documents."
+        />
+        <p className="mx-auto mt-2 max-w-2xl text-center text-xs text-ofc-ink-muted">
+          Toutes les briques ne sont pas incluses dans chaque abonnement. Le guide détaille les conditions ; synthèse
+          ci-dessous.
+        </p>
+        <RevealGroupShell
+          as="ul"
+          itemAs="li"
+          className="accueil-maquette__grid !mt-6 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          staggerMs={ACCUEIL_MOTION_REVEAL.staggerMs}
+          distance={ACCUEIL_MOTION_REVEAL.distance}
+        >
+          {GUIDE_CHATGPT_BTP_FEATURES.map((row) => {
+            const Icon = FEATURE_ICON_BY_NAME[row.name] ?? MessageSquare;
+            return (
+              <article
+                key={row.name}
+                className="flex h-full min-h-[10.5rem] flex-col rounded-xl border border-[#DAE3F0] bg-white p-4 shadow-sm"
+              >
+                <span className="accueil-maquette-card__icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#0755E8]">
+                  <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                </span>
+                <h3 className="mt-2.5 font-display text-[0.9375rem] font-bold leading-snug text-[#081A3D]">{row.name}</h3>
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ofc-ink-muted">{row.usage}</p>
+                <p className="mt-2 text-[10px] leading-snug text-ofc-ink-subtle">{row.note}</p>
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
+            );
+          })}
+        </RevealGroupShell>
+      </AccueilMaquetteSection>
 
-      <section className="ofc-band" aria-labelledby="sommaire-pdf-chatgpt">
-        <div className="ofc-section-inner">
-          <h2 id="sommaire-pdf-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
+      {/* Nouveautés V9 */}
+      <AccueilMaquetteSection
+        id="nouveautes-v9"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="nouveautes-v9-title"
+      >
+        <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance}>
+          <div className="overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm">
+            <div className="grid gap-6 p-5 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)_auto] lg:items-center lg:gap-8">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0755E8] sm:text-[11px]">
+                  Nouveautés {guide.version}
+                </p>
+                <h2 id="nouveautes-v9-title" className="mt-2 font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
+                  Ce qui change dans cette nouvelle version
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">
+                  La V9 enrichit le socle des éditions précédentes. Les thèmes ci-dessous sont ceux mis à jour dans le PDF
+                  de novembre 2026.
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-[#081A3D]">
+                  {GUIDE_CHATGPT_BTP_V9_NOUVEAUTES.map((line) => (
+                    <li key={line} className="flex gap-2">
+                      <ClipboardCheck
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0755E8]"
+                        strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE}
+                        aria-hidden
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <figure className="relative mx-auto w-full max-w-md overflow-hidden rounded-xl border border-[#DAE3F0] bg-[#F5F9FF]">
+                <Image
+                  src={NOUVEAUTES_VISUAL.src}
+                  alt={NOUVEAUTES_VISUAL.alt}
+                  width={NOUVEAUTES_VISUAL.width}
+                  height={NOUVEAUTES_VISUAL.height}
+                  className="h-auto w-full object-cover"
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  loading="lazy"
+                  quality={72}
+                />
+              </figure>
+              <div className="flex shrink-0 flex-col items-stretch gap-2 sm:min-w-[14rem] lg:items-end">
+                <a href={guide.pdfPath} download={pdfFileName} className={BTN_PRIMARY} data-cta="guide-chatgpt-download-v9">
+                  <Download className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                  Télécharger le guide PDF
+                </a>
+                <p className="text-center text-xs text-ofc-ink-muted lg:text-right">
+                  {guide.pages} pages · PDF {guide.pdfSize} · {editionLabel}
+                </p>
+              </div>
+            </div>
+          </div>
+        </RevealShell>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {GUIDE_CHATGPT_BTP_EDITIONS_ANTERIEURES.map((t) => (
+            <li key={t} className="rounded-xl border border-[#DAE3F0] bg-white p-4 text-sm text-[#081A3D] shadow-sm">
+              <p className="text-[10px] font-bold uppercase tracking-wide text-ofc-ink-subtle">Déjà au cœur du guide</p>
+              <p className="mt-1 font-medium">{t}</p>
+            </li>
+          ))}
+        </ul>
+      </AccueilMaquetteSection>
+
+      {/* Prompts */}
+      <AccueilMaquetteSection
+        id="prompts-chantier"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="prompts-chantier-title"
+      >
+        <AccueilMaquetteHeading
+          id="prompts-chantier-title"
+          title="Votre bibliothèque de prompts métier"
+          description="Des modèles prêts à l'emploi pour gagner du temps sur vos documents du quotidien."
+        />
+        <p className="mx-auto mt-2 max-w-2xl text-center text-xs text-ofc-ink-muted">
+          Contenu aligné sur le PDF (p. 7). Remplacez les [crochets], joignez vos pièces, relisez avant envoi.
+        </p>
+        <GuideClaudePromptsMaquette prompts={GUIDE_CONDUCTEUR_PROMPTS} />
+      </AccueilMaquetteSection>
+
+      {/* Parcours 4 parties */}
+      <AccueilMaquetteSection
+        id="parcours-sommaire"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="parcours-sommaire-title"
+      >
+        <AccueilMaquetteHeading
+          id="parcours-sommaire-title"
+          title="Le sommaire du guide"
+          description="Quatre parties pour passer de la prise en main au déploiement en entreprise."
+        />
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {GUIDE_CHATGPT_BTP_PARCOURS.map((step) => (
+            <li key={step.step}>
+              <a
+                href={`#${step.anchor}`}
+                className="group flex h-full flex-col rounded-xl border border-[#DAE3F0] bg-white p-4 shadow-sm motion-safe:transition-shadow motion-safe:hover:shadow-md"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0755E8] text-sm font-bold text-white">
+                  {step.step}
+                </span>
+                <h3 className="mt-3 font-display text-sm font-bold text-[#081A3D]">{step.title}</h3>
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ofc-ink-muted">{step.description}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0755E8]">
+                  Voir le détail
+                  <ArrowRight
+                    className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                    strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE}
+                    aria-hidden
+                  />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </AccueilMaquetteSection>
+
+      {/* Sommaire PDF détaillé */}
+      <AccueilMaquetteSection
+        id="sommaire-pdf"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="sommaire-pdf-chatgpt-title"
+      >
+        <div className="mx-auto max-w-3xl">
+          <h2 id="sommaire-pdf-chatgpt-title" className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
             Sommaire du guide PDF
           </h2>
-          <p className="mt-3 max-w-3xl text-slate-600">
-            Numéros de page du fichier « guide-chatgpt-btp-conducteur-de-travaux.pdf » (V9).
+          <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted">
+            Organisation en quatre parties. Les numéros de page renvoient au fichier « {pdfFileName} » ({guide.version}
+            ).
           </p>
-          <div className="mt-10 space-y-10">
+          <div className="mt-8 space-y-8">
             {GUIDE_CHATGPT_BTP_SOMMAIRE_PDF.map((bloc) => (
               <div key={bloc.rubrique}>
-                <h3 className="font-display text-lg font-bold text-slate-900">{bloc.rubrique}</h3>
-                <ul className="mt-4 space-y-3">
+                <h3 className="font-display text-base font-bold text-[#081A3D]">{bloc.rubrique}</h3>
+                <ul className="mt-3 space-y-2">
                   {bloc.items.map((item) => (
                     <li
-                      key={`${bloc.rubrique}-${item.page}`}
-                      className="rounded-2xl border border-slate-200 bg-[#F2F2F2] p-5 text-sm text-slate-700"
+                      key={`${bloc.rubrique}-${item.page}-${item.label.slice(0, 32)}`}
+                      className="rounded-xl border border-[#DAE3F0] bg-[#F8FAFC] p-4 text-sm text-ofc-ink-muted"
                     >
-                      <span className="font-semibold text-[#377CF3]">p. {item.page}</span>
+                      <span className="font-semibold text-[#0755E8]">p. {item.page}</span>
                       {' — '}
                       {item.label}
                     </li>
@@ -227,124 +510,134 @@ export function GuideChatgptBtpLandingPage() {
             ))}
           </div>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section
-        id="prompts-chantier"
-        className="scroll-mt-24 border-y border-slate-200 bg-white ofc-band"
-        aria-labelledby="prompts-heading"
+      {/* Avant / après */}
+      <AccueilMaquetteSection
+        id="exemple-avant-apres"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="exemple-avant-apres-title"
       >
-        <div className="ofc-section-inner">
-          <h2 id="prompts-heading" className="font-display text-2xl font-bold md:text-2xl">
-            Les 10 prompts du guide
-          </h2>
-          <p className="mt-3 max-w-3xl text-slate-600">
-            Remplacez les [crochets], joignez vos pièces, relisez chaque sortie avant envoi.
-          </p>
-          <GuidePromptsList prompts={GUIDE_CONDUCTEUR_PROMPTS} variant="landing" />
-        </div>
-      </section>
-
-      <section className="ofc-band" aria-labelledby="exemple-cr-chatgpt">
-        <div className="ofc-section-inner">
-          <h2 id="exemple-cr-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
-            Démonstration : compte rendu de chantier
-          </h2>
-          <p className="mt-3 max-w-3xl text-slate-600">
-            Illustration alignée sur l&apos;exemple fictif du PDF (chantier « Groupe scolaire des Tilleuls »).
-          </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-[#F2F2F2] p-6">
-              <p className="text-sm font-semibold text-slate-500">Avant</p>
-              <p className="mt-3 text-slate-800 leading-relaxed">{GUIDE_CHATGPT_BTP_AVANT_APRES.avant}</p>
-            </div>
-            <div className="rounded-2xl border-2 border-[#377CF3] bg-white p-6 shadow-sm">
-              <p className="text-sm font-semibold text-[#377CF3]">Après — avec vigilance</p>
-              <p className="mt-3 text-slate-800 leading-relaxed">{GUIDE_CHATGPT_BTP_AVANT_APRES.apres}</p>
-            </div>
+        <AccueilMaquetteHeading
+          id="exemple-avant-apres-title"
+          title="Démonstration : compte rendu de chantier"
+          description="Illustration alignée sur l'exemple fictif du PDF (chantier « Groupe scolaire des Tilleuls »)."
+        />
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="rounded-xl border border-[#DAE3F0] bg-white p-5 shadow-sm">
+            <p className="text-xs font-bold uppercase tracking-wide text-ofc-ink-subtle">Avant</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#081A3D]">{GUIDE_CHATGPT_BTP_AVANT_APRES.avant}</p>
+          </div>
+          <div className="rounded-xl border border-[#0755E8]/40 bg-white p-5 shadow-sm ring-1 ring-[#0755E8]/20">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#0755E8]">Après — avec vigilance</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#081A3D]">{GUIDE_CHATGPT_BTP_AVANT_APRES.apres}</p>
           </div>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section
+      {/* Piège */}
+      <AccueilMaquetteSection
         id="piege"
-        className="scroll-mt-24 border-y border-slate-200 bg-[#F8FAFC] ofc-band"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
         aria-labelledby="piege-title"
       >
-        <div className="ofc-section-inner max-w-3xl">
-          <h2 id="piege-title" className="font-display text-2xl font-bold md:text-2xl">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="piege-title" className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
             Le piège à connaître : relire chaque ligne
           </h2>
-          <p className="mt-4 leading-relaxed text-slate-700">
+          <p className="mt-4 text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">
             Dans la démonstration du guide, ChatGPT ajoute parfois une action qui ne figurait pas dans vos notes —
             formulation plausible, mais fausse. La relecture ligne par ligne reste obligatoire : validez les faits, les
             dates, les entreprises citées et les réserves avant tout envoi ou archivage dans le dossier chantier.
           </p>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section
-        id="prudence"
-        className="scroll-mt-24 ofc-band"
-        aria-labelledby="prudence-title"
+      {/* Checklist + prudence */}
+      <AccueilMaquetteSection
+        id="checklist-prudence"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="checklist-prudence-title"
       >
-        <div className="ofc-section-inner max-w-3xl">
-          <h2 id="prudence-title" className="font-display text-2xl font-bold md:text-2xl">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="checklist-prudence-title" className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
             Les règles de prudence
           </h2>
-          <p className="mt-4 text-slate-700 leading-relaxed">
+          <p className="mt-2 text-sm text-ofc-ink-muted">
             Comptes entreprise, interdiction des pièces confidentielles non anonymisées, double contrôle des montants ou
             des délais, vérification des références réglementaires : ces règles valent pour chaque livrable IA, du
             courrier à la synthèse de CCTP.
           </p>
-          <h3 className="mt-8 font-display text-lg font-bold text-slate-900">Checklist « Es-tu sûr ? »</h3>
-          <ul className="mt-4 space-y-3">
+          <h3 className="mt-6 font-display text-base font-bold text-[#081A3D]">Checklist « Es-tu sûr ? »</h3>
+          <p className="mt-1 text-sm text-ofc-ink-muted">
+            Les livrables générés sont des documents de travail : ils doivent être contrôlés avant diffusion.
+          </p>
+          <ul className="mt-5 space-y-2">
             {GUIDE_CHATGPT_BTP_CHECKLIST.map((item) => (
-              <li key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-800">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#377CF3]" aria-hidden />
+              <li
+                key={item}
+                className="flex gap-3 rounded-xl border border-[#DAE3F0] bg-white px-4 py-3 text-sm text-[#081A3D]"
+              >
+                <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0755E8]" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section id="a-retenir" className="scroll-mt-24 ofc-band border-t border-slate-200 bg-white" aria-labelledby="a-retenir-title">
-        <div className="ofc-section-inner max-w-3xl">
-          <h2 id="a-retenir-title" className="font-display text-2xl font-bold md:text-2xl">
+      {/* À retenir */}
+      <AccueilMaquetteSection
+        id="a-retenir"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="a-retenir-title"
+      >
+        <div className="mx-auto max-w-3xl">
+          <h2 id="a-retenir-title" className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
             À retenir
           </h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-700">
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">
             {GUIDE_CHATGPT_BTP_A_RETENIR.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section
-        id="pour-qui"
-        className="scroll-mt-24 border-t border-slate-200 bg-white ofc-band"
-        aria-labelledby="pour-qui-title"
+      {/* Audience */}
+      <AccueilMaquetteSection
+        id="audience-chatgpt"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="audience-chatgpt-title"
       >
-        <div className="ofc-section-inner">
-          <h2 id="pour-qui-title" className="font-display text-2xl font-bold md:text-2xl">
-            Pour qui est ce guide ?
-          </h2>
-          <div className="mt-8 flex gap-4 rounded-2xl border border-slate-200 bg-[#F2F2F2] p-5 md:max-w-2xl">
-            <HardHat className="h-10 w-10 shrink-0 text-[#377CF3]" strokeWidth={1.5} aria-hidden />
-            <p className="text-slate-700 leading-relaxed">
-              Conducteurs de travaux, chefs de chantier, chargés d&apos;affaires, assistants travaux et dirigeants de PME du
-              BTP qui structurent leurs échanges écrits (MOE, MOA, entreprises) sans déléguer la responsabilité des
-              contenus. Le guide reste accessible : consignes en français, captures d&apos;écran, aucune ligne de code.
-            </p>
-          </div>
-        </div>
-      </section>
+        <AccueilMaquetteHeading id="audience-chatgpt-title" title="Pour qui est ce guide ?" />
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDE_CHATGPT_BTP_AUDIENCE.map((card, idx) => {
+            const Icon = AUDIENCE_ICONS[idx] ?? HardHat;
+            return (
+              <li key={card.title} className="flex gap-3 rounded-xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#0755E8]">
+                  <Icon className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                </span>
+                <div>
+                  <p className="font-display text-sm font-bold text-[#081A3D]">{card.title}</p>
+                  <p className="mt-0.5 text-xs text-ofc-ink-muted">{card.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </AccueilMaquetteSection>
 
-      <section className="border-t border-slate-200 bg-[#F2F2F2] ofc-band" aria-labelledby="about-laure-chatgpt">
-        <div className="ofc-section-inner grid gap-10 md:grid-cols-[200px_1fr] md:items-center">
-          <div className="relative mx-auto aspect-square w-full max-w-[200px] overflow-hidden rounded-2xl border border-slate-200 shadow-md">
+      {/* Laure */}
+      <AccueilMaquetteSection tone="white" aria-labelledby="about-laure-chatgpt">
+        <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-[200px_1fr] md:items-center">
+          <div className="relative mx-auto aspect-square w-full max-w-[200px] overflow-hidden rounded-2xl border border-[#DAE3F0] shadow-sm">
             <Image
               src={PHOTOS.siteAvatar.src}
               alt={PHOTOS.siteAvatar.alt}
@@ -357,111 +650,135 @@ export function GuideChatgptBtpLandingPage() {
             />
           </div>
           <div>
-            <h2 id="about-laure-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
+            <h2 id="about-laure-chatgpt" className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
               Qui est Laure Olivié ?
             </h2>
-            <p className="mt-4 text-slate-700 leading-relaxed">
+            <p className="mt-3 text-sm leading-relaxed text-ofc-ink-muted md:text-base">
               Formatrice IA spécialisée BTP — Laure Olivié, organisme certifié Qualiopi. Sessions avec la FFB, le CNAM et
               de nombreuses PME du bâtiment en Île-de-France.
             </p>
-            <p className="mt-3 font-semibold text-slate-900">
+            <p className="mt-2 text-sm font-semibold text-[#081A3D]">
               {formatNoteSatisfactionAffichageComplet()} · Qualiopi · Constructys
             </p>
-            <p className="mt-4 text-sm font-medium text-slate-600">Références : FFB · CNAM</p>
+            <p className="mt-2 text-xs font-medium text-ofc-ink-subtle">Références : FFB · CNAM</p>
           </div>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section
+      {/* Formation associée */}
+      {formation ? (
+        <AccueilMaquetteSection
+          id="formation-associee"
+          tone="muted"
+          className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+          aria-labelledby="formation-associee-title"
+        >
+          <div className="overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#EAF3FF]/60 shadow-sm">
+            <div className="grid gap-0 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] lg:items-stretch">
+              <div className="relative min-h-[12rem] bg-[#EAF3FF] lg:min-h-[16rem]">
+                <Image
+                  src={formation.image}
+                  alt={`Visuel formation ${formation.titre}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  loading="lazy"
+                  quality={70}
+                />
+              </div>
+              <div className="flex flex-col bg-white p-5 md:p-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0755E8]">Formation associée</p>
+                <h2
+                  id="formation-associee-title"
+                  className="mt-2 font-display text-xl font-extrabold text-[#081A3D] md:text-2xl"
+                >
+                  {formation.titre}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted">{formation.promesse}</p>
+                <ul className="mt-4 flex flex-wrap gap-4 text-xs text-[#081A3D] md:text-sm">
+                  <li className="flex items-center gap-2">
+                    <Timer className="h-4 w-4 text-[#0755E8]" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                    {libelleDureeFormation(formation)}
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#0755E8]" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                    Présentiel · Île-de-France
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Users className="h-4 w-4 text-[#0755E8]" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                    {libelleEffectifFormation(formation)}
+                  </li>
+                </ul>
+                <p className="mt-4 text-sm leading-relaxed text-ofc-ink-muted">
+                  Pour aller au-delà du PDF, la formation IA et conduite de travaux permet de pratiquer en présentiel en
+                  Île-de-France sur vos dossiers anonymisés — Débutant, Avancé et Approfondi, inter ou intra. Prise en
+                  charge OPCO/Constructys selon éligibilité.
+                </p>
+                <div className="mt-6 flex flex-col flex-wrap gap-2.5 sm:flex-row">
+                  <Link href={formationHref(formation)} className={BTN_PRIMARY} data-cta="guide-chatgpt-formation">
+                    Découvrir la formation
+                    <ArrowRight className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                  </Link>
+                  <CtaDevis
+                    href={`${LINKS.contact}?formation=ia-conduite-travaux-suivi-chantier`}
+                    variant="secondary"
+                    className={`${BTN_SECONDARY} !border-[#DAE3F0]`}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </AccueilMaquetteSection>
+      ) : null}
+
+      {/* Auteur */}
+      <AccueilMaquetteSection
         id="auteur"
-        className="scroll-mt-24 ofc-band"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
         aria-labelledby="guide-author"
       >
-        <div className="ofc-section-inner max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
-          <h2 id="guide-author" className="font-display text-xl font-bold text-slate-900">
+        <div className="mx-auto max-w-3xl rounded-xl border border-[#DAE3F0] bg-white p-6 shadow-sm">
+          <h2 id="guide-author" className="font-display text-lg font-bold text-[#081A3D]">
             Qui a écrit ce guide ?
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-700">{GUIDE_CHATGPT_BTP_AUTHOR_BIO}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ofc-ink-muted md:text-base">{GUIDE_CHATGPT_BTP_AUTHOR_BIO}</p>
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section
-        id="formation"
-        className="scroll-mt-24 ofc-band border-t border-slate-200"
-        aria-labelledby="formation-chatgpt"
+      {/* FAQ */}
+      <AccueilMaquetteSection
+        id="faq"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="faq-guide-chatgpt-title"
       >
-        <div className="ofc-section-inner">
-          <h2 id="formation-chatgpt" className="font-display text-2xl font-bold md:text-2xl">
-            Se former en présentiel en Île-de-France
-          </h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">
-            Pour aller au-delà du PDF, la formation{' '}
-            <Link href={LINKS.formationConduiteTravauxSuiviChantier} className={OFC_LINK}>
-              IA et conduite de travaux
-            </Link>{' '}
-            et le catalogue OFC permettent de pratiquer en présentiel en Île-de-France sur vos dossiers anonymisés —
-            Débutant, Avancé et Approfondi, inter ou intra. Prise en charge OPCO/Constructys selon éligibilité.
-          </p>
-          <p className="mt-4 text-slate-700">
-            Parcourir toutes les sessions sur{' '}
-            <Link href={LINKS.formations} className={OFC_LINK}>
-              la page formations
-            </Link>
-            .
-          </p>
-          <ul className="mt-6 list-disc space-y-2 pl-5 text-slate-700">
-            <li>Présentiel inter-entreprises et intra-entreprise dans les locaux de l&apos;entreprise — Île-de-France.</li>
-            <li>Prise en charge OPCO/Constructys selon éligibilité.</li>
-          </ul>
-          <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
-            <Link
-              href={LINKS.formations}
-              className="inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#377CF3] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2f6bd4]"
-            >
-              Découvrir les formations
-            </Link>
-            <CtaDevis variant="secondary" className="inline-flex min-h-11 items-center justify-center rounded-[8px] px-6 py-3 text-base font-semibold" />
-            <RdvLink
-              origin="ressources-guide-chatgpt-btp-formation-rdv"
-              variant="secondary"
-              className="inline-flex min-h-11 items-center justify-center rounded-[8px] px-6 py-3 text-base font-semibold"
-            />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] lg:items-start">
+          <div className="min-w-0">
+            <p className="font-display text-3xl font-extrabold tracking-tight text-[#101936]" aria-hidden>
+              FAQ
+            </p>
+            <span className="mt-2 block h-1 w-10 rounded-full bg-[#377CF3]" aria-hidden />
+            <h2 id="faq-guide-chatgpt-title" className="mt-4 font-display text-lg font-extrabold text-[#101936] md:text-xl">
+              Questions fréquentes
+            </h2>
           </div>
+          <AccueilFaqMaquetteList items={guideChatgptFaqItems()} />
         </div>
-      </section>
+      </AccueilMaquetteSection>
 
-      <section id="faq" className="scroll-mt-24 ofc-band" aria-labelledby="faq-guide-chatgpt">
-        <div className="ofc-section-inner max-w-3xl">
-          <h2 id="faq-guide-chatgpt" className="font-display text-2xl font-bold">
-            Questions fréquentes
-          </h2>
-          <ul className="mt-8 space-y-6">
-            {GUIDE_CHATGPT_BTP_FAQ.map((item) => (
-              <li key={item.question} className="border-b border-slate-200 pb-6">
-                <p className="font-semibold text-slate-900">{item.question}</p>
-                {item.question === 'Existe-t-il le même guide pour Claude ?' ? (
-                  <p className="mt-2 text-slate-600">
-                    Oui :{' '}
-                    <Link href={LINKS.guideClaudeBtpConducteur} className={OFC_LINK}>
-                      le guide Claude BTP
-                    </Link>
-                    .
-                  </p>
-                ) : (
-                  <p className="mt-2 text-slate-600">{item.answer}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="historique" className="scroll-mt-24 ofc-band border-t border-slate-200 bg-white" aria-labelledby="guide-changelog">
-        <div className="ofc-section-inner max-w-3xl">
-          <h2 id="guide-changelog" className="font-display text-xl font-bold text-slate-900">
+      {/* Historique */}
+      <AccueilMaquetteSection
+        id="historique"
+        tone="white"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="guide-changelog"
+      >
+        <div className="mx-auto max-w-3xl">
+          <h2 id="guide-changelog" className="font-display text-lg font-bold text-[#081A3D]">
             Historique des mises à jour
           </h2>
-          <ul className="mt-4 space-y-3 text-base text-slate-700">
+          <ul className="mt-4 space-y-3 text-sm text-ofc-ink-muted">
             {guide.changelog.map((entry) => (
               <li key={`${entry.date}-${entry.text.slice(0, 24)}`}>
                 <time dateTime={entry.date}>{formatSiteGuideDateFr(entry.date)}</time>
@@ -471,62 +788,93 @@ export function GuideChatgptBtpLandingPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </AccueilMaquetteSection>
+
+      {/* Ressources complémentaires — cartes */}
+      <AccueilMaquetteSection
+        id="ressources-complementaires"
+        tone="muted"
+        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
+        aria-labelledby="ressources-complementaires-title"
+      >
+        <AccueilMaquetteHeading
+          id="ressources-complementaires-title"
+          title="Ressources complémentaires"
+          description="Guides, tutoriels et formations pour poursuivre votre montée en compétences IA."
+        />
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDE_CHATGPT_BTP_RESSOURCES_LINKS.slice(0, 6).map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="accueil-maquette-card--interactive group flex h-full min-h-[7rem] flex-col rounded-xl border border-[#DAE3F0] bg-white p-4 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#0755E8]">
+                    <FileText className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                  </span>
+                  <AccueilMaquetteArrowButton className="!h-9 !w-9 opacity-90" />
+                </div>
+                <p className="mt-2 font-display text-sm font-bold leading-snug text-[#081A3D]">{link.label}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="mx-auto mt-4 max-w-3xl space-y-2 text-sm">
+          {GUIDE_CHATGPT_BTP_RESSOURCES_LINKS.slice(6).map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className={OFC_LINK}>
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </AccueilMaquetteSection>
 
       {maillage ? (
-        <MaillageRessourceFromConfig
-          config={maillage}
-          currentPath={PATH}
-          excludeHrefs={[LINKS.ressourcesTutos, LINKS.formations]}
-        />
+        <AccueilMaquetteSection tone="white">
+          <MaillageRessourceFromConfig
+            config={maillage}
+            currentPath={PATH}
+            excludeHrefs={[LINKS.ressourcesTutos, LINKS.formations]}
+          />
+        </AccueilMaquetteSection>
       ) : null}
 
-      <section className="ofc-band border-t border-slate-200 bg-white" aria-labelledby="ressources-complementaires-chatgpt">
-        <div className="ofc-section-inner max-w-3xl">
-          <h2 id="ressources-complementaires-chatgpt" className="font-display text-xl font-bold text-slate-900">
-            Ressources complémentaires
-          </h2>
-          <ul className="mt-4 space-y-2 text-base">
-            {GUIDE_CHATGPT_BTP_RESSOURCES_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={OFC_LINK}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="border-t border-slate-200 bg-[#377CF3] py-12 text-center text-white">
-        <div className="mx-auto max-w-2xl px-4">
-          <h2 className="font-display text-xl font-bold md:text-2xl">
-            Vous souhaitez intégrer ChatGPT dans votre entreprise du BTP ?
-          </h2>
-          <p className="mt-3 text-white/95">
-            Échangeons sur vos besoins et vos cas d&apos;usage métier pour construire une formation adaptée à vos
-            équipes.
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <RdvLink
-              origin="ressources-guide-chatgpt-btp-contact-rdv-page-calendly"
-              variant="unstyled"
-              className="inline-flex rounded-xl bg-white px-6 py-3 font-semibold text-[#377CF3] shadow-sm hover:bg-[#F2F2F2]"
-            />
-            <CtaDevis
-              variant="secondary"
-              className="inline-flex rounded-xl border-2 border-white bg-transparent px-6 py-3 font-semibold text-white hover:bg-white/10"
-            />
+      {/* CTA final */}
+      <section className="bg-white py-8 md:py-10" aria-labelledby="guide-chatgpt-cta-final">
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+          <div className="relative overflow-hidden rounded-2xl bg-[#071B42] p-6 md:p-8">
+            <div className="relative z-10 max-w-xl">
+              <h2 id="guide-chatgpt-cta-final" className="font-display text-xl font-extrabold text-white md:text-2xl">
+                Vous souhaitez intégrer ChatGPT dans votre entreprise du BTP ?
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/90 md:text-[0.9375rem]">
+                Échangeons sur vos besoins et vos cas d&apos;usage métier pour construire une formation adaptée à vos
+                équipes — présentiel en Île-de-France.
+              </p>
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                <RdvLink
+                  origin="ressources-guide-chatgpt-btp-contact-rdv-page-calendly"
+                  data-cta="visio-guide-chatgpt"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0755E8] hover:bg-white/95 sm:w-auto"
+                />
+                <CtaDevis
+                  variant="secondary"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border-2 border-white bg-transparent px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 sm:w-auto"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="ofc-section-inner py-8 text-center text-sm text-slate-500">
-        <Link href={SCHEMA_LINKEDIN_PROFILE_URL} className="text-[#377CF3] hover:underline">
+      <div className={`${OFC_SECTION_INNER} py-8 text-center text-sm text-ofc-ink-subtle`}>
+        <Link href={SCHEMA_LINKEDIN_PROFILE_URL} className="text-[#0755E8] hover:underline">
           LinkedIn — Laure Olivié
         </Link>
         {' · '}
-        <Link href={LINKS.contact} className="text-[#377CF3] hover:underline">
+        <Link href={LINKS.contact} className="text-[#0755E8] hover:underline">
           Demander un devis
         </Link>
       </div>

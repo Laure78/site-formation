@@ -1,6 +1,18 @@
 import { LINKS } from '@/lib/internal-links';
 import type { GuideFaqItem } from '@/lib/schema/guide';
 
+export const GUIDE_CHATGPT_BTP_PATH = '/ressources/guide-chatgpt-btp' as const;
+
+export const GUIDE_CHATGPT_BTP_H1 = 'Le guide ChatGPT BTP — Le conducteur de travaux augmenté';
+
+export const GUIDE_CHATGPT_BTP_INTRO =
+  'Découvrez comment utiliser ChatGPT dans vos activités quotidiennes : comptes rendus de chantier, courriers, comparatifs de devis, synthèses CCTP, suivi des réserves et préparation des livrables.';
+
+export const GUIDE_CHATGPT_BTP_INTRO_SECOND =
+  'Un guide pratique illustré de captures d’écran pour intégrer progressivement ChatGPT dans votre entreprise du BTP — prompts, projets, skills, Espace, plugins, mode Work et tâches planifiées.';
+
+export const GUIDE_CHATGPT_BTP_FORMATION_CODE = 'NIV-03' as const;
+
 export const GUIDE_CHATGPT_BTP_EN_BREF =
   'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en entreprise.';
 
@@ -12,18 +24,79 @@ export const GUIDE_CHATGPT_BTP_A_RETENIR = [
   'Pour une PME, l’offre Business convient dès 2 utilisateurs.',
 ] as const;
 
-/** Ancres conservées depuis l’ancienne page `GuidePage`. */
+/** Ancres de navigation — page web (sans doublon d’URL). */
 export const GUIDE_CHATGPT_BTP_WEB_SOMMAIRE = [
-  { id: 'contenu', label: 'Que contient le guide ChatGPT BTP ?' },
-  { id: 'pour-qui', label: 'Pour qui est ce guide ?' },
+  { id: 'presentation-guide-chatgpt', label: 'Présentation du guide' },
+  { id: 'fonctionnalites-chatgpt', label: 'Fonctionnalités ChatGPT appliquées au BTP' },
+  { id: 'nouveautes-v9', label: 'Nouveautés de la version 9' },
+  { id: 'prompts-chantier', label: 'Bibliothèque de 10 prompts métier' },
+  { id: 'parcours-sommaire', label: 'Parcours en 4 parties' },
+  { id: 'sommaire-pdf', label: 'Sommaire détaillé du PDF' },
+  { id: 'exemple-avant-apres', label: 'Exemple avant / après' },
   { id: 'piege', label: 'Le piège à connaître : relire chaque ligne' },
-  { id: 'prudence', label: 'Les règles de prudence' },
-  { id: 'formation', label: 'Se former en présentiel en Île-de-France' },
+  { id: 'checklist-prudence', label: 'Checklist « Es-tu sûr ? »' },
   { id: 'a-retenir', label: 'À retenir' },
-  { id: 'prompts-chantier', label: 'Les 10 prompts du guide' },
+  { id: 'audience-chatgpt', label: 'À qui s’adresse ce guide ?' },
+  { id: 'formation-associee', label: 'Formation associée' },
   { id: 'faq', label: 'Questions fréquentes' },
   { id: 'auteur', label: 'Qui a écrit ce guide ?' },
   { id: 'historique', label: 'Historique des mises à jour' },
+  { id: 'ressources-complementaires', label: 'Ressources complémentaires' },
+] as const;
+
+/** Vue d’ensemble des 4 parties du PDF (cartes numérotées). */
+export const GUIDE_CHATGPT_BTP_PARCOURS = [
+  {
+    step: 1,
+    title: 'Prendre en main ChatGPT',
+    description: 'Interface, premiers réglages et méthode CRAFT pour rédiger des prompts efficaces.',
+    anchor: 'sommaire-pdf',
+  },
+  {
+    step: 2,
+    title: 'Utiliser ChatGPT au quotidien',
+    description: 'Compte rendu de chantier, bibliothèque de 10 prompts et tâches planifiées.',
+    anchor: 'prompts-chantier',
+  },
+  {
+    step: 3,
+    title: 'Maîtriser les fonctionnalités avancées',
+    description: 'Projets, skills, Espace, plugins, mode Work, application de bureau, Codex et Microsoft 365.',
+    anchor: 'fonctionnalites-chatgpt',
+  },
+  {
+    step: 4,
+    title: 'Déployer ChatGPT en entreprise',
+    description: 'Sécurité, RGPD, comparatif d’outils, tarifs et plan de démarrage sur 30 jours.',
+    anchor: 'sommaire-pdf',
+  },
+] as const;
+
+export const GUIDE_CHATGPT_BTP_AUDIENCE = [
+  {
+    title: 'Conducteurs de travaux',
+    text: 'CR, coordination, courriers et synthèses CCTP dans un projet par chantier.',
+  },
+  {
+    title: 'Chefs de chantier',
+    text: 'Comptes rendus terrain, accueil sécurité et relances vers le conducteur.',
+  },
+  {
+    title: 'Chargés d’affaires',
+    text: 'Courriers, comparaisons de devis et préparation de réunions.',
+  },
+  {
+    title: 'Assistants travaux',
+    text: 'Standardisation des modèles, relances DOE et suivi des réserves.',
+  },
+  {
+    title: 'Directeurs d’exploitation',
+    text: 'Homogénéiser les livrables et déployer projets et skills à l’échelle des équipes.',
+  },
+  {
+    title: 'Dirigeants de PME du BTP',
+    text: 'Cadrer abonnements Business, sécurité des données et plan de démarrage sur 30 jours.',
+  },
 ] as const;
 
 export const GUIDE_CHATGPT_BTP_STATS = [
