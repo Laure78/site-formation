@@ -1,6 +1,63 @@
 import { LINKS } from '@/lib/internal-links';
 import type { GuideFaqItem } from '@/lib/schema/guide';
 
+export const GUIDE_CLAUDE_BTP_PATH = '/ressources/guide-claude-btp' as const;
+
+export const GUIDE_CLAUDE_BTP_H1 =
+  'Guide Claude pour le BTP — Le conducteur de travaux augmenté par l’IA';
+
+export const GUIDE_CLAUDE_BTP_INTRO =
+  'Découvrez comment utiliser Claude dans vos activités quotidiennes : comptes rendus de chantier, analyse de CCTP, courriers, planning, suivi des réserves et préparation des livrables.';
+
+export const GUIDE_CLAUDE_BTP_INTRO_SECOND =
+  'Un guide pratique illustré de captures d’écran pour intégrer progressivement l’intelligence artificielle dans votre entreprise du BTP.';
+
+export const GUIDE_CLAUDE_BTP_FORMATION_CODE = 'NIV-04' as const;
+
+/** Ancres de navigation — page web (sans doublon d’URL). */
+export const GUIDE_CLAUDE_BTP_WEB_SOMMAIRE = [
+  { id: 'presentation-guide-claude', label: 'Présentation du guide' },
+  { id: 'fonctionnalites-claude', label: 'Fonctionnalités Claude appliquées au BTP' },
+  { id: 'nouveautes-v9', label: 'Nouveautés de la version 9' },
+  { id: 'prompts-claude-btp', label: 'Bibliothèque de 10 prompts métier' },
+  { id: 'parcours-sommaire', label: 'Parcours en 4 parties' },
+  { id: 'sommaire-pdf', label: 'Sommaire détaillé du PDF' },
+  { id: 'exemple-avant-apres', label: 'Exemple avant / après' },
+  { id: 'checklist-prudence', label: 'Checklist « Es-tu sûr ? »' },
+  { id: 'audience-claude', label: 'À qui s’adresse ce guide ?' },
+  { id: 'formation-associee', label: 'Formation associée' },
+  { id: 'faq', label: 'Questions fréquentes' },
+  { id: 'ressources-complementaires', label: 'Ressources complémentaires' },
+] as const;
+
+/** Vue d’ensemble des 4 parties du PDF (cartes numérotées). */
+export const GUIDE_CLAUDE_BTP_PARCOURS = [
+  {
+    step: 1,
+    title: 'Prendre en main Claude',
+    description: 'Interface, premiers réglages et méthode CRAFT pour rédiger des prompts efficaces.',
+    anchor: 'sommaire-pdf',
+  },
+  {
+    step: 2,
+    title: 'Utiliser Claude au quotidien',
+    description: 'Compte rendu de chantier, bibliothèque de 10 prompts et journée type sur le terrain.',
+    anchor: 'prompts-claude-btp',
+  },
+  {
+    step: 3,
+    title: 'Maîtriser les fonctionnalités avancées',
+    description: 'Projets, skills, artefacts, connecteurs, Claude in Chrome, Design, Code et Microsoft 365.',
+    anchor: 'fonctionnalites-claude',
+  },
+  {
+    step: 4,
+    title: 'Déployer Claude en entreprise',
+    description: 'Sécurité, RGPD, comparatif d’outils, tarifs et plan de démarrage sur 30 jours.',
+    anchor: 'sommaire-pdf',
+  },
+] as const;
+
 /** Sommaire thématique aligné sur le PDF V9 (numéros de page du fichier). */
 export const GUIDE_CLAUDE_BTP_SOMMAIRE = [
   {

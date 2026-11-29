@@ -1,11 +1,10 @@
 import { GuideClaudeBtpLandingPage } from '@/components/guides/GuideClaudeBtpLandingPage';
 import { JsonLd } from '@/components/JsonLd';
 import { buildGuideResourceMetadata, guideResourceMetaDescription } from '@/lib/guide-resource-metadata';
-import { GUIDE_CLAUDE_BTP_FAQ } from '@/lib/guide-claude-btp-landing-content';
+import { GUIDE_CLAUDE_BTP_FAQ, GUIDE_CLAUDE_BTP_H1 } from '@/lib/guide-claude-btp-landing-content';
 import { buildGuidePageGraphJsonLd } from '@/lib/schema/guide';
 
-const H1_HEADLINE =
-  'Guide Claude pour le BTP — Le conducteur de travaux augmenté par l’IA';
+const H1_HEADLINE = GUIDE_CLAUDE_BTP_H1;
 
 const META_DESCRIPTION = guideResourceMetaDescription('claude');
 
