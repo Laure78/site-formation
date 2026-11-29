@@ -278,7 +278,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
                 <p className="mt-1 text-xs text-ofc-ink-muted">
                   Présentiel Île-de-France · prise en charge OPCO/Constructys selon éligibilité
                 </p>
-                <Link href={formationHref(formation.code)} className={`${BTN_PRIMARY} mt-3`}>
+                <Link href={formationHref(formation)} className={`${BTN_PRIMARY} mt-3`}>
                   Découvrir la formation
                 </Link>
               </div>

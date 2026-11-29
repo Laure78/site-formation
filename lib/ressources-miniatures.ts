@@ -44,12 +44,12 @@ export const RESSOURCES_MINIATURES = {
     width: 1280,
     height: 720,
   },
-  /** Hub `#guides-pdf` — guide conducteur V9 ChatGPT. */
+  /** Hub `#guides-pdf` — guide conducteur V9 ChatGPT (couverture éditoriale V9). */
   guideChatgptBtpConducteur: {
-    src: `${BASE}/miniature-guide-chatgpt-btp.jpg`,
-    alt: 'Conducteur de travaux sur chantier avec tablette — guide ChatGPT BTP PDF gratuit',
-    width: 1280,
-    height: 720,
+    src: '/images/guides/guide-chatgpt-btp-og.webp',
+    alt: 'Couverture du guide ChatGPT BTP V9 — conducteur de travaux augmenté, PDF gratuit',
+    width: 1200,
+    height: 630,
   },
   skillsClaudeBtp: {
     src: `${BASE}/miniature-skills-claude-btp.jpg`,

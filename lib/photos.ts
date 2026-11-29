@@ -734,39 +734,39 @@ export const PHOTOS = {
     height: 768,
   },
 
-  /** Page financement Constructys — hero (équipe BTP, formation IA) */
+  /** Page financement Constructys — hero (session présentiel, même famille visuelle que l’accueil) */
   financementConstructysHero2026: {
-    src: '/images/constructys/constructys-hero-equipe-formation-ia-btp.webp',
-    alt: 'Équipe BTP en formation IA autour d’un ordinateur sur chantier — financement Constructys',
+    src: '/images/financement-constructys-session-formation-ia-btp.webp',
+    alt: 'Session formation IA pour le BTP en salle — présentiel, financement OPCO selon éligibilité',
     title: 'Financement Constructys 2026 — plafonds OPCO, devis et dossier eGestion',
     description:
-      'Trois professionnels du BTP collaborent sur une formation IA : préparation du dossier Constructys — OFC Qualiopi, présentiel Île-de-France.',
+      'Groupe en formation IA pour le BTP en présentiel — illustration du partenariat compétences et du dossier Constructys (OFC Qualiopi, Île-de-France).',
     width: 1024,
-    height: 524,
+    height: 768,
   },
   constructysDevisFinancement: {
-    src: '/images/constructys/constructys-devis-financement.webp',
-    alt: 'Devis et chiffrage formation IA BTP — documents et calculatrice sur bureau',
-    width: 324,
-    height: 169,
+    src: '/images/financement-constructys-checklist-devis-opco.webp',
+    alt: 'Checklist financement OPCO, devis formation IA BTP et plans sur bureau',
+    width: 1024,
+    height: 768,
   },
   constructysDceCasquePlans: {
-    src: '/images/constructys/constructys-dce-casque-plans.webp',
-    alt: 'Plans de chantier, casque et outils — appels d’offres et DCE BTP',
-    width: 364,
-    height: 169,
+    src: '/images/formation-ia-analyse-dce-btp.webp',
+    alt: "Classeur DCE et plans menant à une synthèse Go/No Go d'appel d'offres",
+    width: 1024,
+    height: 1024,
   },
   constructysConducteurTravaux: {
-    src: '/images/constructys/constructys-conducteur-travaux.webp',
-    alt: 'Conducteur de travaux en gilet sur chantier — formation IA conduite de travaux',
-    width: 338,
-    height: 169,
+    src: '/images/formation-ia-chantier-conducteur-travaux.webp',
+    alt: 'Professionnel casqué consulte une tablette sur un chantier avec grue',
+    width: 1024,
+    height: 1024,
   },
   constructysPlanningChantierIa: {
-    src: '/images/constructys/constructys-planning-chantier-ia.webp',
-    alt: 'Planning de chantier sur ordinateur — IA et suivi de travaux BTP',
-    width: 353,
-    height: 169,
+    src: '/images/formation-ia-btp-salle-laure-olivie.webp',
+    alt: 'Laure Olivié anime une formation IA BTP en présentiel devant un groupe de professionnels',
+    width: 1024,
+    height: 1024,
   },
   /** Financement Constructys — checklist OPCO + devis formation */
   financementConstructysChecklistDevis2026: {

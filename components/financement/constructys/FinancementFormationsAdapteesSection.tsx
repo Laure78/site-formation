@@ -48,13 +48,13 @@ export function FinancementFormationsAdapteesSection() {
               href={formation.href}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#D7E5F7] bg-white shadow-[0_1px_3px_rgba(8,25,67,0.06)] transition-[box-shadow,border-color] duration-200 motion-safe:hover:border-[#377CF3]/30 motion-safe:hover:shadow-[0_8px_24px_-8px_rgba(55,124,243,0.2)] sm:flex-row sm:items-stretch"
             >
-              <div className="relative aspect-[364/169] w-full shrink-0 bg-[#EAF3FF] sm:aspect-auto sm:w-[38%] sm:min-h-[9.5rem]">
+              <div className="relative aspect-[4/3] w-full shrink-0 bg-[#EAF3FF] sm:aspect-square sm:w-[11.5rem] md:w-[13.5rem]">
                 <Image
                   src={formation.photo.src}
                   alt={formation.photo.alt}
                   fill
                   className="object-cover object-center"
-                  sizes="(max-width: 640px) 100vw, 38vw"
+                  sizes="(max-width: 640px) 100vw, 216px"
                 />
               </div>
               <div className="flex flex-1 items-center justify-between gap-4 p-5 sm:p-6">

@@ -123,7 +123,7 @@ export const GUIDE_CLAUDE_CCTP_LINKS = [
     label: 'Formation IA conduite de travaux — CCTP, CR, DOE (7 h)',
   },
   {
-    href: LINKS.iaAnalyseDceBtp,
+    href: LINKS.iaAnalyseDce,
     label: 'Page analyse DCE avec l’IA',
   },
   {

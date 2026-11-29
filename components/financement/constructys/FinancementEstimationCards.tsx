@@ -33,10 +33,7 @@ export function FinancementEstimationCards() {
           const photo = PHOTOS_EXEMPLES[index] ?? PHOTOS.constructysDevisFinancement;
           return (
             <article key={ex.id} className={`${FC_CARD} overflow-hidden p-0`}>
-              <div
-                className="relative w-full bg-[#EAF3FF]"
-                style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-              >
+              <div className="relative aspect-[16/10] w-full bg-[#EAF3FF]">
                 <Image
                   src={photo.src}
                   alt={photo.alt}

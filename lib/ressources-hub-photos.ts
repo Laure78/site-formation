@@ -59,6 +59,12 @@ export const RESSOURCES_HUB_GUIDE_COVERS: Partial<Record<string, RessourceMiniat
     width: 1600,
     height: 900,
   },
+  [LINKS.guideChatgptBtpConducteur]: {
+    src: '/images/guides/guide-chatgpt-btp-og.webp',
+    alt: 'Couverture du guide ChatGPT BTP V9 — conducteur de travaux augmenté, PDF gratuit',
+    width: 1200,
+    height: 630,
+  },
 };
 
 export function getRessourcesHubGuideCover(href: string): RessourceMiniature | undefined {

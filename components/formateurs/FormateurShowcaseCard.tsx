@@ -1,11 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { formateurPrimarySpecialty, type FormateurProfile } from '@/lib/formateurs';
-import {
-  FORMATEUR_SHOWCASE_PORTRAIT_FRAME,
-  FORMATEUR_SHOWCASE_PORTRAIT_IMAGE,
-} from '@/lib/formateurs/formateur-showcase-portrait';
+import { FORMATEUR_HUB_CARD_AVATAR_BAND } from '@/lib/formateurs/formateur-showcase-portrait';
 import { formateurPublicProfileHref } from '@/lib/formateurs/formateur-profile-href';
 import { FormateurShowcaseAnimatedFormations } from '@/components/formateurs/FormateurShowcaseAnimatedFormations';
 import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait';
@@ -40,27 +36,18 @@ export function FormateurShowcaseCard({ formateur, portraitPriority = false }: P
       )}
       aria-labelledby={`showcase-${formateur.id}-name`}
     >
-      <div className={FORMATEUR_SHOWCASE_PORTRAIT_FRAME}>
-        {formateur.portrait.kind === 'photo' ? (
-          <Image
-            src={formateur.portrait.src}
-            alt={portraitAlt}
-            width={formateur.portrait.width}
-            height={formateur.portrait.height}
-            className={FORMATEUR_SHOWCASE_PORTRAIT_IMAGE}
-            style={
-              formateur.portrait.objectPosition
-                ? { objectPosition: formateur.portrait.objectPosition }
-                : undefined
-            }
-            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-            priority={portraitPriority}
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <FormateurPortraitView portrait={formateur.portrait} shape="circle" size="lg" />
-          </div>
-        )}
+      <div className={FORMATEUR_HUB_CARD_AVATAR_BAND}>
+        <FormateurPortraitView
+          portrait={
+            formateur.portrait.kind === 'photo'
+              ? { ...formateur.portrait, alt: portraitAlt }
+              : formateur.portrait
+          }
+          shape="circle"
+          size="sm"
+          priority={portraitPriority}
+          className="shadow-md ring-2 ring-white motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.03]"
+        />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

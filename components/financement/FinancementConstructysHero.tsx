@@ -40,14 +40,14 @@ export function FinancementConstructysHero() {
         </div>
 
         <figure className="financement-constructys-hero__figure relative mx-auto w-full min-w-0 lg:mx-0">
-          <div className="relative aspect-[1024/524] w-full overflow-hidden rounded-2xl bg-[#EAF3FF] shadow-[0_16px_48px_-20px_rgba(8,25,67,0.22)] ring-1 ring-[#D7E5F7]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EAF3FF] shadow-[0_16px_48px_-20px_rgba(8,25,67,0.22)] ring-1 ring-[#D7E5F7]">
             <Image
               src={photo.src}
               alt={photo.alt}
               title={photo.title}
               fill
               priority
-              className="object-cover object-[50%_38%]"
+              className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, 61vw"
               quality={82}
             />
