@@ -126,7 +126,6 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
                 <Image
                   src={hero.src}
                   alt={hero.alt}
-                  title={hero.title}
                   width={hero.width}
                   height={hero.height}
                   className="h-auto w-full object-cover"

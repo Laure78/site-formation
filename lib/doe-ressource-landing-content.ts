@@ -7,7 +7,6 @@ import {
   FolderOpen,
   MessageSquare,
   ScrollText,
-  Shield,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { SITE } from '@/lib/site-config';
