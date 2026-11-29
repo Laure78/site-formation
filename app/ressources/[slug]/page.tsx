@@ -1,8 +1,13 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/JsonLd';
+import { DoeRessourceLandingPage } from '@/components/ressources/DoeRessourceLandingPage';
 import { TutoPage } from '@/components/ressources/TutoPage';
 import { TUTOS, getTutoBySlug, type TutoData } from '@/lib/tutos';
+import { buildDoeRessourcePageJsonLd } from '@/lib/schema-doe-ressource-jsonld';
 import { createPageMetadata, buildTitle, SITE_CONFIG } from '@/lib/seo';
+
+const DOE_TUTO_SLUG = 'tuto-doe-dossier-ouvrages-executes';
 
 const SITE_BASE = SITE_CONFIG.url.replace(/\/$/, '');
 
@@ -71,6 +76,15 @@ export default async function RessourceTutoPage({
   const tuto = getTutoBySlug(slug);
   if (!tuto) {
     notFound();
+  }
+  if (slug === DOE_TUTO_SLUG) {
+    const graph = buildDoeRessourcePageJsonLd(tuto, tuto.metaDescription);
+    return (
+      <>
+        <JsonLd id="schema-doe-ressource" data={graph} />
+        <DoeRessourceLandingPage tuto={tuto} />
+      </>
+    );
   }
   return <TutoPage tuto={tuto} />;
 }

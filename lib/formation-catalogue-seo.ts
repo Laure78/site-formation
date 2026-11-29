@@ -68,12 +68,12 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-02': {
-    metaTitle: 'Programme IA DCE & mémoire technique (4 h)',
-    h1: 'Programme Niveau 2 : analyser un DCE et préparer son mémoire technique (4 h)',
+    metaTitle: `Formation IA appels d'offres BTP (7 h)`,
+    h1: `Formation IA appels d'offres BTP : analyser un DCE et structurer le mémoire technique (${dureeCatalogueParCode('NIV-02')})`,
     subtitle:
       'Apprenez à extraire les exigences d’un DCE, préparer les points de contrôle du chiffrage et structurer un mémoire technique avec l’aide de l’IA. Atelier pratique sur un dossier réel de l’entreprise.',
     metaDescription:
-      "Programme IA DCE & mémoire technique (4 h) : méthode DCE, chiffrage et mémoire technique avec l'IA. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.",
+      `Formation IA appels d'offres BTP (${dureeCatalogueParCode('NIV-02')}) : analyse DCE, CCTP, mémoire technique avec ChatGPT ou Claude. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
     enBref: `La formation IA appels d’offres BTP (NIV-02, ${dureeCatalogueParCode('NIV-02')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} en inter) construit une méthode guidée pour analyser un DCE (RC, CCTP, CCAP, DPGF), préparer une checklist de chiffrage et structurer un mémoire technique avec ChatGPT ou Claude. Présentiel Île-de-France, dossier fil rouge — ${QUALIOPI_MENTION}. L’IA assiste l’analyse ; le chiffrage et les engagements restent à valider par le professionnel.`,
     publicTargets: [
       'Dirigeants de PME du BTP',
@@ -89,12 +89,12 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-03': {
-    metaTitle: 'Formation IA suivi de chantier et CR',
-    h1: 'Programme Niveau 2 : suivi de chantier, CR et DOE avec l’IA (4 h)',
+    metaTitle: 'Formation IA conduite de travaux (7 h)',
+    h1: `Formation IA conduite de travaux : CCTP, CR et DOE avec l’IA (${dureeCatalogueParCode('NIV-03')})`,
     subtitle:
       'Analysez vos CCTP, produisez vos comptes rendus et organisez le suivi du chantier jusqu\'à la réception avec ChatGPT et Claude.',
     metaDescription:
-      'Formation IA suivi de chantier et CR : CCTP, PPSPS et DOE sur vos dossiers BTP avec ChatGPT et Claude. 4 h en présentiel IDF, Qualiopi, OPCO selon éligibilité.',
+      `Formation IA conduite de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
     enBref: `La formation IA pour conducteurs de travaux apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Conducteurs de travaux',

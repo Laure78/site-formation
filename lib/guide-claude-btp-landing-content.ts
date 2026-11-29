@@ -20,6 +20,7 @@ export const GUIDE_CLAUDE_BTP_WEB_SOMMAIRE = [
   { id: 'fonctionnalites-claude', label: 'Fonctionnalités Claude appliquées au BTP' },
   { id: 'nouveautes-v9', label: 'Nouveautés de la version 9' },
   { id: 'prompts-claude-btp', label: 'Bibliothèque de 10 prompts métier' },
+  { id: 'methode-analyse-cctp-claude', label: 'Analyser un CCTP avec Claude' },
   { id: 'parcours-sommaire', label: 'Parcours en 4 parties' },
   { id: 'sommaire-pdf', label: 'Sommaire détaillé du PDF' },
   { id: 'exemple-avant-apres', label: 'Exemple avant / après' },

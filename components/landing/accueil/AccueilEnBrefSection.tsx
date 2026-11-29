@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { Section } from '@/components/ui/Section';
 import { ACCUEIL_EN_BREF } from '@/lib/geo-pages-copy';
+import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
@@ -9,7 +10,10 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 export function AccueilEnBrefSection() {
   return (
     <Section tone="white" className="!py-4 md:!py-5" aria-labelledby="accueil-en-bref-title">
-      <h2 id="accueil-en-bref-title" className="sr-only">
+      <h2
+        id="accueil-en-bref-title"
+        className="font-display text-xs font-bold uppercase tracking-wide text-[#377CF3]"
+      >
         En bref
       </h2>
       <ShortAnswerBlock>
@@ -25,7 +29,7 @@ export function AccueilEnBrefSection() {
         </Link>
         {' · '}
         <Link href={LINKS.formationAO} className={`${OFC_LINK} font-medium`}>
-          Programme appels d’offres et DCE (4 h)
+          {`Formation appels d’offres et DCE (${dureeCatalogueParCode('NIV-02')})`}
         </Link>
         {' · '}
         <Link href={LINKS.formationIaIntraEntrepriseBtp} className={`${OFC_LINK} font-medium`}>

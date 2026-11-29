@@ -44,9 +44,9 @@ export const TUTO_EN_BREF: Readonly<Record<string, readonly string[]>> = {
     'Outil : skill Claude (exécution de code activée), à lancer après la visite ou la réunion.',
   ],
   'tuto-doe-dossier-ouvrages-executes': [
-    'Le DOE (Dossier des Ouvrages Exécutés) rassemble les pièces qui décrivent l’ouvrage réellement construit : plans conformes, fiches, PV, notices et garanties.',
-    'Il se remet généralement à la réception des travaux, souvent comme condition de solde et de clôture du chantier.',
-    'Cette page propose un modèle de sommaire gratuit, des exemples par lot, une méthode IA pour assembler le dossier, et le PDF à télécharger.',
+    'Le DOE (dossier des ouvrages exécutés) rassemble les pièces qui décrivent l’ouvrage réellement construit : plans conformes, fiches, notices, garanties et pièces exigées au marché.',
+    'Le calendrier et le contenu dépendent du CCAP/CCTP ou du contrat (marché public CCAG Travaux art. 40.1–40.2 ; réception art. 19.3).',
+    'Cette page propose modèle Word, checklist Excel, exemple PDF, prompt IA et tutoriel skill Claude — à adapter et relire avant remise.',
   ],
   'tuto-skill-diuo-ofc': [
     'Vous préparez la liasse de pièces DIUO à transmettre au coordonnateur SPS (plans, sécurité permanente, accès, notices).',

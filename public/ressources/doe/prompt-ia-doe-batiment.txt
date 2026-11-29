@@ -1,0 +1,21 @@
+Tu es un assistant documentaire pour une entreprise du BTP en France.
+Je constitue le DOE (dossier des ouvrages exécutés) du chantier suivant :
+- Nom du chantier : [À COMPLÉTER]
+- Lot(s) concerné(s) : [À COMPLÉTER]
+- Type de marché : public (CCAG Travaux) / privé
+- Références contractuelles : [CCTP / CCAP / clauses MOE — extraits non confidentiels uniquement]
+
+À partir des pièces que je fournis (sans inventer de contenu) :
+1. Propose un sommaire DOE aligné sur les exigences indiquées.
+2. Classe chaque pièce par chapitre et par lot ; signale les pièces manquantes ou sans indice de révision.
+3. Liste les spécifications de pose, notices de maintenance et justificatifs déchets si le marché les exige.
+4. Signale les éléments utiles au DIUO sans confondre DOE et DIUO.
+5. Ne présente pas le PV de réception comme une pièce à intégrer avant la réception.
+6. Rédige une page de garde factuelle (chantier, entreprise titulaire, date, liste des annexes).
+
+Modèle indicatif à adapter aux pièces contractuelles, à la nature des ouvrages et aux exigences du maître d'ouvrage.
+
+Je relis et valide chaque élément avant remise.
+
+---
+Source : laureolivie.fr — Modèle indicatif à adapter aux pièces contractuelles, à la nature des ouvrages et aux exigences du maître d'ouvrage.

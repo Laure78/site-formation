@@ -1,4 +1,5 @@
 import type { TutoData } from './types';
+import { DOE_MODELE_DISCLAIMER } from '@/lib/doe-ressource-landing-content';
 import { PHOTOS } from '@/lib/photos';
 
 export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
@@ -6,15 +7,15 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
   category: 'chantier-livrables',
   pdfFile: 'tuto-doe-dossier-ouvrages-executes.pdf',
 
-  eyebrow: 'TUTO OFFERT PAR LAURE OLIVIÉ',
-  title: 'Modèle DOE gratuit : dossier des ouvrages exécutés + méthode IA',
-  shortTitle: 'Modèle DOE gratuit',
+  eyebrow: 'OUTIL GRATUIT · CONDUITE DE TRAVAUX',
+  title: 'Modèle DOE bâtiment + prompt IA',
+  shortTitle: 'Modèle DOE bâtiment',
   subtitle:
-    'Sommaire type, exemples par lot et tutoriel pas à pas pour assembler ton DOE avec l’IA — au lieu de deux week-ends de montage manuel.',
+    'Modèle Word, checklist, exemple par lot et tutoriel skill Claude pour structurer le dossier des ouvrages exécutés — avec relecture humaine avant remise.',
 
-  metaTitle: 'Modèle DOE gratuit + tuto IA BTP',
+  metaTitle: 'Modèle DOE bâtiment + prompt IA BTP',
   metaDescription:
-    "Modèle de DOE gratuit et méthode pour constituer le dossier des ouvrages exécutés avec l'IA : pièces, sommaire type, prompts prêts à l'emploi. Tuto BTP gratuit.",
+    'Modèle DOE bâtiment gratuit (Word, checklist, exemple) et prompt IA pour constituer le dossier des ouvrages exécutés : tutoriel skill Claude, marchés publics et privés.',
   keywords: [
     'DOE BTP',
     'dossier ouvrages exécutés',
@@ -38,7 +39,7 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
     'Modèle DOE gratuit et méthode IA — dossier des ouvrages exécutés BTP, par Laure Olivié',
 
   publishedAt: '2026-05-09',
-  updatedAt: '2026-05-16',
+  updatedAt: '2026-11-29',
 
   cardSummary:
     "Modèle de DOE gratuit : sommaire type, pièces à fournir, exemples par lot et méthode IA pour assembler le dossier avant la réception.",
@@ -51,23 +52,29 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
   finalCtaLabel: 'Prendre RDV',
 
   heroLearnPoints: [
-    "La structure standardisée d'un DOE conforme",
-    '5 étapes pour créer ton skill en 30 minutes',
-    'Le prompt exact à donner à Claude',
-    "Comment l'utiliser à chaque fin de chantier",
+    'Le contenu type d’un DOE selon le marché (public / privé)',
+    '5 étapes pour personnaliser un skill Claude DOE',
+    'Un prompt IA pour classer les pièces et signaler les manques',
+    'Une routine de collecte des documents pendant le chantier',
   ],
 
   sommaireTable: {
     title: 'Exemple de sommaire DOE (modèle gratuit)',
     intro:
-      'Voici une trame de pièces courantes sur un chantier BTP. Adapte-la au CCTP / CCAP de ton marché et aux demandes du maître d’œuvre : chaque chantier a ses spécificités.',
+      `Trame indicative — ${DOE_MODELE_DISCLAIMER} Sur marché public CCAG Travaux 2021, croisez les art. 40.1 et 40.2 avec votre CCAP/CCTP ; l’art. 19.3 encadre la réception.`,
     headers: ['Pièce', 'Contenu', 'Qui la fournit'],
     downloadLabel: 'Télécharger le modèle DOE',
     rows: [
       {
+        piece: 'Spécifications de pose et fiches de mise en œuvre',
+        contenu:
+          'Modes opératoires, tolérances et conditions de mise en œuvre des systèmes installés, alignées sur le marché validé.',
+        qui: 'Entreprise titulaire / fabricants',
+      },
+      {
         piece: 'Plans d’exécution conformes',
         contenu:
-          'Plans à jour de l’ouvrage réalisé (récolement, annotations d’exécution, variantes validées).',
+          'Plans à jour de l’ouvrage réalisé (récolement, annotations d’exécution, variantes validées, indices de révision).',
         qui: 'Entreprise titulaire / bureau d’études selon le lot',
       },
       {
@@ -83,10 +90,22 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
         qui: 'Entreprise, fabricants, organismes de contrôle',
       },
       {
-        piece: 'Notices d’entretien et de maintenance',
+        piece: 'Notices d’entretien et prescriptions de maintenance',
         contenu:
-          'Notices d’utilisation, périodicités d’entretien, consignes pour l’exploitant.',
+          'Notices d’utilisation, périodicités d’entretien, produits autorisés et consignes pour l’exploitant.',
         qui: 'Fabricants / entreprise (assemblage du dossier)',
+      },
+      {
+        piece: 'Justificatifs d’évacuation des déchets',
+        contenu:
+          'Bordereaux, registres ou attestations de traçabilité lorsque le marché ou la réglementation applicable l’exige.',
+        qui: 'Entreprise titulaire / sous-traitants concernés',
+      },
+      {
+        piece: 'Éléments utiles au DIUO',
+        contenu:
+          'Repérage des ouvrages et équipements liés à la sécurité des interventions ultérieures — à coordonner avec le SPS (dossier distinct du DOE).',
+        qui: 'Entreprise / coordonnateur SPS selon organisation chantier',
       },
       {
         piece: 'Garanties et certificats',
@@ -95,17 +114,22 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
         qui: 'Fabricants, installateurs, organismes compétents',
       },
       {
-        piece: 'PV de réception',
+        piece: 'PV de réception des travaux (hors DOE)',
         contenu:
-          'Procès-verbal de réception (avec ou sans réserves) et pièces associées à la clôture.',
+          'Formalise la réception des travaux ; ce n’est en général pas une pièce à intégrer au DOE avant la réception elle-même. À distinguer des PV d’essais ou de mise en service.',
         qui: 'Maître d’œuvre / maître d’ouvrage, cosigné avec l’entreprise',
       },
     ],
   },
 
   lotsExamples: {
-    title: 'Exemple de DOE par lot',
+    title: 'Exemples de DOE par lot',
     lots: [
+      {
+        title: 'Étanchéité et bardage',
+        body:
+          'Plans de récolement toiture-terrasse et façades, fiches systèmes, spécifications de pose, PV d’essais si prévus au marché, notices de maintenance, garanties et bordereau de révisions. Exemple PDF téléchargeable sur cette page — structure indicative uniquement.',
+      },
       {
         title: 'Menuiserie',
         body:
@@ -124,39 +148,51 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
     ],
   },
 
+  skillBundle: {
+    sectionId: 'skill-doe-livraison',
+    title: 'Skill Claude de base — constitution DOE',
+    description:
+      'Archive moex-doe-livraison : tableau de suivi des pièces, courrier de relance type et arborescence GED proposée. À personnaliser avant usage sur vos chantiers.',
+    skillUrl: '/ressources/skills/moex-doe-livraison/moex-doe-livraison.skill',
+    firstStepAnchor: 'etape-1',
+    disclaimer: `${DOE_MODELE_DISCLAIMER} Ne pas déposer de pièces confidentielles sans cadre interne. Relire chaque livrable avant remise.`,
+    installSteps: [
+      'Télécharge l’archive .skill (ZIP importable dans Claude).',
+      'Décompresse si besoin, adapte SKILL.md (lots, nomenclature, exigences MOE) puis recompresse en ZIP conforme Anthropic.',
+      'Sur claude.ai : Paramètres → Personnaliser → Skills — importe le ZIP et active le skill.',
+      'Dans Capabilities, active « Code execution and file creation » si tu veux produire un document Word — vérifie les prérequis de ton offre Claude.',
+      'Teste sur un chantier anonymisé, relis sommaire et liste des manques avant envoi.',
+    ],
+  },
+
   introTitle: 'Pourquoi un skill DOE ?',
   introBlocks: [
     {
       kind: 'paragraph',
       text:
-        "Le DOE, c'est la dernière étape du chantier. Et c'est aussi celle que tout le monde repousse.",
+        'Le DOE concentre des pièces de sources différentes (plans, notices, PV, garanties). Le skill ne remplace pas votre expertise : il aide à structurer, classer et repérer les manques.',
     },
     {
       kind: 'paragraph',
       text:
-        "Le problème : sans DOE conforme, le maître d'œuvre ne signe pas la réception. Sans réception signée, ton dernier paiement est bloqué et la garantie de parfait achèvement ne court pas. Le DOE, c'est ta clé pour fermer le chantier financièrement.",
+        'Sur un marché public, le CCAG Travaux 2021 (art. 40.1 et 40.2) et vos pièces contractuelles fixent le contenu attendu. Sur un marché privé, ce sont le CCTP, le CCAP et les consignes du maître d’œuvre qui priment.',
     },
-    { kind: 'h3', text: 'Avec un skill bien construit, voilà ce qui change' },
+    { kind: 'h3', text: 'Ce qu’un skill peut faire sur le DOE' },
     {
       kind: 'list',
       items: [
-        'Tu rassembles toutes tes pièces dans un dossier',
-        'Tu uploades dans Claude (fiches techniques, PV, plans, attestations)',
-        'Tu écris : « monte le DOE pour ce chantier »',
-        'En 30 minutes, tu as un dossier structuré, sommaire généré, pièces classées',
-        "Tu relis, tu valides, tu remets au maître d'œuvre",
+        'Proposer un sommaire aligné sur vos exigences habituelles',
+        'Classer les pièces par lot et signaler les indices de révision manquants',
+        'Préparer une page de garde et une liste d’annexes à relire',
+        'Rappeler les pièces liées à la maintenance, aux déchets ou au repérage DIUO si vous les avez indiquées',
+        'Laisser la validation et la signature à un humain',
       ],
     },
     {
-      kind: 'highlight',
-      text:
-        '30 minutes au lieu de 2 week-ends. Et ton dernier paiement arrive plus vite.',
-    },
-    {
       kind: 'callout',
-      title: 'Ce que le DOE doit contenir',
+      title: 'Ce que le DOE peut contenir',
       body:
-        "Le sommaire structuré chapitre par chapitre. Les plans conformes à l'exécution (DCE marqués, plans de récolement). Les fiches techniques classées par lot et par produit. Les PV de réception de matériaux, de mise en service, d'essais. Les notices d'utilisation et de maintenance. Les attestations réglementaires (Consuel, gaz, accessibilité). Les garanties constructeurs et fabricants. Les coordonnées des intervenants pour le SAV.",
+        'Sommaire structuré, plans conformes à l’exécution, spécifications de pose, fiches produits, PV d’essais exigés, notices de maintenance, garanties, justificatifs déchets le cas échéant, éléments utiles au DIUO. Le PV de réception des travaux n’est pas une pièce à intégrer au DOE avant la réception.',
     },
   ],
 
@@ -166,7 +202,7 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
       eyebrow: 'ÉTAPE 1',
       title: 'Active la fonction skills dans Claude',
       intro:
-        "Comme pour tous les skills, il te faut un abonnement Claude Pro (18€/mois). La fonction n'est pas accessible en version gratuite.",
+        'Les skills personnalisés et la création de fichiers Word via Claude supposent en pratique un compte avec les capacités avancées activées. Les offres gratuites et payantes évoluent : vérifie les conditions actuelles sur claude.ai avant de commencer.',
       blocks: [
         {
           kind: 'paragraph',
@@ -186,9 +222,9 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
         },
         {
           kind: 'callout',
-          title: "Pourquoi c'est indispensable",
+          title: 'Capacité « exécution de code »',
           body:
-            "Le DOE est un dossier composé de dizaines de pièces (PDF, Word, plans). Sans cette capacité activée, Claude ne peut pas assembler les éléments dans une structure cohérente. Avec, il génère le sommaire, classe les pièces et produit le document final prêt à imprimer ou à transmettre numériquement.",
+            'Pour assembler des pièces et produire un document Word, l’option d’exécution de code / création de fichiers doit être disponible sur votre compte. Sans cette capacité, limitez-vous au classement texte et au sommaire dans la conversation.',
         },
       ],
     },
@@ -276,7 +312,7 @@ Avant de créer le skill, pose-moi toutes les questions nécessaires sur mes typ
           kind: 'callout',
           title: 'Le point clé',
           body:
-            "Demande à Claude de toujours signaler les pièces manquantes avant de générer le DOE. C'est ce qui te fait gagner du temps : tu vas chercher les 3 ou 4 PV oubliés en une demi-journée plutôt que de découvrir le manque le lundi de remise et de paniquer.",
+            'Demande à Claude de signaler les pièces manquantes et les indices de révision absents avant toute mise en forme finale.',
         },
       ],
     },
@@ -320,7 +356,7 @@ Et pour les chantiers ERP, ajoute une section dédiée aux attestations accessib
       eyebrow: 'ÉTAPE 5',
       title: 'Mets en place ta routine de fin de chantier',
       intro:
-        "Le skill ne sert à rien si tu attends la dernière semaine pour collecter les pièces. La vraie économie de temps vient d'une routine instaurée dès le début du chantier.",
+        'Anticiper la collecte des pièces dès l’exécution limite les oublis au moment de la remise du DOE.',
       blocks: [
         { kind: 'h3', text: 'La bonne méthode dès J+0' },
         {
@@ -330,7 +366,7 @@ Et pour les chantiers ERP, ajoute une section dédiée aux attestations accessib
             'Sous-dossiers par chapitre : 01-Plans, 02-Fiches techniques, 03-PV, etc.',
             "Chaque fois qu'une pièce arrive, classe-la immédiatement (5 secondes)",
             "Pendant la phase d'essais : récupère les PV au fur et à mesure",
-            'À J-15 de la réception : tu as déjà 80% du DOE prêt',
+            'Avant la réception : contrôle la checklist et les pièces encore manquantes',
           ],
         },
         { kind: 'h3', text: 'Le bon prompt à coller le moment venu' },

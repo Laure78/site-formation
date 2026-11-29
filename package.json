@@ -77,7 +77,8 @@
     "indexnow:sitemap": "node scripts/indexnow.mjs",
     "indexnow:changed": "npx tsx scripts/indexnow-notify-changed.ts",
     "import:teachizy:lms-2026": "npx tsx scripts/import-teachizy-lms-2026.ts",
-    "generate:charte-ia-doc": "node scripts/generate-modele-charte-ia-btp-doc.mjs"
+    "generate:charte-ia-doc": "node scripts/generate-modele-charte-ia-btp-doc.mjs",
+    "generate:doe-ressource-files": "node scripts/generate-doe-ressource-files.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

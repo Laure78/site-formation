@@ -7,12 +7,13 @@ import {
   TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
 import { formatNumberFr } from '@/lib/format-number-fr';
+import { CATALOGUE_DUREE_SESSION_METIER, CATALOGUE_DUREE_STANDARD } from '@/lib/catalogue-duree-copy';
 
 const CARDS = [
   {
     id: 'debutant',
     titre: 'Débutant',
-    duree: '4 h',
+    duree: CATALOGUE_DUREE_STANDARD,
     tarif: `${formatNumberFr(TARIF_PARTICIPANT_NIV01_HT)} € HT / participant`,
     lien: 'Découvrir l’IA',
     href: buildFormationsCataloguePageHref({ niveau: 1 }),
@@ -21,7 +22,7 @@ const CARDS = [
   {
     id: 'avance',
     titre: 'Avancé',
-    duree: '4 h',
+    duree: CATALOGUE_DUREE_SESSION_METIER,
     tarif: `${formatNumberFr(TARIF_PARTICIPANT_NIV02_HT)} € HT / participant`,
     lien: 'Appliquer l’IA à son métier',
     href: buildFormationsCataloguePageHref({ niveau: 2 }),

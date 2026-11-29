@@ -67,6 +67,7 @@ import { PHOTOS } from '@/lib/photos';
 import { siteGuidePdfFileName } from '@/lib/schema/guide';
 import { GUIDES, formatSiteGuideDateFr } from '@/lib/site-config';
 import { formationHref, getFormationByCode } from '@/data/formations';
+import { GuideClaudeCctpGeoSection } from '@/components/guides/GuideClaudeCctpGeoSection';
 
 const guide = GUIDES.claude;
 const PATH = GUIDE_CLAUDE_BTP_PATH;
@@ -198,13 +199,7 @@ export function GuideClaudeBtpLandingPage() {
               delay={90}
               distance={18}
             >
-              <GuideEbookMockupVisual
-                visual={MOCKUP_HERO}
-                variant="hero"
-                heroScale="large"
-                priority
-                className="guide-ebook-mockup--prerendered"
-              />
+              <GuideEbookMockupVisual visual={MOCKUP_HERO} variant="hero" heroScale="large" priority />
             </RevealShell>
           </div>
         </div>
@@ -437,6 +432,8 @@ export function GuideClaudeBtpLandingPage() {
           </RevealShell>
         </div>
       </AccueilMaquetteSection>
+
+      <GuideClaudeCctpGeoSection />
 
       <AccueilMaquetteSection
         id="exemple-avant-apres"
