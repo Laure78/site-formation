@@ -1,7 +1,9 @@
 'use client';
 
-import { useId, useMemo, useState, useTransition } from 'react';
-import { Search, X } from 'lucide-react';
+import { useMemo, useState, useTransition } from 'react';
+import { RessourcesHubSearchField } from '@/components/ressources/RessourcesHubSearchField';
+import { RessourcesHubSearchLoupe } from '@/components/ressources/RessourcesHubSearchLoupe';
+import { useRessourcesHubQuery } from '@/components/ressources/RessourcesHubQueryContext';
 import { RessourcesGuidesPdfLibrary } from '@/components/ressources/RessourcesGuidesPdfLibrary';
 import { RessourcesHubLibrary } from '@/components/ressources/RessourcesHubLibrary';
 import type { RessourceCatalogEntry } from '@/lib/ressources-catalog';
@@ -18,14 +20,8 @@ type Props = {
 
 /** Orchestration client hub — recherche transversale, filtres guides et bibliothèque tutos. */
 export function RessourcesHubMain({ guides, libraryResources, initialSearch = '' }: Props) {
-  const searchInputId = useId();
   const [, startTransition] = useTransition();
-  const [query, setQuery] = useState(() => {
-    const params = new URLSearchParams(
-      initialSearch.startsWith('?') ? initialSearch.slice(1) : initialSearch,
-    );
-    return params.get('q') ?? '';
-  });
+  const { query, setQuery } = useRessourcesHubQuery();
   const [guideCategory, setGuideCategory] = useState<GuideLibraryFilterId | 'tous'>('tous');
 
   const featuredGuides = useMemo(() => getHubFeaturedGuides(), []);
@@ -41,30 +37,11 @@ export function RessourcesHubMain({ guides, libraryResources, initialSearch = ''
         className="border-b border-slate-100 bg-white py-6 md:py-8"
       >
         <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm focus-within:border-[#377CF3] focus-within:ring-2 focus-within:ring-[#377CF3]/20">
-            <Search className="h-5 w-5 shrink-0 text-slate-400" aria-hidden />
-            <label htmlFor={searchInputId} className="sr-only">
-              Rechercher une ressource IA BTP
-            </label>
-            <input
-              id={searchInputId}
-              type="search"
-              value={query}
-              onChange={(e) => startTransition(() => setQuery(e.target.value))}
-              placeholder="Rechercher : DCE, PPSPS, devis, compte rendu, prompt…"
-              autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => startTransition(() => setQuery(''))}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-800"
-                aria-label="Effacer la recherche"
-              >
-                <X className="h-4 w-4" aria-hidden />
-              </button>
-            ) : null}
+          <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <RessourcesHubSearchField variant="bar" />
+            </div>
+            <RessourcesHubSearchLoupe className="sm:hidden" />
           </div>
 
           <div

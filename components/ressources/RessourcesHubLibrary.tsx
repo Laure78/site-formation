@@ -311,6 +311,17 @@ export function RessourcesHubLibrary({
         </div>
 
         <div id="recherche-ressources" className="scroll-mt-28 space-y-4">
+          {queryControlled ? (
+            <p className="text-sm text-slate-600" aria-live="polite">
+              {query.trim() ? (
+                <>
+                  Filtre actif&nbsp;: <span className="font-medium text-[#101936]">«&nbsp;{query.trim()}&nbsp;»</span>
+                </>
+              ) : (
+                'La recherche en haut de page filtre aussi cette bibliothèque.'
+              )}
+            </p>
+          ) : (
           <div
             className={`flex items-center gap-3 rounded-2xl border px-4 py-3 focus-within:ring-2 ${
               isDark
@@ -353,6 +364,7 @@ export function RessourcesHubLibrary({
               </button>
             ) : null}
           </div>
+          )}
 
           <div className="grid gap-4 lg:grid-cols-3">
             <FilterGroup

@@ -3,11 +3,16 @@
  * Fichiers : `public/images/ressources/miniatures/*.jpg`
  * Alts : description factuelle + 1 mot-clé contextuel, ≤ 125 car. (SEO/GEO).
  */
+import { PHOTOS } from '@/lib/photos';
+
 export type RessourceMiniature = {
   src: string;
   alt: string;
   width: number;
   height: number;
+  /** Ajustement carte hub — défaut `cover`. */
+  objectFit?: 'cover' | 'contain';
+  objectPosition?: string;
 };
 
 const BASE = '/images/ressources/miniatures';
@@ -44,12 +49,14 @@ export const RESSOURCES_MINIATURES = {
     width: 1280,
     height: 720,
   },
-  /** Hub `#guides-pdf` — guide conducteur V9 ChatGPT (couverture éditoriale V9). */
+  /** Hub `#guides-pdf` — guide ChatGPT V9 (maquette couverture 3D, alignée landing `/ressources/guide-chatgpt-btp`). */
   guideChatgptBtpConducteur: {
-    src: '/images/guides/guide-chatgpt-btp-og.webp',
-    alt: 'Couverture du guide ChatGPT BTP V9 — conducteur de travaux augmenté, PDF gratuit',
-    width: 1200,
-    height: 630,
+    src: PHOTOS.guideChatgptBtpMockupHero2026.src,
+    alt: PHOTOS.guideChatgptBtpMockupHero2026.alt,
+    width: PHOTOS.guideChatgptBtpMockupHero2026.width,
+    height: PHOTOS.guideChatgptBtpMockupHero2026.height,
+    objectFit: 'contain',
+    objectPosition: 'center',
   },
   skillsClaudeBtp: {
     src: `${BASE}/miniature-skills-claude-btp.jpg`,

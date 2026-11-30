@@ -16,6 +16,7 @@ import { getRessourcesCatalog } from '@/lib/ressources-catalog';
 import { getGuidesLibraryEntries } from '@/lib/ressources-guides';
 import { LINKS } from '@/lib/internal-links';
 import { RelatedLinks } from '@/components/RelatedLinks';
+import { RessourcesHubQueryProvider } from '@/components/ressources/RessourcesHubQueryContext';
 
 const PATH = LINKS.ressources;
 
@@ -44,6 +45,13 @@ type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
+function readQueryParam(params: Record<string, string | string[] | undefined>): string {
+  const q = params.q;
+  if (typeof q === 'string') return q;
+  if (Array.isArray(q)) return q[0] ?? '';
+  return '';
+}
+
 function buildInitialSearch(params: Record<string, string | string[] | undefined>): string {
   const qs = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
@@ -68,50 +76,53 @@ export default async function RessourcesIndexPage({ searchParams }: PageProps) {
   const counts = getRessourcesHubDisplayCounts(guides, libraryCatalog);
   const resolvedParams = searchParams ? await searchParams : {};
   const initialSearch = buildInitialSearch(resolvedParams);
+  const initialQuery = readQueryParam(resolvedParams);
 
   return (
-    <div className="ressources-page ofc-editorial min-h-0 overflow-x-hidden bg-white pb-24 lg:pb-0">
-      <JsonLd id="schema-ressources-hub" data={hubJsonLd} />
+    <RessourcesHubQueryProvider initialQuery={initialQuery}>
+      <div className="ressources-page ofc-editorial min-h-0 overflow-x-hidden bg-white pb-24 lg:pb-0">
+        <JsonLd id="schema-ressources-hub" data={hubJsonLd} />
 
-      <RessourcesHubHero />
-      <RessourcesHubStatsBar
-        guideCount={counts.guides}
-        complementaryCount={counts.complementary}
-      />
-      <RessourcesHubValueSections />
-
-      <div
-        id="catalogue-ressources"
-        className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.75rem)]"
-      >
-        <JsonLd id="schema-guides-pdf-itemlist" data={buildGuidesPdfItemListJsonLd()} />
-
-        <nav className="sr-only" aria-label="Liste complète des ressources">
-          <ul>
-            {catalog.map((resource) => (
-              <li key={`crawl-${resource.id}`}>
-                <a href={resource.viewUrl}>{resource.title}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <RessourcesHubMain
-          guides={guides}
-          libraryResources={libraryCatalog}
-          initialSearch={initialSearch}
+        <RessourcesHubHero />
+        <RessourcesHubStatsBar
+          guideCount={counts.guides}
+          complementaryCount={counts.complementary}
         />
+        <RessourcesHubValueSections />
+
+        <div
+          id="catalogue-ressources"
+          className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.75rem)]"
+        >
+          <JsonLd id="schema-guides-pdf-itemlist" data={buildGuidesPdfItemListJsonLd()} />
+
+          <nav className="sr-only" aria-label="Liste complète des ressources">
+            <ul>
+              {catalog.map((resource) => (
+                <li key={`crawl-${resource.id}`}>
+                  <a href={resource.viewUrl}>{resource.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <RessourcesHubMain
+            guides={guides}
+            libraryResources={libraryCatalog}
+            initialSearch={initialSearch}
+          />
+        </div>
+
+        <RessourcesHubComplementary />
+
+        <RessourcesDisclaimerSection />
+
+        <RelatedLinks path={PATH} tone="muted" excludeHrefs={[LINKS.formations, LINKS.parcoursMetiers]} />
+
+        <RessourcesHubBtpBanner />
+
+        <RessourcesFinalCta />
       </div>
-
-      <RessourcesHubComplementary />
-
-      <RessourcesDisclaimerSection />
-
-      <RelatedLinks path={PATH} tone="muted" excludeHrefs={[LINKS.formations, LINKS.parcoursMetiers]} />
-
-      <RessourcesHubBtpBanner />
-
-      <RessourcesFinalCta />
-    </div>
+    </RessourcesHubQueryProvider>
   );
 }

@@ -59,7 +59,9 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
               src={cover.src}
               alt={cover.alt}
               fill
-              className="object-cover object-center"
+              className={
+                cover.objectFit === 'contain' ? 'object-contain object-center' : 'object-cover object-center'
+              }
               sizes="96px"
               quality={75}
               loading="lazy"
@@ -121,7 +123,9 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
             src={cover.src}
             alt={cover.alt}
             fill
-            className="object-cover object-[center_22%]"
+            className={`${
+              cover.objectFit === 'contain' ? 'object-contain p-2' : 'object-cover object-[center_22%]'
+            }`}
             sizes={
               isFeatured
                 ? '(max-width: 768px) 100vw, 33vw'

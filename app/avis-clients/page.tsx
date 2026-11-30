@@ -35,6 +35,8 @@ export const metadata = createPageMetadata({
 export default async function AvisClientsPage() {
   const { google, additionalReviews } = await getAvisClientsPageData();
   const mapsUrl = google?.aggregate.googleUrl ?? SCHEMA_GOOGLE_REVIEWS_VIEW_URL;
+  const showComplementary =
+    (google?.reviews.length ?? 0) > 0 && additionalReviews.length > 0;
 
   return (
     <div>
@@ -71,13 +73,13 @@ export default async function AvisClientsPage() {
 
       <section className={OFC_SEC.white}>
         <div className={OFC_SECTION_INNER}>
-          <AvisGoogleSection google={google} />
+          <AvisGoogleSection google={google} fallbackReviews={additionalReviews} />
         </div>
       </section>
 
       <AvisClientsLeaveReviewCta />
 
-      {additionalReviews.length > 0 ? (
+      {showComplementary ? (
         <section className={OFC_SEC.muted}>
           <div className={OFC_SECTION_INNER}>
             <Reveal>

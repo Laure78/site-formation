@@ -3,7 +3,7 @@
  * Ne pas présenter comme des photos d’événements ou de chantiers Laure Olivié.
  */
 import { LINKS } from '@/lib/internal-links';
-import type { RessourceMiniature } from '@/lib/ressources-miniatures';
+import { RESSOURCES_MINIATURES, type RessourceMiniature } from '@/lib/ressources-miniatures';
 
 const BASE = '/images/ressources';
 
@@ -59,12 +59,7 @@ export const RESSOURCES_HUB_GUIDE_COVERS: Partial<Record<string, RessourceMiniat
     width: 1600,
     height: 900,
   },
-  [LINKS.guideChatgptBtpConducteur]: {
-    src: '/images/guides/guide-chatgpt-btp-og.webp',
-    alt: 'Couverture du guide ChatGPT BTP V9 — conducteur de travaux augmenté, PDF gratuit',
-    width: 1200,
-    height: 630,
-  },
+  [LINKS.guideChatgptBtpConducteur]: RESSOURCES_MINIATURES.guideChatgptBtpConducteur,
 };
 
 export function getRessourcesHubGuideCover(href: string): RessourceMiniature | undefined {

@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
+import { RessourcesHubSearchField } from '@/components/ressources/RessourcesHubSearchField';
+import { RessourcesHubSearchLoupe } from '@/components/ressources/RessourcesHubSearchLoupe';
 import { RESSOURCES_HUB_HERO_PHOTO } from '@/lib/ressources-hub-photos';
 import { RESSOURCES_HUB_H1, RESSOURCES_HUB_INTRO } from '@/lib/ressources-catalog';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
@@ -41,6 +43,15 @@ export function RessourcesHubHero() {
             {RESSOURCES_HUB_H1}
           </h1>
           <p className="ofc-type-lead mt-4 text-balance text-[#101936]">{RESSOURCES_HUB_INTRO}</p>
+          <div className="mt-6 flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <RessourcesHubSearchField variant="hero" />
+            </div>
+            <RessourcesHubSearchLoupe className="mt-0.5 hidden sm:inline-flex" />
+          </div>
+          <p className="mt-2 text-xs text-slate-500">
+            Filtre guides PDF et tutoriels en direct — tapez un mot-clé métier ou livrable.
+          </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="#guides-pdf"

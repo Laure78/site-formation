@@ -1,8 +1,5 @@
 import type { GoogleReviewEntry } from '@/data/googleReviews';
-import { GoogleBusinessProfileMapEmbed } from '@/components/avis-clients/GoogleBusinessProfileMapEmbed';
 import { GoogleReviewsCarousel } from '@/components/avis-clients/GoogleReviewsCarousel';
-import { ElfsightGoogleReviewsWidget } from '@/components/avis-clients/ElfsightGoogleReviewsWidget';
-import { isElfsightGoogleReviewsConfigured } from '@/lib/elfsight-google-reviews';
 import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { ExternalLink } from 'lucide-react';
@@ -14,13 +11,11 @@ type GoogleReviewsEmbedProps = {
 
 function GoogleReviewsEmptyFallback({ googleUrl }: { googleUrl: string }) {
   return (
-    <div className="space-y-6" role="status">
+    <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50 px-5 py-6" role="status">
       <p className="max-w-2xl text-slate-700">
-        Avis publiés sur la fiche Google Business Profile d&apos;OFC Création d&apos;Entreprise —
-        consultez la carte (onglet Avis dans le panneau latéral) ou ouvrez la fiche complète sur
-        Google.
+        Les avis détaillés ne sont pas disponibles ici pour le moment. Consultez la fiche Google
+        Business Profile d&apos;OFC Création d&apos;Entreprise pour lire les témoignages publics.
       </p>
-      <GoogleBusinessProfileMapEmbed />
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <a
           href={googleUrl}
@@ -49,22 +44,15 @@ function GoogleReviewsEmptyFallback({ googleUrl }: { googleUrl: string }) {
 }
 
 /**
- * Avis Google — widget Elfsight (si configuré + consentement) ou carrousel API / lien fiche Google.
+ * Avis Google — carrousel issu de l’API Places (pas de carte Maps intégrée).
  */
 export function GoogleReviewsEmbed({
   reviews = [],
   googleUrl = SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
 }: GoogleReviewsEmbedProps) {
-  const fallback =
-    reviews.length > 0 ? (
-      <GoogleReviewsCarousel reviews={reviews} />
-    ) : (
-      <GoogleReviewsEmptyFallback googleUrl={googleUrl} />
-    );
-
-  if (!isElfsightGoogleReviewsConfigured()) {
-    return fallback;
+  if (reviews.length > 0) {
+    return <GoogleReviewsCarousel reviews={reviews} />;
   }
 
-  return <ElfsightGoogleReviewsWidget fallback={fallback} />;
+  return <GoogleReviewsEmptyFallback googleUrl={googleUrl} />;
 }

@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import type { GoogleReviewEntry } from '@/data/googleReviews';
 import type { AvisClientsGoogleBlock } from '@/lib/google-reviews-page';
 import { GoogleReviewsEmbed } from '@/components/avis-clients/GoogleReviewsEmbed';
 import { StarRating } from '@/components/avis-clients/StarRating';
@@ -9,12 +10,15 @@ import { OFC_CTA_PRIMARY } from '@/lib/ofc-interaction-classes';
 
 type AvisGoogleSectionProps = {
   google: AvisClientsGoogleBlock | null;
+  /** Avis locaux si l’API Google ne renvoie pas de liste affichable. */
+  fallbackReviews?: GoogleReviewEntry[];
 };
 
-/** Section principale — avis Google Business Profile (Elfsight + repli API). */
-export function AvisGoogleSection({ google }: AvisGoogleSectionProps) {
+/** Section principale — avis Google Business Profile (carrousel API, sans carte Maps). */
+export function AvisGoogleSection({ google, fallbackReviews = [] }: AvisGoogleSectionProps) {
   const mapsUrl = google?.aggregate.googleUrl || SCHEMA_GOOGLE_REVIEWS_VIEW_URL;
-  const reviews = google?.reviews ?? [];
+  const apiReviews = google?.reviews ?? [];
+  const reviews = apiReviews.length > 0 ? apiReviews : fallbackReviews;
 
   return (
     <section className="scroll-mt-24" aria-labelledby="avis-google-title">
