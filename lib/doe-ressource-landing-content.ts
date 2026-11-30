@@ -1,12 +1,19 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   AlertTriangle,
+  BookOpen,
   ClipboardCheck,
   FileSpreadsheet,
   FileText,
   FolderOpen,
+  Layers,
+  ListOrdered,
   MessageSquare,
+  PlayCircle,
   ScrollText,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { SITE } from '@/lib/site-config';
@@ -19,21 +26,41 @@ export const DOE_MODELE_DISCLAIMER =
 
 export const DOE_H1 = 'Modèle DOE bâtiment + prompt IA';
 
-export const DOE_HERO_LABEL = 'Outil gratuit · conduite de travaux';
+export const DOE_HERO_LABEL = 'Ressource gratuite · Tutoriel IA BTP';
 
 export const DOE_INTRO =
   'Téléchargez un modèle Word, un exemple par lot, une checklist Excel et un prompt ChatGPT/Claude pour structurer votre dossier des ouvrages exécutés — puis conservez le tutoriel Skill Claude pas à pas.';
 
 export const DOE_EN_BREF = `Ressource gratuite ${SITE.marque} (${SITE.raisonSociale}, Qualiopi) : modèle DOE bâtiment, checklist des pièces, exemple lot étanchéité et bardage, prompt IA et méthode skill Claude pour classer et contrôler les documents avant remise au maître d'œuvre — présentiel formation IA BTP en Île-de-France.`;
 
-export const DOE_FEATURE_STRIP = [
-  { k: 'Word modifiable', v: 'Sommaire type et page de garde à compléter.' },
-  { k: 'Exemple concret', v: 'Lot étanchéité et bardage (structure indicative).' },
-  { k: 'Checklist de contrôle', v: 'Suivi des pièces par lot avant remise.' },
-  { k: 'ChatGPT et Claude', v: 'Prompt et skill à personnaliser, avec relecture humaine.' },
+/** Bandeau chiffres clés — ordre et libellés alignés sur la maquette. */
+export const DOE_KEY_STATS = [
+  { k: '0 €', v: 'Ressource gratuite' },
+  { k: '5 étapes', v: 'Tutoriel guidé' },
+  { k: '3 exemples', v: 'Menuiserie, électricité, VRD' },
+  { k: '1 prompt Claude', v: 'À copier' },
 ] as const;
 
-export const DOE_STATS = DOE_FEATURE_STRIP;
+/** Navigation latérale desktop (maquette). */
+export const DOE_SIDEBAR_NAV = [
+  { id: 'comprendre-doe', label: 'Comprendre le DOE', Icon: BookOpen },
+  { id: 'sommaire-doe', label: 'Modèle de sommaire', Icon: ListOrdered },
+  { id: 'exemples-par-lot', label: 'Exemples par lot', Icon: Layers },
+  { id: 'intro-skill-doe', label: 'Préparer son DOE avec l’IA', Icon: Sparkles },
+  { id: 'tutoriel-skill', label: 'Tutoriel pas à pas', Icon: PlayCircle },
+] as const;
+
+/** Grille « principales pièces » — repères visuels (contenu détaillé inchangé plus bas). */
+export const DOE_PIECE_HIGHLIGHTS = [
+  { label: 'Plans de récolement', Icon: FileText },
+  { label: 'Fiches techniques', Icon: ClipboardCheck },
+  { label: 'Procès-verbaux d’essais', Icon: ScrollText },
+  { label: 'Notices de maintenance', Icon: Wrench },
+  { label: 'Garanties et attestations', Icon: ShieldCheck },
+  { label: 'Documents contractuels', Icon: FolderOpen },
+] as const;
+
+export const DOE_PROMPT_HERO_ID = 'prompt-ia-doe' as const;
 
 export type DoeDownloadCard = {
   id: string;
@@ -117,18 +144,18 @@ export const DOE_DOWNLOAD_CARDS: readonly DoeDownloadCard[] = [
 ];
 
 export const DOE_WEB_SOMMAIRE = [
-  { id: 'telechargements', label: 'Téléchargements' },
-  { id: 'quest-ce-doe', label: 'Qu’est-ce qu’un DOE bâtiment ?' },
-  { id: 'contenu-doe', label: 'Ce que peut contenir un DOE' },
-  { id: 'marches-publics-prives', label: 'Marchés publics et privés' },
-  { id: 'exemple-etancheite', label: 'Exemple : lot étanchéité et bardage' },
-  { id: 'donnees-confidentielles', label: 'Données et outils IA' },
-  { id: 'sommaire-doe', label: 'Tableau sommaire type' },
-  { id: 'exemples-par-lot', label: 'Autres exemples par lot' },
-  { id: 'skill-doe-livraison', label: 'Skill Claude DOE' },
-  { id: 'tutoriel-skill', label: 'Tutoriel skill pas à pas' },
-  { id: 'faq-doe', label: 'FAQ' },
+  { id: 'sommaire-doe', label: 'Modèle de sommaire DOE' },
+  { id: 'exemples-par-lot', label: 'Exemples par lot' },
+  { id: 'intro-skill-doe', label: 'Pourquoi créer un skill DOE ?' },
+  { id: 'tutoriel-skill', label: 'Tutoriel pas à pas' },
+  { id: DOE_PROMPT_HERO_ID, label: 'Prompt à copier' },
+  { id: 'skill-doe-livraison', label: 'Utilisation du skill' },
+  { id: 'telechargements', label: 'Téléchargement' },
+  { id: 'faq-doe', label: 'Questions fréquentes' },
 ] as const;
+
+/** Alias historique — préférer `DOE_KEY_STATS`. */
+export const DOE_STATS = DOE_KEY_STATS;
 
 export const DOE_SECTION_CEST_QUOI = {
   title: 'Qu’est-ce qu’un DOE bâtiment ?',
@@ -187,7 +214,24 @@ export const DOE_DATA_PROTECTION = {
   linkLabel: 'Guide charte IA BTP',
 };
 
-export const DOE_PROMPT_HERO_ID = 'prompt-ia-doe';
+/** Chaîne méthode — section « Pourquoi un skill DOE ? » */
+export const DOE_WORKFLOW_STEPS = [
+  { label: 'Documents chantier', detail: 'Plans, fiches, PV collectés' },
+  { label: 'Analyse IA', detail: 'Classement et sommaire proposé' },
+  { label: 'Structuration', detail: 'Chapitres et nomenclature' },
+  { label: 'Contrôle humain', detail: 'Relecture et validation' },
+  { label: 'DOE', detail: 'Remise au maître d’œuvre' },
+] as const;
+
+/** Cartes lots affichées (3 exemples pédagogiques — contenu tutoriel). */
+export const DOE_LOT_CARD_TITLES = ['Menuiserie', 'Électricité', 'VRD / aménagement'] as const;
+
+export const DOE_COMPLEMENTARY_LINKS = [
+  { href: LINKS.guideConducteurTravauxIaBtp, label: 'Guide conducteur de travaux — skills et tutoriels' },
+  { href: LINKS.guideClaudeBtpConducteur, label: 'Guide Claude BTP — prompts et prise en main' },
+  { href: LINKS.ressourcesTutos, label: 'Index des tutos PDF IA BTP' },
+  { href: LINKS.formations, label: 'Catalogue formations IA BTP' },
+] as const;
 
 /** Prompt affiché et copié depuis le hero (identique au fichier .txt généré). */
 export const DOE_PROMPT_IA_TEXT = `Tu es un assistant documentaire pour une entreprise du BTP en France.

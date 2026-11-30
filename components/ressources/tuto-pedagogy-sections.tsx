@@ -158,10 +158,10 @@ export function TutoSommaireTableSection({
         {table.title}
       </h2>
       {table.intro ? <p className="mt-4 text-slate-700 leading-relaxed">{table.intro}</p> : null}
-      <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+      <div className="mt-8 overflow-x-auto rounded-2xl border border-[#DAE3F0] shadow-sm">
         <table className="min-w-full border-collapse text-left text-sm md:text-[0.95rem]">
           <thead>
-            <tr className="bg-[#377CF3] text-white">
+            <tr className="bg-[#0755E8] text-white">
               <th scope="col" className="px-4 py-3 font-semibold sm:px-5">
                 {hPiece}
               </th>
@@ -177,7 +177,7 @@ export function TutoSommaireTableSection({
             {table.rows.map((row) => (
               <tr
                 key={row.piece}
-                className="border-t border-slate-200 odd:bg-white even:bg-[#F8FAFC]"
+                className="border-t border-[#DAE3F0] odd:bg-white even:bg-[#F8FAFC]"
               >
                 <th
                   scope="row"
