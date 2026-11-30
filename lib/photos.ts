@@ -354,14 +354,6 @@ export const PHOTOS = {
     height: 1024,
     objectPosition: '50% 18%',
   },
-  formateurChristopheDelgery: {
-    src: '/images/formateurs/christophe-delgery.jpg',
-    alt: 'Christophe Delgery, formateur IA appliquée au BTP',
-    width: 767,
-    height: 1024,
-    /** Hub 7:9 + object-contain — visage aligné sur la rangée équipe. */
-    objectPosition: '50% 10%',
-  },
   formateurManuelGomez: {
     src: '/images/formateurs/manuel-gomez.png',
     alt: 'Manuel Gomez, formateur en intelligence artificielle appliquée au BTP',

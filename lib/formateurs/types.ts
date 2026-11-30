@@ -5,7 +5,6 @@ export type FormateurId =
   | 'laure-olivie'
   | 'thomas-garnier'
   | 'marc-delcourt'
-  | 'christophe-delgery'
   | 'manuel-gomez';
 
 /**
