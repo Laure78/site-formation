@@ -7,4 +7,4 @@ export const FORMATEUR_SHOWCASE_PORTRAIT_IMAGE =
 
 /** Bandeau vignette ronde — grille équipe hub `/formateurs`. */
 export const FORMATEUR_HUB_CARD_AVATAR_BAND =
-  'flex justify-center border-b border-slate-100 bg-[#F8FAFC] px-4 py-4 motion-safe:transition-colors motion-safe:duration-200 motion-safe:group-hover:bg-[#F2F2F2]/80' as const;
+  'flex justify-center border-b border-slate-100 bg-[#F8FAFC] px-4 py-5 sm:py-6 motion-safe:transition-colors motion-safe:duration-200 motion-safe:group-hover:bg-[#F2F2F2]/80' as const;

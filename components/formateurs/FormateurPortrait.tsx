@@ -17,7 +17,7 @@ type Props = {
 
 const CIRCLE_SIZE = {
   xs: 'h-16 w-16 text-base sm:h-20 sm:w-20 sm:text-lg',
-  sm: 'h-16 w-16 text-lg',
+  sm: 'h-20 w-20 text-lg sm:h-[5.5rem] sm:w-[5.5rem] sm:text-xl',
   md: 'h-24 w-24 text-2xl',
   lg: 'h-28 w-28 text-3xl md:h-32 md:w-32',
 } as const;
@@ -82,7 +82,9 @@ export function FormateurPortraitView({
                   ? '96px'
                   : size === 'xs'
                     ? '80px'
-                    : '64px'
+                    : size === 'sm'
+                      ? '(max-width: 640px) 80px, 88px'
+                      : '64px'
           }
           loading={priority ? undefined : 'lazy'}
           priority={priority}
