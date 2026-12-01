@@ -5,6 +5,7 @@ import type { FAQItem } from '@/lib/faq';
 import { LINKS } from '@/lib/internal-links';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
+import { formatFinancementFaqCatalogueMoeHtml } from '@/lib/financement-opco-etendu-config';
 
 export const FAQ_MOE_NIV05: FAQItem[] = [
   {
@@ -43,7 +44,7 @@ export const FAQ_MOE_NIV05: FAQItem[] = [
   },
   {
     q: 'Comment financer la formation ?',
-    a: 'Prise en charge OPCO selon éligibilité (Atlas pour les sociétés d’ingénierie). L’entreprise règle la formation puis se fait rembourser ; non éligible au CPF.',
+    a: formatFinancementFaqCatalogueMoeHtml(),
   },
   {
     q: 'Faut-il être à l’aise en informatique ?',

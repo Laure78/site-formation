@@ -24,7 +24,7 @@ import {
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-11-29';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-01';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -38,7 +38,7 @@ export function buildLlmsTxtContent(): string {
     ];
   }).join('');
   const parcoursGeoLine = parcoursVisible
-    ? `- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux en ligne ; autres parcours (assistante travaux, etc.) publiés progressivement. Hub : ${BASE}/parcours-metiers\n`
+    ? `- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux et maître d’œuvre en ligne ; autres parcours publiés progressivement. Hub : ${BASE}/parcours-metiers\n`
     : '';
   const parcoursPagesLines = parcoursVisible
     ? `- Parcours métiers BTP modulaires (parcours complet ou modules à la carte) : ${BASE}/parcours-metiers\n${publishedParcoursLines}`
@@ -93,6 +93,7 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - Claude AI pour le BTP : ${BASE}/claude-ai-btp
 - Devis et chiffrage avec l'IA : ${BASE}/ia-devis-batiment
 - Analyse de DCE avec l'IA : ${BASE}/ia-analyse-dce-btp
+- Rédiger un CCTP avec l'IA (maîtrise d'œuvre) : ${BASE}/ia-redaction-cctp
 - Mémoire technique avec l'IA : ${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026
 - Compte rendu de chantier avec l'IA : ${BASE}/ia-compte-rendu-chantier
 - [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](${BASE}/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux

@@ -264,6 +264,8 @@ export const LINKS = {
   iaDevis: '/ia-devis-batiment',
   /** Méthode transactionnelle — analyser un DCE (CCTP, CCAP, RC) avec l'IA */
   iaAnalyseDce: '/ia-analyse-dce-btp',
+  /** Méthode — rédiger un CCTP (maîtrise d’œuvre) avec l’IA */
+  iaRedactionCctp: '/ia-redaction-cctp',
   /** Méthode transactionnelle — rédiger un mémoire technique BTP avec l'IA */
   iaMemoireTechnique: '/blog/ia-memoire-technique-appel-offres-guide-2026',
   /** Méthode transactionnelle — comptes rendus de chantier avec l'IA */

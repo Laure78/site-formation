@@ -27,10 +27,10 @@ export const PARCOURS_METIERS_PAGE_ORDER: readonly ParcoursId[] = [
 /** Ordre grille accueil (5 cartes). */
 export const ACCUEIL_PARCOURS_METIERS_PUBLIC_ORDER: readonly ParcoursId[] = [
   'conducteur-de-travaux',
+  'maitre-oeuvre',
   'charge-affaires-btp',
   'assistant-de-gestion-btp',
   'dirigeant-pme-btp',
-  'referent-ia-btp',
 ] as const;
 
 export function getParcoursMetiersPublicsComputed(): ParcoursComputed[] {

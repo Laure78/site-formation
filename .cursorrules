@@ -2,7 +2,7 @@
 # Site vitrine + blog — « Laure Olivié », marque commerciale d'OFC Création d'Entreprise
 # Organisme de formation IA pour le BTP — certifié Qualiopi
 # Stack : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
-# Version règles : 12/11/2026 — focus cluster Maîtrise d'œuvre / MOEX / AMO
+# Version règles : 01/12/2026 — focus conduite de travaux (CDT) + maîtrise d'œuvre / MOEX / AMO
 
 ## Objectif unique
 SEO + GEO au service d'un seul CTA visio : « Réservez votre visio découverte gratuite » → `/prendre-rdv` (Calendly), `?src=<page>` pour le suivi.
@@ -30,21 +30,20 @@ Positionnement : organisme de formation IA spécialisé BTP — PRÉSENTIEL, ÎL
 
 ## Données de référence (alignées sur `lib/site-config.ts`)
 - Marque : Laure Olivié — marque commerciale d'OFC Création d'Entreprise (SASU) ; organisme avec **équipe** — Laure = fondatrice et formatrice principale.
-- SIRET 905 244 281 00010 · NDA 11788515078 (ne vaut pas agrément de l'État) — afficher le SIRET siège quand publié INSEE (`SITE.siretSiege`).
+- SIRET siège (établissement Paris) : **905 244 281 00028** · NDA 11788515078 (ne vaut pas agrément de l'État) — source `SITE.siretSiege` dans `lib/site-config.ts`. **Ne jamais afficher le SIRET 00010** (ancien établissement).
 - Qualiopi : certificat n° 520911-1, Certifopac, valide du 16/01/2025 au 15/01/2028 (actions de formation)
 - Siège ET lieu des sessions inter : 61 rue de Lyon, 75012 Paris (depuis 27/10/2026 — Guyancourt = ANCIENNE adresse, ne plus afficher)
 - Contact : contact@laureolivie.fr · 06 95 66 18 18 · recrutement@laureolivie.fr (jamais Yahoo)
 - Satisfaction : 4,45/5 (20 répondants, juillet 2025 – juin 2026) — renvoyer vers `/indicateurs-resultats`
 - Parcours pro : 7 ans dans le BTP, ex-dirigeante d'ALIA BTP (travaux publics, IDF, 2017-2024) ; chargée de formation au CNFPT (2009-2019) ; instructrice LinkedIn Learning (2 cours) ; Activateur France Num.
   NE JAMAIS « conductrice de travaux » ni « 10 ans ».
-- Formats : Niveau 1 = 4 h · avancé = 4 h · journée catalogue = 7 h · approfondi = 14 h (2 × 7 h) · inter (Paris 12e) ou intra (locaux client), Île-de-France (75-77-78-91-92-93-94-95).
-- **Tarifs (validés 12/11/2026 — `SITE_TARIFS` / imports site-config)** :
-  - Niveau 1 (4 h) = 150 € HT/participant
-  - Niveau 2 avancé (4 h), dont **MOE NIV-05 et AMO NIV-11** = **170 € HT/participant, identique intra et inter**
-  - Journée 7 h (ex. NIV-13) = 310 € HT/participant
-  - Approfondi 14 h = 620 € HT/participant
-- TVA : « TVA exonérée, article 261-4-4° du CGI » (jamais « non applicable », jamais 293 B)
-- Financement : « prise en charge OPCO/Constructys selon éligibilité » ; pas de subrogation (l'entreprise règle puis se fait rembourser selon barèmes) ; **non éligible au CPF** ; pas de formation individuelle.
+- Formats : Débutant = 4 h · avancé catalogue = 7 h (dont conduite de travaux, MOE NIV-05, AMO NIV-11) · approfondi = 14 h (2 × 7 h) · inter (Paris 12e) ou intra (locaux client), Île-de-France (75-77-78-91-92-93-94-95).
+- **Tarifs (27/11/2026 — `SITE_TARIFS` / imports site-config, identique inter et intra)** :
+  - Débutant · 4 h = 150 € HT/participant
+  - Avancé · 7 h = 310 € HT/participant (conduite de travaux, maîtrise d'œuvre, AMO, etc.)
+  - Approfondi · 14 h = 620 € HT/participant
+- TVA : « TVA exonérée, article 261-4-4°-a du CGI » (jamais « non applicable », jamais 293 B)
+- Financement : « prise en charge OPCO selon éligibilité » — **Constructys** pour les entreprises du BTP ; **OPCO Atlas** pour bureaux d'études, ingénierie, maîtrise d'œuvre et économistes de la construction (formations OFC référencées chez Atlas). Pas de subrogation (l'entreprise règle OFC puis se fait rembourser). Paiement à réception de facture, par virement. **Non éligible au CPF** ; pas de formation individuelle (groupes uniquement).
 - Outils enseignés : ChatGPT et Claude. Méthode de prompt **CRAFT** (Contexte – Rôle – Action – Format – Ton).
 - Ne jamais publier de cumul de personnes formées (« 1 592 » supprimé définitivement).
 
@@ -63,8 +62,10 @@ assistants travaux / fonctions support.
 - Ne JAMAIS employer « artisans » comme label de public cible principal (ni dans les slugs).
 
 ## Interdits absolus (ne jamais écrire)
-- GERESO · ARFBABOF · Mon Compte Formation · CPF (sauf « non éligible au CPF ») · tarif journalier formateur
-- FSE+ : autorisé uniquement sur `/financement-formation` et dans la FAQ financement, toujours au conditionnel et « selon éligibilité »
+- GERESO · ARFBABOF · CNAM · Mon Compte Formation · CPF (sauf « non éligible au CPF ») · tarif journalier formateur
+- Guyancourt (ancienne adresse) · SIRET 00010 · anciens tarifs **120 € / 170 € / 1 200 €** par session
+- Noms de clients (ASCCO, PROMOTECH, etc.) sans accord écrit — anonymiser dans le contenu public
+- FSE+ : ne pas l'ajouter dans de **nouveaux** contenus tant que Laure n'a pas tranché ; contenu existant (`/blog/fse-2026-2027-formation-ia-btp`) = décision Laure. Hors nouveau contenu : autorisé uniquement sur `/financement-formation` et FAQ financement, au conditionnel et « selon éligibilité »
 - Lefebvre Dalloz · UMB-FFB (ne plus citer) · Copilot (non enseigné)
 - Aucun bandeau promotionnel (ex. « −20 % ») sans validation écrite de Laure
 - « 100 % finançable » / « financement garanti » → « prise en charge OPCO/Constructys selon éligibilité »
@@ -89,15 +90,20 @@ Ne citer aucun autre partenaire sans validation. Équipe : formateurs réels, no
 
 ## Une URL par intention (anti-cannibalisation)
 - Formation IA BTP (générique) → `/formation-ia-btp` · catalogue → `/formations` · accueil = marque
-- Conduite de travaux → `/formations/ia-conduite-travaux-suivi-chantier` (`/formation-ia-conducteur-de-travaux` = guide métier → fiche)
+- **CDT** : « formation IA conducteur de travaux / conduite de travaux » → `/formations/ia-conduite-travaux-suivi-chantier` (fiche, 7 h, 310 €)
+- **CDT usages** : « IA conducteur de travaux / ChatGPT conducteur de travaux » → `/formation-ia-conducteur-de-travaux` (guide métier → lien fiche)
 - Qui est Laure → `/a-propos` (pas de page `/formateur-ia-btp` concurrente : 301 ou différenciation nette)
 - Recrutement → `/nous-rejoindre` UNIQUEMENT (301 : `/rejoindre-equipe`, `/devenez-consultant`, `/emplois`, `/candidatures-spontanees`)
 - Visio → `/prendre-rdv` · contact/devis → `/contact`
+- Parcours métiers : `/formations/parcours/conducteur-de-travaux` · `/formations/parcours/maitre-oeuvre` et `/formations/parcours/amo-btp` — **à créer** si absents
+- Parcours **« Référent IA BTP »** : **MASQUÉ** (non publié) — ne jamais lier, ni catalogue, sitemap ni `llms.txt` ; `/formations/parcours/referent-ia-btp` reste en 301 vers `/formations`
 
 ### Cluster maîtrise d'œuvre / AMO (ne pas dupliquer)
-- MOE / MOEX / OPC → `/formations/ia-maitrise-oeuvre` (fiche NIV-05)
+- MOE / MOEX / OPC → `/formations/ia-maitrise-oeuvre` (fiche, 7 h, 310 €)
 - AMO bâtiment → `/formations/ia-assistance-maitrise-ouvrage` (fiche NIV-11)
-- Parcours (intention « montée en compétences ») : `/formations/parcours/maitre-oeuvre` et `/formations/parcours/amo-btp` — **à créer**, cohérents avec les parcours métiers existants
+- **MOE usages** → `/ressources/guide-maitrise-oeuvre-ia` (pilier usages, pas de cannibalisation avec la fiche)
+- **Tâches (satellites MOE/CDT)** — une URL par intention, à créer si 404 :
+  CCTP → `/ia-redaction-cctp` · analyse CCTP (entreprise) → `/blog/analyser-cctp-ia-methode-complete-20-minutes` · offres + RAO → `/ia-analyse-offres-moe` · DPGF / quantitatifs → `/ia-dpgf-quantitatifs` · CR chantier → `/ia-compte-rendu-chantier` · DCE → `/ia-analyse-dce-btp` · OS / avenants → `/blog/tuto-avenant-ordre-de-service-ia` · OPR / réserves → `/blog/ia-opr-levee-reserves` · visas → `/blog/ia-visa-documents-execution` · planning → `/blog/ia-planning-chantier-btp` · situations → `/blog/tuto-controle-situation-travaux-ia`
 - Blog cluster (existant, ne pas recannibaliser) :
   `/blog/ia-maitrise-oeuvre-usages` · `/blog/ia-amo-assistant-maitrise-ouvrage` · `/blog/tuto-depouillement-offres-ia` ·
   `/blog/tuto-avenant-ordre-de-service-ia` · `/blog/tuto-controle-situation-travaux-ia` · `/blog/tuto-skill-claude-maitrise-oeuvre`
@@ -115,13 +121,15 @@ Ne citer aucun autre partenaire sans validation. Équipe : formateurs réels, no
 - Date « Mis à jour le » / `dateModified` = date réelle du dernier changement de contenu (jamais la date du build).
 - Netlinking : max 5 liens internes/article blog ; jamais 2 liens même URL/page ; ancres descriptives.
 - Vocabulaire MOE exact : MOA, MOE, MOEX, OPC, AMO, DCE, CCTP, CCAP, DPGF, RAO, visa, OS, CR de chantier, OPR, réserves, DOE, situations de travaux — tout livrable IA **relu et validé par un humain**.
+- Gains formulés prudemment (« peut faire gagner », toujours avec relecture humaine). Formulation type : « L'IA prépare, le MOE / le conducteur de travaux valide. »
+- Maillage type page cluster : ≥ 3 liens (1 fiche formation + 1 satellite/tâche + 1 page locale ou organisme).
 
 ## GEO
 - Schema : Organization/EducationalOrganization (adresse Paris 12e), Person (Laure, sameAs), Course (+ CourseInstance location IDF, `courseMode` Onsite),
   FAQPage, BreadcrumbList, Article (`BlogPosting`).
 - robots : GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended autorisés.
   Disallow : `/auth`, `/espace-apprenant`, `/api` (selon config déploiement).
-- `public/llms.txt` à jour avec les faits site (`npm run llms:sync`).
+- `public/llms.txt` à jour avec la grille tarifaire et la matrice CDT/MOE (`npm run llms:sync`) — préciser tarifs **identiques en inter et en intra**.
 - Meta geo/ICBM : `siteMetadataGeoOther()` — 61 rue de Lyon (48.8506, 2.3701, OSM Nominatim) — PAS Guyancourt.
 
 ## Charte OFC

@@ -5,6 +5,7 @@
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
 import type { ParcoursId } from '@/data/catalogue-2027/types';
 import { LINKS } from '@/lib/internal-links';
+import { SITE_FINANCEMENT } from '@/lib/site-config';
 import { EXTERNAL_SITE_URLS } from '@/lib/external-site-urls';
 import { FORMATION_IA_BUREAU_ETUDES_BTP_PATH } from '@/lib/formation-ia-bureau-etudes-btp-landing';
 import { FORMATION_IA_METREUR_ECONOMISTE_CONSTRUCTION_PATH } from '@/lib/formation-ia-metreur-economiste-construction-landing';
@@ -62,7 +63,22 @@ export const FINANCEMENT_OPCO_ETENDU_CATALOGUE_REFS = [
 /** Parcours métiers avec bloc court. */
 export const FINANCEMENT_OPCO_ETENDU_PARCOURS_IDS = [
   'charge-affaires-btp',
+  'maitre-oeuvre',
 ] as const satisfies readonly ParcoursId[];
+
+/** FAQ fiches MOE / BET — Constructys + Atlas, aligné audit 01/12/2026. */
+export function formatFinancementFaqCatalogueMoeHtml(): string {
+  const { opcoBtp, opcoMoe } = SITE_FINANCEMENT;
+  return (
+    `Prise en charge possible selon éligibilité et accord du financeur. ` +
+    `Entreprises du BTP : <a href="${LINKS.financementConstructys}">${opcoBtp.nom}</a>. ` +
+    `Bureaux d’études, ingénierie, maîtrise d’œuvre et économistes de la construction : ` +
+    `<a href="${opcoMoe.url}">${opcoMoe.nom}</a> (formations OFC référencées chez Atlas). ` +
+    `L’entreprise règle OFC puis se fait rembourser selon barèmes ; OFC ne pratique pas la subrogation. ` +
+    `Non éligible au CPF · pas de formation individuelle. ` +
+    `<a href="${LINKS.financement}">Financement et prise en charge</a>.`
+  );
+}
 
 /** Landings SEO métier (hors template catalogue). */
 export const FINANCEMENT_OPCO_ETENDU_LANDING_PATHS = [

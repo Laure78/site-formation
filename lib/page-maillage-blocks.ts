@@ -402,8 +402,13 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
   'maitre-oeuvre': [
     {
       href: LINKS.formationIaMaitriseOeuvre,
-      title: 'Formation IA maîtrise d’œuvre (4 h)',
-      description: 'Fiche catalogue MOE/MOEX — CR, réserves, pièces administratives.',
+      title: 'Formation IA maîtrise d’œuvre (7 h)',
+      description: 'Fiche catalogue MOE/MOEX — CCTP, DCE, CR, réserves, Qualiopi.',
+    },
+    {
+      href: LINKS.iaRedactionCctp,
+      title: 'Rédiger un CCTP avec l’IA',
+      description: 'Méthode MOE en 5 étapes — prompts et validation humaine.',
     },
     {
       href: LINKS.formationMaitriserClaudeAiBtp,

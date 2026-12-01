@@ -875,6 +875,11 @@ const NIV_05: CatalogueFormationPageContent = {
       href: LINKS.guideMaitriseOeuvreIa,
       label: 'maîtrise d’œuvre et intelligence artificielle',
     },
+    {
+      prefix: 'Méthode —',
+      href: LINKS.iaRedactionCctp,
+      label: 'rédiger un CCTP avec l’IA',
+    },
   ],
 
   finalCta: {
