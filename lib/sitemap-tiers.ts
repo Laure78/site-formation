@@ -73,6 +73,10 @@ export type SitemapPriorityRule = {
 export function resolveSitemapPriority(path: string): SitemapPriorityRule | null {
   const p = normSitemapPath(path);
 
+  if (p === LINKS.financement) {
+    return { priority: 0.8, changeFrequency: 'monthly' };
+  }
+
   if (TIER1_SET.has(p)) {
     return { priority: SITEMAP_PRIORITY.tier1Static, changeFrequency: 'weekly' };
   }

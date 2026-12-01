@@ -133,7 +133,7 @@ export const METREUR_ECONOMISTE_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Financement OPCO / Constructys possible ?',
-    a: `Financement OPCO possible selon éligibilité (organisme certifié Qualiopi). Détails et plafonds sur la page <a href="${LINKS.financement}">financement Constructys formation IA BTP</a>.`,
+    a: `Financement OPCO possible selon éligibilité (organisme certifié Qualiopi). Bureaux d’études et économistes : voir <a href="${LINKS.financement}">financement et prise en charge</a> (OPCO Atlas selon convention). Entreprises du BTP : <a href="${LINKS.financementConstructys}">guide Constructys</a>.`,
   },
   {
     q: 'Peut-on exporter vers Excel ou un logiciel de chiffrage ?',

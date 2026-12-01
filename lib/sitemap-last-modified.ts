@@ -126,6 +126,11 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/a-propos': ['app/a-propos/page.tsx'],
   '/avis-clients': ['app/avis-clients/page.tsx', 'data/googleReviews.ts'],
   '/contact': ['app/contact/page.tsx'],
+  '/financement-formation': [
+    'app/financement-formation/page.tsx',
+    'lib/financement-formation-page-config.ts',
+    'lib/site-config.ts',
+  ],
   '/financement-constructys-formation-ia-btp': ['app/financement-constructys-formation-ia-btp/page.tsx'],
   '/llms.txt': ['public/llms.txt', 'lib/llms-txt-content.ts', 'lib/references.ts'],
   '/claude-ai-btp': ['app/claude-ai-btp/page.tsx'],

@@ -225,6 +225,50 @@ export const SITE_AREA_SERVED_LABEL = 'Île-de-France' as const;
  * Grille tarifaire catalogue OFC — source unique (validée le 12/11/2026).
  * Importer ces constantes plutôt que coder un montant en dur (pages, JSON-LD, llms.txt).
  */
+/** OPCO et dispositifs — financement formations (`/financement-formation` et FAQ associée). */
+export const SITE_FINANCEMENT = {
+  opcoBtp: {
+    nom: 'Constructys',
+    url: 'https://www.constructys.fr',
+    conditionsPriseEnChargeUrl: 'https://www.constructys.fr/conditions-de-prise-en-charge-2/',
+    fseUrl: 'https://www.constructys.fr/fse/',
+  },
+  opcoMoe: {
+    nom: 'OPCO Atlas',
+    url: 'https://www.opco-atlas.fr',
+    criteresFinancementUrl: 'https://www.opco-atlas.fr/criteres-financement',
+    planDevCompetencesUrl: 'https://www.opco-atlas.fr/entreprise/plan-dev-competences.html',
+    fseBeneficierUrl: 'https://www.opco-atlas.fr/entreprise/beneficier-fse.html',
+    fseFaqUrl: 'https://www.opco-atlas.fr/faq/fse.html',
+  },
+  opcoEp: {
+    nom: 'OPCO EP',
+    url: 'https://www.opcoep.fr/',
+  },
+  /** Outil public — identifier son OPCO (France compétences). */
+  franceCompetencesOpcoRechercheUrl: 'https://www.francecompetences.fr/app/we-research',
+  fse: { nom: 'FSE+', label: 'Fonds social européen Plus' },
+  /** Délai indicatif Constructys — dossier complet via eGestion (vérifier conditions en vigueur). */
+  constructysDepotJoursCalendairesAvant: 15,
+} as const;
+
+/**
+ * TVA — actions de formation professionnelle continue (exonération).
+ * Attestation d’exonération : valide côté organisme (date de contrôle interne ci-dessous).
+ */
+export const SITE_TVA_FORMATION = {
+  articleLabel: 'art. 261-4-4°-a du CGI',
+  /** Dernière confirmation interne — attestation d’exonération à jour. */
+  attestationExonerationVerifieeLe: '2026-12-01',
+  legifranceArticle261Url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006304884',
+  /** DGFiP — enseignement et exonération de TVA (conditions, attestation). */
+  impotsExonerationEnseignementUrl:
+    'https://www.impots.gouv.fr/professionnel/je-decouvre-la-fiscalite/je-suis-professionnel-exonerations/exoneration-tva/enseignement',
+  /** BOFiP — opérations exonérées (enseignement / formation). */
+  bofipExonerationsLegalesUrl:
+    'https://bofip.impots.gouv.fr/bofip/1436-les-operations-exonerees-de-tva-sans-droit-a-deduction/les-exonerations-legales.html',
+} as const;
+
 export const SITE_TARIFS = {
   /** Niveau 1 — Les bases de l’IA (4 h). */
   participant4hNiveau1: 150,

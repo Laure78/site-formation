@@ -34,8 +34,8 @@ export const FINANCEMENT_FORMULATION_CATALOGUE =
  */
 export const FINANCEMENT_FORMULATION_COURTE_LIEN = 'Financement possible selon éligibilité';
 
-/** Ancre lien interne vers la page financement (sans « 100 % ») */
-export const FINANCEMENT_PAGE_LINK_LABEL = 'financement Constructys formation IA pour le BTP';
+/** Ancre lien interne vers le hub financement (sans « 100 % ») */
+export const FINANCEMENT_PAGE_LINK_LABEL = 'financement et prise en charge des formations IA BTP';
 
 /** Badge stats / cartes — libellé sans pourcentage absolu */
 export const FINANCEMENT_STAT_LABEL = 'FINANCEMENT POSSIBLE';
@@ -50,8 +50,7 @@ export const FINANCEMENT_FAQ_FINANÇABLE_REPONSE = `${FINANCEMENT_FORMULATION_PR
 export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI =
   'Plafonds et conditions selon les règles Constructys en vigueur — voir notre page financement Constructys formation IA pour le BTP.';
 
-export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI_HTML =
-  'Plafonds et conditions selon les règles Constructys en vigueur — voir notre page <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a>.';
+export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI_HTML = `Plafonds et conditions selon les règles Constructys en vigueur — voir notre page <a href="${LINKS.financementConstructys}">guide financement Constructys (barèmes et dossier)</a>.`;
 
 /** Variante avec URL depuis {@link LINKS.financement}. */
 export function formatFinancementConstructysPlafondsRenvoiHtml(): string {

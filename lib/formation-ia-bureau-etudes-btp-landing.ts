@@ -157,7 +157,7 @@ export const BUREAU_ETUDES_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Financement OPCO / Constructys ?',
-    a: 'Financement OPCO possible selon éligibilité (organisme Qualiopi). Le guide Constructys est accessible depuis le maillage en bas de page.',
+    a: `Financement OPCO possible selon éligibilité (organisme Qualiopi). Les bureaux d’études relèvent le plus souvent de l’OPCO Atlas — voir <a href="${LINKS.financement}">financement et prise en charge</a>. Guide Constructys (entreprises du BTP) : <a href="${LINKS.financementConstructys}">détail barèmes et dossier</a>.`,
   },
   {
     q: 'Faut-il déjà utiliser ChatGPT ou Claude ?',
@@ -182,7 +182,7 @@ export const BUREAU_ETUDES_MAILLAGE = [
     href: LINKS.iaMemoireTechnique,
     label: 'Méthode : mémoire technique BTP avec l’IA',
   },
-  { href: LINKS.financement, label: 'Financement Constructys formation IA BTP' },
+  { href: LINKS.financement, label: 'Financement et prise en charge (OPCO Atlas, Constructys)' },
 ] as const;
 
 export function buildBureauEtudesBtpCourseJsonLd(): Record<string, unknown> {

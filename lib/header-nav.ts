@@ -80,7 +80,12 @@ function formationsNavActive(pathname: string): boolean {
 }
 
 function financementNavActive(pathname: string): boolean {
-  return pathname === LINKS.financement || pathname.startsWith(`${LINKS.financement}/`);
+  return (
+    pathname === LINKS.financement ||
+    pathname === LINKS.financementConstructys ||
+    pathname.startsWith(`${LINKS.financement}/`) ||
+    pathname.startsWith(`${LINKS.financementConstructys}/`)
+  );
 }
 
 function formateursNavActive(pathname: string): boolean {

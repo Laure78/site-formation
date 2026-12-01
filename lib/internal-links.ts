@@ -78,7 +78,10 @@ export const LINKS = {
   candidaturesSpontanees: '/nous-rejoindre#candidature-spontanee',
   /** @deprecated 301 → `nousRejoindre`. */
   rejoindreEquipe: '/nous-rejoindre#rejoindre-equipe',
-  financement: '/financement-constructys-formation-ia-btp',
+  /** Hub financement — Constructys, OPCO Atlas, FSE+ (selon éligibilité). */
+  financement: '/financement-formation',
+  /** Guide détaillé Constructys — barèmes, eGestion, estimations. */
+  financementConstructys: '/financement-constructys-formation-ia-btp',
   /** Canonique RDV — URL courte ; `/prendre-rendez-vous` → 301. */
   prendreRdv: '/prendre-rdv',
   /** @deprecated Alias — utiliser `prendreRdv`. */
@@ -459,7 +462,7 @@ export const LINKS = {
   ressourcesCreerSkillChatgptClaudeBtp: '/ressources/creer-skill-chatgpt-claude-btp',
   /** Lead magnet — 3 skills Claude AI BTP (fichier texte) */
   downloadClaudeSkillsBtp: '/downloads/3-skills-claude-ai-btp.txt',
-  /** Alias canonique financement (aligné sur le guide OPCO principal) */
+  /** @deprecated Préférer `financement` (hub) ou `financementConstructys` (détail Constructys). */
   financement100: '/financement-constructys-formation-ia-btp',
   etudesCasHub: '/etudes-de-cas',
   etudesCasFfbCsfe: '/etudes-de-cas/ffb-csfe',

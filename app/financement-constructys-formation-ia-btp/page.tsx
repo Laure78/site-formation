@@ -88,6 +88,7 @@ export default function FinancementConstructysPage() {
           <div className="mt-8">
             <AllerPlusLoin
               links={filterLinksWhenParcoursMetiersHidden([
+                { href: LINKS.financement, label: 'Financement et prise en charge — Constructys, Atlas, FSE+' },
                 { href: LINKS.formations, label: 'Catalogue des formations IA pour le BTP' },
                 { href: LINKS.parcoursMetiers, label: 'Parcours métiers — formation IA BTP' },
                 {

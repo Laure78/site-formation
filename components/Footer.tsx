@@ -95,8 +95,8 @@ const FOOTER_PARCOURS_METIERS_2027: readonly NavItem[] = [
 const FOOTER_EXPLORER: readonly NavItem[] = [
   {
     href: LINKS.financement,
-    label: 'Financement OPCO Constructys',
-    title: 'Financement OPCO — formation IA BTP en Île-de-France',
+    label: 'Financement',
+    title: 'Financement OPCO — Constructys, OPCO Atlas, FSE+ selon éligibilité',
   },
   {
     href: LINKS.ressources,

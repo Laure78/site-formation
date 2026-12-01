@@ -87,6 +87,7 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - Formation IA BTP en Île-de-France : ${BASE}/formation-ia-btp-ile-de-france
 - Formation IA BTP à Paris : ${BASE}/formation-ia-paris
 - Formation intra-entreprise : ${BASE}/formation-ia-intra-entreprise-btp
+- Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité, sans subrogation OFC) : ${BASE}/financement-formation
 - Conducteur de travaux : ${BASE}/formation-ia-conducteur-de-travaux
 - Formation IA pour les PME du BTP (dirigeants et équipes) : ${BASE}/formation-ia-dirigeant-pme-btp
 - Claude AI pour le BTP : ${BASE}/claude-ai-btp
