@@ -252,6 +252,20 @@ export const SITE_FINANCEMENT = {
   constructysDepotJoursCalendairesAvant: 15,
 } as const;
 
+/** Formulations financement — source éditoriale unique (pages, FAQ, llms). */
+export const SITE_FUNDING_COPY = {
+  opcoConstructysSelonEligibilite:
+    'Prise en charge OPCO Constructys selon éligibilité, plafonds et accord de financement.',
+  opcoAtlasEtEpSelonEligibilite:
+    'Prise en charge OPCO Atlas ou OPCO EP selon votre convention collective et les critères du financeur.',
+  cpfIneligible: 'Non éligible au CPF',
+  pasFormationIndividuelle: 'Pas de formation individuelle : sessions en entreprise (intra ou inter).',
+  pasSubrogation:
+    "Pas de subrogation : l'entreprise règle la formation puis se fait rembourser selon les barèmes en vigueur.",
+  etudeFinancement:
+    'Une prise en charge OPCO peut être étudiée selon votre situation et les critères du financeur.',
+} as const;
+
 /**
  * TVA — actions de formation professionnelle continue (exonération).
  * Attestation d’exonération : valide côté organisme (date de contrôle interne ci-dessous).

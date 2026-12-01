@@ -1,0 +1,91 @@
+---
+title: "Travaux modificatifs acquéreurs : cadrer l'écrit avec l'IA (MOE)"
+seoTitle: "Travaux modificatifs acquéreurs IA MOE"
+description: "Maîtrise d'œuvre : préparer courriers, fiches de choix et suivi des TMA acquéreurs avec ChatGPT ou Claude. Méthode, contrôles juridiques et validation humaine."
+slug: ia-travaux-modificatifs-acquereurs
+publishedAt: "2026-12-01"
+updatedAt: "2026-12-01"
+cover: /images/blog/ia-avenant-ordre-service.webp
+coverAlt: "Plans et documents contractuels sur un bureau de maîtrise d'œuvre."
+keywords:
+  - travaux modificatifs acquéreurs IA
+  - TMA lotissement maître d'œuvre
+  - choix acquéreur VEFA IA
+  - modification logement promoteur
+readingTime: "7 min"
+hideEndCta: true
+enBref: "Pour les travaux modificatifs acquéreurs (TMA), l'IA aide à structurer fiches de choix, courriers et tableaux de suivi à partir de vos trames et du marché de base. Elle signale les incohérences de prix ou de délai. Le maître d'œuvre valide chaque engagement avant envoi à l'acquéreur ou au promoteur."
+relatedSlugs:
+  - tuto-avenant-ordre-de-service-ia
+  - ia-maitrise-oeuvre-usages
+faq:
+  - question: "L'IA peut-elle engager l'entreprise ou l'acquéreur ?"
+    answer: "Non. Elle prépare des brouillons ; seuls les actes signés font foi."
+  - question: "Peut-on mélanger plusieurs lots acquéreurs dans un même chat ?"
+    answer: "À éviter : un fil ou un Projet par opération pour limiter les fuites de contexte."
+  - question: "Où apprendre la méthode en formation ?"
+    answer: "Sur la formation IA maîtrise d'œuvre (NIV-05), en présentiel en Île-de-France, avec ateliers CCTP, avenants et consultation."
+---
+
+## TMA acquéreurs : ce que l'IA fait (et ne fait pas)
+
+En **VEFA** ou lotissement, les **travaux modificatifs acquéreurs** (TMA) multiplient courriers, fiches de choix, devis complémentaires et mises à jour du planning. L'IA accélère la **mise en forme** et le **contrôle de cohérence** — elle ne décide ni du prix, ni du délai contractuel.
+
+Tout livrable reste **relu et validé** par un maître d'œuvre ou MOEX avant envoi.
+
+## Étape 1 — Préparer le socle documentaire
+
+Dans un Projet « Opération [nom] » :
+
+- marché de base et CCAG / CCAP applicables ;
+- trames de courrier TMA et fiches de choix promoteur ;
+- barème ou grille de prix TMA validée par le MOA ;
+- tableau de suivi (acquéreur, lot, montant, statut, date limite de réponse).
+
+Consigne : « Ne cite que les pièces de cette opération. Montants en € HT sauf mention contraire. »
+
+## Étape 2 — Rédiger une fiche de choix
+
+<CopiableCodeBlock
+  title="Prompt — fiche de choix acquéreur"
+  text={`Acquéreur : [nom], logement [n°, typologie], lot [n°].
+Demandes : [liste des modifications souhaitées].
+Marché de base : [référence], délai contractuel global [date].
+Rôle : assistant MOE promotion / VEFA.
+Action : complète la fiche de choix jointe pour chaque option (description, impact planning, prix indicatif HT si présent dans la grille, cases à cocher).
+Signale toute option absente de la grille par [HORS BARÈME — VALIDATION MOA].
+Format : une section par option, puis synthèse « Délai de réponse acquéreur ».
+Ton : neutre, pédagogique.`}
+/>
+
+## Étape 3 — Courrier et suivi des non-réponses
+
+L'IA peut produire :
+
+- le premier envoi avec date limite de retour ;
+- la relance J+15 ;
+- la synthèse pour comité promoteur (montants cumulés, risques planning).
+
+Vérifiez les délais contractuels réels dans le CCAP — l'IA ne les connaît que si vous les injectez.
+
+## Étape 4 — Lier TMA, avenants et ordres de service
+
+Quand un TMA est accepté et chiffré, la chaîne documentaire rejoint celle des **avenants** et **ordres de service**. La méthode est détaillée dans le [tuto avenant et ordre de service avec l'IA](/blog/tuto-avenant-ordre-de-service-ia).
+
+Pour le socle technique : [rédiger un CCTP avec l'IA](/ia-redaction-cctp) et la [formation IA maîtrise d'œuvre](/formations/ia-maitrise-oeuvre).
+
+## Contrôles avant envoi
+
+- Prix alignés sur la grille ou visa MOA pour hors barème ;
+- Cumul TMA cohérent avec le planning et les capacités entreprises ;
+- Formulations conformes aux trames juridiques promoteur ;
+- Aucune confusion entre acquéreurs (vérifier n° de lot et nom) ;
+- Mise à jour du tableau de suivi exporté vers Excel.
+
+## FAQ chantier promotion
+
+Les mêmes principes de confidentialité s'appliquent qu'en [maîtrise d'œuvre et données sensibles](/blog/ia-confidentialite-donnees-maitrise-oeuvre) : compte professionnel, pas de pièces d'autres opérations dans le même fil.
+
+<BlogFormationAssocieeMoe />
+
+<BlogCtaVisio src="tma-acquereurs" />

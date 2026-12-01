@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
-import { CalendlyEmbed } from '@/components/CalendlyEmbed';
+import { CtaVisio } from '@/components/CtaVisio';
 import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
@@ -223,11 +223,8 @@ export default function IaRedactionCctpPage() {
               Visio découverte gratuite — puis formation en présentiel en Île-de-France sur vos trames.
             </p>
             <div className="mt-6">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-redaction-cctp-mid"
-                ctaPosition="middle"
+              <CtaVisio
+                src="ia-redaction-cctp-mid"
                 className="inline-flex items-center rounded-lg bg-white px-5 py-3 font-semibold text-[#377CF3] hover:bg-slate-50"
               />
             </div>
@@ -286,11 +283,8 @@ export default function IaRedactionCctpPage() {
               30 minutes pour cadrer CCTP, DPGF et usages MOE — présentiel Île-de-France.
             </p>
             <div className="mt-8">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-redaction-cctp-footer"
-                ctaPosition="footer"
+              <CtaVisio
+                src="ia-redaction-cctp-footer"
                 className="inline-flex items-center rounded-lg bg-white px-6 py-3.5 font-semibold text-[#377CF3] hover:bg-slate-50"
               />
             </div>

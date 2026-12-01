@@ -7,7 +7,10 @@ import { LINKS } from '@/lib/internal-links';
 import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 import { formationHref, type Formation } from '@/data/formations';
 import { getPublishedFormations } from '@/lib/formation-catalogue-visibility';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
+import {
+  filterLinksWhenParcoursMetiersHidden,
+  isParcoursMetiers2027Visible,
+} from '@/lib/parcours-metiers-2027-visibility';
 
 export type NavItem = {
   href: string;
@@ -175,9 +178,9 @@ const NAV_FOOTER_PARCOURS_ALL: readonly NavItem[] = [
     title: 'Parcours assistant de gestion BTP',
   },
   {
-    href: LINKS.parcoursReferentIaBtp,
-    label: 'Référent IA',
-    title: 'Parcours référent IA BTP',
+    href: LINKS.parcoursMaitreOeuvre,
+    label: 'Maître d’œuvre',
+    title: 'Parcours maîtrise d’œuvre et MOEX',
   },
   {
     href: LINKS.parcoursMetiers,
@@ -187,7 +190,8 @@ const NAV_FOOTER_PARCOURS_ALL: readonly NavItem[] = [
 ];
 
 export function getNavFooterParcours(): readonly NavItem[] {
-  return isParcoursMetiers2027Visible() ? NAV_FOOTER_PARCOURS_ALL : [];
+  if (!isParcoursMetiers2027Visible()) return [];
+  return filterLinksWhenParcoursMetiersHidden(NAV_FOOTER_PARCOURS_ALL);
 }
 
 /** @deprecated Préférer `getNavFooterParcours()` — vide tant que parcours 2027 masqués. */

@@ -115,6 +115,8 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - [Tuto IA — contrôle de situation des travaux](${BASE}/blog/tuto-controle-situation-travaux-ia)
 - [Tuto IA — avenant et ordre de service](${BASE}/blog/tuto-avenant-ordre-de-service-ia)
 - [Tuto IA — dépouillement des offres](${BASE}/blog/tuto-depouillement-offres-ia)
+- [Rapport journalier chantier avec photos et IA](${BASE}/blog/rapport-journalier-chantier-photos-ia)
+- [Travaux modificatifs acquéreurs avec l'IA (MOE)](${BASE}/blog/ia-travaux-modificatifs-acquereurs)
 - [Tuto — skill Claude pour la maîtrise d'œuvre](${BASE}/blog/tuto-skill-claude-maitrise-oeuvre)
 - [Visa des documents d'exécution avec l'IA](${BASE}/blog/ia-visa-documents-execution)
 - [IA et confidentialité des données en maîtrise d'œuvre](${BASE}/blog/ia-confidentialite-donnees-maitrise-oeuvre)

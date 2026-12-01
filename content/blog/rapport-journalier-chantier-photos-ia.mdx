@@ -1,0 +1,95 @@
+---
+title: "Rapport journalier chantier : structurer notes et photos avec l'IA"
+seoTitle: "Rapport journalier chantier photos IA (CDT)"
+description: "Conducteurs de travaux : transformez notes terrain et photos en rapport journalier lisible avec ChatGPT ou Claude. Méthode CRAFT, contrôles et relecture humaine avant diffusion."
+slug: rapport-journalier-chantier-photos-ia
+publishedAt: "2026-12-01"
+updatedAt: "2026-12-01"
+cover: /images/formation-ia-chantier-conducteur-travaux.webp
+coverAlt: "Conducteur de travaux sur chantier avec tablette et équipe en arrière-plan."
+keywords:
+  - rapport journalier chantier IA
+  - photos chantier compte rendu IA
+  - conducteur de travaux ChatGPT
+  - CR chantier terrain
+readingTime: "7 min"
+hideEndCta: true
+enBref: "Pour un rapport journalier chantier avec l'IA, on regroupe notes vocales, messages et légendes de photos du jour dans un espace professionnel. L'outil produit une trame : météo, effectifs, tâches, incidents, photos citées. Le conducteur de travaux contrôle chaque fait et chaque photo avant envoi au maître d'ouvrage ou à l'équipe."
+relatedSlugs:
+  - compte-rendu-chantier-ia-automatiser-gagner-temps
+  - tuto-controle-situation-travaux-ia
+faq:
+  - question: "Peut-on joindre des photos sensibles à ChatGPT ou Claude ?"
+    answer: "Utilisez un compte professionnel, anonymisez les visages si besoin, et ne déposez pas de données personnelles non nécessaires. En formation, on travaille sur des jeux d'essai ou vos modèles floutés."
+  - question: "Le rapport journalier remplace-t-il le compte rendu de réunion ?"
+    answer: "Non : le journalier suit l'activité du jour ; le CR de réunion formalise une réunion avec participants et décisions. Les deux peuvent s'alimenter mutuellement."
+  - question: "La méthode est-elle enseignée en session Qualiopi ?"
+    answer: "Oui, sur la conduite de travaux et les comptes rendus, en présentiel en Île-de-France."
+---
+
+## Pourquoi un rapport journalier structuré ?
+
+Sur chantier, les informations arrivent en vrac : SMS d'entreprises, photos WhatsApp, notes vocales, météo, retards matériaux. Sans cadre, le conducteur de travaux perd du temps à reformater le soir — ou oublie un incident.
+
+Un **rapport journalier** pose un rituel court : ce qui s'est fait, qui était présent, les aléas, les photos qui prouvent l'avancement. L'IA aide à **assembler** cette matière brute en un texte cohérent, pas à inventer des faits.
+
+## Étape 1 — Définir votre trame
+
+Listez les rubriques obligatoires : date, lot, météo, effectifs par entreprise, travaux réalisés, livraisons, incidents / sécurité, réserves, photos (avec légende), actions J+1.
+
+Conservez cette trame dans un document « modèle journalier » que vous joindrez systématiquement au prompt.
+
+## Étape 2 — Centraliser les entrées du jour
+
+En fin de matinée ou en fin de journée :
+
+- Copiez les messages utiles (hors données personnelles inutiles).
+- Exportez ou recopiez les légendes des photos prises sur le chantier.
+- Ajoutez vos notes à la voix transcrites.
+
+Mieux : un dossier Projet « Chantier [nom] » avec la trame et les consignes de confidentialité.
+
+## Étape 3 — Prompt CRAFT (exemple)
+
+<CopiableCodeBlock
+  title="Prompt — rapport journalier à partir de notes et légendes"
+  text={`Contexte : chantier [nom], lot [n°], date [JJ/MM/AAAA], conducteur [prénom nom].
+Rôle : assistant rédaction pour conducteur de travaux BTP.
+Action : rédige le rapport journalier du jour à partir des notes ci-dessous et des légendes photos.
+Respecte strictement la trame jointe ; ne invente aucun fait ; écris [À VÉRIFIER] si une donnée manque.
+Format : titres de rubrique en gras, puces courtes, paragraphe « Photos » avec numéro, légende et lien fichier si fourni.
+Ton : factuel, présent, sans jugement.
+Notes du jour :
+[coller notes et légendes]`}
+/>
+
+<BlogCtaVisio src="rapport-journalier-mid" label="Structurer cette méthode avec votre équipe terrain ?" />
+
+## Étape 4 — Relier les photos au texte
+
+Demandez explicitement à l'IA de :
+
+- numéroter chaque photo citée ;
+- reprendre **votre** légende, sans la déformer ;
+- signaler une photo mentionnée dans les notes mais absente de la liste.
+
+Le conducteur vérifie ensuite que chaque référence correspond bien au fichier stocké (GED, Teams, serveur chantier).
+
+## Étape 5 — Contrôler avant diffusion
+
+Checklist humaine (non négociable) :
+
+- Chaque entreprise citée était bien sur place.
+- Aucun blessé ou incident sous-estimé.
+- Pas de données personnelles superflues.
+- Cohérence avec le planning et le [compte rendu de chantier](/ia-compte-rendu-chantier) de la semaine.
+
+Pour aller plus loin sur les CR longs : voir [automatiser ses comptes rendus de chantier](/blog/compte-rendu-chantier-ia-automatiser-gagner-temps).
+
+## Lien avec la formation conduite de travaux
+
+La session [formation IA conduite de travaux et suivi de chantier](/formations/ia-conduite-travaux-suivi-chantier) inclut des ateliers sur comptes rendus, relances et organisation documentaire — en présentiel en Île-de-France, avec relecture humaine systématique sur vos modèles.
+
+Guide métier sans inscription : [formation IA conducteur de travaux](/formation-ia-conducteur-de-travaux).
+
+<BlogCtaVisio src="rapport-journalier-footer" />

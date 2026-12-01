@@ -357,6 +357,12 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/blog/ia-memoire-technique-appel-offres-guide-2026': [
     'content/blog/ia-memoire-technique-appel-offres-guide-2026.mdx',
   ],
+  '/blog/rapport-journalier-chantier-photos-ia': [
+    'content/blog/rapport-journalier-chantier-photos-ia.mdx',
+  ],
+  '/blog/ia-travaux-modificatifs-acquereurs': [
+    'content/blog/ia-travaux-modificatifs-acquereurs.mdx',
+  ],
   '/ia-compte-rendu-chantier': ['app/ia-compte-rendu-chantier/page.tsx'],
   '/formation-ia-marche-public-travaux': [
     'app/formation-ia-marche-public-travaux/page.tsx',

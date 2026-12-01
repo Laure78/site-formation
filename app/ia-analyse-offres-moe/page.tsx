@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
-import { CalendlyEmbed } from '@/components/CalendlyEmbed';
+import { CtaVisio } from '@/components/CtaVisio';
 import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
@@ -236,11 +236,8 @@ export default function IaAnalyseOffresMoePage() {
               Visio découverte gratuite — formation MOE en présentiel Île-de-France sur vos consultations.
             </p>
             <div className="mt-6">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-analyse-offres-moe-mid"
-                ctaPosition="middle"
+              <CtaVisio
+                src="ia-analyse-offres-moe-mid"
                 className="inline-flex items-center rounded-lg bg-white px-5 py-3 font-semibold text-[#377CF3] hover:bg-slate-50"
               />
             </div>
@@ -271,11 +268,8 @@ export default function IaAnalyseOffresMoePage() {
               30 minutes pour cadrer dépouillement, DPGF et formation MOE — présentiel Île-de-France.
             </p>
             <div className="mt-8">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-analyse-offres-moe-footer"
-                ctaPosition="footer"
+              <CtaVisio
+                src="ia-analyse-offres-moe-footer"
                 className="inline-flex items-center rounded-lg bg-white px-6 py-3.5 font-semibold text-[#377CF3] hover:bg-slate-50"
               />
             </div>

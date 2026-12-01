@@ -74,6 +74,8 @@
 - [Tuto IA — contrôle de situation des travaux](https://www.laureolivie.fr/blog/tuto-controle-situation-travaux-ia)
 - [Tuto IA — avenant et ordre de service](https://www.laureolivie.fr/blog/tuto-avenant-ordre-de-service-ia)
 - [Tuto IA — dépouillement des offres](https://www.laureolivie.fr/blog/tuto-depouillement-offres-ia)
+- [Rapport journalier chantier avec photos et IA](https://www.laureolivie.fr/blog/rapport-journalier-chantier-photos-ia)
+- [Travaux modificatifs acquéreurs avec l'IA (MOE)](https://www.laureolivie.fr/blog/ia-travaux-modificatifs-acquereurs)
 - [Tuto — skill Claude pour la maîtrise d'œuvre](https://www.laureolivie.fr/blog/tuto-skill-claude-maitrise-oeuvre)
 - [Visa des documents d'exécution avec l'IA](https://www.laureolivie.fr/blog/ia-visa-documents-execution)
 - [IA et confidentialité des données en maîtrise d'œuvre](https://www.laureolivie.fr/blog/ia-confidentialite-donnees-maitrise-oeuvre)

@@ -4,6 +4,7 @@
  */
 
 import { LINKS } from '@/lib/internal-links';
+import { SITE_FUNDING_COPY } from '@/lib/site-config';
 
 /**
  * Ancien libellé « 100 % » — conservé comme alias vers la formulation prudente
@@ -25,8 +26,7 @@ export const FINANCEMENT_FORMULATION_COURTE =
   'Financement OPCO possible selon éligibilité — un reste à charge peut s’appliquer.';
 
 /** Formulation page catalogue `/formations` — alignée catalogue 2027. */
-export const FINANCEMENT_FORMULATION_CATALOGUE =
-  'Une prise en charge OPCO peut être étudiée selon votre situation et les critères du financeur.';
+export const FINANCEMENT_FORMULATION_CATALOGUE = SITE_FUNDING_COPY.etudeFinancement;
 
 /**
  * Mention courte avec lien (composant `MentionFinancement` variant="court").

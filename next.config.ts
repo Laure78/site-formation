@@ -412,6 +412,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/formations/parcours/referent-ia-btp',
+        destination: '/formations',
+        permanent: true,
+      },
+      {
+        source: '/formations/parcours/referent-ia-btp/',
+        destination: '/formations',
+        permanent: true,
+      },
+      {
         source: '/parcours/applications-metier-btp',
         destination: '/formations/developpement-web-ia-sans-coder',
         permanent: true,

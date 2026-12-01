@@ -1,5 +1,5 @@
 /**
- * Parcours métiers affichés publiquement (catalogue 2027 — 7 parcours).
+ * Parcours métiers affichés publiquement (catalogue 2027 — 6 parcours publiés).
  */
 import {
   getAllParcoursComputed,
@@ -13,7 +13,7 @@ import {
   isParcoursMetiers2027Visible,
 } from '@/lib/parcours-metiers-2027-visibility';
 
-/** Ordre maquette page /parcours-metiers (7 parcours). */
+/** Ordre maquette page /parcours-metiers (hors parcours masqués). */
 export const PARCOURS_METIERS_PAGE_ORDER: readonly ParcoursId[] = [
   'dirigeant-pme-btp',
   'charge-affaires-btp',
@@ -21,7 +21,6 @@ export const PARCOURS_METIERS_PAGE_ORDER: readonly ParcoursId[] = [
   'maitre-oeuvre',
   'amo-btp',
   'assistant-de-gestion-btp',
-  'referent-ia-btp',
 ] as const;
 
 /** Ordre grille accueil (5 cartes). */

@@ -85,9 +85,9 @@ const FOOTER_PARCOURS_METIERS_2027: readonly NavItem[] = [
     title: 'Parcours métier IA — dirigeant PME du bâtiment',
   },
   {
-    href: LINKS.parcoursReferentIaBtp,
-    label: 'Parcours référent IA BTP',
-    title: 'Parcours métier IA — référent intelligence artificielle BTP',
+    href: LINKS.parcoursMaitreOeuvre,
+    label: 'Parcours maître d’œuvre',
+    title: 'Parcours métier IA — maîtrise d’œuvre et MOEX',
   },
 ];
 

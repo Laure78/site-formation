@@ -675,6 +675,10 @@ export const LINKS = {
   /** Tuto — dépouillement des offres avec l'IA (MOE / consultation) */
   blogTutoDepouillementOffresIa: '/blog/tuto-depouillement-offres-ia',
   blogTutoAvenantOrdreDeServiceIa: '/blog/tuto-avenant-ordre-de-service-ia',
+  /** Article — rapport journalier chantier avec photos et IA (CDT) */
+  blogRapportJournalierChantierPhotosIa: '/blog/rapport-journalier-chantier-photos-ia',
+  /** Article — travaux modificatifs acquéreurs et IA (MOE) */
+  blogIaTravauxModificatifsAcquereurs: '/blog/ia-travaux-modificatifs-acquereurs',
   blogTutoControleSituationTravauxIa: '/blog/tuto-controle-situation-travaux-ia',
   /** Article — usages IA en maîtrise d'œuvre BTP */
   blogIaMaitriseOeuvreUsages: '/blog/ia-maitrise-oeuvre-usages',

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
-import { CalendlyEmbed } from '@/components/CalendlyEmbed';
+import { CtaVisio } from '@/components/CtaVisio';
 import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
@@ -255,13 +255,10 @@ export default function IaCompteRenduChantierPage() {
               Prendre RDV (30 min) — sessions présentiel Île-de-France sur vos cas réels.
             </p>
             <div className="mt-6">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-cr-chantier-mid"
-                ctaPosition="middle"
+              <CtaVisio
+                src="ia-cr-chantier-mid"
                 className="inline-flex items-center rounded-lg bg-white px-5 py-3 font-semibold text-[#377CF3] hover:bg-slate-50"
-               />
+              />
             </div>
           </div>
         </section>
@@ -347,13 +344,10 @@ export default function IaCompteRenduChantierPage() {
               30 minutes pour cadrer votre besoin — présentiel Île-de-France.
             </p>
             <div className="mt-8">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-cr-chantier-footer"
-                ctaPosition="footer"
+              <CtaVisio
+                src="ia-cr-chantier-footer"
                 className="inline-flex items-center rounded-lg bg-white px-6 py-3.5 font-semibold text-[#377CF3] hover:bg-slate-50"
-               />
+              />
             </div>
           </div>
         </section>

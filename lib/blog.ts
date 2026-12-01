@@ -2087,8 +2087,8 @@ export function getCommercialLinksForArticle(slug: string): { href: string; labe
         label: 'Parcours Dirigeant de PME BTP — pilotage et déploiement IA',
       },
       {
-        href: LINKS.parcoursReferentIaBtp,
-        label: 'Parcours Référent IA BTP',
+        href: LINKS.parcoursMaitreOeuvre,
+        label: 'Parcours maître d’œuvre (MOE / MOEX)',
       },
       {
         href: LINKS.formationMaitriserClaudeAiBtp,

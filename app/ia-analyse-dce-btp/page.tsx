@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
-import { CalendlyEmbed } from '@/components/CalendlyEmbed';
+import { CtaVisio } from '@/components/CtaVisio';
 import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
@@ -257,13 +257,10 @@ export default function IaAnalyseDceBtpPage() {
               Prendre RDV (30 min) — présentiel Île-de-France ensuite, sur vos dossiers.
             </p>
             <div className="mt-6">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-analyse-dce-mid"
-                ctaPosition="middle"
+              <CtaVisio
+                src="ia-analyse-dce-mid"
                 className="inline-flex items-center rounded-lg bg-white px-5 py-3 font-semibold text-[#377CF3] hover:bg-slate-50"
-               />
+              />
             </div>
           </div>
         </section>
@@ -400,13 +397,10 @@ export default function IaAnalyseDceBtpPage() {
               30 minutes pour cadrer votre besoin — formation en présentiel en Île-de-France.
             </p>
             <div className="mt-8">
-              <CalendlyEmbed
-                type="link"
-                variant="on-accent"
-                campaign="ia-analyse-dce-footer"
-                ctaPosition="footer"
+              <CtaVisio
+                src="ia-analyse-dce-footer"
                 className="inline-flex items-center rounded-lg bg-white px-6 py-3.5 font-semibold text-[#377CF3] hover:bg-slate-50"
-               />
+              />
             </div>
           </div>
         </section>
