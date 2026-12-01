@@ -18,6 +18,7 @@ export const TRAINING_ANCHOR = {
   financement: 'financement',
   faq: 'faq',
   applicationsIa: 'applications-ia',
+  ateliersReels: 'ateliers-reels',
 } as const;
 
 export type TrainingFicheNavInput = {

@@ -56,6 +56,8 @@ import {
 } from '@/lib/formation-automatiser-ses-taches-ia-btp-content';
 import { NIV13_PEDAGOGICAL_METHODS, NIV13_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv13';
 import { MENTIONS_TVA_REGIMES_COURT } from '@/lib/tarifs-sessions';
+import type { CatalogueAteliersReelsConfig } from '@/lib/catalogue-formation-ateliers-reels';
+import { ATELIERS_REELS_NIV03, ATELIERS_REELS_NIV05 } from '@/lib/catalogue-formation-ateliers-reels';
 
 export type CataloguePainPoint = { title: string; texte: string };
 
@@ -168,6 +170,8 @@ export type CatalogueFormationPageContent = {
   showTrustBar?: boolean;
   /** Masquer l’encadré « En bref » sous le hero (GEO conservé dans les métadonnées / SEO). */
   hideHeroEnBref?: boolean;
+  /** Section cartes « ateliers réels » (après limites IA). */
+  ateliersReels?: CatalogueAteliersReelsConfig;
 };
 
 const DEFAULT_FINAL_CTA = {
@@ -670,6 +674,13 @@ const NIV_03: CatalogueFormationPageContent = {
     href: LINKS.formationIaConducteurDeTravaux,
     label: 'Pourquoi se former à l’IA pour les conducteurs de travaux ?',
   },
+  iaLimits: [
+    { iaAide: 'Structurer un compte rendu', validation: 'Valider les faits et responsabilités' },
+    { iaAide: 'Extraire les clauses d’un CCTP', validation: 'Confirmer l’interprétation contractuelle' },
+    { iaAide: 'Préparer une trame de PPSPS', validation: 'Valider les mesures de prévention' },
+    { iaAide: 'Classer les réserves', validation: 'Contrôler leur levée sur le terrain' },
+  ],
+  ateliersReels: ATELIERS_REELS_NIV03,
 };
 
 const NIV_04: CatalogueFormationPageContent = {
@@ -850,6 +861,7 @@ const NIV_05: CatalogueFormationPageContent = {
     { iaAide: 'CR, plannings courts et courriers de suivi', validation: 'Valider faits et engagements avant envoi' },
     { iaAide: 'Projets d’OS, réserves et pièces de réception', validation: 'Contrôler habilitations et clauses contractuelles' },
   ],
+  ateliersReels: ATELIERS_REELS_NIV05,
   programIntro:
     '7 h · 70 % pratique · 6 modules · ateliers sur vos dossiers MOE (anonymisés si besoin).',
   programModules: mapProgrammeBlocsToCatalogueModules(NIV05_PROGRAMME_BLOCS),

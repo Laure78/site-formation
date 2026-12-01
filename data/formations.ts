@@ -223,7 +223,7 @@ export const FORMATIONS: readonly Formation[] = [
     pdfProgramme:
       '/formations/ia-conduite-travaux-suivi-chantier/programme_OFC_NIV-03_IA_Conduite_travaux_20261017.pdf',
     programmeVersion: 'Référence NIV-03',
-    programmeUpdatedAt: '17/10/2026',
+    programmeUpdatedAt: '01/12/2026',
     image: '/images/formation-ia-conduite-travaux-btp.webp',
   },
   {
@@ -296,7 +296,7 @@ export const FORMATIONS: readonly Formation[] = [
     pdfProgramme:
       '/formations/ia-maitrise-oeuvre/programme_OFC_NIV-05_IA_Maitrise_oeuvre_20261017.pdf',
     programmeVersion: 'Référence NIV-05 (intègre l’ancienne réf. NIV-12)',
-    programmeUpdatedAt: '12/11/2026',
+    programmeUpdatedAt: '01/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
   {

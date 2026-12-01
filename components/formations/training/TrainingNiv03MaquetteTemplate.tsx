@@ -32,6 +32,7 @@ import { buildFormationPageMaillageBlocks } from '@/lib/page-maillage-blocks';
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
 import { TrainingPracticalInfo } from '@/components/formations/training/TrainingPracticalInfo';
 import { TrainingSection } from '@/components/formations/training/TrainingSection';
+import { FormationAteliersReelsSection } from '@/components/formations/training/FormationAteliersReelsSection';
 
 type Props = {
   content: CatalogueFormationPageContent;
@@ -189,6 +190,10 @@ export async function TrainingNiv03MaquetteTemplate({
               </table>
             </div>
           </TrainingSection>
+        ) : null}
+
+        {content.ateliersReels ? (
+          <FormationAteliersReelsSection config={content.ateliersReels} />
         ) : null}
 
         <TrainingDeliverables

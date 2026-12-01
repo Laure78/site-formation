@@ -254,7 +254,7 @@ export const CATALOGUE_COURSE_MAITRISE_OEUVRE_NIV05: CatalogueCourseJsonLdConfig
   path: LINKS.formationIaMaitriseOeuvre,
   name: 'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF et suivi de chantier',
   description:
-    'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF, DCE, comptes rendus, ordres de service et réserves. 4 h en présentiel en Île-de-France.',
+    'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF, DCE, comptes rendus, ordres de service et réserves. 7 h en présentiel en Île-de-France.',
   price: prixCatalogue('NIV-05'),
   keywords: [
     'formation IA maîtrise d’œuvre BTP',
@@ -287,6 +287,7 @@ const NIV05_EDUCATIONAL_AUDIENCES = [
   'Pilote OPC',
   'Architecte',
   'Économiste de la construction',
+  'Bureau d’études techniques',
   'Ingénieur BET',
 ] as const;
 
