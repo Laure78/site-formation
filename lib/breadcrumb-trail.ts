@@ -96,6 +96,7 @@ const STATIC_PAGE_TITLES: Record<string, string> = {
   '/financement-constructys-formation-ia-btp': 'Financement Constructys',
   '/qualiopi': 'Certification Qualiopi',
   '/mentions-legales': 'Mentions légales',
+  '/conditions-utilisation-plugin': 'Conditions plugin ChatGPT',
   '/politique-confidentialite': 'Confidentialité',
   '/reglement-interieur': 'Règlement intérieur',
   '/livret-accueil-stagiaire': "Livret d'accueil du stagiaire",

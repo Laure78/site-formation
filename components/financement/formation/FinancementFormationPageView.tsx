@@ -370,7 +370,7 @@ export function FinancementFormationPageView() {
                   impots.gouv.fr
                 </ExternalLinkAnchor>
                 {' · '}
-                <ExternalLinkAnchor href={SITE_TVA_FORMATION.bofipExonerationLegalesUrl}>
+                <ExternalLinkAnchor href={SITE_TVA_FORMATION.bofipExonerationsLegalesUrl}>
                   BOFiP
                 </ExternalLinkAnchor>
                 .

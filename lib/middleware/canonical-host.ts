@@ -21,6 +21,7 @@ export function redirectApexToWww(request: NextRequest): NextResponse | null {
 
 /** Chemins laissés passer sans session Supabase (assets, API hors admin, fichiers statiques). */
 export function isMiddlewareBypassPath(pathname: string): boolean {
+  if (pathname.startsWith('/.well-known/')) return true;
   if (pathname.startsWith('/_next/')) return true;
   if (pathname.startsWith('/api/admin')) return false;
   if (pathname.startsWith('/api/')) return true;

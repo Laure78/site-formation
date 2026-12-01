@@ -3,6 +3,7 @@ import { QUALIOPI_CONTACTS, OFC_IDENTITE } from '@/lib/qualiopi-info';
 import { MARQUE_COMMERCIALE, MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
 import { createPageMetadata } from '@/lib/seo';
 import { siteIdentifiantsOrganismeLine } from '@/lib/site-config';
+import { SITE_HEBERGEMENT } from '@/lib/site-hebergement';
 
 export const revalidate = 3600;
 export const metadata = createPageMetadata({
@@ -26,7 +27,7 @@ export default function PolitiqueConfidentialitePage() {
           Politique de confidentialité
         </h1>
         <p className="mt-2 font-medium text-[var(--accent)]">
-          En vigueur au : 30 janvier 2026
+          En vigueur au : 1er décembre 2026 (rubrique plugin ChatGPT)
         </p>
         <div className="mt-6 space-y-1 text-slate-600">
           <p className="text-sm">
@@ -807,6 +808,98 @@ export default function PolitiqueConfidentialitePage() {
           <p className="mt-2 text-slate-600">
             Les boutons de partage sur les réseaux sociaux peuvent déposer des
             cookies.
+          </p>
+        </section>
+
+        {/* ARTICLE 9 bis — Plugin ChatGPT */}
+        <section className="mb-12">
+          <h2 className="font-display text-xl font-bold text-slate-900">
+            ARTICLE 9 bis — PLUGIN CHATGPT « CONDUCTEUR DE TRAVAUX AUGMENTÉ »
+          </h2>
+          <p className="mt-4 text-slate-600">
+            Cette rubrique complète la présente politique pour le plugin publié dans le répertoire
+            ChatGPT d&apos;OpenAI et son serveur MCP associé (
+            <code className="rounded bg-slate-100 px-1 text-sm">https://www.laureolivie.fr/api/mcp</code>
+            ). Elle distingue les traitements réalisés par OpenAI de ceux réalisés par OFC.
+          </p>
+
+          <h3 className="mt-6 text-base font-semibold text-[var(--accent)] underline">
+            9 bis.1 Traitements réalisés par OpenAI (ChatGPT)
+          </h3>
+          <p className="mt-2 text-slate-600">
+            Lorsque vous installez le plugin et conversez dans ChatGPT, le contenu de vos messages,
+            fichiers joints le cas échéant et paramètres de conversation sont traités par OpenAI, LLC
+            et ses sous-traitants, selon les conditions et réglages de votre compte (notamment options
+            d&apos;entraînement des modèles, journalisation côté OpenAI). OFC n&apos;est pas
+            responsable de traitement de ces échanges et n&apos;y a pas accès par défaut.
+          </p>
+          <p className="mt-2 text-slate-600">
+            Consultez la documentation et les paramètres de confidentialité de votre espace OpenAI
+            pour connaître les finalités, durées et localisations applicables à ces traitements.
+          </p>
+
+          <h3 className="mt-6 text-base font-semibold text-[var(--accent)] underline">
+            9 bis.2 Traitements réalisés par OFC (serveur MCP)
+          </h3>
+          <p className="mt-2 text-slate-600">
+            Le serveur MCP d&apos;OFC expose six outils en <strong className="font-medium text-slate-800">lecture seule</strong>{' '}
+            (glossaire, listes de contrôle, trames, calcul de délais, catalogue sur demande explicite).
+            Les paramètres envoyés lors d&apos;un appel d&apos;outil (ex. sigle « OPR », dates de délai)
+            sont utilisés uniquement pour produire la réponse technique ; ils ne sont pas enregistrés
+            dans une base de données métier et ne constituent pas un dossier chantier.
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Finalité</strong> : fournir des contenus de
+            référence et des calculs à la demande du plugin.{' '}
+            <strong className="font-medium text-slate-800">Base légale</strong> (RGPD art. 6) : intérêt
+            légitime d&apos;OFC à proposer un service d&apos;information technique utile aux
+            professionnels du BTP (art. 6-1-f), sans traitement à des fins de prospection à partir des
+            seuls appels MCP.
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Données concernées</strong> : paramètres
+            d&apos;appel d&apos;outil (texte court, dates au format AAAA-MM-JJ), adresse IP et entêtes
+            HTTP techniques transmis par le réseau.
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Destinataires</strong> : équipe technique
+            d&apos;OFC (accès restreint aux journaux d&apos;hébergement en cas d&apos;incident) ;
+            prestataires d&apos;hébergement et de diffusion listés aux mentions légales (
+            {SITE_HEBERGEMENT.raisonSociale} pour la couche réseau ; hébergement applicatif selon
+            l&apos;environnement de déploiement du site).
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Transferts hors UE</strong> : Cloudflare
+            (États-Unis) peut traiter des métadonnées de connexion en qualité de fournisseur réseau ; des
+            garanties contractuelles types (clauses contractuelles types) peuvent s&apos;appliquer selon
+            leurs engagements. L&apos;exécution du serveur MCP s&apos;effectue sur l&apos;infrastructure
+            de déploiement du site (Union européenne ou pays tiers selon l&apos;hébergeur applicatif
+            actif — Railway ou Vercel selon configuration).
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Durées de conservation</strong> : pas de
+            conservation applicative des paramètres d&apos;outils au-delà de l&apos;exécution de la
+            requête. Les journaux serveur et réseau (adresse IP, horodatage, code HTTP, erreurs) peuvent
+            être conservés par les hébergeurs pour une durée limitée, généralement de quelques jours à
+            quelques semaines selon la plateforme, à des fins de sécurité et de diagnostic.
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Sécurité</strong> (art. 32 RGPD) : transport
+            HTTPS, outils sans écriture ni authentification OAuth sur des données personnelles, limitation
+            du débit des requêtes, surface d&apos;attaque réduite (aucune API de dépôt de documents).
+          </p>
+          <p className="mt-2 text-slate-600">
+            <strong className="font-medium text-slate-800">Vos droits</strong> (art. 15 à 22 RGPD) : pour
+            les traitements sous responsabilité d&apos;OFC liés au serveur MCP, contactez{' '}
+            <a href="mailto:contact@laureolivie.fr" className="text-[var(--accent)] hover:underline">
+              contact@laureolivie.fr
+            </a>
+            . Pour les contenus de conversation ChatGPT, adressez-vous à OpenAI. Conditions détaillées du
+            plugin :{' '}
+            <Link href="/conditions-utilisation-plugin" className="text-[var(--accent)] hover:underline">
+              Conditions d&apos;utilisation du plugin
+            </Link>
+            .
           </p>
         </section>
 

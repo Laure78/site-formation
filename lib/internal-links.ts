@@ -692,6 +692,7 @@ export const LINKS = {
   cgv: '/cgv',
   mentionsLegales: '/mentions-legales',
   politiqueConfidentialite: '/politique-confidentialite',
+  conditionsUtilisationPlugin: '/conditions-utilisation-plugin',
   reglementInterieur: '/reglement-interieur',
   /** Règlement intérieur OFC (PDF) */
   reglementInterieurPdf: '/documents/reglement-interieur-ofc.pdf',

@@ -384,6 +384,7 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   ],
   '/mentions-legales': ['app/mentions-legales/page.tsx'],
   '/politique-confidentialite': ['app/politique-confidentialite/page.tsx'],
+  '/conditions-utilisation-plugin': ['app/conditions-utilisation-plugin/page.tsx'],
   '/cgv': ['app/cgv/page.tsx'],
   '/reglement-interieur': ['app/reglement-interieur/page.tsx'],
   '/livret-accueil-stagiaire': ['app/livret-accueil-stagiaire/page.tsx'],
