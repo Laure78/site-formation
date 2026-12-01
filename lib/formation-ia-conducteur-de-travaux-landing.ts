@@ -9,31 +9,32 @@ import type { SeoClusterPageConfig } from '@/lib/seo-cluster-landing-types';
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH = '/formation-ia-conducteur-de-travaux' as const;
 
-/** Landing B1 — H1 et métadonnées (présentiel IDF). */
+/** Landing guide métier — intention « usages / prompts » (la fiche transactionnelle = NIV-03). */
 export const FORMATION_IA_CONDUCTEUR_B1_H1 =
-  'Formation IA pour conducteurs de travaux en Île-de-France' as const;
+  'IA pour conducteurs de travaux en Île-de-France : usages, prompts et formation' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_TITLE =
-  'Formation IA conducteur de travaux IDF' as const;
+  'IA conducteur de travaux : usages et prompts' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION =
-  'Formation IA conducteur de travaux en IDF : CR, PPSPS, DOE et courriers chantier avec ChatGPT et Claude. Présentiel Qualiopi. Réservez votre visio découverte gratuite.' as const;
+  'IA pour conducteurs de travaux : CR, PPSPS, DOE et courriers avec ChatGPT et Claude. Prompts et méthodes en présentiel Île-de-France. Organisme Qualiopi — formation catalogue 7 h.' as const;
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
   seo: {
-    title: 'Formation IA Conducteur de Travaux | IA chantier',
-    titleAbsolute: 'Formation IA Conducteur de Travaux | IA appliquée au chantier',
-    description:
-      'Formation IA conducteur de travaux : CR, PPSPS, DOE, planning et courriers chantier. Présentiel IDF, Qualiopi. Visio découverte gratuite.',
-    openGraphTitle: 'Formation IA Conducteur de Travaux | IA appliquée au chantier',
+    title: FORMATION_IA_CONDUCTEUR_B1_TITLE,
+    titleAbsolute: `${FORMATION_IA_CONDUCTEUR_B1_TITLE} | Laure Olivié`,
+    description: FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION,
+    openGraphTitle: `${FORMATION_IA_CONDUCTEUR_B1_TITLE} | Laure Olivié`,
     keywords: [
-      'formation IA conducteur de travaux',
       'IA conducteur de travaux',
       'ChatGPT conducteur de travaux',
       'Claude conducteur de travaux',
+      'prompts conducteur de travaux',
+      'compte rendu chantier IA',
+      'PPSPS IA',
+      'DOE IA',
       'IA chantier',
-      'IA gestion de chantier',
     ],
     image: {
       url: '/images/formation-ia-conducteur-travaux-plans.webp',
@@ -42,7 +43,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
       alt: 'Formation intelligence artificielle pour conducteurs de travaux — plans et suivi chantier',
     },
   },
-  h1: 'Formation IA pour conducteurs de travaux en Île-de-France',
+  h1: FORMATION_IA_CONDUCTEUR_B1_H1,
   subtitle:
     'Comptes rendus, réunions, synthèses documentaires, réserves, planning et courriers MOA/MOE — avec ChatGPT et Claude, sur vos dossiers réels.',
   shortAnswer:

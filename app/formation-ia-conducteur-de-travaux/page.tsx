@@ -33,6 +33,7 @@ import {
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG,
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
+import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata } from '@/lib/seo';
 
@@ -171,6 +172,17 @@ export default function FormationIaConducteurDeTravauxPage() {
             </div>
 
             <EnBref text={conducteurLandingEnBref()} className="mt-5" />
+
+            <p className="mt-5 rounded-xl border border-[#377CF3]/30 bg-[#377CF3]/5 px-4 py-4 text-base leading-relaxed text-slate-800">
+              <Link
+                href={LINKS.formationConduiteTravauxSuiviChantier}
+                className="font-semibold text-[#377CF3] underline hover:no-underline"
+              >
+                Voir la formation IA conducteur de travaux ({dureeCatalogueParCode('NIV-03')})
+              </Link>
+              {' '}
+              — fiche catalogue Qualiopi, intention inscription et financement.
+            </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <CtaVisio src="landing-conducteur-hero" variant="primary" />

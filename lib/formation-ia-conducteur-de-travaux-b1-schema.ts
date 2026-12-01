@@ -87,7 +87,7 @@ export function buildFormationIaConducteurDeTravauxB1JsonLdGraph(): Record<strin
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: 'Accueil', path: LINKS.home },
     { name: 'Formations', path: LINKS.formations },
-    { name: 'Formation IA conducteur de travaux', path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH },
+    { name: 'IA conducteur de travaux — usages', path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH },
   ]);
 
   const graph: Record<string, unknown>[] = [course];

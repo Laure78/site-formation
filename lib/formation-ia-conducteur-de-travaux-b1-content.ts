@@ -137,10 +137,9 @@ export const CONDUCTEUR_LANDING_MAILLAGE = [
 ] as const;
 
 export function conducteurLandingEnBref(): string {
-  const niv1 = libelleTarifParticipantCatalogue(SITE_TARIFS.participant4hNiveau1);
   const niv2 = libelleTarifParticipantCatalogue(SITE_TARIFS.participant4hNiveau2);
-  const suffix = isParcoursMetiers2027Visible() ? ' ; parcours métier 2027 en modules.' : '.';
-  return `Formation en présentiel en Île-de-France par ${SITE.marque} (${SITE.raisonSociale}, certifié Qualiopi) : comptes rendus, planning, suivi d’avancement, réception et DOE avec ChatGPT et Claude, sur dossiers anonymisés. Catalogues dès ${niv1} (niveau 1 · ${dureeCatalogueParCode('NIV-01')}) et ${niv2} (session chantier · ${dureeCatalogueParCode('NIV-03')})${suffix}`;
+  const suffix = isParcoursMetiers2027Visible() ? ' ; parcours conducteur de travaux modulaire en option.' : '.';
+  return `${SITE.marque}, marque de ${SITE.raisonSociale} (certifié Qualiopi), décrit les usages IA pour conducteurs de travaux : comptes rendus, PPSPS, DOE et courriers chantier avec ChatGPT et Claude, en présentiel en Île-de-France. Session catalogue ${dureeCatalogueParCode('NIV-03')} à ${niv2} HT/participant${suffix}`;
 }
 
 export const CONDUCTEUR_LANDING_FAQ: readonly { q: string; a: string }[] = [

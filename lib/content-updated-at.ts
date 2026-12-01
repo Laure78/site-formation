@@ -25,7 +25,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formations/ia-conduite-travaux-suivi-chantier': '2026-11-25',
   '/formations/maitriser-claude-ai-btp': '2026-11-25',
   '/formations/assistants-ia-personnalises-btp': '2026-11-25',
-  '/formation-ia-conducteur-de-travaux': '2026-11-25',
+  '/formation-ia-conducteur-de-travaux': '2026-12-01',
   '/formateurs': '2026-11-25',
   '/formateurs/marc-delcourt': '2026-11-25',
   '/formateurs/thomas-garnier': '2026-11-25',
