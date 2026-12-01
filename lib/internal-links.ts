@@ -266,6 +266,10 @@ export const LINKS = {
   iaAnalyseDce: '/ia-analyse-dce-btp',
   /** Méthode — rédiger un CCTP (maîtrise d’œuvre) avec l’IA */
   iaRedactionCctp: '/ia-redaction-cctp',
+  /** Méthode — comparatif des offres et RAO (maîtrise d’œuvre) */
+  iaAnalyseOffresMoe: '/ia-analyse-offres-moe',
+  /** Méthode — DPGF, quantitatifs et croisement CCTP / métré */
+  iaDpgfQuantitatifs: '/ia-dpgf-quantitatifs',
   /** Méthode transactionnelle — rédiger un mémoire technique BTP avec l'IA */
   iaMemoireTechnique: '/blog/ia-memoire-technique-appel-offres-guide-2026',
   /** Méthode transactionnelle — comptes rendus de chantier avec l'IA */

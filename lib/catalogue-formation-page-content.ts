@@ -880,6 +880,16 @@ const NIV_05: CatalogueFormationPageContent = {
       href: LINKS.iaRedactionCctp,
       label: 'rédiger un CCTP avec l’IA',
     },
+    {
+      prefix: 'Méthode —',
+      href: LINKS.iaAnalyseOffresMoe,
+      label: 'comparatif des offres et rapport d’analyse',
+    },
+    {
+      prefix: 'Méthode —',
+      href: LINKS.iaDpgfQuantitatifs,
+      label: 'DPGF, quantitatifs et croisement CCTP',
+    },
   ],
 
   finalCta: {

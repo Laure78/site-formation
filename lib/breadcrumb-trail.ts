@@ -86,6 +86,8 @@ const STATIC_PAGE_TITLES: Record<string, string> = {
   '/outils/verification-dtu-bework': 'Prototype DTU × devis',
   '/ia-analyse-dce-btp': "Analyse DCE avec l'IA",
   '/ia-redaction-cctp': 'Rédiger un CCTP avec l’IA',
+  '/ia-analyse-offres-moe': 'Analyser et comparer les offres (MOE)',
+  '/ia-dpgf-quantitatifs': 'DPGF et quantitatifs avec l’IA',
   [LINKS.iaMemoireTechnique]: "Mémoire technique avec l'IA (guide)",
   '/ia-compte-rendu-chantier': 'Compte rendu de chantier avec l\'IA',
   '/ia-devis-batiment': 'IA devis bâtiment',

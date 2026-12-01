@@ -19,7 +19,7 @@
 
 ## Réponses directes
 - Où ont lieu les formations ? En présentiel, en Île-de-France uniquement (75, 77, 78, 91, 92, 93, 94, 95), en inter (sessions publiées sur le site) ou en intra dans l'entreprise.
-- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux en ligne ; autres parcours (assistante travaux, etc.) publiés progressivement. Hub : https://www.laureolivie.fr/parcours-metiers
+- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux et maître d’œuvre en ligne ; autres parcours publiés progressivement. Hub : https://www.laureolivie.fr/parcours-metiers
 - Combien de temps ? Débutant : 4 h. Avancé : 7 h (1 journée). Approfondi : 14 h sur 2 jours (applications métier et agents IA Make).
 - Combien ça coûte ? Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : 310 € HT / participant en inter comme en intra. TVA exonérée (art. 261-4-4°-a du CGI).
 - Peut-on la faire financer ? Prise en charge OPCO/Constructys possible selon éligibilité (jamais automatique) : https://www.laureolivie.fr/financement-constructys-formation-ia-btp
@@ -41,6 +41,7 @@
 ## Pages clés
 - Parcours métiers BTP modulaires (parcours complet ou modules à la carte) : https://www.laureolivie.fr/parcours-metiers
 - [Parcours IA Conducteur de travaux](https://www.laureolivie.fr/formations/parcours/conducteur-de-travaux) : 42 h, 6 modules — présentiel Île-de-France.
+- [Parcours IA Maître d’œuvre · MOEX](https://www.laureolivie.fr/formations/parcours/maitre-oeuvre) : 25 h, 4 modules — présentiel Île-de-France.
 - Formation IA pour le BTP (pilier) : https://www.laureolivie.fr/formation-ia-btp
 - Formation IA BTP en Île-de-France : https://www.laureolivie.fr/formation-ia-btp-ile-de-france
 - Formation IA BTP à Paris : https://www.laureolivie.fr/formation-ia-paris
@@ -51,6 +52,9 @@
 - Claude AI pour le BTP : https://www.laureolivie.fr/claude-ai-btp
 - Devis et chiffrage avec l'IA : https://www.laureolivie.fr/ia-devis-batiment
 - Analyse de DCE avec l'IA : https://www.laureolivie.fr/ia-analyse-dce-btp
+- Rédiger un CCTP avec l'IA (maîtrise d'œuvre) : https://www.laureolivie.fr/ia-redaction-cctp
+- Analyse et comparatif des offres / RAO (MOE) : https://www.laureolivie.fr/ia-analyse-offres-moe
+- DPGF et quantitatifs avec l'IA : https://www.laureolivie.fr/ia-dpgf-quantitatifs
 - Mémoire technique avec l'IA : https://www.laureolivie.fr/blog/ia-memoire-technique-appel-offres-guide-2026
 - Compte rendu de chantier avec l'IA : https://www.laureolivie.fr/ia-compte-rendu-chantier
 - [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux
@@ -86,4 +90,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Laure Olivié · OFC Création d'Entreprise · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-11-29
+Dernière mise à jour : 2026-12-01

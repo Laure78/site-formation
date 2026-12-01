@@ -411,14 +411,19 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
       description: 'Méthode MOE en 5 étapes — prompts et validation humaine.',
     },
     {
+      href: LINKS.iaAnalyseOffresMoe,
+      title: 'Comparatif des offres et RAO',
+      description: 'DPGF, mémoires et rapport d’analyse — validation MOE.',
+    },
+    {
+      href: LINKS.iaDpgfQuantitatifs,
+      title: 'DPGF et quantitatifs',
+      description: 'Métré, bordereaux et contrôle CCTP — validation métier.',
+    },
+    {
       href: LINKS.formationMaitriserClaudeAiBtp,
       title: 'Maîtriser Claude pour le BTP',
       description: 'Enchaînement naturel après le module MOE du parcours.',
-    },
-    {
-      href: LINKS.formationAssistantsIaPersonnalisesBtp,
-      title: 'Assistants IA personnalisés BTP',
-      description: 'Industrialiser les usages documentaires MOE.',
     },
   ],
   'amo-btp': [

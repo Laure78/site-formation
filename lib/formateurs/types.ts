@@ -5,7 +5,8 @@ export type FormateurId =
   | 'laure-olivie'
   | 'thomas-garnier'
   | 'marc-delcourt'
-  | 'manuel-gomez';
+  | 'manuel-gomez'
+  | 'christophe-delgery';
 
 /**
  * Portrait — photo réelle (confirmé) ou avatar initiales (démo / slot).

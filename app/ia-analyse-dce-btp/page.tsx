@@ -201,6 +201,10 @@ export default function IaAnalyseDceBtpPage() {
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 formation IA pour maîtres d&apos;œuvre
               </Link>{' '}
+              , la{' '}
+              <Link href={LINKS.iaAnalyseOffresMoe} className={OFC_LINK}>
+                méthode comparatif des offres et RAO
+              </Link>{' '}
               et le tutoriel{' '}
               <Link href={LINKS.blogTutoDepouillementOffresIa} className={OFC_LINK}>
                 dépouillement des offres avec l&apos;IA

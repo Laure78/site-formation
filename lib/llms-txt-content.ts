@@ -94,6 +94,8 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - Devis et chiffrage avec l'IA : ${BASE}/ia-devis-batiment
 - Analyse de DCE avec l'IA : ${BASE}/ia-analyse-dce-btp
 - Rédiger un CCTP avec l'IA (maîtrise d'œuvre) : ${BASE}/ia-redaction-cctp
+- Analyse et comparatif des offres / RAO (MOE) : ${BASE}/ia-analyse-offres-moe
+- DPGF et quantitatifs avec l'IA : ${BASE}/ia-dpgf-quantitatifs
 - Mémoire technique avec l'IA : ${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026
 - Compte rendu de chantier avec l'IA : ${BASE}/ia-compte-rendu-chantier
 - [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](${BASE}/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux

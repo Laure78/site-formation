@@ -352,6 +352,8 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/ia-devis-batiment': ['app/ia-devis-batiment/page.tsx'],
   '/ia-analyse-dce-btp': ['app/ia-analyse-dce-btp/page.tsx'],
   '/ia-redaction-cctp': ['app/ia-redaction-cctp/page.tsx'],
+  '/ia-analyse-offres-moe': ['app/ia-analyse-offres-moe/page.tsx'],
+  '/ia-dpgf-quantitatifs': ['app/ia-dpgf-quantitatifs/page.tsx'],
   '/blog/ia-memoire-technique-appel-offres-guide-2026': [
     'content/blog/ia-memoire-technique-appel-offres-guide-2026.mdx',
   ],
