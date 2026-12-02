@@ -1,18 +1,24 @@
 /**
  * Navigation du header — source unique des rubriques et sous-menus.
- * Menus compacts (panneaux simples, pas de méga-menu).
+ * Cinq rubriques : Formations IA · Parcours métiers · Financement · Ressources · Notre organisme.
  */
 import { catalogueFormationNavContainsPath } from '@/lib/catalogue-formations-nav';
 import {
-  buildUnifiedFormationsMobileNavGroups,
-  buildUnifiedFormationsNavMegaColumns,
-} from '@/lib/header-nav-formations-unified';
-import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
+  buildFormationsIaMobileNavGroups,
+  buildFormationsIaNavMegaColumns,
+} from '@/lib/header-nav-formations-simplified';
+import { FINANCEMENT_NAV_CHILDREN } from '@/lib/header-nav-financement';
 import {
-  UTILITY_ORGANISME_NAV_LINKS,
+  buildOrganismeMobileNavGroups,
+  buildOrganismeNavMegaColumns,
   utilityOrganismeNavActive,
 } from '@/lib/header-nav-organisme-links';
+import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
+import {
+  buildRessourcesMobileNavGroups,
+  buildRessourcesNavMegaColumns,
+} from '@/lib/header-nav-ressources';
+import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { LINKS } from '@/lib/internal-links';
 
 export type HeaderNavLink = {
@@ -67,9 +73,9 @@ function parcoursNavActive(pathname: string): boolean {
 }
 
 function formationsNavActive(pathname: string): boolean {
-  if (isParcoursMetiers2027Visible() && parcoursNavActive(pathname)) return true;
   if (pathname === LINKS.datesEtLieux) return true;
   if (pathname === LINKS.formations || pathname.startsWith(`${LINKS.formations}/`)) {
+    if (pathname.startsWith(`${LINKS.formations}/parcours/`)) return false;
     return true;
   }
   if (pathname === LINKS.formationDeveloppementWebIaSansCoder) return true;
@@ -86,10 +92,6 @@ function financementNavActive(pathname: string): boolean {
     pathname.startsWith(`${LINKS.financement}/`) ||
     pathname.startsWith(`${LINKS.financementConstructys}/`)
   );
-}
-
-function formateursNavActive(pathname: string): boolean {
-  return pathname === LINKS.formateurs || pathname.startsWith(`${LINKS.formateurs}/`);
 }
 
 function ressourcesNavActive(pathname: string): boolean {
@@ -116,33 +118,16 @@ export function headerUtilityOrganismeIsActive(pathname: string): boolean {
   return utilityOrganismeNavActive(pathname);
 }
 
-const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
-  {
-    href: LINKS.blog,
-    label: 'Articles et conseils',
-    title: 'Articles et conseils IA BTP',
-  },
-  {
-    href: LINKS.ressourcesTutos,
-    label: 'Tutoriels IA BTP',
-    title: 'Tutoriels IA BTP',
-  },
-  {
-    href: `${LINKS.ressources}#guides-pdf`,
-    label: 'Guides et modèles',
-    title: 'Guides PDF et modèles IA BTP',
-  },
-];
-
 function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
+  void at;
   const items: HeaderNavItem[] = [
     {
       id: 'formations',
-      label: 'Formations',
+      label: 'Formations IA',
       href: LINKS.formations,
       isActive: formationsNavActive,
-      megaColumns: buildUnifiedFormationsNavMegaColumns(at),
-      children: buildUnifiedFormationsMobileNavGroups(at),
+      megaColumns: buildFormationsIaNavMegaColumns(),
+      children: buildFormationsIaMobileNavGroups(),
       hideDropdownHeading: true,
       dropdownPanelFormations: true,
       dropdownPanelFormationsDual: true,
@@ -161,34 +146,35 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
         ]
       : []),
     {
-      id: 'formateurs',
-      label: 'Nos formateurs',
-      href: LINKS.formateurs,
-      isActive: formateursNavActive,
-    },
-    {
       id: 'financement',
       label: 'Financement',
       href: LINKS.financement,
       isActive: financementNavActive,
+      children: FINANCEMENT_NAV_CHILDREN,
+      hideDropdownHeading: true,
+      dropdownAlign: 'start',
     },
     {
       id: 'ressources',
       label: 'Ressources',
       href: LINKS.ressources,
       isActive: ressourcesNavActive,
-      children: RESSOURCES_NAV_CHILDREN,
-      dropdownAlign: 'end',
+      megaColumns: buildRessourcesNavMegaColumns(),
+      children: buildRessourcesMobileNavGroups(),
       hideDropdownHeading: true,
+      dropdownPanelFormationsDual: true,
+      dropdownAlign: 'end',
     },
     {
       id: 'organisme',
       label: 'Notre organisme',
       href: LINKS.aPropos,
       isActive: utilityOrganismeNavActive,
-      children: UTILITY_ORGANISME_NAV_LINKS,
-      dropdownAlign: 'end',
+      megaColumns: buildOrganismeNavMegaColumns(),
+      children: buildOrganismeMobileNavGroups(),
       hideDropdownHeading: true,
+      dropdownPanelFormationsDual: true,
+      dropdownAlign: 'end',
     },
   ];
   return items;
@@ -230,7 +216,7 @@ function collectHeaderNavLinkHrefs(links: readonly HeaderNavLink[], hrefs: strin
 
 export function collectHeaderNavHrefs(): string[] {
   const hrefs: string[] = [];
-  for (const item of HEADER_NAV) {
+  for (const item of getHeaderNav()) {
     hrefs.push(item.href);
     if (item.children?.length) collectHeaderNavLinkHrefs(item.children, hrefs);
     if (item.megaColumns) {

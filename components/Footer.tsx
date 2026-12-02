@@ -10,6 +10,7 @@ import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { requestCookieConsentDialog } from '@/lib/cookie-consent';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
+import { LINKS } from '@/lib/internal-links';
 import { SITE } from '@/lib/site';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 import {
@@ -18,107 +19,21 @@ import {
   siteRcsLibelle,
   siteSirenDisplay,
 } from '@/lib/site-config';
-import { LINKS } from '@/lib/internal-links';
-import {
-  filterLinksWhenParcoursMetiersHidden,
-  isParcoursMetiers2027Visible,
-} from '@/lib/parcours-metiers-2027-visibility';
 import {
   PHOTOS,
   SITE_BRAND_LOGO_FOOTER_IMAGE_CLASS,
   SITE_LOGO_ALT,
   SITE_LOGO_TITLE,
 } from '@/lib/photos';
-import type { NavItem } from '@/lib/nav';
+import {
+  getNavFooterColFormations,
+  NAV_FOOTER_COL_FINANCEMENT_CONTACT,
+  NAV_FOOTER_COL_ORGANISME,
+  NAV_FOOTER_COL_RESSOURCES,
+  type NavItem,
+} from '@/lib/nav';
 
 const FOOTER_BG = '#071B42';
-
-/** Colonne — Formations IA BTP (maquette footer, URLs catalogue existantes). */
-const FOOTER_FORMATIONS_IA_BTP: readonly NavItem[] = [
-  {
-    href: LINKS.formations,
-    label: 'Toutes les formations IA BTP',
-    title: 'Catalogue formations IA BTP — présentiel Paris et Île-de-France',
-  },
-  {
-    href: LINKS.formationAO,
-    label: 'Formation IA appels d’offres et DCE',
-    title: 'Appels d’offres BTP et analyse DCE avec l’IA — Île-de-France',
-  },
-  {
-    href: LINKS.formationConduiteTravauxSuiviChantier,
-    label: 'Formation IA conduite de travaux',
-    title: 'IA pour conducteurs de travaux — chantier et documents BTP',
-  },
-  {
-    href: LINKS.iaDevis,
-    label: 'IA devis et chiffrage BTP',
-    title: 'Devis et chiffrage bâtiment assistés par l’IA — guide et formation',
-  },
-  {
-    href: LINKS.formationIaMenuisierBtp,
-    label: 'Formation IA menuiserie BTP',
-    title: 'Formation IA pour entreprises de menuiserie — Paris et Île-de-France',
-  },
-];
-
-/** Colonne — Parcours métiers · 2027. */
-const FOOTER_PARCOURS_METIERS_2027: readonly NavItem[] = [
-  {
-    href: LINKS.parcoursConducteurDeTravaux,
-    label: 'Parcours conducteur de travaux',
-    title: 'Parcours métier IA — conducteur de travaux BTP',
-  },
-  {
-    href: LINKS.parcoursChargeAffairesBtp,
-    label: 'Parcours chargé d’affaires BTP',
-    title: 'Parcours métier IA — chargé d’affaires bâtiment et TP',
-  },
-  {
-    href: LINKS.parcoursAssistantDeGestionBtp,
-    label: 'Parcours assistante travaux',
-    title: 'Parcours métier IA — assistante travaux et gestion chantier',
-  },
-  {
-    href: LINKS.parcoursDirigeantPmeBtp,
-    label: 'Parcours dirigeant de PME BTP',
-    title: 'Parcours métier IA — dirigeant PME du bâtiment',
-  },
-  {
-    href: LINKS.parcoursMaitreOeuvre,
-    label: 'Parcours maître d’œuvre',
-    title: 'Parcours métier IA — maîtrise d’œuvre et MOEX',
-  },
-];
-
-/** Colonne — Explorer. */
-const FOOTER_EXPLORER: readonly NavItem[] = [
-  {
-    href: LINKS.financement,
-    label: 'Financement',
-    title: 'Financement OPCO — Constructys, OPCO Atlas, FSE+ selon éligibilité',
-  },
-  {
-    href: LINKS.ressources,
-    label: 'Ressources et guides IA BTP',
-    title: 'Guides gratuits, tutoriels et outils IA pour le BTP',
-  },
-  {
-    href: LINKS.formateurs,
-    label: 'Nos formateurs IA BTP',
-    title: 'Équipe de formateurs — intelligence artificielle appliquée au BTP',
-  },
-  {
-    href: LINKS.aPropos,
-    label: 'À propos de Laure Olivié',
-    title: 'Organisme de formation IA BTP certifié Qualiopi — Paris',
-  },
-  {
-    href: LINKS.avisClients,
-    label: 'Avis clients formation BTP',
-    title: 'Témoignages et avis — formations IA bâtiment et travaux publics',
-  },
-];
 const PHONE_ARIA_LABEL = `Appeler ${SITE.name} au ${SITE.phoneDisplay}`;
 
 const FOOTER_LINK_CLASS =
@@ -195,12 +110,12 @@ export function Footer() {
 
   const year = new Date().getFullYear();
   const siren = siteSirenDisplay();
-  const parcoursVisible = isParcoursMetiers2027Visible();
+  const footerFormations = getNavFooterColFormations();
 
   return (
     <footer className="border-t border-white/10 text-white" style={{ backgroundColor: FOOTER_BG }}>
       <div className="mx-auto max-w-[80rem] px-4 md:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-7 py-7 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:py-8 xl:grid-cols-6 xl:gap-5">
+        <div className="grid grid-cols-1 items-start gap-7 py-7 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:py-8 xl:grid-cols-5 xl:gap-6">
           <div className="min-w-0 sm:col-span-2 xl:col-span-1">
             <Link
               href={SITE.links.home}
@@ -235,27 +150,21 @@ export function Footer() {
             </p>
           </div>
 
+          <FooterNavColumn ariaLabel="Formations" heading="Formations" items={footerFormations} />
+          <FooterNavColumn ariaLabel="Ressources" heading="Ressources" items={NAV_FOOTER_COL_RESSOURCES} />
           <FooterNavColumn
-            ariaLabel="Formations IA BTP"
-            heading="Formations IA BTP"
-            items={FOOTER_FORMATIONS_IA_BTP}
+            ariaLabel="Notre organisme"
+            heading="Notre organisme"
+            items={NAV_FOOTER_COL_ORGANISME}
           />
-          {parcoursVisible ? (
-            <FooterNavColumn
-              ariaLabel="Parcours métiers 2027"
-              heading="Parcours métiers · 2027"
-              items={filterLinksWhenParcoursMetiersHidden(FOOTER_PARCOURS_METIERS_2027)}
-            />
-          ) : null}
-          <FooterNavColumn
-            ariaLabel="Explorer le site"
-            heading="Explorer"
-            items={FOOTER_EXPLORER}
-          />
-
-          <nav aria-label="Nous contacter" className="min-w-0">
-            <p className={FOOTER_HEADING_CLASS}>Nous contacter</p>
-            <ul className="mt-2 space-y-1">
+          <nav aria-label="Financement et contact" className="min-w-0">
+            <p className={FOOTER_HEADING_CLASS}>Financement et contact</p>
+            <ul className="mt-2 space-y-0.5">
+              {NAV_FOOTER_COL_FINANCEMENT_CONTACT.map((item) => (
+                <li key={`${item.href}-${item.label}`}>
+                  <FooterNavLink item={item} />
+                </li>
+              ))}
               <li>
                 <a
                   href={`tel:${SITE.phone}`}
@@ -285,7 +194,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="min-w-0 space-y-3 sm:col-span-2 lg:col-span-1 xl:col-span-1">
+          <div className="min-w-0 space-y-3 sm:col-span-2 xl:col-span-1">
             <FooterGoogleReviewsBadge />
             <div className="space-y-2">
               <a

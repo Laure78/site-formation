@@ -1,64 +1,79 @@
 /**
  * Sous-menu « Notre organisme » — menu principal du header.
  */
-import type { HeaderNavLink } from '@/lib/header-nav';
+import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
-import { NAV_ITEM_NOUS_REJOINDRE } from '@/lib/nav';
 
-function navItemToHeaderLink(item: { href: string; label: string; title?: string }): HeaderNavLink {
-  return { href: item.href, label: item.label, title: item.title };
-}
-
-export const UTILITY_ORGANISME_NAV_LINKS: readonly HeaderNavLink[] = [
-  {
-    href: `${LINKS.formations}#plan-formation-entreprise`,
-    label: 'Former mon équipe',
-    title: 'Formation IA en intra-entreprise — plan pour votre équipe',
-  },
+const ORGANISME_EXPERTISE_LINKS: readonly HeaderNavLink[] = [
   {
     href: LINKS.aPropos,
-    label: 'À propos',
-    title: 'Laure Olivié — formatrice IA BTP',
+    label: 'Présentation de l’organisme',
+    title: 'Laure Olivié — formatrice et organisme IA BTP',
   },
   {
-    href: LINKS.qualiopi,
-    label: 'Qualité et certification Qualiopi',
-    title: 'Certification Qualiopi OFC',
+    href: LINKS.formateurs,
+    label: 'Nos formateurs',
+    title: 'Équipe de formateurs IA BTP',
   },
   {
     href: LINKS.retoursFormations,
     label: 'Retours de formation',
-    title: 'Interventions et ateliers IA BTP — retours terrain',
+    title: 'Interventions, ateliers et références IA BTP',
   },
-  {
-    href: LINKS.partenaires,
-    label: 'Nos partenaires',
-    title: 'Partenaires et références OFC',
-  },
+] as const;
+
+const ORGANISME_QUALITE_LINKS: readonly HeaderNavLink[] = [
   {
     href: LINKS.avisClients,
     label: 'Avis clients',
-    title: 'Avis clients et témoignages',
+    title: 'Avis et témoignages — formations IA BTP',
   },
-  navItemToHeaderLink(NAV_ITEM_NOUS_REJOINDRE),
+  {
+    href: LINKS.indicateursResultats,
+    label: 'Indicateurs de résultats',
+    title: 'Indicateurs Qualiopi et satisfaction',
+  },
+  {
+    href: LINKS.qualiopi,
+    label: 'Certification Qualiopi',
+    title: 'Certification Qualiopi OFC Création d’Entreprise',
+  },
+] as const;
+
+export function buildOrganismeNavMegaColumns(): readonly HeaderMegaColumn[] {
+  return [
+    { title: 'Notre expertise', links: ORGANISME_EXPERTISE_LINKS },
+    { title: 'Qualité et références', links: ORGANISME_QUALITE_LINKS },
+  ];
+}
+
+export function buildOrganismeMobileNavGroups(): readonly HeaderNavLink[] {
+  return [
+    {
+      href: LINKS.aPropos,
+      label: 'Notre expertise',
+      children: ORGANISME_EXPERTISE_LINKS,
+    },
+    {
+      href: LINKS.aPropos,
+      label: 'Qualité et références',
+      children: ORGANISME_QUALITE_LINKS,
+    },
+  ];
+}
+
+/** @deprecated Utiliser les builders — conservé pour active state et exports ponctuels. */
+export const UTILITY_ORGANISME_NAV_LINKS: readonly HeaderNavLink[] = [
+  ...ORGANISME_EXPERTISE_LINKS,
+  ...ORGANISME_QUALITE_LINKS,
 ];
 
 export function utilityOrganismeNavActive(pathname: string): boolean {
-  if (
-    pathname === LINKS.formationIaIntraEntrepriseBtp ||
-    pathname.startsWith(`${LINKS.formationIaIntraEntrepriseBtp}/`)
-  ) {
-    return true;
-  }
-  if (pathname === LINKS.retoursFormations || pathname.startsWith(`${LINKS.retoursFormations}/`)) {
-    return true;
+  if (pathname === LINKS.formationIaIntraEntrepriseBtp || pathname.startsWith(`${LINKS.formationIaIntraEntrepriseBtp}/`)) {
+    return false;
   }
   return UTILITY_ORGANISME_NAV_LINKS.some((link) => {
     const path = link.href.split('#')[0] || '/';
-    // Ancre sur le catalogue — sans hash côté serveur : ne pas activer tout `/formations/*`
-    if (link.href.includes('plan-formation-entreprise')) {
-      return false;
-    }
     return pathname === path || pathname.startsWith(`${path}/`);
   });
 }
