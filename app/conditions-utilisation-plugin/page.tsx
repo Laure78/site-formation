@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'Conditions d\'utilisation du plugin ChatGPT | Laure Olivié',
   description:
-    "Conditions d'utilisation du plugin Conducteur de travaux augmenté : éditeur OFC, outils MCP lecture seule, validation humaine des livrables, limites de responsabilité.",
+    "Conditions du plugin Conducteur de travaux augmenté (OFC) : outils MCP en lecture seule, validation humaine des livrables et limites de responsabilité.",
   path: '/conditions-utilisation-plugin',
   keywords: [
     'plugin ChatGPT BTP',

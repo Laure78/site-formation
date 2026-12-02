@@ -17,7 +17,7 @@ export const FORMATION_IA_CONDUCTEUR_B1_TITLE =
   'IA conducteur de travaux : usages et prompts' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION =
-  'IA pour conducteurs de travaux : CR, PPSPS, DOE et courriers avec ChatGPT et Claude. Prompts et méthodes en présentiel Île-de-France. Organisme Qualiopi — formation catalogue 7 h.' as const;
+  'IA pour conducteurs de travaux : CR, PPSPS, DOE et courriers avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi, fiche catalogue 7 h.' as const;
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,

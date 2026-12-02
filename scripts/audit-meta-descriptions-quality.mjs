@@ -5,7 +5,7 @@
  *
  * Usage : node scripts/audit-meta-descriptions-quality.mjs [--json]
  */
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
 import { createRequire } from 'module';
 
@@ -105,8 +105,14 @@ function parseDescriptionFromBlock(block) {
     const [s] = parseStringAt(block, k);
     return s ? { raw: s, appendAuthorSuffix, descriptionFinal } : null;
   }
-  const idM = block.slice(j).match(/^([A-Z_][A-Za-z0-9_]*)/);
-  if (idM) return { ref: idM[1], appendAuthorSuffix, descriptionFinal };
+  const idM = block.slice(j).match(/^([A-Z_][A-Za-z0-9_.]*)/);
+  if (idM) {
+  const ref = idM[1];
+  if (ref.includes('.')) {
+    return { ref, memberPath: ref.split('.').slice(1).join('.'), appendAuthorSuffix, descriptionFinal };
+  }
+  return { ref, appendAuthorSuffix, descriptionFinal };
+  }
   const [s] = parseStringAt(block, j);
   return s ? { raw: s, appendAuthorSuffix, descriptionFinal } : null;
 }
@@ -242,7 +248,33 @@ for (const file of walk(join(ROOT, 'app')).filter((f) => f.endsWith('page.tsx'))
     if (!parsed) continue;
     let raw = parsed.raw;
     if (parsed.ref) {
-      raw = resolveConst(text, parsed.ref, importedLibTexts(text));
+      if (parsed.ref === 'CATALOGUE_SEO.metaDescription' || (parsed.ref === 'CATALOGUE_SEO' && parsed.memberPath === 'metaDescription')) {
+        const nivM = text.match(/getFormationCatalogueSeo\s*\(\s*['"]([^'"]+)['"]\s*\)/);
+        if (nivM) {
+          try {
+            const { getFormationCatalogueSeo } = require('../lib/formation-catalogue-seo.ts');
+            raw = getFormationCatalogueSeo(nivM[1]).metaDescription;
+          } catch {
+            /* */
+          }
+        }
+      }
+      const rootRef = parsed.ref.split('.')[0];
+      raw = raw ?? resolveConst(text, rootRef, importedLibTexts(text));
+      if (!raw && parsed.memberPath?.includes('seo.description')) {
+        for (const imp of text.matchAll(/from\s+['"]@\/([^'"]+)['"]/g)) {
+          const f = join(ROOT, 'lib', imp[1].replace(/^lib\//, '') + '.ts');
+          if (!existsSync(f)) continue;
+          const libText = readFileSync(f, 'utf8');
+          const nested = libText.match(
+            new RegExp(`export const ${rootRef}[\\s\\S]*?seo:\\s*\\{[\\s\\S]*?description:\\s*\\n?\\s*['"\`]([^'"\`]+)['"\`]`),
+          );
+          if (nested) {
+            raw = nested[1];
+            break;
+          }
+        }
+      }
       if (!raw) {
         rows.push({
           url,

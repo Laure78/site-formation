@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-29T21:11:13.401Z",
+  "generatedAt": "2026-12-02T18:18:48.087Z",
   "totals": {
-    "analyzed": 241,
-    "ok": 176,
-    "issues": 65,
-    "exactDuplicates": 68,
+    "analyzed": 247,
+    "ok": 188,
+    "issues": 59,
+    "exactDuplicates": 71,
     "similarPairs": 36
   },
   "exactDuplicates": [
@@ -87,6 +87,13 @@
     },
     {
       "urls": [
+        "/conditions-utilisation-plugin",
+        "/conditions-utilisation-plugin"
+      ],
+      "preview": "conditions du plugin conducteur de travaux augmenté (ofc) : outils mcp en lecture seule, validation "
+    },
+    {
+      "urls": [
         "/contact",
         "/contact"
       ],
@@ -146,7 +153,14 @@
         "/financement-constructys-formation-ia-btp",
         "/financement-constructys-formation-ia-btp"
       ],
-      "preview": "formation ia pour les pme du btp : découvrez les barèmes constructys, les conditions de prise en cha"
+      "preview": "formation ia pour les pme du btp : barèmes constructys, prise en charge selon éligibilité, démarches"
+    },
+    {
+      "urls": [
+        "/financement-formation",
+        "/financement-formation"
+      ],
+      "preview": "formation ia btp et maîtrise d’œuvre : financement constructys, atlas ou opco ep selon éligibilité. "
     },
     {
       "urls": [
@@ -154,6 +168,13 @@
         "/formateurs"
       ],
       "preview": "découvrez les formateurs laure olivié : expertise métier btp et pédagogie concrète pour utiliser l’i"
+    },
+    {
+      "urls": [
+        "/formation-chatgpt-btp",
+        "/formation-chatgpt-btp"
+      ],
+      "preview": "formation chatgpt btp : devis, cr et analyse documentaire plus rapides au bureau, sous relecture mét"
     },
     {
       "urls": [
@@ -195,7 +216,7 @@
         "/formation-ia-conducteur-de-travaux",
         "/formation-ia-conducteur-de-travaux"
       ],
-      "preview": "formation ia conducteur de travaux en idf : cr, ppsps, doe et courriers chantier avec chatgpt et cla"
+      "preview": "ia pour conducteurs de travaux : cr, ppsps, doe et courriers avec chatgpt et claude. présentiel île-"
     },
     {
       "urls": [
@@ -720,331 +741,247 @@
       "url": "/etudes-de-cas",
       "file": "app/etudes-de-cas/page.tsx",
       "status": "ref_unresolved",
-      "ref": "ETUDES_DE_CAS_SEO"
+      "ref": "ETUDES_DE_CAS_SEO.description"
     },
     {
       "url": "/etudes-de-cas",
       "file": "app/etudes-de-cas/page.tsx",
       "status": "ref_unresolved",
-      "ref": "ETUDES_DE_CAS_SEO"
+      "ref": "ETUDES_DE_CAS_SEO.description"
     },
     {
       "url": "/formateurs/[slug]",
       "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
-      "ref": "LAURE_OLIVIE_METADATA"
+      "ref": "LAURE_OLIVIE_METADATA.description"
     },
     {
       "url": "/formateurs/[slug]",
       "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
-      "ref": "LAURE_OLIVIE_METADATA"
+      "ref": "LAURE_OLIVIE_METADATA.description"
     },
     {
       "url": "/formateurs/[slug]",
       "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
-      "ref": "MARC_DELCOURT_METADATA"
+      "ref": "MARC_DELCOURT_METADATA.description"
     },
     {
       "url": "/formateurs/[slug]",
       "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
-      "ref": "MANUEL_GOMEZ_METADATA"
+      "ref": "MANUEL_GOMEZ_METADATA.description"
     },
     {
       "url": "/formateurs/[slug]",
       "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
-      "ref": "THOMAS_GARNIER_METADATA"
-    },
-    {
-      "url": "/formation-chatgpt-btp",
-      "file": "app/formation-chatgpt-btp/page.tsx",
-      "status": "ref_unresolved",
-      "ref": "FORMATION_CHATGPT_BTP_CONFIG"
-    },
-    {
-      "url": "/formation-chatgpt-btp",
-      "file": "app/formation-chatgpt-btp/page.tsx",
-      "status": "ref_unresolved",
-      "ref": "FORMATION_CHATGPT_BTP_CONFIG"
-    },
-    {
-      "url": "/formation-ia-assistante-travaux",
-      "file": "app/formation-ia-assistante-travaux/page.tsx",
-      "description": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 au bureau, sous validation métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
-      "length": 168,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (168)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/formation-ia-assistante-travaux",
-      "file": "app/formation-ia-assistante-travaux/page.tsx",
-      "description": "Formation IA assistante travaux : PPSPS, CR, DOE et DC4 au bureau, sous validation métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.",
-      "length": 168,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (168)"
-      ],
-      "status": "issue"
+      "ref": "THOMAS_GARNIER_METADATA.description"
     },
     {
       "url": "/formation-ia-chef-chantier-tp",
       "file": "app/formation-ia-chef-chantier-tp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "FORMATION_IA_CHEF_CHANTIER_TP_SEO"
+      "ref": "FORMATION_IA_CHEF_CHANTIER_TP_SEO.description"
     },
     {
       "url": "/formation-ia-chef-chantier-tp",
       "file": "app/formation-ia-chef-chantier-tp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "FORMATION_IA_CHEF_CHANTIER_TP_SEO"
-    },
-    {
-      "url": "/formation-ia-conducteur-de-travaux",
-      "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
-      "description": "Formation IA conducteur de travaux en IDF : CR, PPSPS, DOE et courriers chantier avec ChatGPT et Claude. Présentiel Qualiopi. Réservez votre visio découverte gratuite.",
-      "length": 167,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (167)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/formation-ia-conducteur-de-travaux",
-      "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
-      "description": "Formation IA conducteur de travaux en IDF : CR, PPSPS, DOE et courriers chantier avec ChatGPT et Claude. Présentiel Qualiopi. Réservez votre visio découverte gratuite.",
-      "length": 167,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (167)"
-      ],
-      "status": "issue"
+      "ref": "FORMATION_IA_CHEF_CHANTIER_TP_SEO.description"
     },
     {
       "url": "/formation-ia-construction",
       "file": "app/formation-ia-construction/page.tsx",
       "status": "ref_unresolved",
-      "ref": "FORMATION_IA_CONSTRUCTION_SEO"
+      "ref": "FORMATION_IA_CONSTRUCTION_SEO.description"
     },
     {
       "url": "/formation-ia-construction",
       "file": "app/formation-ia-construction/page.tsx",
       "status": "ref_unresolved",
-      "ref": "FORMATION_IA_CONSTRUCTION_SEO"
+      "ref": "FORMATION_IA_CONSTRUCTION_SEO.description"
     },
     {
       "url": "/formations/agents-ia-autonomes-btp",
       "file": "app/formations/agents-ia-autonomes-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/agents-ia-autonomes-btp",
       "file": "app/formations/agents-ia-autonomes-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/application-metier-btp-niveau-1",
       "file": "app/formations/application-metier-btp-niveau-1/page.tsx",
       "status": "ref_unresolved",
-      "ref": "APPLICATION_METIER_NIVEAU_1"
+      "ref": "APPLICATION_METIER_NIVEAU_1.metaDescription"
     },
     {
       "url": "/formations/application-metier-btp-niveau-1",
       "file": "app/formations/application-metier-btp-niveau-1/page.tsx",
       "status": "ref_unresolved",
-      "ref": "APPLICATION_METIER_NIVEAU_1"
+      "ref": "APPLICATION_METIER_NIVEAU_1.metaDescription"
     },
     {
       "url": "/formations/application-metier-btp-niveau-2",
       "file": "app/formations/application-metier-btp-niveau-2/page.tsx",
       "status": "ref_unresolved",
-      "ref": "APPLICATION_METIER_NIVEAU_2"
+      "ref": "APPLICATION_METIER_NIVEAU_2.metaDescription"
     },
     {
       "url": "/formations/application-metier-btp-niveau-2",
       "file": "app/formations/application-metier-btp-niveau-2/page.tsx",
       "status": "ref_unresolved",
-      "ref": "APPLICATION_METIER_NIVEAU_2"
+      "ref": "APPLICATION_METIER_NIVEAU_2.metaDescription"
     },
     {
       "url": "/formations/application-metier-btp-niveau-3",
       "file": "app/formations/application-metier-btp-niveau-3/page.tsx",
       "status": "ref_unresolved",
-      "ref": "APPLICATION_METIER_NIVEAU_3"
+      "ref": "APPLICATION_METIER_NIVEAU_3.metaDescription"
     },
     {
       "url": "/formations/application-metier-btp-niveau-3",
       "file": "app/formations/application-metier-btp-niveau-3/page.tsx",
       "status": "ref_unresolved",
-      "ref": "APPLICATION_METIER_NIVEAU_3"
+      "ref": "APPLICATION_METIER_NIVEAU_3.metaDescription"
     },
     {
       "url": "/formations/assistants-ia-personnalises-btp",
       "file": "app/formations/assistants-ia-personnalises-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/assistants-ia-personnalises-btp",
       "file": "app/formations/assistants-ia-personnalises-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/automatiser-ses-taches-ia-btp",
       "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/automatiser-ses-taches-ia-btp",
       "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/developpement-web-ia-sans-coder",
       "file": "app/formations/developpement-web-ia-sans-coder/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/developpement-web-ia-sans-coder",
       "file": "app/formations/developpement-web-ia-sans-coder/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-appels-offre-btp",
       "file": "app/formations/ia-appels-offre-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-appels-offre-btp",
       "file": "app/formations/ia-appels-offre-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-assistance-maitrise-ouvrage",
       "file": "app/formations/ia-assistance-maitrise-ouvrage/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-assistance-maitrise-ouvrage",
       "file": "app/formations/ia-assistance-maitrise-ouvrage/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-batiment-travaux-publics",
       "file": "app/formations/ia-batiment-travaux-publics/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-batiment-travaux-publics",
       "file": "app/formations/ia-batiment-travaux-publics/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-conduite-travaux-suivi-chantier",
       "file": "app/formations/ia-conduite-travaux-suivi-chantier/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-conduite-travaux-suivi-chantier",
       "file": "app/formations/ia-conduite-travaux-suivi-chantier/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-etudes-prix-chiffrage-btp",
       "file": "app/formations/ia-etudes-prix-chiffrage-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "ETUDES_PRIX_SEO"
+      "ref": "ETUDES_PRIX_SEO.description"
     },
     {
       "url": "/formations/ia-etudes-prix-chiffrage-btp",
       "file": "app/formations/ia-etudes-prix-chiffrage-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "ETUDES_PRIX_SEO"
+      "ref": "ETUDES_PRIX_SEO.description"
     },
     {
       "url": "/formations/ia-maitrise-oeuvre",
       "file": "app/formations/ia-maitrise-oeuvre/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/ia-maitrise-oeuvre",
       "file": "app/formations/ia-maitrise-oeuvre/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/maitriser-claude-ai-btp",
       "file": "app/formations/maitriser-claude-ai-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/formations/maitriser-claude-ai-btp",
       "file": "app/formations/maitriser-claude-ai-btp/page.tsx",
       "status": "ref_unresolved",
-      "ref": "CATALOGUE_SEO"
+      "ref": "CATALOGUE_SEO.metaDescription"
     },
     {
       "url": "/ia-devis-batiment",
       "file": "app/ia-devis-batiment/page.tsx",
       "status": "ref_unresolved",
-      "ref": "IA_DEVIS_SEO"
+      "ref": "IA_DEVIS_SEO.description"
     },
     {
       "url": "/ia-devis-batiment",
       "file": "app/ia-devis-batiment/page.tsx",
       "status": "ref_unresolved",
-      "ref": "IA_DEVIS_SEO"
-    },
-    {
-      "url": "/informations-reglementaires",
-      "file": "app/informations-reglementaires/page.tsx",
-      "description": "Infos réglementaires OFC : livret d'accueil, règlement intérieur, réclamations, accessibilité et Qualiopi. Organisme de formation Laure Olivié, certification actions de formation.",
-      "length": 179,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (179)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/informations-reglementaires",
-      "file": "app/informations-reglementaires/page.tsx",
-      "description": "Infos réglementaires OFC : livret d'accueil, règlement intérieur, réclamations, accessibilité et Qualiopi. Organisme de formation Laure Olivié, certification actions de formation.",
-      "length": 179,
-      "descriptionFinal": true,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "longue (179)"
-      ],
-      "status": "issue"
+      "ref": "IA_DEVIS_SEO.description"
     },
     {
       "url": "/marketing-export/bework/home-journee",
@@ -1110,13 +1047,25 @@
       "url": "/ressources/tuto-skill-pic",
       "file": "app/ressources/tuto-skill-pic/page.tsx",
       "status": "ref_unresolved",
-      "ref": "TUTO_SKILL_PIC_META"
+      "ref": "TUTO_SKILL_PIC_META.description"
     },
     {
       "url": "/ressources/tuto-skill-pic",
       "file": "app/ressources/tuto-skill-pic/page.tsx",
       "status": "ref_unresolved",
-      "ref": "TUTO_SKILL_PIC_META"
+      "ref": "TUTO_SKILL_PIC_META.description"
+    },
+    {
+      "url": "/retours-formations",
+      "file": "app/retours-formations/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "RETOURS_FORMATIONS_HUB_SEO.description"
+    },
+    {
+      "url": "/retours-formations",
+      "file": "app/retours-formations/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "RETOURS_FORMATIONS_HUB_SEO.description"
     },
     {
       "url": "/skills-chatgpt-btp",
