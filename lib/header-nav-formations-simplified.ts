@@ -1,6 +1,7 @@
 /**
  * Menu « Formations IA » — catalogue par niveau + modalités (sans fiches individuelles).
  */
+import { buildFormationsIaNiveauHref } from '@/lib/catalogue-filter-url';
 import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
 import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
@@ -12,7 +13,7 @@ const FORMATIONS_CATALOGUE_LINKS: readonly HeaderNavLink[] = [
     title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
   },
   ...FORMATIONS_NIVEAUX_IA.map((def) => ({
-    href: `${LINKS.formations}#${def.anchorId}`,
+    href: buildFormationsIaNiveauHref(def.niveau),
     label: def.labelComplet,
     title: `${def.labelComplet} — formations catalogue`,
   })),

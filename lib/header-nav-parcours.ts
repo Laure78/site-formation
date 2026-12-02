@@ -12,9 +12,13 @@ export function buildParcoursNavChildren(): readonly HeaderNavLink[] {
   if (!isParcoursMetiers2027Visible()) return [];
   const parcoursLinks = getParcoursMetiersPublicsComputed().map((parcours) => {
     const metier = METIERS_CATALOGUE_2027.find((m) => m.parcoursId === parcours.id);
+    const label =
+      parcours.id === 'maitre-oeuvre'
+        ? 'Maître d’œuvre / MOEX'
+        : (metier?.label ?? parcours.titre);
     return {
       href: parcoursHref(parcours.id),
-      label: metier?.label ?? parcours.titre,
+      label,
       title: `Parcours ${parcours.titre}`,
       badge: parcours.disponibilite === 'ouverture-2027' ? 'Ouverture 2027' : undefined,
     };
