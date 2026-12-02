@@ -22,7 +22,7 @@ export const revalidate = 21600;
 
 const PAGE_TITLE = 'Avis clients formations IA BTP | Laure Olivié';
 const PAGE_DESCRIPTION =
-  'Consultez les avis Google des professionnels et entreprises ayant suivi une formation IA pour le BTP avec Laure Olivié.';
+  'Avis Google sur les formations IA BTP de Laure Olivié (OFC) : retours de PME du bâtiment et des TP. Note 4,45/5, Qualiopi, présentiel Île-de-France.';
 
 export const metadata = createPageMetadata({
   title: 'Avis clients formations IA BTP',

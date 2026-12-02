@@ -14,7 +14,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
     title: 'Formation Claude BTP | Claude AI bâtiment',
     titleAbsolute: 'Formation Claude BTP | Claude AI pour le bâtiment',
     description:
-      'Formation Claude BTP : analyse PDF, DCE, Projects et mémoire technique. Présentiel IDF, Qualiopi. Programme NIV-04 et visio découverte.',
+      'Formation Claude BTP : analyse PDF, DCE, Projects et mémoire technique. Présentiel IDF, Qualiopi, OPCO selon éligibilité. Visio découverte gratuite.',
     openGraphTitle: 'Formation Claude BTP | Claude AI pour le bâtiment',
     keywords: [
       'formation Claude BTP',

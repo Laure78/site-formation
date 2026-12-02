@@ -94,7 +94,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Analysez vos CCTP, produisez vos comptes rendus et organisez le suivi du chantier jusqu\'à la réception avec ChatGPT et Claude.',
     metaDescription:
-      `Formation IA conduite de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
+      `Formation IA conduite de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité. Visio découverte.`,
     enBref: `La formation IA pour conducteurs de travaux apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Conducteurs de travaux',
@@ -300,7 +300,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Un devis à relancer, des actions de chantier à reporter dans un tableau, une demande d’intervention à enregistrer. Apportez une tâche que votre équipe répète. En deux jours, vous reliez vos outils avec Make, ajoutez une étape IA et testez votre automatisation.',
     metaDescription:
-      'Construisez et testez un scénario Make pour vos relances de devis, comptes rendus de chantier ou demandes d’intervention. Formation BTP de 14 h en Île-de-France.',
+      'Formation IA BTP : scénario Make pour relances devis, CR chantier ou demandes d’intervention. 14 h en présentiel Île-de-France, organisme Qualiopi.',
     enBref: `Laure Olivié (OFC Création d’Entreprise) propose une formation IA pour le BTP, niveau 3 approfondi (14 h sur 2 jours, dont 10 h de pratique, 6 à 12 participants, présentiel Île-de-France) : un scénario Make testé sur cinq situations, avec grille de tests et fiche de fonctionnement pour l’équipe. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} en inter comme en intra.`,
     publicTargets: [
       'Dirigeants et chargés d’affaires',

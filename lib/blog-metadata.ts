@@ -108,6 +108,7 @@ export function getBlogCategoryMetadata(
   const categoryDescriptions: Partial<Record<BlogCategoryId, string>> = {
     chatgpt:
       'ChatGPT et bonnes pratiques BTP : prompts, devis et DCE expliqués pour le chantier, sans jargon tech. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    rh: 'RH et recrutement BTP avec l’IA : offres d’emploi, annonces et sourcing. Guides pratiques Laure Olivié pour les PME du bâtiment et des travaux publics.',
   };
 
   const categoryDescription =

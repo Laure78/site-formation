@@ -56,6 +56,8 @@ import { parcoursHref } from '../lib/catalogue-2027/parcours-href';
 import { GUIDES } from '../lib/site-config';
 import { guideResourceMetaDescription } from '../lib/guide-resource-metadata';
 import type { SiteGuideId } from '../lib/site-config';
+import { BUREAU_ETUDES_SEO } from '../lib/formation-ia-bureau-etudes-btp-landing';
+import { FORMATION_IA_ELECTRICIEN_BTP_META_DESCRIPTION } from '../lib/formation-ia-electricien-btp-seo';
 import { FORMATION_IA_CHEF_CHANTIER_TP_SEO } from '../lib/formation-ia-chef-chantier-tp-landing';
 import { FORMATION_IA_PME_BTP_META_DESCRIPTION } from '../lib/formation-ia-dirigeant-pme-btp-config';
 import { ETUDES_PRIX_SEO } from '../lib/formation-ia-etudes-prix-chiffrage-btp-content';
@@ -426,7 +428,9 @@ function parsePageFile(pageFile: string, url: string): RegistryEntry | null {
     const slug = url.split('/').pop()!;
     const f = getHubFormateurProfileBySlug(slug);
     if (f) {
-      const description = `${f.prenom} ${f.nom}, formateur IA BTP chez Laure Olivié : ${f.intitule}. Formations ChatGPT et Claude en présentiel en Île-de-France. Réservez une visio découverte.`;
+      const description = clampMetaDescription(
+        `${f.prenom} ${f.nom}, formateur IA BTP chez Laure Olivié : ${f.intitule}. ChatGPT et Claude en présentiel Île-de-France, organisme Qualiopi.`,
+      );
       return { description, descriptionFinal: true, sourceFile: rel };
     }
   }
@@ -524,7 +528,12 @@ function buildRegistry(): Map<string, RegistryEntry> {
     }
     const f = getHubFormateurProfileBySlug(slug);
     if (f) {
-      const description = `${f.prenom} ${f.nom}, formateur IA BTP chez Laure Olivié : ${f.intitule}. Formations ChatGPT et Claude en présentiel en Île-de-France. Réservez une visio découverte.`;
+      const description =
+        slug === 'christophe-delgery'
+          ? 'Christophe Delgery, formateur IA BTP (OFC) : appels d’offres, conformité et logistique chantier. ChatGPT et Claude en présentiel IDF, organisme Qualiopi.'
+          : clampMetaDescription(
+              `${f.prenom} ${f.nom}, formateur IA BTP chez Laure Olivié : ${f.intitule}. ChatGPT et Claude en présentiel Île-de-France, organisme Qualiopi.`,
+            );
       m.set(normUrl(formateurPublicProfilePath(slug)), {
         description,
         descriptionFinal: true,
@@ -594,6 +603,12 @@ function buildRegistry(): Map<string, RegistryEntry> {
     description: ETUDES_DE_CAS_SEO.description,
     descriptionFinal: true,
     sourceFile: 'lib/etudes-de-cas-hub.ts',
+  });
+
+  m.set(normUrl('/formation-ia-bureau-etudes-btp'), {
+    description: BUREAU_ETUDES_SEO.description,
+    descriptionFinal: true,
+    sourceFile: 'lib/formation-ia-bureau-etudes-btp-landing.ts',
   });
 
   m.set(normUrl(LINKS.formationIaDirigeantPmeBtp), {
@@ -675,6 +690,13 @@ function buildRegistry(): Map<string, RegistryEntry> {
       sourceFile: 'lib/formation-ia-metier-btp-config.ts',
     });
   }
+
+  // Électricien : metaDescription = constante dédiée (écrase l’extraction regex ci‑dessus).
+  m.set(normUrl('/formation-ia-electricien-btp'), {
+    description: FORMATION_IA_ELECTRICIEN_BTP_META_DESCRIPTION,
+    descriptionFinal: true,
+    sourceFile: 'lib/formation-ia-electricien-btp-seo.ts',
+  });
 
   const eightRich = path.join(ROOT, 'lib/formation-ia-metier-eight-rich.ts');
   if (existsSync(eightRich)) {

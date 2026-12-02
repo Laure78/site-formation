@@ -14,7 +14,7 @@ export const TUTO_SKILL_RDV_CLIENT_OFC: TutoData = {
 
   metaTitle: 'Tuto skill RDV client BTP : brief en 15 min',
   metaDescription:
-    'Tuto skill préparation RDV client BTP : brief contact, ordre du jour et compte rendu avec Claude. Formation IA pour le BTP — PDF gratuit.',
+    'Tuto skill RDV client BTP : brief, ordre du jour et compte rendu avec Claude, sous validation métier. PDF gratuit — formation IA BTP Laure Olivié.',
   keywords: [
     'préparation RDV client',
     'brief rendez-vous client',

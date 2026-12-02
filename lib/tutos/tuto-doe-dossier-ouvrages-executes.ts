@@ -15,7 +15,7 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
 
   metaTitle: 'Modèle DOE bâtiment + prompt IA BTP',
   metaDescription:
-    'Modèle DOE bâtiment gratuit (Word, checklist, exemple) et prompt IA pour constituer le dossier des ouvrages exécutés : tutoriel skill Claude, marchés publics et privés.',
+    'DOE bâtiment : modèle Word, checklist et prompt IA pour le dossier des ouvrages exécutés. Tutoriel skill Claude — marchés publics et privés.',
   keywords: [
     'DOE BTP',
     'dossier ouvrages exécutés',

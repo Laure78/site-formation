@@ -50,6 +50,7 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
+import { clampMetaDescription } from '@/lib/meta-description';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -267,7 +268,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const fullName = `${formateur.prenom} ${formateur.nom}`;
   const path = pagePath(slug);
-  const description = `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. Formations ChatGPT et Claude en présentiel en Île-de-France. Réservez une visio découverte.`;
+  const description =
+    slug === 'christophe-delgery'
+      ? 'Christophe Delgery, formateur IA BTP (OFC) : appels d’offres, conformité et logistique chantier. ChatGPT et Claude en présentiel IDF, organisme Qualiopi.'
+      : clampMetaDescription(
+          `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel Île-de-France, organisme Qualiopi.`,
+        );
 
   return {
     ...createPageMetadata({

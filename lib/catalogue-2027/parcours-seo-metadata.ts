@@ -10,7 +10,7 @@ import { buildTitle, META_DESCRIPTION_MAX_LENGTH } from '@/utils/metadata';
 export const PARCOURS_METIERS_HUB_SEO = {
   titleSegment: 'Parcours métiers IA BTP pour PME',
   description:
-    'Parcours métiers IA BTP en Île-de-France : formation IA PME bâtiment et travaux publics, modules à la carte ou parcours complet. Réservez votre visio découverte gratuite.',
+    'Parcours métiers IA BTP en IDF : formation PME bâtiment et travaux publics, modules à la carte ou parcours complet. Visio découverte gratuite.',
 } as const;
 
 export type ParcoursSeoPack = {

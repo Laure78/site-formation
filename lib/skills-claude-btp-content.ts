@@ -31,7 +31,7 @@ export const SKILLS_CLAUDE_BTP_EN_BREF =
 export const SKILLS_CLAUDE_BTP_META = {
   title: 'Skills Claude BTP : créer ses assistants métier | Laure Olivié',
   description:
-    'Créez des Skills Claude pour vos tâches BTP : analyse de CCTP, comptes rendus et courriers. Découvrez des exemples et une méthode pratique.',
+    'Skills Claude pour le BTP : CCTP, comptes rendus et courriers. Exemples téléchargeables et méthode pas à pas — Laure Olivié, organisme Qualiopi.',
   h1: 'Skills Claude pour le BTP : créez vos assistants métier',
   eyebrow: 'Ressources gratuites · Skills Claude BTP',
 } as const;

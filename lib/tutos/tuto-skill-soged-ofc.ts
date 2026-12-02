@@ -14,7 +14,7 @@ export const TUTO_SKILL_SOGED_OFC: TutoData = {
 
   metaTitle: 'Tuto skill SOGED : plan déchets chantier 12 min',
   metaDescription:
-    'Tuto skill SOGED BTP : schéma gestion des déchets, AGEC, REP Bâtiment et Trackdéchets avec Claude. Formation IA pour le BTP — PDF gratuit.',
+    'Tuto skill SOGED BTP : déchets chantier, AGEC, REP Bâtiment et Trackdéchets avec Claude. Méthode et PDF gratuit — formation IA BTP Laure Olivié.',
   keywords: [
     'SOGED',
     'schéma organisation gestion déchets',

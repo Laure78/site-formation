@@ -26,7 +26,7 @@ export const metadata = createMetierBtpPageMetadata('vitrier', {
   preferCustomTitle: true,
   title: 'IA vitrier : devis vitrage et relevés',
   description:
-    'Formation IA vitrier BTP : devis vitrage, relevés et réponses clients, sous contrôle métier. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.',
+    'Formation IA vitrier BTP : devis vitrage, relevés et réponses clients, sous contrôle métier. Présentiel IDF, Qualiopi, OPCO/Constructys selon éligibilité.',
   descriptionFinal: true,
   path: PATH,
   keywords: [
