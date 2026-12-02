@@ -60,6 +60,8 @@
 - [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux
 - [Le guide ChatGPT BTP (gratuit, PDF, 24 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux
 - Études de cas : https://www.laureolivie.fr/etudes-de-cas
+- Retours de formation (interventions IA BTP) : https://www.laureolivie.fr/retours-formations
+- [ESTP EduBIM 2026 — IA et gestion de chantier](https://www.laureolivie.fr/retours-formations/estp-edubim-2026) : atelier 2/12/2026, supports et skills métier (cas chantier fictif)
 - Baromètre IA BTP Île-de-France 2026 : https://www.laureolivie.fr/barometre-ia-btp-ile-de-france
 - Blog IA × BTP : https://www.laureolivie.fr/blog
 - [FSE+ 2026-2027 : financer une formation IA BTP (Constructys)](https://www.laureolivie.fr/blog/fse-2026-2027-formation-ia-btp) : règles OPCO EP et Constructys, durée minimale 14 h, démarches dossier.
@@ -92,4 +94,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Laure Olivié · OFC Création d'Entreprise · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-01
+Dernière mise à jour : 2026-12-02

@@ -43,6 +43,12 @@ const ETUDES_TITLES: Record<string, string> = {
   '/etudes-de-cas/compte-rendu-vocal-chantier-btp': 'Étude de cas — CR vocal de chantier',
 };
 
+const RETOURS_FORMATIONS_TITLES: Record<string, string> = {
+  [LINKS.retoursFormations]: 'Retours de formation',
+  [LINKS.retoursFormationsEstpEdubim2026]:
+    'ESTP — EduBIM 2026 : l’intelligence artificielle au service de la gestion de chantier',
+};
+
 const RESSOURCES_TITLES: Record<string, string> = {
   '/ressources': 'Ressources',
   '/ressources/tutos': 'Tutos PDF IA BTP',
@@ -284,6 +290,16 @@ function etudesTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
   ];
 }
 
+function retoursFormationsTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
+  const hub = { label: 'Retours de formation', href: LINKS.retoursFormations };
+  if (pathNorm === LINKS.retoursFormations) {
+    return [{ label: 'Accueil', href: '/' }, hub];
+  }
+  const title =
+    RETOURS_FORMATIONS_TITLES[pathNorm] ?? humanizeSegment(pathNorm.split('/').pop() ?? '');
+  return [{ label: 'Accueil', href: '/' }, hub, { label: title, href: pathNorm }];
+}
+
 function formationIaHubTrail(pathNorm: string): BreadcrumbHrefCrumb[] | null {
   if (pathNorm === '/formation-ia') {
     return [
@@ -403,6 +419,10 @@ export function buildBreadcrumbTrail(pathname: string): BreadcrumbHrefCrumb[] {
 
   if (pathNorm.startsWith('/etudes-de-cas')) {
     return etudesTrail(pathNorm);
+  }
+
+  if (pathNorm.startsWith('/retours-formations')) {
+    return retoursFormationsTrail(pathNorm);
   }
 
   if (pathNorm.startsWith('/ressources')) {

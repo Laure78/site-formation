@@ -471,6 +471,9 @@ export const LINKS = {
   /** @deprecated Préférer `financement` (hub) ou `financementConstructys` (détail Constructys). */
   financement100: '/financement-constructys-formation-ia-btp',
   etudesCasHub: '/etudes-de-cas',
+  /** Retours d’interventions et ateliers IA BTP (écoles, entreprises, fédérations). */
+  retoursFormations: '/retours-formations',
+  retoursFormationsEstpEdubim2026: '/retours-formations/estp-edubim-2026',
   etudesCasFfbCsfe: '/etudes-de-cas/ffb-csfe',
   etudesCasCrVocalChantier: '/etudes-de-cas/compte-rendu-vocal-chantier-btp',
   etudesCas: '/etudes-de-cas/ffb-csfe',

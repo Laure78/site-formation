@@ -26,6 +26,11 @@ export const UTILITY_ORGANISME_NAV_LINKS: readonly HeaderNavLink[] = [
     title: 'Certification Qualiopi OFC',
   },
   {
+    href: LINKS.retoursFormations,
+    label: 'Retours de formation',
+    title: 'Interventions et ateliers IA BTP — retours terrain',
+  },
+  {
     href: LINKS.partenaires,
     label: 'Nos partenaires',
     title: 'Partenaires et références OFC',
@@ -43,6 +48,9 @@ export function utilityOrganismeNavActive(pathname: string): boolean {
     pathname === LINKS.formationIaIntraEntrepriseBtp ||
     pathname.startsWith(`${LINKS.formationIaIntraEntrepriseBtp}/`)
   ) {
+    return true;
+  }
+  if (pathname === LINKS.retoursFormations || pathname.startsWith(`${LINKS.retoursFormations}/`)) {
     return true;
   }
   return UTILITY_ORGANISME_NAV_LINKS.some((link) => {

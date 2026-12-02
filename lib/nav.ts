@@ -200,6 +200,11 @@ export const NAV_FOOTER_PARCOURS: readonly NavItem[] = getNavFooterParcours();
 /** Colonne footer — Notre organisme. */
 export const NAV_FOOTER_ORGANISME: readonly NavItem[] = [
   { href: LINKS.aPropos, label: 'À propos', title: 'Laure Olivié — formatrice IA BTP' },
+  {
+    href: LINKS.retoursFormations,
+    label: 'Retours de formation',
+    title: 'Interventions et ateliers IA BTP publiés',
+  },
   { href: LINKS.formateurs, label: 'Nos formateurs', title: 'Équipe de formateurs IA BTP' },
   {
     href: LINKS.qualiopi,

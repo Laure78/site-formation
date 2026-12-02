@@ -58,6 +58,8 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     LINKS.etudesCasHub,
     LINKS.etudesCasFfbCsfe,
     LINKS.etudesCasCrVocalChantier,
+    LINKS.retoursFormations,
+    LINKS.retoursFormationsEstpEdubim2026,
     LINKS.formationIaEtudesPrixChiffrageBtp,
     '/outils-ia-btp',
     '/outils/cas-usage-ia-btp',

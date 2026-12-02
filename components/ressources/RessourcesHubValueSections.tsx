@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, BarChart3, Layers, Shield, Sparkles } from 'lucide-react';
 import { OFC_CTA_PRIMARY } from '@/lib/ofc-interaction-classes';
 import { RessourcesMaquetteSectionTitle } from '@/components/ressources/RessourcesMaquetteSectionTitle';
+import { LINKS } from '@/lib/internal-links';
 
 /** Blocs « prêtes à l'emploi » + bandeau bleu clair. */
 export function RessourcesHubValueSections() {
@@ -44,6 +45,27 @@ export function RessourcesHubValueSections() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section
+        aria-labelledby="ressources-retours-title"
+        className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 md:flex-row md:items-center md:justify-between"
+      >
+        <div>
+          <h2 id="ressources-retours-title" className="font-display text-lg font-semibold text-[#101936]">
+            Retours de formation et interventions
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Ateliers et démonstrations IA BTP auprès des écoles et des professionnels — supports téléchargeables.
+          </p>
+        </div>
+        <Link
+          href={LINKS.retoursFormations}
+          className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 shrink-0 items-center justify-center gap-2 px-6 py-3`}
+        >
+          Voir les retours
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+        </Link>
       </section>
 
       <section
