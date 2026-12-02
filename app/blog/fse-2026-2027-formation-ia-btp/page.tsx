@@ -9,17 +9,17 @@ import { ARTICLE_SECTION_GEO, createPageMetadata, siteAbsoluteUrl } from '@/lib/
 import { SITE } from '@/lib/site-config';
 
 const PATH = LINKS.blogFse2027FormationIaBtp;
-const META_TITLE = 'FSE+ 2026-2027 : financer une formation IA dans le BTP | Laure Olivié';
+const META_TITLE = 'FSE+ 2026-2027 : financement IA BTP | Laure Olivié';
 
 export const metadata = createPageMetadata({
-  title: 'FSE+ 2026-2027 : financer une formation IA dans le BTP',
+  title: 'FSE+ 2026-2027 : financement IA BTP',
   titleAbsolute: META_TITLE,
   description: blogArticleFse2027FormationIaBtp.description,
   descriptionFinal: true,
   path: PATH,
   keywords: blogArticleFse2027FormationIaBtp.keywords,
   appendAuthorSuffix: false,
-  openGraphTitle: 'FSE+ 2026-2027 : financer une formation IA dans le BTP',
+  openGraphTitle: 'FSE+ 2026-2027 : financement IA BTP',
   openGraphDescription: blogArticleFse2027FormationIaBtp.description,
   openGraphType: 'article',
   article: {

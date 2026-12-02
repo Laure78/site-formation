@@ -37,7 +37,7 @@ export const A_PROPOS_PAGE_EN_BREF =
 export const A_PROPOS_PAGE_UPDATED_AT = getPillarPageContentUpdatedAt('/a-propos');
 
 export const A_PROPOS_PAGE_META_TITLE =
-  'Organisme de formation IA BTP certifié Qualiopi | Laure Olivié' as const;
+  'Organisme formation IA BTP certifié Qualiopi | Laure Olivié' as const;
 
 export const A_PROPOS_PAGE_META_DESCRIPTION =
   'Organisme certifié Qualiopi, Laure Olivié accompagne les PME du BTP avec une équipe de formateurs en intelligence artificielle en Île-de-France.' as const;

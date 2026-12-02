@@ -31,7 +31,7 @@ const META_TITLE = 'IA appels d’offres BTP : méthode en 5 étapes';
 const CONTENT_UPDATED = '2026-10-25' as const;
 
 const META_DESCRIPTION =
-  'Guide AO BTP 2026 : analyser un DCE avec l’IA, méthode 5 étapes, 4 prompts et 6 contrôles. Présentiel Île-de-France, Qualiopi — PDF gratuit OFC.';
+  'Guide AO BTP 2026 : analyser un DCE avec l’IA, méthode 5 étapes, 4 prompts et 6 contrôles. Présentiel IDF, Qualiopi — PDF OFC, visio découverte gratuite.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

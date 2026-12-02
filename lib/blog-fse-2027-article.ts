@@ -11,7 +11,7 @@ export const blogArticleFse2027FormationIaBtp: BlogArticle = {
   slug: BLOG_FSE_2027_SLUG,
   title:
     'FSE+ 2026-2027 : comment financer une formation IA quand on est une entreprise du BTP',
-  seoTitle: 'FSE+ 2026-2027 : financer une formation IA dans le BTP',
+  seoTitle: 'FSE+ 2026-2027 : financement IA BTP',
   description:
     'Formation IA BTP : Constructys et OPCO en 2026-2027. Règles du fonds social européen, durée minimale et démarches dossier — selon éligibilité, OFC Qualiopi.',
   date: '2026-11-29',

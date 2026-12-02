@@ -28,7 +28,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: 'Organisme de formation IA BTP certifié Qualiopi',
+    title: 'Organisme formation IA BTP certifié Qualiopi',
     titleAbsolute: A_PROPOS_PAGE_META_TITLE,
     description: A_PROPOS_PAGE_META_DESCRIPTION,
     descriptionFinal: true,

@@ -27,7 +27,7 @@ const PATH = '/claude-ai-btp';
 const heroVisuel = PHOTOS.claudeBtpGuideHero2026;
 
 export const metadata = createPageMetadata({
-  title: 'Claude AI pour le BTP : Chat, Cowork, Code, Chrome',
+  title: 'Claude AI BTP : Chat, Cowork, Code, Chrome',
   description:
     'Guide Claude AI pour le BTP : Chat, Cowork, Code et Chrome. Prompts chantier, DCE et CR. Formation présentiel IDF. Réservez une visio découverte gratuite.',
   descriptionFinal: true,

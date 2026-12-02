@@ -9,7 +9,7 @@ const PATH = GUIDE_CDT_PATH;
 const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 
 export const metadata = createPageMetadata({
-  title: 'Guide IA conducteur de travaux : 7 tutos Claude',
+  title: 'Guide IA conducteur de travaux : 7 tutos',
   description:
     'Guide IA conducteur de travaux : 6 skills Claude, tuto connecteurs, DCE à DOE. PDF édition 2, 62 pages — gratuit, sans inscription. Méthode terrain BTP.',
   descriptionFinal: true,

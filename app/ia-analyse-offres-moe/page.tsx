@@ -19,9 +19,9 @@ export const revalidate = 3600;
 
 const PATH = '/ia-analyse-offres-moe';
 
-const META_TITLE = 'Analyse et comparatif des offres avec l’IA (MOE)';
+const META_TITLE = 'Comparatif des offres BTP avec l’IA (MOE)';
 const META_DESCRIPTION =
-  'Comparatif des offres et rapport d’analyse (RAO) avec l’IA : méthode MOE en 5 étapes. Formation IA en présentiel Île-de-France, Qualiopi. Prise en charge OPCO selon éligibilité.';
+  'Comparatif offres et RAO avec l’IA : méthode MOE en 5 étapes. Formation IA BTP en présentiel IDF, OFC Qualiopi — prise en charge OPCO selon éligibilité.';
 
 const EN_BREF =
   'En phase ACT, la maîtrise d’œuvre compare DPGF, mémoires techniques et critères du règlement de consultation. OFC Création d’Entreprise (Laure Olivié) décrit comment ChatGPT ou Claude structurent contrôles, tableaux comparatifs et brouillon de rapport d’analyse des offres — la note et l’attribution restent humaines, en présentiel en Île-de-France.';
