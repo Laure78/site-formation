@@ -17,7 +17,7 @@ const GUIDE_META_DESCRIPTION: Record<SiteGuideId, string> = {
   claude:
     'Téléchargez gratuitement le guide Claude pour le BTP : 25 pages, 10 prompts métier, projets, skills et connecteurs pour les pros du chantier.',
   chatgpt:
-    'Guide gratuit de 24 pages : prompts, projets, skills, plugins, mode Work et Codex pour le conducteur de travaux. Captures d’écran et 10 prompts.',
+    'Guide ChatGPT BTP gratuit (24 pages) : prompts, skills, plugins et mode Work pour le conducteur de travaux. 10 modèles — visio découverte gratuite OFC.',
 };
 
 function toIso8601Utc(date: string): string {

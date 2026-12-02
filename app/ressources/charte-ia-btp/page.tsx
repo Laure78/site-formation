@@ -13,7 +13,7 @@ import { buildMetadata, getBreadcrumbSchema, getFAQSchema, SITE_CONFIG } from '@
 
 const META_TITLE = 'Charte IA BTP : modèle gratuit pour PME';
 const META_DESCRIPTION =
-  'Téléchargez un modèle de charte IA pour votre PME du bâtiment : confidentialité, contrôle humain et règles pratiques au bureau comme sur chantier.';
+  'Téléchargez une charte IA BTP pour PME du bâtiment : confidentialité, contrôle humain et règles bureau ou chantier. Modèle PDF Laure Olivié (OFC Qualiopi).';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

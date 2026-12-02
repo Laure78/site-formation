@@ -9,11 +9,11 @@ Généré le 2026-12-02. Notes SEO/GEO : grille interne (non officielle Google).
 | URL analysées | 231 | 231 |
 | Indexables (sitemap) | 231 | 231 |
 | Métadescriptions absentes | 0 | 0 |
-| Non optimisées (rouge/orange) | 5 | 5 |
+| Non optimisées (rouge/orange) | 1 | 1 |
 | Dupliquées | 1 | 1 |
-| Satisfaisantes (vert) | 224 | 62 |
-| Note moyenne SEO /10 | 8.75 | 8.75 |
-| Note moyenne GEO /10 | 6.71 | 6.71 |
+| Satisfaisantes (vert) | 228 | 63 |
+| Note moyenne SEO /10 | 8.79 | 8.79 |
+| Note moyenne GEO /10 | 6.74 | 6.74 |
 
 Pages corrigées dans le code (cette session) : métadescriptions trop longues sur conducteur de travaux, assistante travaux, conditions plugin, infos réglementaires.
 
@@ -82,8 +82,8 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 53 | https://www.laureolivie.fr/blog/gagner-temps-devis-ia-btp | Blog | conservée | 140 | 9 | 6 | 140 |
 | 54 | https://www.laureolivie.fr/blog/go-no-go-rentabilite-appels-offres-btp | Blog | conservée | 151 | 9 | 5 | 151 |
 | 55 | https://www.laureolivie.fr/blog/guide-claude-ia-btp-code-projects-skills-mcp | Blog | conservée | 141 | 9 | 7 | 141 |
-| 56 | https://www.laureolivie.fr/blog/guide-skill-ia-conducteur-travaux-btp | Blog | améliorable | 145 | 7 | 7 | 145 |
-| 57 | https://www.laureolivie.fr/blog/ia-amo-assistant-maitrise-ouvrage | Blog | améliorable | 154 | 7 | 5 | 154 |
+| 56 | https://www.laureolivie.fr/blog/guide-skill-ia-conducteur-travaux-btp | Blog | conservée | 158 | 9 | 7 | 158 |
+| 57 | https://www.laureolivie.fr/blog/ia-amo-assistant-maitrise-ouvrage | Blog | conservée | 151 | 9 | 7 | 151 |
 | 58 | https://www.laureolivie.fr/blog/ia-btp-par-ou-commencer | Blog | conservée | 159 | 9 | 6 | 159 |
 | 59 | https://www.laureolivie.fr/blog/ia-confidentialite-donnees-maitrise-oeuvre | Blog | conservée | 151 | 9 | 5 | 151 |
 | 60 | https://www.laureolivie.fr/blog/ia-devis-batiment-chiffrage-automatise | Blog | conservée | 155 | 9 | 7 | 155 |
@@ -214,11 +214,11 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 185 | https://www.laureolivie.fr/ressources | Guides | conservée | 151 | 10 | 7 | 151 |
 | 186 | https://www.laureolivie.fr/ressources/bibliotheque-prompts-btp-par-metier | Tutoriel / ressource | conservée | 150 | 9 | 7 | 150 |
 | 187 | https://www.laureolivie.fr/ressources/bibliotheque-skills | Tutoriel / ressource | conservée | 153 | 8 | 7 | 153 |
-| 188 | https://www.laureolivie.fr/ressources/charte-ia-btp | Tutoriel / ressource | améliorable | 146 | 6 | 5 | 146 |
+| 188 | https://www.laureolivie.fr/ressources/charte-ia-btp | Tutoriel / ressource | conservée | 155 | 8 | 7 | 155 |
 | 189 | https://www.laureolivie.fr/ressources/creer-skill-chatgpt-claude-btp | Tutoriel / ressource | conservée | 147 | 8 | 8 | 147 |
 | 190 | https://www.laureolivie.fr/ressources/guide-assistants-travaux-ofc | Tutoriel / ressource | conservée | 151 | 9 | 8 | 151 |
 | 191 | https://www.laureolivie.fr/ressources/guide-charge-affaires-ofc | Tutoriel / ressource | conservée | 150 | 9 | 7 | 150 |
-| 192 | https://www.laureolivie.fr/ressources/guide-chatgpt-btp | Tutoriel / ressource | améliorable | 144 | 6 | 6 | 144 |
+| 192 | https://www.laureolivie.fr/ressources/guide-chatgpt-btp | Tutoriel / ressource | conservée | 151 | 9 | 8 | 151 |
 | 193 | https://www.laureolivie.fr/ressources/guide-chef-de-chantier-ofc | Tutoriel / ressource | conservée | 153 | 9 | 8 | 153 |
 | 194 | https://www.laureolivie.fr/ressources/guide-claude-btp | Tutoriel / ressource | conservée | 141 | 8 | 6 | 141 |
 | 195 | https://www.laureolivie.fr/ressources/guide-claude-btp-ofc | Tutoriel / ressource | conservée | 155 | 9 | 8 | 155 |

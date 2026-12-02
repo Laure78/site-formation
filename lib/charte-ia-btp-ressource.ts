@@ -32,7 +32,7 @@ export const CHARTE_IA_BTP_PDF_PAGE_COUNT = 19 as const;
 export const CHARTE_IA_BTP_PDF_BYTE_SIZE = 129_595 as const;
 
 /** Dernière mise à jour éditoriale de la page web (≠ validation juridique). */
-export const CHARTE_IA_BTP_CONTENT_UPDATED_AT = '2026-10-26' as const;
+export const CHARTE_IA_BTP_CONTENT_UPDATED_AT = '2026-12-02' as const;
 
 /** @deprecated Utiliser CHARTE_IA_BTP_CONTENT_UPDATED_AT */
 export const CHARTE_IA_BTP_SOURCES_VERIFIED_AT = CHARTE_IA_BTP_CONTENT_UPDATED_AT;
