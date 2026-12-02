@@ -15,7 +15,7 @@ import {
 } from '@/config/qualiopi';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 import { SCHEMA_CONTACT, SCHEMA_GEO } from '@/lib/schema-constants';
-import { siteQualiopiHasCredentialSchema } from '@/lib/site-config';
+import { SITE, siteQualiopiHasCredentialSchema } from '@/lib/site-config';
 import { SITE_CONFIG } from '@/lib/seo';
 import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
 import { libelleTarifParticipantCatalogue, TARIF_PARTICIPANT_NIV02_HT } from '@/lib/tarifs-catalogue-participant';
@@ -64,7 +64,7 @@ export const QUALIOPI_LEGAL = {
   ndaExactMention: QUALIOPI_NDA_MENTION_REGLEMENTAIRE,
   qualiopiCategoryMention: QUALIOPI_MENTION_PERIMETRE,
   certificatPdfLabel: QUALIOPI_CERTIFICAT_PDF_LABEL,
-  certificatNumero: '520911-1',
+  certificatNumero: SITE.qualiopi.numero,
   /** Libellé humain (footer, pages légales). */
   certificatValidite: 'du 16/01/2025 au 15/01/2028',
   /** ISO 8601 — JSON-LD `validFrom` / `validUntil` (dérivé de `certificatValidite`). */

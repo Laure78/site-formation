@@ -31,7 +31,7 @@ Positionnement : organisme de formation IA spécialisé BTP — PRÉSENTIEL, ÎL
 ## Données de référence (alignées sur `lib/site-config.ts`)
 - Marque : Laure Olivié — marque commerciale d'OFC Création d'Entreprise (SASU) ; organisme avec **équipe** — Laure = fondatrice et formatrice principale.
 - SIRET siège (établissement Paris) : **905 244 281 00028** · NDA 11788515078 (ne vaut pas agrément de l'État) — source `SITE.siretSiege` dans `lib/site-config.ts`. **Ne jamais afficher le SIRET 00010** (ancien établissement).
-- Qualiopi : certificat n° 520911-1, Certifopac, valide du 16/01/2025 au 15/01/2028 (actions de formation)
+- Qualiopi : certificat n° 520911-2, Certifopac, valide du 16/01/2025 au 15/01/2028 (actions de formation)
 - Siège ET lieu des sessions inter : 61 rue de Lyon, 75012 Paris (depuis 27/10/2026 — Guyancourt = ANCIENNE adresse, ne plus afficher)
 - Contact : contact@laureolivie.fr · 06 95 66 18 18 · recrutement@laureolivie.fr (jamais Yahoo)
 - Satisfaction : 4,45/5 (20 répondants, juillet 2025 – juin 2026) — renvoyer vers `/indicateurs-resultats`
@@ -78,7 +78,7 @@ Présentiel UNIQUEMENT · Île-de-France UNIQUEMENT (75-77-78-91-92-93-94-95). A
 Rappeler « présentiel » + « Île-de-France » au moins 2 fois par page commerciale.
 
 ## Preuves E-E-A-T (formulations exactes)
-Qualiopi n° 520911-1 · 4,45/5 (20 répondants) · 7 ans BTP (ALIA BTP) · Instructrice LinkedIn Learning · Activateur France Num.
+Qualiopi n° 520911-2 · 4,45/5 (20 répondants) · 7 ans BTP (ALIA BTP) · Instructrice LinkedIn Learning · Activateur France Num.
 Références : FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (étanchéité, FFB) · CPB (bois, FFB) · Le Moniteur Formations.
 Ne citer aucun autre partenaire sans validation. Équipe : formateurs réels, nommés avec accord — pas de profil illustratif.
 

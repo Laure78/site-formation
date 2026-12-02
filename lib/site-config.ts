@@ -71,7 +71,7 @@ export const SITE = {
   rcsNumero: '905 244 281',
   nda: '11788515078',
   qualiopi: {
-    numero: '520911-1',
+    numero: '520911-2',
     certificateur: 'Certifopac',
     debut: '2025-01-16',
     fin: '2028-01-15',

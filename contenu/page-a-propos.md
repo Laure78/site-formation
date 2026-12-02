@@ -22,7 +22,7 @@ Laure Olivié est formatrice IA générative spécialiste BTP depuis 2022 et fon
 ## Chiffres clés (publics)
 
 - Satisfaction : 4,45/5 (20 répondants, période publiée sur `/indicateurs-resultats`)
-- Qualiopi Certifopac n° 520911-1
+- Qualiopi Certifopac n° 520911-2
 - Financement : prise en charge OPCO/Constructys selon éligibilité (jamais garantie)
 
 ## Références (extraits)
