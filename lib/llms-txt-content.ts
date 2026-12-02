@@ -101,8 +101,8 @@ ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-
 - [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](${BASE}/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux
 - [Le guide ChatGPT BTP (gratuit, PDF, 24 p., mis à jour le 28/11/2026)](${BASE}/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux
 - Études de cas : ${BASE}/etudes-de-cas
-- Retours de formation (interventions IA BTP) : ${BASE}/retours-formations
-- [ESTP EduBIM 2026 — IA et gestion de chantier](${BASE}/retours-formations/estp-edubim-2026) : atelier 2/12/2026, supports et skills métier (cas chantier fictif)
+- [Retours de formation IA BTP](${BASE}/retours-formations) : références professionnelles, formations et interventions de Laure Olivié dans l’intelligence artificielle appliquée aux métiers du BTP.
+- [ESTP — EduBIM 2026](${BASE}/retours-formations/estp-edubim-2026) : retour sur un atelier IA générative en gestion de chantier — trois démonstrations ChatGPT et Claude, supports, prompts et skills métier (cas chantier fictif).
 - Baromètre IA BTP Île-de-France 2026 : ${BASE}/barometre-ia-btp-ile-de-france
 - Blog IA × BTP : ${BASE}/blog
 - [FSE+ 2026-2027 : financer une formation IA BTP (Constructys)](${BASE}/blog/fse-2026-2027-formation-ia-btp) : règles OPCO EP et Constructys, durée minimale 14 h, démarches dossier.

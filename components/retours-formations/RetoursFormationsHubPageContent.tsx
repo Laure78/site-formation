@@ -30,12 +30,13 @@ export function RetoursFormationsHubPageContent() {
             Retours de formation et interventions IA BTP
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ofc-ink-muted">
-            Découvrez les formations, ateliers et interventions de Laure Olivié auprès des entreprises du bâtiment et
-            des travaux publics, des organisations professionnelles et des établissements d’enseignement supérieur.
+            Laure Olivié accompagne les PME du bâtiment et des travaux publics dans l’intégration de l’intelligence
+            artificielle à leurs pratiques professionnelles. Organisme de formation certifié Qualiopi, OFC Création
+            d’Entreprise propose des formations IA en présentiel en Île-de-France.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ofc-ink-muted">
-            Des interventions construites autour des métiers du BTP, de documents opérationnels et de démonstrations
-            concrètes de l’intelligence artificielle.
+            Cette rubrique présente les retours de formation, ateliers et interventions professionnelles autour de
+            ChatGPT, Claude et des usages métier de l’intelligence artificielle dans la construction.
           </p>
         </div>
       </section>
@@ -61,12 +62,18 @@ export function RetoursFormationsHubPageContent() {
               <RetoursFormationsInterventionCard key={item.slug} intervention={item} />
             ))}
           </div>
-          <nav className="mt-10 flex flex-wrap gap-4 text-sm">
-            <Link href={LINKS.ressources} className="font-semibold text-[#377CF3] hover:underline">
-              Ressources IA BTP gratuites
+          <nav className="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <Link href={RETOURS_FORMATIONS_HUB_LINKS.aPropos} className="font-semibold text-[#377CF3] hover:underline">
+              Organisme de formation OFC
             </Link>
             <Link href={RETOURS_FORMATIONS_HUB_LINKS.formations} className="font-semibold text-[#377CF3] hover:underline">
-              Catalogue formations présentiel Île-de-France
+              Catalogue formations IA BTP
+            </Link>
+            <Link href={RETOURS_FORMATIONS_HUB_LINKS.ressources} className="font-semibold text-[#377CF3] hover:underline">
+              Ressources pédagogiques gratuites
+            </Link>
+            <Link href={RETOURS_FORMATIONS_HUB_LINKS.avisClients} className="font-semibold text-[#377CF3] hover:underline">
+              Avis clients BTP
             </Link>
           </nav>
         </div>

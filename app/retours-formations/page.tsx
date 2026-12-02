@@ -12,13 +12,10 @@ export const metadata = createPageMetadata({
   description: RETOURS_FORMATIONS_HUB_SEO.description,
   descriptionFinal: true,
   path: RETOURS_FORMATIONS_HUB_PATH,
-  keywords: [
-    'formation IA BTP',
-    'intervention IA BTP',
-    'intelligence artificielle BTP',
-    'ESTP EduBIM 2026',
-  ],
   openGraphType: 'website',
+  openGraphTitle: RETOURS_FORMATIONS_HUB_SEO.openGraphTitle,
+  openGraphDescription: RETOURS_FORMATIONS_HUB_SEO.openGraphDescription,
+  image: RETOURS_FORMATIONS_HUB_SEO.image,
   appendAuthorSuffix: false,
 });
 

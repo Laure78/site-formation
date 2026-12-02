@@ -15,7 +15,22 @@ export const EDUBIM_HERO = {
   micro: '2 décembre 2026 · ESTP Cachan · 14 h 30 – 16 h 00',
 } as const;
 
-export const EDUBIM_EN_BREF = `Le 2 décembre 2026, Laure Olivié, formatrice IA spécialisée BTP, a animé un atelier à l’ESTP Cachan dans le cadre d’EduBIM 2026. L’intervention portait sur trois applications concrètes de ChatGPT et Claude : la rédaction de comptes rendus de chantier, la synthèse de CCTP et la comparaison de devis fournisseurs. Les supports pédagogiques permettent de reproduire les démonstrations à partir d’un dossier chantier fictif.`;
+export const EDUBIM_EN_BREF = `Le 2 décembre 2026, Laure Olivié, formatrice spécialisée dans l’intelligence artificielle appliquée au BTP, a animé un atelier de 1 h 30 à l’ESTP Cachan dans le cadre d’EduBIM 2026. L’intervention présentait trois applications de ChatGPT et Claude pour le conducteur de travaux : la rédaction de comptes rendus de chantier, la synthèse de CCTP et la comparaison de devis fournisseurs. Les démonstrations s’appuyaient sur un cas pédagogique fictif de réhabilitation et d’extension d’un groupe scolaire. Les supports de formation, prompts, documents d’exercice et trois skills métier permettent de reproduire ces démonstrations.`;
+
+/** Entités `about` / `mentions` — JSON-LD Article (pas de partenariat commercial permanent avec l’ESTP). */
+export const EDUBIM_SCHEMA_ABOUT = [
+  { '@type': 'Thing', name: 'Intelligence artificielle générative' },
+  { '@type': 'Thing', name: 'Bâtiment et travaux publics' },
+  { '@type': 'Thing', name: 'Conduite de travaux' },
+  { '@type': 'Thing', name: 'Gestion de chantier' },
+] as const;
+
+export const EDUBIM_SCHEMA_MENTIONS = [
+  { '@type': 'SoftwareApplication', name: 'ChatGPT', applicationCategory: 'GenerativeAIApplication' },
+  { '@type': 'SoftwareApplication', name: 'Claude', applicationCategory: 'GenerativeAIApplication' },
+  { '@type': 'CollegeOrUniversity', name: 'ESTP', url: 'https://www.estp.fr' },
+  { '@type': 'Event', name: 'EduBIM 2026', url: 'https://edubim2026.sciencesconf.org/' },
+] as const;
 
 export const EDUBIM_STATS = [
   { k: '1 h 30', v: 'Durée de l’atelier' },

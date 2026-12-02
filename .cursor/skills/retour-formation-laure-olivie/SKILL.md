@@ -126,6 +126,22 @@ Français, professionnel, factuel, pédagogique, phrases courtes, vocabulaire BT
 
 Avant `published: true` : logos, photos, PDF, mentions clients — autorisation Laure. En cas d’incertitude : brouillon + liste des éléments en attente.
 
+## 9 bis. SEO et GEO (obligatoire à chaque publication)
+
+Pour **chaque** retour publié (`published: true`) :
+
+1. **Meta title** unique (segment ≤ 60 car. avec suffixe marque auto) et **meta description** 140–160 car. — `createPageMetadata` dans le registre.
+2. **Résumé GEO** : bloc « En bref » ou intro hub — phrases autonomes, Qualiopi, OFC, présentiel Île-de-France, outils réellement enseignés.
+3. **Intention** distincte du catalogue commercial (référence / retour d’expérience, pas fiche produit).
+4. **Open Graph** : title, description, image 1200×630, type `article` (détail) ou `website` (hub).
+5. **JSON-LD** : hub = `CollectionPage` + `ItemList` + `BreadcrumbList` ; détail = `Article` + dates publication/modification + `about`/`mentions` + `isPartOf` hub — voir [references/seo-geo.md](references/seo-geo.md).
+6. **Maillage** ≥ 3 liens contextuels (`RETOURS_FORMATIONS_HUB_LINKS`, `LINKS`) — pas de doublon d’URL sur la page.
+7. **Sitemap** : route listée dans `app/sitemap.ts` et `ROUTE_SOURCE_FILES` si nouvelle URL.
+8. **llms.txt** : entrée descriptive + `npm run llms:sync`.
+9. **Indexabilité** : canonical, HTTP 200, pas de `noindex` involontaire.
+
+Détail exhaustif : [references/seo-geo.md](references/seo-geo.md).
+
 ## 10. Workflow agent (ordre)
 
 1. Analyser documents → tableau faits confirmés / manquants / bloquants droits

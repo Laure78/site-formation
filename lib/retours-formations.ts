@@ -53,14 +53,25 @@ export type RetourFormationEntry = {
   readonly metadata: Metadata;
   readonly ogImage: { url: string; width: number; height: number; alt: string };
   readonly dateModifiedIso: string;
+  /** Date ISO de première publication de la page (≠ date de l’intervention si différente). */
+  readonly datePublishedIso: string;
 };
 
 export const RETOURS_FORMATIONS_HUB_PATH = '/retours-formations' as const;
 
 export const RETOURS_FORMATIONS_HUB_SEO = {
-  title: 'Retours de formation IA BTP et interventions',
+  title: 'Retours de formation IA BTP',
   description:
-    'Découvrez les formations et interventions IA BTP de Laure Olivié auprès des entreprises, organisations professionnelles et écoles d’ingénieurs.',
+    'Découvrez les formations IA BTP de Laure Olivié auprès des entreprises, fédérations professionnelles et écoles d’ingénieurs. Expertise et cas pratiques.',
+  openGraphTitle: 'Retours de formation et interventions IA BTP',
+  openGraphDescription:
+    'Découvrez nos interventions professionnelles et nos cas pratiques d’intelligence artificielle appliquée aux métiers du bâtiment et des travaux publics.',
+  image: {
+    url: '/images/retours-formations/edubim-2026/og-estp-edubim-2026.webp',
+    width: 1200,
+    height: 630,
+    alt: 'Retours de formation et interventions IA BTP — Laure Olivié',
+  },
 } as const;
 
 /** Taille lisible (octets réels des fichiers statiques). */
@@ -77,31 +88,31 @@ export function formatRetourFormationFileSize(bytes: number): string {
 const ESTP_SLUG = 'estp-edubim-2026';
 const ESTP_PATH = `${RETOURS_FORMATIONS_HUB_PATH}/${ESTP_SLUG}`;
 
+const ESTP_DATE_PUBLISHED = '2026-12-02';
+const ESTP_DATE_MODIFIED = '2026-12-02';
+
 const ESTP_METADATA = createPageMetadata({
-  title: 'ESTP EduBIM 2026 — IA et gestion de chantier',
+  title: 'ESTP EduBIM 2026 : IA et gestion de chantier',
   description:
-    'Retour sur l’atelier IA BTP de Laure Olivié à l’ESTP : comptes rendus, CCTP et devis avec ChatGPT et Claude. Supports, prompts et skills métier.',
+    'Atelier IA BTP à l’ESTP Cachan : comptes rendus de chantier, CCTP et devis avec ChatGPT et Claude. Téléchargez les supports, prompts et skills métier.',
   descriptionFinal: true,
   path: ESTP_PATH,
-  keywords: [
-    'formation IA BTP',
-    'ESTP EduBIM 2026',
-    'IA gestion de chantier',
-    'compte rendu de chantier avec l’IA',
-    'analyse CCTP avec l’IA',
-    'ChatGPT BTP',
-    'Claude BTP',
-  ],
   openGraphType: 'article',
-  openGraphTitle: 'EduBIM 2026 — IA et gestion de chantier',
+  openGraphTitle: 'EduBIM 2026 : IA au service du chantier',
   openGraphDescription:
-    'Atelier ESTP Cachan : trois démonstrations ChatGPT et Claude pour le conducteur de travaux — supports et skills téléchargeables.',
+    'Retour sur l’atelier de Laure Olivié à l’ESTP Cachan : trois démonstrations métier, ChatGPT, Claude, prompts et skills pour le conducteur de travaux.',
+  article: {
+    publishedTime: ESTP_DATE_PUBLISHED,
+    modifiedTime: ESTP_DATE_MODIFIED,
+    author: 'Laure Olivié',
+    section: 'Retours de formation',
+  },
   appendAuthorSuffix: false,
   image: {
     url: '/images/retours-formations/edubim-2026/og-estp-edubim-2026.webp',
     width: 1200,
     height: 630,
-    alt: 'EduBIM 2026 — IA et gestion de chantier — Laure Olivié et ESTP',
+    alt: 'Atelier EduBIM 2026 — intelligence artificielle et gestion de chantier',
   },
 });
 
@@ -120,9 +131,9 @@ const RETOURS_FORMATIONS_REGISTRY: readonly RetourFormationEntry[] = [
     organization: 'ESTP · EduBIM 2026',
     durationLabel: '1 h 30',
     logoSrc: '/images/retours-formations/edubim-2026/logo-estp.webp',
-    logoAlt: 'Logo ESTP — Constructeurs d’un nouveau monde',
+    logoAlt: 'Logo ESTP — École d’ingénieurs accueillant EduBIM 2026 à Cachan',
     coverSrc: '/images/retours-formations/edubim-2026/carrousel-cover.webp',
-    coverAlt: 'Carrousel pédagogique — L’IA au service du chantier : la méthode',
+    coverAlt: 'Atelier EduBIM 2026 de Laure Olivié : intelligence artificielle et gestion de chantier',
     href: ESTP_PATH,
     keyFacts: [
       'ESTP Cachan',
@@ -137,7 +148,8 @@ const RETOURS_FORMATIONS_REGISTRY: readonly RetourFormationEntry[] = [
       height: 630,
       alt: 'EduBIM 2026 — IA et gestion de chantier — Laure Olivié et ESTP',
     },
-    dateModifiedIso: '2026-12-02',
+    datePublishedIso: ESTP_DATE_PUBLISHED,
+    dateModifiedIso: ESTP_DATE_MODIFIED,
   },
 ];
 
@@ -268,5 +280,8 @@ export const RETOURS_FORMATIONS_HUB_LINKS = {
   guideClaude: LINKS.guideClaudeBtpConducteur,
   ressources: LINKS.ressources,
   aPropos: LINKS.aPropos,
+  avisClients: LINKS.avisClients,
+  financement: LINKS.financement,
+  parcoursConducteur: LINKS.parcoursConducteurDeTravaux,
   formationCdt: '/formations/ia-conduite-travaux-suivi-chantier',
 } as const;

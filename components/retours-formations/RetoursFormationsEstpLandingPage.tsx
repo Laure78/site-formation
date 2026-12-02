@@ -31,6 +31,7 @@ import { formationHref, getFormationByCode, libelleDureeFormation, libelleEffect
 import {
   EDUBIM_2026_ASSETS,
   formatRetourFormationFileSize,
+  getRetourFormationBySlug,
   RETOURS_FORMATIONS_HUB_LINKS,
 } from '@/lib/retours-formations';
 import {
@@ -71,6 +72,11 @@ const FORMATION_CODE = 'NIV-03';
 
 export function RetoursFormationsEstpLandingPage() {
   const formation = getFormationByCode(FORMATION_CODE);
+  const intervention = getRetourFormationBySlug('estp-edubim-2026');
+  const logoAlt = intervention?.logoAlt ?? 'Logo ESTP — École d’ingénieurs accueillant EduBIM 2026 à Cachan';
+  const coverAlt =
+    intervention?.coverAlt ??
+    'Atelier EduBIM 2026 de Laure Olivié : intelligence artificielle et gestion de chantier';
 
   return (
     <div className="accueil-maquette min-h-screen bg-white">
@@ -112,11 +118,8 @@ export function RetoursFormationsEstpLandingPage() {
                     Formation IA conduite de travaux
                   </Link>
                   {' · '}
-                  <Link
-                    href={RETOURS_FORMATIONS_HUB_LINKS.guideConducteur}
-                    className="font-semibold text-[#377CF3] hover:underline"
-                  >
-                    Guide conducteur de travaux
+                  <Link href={RETOURS_FORMATIONS_HUB_LINKS.hub} className="font-semibold text-[#377CF3] hover:underline">
+                    Autres retours de formation
                   </Link>
                 </span>
               </p>
@@ -136,7 +139,7 @@ export function RetoursFormationsEstpLandingPage() {
               <figure className="w-full max-w-[280px] rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
                 <Image
                   src="/images/retours-formations/edubim-2026/logo-estp.webp"
-                  alt="Logo ESTP — Constructeurs d’un nouveau monde"
+                  alt={logoAlt}
                   width={520}
                   height={200}
                   className="h-auto w-full object-contain"
@@ -147,7 +150,7 @@ export function RetoursFormationsEstpLandingPage() {
               <figure className="w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-ofc-md ring-1 ring-[#DAE3F0]">
                 <Image
                   src="/images/retours-formations/edubim-2026/carrousel-cover.webp"
-                  alt="Couverture du carrousel pédagogique — L’IA au service du chantier"
+                  alt={coverAlt}
                   width={800}
                   height={500}
                   className="h-auto w-full object-contain"
@@ -657,6 +660,17 @@ export function RetoursFormationsEstpLandingPage() {
             </Link>
           ))}
         </div>
+        <nav className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Liens complémentaires">
+          <Link
+            href={RETOURS_FORMATIONS_HUB_LINKS.parcoursConducteur}
+            className="font-semibold text-[#377CF3] hover:underline"
+          >
+            Parcours conducteur de travaux
+          </Link>
+          <Link href={RETOURS_FORMATIONS_HUB_LINKS.financement} className="font-semibold text-[#377CF3] hover:underline">
+            Financement des formations OPCO
+          </Link>
+        </nav>
       </AccueilMaquetteSection>
 
       <AccueilMaquetteSection

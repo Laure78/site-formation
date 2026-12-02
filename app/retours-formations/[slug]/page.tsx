@@ -28,9 +28,11 @@ export default async function RetourFormationDetailPage({ params }: PageProps) {
   if (!entry || !entry.published) notFound();
 
   if (slug === 'estp-edubim-2026') {
-    const jsonLd = buildRetoursFormationsEstpJsonLd(
-      'Retour sur l’atelier IA BTP de Laure Olivié à l’ESTP : comptes rendus, CCTP et devis avec ChatGPT et Claude. Supports, prompts et skills métier.',
-    );
+    const metaDescription =
+      typeof entry.metadata.description === 'string'
+        ? entry.metadata.description
+        : 'Atelier IA BTP à l’ESTP Cachan : comptes rendus de chantier, CCTP et devis avec ChatGPT et Claude.';
+    const jsonLd = buildRetoursFormationsEstpJsonLd(metaDescription);
     return (
       <>
         <JsonLd id="schema-retours-formations-estp-edubim" schema={jsonLd} />
