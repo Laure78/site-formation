@@ -24,7 +24,7 @@ export const metadata = createPageMetadata({
   openGraphType: 'article',
   article: {
     publishedTime: '2026-11-29',
-    modifiedTime: '2026-11-29',
+    modifiedTime: '2026-12-02',
     author: SITE.marque,
     section: ARTICLE_SECTION_GEO,
   },

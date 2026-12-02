@@ -13,9 +13,9 @@ export const blogArticleFse2027FormationIaBtp: BlogArticle = {
     'FSE+ 2026-2027 : comment financer une formation IA quand on est une entreprise du BTP',
   seoTitle: 'FSE+ 2026-2027 : financer une formation IA dans le BTP',
   description:
-    'OPCO EP valide son FSE+ 2026-2027. Entreprise du BTP ? C\'est Constructys qui finance. Règles, durée minimale, démarches pour votre formation IA.',
+    'Formation IA BTP : Constructys et OPCO en 2026-2027. Règles du fonds social européen, durée minimale et démarches dossier — selon éligibilité, OFC Qualiopi.',
   date: '2026-11-29',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-02',
   canonicalPath: PATH,
   readingTime: '7 min',
   coverImage: '/images/financement-constructys-formation-ia-btp-hero.webp',

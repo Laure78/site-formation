@@ -9,11 +9,11 @@ Généré le 2026-12-02. Notes SEO/GEO : grille interne (non officielle Google).
 | URL analysées | 231 | 231 |
 | Indexables (sitemap) | 231 | 231 |
 | Métadescriptions absentes | 0 | 0 |
-| Non optimisées (rouge/orange) | 1 | 1 |
+| Non optimisées (rouge/orange) | 0 | 0 |
 | Dupliquées | 1 | 1 |
-| Satisfaisantes (vert) | 228 | 63 |
-| Note moyenne SEO /10 | 8.79 | 8.79 |
-| Note moyenne GEO /10 | 6.74 | 6.74 |
+| Satisfaisantes (vert) | 229 | 64 |
+| Note moyenne SEO /10 | 8.80 | 8.80 |
+| Note moyenne GEO /10 | 6.75 | 6.75 |
 
 Pages corrigées dans le code (cette session) : métadescriptions trop longues sur conducteur de travaux, assistante travaux, conditions plugin, infos réglementaires.
 
@@ -78,7 +78,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 49 | https://www.laureolivie.fr/blog/formation-ia-intra-btp-constructys-2026 | Blog | conservée | 151 | 9 | 6 | 151 |
 | 50 | https://www.laureolivie.fr/blog/formation-ia-paris-choisir | Blog | conservée | 150 | 9 | 8 | 150 |
 | 51 | https://www.laureolivie.fr/blog/formation-ia-pme-batiment-programme-objectifs-livrables | Blog | conservée | 153 | 9 | 7 | 153 |
-| 52 | https://www.laureolivie.fr/blog/fse-2026-2027-formation-ia-btp | Blog | améliorable | 144 | 8 | 5 | 144 |
+| 52 | https://www.laureolivie.fr/blog/fse-2026-2027-formation-ia-btp | Blog | conservée | 156 | 9 | 8 | 156 |
 | 53 | https://www.laureolivie.fr/blog/gagner-temps-devis-ia-btp | Blog | conservée | 140 | 9 | 6 | 140 |
 | 54 | https://www.laureolivie.fr/blog/go-no-go-rentabilite-appels-offres-btp | Blog | conservée | 151 | 9 | 5 | 151 |
 | 55 | https://www.laureolivie.fr/blog/guide-claude-ia-btp-code-projects-skills-mcp | Blog | conservée | 141 | 9 | 7 | 141 |
