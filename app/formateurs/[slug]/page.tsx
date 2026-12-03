@@ -36,6 +36,7 @@ import {
 } from '@/lib/formateurs/thomas-garnier/thomas-garnier-content';
 import { thomasGarnierCanonicalUrl } from '@/lib/formateurs/thomas-garnier/thomas-garnier-schema';
 import { FormateurManuelGomezPage } from '@/components/formateurs/manuel-gomez/FormateurManuelGomezPage';
+import { FormateurLouisNdamPage } from '@/components/formateurs/louis-ndam/FormateurLouisNdamPage';
 import {
   MANUEL_GOMEZ_METADATA,
   MANUEL_GOMEZ_PATH,
@@ -49,7 +50,12 @@ import {
   LAURE_OLIVIE_SLUG,
 } from '@/lib/formateurs/laure-olivie/laure-olivie-content';
 import { laureOlivieCanonicalUrl } from '@/lib/formateurs/laure-olivie/laure-olivie-schema';
-import { LOUIS_NDAM_EN_BREF, LOUIS_NDAM_SLUG } from '@/lib/formateurs/louis-ndam/louis-ndam-content';
+import {
+  LOUIS_NDAM_METADATA,
+  LOUIS_NDAM_PATH,
+  LOUIS_NDAM_SLUG,
+} from '@/lib/formateurs/louis-ndam/louis-ndam-content';
+import { louisNdamCanonicalUrl } from '@/lib/formateurs/louis-ndam/louis-ndam-schema';
 import {
   formateurPublicProfileAbsoluteUrl,
   formateurPublicProfilePath,
@@ -223,6 +229,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  if (slug === LOUIS_NDAM_SLUG) {
+    const canonical = louisNdamCanonicalUrl();
+    return {
+      ...createPageMetadata({
+        title: LOUIS_NDAM_METADATA.title,
+        titleAbsolute: LOUIS_NDAM_METADATA.title,
+        description: LOUIS_NDAM_METADATA.description,
+        descriptionFinal: true,
+        path: LOUIS_NDAM_PATH,
+        appendAuthorSuffix: false,
+        keywords: [
+          'Louis Ndam formateur IA BTP',
+          'Formateur intelligence artificielle BTP',
+          'Formation IA reporting chantier',
+          'CNFPT formation IA',
+          'Grand Paris Express',
+          'Île-de-France',
+          'OFC Création d’Entreprise',
+        ],
+      }),
+      title: { absolute: LOUIS_NDAM_METADATA.title },
+      alternates: { canonical },
+      openGraph: {
+        type: 'profile',
+        locale: 'fr_FR',
+        url: canonical,
+        title: LOUIS_NDAM_METADATA.title,
+        description: LOUIS_NDAM_METADATA.description,
+      },
+    };
+  }
+
   if (slug === THOMAS_GARNIER_SLUG) {
     const portrait =
       formateur.portrait.kind === 'photo' ? formateur.portrait : undefined;
@@ -278,9 +316,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     slug === 'christophe-delgery'
       ? 'Christophe Delgery, formateur IA BTP (OFC) : catalogue niveaux 1 à 3. Zones Paris, Lyon, Nantes, Rennes et Bordeaux. Appels d’offres, conformité, chantier.'
-      : slug === LOUIS_NDAM_SLUG
-        ? LOUIS_NDAM_EN_BREF
-        : clampMetaDescription(
+      : clampMetaDescription(
             `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel — Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.`,
           );
 
@@ -323,6 +359,10 @@ export default async function FormateurProfilPage({ params }: Props) {
 
   if (slug === MANUEL_GOMEZ_SLUG) {
     return <FormateurManuelGomezPage formateur={formateur} />;
+  }
+
+  if (slug === LOUIS_NDAM_SLUG) {
+    return <FormateurLouisNdamPage formateur={formateur} />;
   }
 
   const fullName = `${formateur.prenom} ${formateur.nom}`;
@@ -416,6 +456,7 @@ export default async function FormateurProfilPage({ params }: Props) {
         <FormateurProfileAnimatedFormationsSection
           formateur={formateur}
           heading="Formations animées"
+          intro={undefined}
         />
       ) : null}
 

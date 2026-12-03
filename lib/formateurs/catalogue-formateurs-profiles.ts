@@ -7,6 +7,7 @@ import {
   IA_FORMATION_CODES_NIV_1_2,
   IA_FORMATION_CODES_NIV_1_2_3,
 } from '@/lib/formateurs/ia-formateurs-config';
+import { LOUIS_PARCOURS_COURT } from '@/lib/formateurs/louis-ndam/louis-ndam-content';
 import type { FormateurExperienceStep, FormateurPortrait, FormateurProfile } from '@/lib/formateurs/types';
 import { PHOTOS } from '@/lib/photos';
 
@@ -65,23 +66,51 @@ const LOUIS_NDAM: FormateurProfile = {
   slug: 'louis-ndam',
   prenom: 'Louis',
   nom: 'Ndam',
-  intitule: 'Formateur en intelligence artificielle appliquée au BTP',
-  parcours:
-    'Formateur au CNFPT sur l’intelligence artificielle et les tableaux de bord assistés. Pour OFC, il peut intervenir sur les formations IA du catalogue de niveaux 1 et 2, en présentiel selon les zones et disponibilités annoncées.',
+  intitule: 'Consultant-formateur — pilotage de projets et IA appliquée au BTP',
+  parcours: LOUIS_PARCOURS_COURT,
   specialites: [
-    'IA appliquée au BTP',
-    'Synthèses et reporting',
-    'Tableaux de bord assistés',
+    'Pilotage de projets et reporting',
+    'IA générative et analyse de données',
+    'Maîtrise d’ouvrage et ingénierie',
+    'Management des risques',
     'Formation professionnelle',
   ],
-  domaineIds: ['numerique-ia'],
+  domaineIds: ['numerique-ia', 'commercial', 'travaux'],
   formationCodes: [...IA_FORMATION_CODES_NIV_1_2],
   interventionNiveaux: [1, 2],
   zonesIntervention: ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
   formationsHubLabel: 'Formations IA BTP animées',
+  experiences: [
+    {
+      periode: 'Depuis 08/2021',
+      titre: 'Responsable reporting — Société des Grands Projets',
+      detail:
+        'Grand Paris Express (lignes 15 Est et 15 Ouest) : outils d’analyse, pilotage coûts et délais, coordination d’acteurs multiples.',
+    },
+    {
+      periode: 'Depuis 09/2026',
+      titre: 'Formateur — CNFPT (Île-de-France)',
+      detail:
+        'Formations management de projet et IA pour les agents territoriaux, ateliers sur cas réels et protection des données.',
+    },
+    {
+      periode: '2018 – 2021',
+      titre: 'Enseignant / formateur — GRETA des Yvelines',
+      detail: 'Formation d’adultes et de jeunes publics, adaptation pédagogique et évaluation des acquis.',
+    },
+    {
+      periode: '2013 – 2016',
+      titre: 'Ingénieur projets et risques — EDF (Centre d’ingénierie thermique)',
+      detail:
+        'Analyse de systèmes complexes, évaluation des risques techniques et organisationnels, études d’aide à la décision.',
+    },
+  ] satisfies readonly FormateurExperienceStep[],
+  formationsProfessionnelles: [
+    'Master 2 Management et administration des entreprises — IAE Nice (2017)',
+    'Master 2 Maintenance et maîtrise des risques industriels — Université Paris-Est Créteil (2015)',
+  ],
   modalite:
-    'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités.',
-  profileDraft: true,
+    'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités (base : Yvelines, 78).',
   portrait: {
     kind: 'initials',
     initials: 'LN',

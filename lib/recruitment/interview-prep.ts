@@ -89,7 +89,7 @@ const PREP_BY_EMAIL: Record<string, RecruitmentInterviewPrep> = {
   },
   'louis.ndam@hotmail.fr': {
     cvSummary:
-      'Formateur CNFPT — IA et tableaux de bord assistés. Outils : Claude, Copilot Business, ChatGPT. NDA en cours d’instruction (ne pas présenter comme NDA actif).',
+      'Consultant-formateur — SGP (reporting Grand Paris Express), ex-EDF projets & risques, CNFPT et GRETA. MOA / ingénierie, pas entreprise BTP. IA : synthèses, reporting, ChatGPT et Claude (aligner démos OFC). NDA en cours d’instruction (ne pas présenter comme NDA actif).',
     availabilityHint: '1 à 2 jours, préavis 1 mois minimum. Présentiel IDF.',
     strengths: ['Expérience de formation', 'Plusieurs solutions IA', 'Tableaux de bord'],
     vigilance: ['NDA en instruction', 'Expérience BTP entreprise à confirmer', 'Aligner démos sur ChatGPT/Claude OFC'],

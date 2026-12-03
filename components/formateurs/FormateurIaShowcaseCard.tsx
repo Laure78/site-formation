@@ -168,9 +168,9 @@ export function FormateurIaShowcaseCard({
           </details>
         ) : null}
 
-        {formateur.profileDraft ? (
+        {formateur.portrait.kind === 'initials' ? (
           <p className="mt-3 rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-2 text-xs text-amber-950">
-            Portrait professionnel et éléments de parcours en cours de validation.
+            Portrait professionnel à venir.
           </p>
         ) : null}
 

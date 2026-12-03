@@ -12,6 +12,8 @@ type Props = {
   formateur: FormateurProfile;
   /** Titre H2 — défaut « Formations animées ». */
   heading?: string;
+  /** Paragraphe d’introduction sous le titre. */
+  intro?: string;
   tone?: 'white' | 'muted';
 };
 
@@ -19,6 +21,7 @@ type Props = {
 export function FormateurProfileAnimatedFormationsSection({
   formateur,
   heading = 'Formations animées',
+  intro,
   tone = 'muted',
 }: Props) {
   const grouped = getFormateurFormationsGroupedByNiveau(formateur);
@@ -40,6 +43,9 @@ export function FormateurProfileAnimatedFormationsSection({
         <h2 id={headingId} className={OFC_TYPE_H2}>
           {heading}
         </h2>
+        {intro ? (
+          <p className="mt-4 text-base leading-relaxed text-ofc-ink-muted text-pretty">{intro}</p>
+        ) : null}
         <div className="mt-6 space-y-8">
           {grouped.map((group) => (
             <div key={group.niveau}>
