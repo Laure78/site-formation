@@ -15,6 +15,10 @@ import {
   getFormateurZonesIntervention,
 } from '@/lib/formateurs/ia-formateurs-config';
 import { formationNiveauOfficielLabel } from '@/lib/formation-niveaux-officiels';
+import {
+  FormateurShowcaseCardOverlayLink,
+  formateurShowcaseCardInteractiveClassName,
+} from '@/components/formateurs/FormateurShowcaseCardOverlayLink';
 import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait';
 import { cn } from '@/lib/cn';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -51,7 +55,7 @@ export function FormateurIaShowcaseCard({
   return (
     <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm',
+        'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm cursor-pointer',
         'motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-200',
         'motion-safe:hover:-translate-y-1 motion-safe:hover:border-[#377CF3]/25 motion-safe:hover:shadow-lg',
         className,
@@ -62,6 +66,11 @@ export function FormateurIaShowcaseCard({
       data-formateur-zones={getFormateurZonesIntervention(formateur).join(',')}
       data-formateur-formations={getFormateurAssignedFormationCodes(formateur).join(',')}
     >
+      <FormateurShowcaseCardOverlayLink
+        href={href}
+        fullName={fullName}
+        opensHubAnchor={opensHubAnchor}
+      />
       <div className={FORMATEUR_HUB_CARD_AVATAR_BAND}>
         <FormateurPortraitView
           portrait={
@@ -129,7 +138,9 @@ export function FormateurIaShowcaseCard({
         </CardMetaRow>
 
         {grouped.length > 0 ? (
-          <details className="group/details mt-3 border-t border-slate-200/90 pt-3">
+          <details
+            className={`group/details mt-3 border-t border-slate-200/90 pt-3 ${formateurShowcaseCardInteractiveClassName()}`}
+          >
             <summary
               className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#377CF3] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] [&::-webkit-details-marker]:hidden"
             >
@@ -174,7 +185,7 @@ export function FormateurIaShowcaseCard({
           </p>
         ) : null}
 
-        <div className="mt-auto pt-5">
+        <div className={`mt-auto pt-5 ${formateurShowcaseCardInteractiveClassName()}`}>
           <Link
             href={href}
             {...(opensHubAnchor ? { scroll: false } : {})}
