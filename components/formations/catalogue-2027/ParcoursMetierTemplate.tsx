@@ -35,6 +35,14 @@ import {
   libellePrixModuleInter,
 } from '@/lib/catalogue-2027/parcours-affichage';
 import { PARCOURS_DISPONIBILITE_LIBELLE } from '@/lib/catalogue-2027/parcours-commercial-copy';
+import {
+  ParcoursMaitreOeuvreApresModulesSections,
+  ParcoursMaitreOeuvreEnBref,
+  ParcoursMaitreOeuvreHeroExtras,
+  ParcoursMaitreOeuvreIndicateurs,
+  ParcoursMaitreOeuvreIntroSections,
+} from './ParcoursMaitreOeuvreEnrichissement';
+import { PARCOURS_MOE_HERO_EYEBROW, PARCOURS_MOE_HERO_LEAD } from '@/lib/catalogue-2027/parcours-maitre-oeuvre-landing';
 
 type Props = {
   parcours: ParcoursComputed;
@@ -45,6 +53,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
   const formateurs = getFormateursForMetier(p.metierId);
   const thematiquesChantier = getThematiquesForParcoursMetier(p.metierId);
   const maillageBlocks = buildParcoursPageMaillageBlocks(p);
+  const isMoe = p.id === 'maitre-oeuvre';
 
   const heroTitleId = `parcours-hero-title-${p.id}`;
   return (
@@ -94,17 +103,23 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
         <div className="mx-auto grid max-w-[80rem] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#377CF3]">
-              Parcours métier · {PARCOURS_DISPONIBILITE_LIBELLE}
+              {isMoe ? PARCOURS_MOE_HERO_EYEBROW : `Parcours métier · ${PARCOURS_DISPONIBILITE_LIBELLE}`}
             </p>
             <h1 id={heroTitleId} className="ofc-type-hero mt-4 text-balance text-[#101936]">
               {parcoursMetierPageH1(p.id)}
             </h1>
-            <p className="ofc-type-lead mt-4 text-balance text-[#101936]">{p.benefice}</p>
-            <p className="mt-3 text-base text-slate-600">{content.heroDescription}</p>
-            <p className="mt-3 text-sm text-slate-600">
-              <span className="font-medium text-[#101936]">Public :</span> {p.publicCible}
+            <p className="ofc-type-lead mt-4 text-balance text-[#101936]">
+              {isMoe ? PARCOURS_MOE_HERO_LEAD : p.benefice}
             </p>
-            <ParcoursMetierHeroCtas />
+            {!isMoe ? (
+              <>
+                <p className="mt-3 text-base text-slate-600">{content.heroDescription}</p>
+                <p className="mt-3 text-sm text-slate-600">
+                  <span className="font-medium text-[#101936]">Public :</span> {p.publicCible}
+                </p>
+              </>
+            ) : null}
+            {isMoe ? <ParcoursMaitreOeuvreHeroExtras parcours={p} /> : <ParcoursMetierHeroCtas />}
           </div>
 
           <div className="relative min-h-0 w-full">
@@ -130,41 +145,46 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
       </section>
 
       <div className="mx-auto max-w-[80rem] space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8">
+        {isMoe ? <ParcoursMaitreOeuvreEnBref parcours={p} /> : null}
+
         {/* 03 Informations clés */}
         <section aria-labelledby={`parcours-indicateurs-${p.id}`} className="-mt-4 scroll-mt-24 pt-2 sm:pt-4">
           <h2 id={`parcours-indicateurs-${p.id}`} className="sr-only">
             Informations clés du parcours
           </h2>
-          <ParcoursIndicateursCles parcours={p} />
+          {isMoe ? <ParcoursMaitreOeuvreIndicateurs parcours={p} /> : <ParcoursIndicateursCles parcours={p} />}
         </section>
 
-        {/* 04 Ce que vous apprendrez */}
-        <section aria-labelledby={`parcours-apprendre-${p.id}`}>
-          <h2 id={`parcours-apprendre-${p.id}`} className="ofc-type-h2 text-center text-[#101936] md:text-left">
-            Ce que vous apprendrez
-          </h2>
-          <ParcoursSectionGeoLead>{getParcoursGeoIntro(p.id, 'apprendre')}</ParcoursSectionGeoLead>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {content.apprentissageCards.map((card) => (
-              <div
-                key={card.titre}
-                className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-sm ring-1 ring-slate-50 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <span className="inline-flex rounded-xl bg-[#EFF6FF] p-2.5">
-                  <card.icon className="h-6 w-6 text-[#377CF3]" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-semibold text-[#101936]">{card.titre}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.texte}</p>
-              </div>
-            ))}
-          </div>
-          <h3 className="ofc-type-h3 mt-10 text-[#101936]">Compétences visées</h3>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">
-            {p.competencesVisees.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </section>
+        {isMoe ? (
+          <ParcoursMaitreOeuvreIntroSections />
+        ) : (
+          <section aria-labelledby={`parcours-apprendre-${p.id}`}>
+            <h2 id={`parcours-apprendre-${p.id}`} className="ofc-type-h2 text-center text-[#101936] md:text-left">
+              Ce que vous apprendrez
+            </h2>
+            <ParcoursSectionGeoLead>{getParcoursGeoIntro(p.id, 'apprendre')}</ParcoursSectionGeoLead>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {content.apprentissageCards.map((card) => (
+                <div
+                  key={card.titre}
+                  className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-sm ring-1 ring-slate-50 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <span className="inline-flex rounded-xl bg-[#EFF6FF] p-2.5">
+                    <card.icon className="h-6 w-6 text-[#377CF3]" aria-hidden />
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-[#101936]">{card.titre}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.texte}</p>
+                </div>
+              ))}
+            </div>
+            <h3 className="ofc-type-h3 mt-10 text-[#101936]">Compétences visées</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">
+              {p.competencesVisees.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* 05 Parcours complet ou modules à la carte */}
         <section
@@ -196,7 +216,9 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
           aria-labelledby={`parcours-programme-${p.id}`}
         >
           <h2 id={`parcours-programme-${p.id}`} className="ofc-type-h2 text-[#101936]">
-            Programme du parcours — {p.moduleCount} modules
+            {isMoe
+              ? 'Trois formations pour maîtriser, automatiser et développer'
+              : `Programme du parcours — ${p.moduleCount} modules`}
           </h2>
           <ParcoursSectionGeoLead>{getParcoursGeoIntro(p.id, 'programme', p)}</ParcoursSectionGeoLead>
           <div className="mt-6">
@@ -265,6 +287,8 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
             : null}
         </section>
 
+        {isMoe ? <ParcoursMaitreOeuvreApresModulesSections parcours={p} /> : null}
+
         {/* 07 Méthodes pédagogiques et livrables */}
         <section aria-labelledby={`parcours-pedagogie-${p.id}`} className="relative overflow-hidden rounded-2xl">
           <div className="absolute inset-0" aria-hidden>
@@ -301,7 +325,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
         {/* 08 Prérequis et modalités */}
         <section aria-labelledby={`parcours-prerequis-${p.id}`}>
           <h2 id={`parcours-prerequis-${p.id}`} className="ofc-type-h2 text-[#101936]">
-            Prérequis et modalités
+            {isMoe ? 'Prérequis, méthodes pédagogiques et évaluation' : 'Prérequis et modalités'}
           </h2>
           <ParcoursSectionGeoLead>{getParcoursGeoIntro(p.id, 'prerequis')}</ParcoursSectionGeoLead>
           <p className="mt-3 text-slate-600">{p.prerequis}</p>
@@ -382,7 +406,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
         {/* 10 Financement et adaptation */}
         <section aria-labelledby={`parcours-financement-${p.id}`}>
           <h2 id={`parcours-financement-${p.id}`} className="ofc-type-h2 text-[#101936]">
-            Financement et adaptation
+            {isMoe ? 'Durée, tarifs et financement' : 'Financement et adaptation'}
           </h2>
           <ParcoursSectionGeoLead>{getParcoursGeoIntro(p.id, 'financement')}</ParcoursSectionGeoLead>
           <p className="mt-3 text-slate-600">
@@ -406,7 +430,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
           className="rounded-2xl border border-slate-200 bg-[#F8FAFC] px-6 py-10 text-center md:px-10"
         >
           <h2 id={`parcours-devis-${p.id}`} className="ofc-type-h2 text-balance text-[#101936]">
-            Programme ou devis
+            {isMoe ? 'Construisez votre parcours de formation IA' : 'Programme ou devis'}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 md:text-base">
             Recevez le programme détaillé ou demandez un devis : la sélection de modules sur cette page est reprise dans

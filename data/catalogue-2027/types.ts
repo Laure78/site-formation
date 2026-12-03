@@ -50,7 +50,8 @@ export type ModuleCode =
   | 'NUM-07'
   | 'NUM-08'
   | 'NUM-09'
-  | 'NUM-10';
+  | 'NUM-10'
+  | 'NUM-11';
 
 export type MetierId =
   | 'dirigeant'

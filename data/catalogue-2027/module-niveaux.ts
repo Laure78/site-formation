@@ -38,7 +38,7 @@ export function moduleIdFromCode(code: ModuleCode): string {
 
 /**
  * Niveau pédagogique par code — une définition par module.
- * NUM-01 : initiation · NUM-04 : application métier (seul niveau 3 du référentiel actuel).
+ * NUM-01 : initiation · NUM-04 et NUM-11 : niveau 3 (14 h).
  */
 export const NIVEAU_PAR_MODULE: Record<ModuleCode, ModuleNiveau> = {
   'DIR-01': 2,
@@ -78,6 +78,7 @@ export const NIVEAU_PAR_MODULE: Record<ModuleCode, ModuleNiveau> = {
   'NUM-08': 2,
   'NUM-09': 2,
   'NUM-10': 2,
+  'NUM-11': 3,
 };
 
 /** Cas où l’ancienne durée était 14 h mais le niveau reste 2 (4 h) — arbitrage documenté. */

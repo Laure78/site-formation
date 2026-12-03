@@ -330,23 +330,22 @@ export const PARCOURS_METIER_TEMPLATE_BY_ID: Record<ParcoursId, ParcoursMetierTe
       src: '/images/conducteur-de-travaux-photo-hero.webp',
       alt: 'Maître d’œuvre sur opération de construction, casqué, consultant des plans sur tablette',
     },
-    heroDescription:
-      'Un parcours en quatre modules — initiation, MOE/MOEX, Claude et assistants — pour professionnels de la maîtrise d’œuvre en Île-de-France.',
+    heroDescription: '',
     apprentissageCards: [
       {
         icon: FileText,
-        titre: 'Sécuriser le dossier MOE',
-        texte: 'Analyser pièces, CR et réserves avec l’IA — validation humaine systématique.',
+        titre: 'Maîtriser les usages IA MOE',
+        texte: 'DCE, CCTP, offres, CR, visas, réserves et DOE — validation humaine systématique.',
       },
       {
         icon: Layers,
-        titre: 'Industrialiser avec Claude',
-        texte: 'Projects, skills et trames réutilisables sur vos documents MOE.',
+        titre: 'Automatiser un processus',
+        texte: 'Prototype d’agent IA sur suivi documentaire, relances ou extraction d’actions.',
       },
       {
         icon: Sparkles,
-        titre: 'Déployer des assistants',
-        texte: 'Concevoir un assistant métier cadré (sources, garde-fous, contrôles).',
+        titre: 'Centraliser dans une application',
+        texte: 'Prototype métier testable — sans promesse de logiciel en production immédiate.',
       },
     ],
     pedagogyCards: [

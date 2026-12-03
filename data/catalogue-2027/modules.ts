@@ -1,5 +1,5 @@
 /**
- * 37 modules uniques — catalogue 2027.
+ * 38 modules uniques — catalogue 2027.
  * Document joint non accessible : contenus synthétisés depuis le brief mission.
  * Compléments pédagogiques marqués via `complementsAValider`.
  */
@@ -860,7 +860,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     titre: 'Créer des applications métier BTP avec l’IA',
     domaineId: 'numerique-ia',
     sousDomaine: 'Applications métier',
-    metiers: ['referent-ia', 'dirigeant', 'assistant-gestion', 'conducteur-travaux'],
+    metiers: ['referent-ia', 'dirigeant', 'assistant-gestion', 'conducteur-travaux', 'maitre-oeuvre'],
     objectifPrincipal:
       'Réaliser un prototype testé sur un périmètre défini — sans garantir un logiciel prêt pour la production.',
     publicCible: 'Dirigeants, référents IA et profils métier porteurs d’un projet d’outil interne.',
@@ -977,7 +977,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     titre: 'IA et maîtrise d’œuvre',
     domaineId: 'numerique-ia',
     sousDomaine: 'Maîtrise d’œuvre',
-    metiers: ['conducteur-travaux', 'referent-ia', 'charge-affaires'],
+    metiers: ['conducteur-travaux', 'referent-ia', 'charge-affaires', 'maitre-oeuvre'],
     objectifPrincipal:
       'Utiliser l’IA côté MOE/MOEX : analyse dossier, CR, ordres de service et suivi des réserves.',
     publicCible: 'Maîtres d’œuvre d’exécution, conducteurs, OPC et assistants travaux.',
@@ -1059,6 +1059,31 @@ const MODULES_RAW: readonly ModuleRaw[] = [
       'PDF programme : aligner sur session harmonisée 4 h (niveau 2).',
     ],
   },
+  {
+    code: 'NUM-11',
+    titre: 'Construire ses agents IA pour le BTP',
+    domaineId: 'numerique-ia',
+    sousDomaine: 'Agents IA',
+    metiers: ['maitre-oeuvre', 'referent-ia', 'conducteur-travaux', 'charge-affaires', 'dirigeant'],
+    objectifPrincipal:
+      'Concevoir et tester un prototype d’agent IA sur un processus métier — relances, extraction d’actions ou suivi documentaire, avec validations humaines.',
+    publicCible:
+      'Maîtres d’œuvre, conducteurs de travaux, chargés d’affaires et profils métier porteurs d’un processus à automatiser.',
+    prerequis: 'Maîtrise des usages IA documentaires (niveau 2) ou positionnement équivalent ; module IA maîtrise d’œuvre conseillé pour les MOEX.',
+    programme: [
+      'Jour 1 — Identifier un processus, définir déclencheurs, sources et limites',
+      'Jour 2 — Construire le prototype, tester scénarios et paramétrer la supervision',
+      'Suivre erreurs et coûts — sans promesse de mise en production complète en session',
+    ],
+    exercices: ['Prototype d’agent sur processus MOE ou chantier choisi'],
+    livrables: ['Prototype testé, fiche de mission, grille de tests et plan de supervision'],
+    evaluation: EVAL_STANDARD,
+    ...DISPO_MAINTENANT_VALIDE,
+    href: LINKS.formationAgentsIaAutonomesBtp,
+    pdfProgramme: LINKS.pdfProgrammeAgentsIaBtpNiv13,
+    legacyCode: 'NIV-13',
+    motsCles: ['agents IA', 'automatisation', 'Make', 'BTP', 'MOE', 'processus'],
+  },
 ] as const;
 
 export const MODULES_CATALOGUE_2027: readonly CatalogueModule[] = MODULES_RAW.map(enrichCatalogueModule);
@@ -1090,20 +1115,21 @@ export function assertCatalogueModulesIntegrity(): {
   const errors: string[] = [];
   const codes = MODULES_CATALOGUE_2027.map((m) => m.code);
   if (new Set(codes).size !== codes.length) errors.push('Codes modules en double');
-  if (MODULES_CATALOGUE_2027.length !== 37) {
-    errors.push(`Attendu 37 modules, trouvé ${MODULES_CATALOGUE_2027.length}`);
+  if (MODULES_CATALOGUE_2027.length !== 38) {
+    errors.push(`Attendu 38 modules, trouvé ${MODULES_CATALOGUE_2027.length}`);
   }
   const disponibles = MODULES_CATALOGUE_2027.filter((m) => m.disponibilite === 'disponible');
   const ouverture = MODULES_CATALOGUE_2027.filter((m) => m.disponibilite === 'ouverture-2027');
-  if (disponibles.length !== 8) errors.push(`Attendu 8 disponibles, trouvé ${disponibles.length}`);
+  if (disponibles.length !== 9) errors.push(`Attendu 9 disponibles, trouvé ${disponibles.length}`);
   if (ouverture.length !== 29) errors.push(`Attendu 29 en 2027, trouvé ${ouverture.length}`);
   const niveau1 = MODULES_CATALOGUE_2027.filter((m) => m.niveau === 1);
   if (niveau1.length !== 1 || niveau1[0]?.code !== 'NUM-01') {
     errors.push('Seul NUM-01 doit être en niveau 1');
   }
   const niveau3 = MODULES_CATALOGUE_2027.filter((m) => m.niveau === 3);
-  if (niveau3.length !== 1 || niveau3[0]?.code !== 'NUM-04') {
-    errors.push('Seul NUM-04 doit être en niveau 3');
+  const niveau3Codes = niveau3.map((m) => m.code).sort().join(',');
+  if (niveau3.length !== 2 || niveau3Codes !== 'NUM-04,NUM-11') {
+    errors.push('Seuls NUM-04 et NUM-11 doivent être en niveau 3');
   }
   for (const mod of MODULES_CATALOGUE_2027) {
     const err = assertNiveauCoherent(mod.code, mod.niveau, mod.dureeHeures);

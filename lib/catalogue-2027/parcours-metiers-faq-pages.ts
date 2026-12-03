@@ -15,6 +15,7 @@ import {
 } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { PARCOURS_MODULARITE_DETAIL } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { TARIF_INTRA_LIBELLE } from '@/data/catalogue-2027/tarifs';
+import { PARCOURS_MOE_FAQ_EXTRA } from '@/lib/catalogue-2027/parcours-maitre-oeuvre-landing';
 
 type FaqItem = { q: string; a: string };
 
@@ -85,11 +86,11 @@ const METIER_FAQ: Record<ParcoursId, readonly FaqItem[]> = {
   'maitre-oeuvre': [
     {
       q: 'Ce parcours couvre-t-il la MOE et le MOEX ?',
-      a: 'Oui : initiation IA, module maîtrise d’œuvre (CR, réserves, pièces), Claude puis assistants personnalisés. Vous validez chaque livrable contractuel.',
+      a: 'Oui : usages documentaires MOE/MOEX, construction d’un agent IA et prototype d’application métier. Chaque acte engageant reste validé par le professionnel.',
     },
     {
-      q: 'Peut-on suivre uniquement le module maîtrise d’œuvre ?',
-      a: 'Oui en module à la carte sur la fiche formation IA maîtrise d’œuvre, après NUM-01 ou positionnement équivalent.',
+      q: 'Peut-on suivre uniquement la formation IA maîtrise d’œuvre ?',
+      a: 'Oui, à la carte sur la fiche dédiée, après positionnement sur vos pratiques IA et votre exposition aux dossiers MOE/MOEX.',
     },
   ],
   'amo-btp': [
@@ -123,5 +124,9 @@ export function getParcoursMetierFaqForPage(
       a: `Parcours complet sur cette fiche : ${libellePrixParcoursCompletInter(computed)}. ${item.a}`,
     };
   });
-  return [...core, ...METIER_FAQ[id]];
+  const metier = METIER_FAQ[id];
+  if (id === 'maitre-oeuvre') {
+    return [...core, ...metier, ...PARCOURS_MOE_FAQ_EXTRA];
+  }
+  return [...core, ...metier];
 }

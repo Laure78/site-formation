@@ -131,7 +131,7 @@ export function assertCatalogueParcoursIntegrity(): {
     'conducteur-de-travaux': { h: 42, prix: 1860, modules: 6 },
     'assistant-de-gestion-btp': { h: 39, prix: 1700, modules: 6 },
     'referent-ia-btp': { h: 35, prix: 1550, modules: 4 },
-    'maitre-oeuvre': { h: 25, prix: 1080, modules: 4 },
+    'maitre-oeuvre': { h: 35, prix: 1550, modules: 3 },
     'amo-btp': { h: 18, prix: 770, modules: 3 },
   };
   for (const p of getAllParcoursComputed()) {

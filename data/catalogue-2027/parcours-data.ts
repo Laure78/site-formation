@@ -293,25 +293,20 @@ export const PARCOURS_CATALOGUE_2027: readonly CatalogueParcours[] = [
     metierId: 'maitre-oeuvre',
     titre: 'Maître d’œuvre · MOEX',
     benefice:
-      'Parcourir de l’initiation IA à la maîtrise d’œuvre documentaire, Claude et assistants métier — présentiel Île-de-France.',
+      'Maîtrisez l’intelligence artificielle dans vos missions MOE et MOEX, automatisez vos processus avec des agents IA et développez vos propres applications métier sans coder manuellement.',
     objectif:
-      'Structurer les usages IA pour la MOE/MOEX : dossiers, comptes rendus, Claude et assistants personnalisés, avec validation humaine.',
+      'Progresser sur trois formations complémentaires : usages documentaires MOE/MOEX, construction d’agents IA et prototype d’application métier — toujours avec validation humaine.',
     publicCible:
-      'Maîtres d’œuvre d’exécution, MOEX, OPC et profils MOE en évolution.',
-    prerequis: 'Intervention sur dossiers chantier ou MOE ; NUM-01 recommandé en entrée.',
+      'Maîtres d’œuvre de conception et d’exécution, MOEX, architectes, économistes de la construction, bureaux d’études, responsables OPC et chefs de projet construction.',
+    prerequis:
+      'Utilisation courante des outils numériques ; connaissances de base de ChatGPT, Claude ou équivalent ; exposition aux dossiers et processus MOE/MOEX. Positionnement amont avant les modules de niveau 3.',
     competencesVisees: [
-      'Bases IA pour documents professionnels BTP',
-      'Analyser dossiers et rédiger pièces MOE assistées',
-      'Maîtriser Claude pour les usages documentaires MOE',
-      'Concevoir des assistants IA personnalisés pour la mission',
+      'Analyser dossiers de consultation, structurer CCTP et DPGF, comparer les offres',
+      'Rédiger comptes rendus, ordres de service, suivre visas, réserves et DOE',
+      'Concevoir et tester un prototype d’agent IA sur un processus MOE',
+      'Développer une première version testable d’application métier sans coder manuellement',
     ],
     etapes: [
-      {
-        moduleCode: 'NUM-01',
-        competence: 'Les bases de l’IA pour le BTP',
-        exercice: 'Cas documents MOE/chantier anonymisés',
-        livrable: 'Méthode de formulation et contrôle des contenus IA',
-      },
       {
         moduleCode: 'NUM-08',
         competence: 'IA et maîtrise d’œuvre',
@@ -319,16 +314,16 @@ export const PARCOURS_CATALOGUE_2027: readonly CatalogueParcours[] = [
         livrable: 'Trames IA pour la maîtrise d’œuvre',
       },
       {
-        moduleCode: 'NUM-03',
-        competence: 'Maîtriser Claude AI pour le BTP',
-        exercice: 'Project/skill sur pièces MOE',
-        livrable: 'Bibliothèque de trames Claude',
+        moduleCode: 'NUM-11',
+        competence: 'Construire ses agents IA pour le BTP',
+        exercice: 'Agent de suivi documentaire ou de relances sur cas MOE',
+        livrable: 'Prototype d’agent IA testé, fiche de mission et grille de tests',
       },
       {
-        moduleCode: 'NUM-09',
-        competence: 'Assistants IA personnalisés',
-        exercice: 'Conception d’un assistant métier cadré',
-        livrable: 'Fiche d’assistant + protocole de validation',
+        moduleCode: 'NUM-04',
+        competence: 'Créer des applications métier BTP avec l’IA',
+        exercice: 'Prototype de suivi des réserves ou visas',
+        livrable: 'Première version testable d’une application métier',
       },
     ],
   },

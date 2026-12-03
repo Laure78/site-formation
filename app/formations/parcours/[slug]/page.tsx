@@ -19,6 +19,7 @@ import { redirect } from 'next/navigation';
 import {
   parcoursMetierPageDescription,
   parcoursMetierPageTitle,
+  PARCOURS_MOE_OPEN_GRAPH,
 } from '@/lib/catalogue-2027/parcours-seo-metadata';
 import {
   buildParcoursMetierCourseJsonLd,
@@ -47,6 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = parcoursMetierPageDescription(computed);
   const path = parcoursHref(parcours.id);
 
+  const isMoe = parcours.id === 'maitre-oeuvre';
+
   return {
     ...createPageMetadata({
       title,
@@ -56,6 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       path,
       appendAuthorSuffix: false,
       robots: { index: true, follow: true },
+      ...(isMoe
+        ? {
+            openGraphTitle: PARCOURS_MOE_OPEN_GRAPH.title,
+            openGraphDescription: PARCOURS_MOE_OPEN_GRAPH.description,
+          }
+        : {}),
     }),
     alternates: {
       canonical: `${SITE_CONFIG.url.replace(/\/$/, '')}${path}`,

@@ -108,7 +108,6 @@ export const MAPPING_LEGACY_VERS_2027: readonly LegacyOfferMapping[] = [
     legacySlug: 'assistants-ia-personnalises-btp',
     legacyTitre: 'Créer ses assistants IA pour son entreprise du bâtiment',
     nouveauCode: 'NUM-09',
-    nouveauParcours: 'maitre-oeuvre',
     urlRetenue: '/formations/assistants-ia-personnalises-btp',
     action: 'renommer-et-mettre-a-jour',
     notes: 'NUM-09 · niveau 2 — 7 h / 310 € HT (grille parcours). PDF à valider pédagogiquement.',
@@ -122,5 +121,15 @@ export const MAPPING_LEGACY_VERS_2027: readonly LegacyOfferMapping[] = [
     urlRetenue: '/formations/ia-assistance-maitrise-ouvrage',
     action: 'renommer-et-mettre-a-jour',
     notes: 'NUM-10 · niveau 2 — 7 h / 310 € HT. Parcours AMO : NUM-01 + NUM-10 + NUM-02.',
+  },
+  {
+    legacyCode: 'NIV-13',
+    legacySlug: 'agents-ia-autonomes-btp',
+    legacyTitre: 'Construire ses agents IA pour le BTP',
+    nouveauCode: 'NUM-11',
+    nouveauParcours: 'maitre-oeuvre',
+    urlRetenue: '/formations/agents-ia-autonomes-btp',
+    action: 'renommer-et-mettre-a-jour',
+    notes: 'NUM-11 · niveau 3 — 14 h / 620 € HT. Parcours MOE : NUM-08 + NUM-11 + NUM-04.',
   },
 ] as const;

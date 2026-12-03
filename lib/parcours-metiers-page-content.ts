@@ -186,7 +186,7 @@ export const PARCOURS_METIERS_CARD_SUBTITLE: Record<ParcoursId, string> = {
   'conducteur-de-travaux': 'Planning, suivi de chantier et réception.',
   'assistant-de-gestion-btp': 'Administratif, relances et suivi.',
   'referent-ia-btp': 'Déploiement, automatisation et accompagnement.',
-  'maitre-oeuvre': 'Dossiers MOE, Claude et assistants métier.',
+  'maitre-oeuvre': 'MOE documentaire, agents IA et applications métier.',
   'amo-btp': 'AMO, synthèses documentaires et appels d’offres.',
 };
 

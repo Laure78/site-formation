@@ -26,7 +26,7 @@ const APPRENDRE: Record<ParcoursId, string> = {
   'referent-ia-btp':
     'Référents IA, dirigeants et profils métier chargés du déploiement : vous structurez les usages, travaillez avec Claude et ChatGPT, et pouvez aller jusqu’à un prototype d’application métier. Le parcours inclut gouvernance et plan de déploiement sur 90 jours.',
   'maitre-oeuvre':
-    'Maîtres d’œuvre, MOEX et OPC : vous enchaînez initiation IA, usages MOE documentaires, Claude et assistants personnalisés. Les exercices portent sur des dossiers anonymisés — validation humaine sur chaque acte.',
+    'Maîtres d’œuvre, MOEX et OPC : vous enchaînez usages IA documentaires, prototype d’agent et application métier pour structurer vos missions. Les exercices portent sur des dossiers anonymisés — validation humaine sur chaque acte.',
   'amo-btp':
     'AMO, MOA et chargés de mission : initiation IA, module assistance à maîtrise d’ouvrage puis analyse d’appels d’offres. L’IA accélère synthèses et structuration ; vous gardez le contrôle des engagements MOA.',
 };
@@ -43,7 +43,7 @@ const PREREQUIS: Record<ParcoursId, string> = {
   'referent-ia-btp':
     'Public : référents IA, dirigeants, profils en charge du déploiement. Prérequis catalogue : NUM-01 ou niveau équivalent pour aborder Claude et les usages avancés.',
   'maitre-oeuvre':
-    'Public : MOE, MOEX, OPC. Prérequis : expérience dossier chantier ; NUM-01 en entrée. Quatre modules (4 h + 7 h + 7 h + 7 h) — parcours complet 1 080 € HT / participant (inter).',
+    'Public : MOE, MOEX, architectes, BET, OPC. Prérequis : outils numériques, bases ChatGPT/Claude, connaissance des processus MOE. Trois formations (7 h + 14 h + 14 h) — parcours complet 1 550 € HT / participant (inter).',
   'amo-btp':
     'Public : AMO, MOA, pilotage opération. Prérequis : exposition aux dossiers MOA. Trois modules (4 h + 7 h + 7 h) — parcours complet 770 € HT / participant (inter).',
 };
@@ -60,7 +60,7 @@ const FINANCEMENT: Record<ParcoursId, string> = {
   'referent-ia-btp':
     'Le module NUM-04 (14 h) suit les règles tarifaires du niveau 3 du catalogue. Déploiement IA et gouvernance peuvent être regroupés en intra sur devis.',
   'maitre-oeuvre':
-    'Modules MOE (NUM-08), Claude (NUM-03) et assistants (NUM-09) sont éligibles selon critères OPCO ; intra sur devis en Île-de-France.',
+    'Modules MOE (NUM-08), agents (NUM-11) et applications métier (NUM-04) : prise en charge Constructys ou Atlas selon éligibilité ; intra sur devis en Île-de-France.',
   'amo-btp':
     'Modules AMO (NUM-10) et appels d’offres (NUM-02) à la carte ou parcours complet ; prise en charge Constructys possible selon éligibilité, sans garantie.',
 };

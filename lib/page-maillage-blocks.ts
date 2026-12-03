@@ -406,24 +406,24 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
       description: 'Fiche catalogue MOE/MOEX — CCTP, DCE, CR, réserves, Qualiopi.',
     },
     {
+      href: LINKS.formationAgentsIaAutonomesBtp,
+      title: 'Construire ses agents IA pour le BTP',
+      description: 'Module approfondi du parcours — prototype testé en atelier.',
+    },
+    {
+      href: LINKS.formationDeveloppementWebIaSansCoder,
+      title: 'Applications métier BTP avec l’IA',
+      description: 'Prototype sans coder manuellement — complément du parcours MOE.',
+    },
+    {
       href: LINKS.iaRedactionCctp,
       title: 'Rédiger un CCTP avec l’IA',
       description: 'Méthode MOE en 5 étapes — prompts et validation humaine.',
     },
     {
-      href: LINKS.iaAnalyseOffresMoe,
-      title: 'Comparatif des offres et RAO',
-      description: 'DPGF, mémoires et rapport d’analyse — validation MOE.',
-    },
-    {
-      href: LINKS.iaDpgfQuantitatifs,
-      title: 'DPGF et quantitatifs',
-      description: 'Métré, bordereaux et contrôle CCTP — validation métier.',
-    },
-    {
-      href: LINKS.formationMaitriserClaudeAiBtp,
-      title: 'Maîtriser Claude pour le BTP',
-      description: 'Enchaînement naturel après le module MOE du parcours.',
+      href: LINKS.guideMaitriseOeuvreIa,
+      title: 'Guide maîtrise d’œuvre × IA',
+      description: 'Usages MOE/MOEX — sans concurrencer la fiche formation.',
     },
   ],
   'amo-btp': [
