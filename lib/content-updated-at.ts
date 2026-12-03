@@ -38,7 +38,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
 } as const satisfies Record<string, ContentUpdatedDate>;
 
 /** Fiches `/formateurs/[slug]` — alignées sur la source profils. */
-export const FORMATEUR_PROFILE_CONTENT_UPDATED_AT: ContentUpdatedDate = '2026-11-25';
+export const FORMATEUR_PROFILE_CONTENT_UPDATED_AT: ContentUpdatedDate = '2026-12-03';
 
 export type PillarPagePath = keyof typeof PILLAR_PAGE_CONTENT_UPDATED_AT;
 

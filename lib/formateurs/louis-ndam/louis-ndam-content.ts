@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/louis-ndam` (source : CV et lettre de candidature OFC).
+ * Contenu éditorial — fiche `/formateurs/louis-ndam` (source : CV Louis Ndam, déc. 2026).
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
@@ -14,20 +14,23 @@ export const LOUIS_NDAM_PATH = `/formateurs/${LOUIS_NDAM_SLUG}` as const;
 export const LOUIS_NDAM_FORMATIONS_SECTION_ID = 'louis-formations' as const;
 
 export const LOUIS_NDAM_METADATA = {
-  title: 'Louis Ndam | Formateur IA BTP – consultant pilotage de projets',
+  title: 'Louis Ndam | Formateur IA BTP – management de projet',
   description:
-    'Louis Ndam, formateur IA BTP pour OFC : reporting grands projets, MOA, CNFPT. Niveaux 1 et 2 du catalogue. Présentiel Île-de-France, Lyon, Nantes, Rennes, Bordeaux.',
+    'Louis Ndam, formateur IA et management de projet (CNFPT). Pilotage grands projets, Grand Paris Express. Formations IA BTP niveaux 1 et 2 — présentiel Île-de-France, Lyon, Nantes, Rennes, Bordeaux.',
 } as const;
 
-export const LOUIS_NDAM_EN_BREF =
-  'Louis Ndam est consultant-formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Issu de la maîtrise d’ouvrage et de l’ingénierie (SGP, EDF), formateur au CNFPT sur le management de projet et l’IA, il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue en présentiel selon les zones et disponibilités.';
+/** Biographie officielle — bloc « Qui est » et source hub. */
+export const LOUIS_BIOGRAPHIE =
+  'Formateur en intelligence artificielle et en management de projet auprès des entreprises et des collectivités. Il accompagne les équipes dans la prise en main de l’IA générative, par des ateliers pratiques construits sur leurs cas réels : gagner du temps, fiabiliser leurs productions et protéger leurs données. Formateur du CNFPT, il met au service des organisations plus de 10 ans d’expérience du pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP), de la maîtrise des risques et du reporting de performance. Ses interventions s’adaptent à chaque secteur et à chaque niveau de maturité.';
+
+export const LOUIS_NDAM_EN_BREF = `Louis Ndam est formateur en intelligence artificielle et en management de projet pour l’organisme de formation Laure Olivié, certifié Qualiopi. Formateur du CNFPT, il transpose plus de dix ans de pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP) en ateliers IA sur cas réels. Il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue en présentiel selon les zones et disponibilités.`;
 
 /** Synthèse carte hub /formateurs — ne pas dépasser ~4 lignes. */
 export const LOUIS_PARCOURS_COURT =
-  'Consultant-formateur avec plus de dix ans d’expérience en pilotage de projets complexes (infrastructures de transport, énergie, industrie). Responsable reporting sur le Grand Paris Express, il suit chaque mois la performance des entreprises de travaux. Formateur au CNFPT et ancien formateur au GRETA des Yvelines, il peut animer pour OFC les formations IA de niveaux 1 et 2 sur des cas proches du BTP : synthèses, tableaux de bord, devis, CCTP et comptes rendus avec ChatGPT et Claude — relecture humaine systématique.';
+  'Formateur en IA et management de projet (CNFPT) : ateliers sur cas réels, fiabilisation des productions et protection des données. Plus de dix ans en pilotage de projets complexes — Grand Paris Express, énergie, industrie, BTP. Pour Laure Olivié, il anime les formations IA BTP de niveaux 1 et 2 en présentiel.';
 
 export const LOUIS_HERO_LEAD =
-  'De la maîtrise d’ouvrage à l’IA sur le terrain : des ateliers pensés pour les documents, les tableaux de bord et les usages réels du BTP.';
+  'IA générative et management de projet : des ateliers sur vos cas réels, pour gagner du temps sans compromettre la fiabilité ni les données.';
 
 export const LOUIS_FORMATIONS_INTRO =
   'Louis Ndam peut intervenir sur les sept formations IA BTP de niveaux 1 et 2 du catalogue publié : initiation, appels d’offres, conduite de travaux, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage et assistants IA. Les ateliers s’appuient sur des documents métier et la méthode CRAFT, avec vérification des productions avant tout usage.';
@@ -101,11 +104,11 @@ export function getLouisNdamFaqItems(): readonly FAQItem[] {
   return [
     {
       q: 'Quel est le parcours de Louis Ndam ?',
-      a: 'Depuis 2021, il est responsable reporting sur le Grand Paris Express (Société des Grands Projets). Il a été ingénieur projets et risques chez EDF, formateur au GRETA des Yvelines et anime aujourd’hui des formations management de projet et IA au CNFPT.',
+      a: 'Formateur en intelligence artificielle et en management de projet auprès des entreprises et des collectivités, il est formateur du CNFPT et cumule plus de dix ans de pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP), avec une expertise en maîtrise des risques et en reporting de performance.',
     },
     {
       q: 'Quelles formations IA BTP peut-il animer ?',
-      a: 'Les sept programmes de niveaux 1 et 2 du catalogue OFC (initiation, appels d’offres, conduite de travaux, Claude, MOE, AMO, assistants IA). Les formations de niveau 3 ne font pas partie de son périmètre annoncé.',
+      a: 'Les sept programmes de niveaux 1 et 2 du catalogue IA BTP publié (initiation, appels d’offres, conduite de travaux, Claude, MOE, AMO, assistants IA). Les formations de niveau 3 ne font pas partie de son périmètre annoncé.',
     },
     {
       q: 'Vient-il du BTP ?',
@@ -134,19 +137,19 @@ export const LOUIS_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   enBrefHero: LOUIS_NDAM_EN_BREF,
   quiEstHeadingId: 'louis-qui-est',
   quiEstTitle: 'Qui est Louis Ndam ?',
-  quiEstBody: LOUIS_PARCOURS_COURT,
-  badge: 'Formateur IA — bâtiment et travaux publics',
-  h1: 'Louis Ndam — Consultant-formateur IA pour le BTP',
+  quiEstBody: LOUIS_BIOGRAPHIE,
+  badge: 'Formateur IA et management de projet',
+  h1: 'Louis Ndam — Formateur IA et management de projet',
   tagline: LOUIS_HERO_LEAD,
   introParagraphs: [
-    'Louis Ndam accompagne les professionnels du BTP sur les usages concrets de ChatGPT et Claude : synthèses, tableaux de bord, devis, CCTP et comptes rendus.',
-    'Il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue publié, en présentiel selon les zones et disponibilités.',
+    'Louis Ndam forme les équipes des entreprises et des collectivités à l’IA générative et au management de projet, avec des ateliers construits sur leurs cas réels.',
+    'Pour l’organisme de formation Laure Olivié, il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue publié, en présentiel selon les zones et disponibilités.',
   ],
   visioSrc: 'formateur-louis-ndam-hero',
   reassuranceItems: [
-    'Reporting — Grand Paris Express (Société des Grands Projets)',
-    'Formateur CNFPT — management de projet et IA',
-    'Niveaux 1 et 2 — sept formations catalogue',
+    'Formateur CNFPT — IA générative et management de projet',
+    'Plus de 10 ans — pilotage de projets complexes (GPE, énergie, BTP)',
+    'Niveaux 1 et 2 — sept formations catalogue IA BTP',
     'Présentiel — Île-de-France, Lyon, Nantes, Rennes, Bordeaux',
   ],
   expertiseHeadingId: 'louis-expertise-heading',

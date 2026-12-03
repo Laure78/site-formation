@@ -369,6 +369,13 @@ export const PHOTOS = {
     height: 1024,
     objectPosition: '50% 18%',
   },
+  formateurLouisNdam: {
+    src: '/images/formateurs/louis-ndam.jpg',
+    alt: 'Louis Ndam, formateur IA et management de projet BTP',
+    width: 319,
+    height: 319,
+    objectPosition: '50% 20%',
+  },
   /** Visuels formations 2026 */
   formationIATP2026: {
     src: '/images/formation-ia-tp.png',

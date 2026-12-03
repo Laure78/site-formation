@@ -66,7 +66,7 @@ const LOUIS_NDAM: FormateurProfile = {
   slug: 'louis-ndam',
   prenom: 'Louis',
   nom: 'Ndam',
-  intitule: 'Consultant-formateur — pilotage de projets et IA appliquée au BTP',
+  intitule: 'Formateur en intelligence artificielle et management de projet',
   parcours: LOUIS_PARCOURS_COURT,
   specialites: [
     'Pilotage de projets et reporting',
@@ -111,11 +111,7 @@ const LOUIS_NDAM: FormateurProfile = {
   ],
   modalite:
     'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités (base : Yvelines, 78).',
-  portrait: {
-    kind: 'initials',
-    initials: 'LN',
-    label: 'Portrait à venir — Louis Ndam',
-  },
+  portrait: photoPortrait(PHOTOS.formateurLouisNdam),
   status: 'confirmed',
   publie: true,
   affichageHub: 'actif',
