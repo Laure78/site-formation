@@ -142,7 +142,7 @@ export default function BibliothequeSkillsPage() {
 
       <footer className="border-t border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-600">
         <p>
-          Contenus pédagogiques signés Laure Olivié — OFC Création d&apos;Entreprise, organisme certifié
+          Contenus pédagogiques signés Laure Olivié — organisme de formation Laure Olivié, organisme certifié
           Qualiopi.
         </p>
       </footer>

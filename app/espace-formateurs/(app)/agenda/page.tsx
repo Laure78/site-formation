@@ -17,7 +17,7 @@ export default async function EspaceFormateursAgendaPage() {
       <header>
         <h1 className="font-display text-2xl font-bold text-slate-900 md:text-3xl">Agenda</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Sessions et interventions planifiées par OFC Création d&apos;Entreprise. Les créneaux
+          Sessions et interventions planifiées par organisme de formation Laure Olivié. Les créneaux
           affichés proviennent des missions qui vous sont attribuées — présentiel Île-de-France.
         </p>
         <p className="mt-2 text-sm text-slate-500">

@@ -258,7 +258,7 @@ export default function AnnuaireHandicapPage() {
       <div className="mt-16 rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-600">
         <p>Document actualisé le 30 janvier 2026 — PDF RHF Agefiph janvier 2026</p>
         <p className="mt-2 font-semibold text-slate-900">
-          OFC Création d&apos;Entreprise
+          organisme de formation Laure Olivié
         </p>
         <p>{SITE_CONFIG.identifiantsOrganismeLine} | Organisme certifié Qualiopi</p>
         <p>

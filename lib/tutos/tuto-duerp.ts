@@ -33,7 +33,7 @@ export const TUTO_DUERP: TutoData = {
     'risques psychosociaux BTP',
     'formation IA pour le BTP',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

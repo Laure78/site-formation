@@ -1,6 +1,6 @@
 /**
  * Landing `/formation-ia-gros-oeuvre-btp` — devis, DCE, suivi chantier (gros œuvre).
- * Présentiel Île-de-France · Qualiopi · OFC Création d'Entreprise.
+ * Présentiel Île-de-France · Qualiopi · organisme de formation Laure Olivié.
  */
 import type { FAQItem } from '@/lib/faq';
 import { IDF_ZONE_INTERVENTION } from '@/lib/constants';

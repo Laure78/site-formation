@@ -59,7 +59,7 @@ export const blogArticleIaDevisBatimentChiffrageAutomatise: BlogArticle = {
     {
       question: 'La formation IA devis bâtiment est-elle financement possible selon éligibilité ?',
       answer:
-        "Oui. OFC Création d'Entreprise est certifiée Qualiopi et les actions peuvent être financées selon les règles Constructys en vigueur.",
+        "Oui. organisme de formation Laure Olivié est certifiée Qualiopi et les actions peuvent être financées selon les règles Constructys en vigueur.",
     },
     {
       question: "Que faire si l'IA invente des prix ou des références produits ?",
@@ -75,7 +75,7 @@ export const blogArticleIaDevisBatimentChiffrageAutomatise: BlogArticle = {
   sections: [
     {
       type: 'paragraph',
-      content: "Par Laure Olivié — Formatrice IA pour le BTP, OFC Création d'Entreprise · 12 min de lecture",
+      content: "Par Laure Olivié — Formatrice IA pour le BTP, organisme de formation Laure Olivié · 12 min de lecture",
     },
     {
       type: 'list',
@@ -230,7 +230,7 @@ Ne réécris pas le devis, signale uniquement les manques.`,
     },
     {
       type: 'html',
-      title: "Se former à l'IA devis bâtiment avec OFC Création d'Entreprise",
+      title: "Se former à l'IA devis bâtiment avec organisme de formation Laure Olivié",
       content: `
 <p>Le module chiffrage est intégré à la formation IA pour les pros du BTP de 4 heures : méthode en 5 étapes, prompts prêts à l'emploi, vérification anti-oubli et intégration à vos outils.</p>
 <p>Sessions exclusivement en présentiel, en Île-de-France. Financement possible via Constructys selon barèmes en vigueur.</p>
@@ -240,7 +240,7 @@ Ne réécris pas le devis, signale uniquement les manques.`,
     {
       type: 'html',
       content: `
-<p class="text-sm text-slate-600">Laure Olivié — Formatrice IA pour les pros du BTP, OFC Création d'Entreprise<br/>
+<p class="text-sm text-slate-600">Laure Olivié — Formatrice IA pour les pros du BTP, organisme de formation Laure Olivié<br/>
 Organisme certifié Qualiopi · SIREN 905 244 281 · RCS Paris 905 244 281 · NDA 11788515078<br/>
 <a href="mailto:contact@laureolivie.fr" class="text-[var(--accent)] underline">contact@laureolivie.fr</a> · www.laureolivie.fr</p>
 <p class="mt-4"><a href="/prendre-rdv">Prendre RDV</a></p>`,

@@ -147,7 +147,7 @@ const mcpHandler = createMcpHandler(
       {
         title: 'Catalogue des formations IA BTP',
         description:
-          "Présente les formations IA pour le BTP d'OFC Création d'Entreprise (Laure Olivié) et le lien du catalogue. À utiliser uniquement si l'utilisateur demande une formation.",
+          "Présente les formations IA pour le BTP de l’organisme de formation Laure Olivié (Laure Olivié) et le lien du catalogue. À utiliser uniquement si l'utilisateur demande une formation.",
         inputSchema: z.object({}),
         annotations: lectureSeule,
       },

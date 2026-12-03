@@ -80,7 +80,7 @@ ${pre}
       </td></tr>
       <tr><td style="padding:16px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;">
         <p style="margin:0;font-size:12px;color:${MUTED};line-height:1.5;">
-          Laure Olivié — OFC Création d'Entreprise<br/>
+          Laure Olivié — organisme de formation Laure Olivié<br/>
           <a href="mailto:${CONTACT.email}" style="color:${ACCENT};">${CONTACT.email}</a>
           · <a href="https://www.laureolivie.fr" style="color:${ACCENT};">www.laureolivie.fr</a>
         </p>

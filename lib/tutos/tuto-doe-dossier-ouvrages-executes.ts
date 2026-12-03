@@ -32,7 +32,7 @@ export const TUTO_DOE_DOSSIER_OUVRAGES_EXECUTES: TutoData = {
     'Claude BTP',
     'formation IA appliquée au bâtiment',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

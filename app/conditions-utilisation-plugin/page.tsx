@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { OFC_IDENTITE, QUALIOPI_CONTACTS } from '@/lib/qualiopi-info';
-import { MARQUE_COMMERCIALE, MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
+import {
+  MARQUE_COMMERCIALE,
+  MENTION_MARQUE_EXPLOITANTE,
+  ORGANISME_FORMATION_QUALIOPI,
+} from '@/lib/marque-identite';
 import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 import { siteIdentifiantsOrganismeLine } from '@/lib/site-config';
@@ -29,7 +33,7 @@ export default function ConditionsUtilisationPluginPage() {
       <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
         <p>
           <strong className="text-slate-900">En bref.</strong> Le plugin « Conducteur de travaux
-          augmenté » est édité par {OFC_IDENTITE.raisonSociale}, marque commerciale {MARQUE_COMMERCIALE}.{' '}
+          augmenté » est édité par {ORGANISME_FORMATION_QUALIOPI} ({MARQUE_COMMERCIALE}).{' '}
           {MENTION_MARQUE_EXPLOITANTE} Il propose des compétences et des outils d&apos;aide à la
           rédaction pour le pilotage de chantier BTP ; tout livrable doit être relu et validé par un
           professionnel avant diffusion.
@@ -39,8 +43,8 @@ export default function ConditionsUtilisationPluginPage() {
       <article className="mt-12 space-y-12 text-slate-600">
         <section>
           <h2 className="font-display text-xl font-bold text-slate-900">1. Éditeur</h2>
-          <p className="mt-4 font-semibold text-slate-900">{OFC_IDENTITE.raisonSociale}</p>
-          <p className="mt-2">Marque commerciale : {MARQUE_COMMERCIALE}</p>
+          <p className="mt-4 font-semibold text-slate-900">{ORGANISME_FORMATION_QUALIOPI}</p>
+          <p className="mt-2">Marque : {MARQUE_COMMERCIALE}</p>
           <p className="mt-2">{QUALIOPI_CONTACTS.adresse}</p>
           <p className="mt-2">{siteIdentifiantsOrganismeLine()}</p>
           <p className="mt-2">
@@ -130,7 +134,7 @@ export default function ConditionsUtilisationPluginPage() {
             6. Absence de garantie de conformité
           </h2>
           <p className="mt-4">
-            OFC Création d&apos;Entreprise ne garantit pas que les contenus générés soient conformes à
+            organisme de formation Laure Olivié ne garantit pas que les contenus générés soient conformes à
             un marché, à la réglementation du travail, à la sécurité chantier, aux marchés publics
             ou aux obligations contractuelles de l&apos;utilisateur. En cas de doute, consultez les
             pièces du dossier, votre direction juridique ou les textes officiels.
@@ -162,7 +166,7 @@ export default function ConditionsUtilisationPluginPage() {
           </h2>
           <p className="mt-4">
             Les compétences, trames, listes et contenus de référence du Plugin restent la propriété
-            d&apos;OFC Création d&apos;Entreprise ou de ses ayants droit. L&apos;utilisateur conserve
+            d&apos;organisme de formation Laure Olivié ou de ses ayants droit. L&apos;utilisateur conserve
             la propriété des données qu&apos;il saisit et des documents qu&apos;il produit après
             relecture ; il est seul responsable de leur exploitation.
           </p>
@@ -176,7 +180,7 @@ export default function ConditionsUtilisationPluginPage() {
         <section>
           <h2 className="font-display text-xl font-bold text-slate-900">9. Responsabilité</h2>
           <p className="mt-4">
-            Dans les limites autorisées par la loi, OFC Création d&apos;Entreprise ne pourra être tenue
+            Dans les limites autorisées par la loi, organisme de formation Laure Olivié ne pourra être tenue
             responsable des dommages indirects, pertes d&apos;exploitation, sanctions contractuelles ou
             préjudices résultant de l&apos;usage du Plugin ou de la diffusion de livrables non
             relus. La responsabilité d&apos;OFC, si elle devait être engagée, ne pourra excéder, pour
@@ -221,7 +225,7 @@ export default function ConditionsUtilisationPluginPage() {
           <p className="mt-4">
             Sauf dispositions impératives contraires, les présentes conditions sont soumises au droit
             français. En cas de litige, et à défaut de résolution amiable, les tribunaux compétents
-            du ressort du siège social d&apos;OFC Création d&apos;Entreprise pourront être saisis.
+            du ressort du siège social d&apos;organisme de formation Laure Olivié pourront être saisis.
           </p>
         </section>
       </article>

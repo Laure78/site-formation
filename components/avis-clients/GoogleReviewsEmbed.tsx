@@ -14,7 +14,7 @@ function GoogleReviewsEmptyFallback({ googleUrl }: { googleUrl: string }) {
     <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50 px-5 py-6" role="status">
       <p className="max-w-2xl text-slate-700">
         Les avis détaillés ne sont pas disponibles ici pour le moment. Consultez la fiche Google
-        Business Profile d&apos;OFC Création d&apos;Entreprise pour lire les témoignages publics.
+        Business Profile d&apos;organisme de formation Laure Olivié pour lire les témoignages publics.
       </p>
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <a

@@ -20,7 +20,7 @@ export const LOUIS_NDAM_METADATA = {
 } as const;
 
 export const LOUIS_NDAM_EN_BREF =
-  'Louis Ndam est consultant-formateur pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Issu de la maîtrise d’ouvrage et de l’ingénierie (SGP, EDF), formateur au CNFPT sur le management de projet et l’IA, il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue en présentiel selon les zones et disponibilités.';
+  'Louis Ndam est consultant-formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Issu de la maîtrise d’ouvrage et de l’ingénierie (SGP, EDF), formateur au CNFPT sur le management de projet et l’IA, il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue en présentiel selon les zones et disponibilités.';
 
 /** Synthèse carte hub /formateurs — ne pas dépasser ~4 lignes. */
 export const LOUIS_PARCOURS_COURT =

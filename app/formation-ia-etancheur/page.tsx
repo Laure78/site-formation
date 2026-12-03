@@ -160,7 +160,7 @@ const FAQ_ITEMS = [
   {
     question: 'Comment financer cette formation avec Constructys ?',
     answer:
-      "OFC Création d'Entreprise est certifié Qualiopi (NDA 11788515078). Les entreprises d'étanchéité cotisant à l'OPCO Constructys peuvent demander une prise en charge selon éligibilité et barèmes en vigueur — plafonds détaillés sur la page financement Constructys. Le dossier doit être déposé au moins 15 jours avant la formation via la plateforme eGestion.",
+      "organisme de formation Laure Olivié est certifié Qualiopi (NDA 11788515078). Les entreprises d'étanchéité cotisant à l'OPCO Constructys peuvent demander une prise en charge selon éligibilité et barèmes en vigueur — plafonds détaillés sur la page financement Constructys. Le dossier doit être déposé au moins 15 jours avant la formation via la plateforme eGestion.",
   },
   {
     question: 'Faut-il être bon en informatique ?',

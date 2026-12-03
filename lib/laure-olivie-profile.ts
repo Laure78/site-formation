@@ -115,8 +115,8 @@ export const LAURE_OLIVIE_PARCOURS_TIMELINE = [
   },
   {
     period: '2022',
-    title: 'Formatrice IA générative · création d\'OFC Création d\'Entreprise (SAS)',
-    body: `Lancement de l'activité **formatrice IA spécialiste BTP** et structuration juridique d'**OFC Création d'Entreprise** — sessions courtes (4 h), intra ou inter, exclusivement en **présentiel en Île-de-France**. Programmes : « L'IA au service du Bâtiment », appels d'offres, assistants métier. ${LAURE_OLIVIE_PROMPTS_DELIVERY} **Apprentissage clé** : Qualiopi et financement OPCO imposent une pédagogie claire et mesurable.`,
+    title: 'Formatrice IA générative · création d\'organisme de formation Laure Olivié (SAS)',
+    body: `Lancement de l'activité **formatrice IA spécialiste BTP** et structuration juridique d'**organisme de formation Laure Olivié** — sessions courtes (4 h), intra ou inter, exclusivement en **présentiel en Île-de-France**. Programmes : « L'IA au service du Bâtiment », appels d'offres, assistants métier. ${LAURE_OLIVIE_PROMPTS_DELIVERY} **Apprentissage clé** : Qualiopi et financement OPCO imposent une pédagogie claire et mesurable.`,
   },
   {
     period: '2023',
@@ -131,7 +131,7 @@ export const LAURE_OLIVIE_PARCOURS_TIMELINE = [
   {
     period: '2026',
     title: 'Satisfaction mesurée · indicateurs Qualiopi publiés',
-    body: `Chiffres consolidés sur les sessions OFC (${LAURE_OLIVIE_STATS_FRESHNESS}) : ${formatNoteSatisfactionAffichageComplet()} — questionnaires de fin de formation. Parcours intra ou inter en Île-de-France, financement **Constructys** selon éligibilité.`,
+    body: `Chiffres consolidés sur les sessions de l’organisme (${LAURE_OLIVIE_STATS_FRESHNESS}) : ${formatNoteSatisfactionAffichageComplet()} — questionnaires de fin de formation. Parcours intra ou inter en Île-de-France, financement **Constructys** selon éligibilité.`,
   },
 ] as const;
 
@@ -144,18 +144,18 @@ export const LAURE_OLIVIE_PARCOURS_CONDENSE = LAURE_OLIVIE_PARCOURS_TIMELINE.map
 
 /** Bio courte — encart formations (E-E-A-T, angle pédagogie & terrain). */
 export function getLaureOlivieFormationPortraitParagraph(contextLine?: string): string {
-  const base = `${LAURE_OLIVIE_BIO_REFERENCE} Elle s’appuie aussi sur une expérience de chargée de formation au CNFPT (2009-2019) et le rôle d’instructrice LinkedIn Learning. ${formatNoteSatisfactionAffichageComplet()} sur les sessions OFC (${getStatsFreshnessLabel()}). Outils enseignés : ${LAURE_OLIVIE_IA_TOOLS.join(' et ')} — devis, DCE, CCTP, CR chantier et mémoires techniques. OFC Création d'Entreprise est certifié Qualiopi (NDA ${SCHEMA_CONTACT.nda}), financement OPCO/Constructys selon éligibilité.`;
+  const base = `${LAURE_OLIVIE_BIO_REFERENCE} Elle s’appuie aussi sur une expérience de chargée de formation au CNFPT (2009-2019) et le rôle d’instructrice LinkedIn Learning. ${formatNoteSatisfactionAffichageComplet()} sur les sessions OFC (${getStatsFreshnessLabel()}). Outils enseignés : ${LAURE_OLIVIE_IA_TOOLS.join(' et ')} — devis, DCE, CCTP, CR chantier et mémoires techniques. L’organisme de formation Laure Olivié est certifié Qualiopi (NDA ${SCHEMA_CONTACT.nda}), financement OPCO/Constructys selon éligibilité.`;
   return contextLine ? `${contextLine} ${base}` : base;
 }
 
 /** Bio blog — angle expertise éditoriale & références institutionnelles. */
 export function getLaureOlivieArticleAuthorBio(): string {
-  return `${LAURE_OLIVIE_BIO_REFERENCE} OFC Création d'Entreprise est certifié Qualiopi — ${formatNoteSatisfactionAffichageComplet()}. Partenaires FFB, CAPEB et CSFE. Instructrice LinkedIn Learning.`;
+  return `${LAURE_OLIVIE_BIO_REFERENCE} organisme de formation Laure Olivié est certifié Qualiopi — ${formatNoteSatisfactionAffichageComplet()}. Partenaires FFB, CAPEB et CSFE. Instructrice LinkedIn Learning.`;
 }
 
 /** Bio auteure fiches formation — angle crédibilité & lien /a-propos. */
 export function getLaureOlivieAuthorBioBody(): string {
-  return `est formatrice IA générative spécialiste BTP et fondatrice d'OFC Création d'Entreprise, organisme certifié Qualiopi (NDA ${SCHEMA_CONTACT.nda}). Parcours : CNFPT (formation e-learning, 2009-2019), ancienne dirigeante ALIA BTP (2017-2024), instructrice LinkedIn Learning. ${formatNoteSatisfactionAffichageComplet()} (${getStatsFreshnessLabel()}). Outils enseignés : ${LAURE_OLIVIE_IA_TOOLS.join(', ')}.`;
+  return `est formatrice IA générative spécialiste BTP et fondatrice de l’organisme de formation Laure Olivié, organisme certifié Qualiopi (NDA ${SCHEMA_CONTACT.nda}). Parcours : CNFPT (formation e-learning, 2009-2019), ancienne dirigeante ALIA BTP (2017-2024), instructrice LinkedIn Learning. ${formatNoteSatisfactionAffichageComplet()} (${getStatsFreshnessLabel()}). Outils enseignés : ${LAURE_OLIVIE_IA_TOOLS.join(', ')}.`;
 }
 
 /** Description JSON-LD Person — schémas globaux. */
@@ -165,5 +165,5 @@ export function getLaureOlivieSchemaPersonDescription(): string {
 
 /** Intro E-E-A-T page /a-propos — angle mission & double compétence. */
 export function getLaureOlivieEeatIntro(): string {
-  return `Laure Olivié est formatrice IA générative spécialiste BTP depuis 2022 et fondatrice de l'organisme OFC Création d'Entreprise. Ancienne dirigeante d’une entreprise de travaux publics, elle s’appuie sur ${LAURE_OLIVIE_EXPERIENCE_BTP_ANS} ans d’expérience dans le BTP et sur une première expérience de chargée de formation au CNFPT (2009-2019) pour concevoir des parcours orientés terrain. Les formations portent sur les tâches réelles : comptes rendus, devis, appels d'offres, DCE, DOE, PPSPS et coordination chantier. ${formatNoteSatisfactionAffichageComplet()} sur les sessions OFC. L'approche croise le terrain BTP, la pédagogie adulte et la certification Qualiopi — pas la tech pour la tech.`;
+  return `Laure Olivié est formatrice IA générative spécialiste BTP depuis 2022 et fondatrice de l’organisme de formation Laure Olivié. Ancienne dirigeante d’une entreprise de travaux publics, elle s’appuie sur ${LAURE_OLIVIE_EXPERIENCE_BTP_ANS} ans d’expérience dans le BTP et sur une première expérience de chargée de formation au CNFPT (2009-2019) pour concevoir des parcours orientés terrain. Les formations portent sur les tâches réelles : comptes rendus, devis, appels d'offres, DCE, DOE, PPSPS et coordination chantier. ${formatNoteSatisfactionAffichageComplet()} sur les sessions de l’organisme. L'approche croise le terrain BTP, la pédagogie adulte et la certification Qualiopi — pas la tech pour la tech.`;
 }

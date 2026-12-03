@@ -200,7 +200,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         <section id="public-cible" className="scroll-mt-24 mt-14">
           <h2 className="font-display text-2xl font-bold text-slate-900">À qui s’adressent les formations ?</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
-            Les sessions Laure Olivié (OFC Création d&apos;Entreprise, Qualiopi) s&apos;adressent aux{' '}
+            Les sessions Laure Olivié (organisme de formation Laure Olivié, Qualiopi) s&apos;adressent aux{' '}
             <strong>PME du bâtiment et des travaux publics</strong> en Île-de-France — dirigeants et directions,
             conducteurs de travaux, chargés d&apos;affaires, métreurs et économistes, assistant(e)s travaux et
             administratifs, équipes appels d&apos;offres et fonctions support (QSE, achats, gestion).
@@ -539,7 +539,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
             {FORMATION_IA_PME_BTP_H1} — présentiel Île-de-France
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-            OFC Création d’Entreprise · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
+            organisme de formation Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
             {SITE_CONFIG.email}{sitePhoneDisplaySuffix()}
           </p>
         </section>

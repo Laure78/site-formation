@@ -66,10 +66,10 @@ export function getFormationCatalogueImageObjectJsonLd(
     description: photo.description,
     width: photo.width,
     height: photo.height,
-    creditText: "OFC Création d'Entreprise",
+    creditText: "organisme de formation Laure Olivié",
     copyrightHolder: {
       '@type': 'Organization',
-      name: "OFC Création d'Entreprise",
+      name: "organisme de formation Laure Olivié",
     },
   };
 }

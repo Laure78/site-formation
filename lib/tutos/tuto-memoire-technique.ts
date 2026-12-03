@@ -33,7 +33,7 @@ export const TUTO_MEMOIRE_TECHNIQUE: TutoData = {
     'références chantiers',
     'formation IA pour les pros du BTP',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

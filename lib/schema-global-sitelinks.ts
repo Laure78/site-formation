@@ -46,7 +46,7 @@ const HAS_PART = [
     '@id': `${base}/a-propos#webpage`,
     url: `${base}/a-propos`,
     name: 'À propos',
-    description: 'Formatrice IA spécialisée BTP — Qualiopi, OFC Création d’Entreprise',
+    description: 'Formatrice IA spécialisée BTP — Qualiopi, organisme de formation Laure Olivié',
   },
   {
     '@type': 'WebPage',
@@ -65,7 +65,7 @@ export function buildGlobalSitelinksGraphJsonLd(): Record<string, unknown> {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: 'Laure Olivié — Formation IA pour les pros du BTP',
-    alternateName: ['Laure Olivié', 'OFC Création d’Entreprise', 'Laure Olivie'],
+    alternateName: ['Laure Olivié', 'organisme de formation Laure Olivié', 'Laure Olivie'],
     url: base,
     description: desc,
     inLanguage: 'fr-FR',

@@ -3,6 +3,7 @@
  * Parcours complet ≠ module unitaire (voir `disponibilite` sur chaque module catalogue).
  */
 import type { CatalogueModule } from '@/data/catalogue-2027';
+import { ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
 import { SITE_FORMATION_MODALITE_ENCART, SITE_FORMATION_MODALITE_DETAIL } from '@/lib/site-config';
 
 /** Parcours métier complet (séquence ordonnée) — pas les modules à la carte. */
@@ -43,10 +44,10 @@ export const PARCOURS_MODULARITE_DETAIL =
   'Parcours complet ou modules à la carte : chaque module peut être suivi individuellement, sous réserve des prérequis pédagogiques et du positionnement.' as const;
 
 export const PARCOURS_QUALIOPI_ORGANISME =
-  'Formation dispensée par OFC Création d’Entreprise, organisme certifié Qualiopi au titre des actions de formation.' as const;
+  `Formation dispensée par ${ORGANISME_FORMATION_QUALIOPI} au titre des actions de formation.` as const;
 
 export const PARCOURS_MARQUE_COMMERCIALE =
-  'Laure Olivié est la marque commerciale d’OFC Création d’Entreprise.' as const;
+  'Laure Olivié est la marque de l’organisme de formation certifié Qualiopi qui porte son nom.' as const;
 
 export const PARCOURS_NON_CERTIFIANT =
   'Formations non certifiantes : pas de certification professionnelle ni de diplôme d’État à l’issue.' as const;

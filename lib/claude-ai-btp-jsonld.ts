@@ -160,7 +160,7 @@ export function buildClaudeAiBtpJsonLdGraph(): Record<string, unknown> {
         name: 'Où suivre une formation Claude AI BTP en Île-de-France (Paris, Yvelines, Essonne) ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "OFC Création d'Entreprise anime des formations IA pour le BTP en présentiel en Île-de-France (Paris, Yvelines, Essonne, Hauts-de-Seine, etc.), en intra-entreprise ou en inter-entreprises selon les sessions.",
+          text: "organisme de formation Laure Olivié anime des formations IA pour le BTP en présentiel en Île-de-France (Paris, Yvelines, Essonne, Hauts-de-Seine, etc.), en intra-entreprise ou en inter-entreprises selon les sessions.",
         },
       },
       {
@@ -294,7 +294,7 @@ export function buildClaudeAiBtpJsonLdGraph(): Record<string, unknown> {
     '@id': `${CANONICAL}#dataset-gains-temps`,
     name: 'Gains de temps avec Claude AI dans le BTP (mesures OFC 2026)',
     description: `Mesures de gain de temps sur 8 tâches BTP, établies lors des sessions OFC avec la FFB Grand Paris, FFB IDF, CSFE, CNAM (${formatProsFormesEtNoteQualiopi()}.`,
-    creator: { '@type': 'Organization', name: "OFC Création d'Entreprise", '@id': ORG_ID },
+    creator: { '@type': 'Organization', name: "organisme de formation Laure Olivié", '@id': ORG_ID },
     datePublished: '2026-04-15',
     license: 'https://creativecommons.org/licenses/by-nc/4.0/',
     variableMeasured: [
@@ -307,7 +307,7 @@ export function buildClaudeAiBtpJsonLdGraph(): Record<string, unknown> {
       'Temps veille appels d\'offres',
       'Temps extraction normes DTU',
     ],
-    citation: 'OFC Création d\'Entreprise — sessions FFB Grand Paris, FFB Île-de-France, 2025-2026',
+    citation: 'organisme de formation Laure Olivié — sessions FFB Grand Paris, FFB Île-de-France, 2025-2026',
   };
 
   const service = {

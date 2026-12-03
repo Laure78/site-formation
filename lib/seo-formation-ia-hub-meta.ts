@@ -5,7 +5,7 @@ const BASE_KW = [
   'formation ChatGPT BTP',
   'formation Claude AI BTP',
   'formation intelligence artificielle bâtiment',
-  'OFC Création d\'Entreprise',
+  'organisme de formation Laure Olivié',
   'Qualiopi',
   'OPCO Constructys',
 ];

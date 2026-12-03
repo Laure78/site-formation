@@ -61,7 +61,7 @@ export default function DiagnosticIABTPPage() {
           <p className="mt-4 leading-relaxed text-slate-700">
             Ce diagnostic gratuit aide les dirigeants, conducteurs de travaux, chargés d&apos;affaires et
             fonctions support du BTP à objectiver leurs tâches chronophages et leur maturité IA. Conçu par
-            Laure Olivié (OFC Création d&apos;Entreprise, certifié Qualiopi — satisfaction{' '}
+            Laure Olivié (organisme de formation Laure Olivié, certifié Qualiopi — satisfaction{' '}
             {formatNoteSatisfactionAffichageComplet()}), il produit une synthèse indicative en quelques
             minutes : scores, priorités et parcours de formation du catalogue.
           </p>

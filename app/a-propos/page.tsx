@@ -96,7 +96,7 @@ export default function AProposPage() {
             />
           </div>
           <p className="mt-6 text-xs text-ofc-ink-subtle">
-            OFC Création d&apos;Entreprise — SIREN {SCHEMA_CONTACT.sirenFormatted} ·{' '}
+            organisme de formation Laure Olivié — SIREN {SCHEMA_CONTACT.sirenFormatted} ·{' '}
             {SCHEMA_CONTACT.rcsLibelle} · NDA {SCHEMA_CONTACT.nda}
           </p>
         </div>

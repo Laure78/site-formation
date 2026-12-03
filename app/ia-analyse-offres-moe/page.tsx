@@ -24,7 +24,7 @@ const META_DESCRIPTION =
   'Comparatif offres et RAO avec l’IA : méthode MOE en 5 étapes. Formation IA BTP en présentiel IDF, OFC Qualiopi — prise en charge OPCO selon éligibilité.';
 
 const EN_BREF =
-  'En phase ACT, la maîtrise d’œuvre compare DPGF, mémoires techniques et critères du règlement de consultation. OFC Création d’Entreprise (Laure Olivié) décrit comment ChatGPT ou Claude structurent contrôles, tableaux comparatifs et brouillon de rapport d’analyse des offres — la note et l’attribution restent humaines, en présentiel en Île-de-France.';
+  'En phase ACT, la maîtrise d’œuvre compare DPGF, mémoires techniques et critères du règlement de consultation. organisme de formation Laure Olivié (Laure Olivié) décrit comment ChatGPT ou Claude structurent contrôles, tableaux comparatifs et brouillon de rapport d’analyse des offres — la note et l’attribution restent humaines, en présentiel en Île-de-France.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

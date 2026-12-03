@@ -633,7 +633,7 @@ export default function FormationIaBtpPillarPage() {
           <h2 className="font-display text-2xl font-bold text-slate-900">Financement Constructys — selon éligibilité</h2>
           <p>
             La formation IA appliquée au bâtiment est dispensée par{' '}
-            <strong>Laure Olivié, organisme certifié Qualiopi (OFC Création d&apos;Entreprise)</strong>, et peut faire l&apos;objet
+            <strong>Laure Olivié, organisme certifié Qualiopi</strong>, et peut faire l&apos;objet
             d&apos;une prise en charge par Constructys ou votre OPCO, selon votre statut, votre branche professionnelle
             et les conditions en vigueur.
           </p>
@@ -710,7 +710,7 @@ export default function FormationIaBtpPillarPage() {
           <h2 className="font-display text-2xl font-bold text-slate-900">Qui est Laure Olivié ?</h2>
           <p>
             Laure Olivié est <strong>formatrice IA spécialisée BTP</strong> et fondatrice de l&apos;organisme certifié
-            Qualiopi (OFC Création d&apos;Entreprise · {SITE_CONFIG.identifiantsOrganismeLine}). Son parcours croise la{' '}
+            Qualiopi (organisme de formation Laure Olivié · {SITE_CONFIG.identifiantsOrganismeLine}). Son parcours croise la{' '}
             <strong>direction d&apos;ALIA BTP</strong>{' '}
             (travaux publics, 2017-2024), la <strong>gestion de formations au CNFPT</strong> (2009-2019) et un{' '}
             <strong>Master Stratégie d&apos;entreprise au CNAM</strong> (2021) — une expertise rare : IA générative × réalités terrain.

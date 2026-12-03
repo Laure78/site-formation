@@ -378,7 +378,7 @@ export function HomeProgrammeFaqSections() {
                   </Link>
                   <ExternalLinkAnchor
                     href={ANNUAIRE_ENTREPRISES_OFC_URL}
-                    title="Consulter la fiche OFC Création d'Entreprise sur l'Annuaire des Entreprises (data.gouv.fr)"
+                    title="Consulter la fiche organisme de formation Laure Olivié sur l'Annuaire des Entreprises (data.gouv.fr)"
                     className={`mt-4 inline-flex text-xs ${OFC_LINK}`}
                   >
                     Vérifier l&apos;organisme sur annuaire-entreprises.data.gouv.fr →
@@ -396,7 +396,7 @@ export function HomeProgrammeFaqSections() {
                   <div className="mt-4 flex flex-wrap gap-3">
                     <ExternalLinkAnchor
                       href={ANNUAIRE_ENTREPRISES_OFC_URL}
-                      title="Vérifier l'organisme certifié Qualiopi — fiche entreprise officielle"
+                      title="Vérifier l’organisme certifié Qualiopi — fiche entreprise officielle"
                       className="inline-flex items-center gap-2 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-2 text-sm font-medium text-[var(--accent)] hover:bg-blue-100"
                     >
                       Vérifier la certification (annuaire des entreprises) →

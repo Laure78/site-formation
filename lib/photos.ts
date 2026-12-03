@@ -1015,7 +1015,7 @@ export const PHOTOS = {
     src: '/images/formation-ia-batiment-travaux-publics.webp',
     alt: 'Affiche Les bases de l’IA pour les professionnels du BTP — niveau débutant, Laure Olivié',
     description:
-      'Affiche promotionnelle niveau 1 « Les bases de l’IA pour les professionnels du BTP » : débutant, 4 h, devis et administratif BTP. Laure Olivié, OFC Création d’Entreprise.',
+      'Affiche promotionnelle niveau 1 « Les bases de l’IA pour les professionnels du BTP » : débutant, 4 h, devis et administratif BTP. Laure Olivié.',
     title: 'Niveau 1 · Les bases de l’IA pour les professionnels du BTP',
     width: 1024,
     height: 1024,
@@ -1115,7 +1115,7 @@ export const PHOTOS = {
     src: '/images/formation-developpement-web-ia-sans-coder/05-formats-flexibles.webp',
     alt: 'Formats formation ERP BTP : présentiel inter et intra Île-de-France',
     description:
-      'Infographie des formats de la formation « Créer son ERP BTP avec l’IA » : présentiel en Île-de-France uniquement, inter-entreprises à dates programmées, intra-entreprise sur devis. OFC Création d’Entreprise, Laure Olivié.',
+      'Infographie des formats de la formation « Créer son ERP BTP avec l’IA » : présentiel en Île-de-France uniquement, inter-entreprises à dates programmées, intra-entreprise sur devis. organisme de formation Laure Olivié.',
     title: 'Présentiel Île-de-France — inter ou intra',
     width: 819,
     height: 1024,
@@ -1151,7 +1151,7 @@ export const PHOTOS = {
     src: '/images/formation-developpement-web-ia-sans-coder/09-cta-apprendre-creer.webp',
     alt: 'Échanger sur un projet d’ERP BTP avec l’IA — formation OFC',
     description:
-      'Appel à l’action de la formation Qualiopi « Créer son ERP BTP avec l’IA » : échanger sur le projet prioritaire (heures, devis, chantier, planning). OFC Création d’Entreprise / Laure Olivié.',
+      'Appel à l’action de la formation Qualiopi « Créer son ERP BTP avec l’IA » : échanger sur le projet prioritaire (heures, devis, chantier, planning). organisme de formation Laure Olivié.',
     title: 'Échanger sur mon projet d’ERP BTP',
     width: 819,
     height: 1024,

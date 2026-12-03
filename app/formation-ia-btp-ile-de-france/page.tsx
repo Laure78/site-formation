@@ -136,8 +136,7 @@ export default function FormationIaBtpIleDeFrancePage() {
             />
             <EnBref>
               <p>
-                En Île-de-France, Laure Olivié propose des formations IA pour le BTP via OFC Création
-                d&apos;Entreprise, organisme certifié Qualiopi : sessions en présentiel uniquement, sur documents
+                En Île-de-France, Laure Olivié propose des formations IA pour le BTP via organisme de formation Laure Olivié, organisme certifié Qualiopi : sessions en présentiel uniquement, sur documents
                 réels — devis, DCE, mémoires techniques, comptes rendus. Catalogue intra ou inter ; financement OPCO
                 possible selon éligibilité. </p>
             </EnBref>

@@ -197,8 +197,7 @@ export function InfosPratiques({
       {programmeRef === 'NIV-10' ? (
         <p className="mt-4 text-sm leading-relaxed text-slate-700">
           <span className="font-semibold text-slate-900">Propriété intellectuelle — </span>
-          Le programme et les supports de cette formation sont la propriété d&apos;OFC Création
-          d&apos;Entreprise. Toute reproduction ou diffusion, totale ou partielle, sans autorisation
+          Le programme et les supports de cette formation sont la propriété d&apos;organisme de formation Laure Olivié. Toute reproduction ou diffusion, totale ou partielle, sans autorisation
           écrite est interdite.
         </p>
       ) : null}

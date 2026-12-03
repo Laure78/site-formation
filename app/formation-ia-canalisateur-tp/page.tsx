@@ -132,7 +132,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Comment financer la formation si je suis salarié ?',
-    a: "Laure Olivié, organisme certifié Qualiopi (OFC Création d'Entreprise, enregistré Constructys). Le financement dépend de l'employeur et des règles du plan de développement des compétences — étude de dossier au cas par cas.",
+    a: "Laure Olivié, organisme certifié Qualiopi (organisme de formation Laure Olivié, enregistré Constructys). Le financement dépend de l'employeur et des règles du plan de développement des compétences — étude de dossier au cas par cas.",
   },
   {
     q: 'Faut-il être bon en informatique ?',
@@ -395,7 +395,7 @@ export default function FormationIaCanalisateurTpPage() {
             Formation IA canalisateur TP — Île-de-France & Grand Paris
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-            OFC Création d’Entreprise · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
+            organisme de formation Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
             {SITE_CONFIG.email}{sitePhoneDisplaySuffix()}
           </p>
         </section>

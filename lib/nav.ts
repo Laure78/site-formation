@@ -87,7 +87,7 @@ export const NAV_FOOTER_MAQUETTE_ORGANISME: readonly NavItem[] = [
   {
     href: LINKS.qualiopi,
     label: 'Certifié Qualiopi',
-    title: 'Certification Qualiopi OFC Création d’Entreprise',
+    title: 'Certification Qualiopi — organisme de formation Laure Olivié',
   },
   {
     href: LINKS.mentionsLegales,
@@ -417,7 +417,7 @@ export const NAV_LEGAL_SECONDARY: readonly NavItem[] = [
   {
     href: LINKS.certificatQualiopi,
     label: 'Certificat Qualiopi (PDF)',
-    title: 'Certificat Qualiopi Laure Olivié (OFC Création d’Entreprise) — document PDF',
+    title: 'Certificat Qualiopi Laure Olivié — document PDF',
   },
   {
     href: LINKS.annuaireHandicap,

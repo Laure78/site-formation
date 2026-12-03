@@ -22,11 +22,11 @@ export const SKILLS_CLAUDE_BTP_LICENSE_URL =
   'https://creativecommons.org/licenses/by/4.0/' as const;
 
 export const SKILLS_CLAUDE_BTP_LICENSE_MENTION =
-  'Skills diffusés sous licence CC BY 4.0 : libres d’utilisation et de modification, en citant Laure Olivié — OFC Création d’Entreprise.' as const;
+  'Skills diffusés sous licence CC BY 4.0 : libres d’utilisation et de modification, en citant Laure Olivié — organisme de formation Laure Olivié.' as const;
 
 /** Bloc « En bref » — 2–3 phrases factuelles sous le H1. */
 export const SKILLS_CLAUDE_BTP_EN_BREF =
-  'Six skills Claude gratuits pour le BTP, créés par Laure Olivié (OFC Création d’Entreprise, organisme certifié Qualiopi), téléchargeables en .zip. Chaque archive contient un SKILL.md prêt à importer sur claude.ai. Licence Creative Commons Attribution 4.0 (CC BY 4.0).';
+  'Six skills Claude gratuits pour le BTP, créés par Laure Olivié (organisme de formation Laure Olivié, organisme certifié Qualiopi), téléchargeables en .zip. Chaque archive contient un SKILL.md prêt à importer sur claude.ai. Licence Creative Commons Attribution 4.0 (CC BY 4.0).';
 
 export const SKILLS_CLAUDE_BTP_META = {
   title: 'Skills Claude BTP : créer ses assistants métier | Laure Olivié',
@@ -42,7 +42,7 @@ export const SKILLS_CLAUDE_BTP_INTRO = {
   contexte:
     'Les six exemples ci-dessous sont issus d’une session « Créer des assistants IA avec Claude » animée le 9 octobre 2026 dans une entreprise de gros œuvre de l’Essonne (dirigeant, directeur technique, conducteurs de travaux, assistante, comptable, chargé d’études de prix).',
   auteur:
-    'Laure Olivié — formatrice IA pour le BTP, OFC Création d’Entreprise (organisme certifié Qualiopi, actions de formation). Formations en présentiel en Île-de-France.',
+    'Laure Olivié — formatrice IA pour le BTP, organisme de formation Laure Olivié (organisme certifié Qualiopi, actions de formation). Formations en présentiel en Île-de-France.',
 } as const;
 
 /** Distinctions vérifiées — doc Anthropic Skills / Projects. */
@@ -179,7 +179,7 @@ export const SKILLS_CLAUDE_BTP_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Puis-je modifier un skill ?',
-    a: 'Oui : éditez le SKILL.md après décompression ou adaptez les consignes dans Claude. Si vous republiez une version dérivée, citez Laure Olivié — OFC Création d’Entreprise (licence CC BY 4.0).',
+    a: 'Oui : éditez le SKILL.md après décompression ou adaptez les consignes dans Claude. Si vous republiez une version dérivée, citez Laure Olivié — organisme de formation Laure Olivié (licence CC BY 4.0).',
   },
 ];
 

@@ -84,7 +84,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Ma formation IA est-elle finançable si je suis ferrailleur (OPCO BTP) ?',
-    a: "OFC Création d'Entreprise est un organisme certifié Qualiopi ; le financement Constructys dépend de votre statut, de votre branche et des règles du plan de développement des compétences. Nous étudions votre dossier avec vous — aucune garantie de prise en charge intégrale sans analyse d'éligibilité.",
+    a: "organisme de formation Laure Olivié est un organisme certifié Qualiopi ; le financement Constructys dépend de votre statut, de votre branche et des règles du plan de développement des compétences. Nous étudions votre dossier avec vous — aucune garantie de prise en charge intégrale sans analyse d'éligibilité.",
   },
 ];
 
@@ -384,7 +384,7 @@ export default function FormationIaFerrailleurBtpPage() {
         </section>
 
         <section className="mt-14">
-          <h2 className="font-display text-lg font-bold text-slate-900">OFC Création d’Entreprise</h2>
+          <h2 className="font-display text-lg font-bold text-slate-900">organisme de formation Laure Olivié</h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
             {SITE_CONFIG.identifiantsOrganismeLine} · Organisme certifié Qualiopi · Financement OPCO Constructys selon éligibilité
             règles en vigueur · {SITE_CONFIG.geo.streetAddress}, {SITE_CONFIG.geo.postalCode} {SITE_CONFIG.geo.city} ·{' '}

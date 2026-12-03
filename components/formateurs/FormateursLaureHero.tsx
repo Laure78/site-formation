@@ -40,7 +40,7 @@ export function FormateursLaureHero({ laure, onOpenProfil }: Props) {
             {fullName}
           </h2>
           <p className="mt-2 text-base font-medium leading-snug text-ofc-accent text-pretty">
-            Fondatrice d’OFC Création d’Entreprise, formatrice IA spécialisée BTP, coordinatrice
+            Fondatrice de l’organisme de formation Laure Olivié, formatrice IA spécialisée BTP, coordinatrice
             pédagogique
           </p>
           <p className="mt-3 text-base leading-relaxed text-ofc-ink-muted text-pretty">

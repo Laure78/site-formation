@@ -74,7 +74,7 @@ export default function FormationIABTPSaintQuentinYvelinesPage() {
 
       <FormationCourseHero
         catalogueRef="NIV-01"
-        refLine="Laure Olivié · OFC Création d'Entreprise · Paris (75012) · organisme certifié Qualiopi · Constructys"
+        refLine="Laure Olivié · organisme de formation Laure Olivié · Paris (75012) · organisme certifié Qualiopi · Constructys"
         title={
           <>
             Formation IA pour les pros du BTP Saint-Quentin-en-Yvelines (78) —{' '}
@@ -144,7 +144,7 @@ export default function FormationIABTPSaintQuentinYvelinesPage() {
               accélérer la structuration — sous contrôle humain.
             </p>
             <p>
-              <strong className="text-slate-900">Laure Olivié (OFC Création d&apos;Entreprise) est basée à Paris (75012)</strong>, avec
+              <strong className="text-slate-900">Laure Olivié (organisme de formation Laure Olivié) est basée à Paris (75012)</strong>, avec
               cœur de SQY : pour une entreprise du secteur, cela veut dire une intervenante disponible pour des
               sessions <strong>intra</strong> (dans vos locaux) ou <strong>inter</strong>, avec une logistique simple et des
               créneaux adaptés aux contraintes terrain en Île-de-France.
@@ -294,7 +294,7 @@ export default function FormationIABTPSaintQuentinYvelinesPage() {
           </h2>
           <div className="mt-6 max-w-3xl space-y-6 text-slate-600">
             <p>
-              La formation est proposée par Laure Olivié, organisme certifié Qualiopi (OFC Création d&apos;Entreprise), et peut être
+              La formation est proposée par Laure Olivié, organisme certifié Qualiopi, et peut être
               financée par OPCO Constructys dans le cadre du plan
               de développement des compétences, selon les règles applicables à votre entreprise (plafonds
               pédagogiques, dossier sur eGestion, délais — voir le{' '}
@@ -426,7 +426,7 @@ export default function FormationIABTPSaintQuentinYvelinesPage() {
       <section className="border-b border-slate-200 bg-slate-50 px-4 py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-display text-xl font-bold text-slate-900">
-            OFC Création d&apos;Entreprise — Saint-Quentin-en-Yvelines et Île-de-France
+            organisme de formation Laure Olivié — Saint-Quentin-en-Yvelines et Île-de-France
           </h2>
           <p className="mt-4 max-w-3xl text-slate-600">
             Organisme certifié Qualiopi, basé à Paris (75012), spécialisé dans l&apos;intégration de

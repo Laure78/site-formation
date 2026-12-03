@@ -1,7 +1,7 @@
 /**
  * Programmes BeWork — source unique des PDF, parcours 7 h / 14 h et modules.
  * Fichiers : `public/bework/programme-bework-parcours-*.pdf` (v1 — septembre 2026).
- * BeWork = marque d'OFC Création d'Entreprise (actions de formation).
+ * BeWork = marque d'organisme de formation Laure Olivié (actions de formation).
  */
 import { getFormationByCode } from '@/data/formations';
 

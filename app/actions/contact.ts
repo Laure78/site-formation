@@ -75,7 +75,7 @@ function buildConfirmationHtml(name: string): string {
     <p>Bonjour${firstName ? ` ${escapeHtml(firstName)}` : ''},</p>
     <p>Je confirme la bonne réception de votre message via le formulaire de contact laureolivie.fr.</p>
     <p>Je reviendrai vers vous après lecture de votre projet.</p>
-    <p>Laure Olivié<br/>OFC Création d'Entreprise — Formation IA pour le BTP</p>
+    <p>Laure Olivié<br/>organisme de formation Laure Olivié — Formation IA pour le BTP</p>
   `;
 }
 
@@ -186,7 +186,7 @@ export async function submitContactFormAction(
     from: 'Laure Olivié <noreply@laureolivie.fr>',
     replyTo: SITE_CONFIG.email,
     to: data.email,
-    subject: 'Votre demande — OFC Création d’Entreprise',
+    subject: 'Votre demande — organisme de formation Laure Olivié',
     html: buildConfirmationHtml(data.name),
   });
 

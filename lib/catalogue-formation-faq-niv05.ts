@@ -28,7 +28,7 @@ export const FAQ_MOE_NIV05: FAQItem[] = [
   },
   {
     q: 'Quelle formation IA pour un cabinet de maîtrise d’œuvre en Île-de-France ?',
-    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en inter à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE/MOEX (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié, OFC Création d’Entreprise.`,
+    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en inter à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE/MOEX (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié.`,
   },
   {
     q: 'L’IA peut-elle contrôler une situation de travaux ?',
@@ -54,5 +54,5 @@ export const FAQ_MOE_NIV05: FAQItem[] = [
 
 /** Bloc « Qui forme ? » — satisfaction via indicateurs (pas de chiffre en dur). */
 export function formationMoeQuiFormeHtml(): string {
-  return `Laure Olivié, fondatrice de l’organisme de formation OFC Création d’Entreprise (certifié Qualiopi, actions de formation), 7 ans dans le BTP comme ex-dirigeante d’ALIA BTP (travaux publics, Île-de-France), instructrice LinkedIn Learning (IA BTP). Satisfaction : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">nos indicateurs</a>.`;
+  return `Laure Olivié, fondatrice de l’organisme de formation Laure Olivié (certifié Qualiopi, actions de formation), 7 ans dans le BTP comme ex-dirigeante d’ALIA BTP (travaux publics, Île-de-France), instructrice LinkedIn Learning (IA BTP). Satisfaction : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">nos indicateurs</a>.`;
 }

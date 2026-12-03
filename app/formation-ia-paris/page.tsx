@@ -218,7 +218,7 @@ export default function FormationIaParisPage() {
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               La formation IA BTP à Paris s&apos;adresse aux équipes qui produisent des documents de chantier
               et d&apos;études au quotidien. En {DUREE_NIV01} de présentiel, vous travaillez ChatGPT et Claude sur
-              vos pièces réelles — pas sur des exemples fictifs. OFC Création d&apos;Entreprise est certifié
+              vos pièces réelles — pas sur des exemples fictifs. organisme de formation Laure Olivié est certifié
               Qualiopi ; satisfaction {formatNoteSatisfactionAffichageComplet()}.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
@@ -486,7 +486,7 @@ export default function FormationIaParisPage() {
               Financement
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-              Laure Olivié, organisme certifié Qualiopi (OFC Création d&apos;Entreprise), est certifié pour les actions de formation.{' '}
+              Laure Olivié, organisme certifié Qualiopi, est certifié pour les actions de formation.{' '}
               {FINANCEMENT_FORMULATION_PRUDENTE} Les plafonds, le reste à charge et les délais de dépôt
               dépendent de votre dossier — aucune prise en charge n&apos;est présentée comme garantie.
             </p>

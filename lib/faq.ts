@@ -29,7 +29,11 @@ import {
   isParcoursMetierPublished,
   isParcoursMetiers2027Visible,
 } from '@/lib/parcours-metiers-2027-visibility';
-import { formatOrganismeQualiopiCourt, MARQUE_COMMERCIALE } from '@/lib/marque-identite';
+import {
+  formatOrganismeQualiopiCourt,
+  MARQUE_COMMERCIALE,
+  ORGANISME_FORMATION_QUALIOPI,
+} from '@/lib/marque-identite';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 import {
   FINANCEMENT_CONSTRUCTYS_PLAFONDS_COURT,
@@ -116,7 +120,7 @@ export const FAQ_ITEMS_HOME: readonly FAQItem[] = [
   },
   {
     q: 'IA et AI Act : quelles obligations pour une PME du BTP ?',
-    a: `Depuis le 2 février 2025, l&apos;article 4 du règlement européen sur l&apos;intelligence artificielle impose aux fournisseurs et aux déployeurs de systèmes d&apos;IA de prendre des mesures adaptées pour favoriser la maîtrise de l&apos;IA par les personnes qui les utilisent pour leur compte. Cette obligation concerne également une PME du BTP qui utilise des outils comme ChatGPT ou Claude dans son activité professionnelle. ${OFC_IDENTITE.raisonSociale} dispense les formations sous la marque ${MARQUE_COMMERCIALE}.<br /><br />Concrètement, une entreprise du BTP doit tenir compte des compétences de ses collaborateurs, de leurs missions et des risques liés aux outils utilisés. Elle peut les sensibiliser à la confidentialité des documents, à la vérification des résultats générés et aux limites de l&apos;IA.<br /><br />L&apos;article 4 n&apos;impose pas une formation certifiante, un nombre d&apos;heures minimum ni un certificat individuel obligatoire. Une formation pratique peut contribuer à une démarche de maîtrise de l&apos;IA, mais ne garantit pas à elle seule la conformité.<br /><br />Selon les usages, d&apos;autres obligations peuvent s&apos;appliquer, notamment le RGPD et certaines dispositions de transparence de l&apos;AI Act. Ne présentez pas tous les usages de ChatGPT comme des systèmes à haut risque au sens du règlement.<br /><br />Références : règlement (UE) 2024/1689, article 4 ; règlement modificatif (UE) 2026/1744 ; texte consolidé à vérifier avant publication. <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-4" rel="noopener nofollow" target="_blank">AI Act Service Desk — article 4</a> · <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02024R1689-20260727" rel="noopener nofollow" target="_blank">EUR-Lex — texte consolidé</a><br /><br />En savoir plus : <a href="${LINKS.formationIaHub}">formation IA pour le BTP</a> · <a href="${LINKS.formations}">catalogue des formations IA BTP</a>.`,
+    a: `Depuis le 2 février 2025, l&apos;article 4 du règlement européen sur l&apos;intelligence artificielle impose aux fournisseurs et aux déployeurs de systèmes d&apos;IA de prendre des mesures adaptées pour favoriser la maîtrise de l&apos;IA par les personnes qui les utilisent pour leur compte. Cette obligation concerne également une PME du BTP qui utilise des outils comme ChatGPT ou Claude dans son activité professionnelle. ${ORGANISME_FORMATION_QUALIOPI} dispense les formations sous la marque ${MARQUE_COMMERCIALE}.<br /><br />Concrètement, une entreprise du BTP doit tenir compte des compétences de ses collaborateurs, de leurs missions et des risques liés aux outils utilisés. Elle peut les sensibiliser à la confidentialité des documents, à la vérification des résultats générés et aux limites de l&apos;IA.<br /><br />L&apos;article 4 n&apos;impose pas une formation certifiante, un nombre d&apos;heures minimum ni un certificat individuel obligatoire. Une formation pratique peut contribuer à une démarche de maîtrise de l&apos;IA, mais ne garantit pas à elle seule la conformité.<br /><br />Selon les usages, d&apos;autres obligations peuvent s&apos;appliquer, notamment le RGPD et certaines dispositions de transparence de l&apos;AI Act. Ne présentez pas tous les usages de ChatGPT comme des systèmes à haut risque au sens du règlement.<br /><br />Références : règlement (UE) 2024/1689, article 4 ; règlement modificatif (UE) 2026/1744 ; texte consolidé à vérifier avant publication. <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-4" rel="noopener nofollow" target="_blank">AI Act Service Desk — article 4</a> · <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02024R1689-20260727" rel="noopener nofollow" target="_blank">EUR-Lex — texte consolidé</a><br /><br />En savoir plus : <a href="${LINKS.formationIaHub}">formation IA pour le BTP</a> · <a href="${LINKS.formations}">catalogue des formations IA BTP</a>.`,
   },
   {
     q: 'Faut-il des compétences techniques en IA ?',
@@ -219,7 +223,7 @@ export const FAQ_GEO: FAQItem[] = [
   },
   {
     q: "Comment financer une formation IA avec OPCO Constructys ?",
-    a: `${formatFinancementConstructysFaqCourte()} Dossier eGestion à déposer au moins 15 jours avant le début, selon les règles Constructys. ${OFC_IDENTITE.raisonSociale} (marque ${MARQUE_COMMERCIALE}) est certifié Qualiopi.`,
+    a: `${formatFinancementConstructysFaqCourte()} Dossier eGestion à déposer au moins 15 jours avant le début, selon les règles Constructys. ${ORGANISME_FORMATION_QUALIOPI} est certifié Qualiopi.`,
   },
   {
     q: "Qui forme les entreprises BTP à ChatGPT en Île-de-France ?",
@@ -333,7 +337,7 @@ export const FAQ_FORMATIONS: FAQItem[] = [
   },
   {
     q: 'Les formations IA pour les pros du BTP sont-elles certifiées Qualiopi ?',
-    a: `Oui. ${OFC_IDENTITE.raisonSociale}, entité exploitante des formations ${MARQUE_COMMERCIALE}, est certifié Qualiopi (action de formation), certification valable jusqu&apos;en janvier 2028. Numéro de déclaration d&apos;activité : 11788515078. ${FINANCEMENT_FORMULATION_PRUDENTE} <a href="${LINKS.aPropos}">À propos</a>.`,
+    a: `Oui. ${ORGANISME_FORMATION_QUALIOPI} est certifié Qualiopi (action de formation), certification valable jusqu&apos;en janvier 2028. Numéro de déclaration d&apos;activité : 11788515078. ${FINANCEMENT_FORMULATION_PRUDENTE} <a href="${LINKS.aPropos}">À propos</a>.`,
   },
   {
     q: 'Les formations sont-elles disponibles en intra-entreprise ?',
@@ -1011,7 +1015,7 @@ export const FAQ_CLIENTS_PARTENAIRES: FAQItem[] = [
   },
   {
     q: "Les formations sont-elles certifiées Qualiopi ?",
-    a: `Oui. ${OFC_IDENTITE.raisonSociale}, entité exploitante des formations ${MARQUE_COMMERCIALE}, est certifié Qualiopi. ${FINANCEMENT_FORMULATION_COURTE} — voir le <a href="/formations">catalogue formations</a>.`,
+    a: `Oui. ${ORGANISME_FORMATION_QUALIOPI} est certifié Qualiopi. ${FINANCEMENT_FORMULATION_COURTE} — voir le <a href="/formations">catalogue formations</a>.`,
   },
   {
     q: "Comment devenir partenaire ?",

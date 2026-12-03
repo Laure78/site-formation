@@ -129,7 +129,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Comment financer la formation (salarié ou entreprise) ?',
-    a: "Laure Olivié, organisme certifié Qualiopi (OFC Création d'Entreprise, enregistré Constructys). Le financement dépend de votre situation et des règles du plan de développement des compétences — étude de dossier au cas par cas.",
+    a: "Laure Olivié, organisme certifié Qualiopi (organisme de formation Laure Olivié, enregistré Constructys). Le financement dépend de votre situation et des règles du plan de développement des compétences — étude de dossier au cas par cas.",
   },
   {
     q: 'Faut-il être bon en informatique ?',
@@ -393,7 +393,7 @@ export default function FormationIaGeometreTpPage() {
             Formation IA géomètre TP — Île-de-France & Grand Paris
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-            OFC Création d’Entreprise · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
+            organisme de formation Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
             {SITE_CONFIG.email}{sitePhoneDisplaySuffix()}
           </p>
         </section>

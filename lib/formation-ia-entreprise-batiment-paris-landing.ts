@@ -39,7 +39,7 @@ export const FORMATION_IA_ENTREPRISE_BATIMENT_PARIS_CONFIG: SeoClusterPageConfig
   introParagraphs: [
     'Les entreprises du bâtiment à Paris et en Île-de-France font former leurs équipes en intra : direction, conducteurs de travaux, appels d\'offres, administratif et bureaux d\'études — sur leurs documents et leurs outils.',
     'La session se déroule en intra (dans vos locaux) ou en inter en région parisienne. Le contenu est calibré sur vos cas : devis, DCE, comptes rendus, mémoires techniques ou courriers récurrents.',
-    'OFC Création d\'Entreprise intervient dans Paris (75), les Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Val-d\'Oise (95), Yvelines (78), Essonne (91) et Seine-et-Marne (77).',
+    'organisme de formation Laure Olivié intervient dans Paris (75), les Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Val-d\'Oise (95), Yvelines (78), Essonne (91) et Seine-et-Marne (77).',
   ],
   useCasesTitle: 'Thématiques couvertes en formation intra',
   useCases: [
@@ -120,6 +120,6 @@ export const FORMATION_IA_ENTREPRISE_BATIMENT_PARIS_CONFIG: SeoClusterPageConfig
     { href: LINKS.formationChatgptBtp, label: 'Formation ChatGPT pour le BTP' },
     { href: LINKS.formationIaAppelsOffresBtp, label: 'Formation IA appels d\'offres BTP' },
     { href: LINKS.formateurIaBtp, label: 'Formateur IA BTP — Laure Olivié' },
-    { href: LINKS.contact, label: 'Contact OFC Création d\'Entreprise' },
+    { href: LINKS.contact, label: 'Contact organisme de formation Laure Olivié' },
   ],
 };

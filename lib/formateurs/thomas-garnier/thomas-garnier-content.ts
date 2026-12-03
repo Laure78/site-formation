@@ -19,7 +19,7 @@ export const THOMAS_GARNIER_METADATA = {
 } as const;
 
 export const THOMAS_GARNIER_EN_BREF =
-  'Thomas Garnier est formateur pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Ancien chargé d’affaires BTP (12 ans), il forme les dirigeants, chargés d’affaires et équipes commerciales des PME du bâtiment sur le devis, le chiffrage et les réponses aux appels d’offres — présentiel en Île-de-France, deux modules catalogue ouverture 2027.';
+  'Thomas Garnier est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien chargé d’affaires BTP (12 ans), il forme les dirigeants, chargés d’affaires et équipes commerciales des PME du bâtiment sur le devis, le chiffrage et les réponses aux appels d’offres — présentiel en Île-de-France, deux modules catalogue ouverture 2027.';
 
 export const THOMAS_FORMATIONS_SECTION_ID = 'thomas-formations' as const;
 
@@ -193,7 +193,7 @@ export function getThomasGarnierFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Quel organisme propose ces formations ?',
-      a: 'Les formations sont proposées par OFC Création d’Entreprise, dont Laure Olivié est la marque commerciale. L’organisme est certifié Qualiopi au titre des actions de formation.',
+      a: `Les formations sont proposées par l’organisme de formation Laure Olivié, certifié Qualiopi au titre des actions de formation.`,
     },
     {
       q: 'Une prise en charge par Constructys est-elle possible ?',

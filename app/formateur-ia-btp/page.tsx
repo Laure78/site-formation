@@ -113,7 +113,7 @@ export default function FormateurIaBtpPage() {
                   Laure Olivié forme les professionnels du BTP à l&apos;intelligence artificielle sur leurs
                   documents réels — devis, DCE, mémoires techniques, comptes rendus de chantier. Ancienne
                   dirigeante d’une entreprise de travaux publics, elle intervient via un organisme certifié
-                  Qualiopi (OFC Création d&apos;Entreprise), en présentiel intra ou inter.
+                  Qualiopi, en présentiel intra ou inter.
                 </p>
               </EnBref>
               <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">

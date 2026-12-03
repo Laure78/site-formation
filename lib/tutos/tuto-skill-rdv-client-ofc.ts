@@ -30,7 +30,7 @@ export const TUTO_SKILL_RDV_CLIENT_OFC: TutoData = {
     'Claude BTP',
     'formation IA pour le BTP',
     'Laure Olivié',
-    "OFC Création d'Entreprise",
+    "organisme de formation Laure Olivié",
   ],
   ogImageAlt: RESSOURCES_MINIATURES.tutoRdvClient.alt,
 

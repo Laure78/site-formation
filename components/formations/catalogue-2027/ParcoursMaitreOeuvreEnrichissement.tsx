@@ -302,7 +302,7 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
             Laure Olivié, formatrice IA spécialisée BTP — {formatAnneesExperienceBTP()} d’expérience terrain dont
             l’exercice de direction d’une entreprise de travaux publics en Île-de-France.
           </li>
-          <li>OFC Création d’Entreprise, organisme certifié Qualiopi n° 520911-2 (actions de formation).</li>
+          <li>organisme de formation Laure Olivié, organisme certifié Qualiopi n° 520911-2 (actions de formation).</li>
           <li>Instructrice LinkedIn Learning (cours dédiés à l’IA) et Activateur France Num.</li>
           <li>Références : FFB Grand Paris, FFB Île-de-France, FFB Artisans, CSFE, CPB, Le Moniteur Formations.</li>
           <li>Exercices sur dossiers anonymisés inspirés de missions MOE/MOEX — validation humaine systématique.</li>

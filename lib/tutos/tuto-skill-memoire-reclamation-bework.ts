@@ -30,7 +30,7 @@ export const TUTO_SKILL_MEMOIRE_RECLAMATION_BEWORK: TutoData = {
     'Claude BTP',
     'formation IA pour le BTP',
     'Laure Olivié',
-    "OFC Création d'Entreprise",
+    "organisme de formation Laure Olivié",
   ],
   ogImageAlt:
     'Créer un skill Mémoire de réclamation — tuto offert PDF gratuit, formation IA BTP',

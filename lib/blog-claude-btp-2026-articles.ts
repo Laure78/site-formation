@@ -213,7 +213,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
         type: 'paragraph',
         title: 'Financement OPCO et passage à l’action',
         content:
-          'OFC Création d’Entreprise est un organisme certifié Qualiopi (actions de formation). Selon votre branche et votre plan de développement des compétences, un financement OPCO Constructys est possible — session 4 h en présentiel, déploiement des cas d’usage dès la semaine suivante selon votre organisation. Consultez la page financement Constructys ou le catalogue formations pour en savoir plus.',
+          'organisme de formation Laure Olivié est un organisme certifié Qualiopi (actions de formation). Selon votre branche et votre plan de développement des compétences, un financement OPCO Constructys est possible — session 4 h en présentiel, déploiement des cas d’usage dès la semaine suivante selon votre organisation. Consultez la page financement Constructys ou le catalogue formations pour en savoir plus.',
       },
       {
         type: 'paragraph',
@@ -260,7 +260,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
         type: 'definition',
         title: 'En bref',
         content:
-          'Ce guide synthétise une approche avancée mais accessible : Claude Code pour agir sur vos fichiers et votre site, les Projects pour garder le contexte de votre entreprise, les Skills pour figer vos règles et commandes métier, et le MCP pour connecter Claude à Drive, Gmail, Notion ou votre calendrier. Il s’appuie sur le support de formation « Guide avancé Claude » (OFC Création d’Entreprise) et sur les modules PITEL (prompts, assistants) utilisés en session.',
+          'Ce guide synthétise une approche avancée mais accessible : Claude Code pour agir sur vos fichiers et votre site, les Projects pour garder le contexte de votre entreprise, les Skills pour figer vos règles et commandes métier, et le MCP pour connecter Claude à Drive, Gmail, Notion ou votre calendrier. Il s’appuie sur le support de formation « Guide avancé Claude »  et sur les modules PITEL (prompts, assistants) utilisés en session.',
       },
       {
         type: 'html',
@@ -414,7 +414,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
         title: 'Questions fréquentes',
         content: [
           'Faut-il savoir coder ? — Non pour l’usage conversationnel et une partie des Projects / Skills. Claude Code et MCP demandent un accompagnement et des précautions (sécurité, sauvegardes).',
-          'Est-ce compatible Qualiopi et Constructys ? — Les formations délivrées par OFC Création d’Entreprise sont certifiées Qualiopi ; le financement passe par votre OPCO (souvent Constructys pour le BTP) selon éligibilité.',
+          'Est-ce compatible Qualiopi et Constructys ? — Les formations délivrées par l’organisme de formation Laure Olivié sont certifiées Qualiopi ; le financement passe par votre OPCO (souvent Constructys pour le BTP) selon éligibilité.',
           'Où héberger les données ? — Ne mettez pas de données personnelles sensibles dans des outils non validés par votre entreprise. Anonymisez les exemples en session et respectez le RGPD.',
         ],
       },

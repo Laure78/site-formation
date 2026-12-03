@@ -20,7 +20,7 @@ export const CHRISTOPHE_DELGERY_METADATA = {
 } as const;
 
 export const CHRISTOPHE_DELGERY_EN_BREF =
-  'Christophe Delgery est formateur en intelligence artificielle appliquée au BTP pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Ingénieur Centrale Méditerranée, ancien manager logistique chez Vinci Construction et Bouygues Bâtiment, il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel selon les zones et disponibilités.';
+  'Christophe Delgery est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ingénieur Centrale Méditerranée, ancien manager logistique chez Vinci Construction et Bouygues Bâtiment, il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel selon les zones et disponibilités.';
 
 export const CHRISTOPHE_HERO_LEAD =
   'De la conformité des dossiers à l’automatisation métier : des méthodes vérifiables pour intégrer ChatGPT et Claude dans le quotidien BTP.';

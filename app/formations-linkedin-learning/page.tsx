@@ -321,7 +321,7 @@ export default function FormationsLinkedInLearningPage() {
                 traités viennent du quotidien du bâtiment et des travaux publics.
               </p>
               <p>
-                Les actions de formation OFC Création d&apos;Entreprise sont dispensées par un organisme certifié Qualiopi.
+                Les actions de formation organisme de formation Laure Olivié sont dispensées par un organisme certifié Qualiopi.
                 Interventions et partenariats : FFB Grand Paris · CSFE · CNAM · Le Moniteur Formations.
               </p>
               <p>
@@ -555,7 +555,7 @@ export default function FormationsLinkedInLearningPage() {
                 Formatrice IA spécialisée BTP · Instructrice LinkedIn Learning
               </p>
               <p className="mt-3">
-                Ancienne dirigeante d’une entreprise de travaux publics, {formatAnneesExperienceBTP()} · formatrice IA depuis 2022. OFC Création d&apos;Entreprise —
+                Ancienne dirigeante d’une entreprise de travaux publics, {formatAnneesExperienceBTP()} · formatrice IA depuis 2022. organisme de formation Laure Olivié —
                 Qualiopi. {formatProsFormesEtNoteQualiopi()} Partenaires : FFB Grand Paris, CSFE, CNAM, Le Moniteur Formations.
               </p>
             </div>

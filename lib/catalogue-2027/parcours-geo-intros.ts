@@ -50,7 +50,7 @@ const PREREQUIS: Record<ParcoursId, string> = {
 
 const FINANCEMENT: Record<ParcoursId, string> = {
   'dirigeant-pme-btp':
-    'Le parcours peut être financé module par module selon l’éligibilité OPCO ; l’intra-entreprise est sur devis. OFC Création d’Entreprise, organisme certifié Qualiopi, dispense les sessions en présentiel.',
+    'Le parcours peut être financé module par module selon l’éligibilité OPCO ; l’intra-entreprise est sur devis. organisme de formation Laure Olivié, organisme certifié Qualiopi, dispense les sessions en présentiel.',
   'charge-affaires-btp':
     'Inter ou intra en Île-de-France : calendrier confirmé après étude de votre demande. Une prise en charge Constructys peut être étudiée selon vos critères — sans garantie de remboursement.',
   'conducteur-de-travaux':

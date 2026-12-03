@@ -125,7 +125,7 @@ export async function POST(req: Request) {
         <p>Vous y trouverez : l’anatomie d’un skill en 4 briques, un tutoriel en 7 étapes (30 min), 5 cas d’usage BTP et un template de paramétrage à copier-coller.</p>
         <p><a href="${downloadUrl}" style="display:inline-block;background:#377CF3;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;">Télécharger le PDF</a></p>
         <p>Une question ? Répondez à ce message.</p>
-        <p>À très vite,<br/>Laure Olivié<br/>OFC Création d’Entreprise — Qualiopi · Constructys</p>
+        <p>À très vite,<br/>Laure Olivié<br/>organisme de formation Laure Olivié — Qualiopi · Constructys</p>
       `,
       attachments: [
         {

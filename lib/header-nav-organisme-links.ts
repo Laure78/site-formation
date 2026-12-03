@@ -36,7 +36,7 @@ const ORGANISME_QUALITE_LINKS: readonly HeaderNavLink[] = [
   {
     href: LINKS.qualiopi,
     label: 'Certification Qualiopi',
-    title: 'Certification Qualiopi OFC Création d’Entreprise',
+    title: 'Certification Qualiopi — organisme de formation Laure Olivié',
   },
 ] as const;
 

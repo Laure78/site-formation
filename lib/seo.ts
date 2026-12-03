@@ -1,5 +1,5 @@
 /**
- * Configuration SEO et GEO pour Laure Olivié / OFC Création d'Entreprise
+ * Configuration SEO et GEO pour Laure Olivié / organisme de formation Laure Olivié
  * Formation IA appliquée au bâtiment — Île-de-France, siège Paris 12e
  */
 
@@ -69,7 +69,7 @@ export const GOOGLE_SITE_VERIFICATION =
 
 export const SITE_CONFIG = {
   name: 'Laure Olivié',
-  legalName: 'OFC Création d\'Entreprise',
+  legalName: 'organisme de formation Laure Olivié',
   /** ≤ ~120 car. — le layout ajoute « Laure Olivié, formatrice IA appliquée au bâtiment. » (meta SERP totale ≈ 155 car.) */
   description:
     `Formation IA pour le BTP et formation IA appliquée au bâtiment en Île-de-France : ${IDF_ZONE_INTERVENTION}. Formation IA travaux publics, ChatGPT, Qualiopi, Constructys. ${formatNoteSatisfactionAffichageComplet()}.`,
@@ -345,7 +345,7 @@ export function getCourseSchema({
   name: string;
   description: string;
   path: string;
-  /** @deprecated Conservé pour compatibilité — provider fixé à OFC Création d'Entreprise */
+  /** @deprecated Conservé pour compatibilité — provider fixé à organisme de formation Laure Olivié */
   providerName?: string;
   areaServed?: string[];
   instructorName?: string;

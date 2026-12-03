@@ -6,7 +6,7 @@ const { meta } = getBarometre2026();
 export const BAROMETRE_IA_BTP_FAQ: readonly FAQItem[] = [
   {
     q: 'Qu’est-ce que le baromètre IA BTP Île-de-France ?',
-    a: 'C’est une publication annuelle d’OFC Création d’Entreprise qui agrège, de façon anonyme, les réponses au questionnaire de positionnement adressé aux participants avant les formations IA BTP en Île-de-France.',
+    a: `C’est une publication annuelle de l’organisme de formation Laure Olivié qui agrège, de façon anonyme, les réponses au questionnaire de positionnement adressé aux participants avant les formations IA BTP en Île-de-France.`,
   },
   {
     q: 'Combien de répondants pour l’édition 2026 ?',
@@ -22,6 +22,6 @@ export const BAROMETRE_IA_BTP_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Puis-je citer ces chiffres ?',
-    a: 'Oui, avec la source « Baromètre IA BTP Île-de-France 2026 — OFC Création d’Entreprise (Laure Olivié) » et le lien vers cette page. Chaque tableau indique l’effectif (n) utilisé.',
+    a: 'Oui, avec la source « Baromètre IA BTP Île-de-France 2026 — organisme de formation Laure Olivié (Laure Olivié) » et le lien vers cette page. Chaque tableau indique l’effectif (n) utilisé.',
   },
 ];

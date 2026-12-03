@@ -24,7 +24,7 @@ const META_DESCRIPTION =
   'Structurer DPGF et quantitatifs avec l’IA : méthode en 5 étapes, croisement CCTP et métré. Formation IA BTP en présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.';
 
 const EN_BREF =
-  'La DPGF (décomposition du prix global et forfaitaire) décline le marché poste par poste ; le quantitatif en fixe les quantités estimatives. Laure Olivié, OFC Création d’Entreprise, décrit comment ChatGPT ou Claude aident à structurer des bordereaux et repérer les écarts CCTP — plans, métré et prix restent contrôlés par le MOE, le métreur ou l’économiste, en présentiel en Île-de-France.';
+  'La DPGF (décomposition du prix global et forfaitaire) décline le marché poste par poste ; le quantitatif en fixe les quantités estimatives. Laure Olivié, décrit comment ChatGPT ou Claude aident à structurer des bordereaux et repérer les écarts CCTP — plans, métré et prix restent contrôlés par le MOE, le métreur ou l’économiste, en présentiel en Île-de-France.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

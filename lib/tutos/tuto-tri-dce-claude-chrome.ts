@@ -33,7 +33,7 @@ export const TUTO_TRI_DCE_CLAUDE_CHROME: TutoData = {
     'pipeline commerciale BTP',
     'formation IA pour les pros du BTP',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

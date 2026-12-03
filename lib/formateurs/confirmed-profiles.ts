@@ -18,7 +18,7 @@ export const FORMATEUR_LAURE_OLIVIE: FormateurProfile = {
   intitule:
     'Formatrice en intelligence artificielle appliquée au BTP — fondatrice et coordinatrice pédagogique',
   parcours:
-    'Fondatrice d’OFC Création d’Entreprise, Laure Olivié accompagne les PME du BTP dans l’utilisation opérationnelle de l’IA. Elle coordonne l’équipe de formateurs, anime les formations de niveaux 1 et 2 du catalogue IA et intervient comme instructrice LinkedIn Learning.',
+    'Fondatrice d’organisme de formation Laure Olivié accompagne les PME du BTP dans l’utilisation opérationnelle de l’IA. Elle coordonne l’équipe de formateurs, anime les formations de niveaux 1 et 2 du catalogue IA et intervient comme instructrice LinkedIn Learning.',
   specialites: [
     'Intelligence artificielle appliquée au bâtiment et aux travaux publics',
     'Analyse des DCE, CCTP et CCAP',

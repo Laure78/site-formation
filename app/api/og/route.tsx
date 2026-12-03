@@ -29,7 +29,7 @@ export async function GET(request: Request) {
             marginBottom: '20px',
           }}
         >
-          {`${category} · Laure Olivié — OFC Création d'Entreprise`}
+          {`${category} · Laure Olivié — organisme de formation Laure Olivié`}
         </div>
         <div
           style={{

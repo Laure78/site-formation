@@ -73,7 +73,7 @@ export function FormationsContact2027({
         </div>
         <aside className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 lg:sticky lg:top-24">
           <h3 className="font-display text-base font-bold text-[#101936]">Contact direct</h3>
-          <p className="mt-2 text-sm text-slate-600">Laure Olivié — OFC Création d&apos;Entreprise</p>
+          <p className="mt-2 text-sm text-slate-600">Laure Olivié — organisme de formation Laure Olivié</p>
           {parcoursMetiersContext ? (
             <p className="mt-2 text-xs leading-relaxed text-slate-600">{PARCOURS_QUALIOPI_ORGANISME}</p>
           ) : null}

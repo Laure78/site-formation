@@ -340,7 +340,7 @@ export const GUIDE_CLAUDE_BTP_FAQ: readonly GuideFaqItem[] = [
   {
     question: 'Existe-t-il une formation Claude dédiée au BTP ?',
     answer:
-      'Oui : la formation « Maîtriser Claude AI pour le BTP » (7 h, présentiel en Île-de-France) est dispensée par OFC Création d’Entreprise, certifié Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.',
+      'Oui : la formation « Maîtriser Claude AI pour le BTP » (7 h, présentiel en Île-de-France) est dispensée par l’organisme de formation Laure Olivié, certifié Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.',
   },
 ] as const;
 
@@ -355,4 +355,4 @@ export const GUIDE_CLAUDE_BTP_RESSOURCES_LINKS = [
 ] as const;
 
 export const GUIDE_CLAUDE_BTP_EN_BREF =
-  'Le guide Claude BTP explique, en 25 pages et avec des captures d’écran, comment un conducteur de travaux utilise Claude au quotidien : comptes rendus de chantier, courriers, synthèse de CCTP, planning et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en entreprise, en présentiel en Île-de-France.';
+  'Le guide Claude BTP explique, en 25 pages et avec des captures d’écran, comment un conducteur de travaux utilise Claude au quotidien : comptes rendus de chantier, courriers, synthèse de CCTP, planning et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (organisme de formation Laure Olivié, certifié Qualiopi) à partir de ses formations en entreprise, en présentiel en Île-de-France.';

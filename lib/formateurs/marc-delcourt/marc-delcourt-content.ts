@@ -22,7 +22,7 @@ export const MARC_DELCOURT_METADATA = {
 } as const;
 
 export const MARC_DELCOURT_EN_BREF =
-  'Marc Delcourt est formateur pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel en Île-de-France.';
+  'Marc Delcourt est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel en Île-de-France.';
 
 export const MARC_FORMATIONS_SECTION_ID = 'marc-formations' as const;
 
@@ -114,7 +114,7 @@ export function getMarcDelcourtFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Quel organisme propose ces formations ?',
-      a: 'Les formations sont proposées par OFC Création d’Entreprise, dont Laure Olivié est la marque commerciale. L’organisme est certifié Qualiopi au titre des actions de formation.',
+      a: `Les formations sont proposées par l’organisme de formation Laure Olivié, certifié Qualiopi au titre des actions de formation.`,
     },
     {
       q: 'Une prise en charge par Constructys est-elle possible ?',

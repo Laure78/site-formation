@@ -23,7 +23,7 @@ export const LAURE_OLIVIE_METADATA = {
 } as const;
 
 export const LAURE_OLIVIE_EN_BREF =
-  'Laure Olivié est fondatrice et formatrice principale d’OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Formatrice en intelligence artificielle appliquée au BTP, elle coordonne l’équipe, anime les formations de niveaux 1 et 2 du catalogue IA en présentiel en Île-de-France et est instructrice LinkedIn Learning.';
+  'Laure Olivié est fondatrice et formatrice principale d’organisme de formation Laure Olivié, certifié Qualiopi. Formatrice en intelligence artificielle appliquée au BTP, elle coordonne l’équipe, anime les formations de niveaux 1 et 2 du catalogue IA en présentiel en Île-de-France et est instructrice LinkedIn Learning.';
 
 export const LAURE_FORMATIONS_SECTION_ID = 'laure-formations' as const;
 
@@ -72,7 +72,7 @@ export type LaureTimelineStep = {
 export const LAURE_TIMELINE: readonly LaureTimelineStep[] = [
   {
     periode: 'Depuis 2022',
-    titre: 'Formatrice IA BTP — OFC Création d’Entreprise',
+    titre: 'Formatrice IA BTP — organisme de formation Laure Olivié',
     intro: 'Laure Olivié (marque commerciale et formatrice principale).',
     bullets: [
       'Conception et animation de formations IA BTP.',
@@ -160,7 +160,7 @@ export const LAURE_FORMATIONS_INTRO =
   'Laure Olivié coordonne l’équipe pédagogique et anime les sept formations IA BTP de niveaux 1 et 2 du catalogue publié (initiation à maîtrise d’œuvre et assistants IA), en présentiel en Île-de-France.';
 
 export const LAURE_QUI_EST_BODY =
-  'Laure Olivié est fondatrice et coordinatrice pédagogique d’OFC Création d’Entreprise (marque Laure Olivié), organisme certifié Qualiopi. Après sept années dans le BTP dont la direction d’ALIA BTP, et dix années au CNFPT, elle forme les équipes du secteur à l’usage professionnel de ChatGPT et Claude. Elle anime les formations catalogue de niveaux 1 et 2 en présentiel en Île-de-France, pilote l’équipe de formateurs et publie des cours LinkedIn Learning sur l’IA appliquée au BTP.';
+  'Laure Olivié est fondatrice et coordinatrice pédagogique d’organisme de formation Laure Olivié, certifié Qualiopi. Après sept années dans le BTP dont la direction d’ALIA BTP, et dix années au CNFPT, elle forme les équipes du secteur à l’usage professionnel de ChatGPT et Claude. Elle anime les formations catalogue de niveaux 1 et 2 en présentiel en Île-de-France, pilote l’équipe de formateurs et publie des cours LinkedIn Learning sur l’IA appliquée au BTP.';
 
 export const LAURE_PUBLIC_CIBLE = [
   'Dirigeants de PME du bâtiment et des travaux publics',
@@ -174,7 +174,7 @@ export const LAURE_PUBLIC_CIBLE = [
 const LAURE_MAILLAGE_ALL = [
   { href: LINKS.formateurs, label: 'Nos formateurs' },
   { href: LINKS.formations, label: 'Catalogue des formations IA BTP' },
-  { href: LINKS.aPropos, label: 'Organisme OFC Création d’Entreprise' },
+  { href: LINKS.aPropos, label: 'Organisme de formation Laure Olivié' },
   { href: LINKS.ressources, label: 'Guides IA BTP' },
   { href: LINKS.financement, label: 'Financement OPCO' },
 ] as const;
@@ -189,7 +189,7 @@ export function getLaureOlivieFaqItems(): readonly FAQItem[] {
   return [
     {
       q: 'Qui est Laure Olivié ?',
-      a: 'Laure Olivié est une formatrice spécialisée en intelligence artificielle appliquée au bâtiment et aux travaux publics. Ancienne dirigeante d’ALIA BTP, elle est fondatrice d’OFC Création d’Entreprise, organisme certifié Qualiopi.',
+      a: `Laure Olivié est une formatrice spécialisée en intelligence artificielle appliquée au bâtiment et aux travaux publics. Ancienne dirigeante d’ALIA BTP, elle est fondatrice de l’organisme de formation Laure Olivié, certifié Qualiopi.`,
     },
     {
       q: 'Quelle est son expérience dans le BTP ?',
@@ -208,8 +208,8 @@ export function getLaureOlivieFaqItems(): readonly FAQItem[] {
       a: 'En présentiel, exclusivement en Île-de-France, auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics.',
     },
     {
-      q: 'Quel est le lien entre Laure Olivié et OFC Création d’Entreprise ?',
-      a: 'Laure Olivié est la fondatrice et la formatrice principale d’OFC Création d’Entreprise. Son nom constitue également la marque commerciale de l’organisme.',
+      q: 'Laure Olivié, c’est l’organisme ou la personne ?',
+      a: `Laure Olivié est la fondatrice et la formatrice principale de l’organisme de formation certifié Qualiopi qui porte son nom.`,
     },
     {
       q: 'Les formations sont-elles finançables par Constructys ?',
@@ -233,7 +233,7 @@ export const LAURE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
     'De la direction d’entreprise BTP à la formation IA : une expertise terrain au service des équipes du bâtiment et des travaux publics.',
   introParagraphs: [
     'Ancienne dirigeante d’ALIA BTP (travaux publics, Île-de-France, 2017-2024), Laure Olivié s’appuie sur sept années d’expérience dans le BTP et dix années au CNFPT en gestion de formations professionnelles.',
-    'Fondatrice d’OFC Création d’Entreprise, organisme certifié Qualiopi, elle conçoit et anime des formations en intelligence artificielle adaptées aux métiers du bâtiment et des travaux publics.',
+    `Fondatrice de l’organisme de formation Laure Olivié, certifié Qualiopi, elle conçoit et anime des formations en intelligence artificielle adaptées aux métiers du bâtiment et des travaux publics.`,
     'Instructrice LinkedIn Learning, elle coordonne l’équipe pédagogique et intervient sur les programmes de niveaux 1 et 2 du catalogue en présentiel en Île-de-France.',
   ],
   visioSrc: 'formateur-laure-olivie-hero',

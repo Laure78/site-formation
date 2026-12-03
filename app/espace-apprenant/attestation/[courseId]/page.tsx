@@ -67,7 +67,7 @@ export default async function AttestationPage({
 
         <div className="mt-12 space-y-4">
           <p className="text-slate-700">
-            Je soussignée, <strong>Laure Olivié</strong>, formatrice au titre de l&apos;organisme OFC Création d&apos;Entreprise,
+            Je soussignée, <strong>Laure Olivié</strong>, formatrice au titre de l&apos;organisme organisme de formation Laure Olivié,
             certifie que :
           </p>
           <p className="text-center text-lg font-semibold text-slate-900">{name}</p>
@@ -88,7 +88,7 @@ export default async function AttestationPage({
             <p className="text-sm text-slate-500">Fait le {today}</p>
           </div>
           <div className="text-right">
-            <p className="text-sm font-medium text-slate-700">OFC Création d&apos;Entreprise</p>
+            <p className="text-sm font-medium text-slate-700">organisme de formation Laure Olivié</p>
             <p className="text-xs text-slate-500">Organisme certifié Qualiopi</p>
             <p className="text-xs text-slate-500">{SITE_CONFIG.identifiantsOrganismeLine}</p>
           </div>

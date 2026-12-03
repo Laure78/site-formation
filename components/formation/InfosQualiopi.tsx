@@ -238,7 +238,7 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
             <h3 className="font-semibold text-slate-900">Indicateurs de résultats</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-slate-700">
-            En {new Date().getFullYear()}, OFC Création d&apos;Entreprise publie ses indicateurs de résultats
+            En {new Date().getFullYear()}, organisme de formation Laure Olivié publie ses indicateurs de résultats
             Qualiopi sur plus de{' '}
             <strong></strong> ({getStatsFreshnessLabel()}
             ).

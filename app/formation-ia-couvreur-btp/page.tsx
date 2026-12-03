@@ -128,7 +128,7 @@ const FAQ_ITEMS = [
   {
     question: 'La formation est-elle finançable via Constructys ?',
     answer:
-      "OFC Création d'Entreprise est certifié Qualiopi. Les entreprises de couverture cotisant à Constructys (ou à leur OPCO) peuvent demander une prise en charge selon statut, branche et conditions en vigueur — financement OPCO possible selon éligibilité, jamais présenté comme acquis. Le dossier se prépare après la visio découverte.",
+      "organisme de formation Laure Olivié est certifié Qualiopi. Les entreprises de couverture cotisant à Constructys (ou à leur OPCO) peuvent demander une prise en charge selon statut, branche et conditions en vigueur — financement OPCO possible selon éligibilité, jamais présenté comme acquis. Le dossier se prépare après la visio découverte.",
   },
   {
     question: 'Quelle durée et quel format ?',

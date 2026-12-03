@@ -39,6 +39,6 @@ export const MANUEL_GOMEZ_DIPLOMES_DRAFT = [
   { annee: '2025', intitule: 'Formation IRVE — SOGINOV' },
   {
     annee: '2026',
-    intitule: 'Maîtriser Claude AI pour le BTP — OFC Création d’Entreprise',
+    intitule: 'Maîtriser Claude AI pour le BTP — organisme de formation Laure Olivié',
   },
 ] as const;

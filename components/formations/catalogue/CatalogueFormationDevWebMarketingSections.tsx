@@ -92,8 +92,7 @@ export function CatalogueFormationDevWebQualiopiEngagementSection() {
             Formation Qualiopi : quel cadre pour créer un ERP BTP avec l&apos;IA&nbsp;?
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Cette formation est dispensée par <strong className="font-semibold text-slate-800">OFC Création
-            d&apos;Entreprise</strong>, organisme certifié Qualiopi au titre des actions de formation.
+            Cette formation est dispensée par <strong className="font-semibold text-slate-800">organisme de formation Laure Olivié</strong>, organisme certifié Qualiopi au titre des actions de formation.
           </p>
           <p className="mt-2 text-base leading-relaxed text-slate-600">
             Un cadre pédagogique structuré pour apprendre, pratiquer et progresser sur votre propre projet

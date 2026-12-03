@@ -34,7 +34,7 @@ export const TUTO_CR_CHANTIER: TutoData = {
     'maître d\'œuvre',
     'formation IA pour le BTP',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

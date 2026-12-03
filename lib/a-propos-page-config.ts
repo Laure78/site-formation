@@ -9,7 +9,7 @@ import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import type { FAQItem } from '@/lib/faq';
 import { LINKS } from '@/lib/internal-links';
 import { LOGO_MONITEUR_FORMATIONS } from '@/lib/client-logos';
-import { MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
+import { MENTION_MARQUE_EXPLOITANTE, ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
 import { OFC_IDENTITE, QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
 import { SCHEMA_CONTACT } from '@/lib/schema-constants';
 import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
@@ -32,7 +32,7 @@ export const A_PROPOS_PAGE_HERO_LEAD = [
 ] as const;
 
 /** Bloc GEO « En bref » — visible sous le H1. */
-export const A_PROPOS_PAGE_EN_BREF = `Laure Olivié est la marque commerciale d’OFC Création d’Entreprise, organisme certifié Qualiopi spécialisé dans la formation en intelligence artificielle appliquée au BTP. ${sitePresentationZonesFormation()}`;
+export const A_PROPOS_PAGE_EN_BREF = `${ORGANISME_FORMATION_QUALIOPI}, spécialisé dans la formation en intelligence artificielle appliquée au BTP. ${sitePresentationZonesFormation()}`;
 
 export const A_PROPOS_PAGE_UPDATED_AT = getPillarPageContentUpdatedAt('/a-propos');
 
@@ -228,13 +228,13 @@ export const A_PROPOS_REFERENCES_LOGOS = [
 
 /** Description JSON-LD Person — extrait legacy (fiche fondatrice = source détaillée). */
 export function getAProposPagePersonDescription(): string {
-  return `Fondatrice et coordinatrice pédagogique — ${MENTION_MARQUE_EXPLOITANTE} Organisme certifié Qualiopi, formation IA BTP en présentiel Île-de-France.`;
+  return `Fondatrice et coordinatrice pédagogique — ${MENTION_MARQUE_EXPLOITANTE} Formation IA BTP en présentiel Île-de-France.`;
 }
 
 export const FAQ_A_PROPOS_PAGE: FAQItem[] = [
   {
     q: 'Qu’est-ce que l’organisme de formation Laure Olivié ?',
-    a: `Laure Olivié est la marque commerciale d’${OFC_IDENTITE.raisonSociale}, organisme certifié Qualiopi spécialisé dans la formation en intelligence artificielle appliquée au bâtiment et aux travaux publics. <a href="${LINKS.qualiopi}">Certification Qualiopi</a> · <a href="${LINKS.formations}">Catalogue des formations</a>.`,
+    a: `${ORGANISME_FORMATION_QUALIOPI}, spécialisé dans la formation en intelligence artificielle appliquée au bâtiment et aux travaux publics. <a href="${LINKS.qualiopi}">Certification Qualiopi</a> · <a href="${LINKS.formations}">Catalogue des formations</a>.`,
   },
   {
     q: 'Qui dispense nos formations ?',
@@ -254,7 +254,7 @@ export const FAQ_A_PROPOS_PAGE: FAQItem[] = [
   },
   {
     q: 'Notre organisme est-il certifié Qualiopi ?',
-    a: `Oui. ${OFC_IDENTITE.raisonSociale} est certifié Qualiopi au titre des actions de formation (certificat n° ${QUALIOPI_LEGAL.certificatNumero}). <a href="${LINKS.certificatQualiopi}">Voir le certificat</a>.`,
+    a: `Oui. L’organisme de formation Laure Olivié est certifié Qualiopi au titre des actions de formation (certificat n° ${QUALIOPI_LEGAL.certificatNumero}). <a href="${LINKS.certificatQualiopi}">Voir le certificat</a>.`,
   },
   {
     q: 'Une prise en charge par Constructys est-elle possible ?',

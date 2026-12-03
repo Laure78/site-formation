@@ -160,7 +160,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Comment financer la formation si je suis assistante administrative salariée ?',
-    a: "Laure Olivié, organisme certifié Qualiopi (OFC Création d'Entreprise, enregistré Constructys). Le financement dépend de votre employeur et des règles du plan de développement des compétences — aucune promesse de « zéro reste à charge » sans étude de dossier.",
+    a: "Laure Olivié, organisme certifié Qualiopi (organisme de formation Laure Olivié, enregistré Constructys). Le financement dépend de votre employeur et des règles du plan de développement des compétences — aucune promesse de « zéro reste à charge » sans étude de dossier.",
   },
   {
     q: "ChatGPT peut-il m'aider avec la paie et RH ?",
@@ -541,7 +541,7 @@ export default function FormationIaAssistanteAdministrativeBtpPage() {
             Formation IA assistante administrative &amp; gestion BTP — Île-de-France &amp; Grand Paris
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-            OFC Création d’Entreprise · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
+            organisme de formation Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}
             {SITE_CONFIG.email}{sitePhoneDisplaySuffix()}
           </p>
         </section>

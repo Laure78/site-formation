@@ -49,7 +49,7 @@ export const indicateursResultats = {
   dateMiseAJour: '2026-08-23',
 
   scopeLabel:
-    'Les indicateurs présentés concernent les actions de formation réalisées directement par OFC Création d’Entreprise sur la période indiquée.',
+    `Les indicateurs présentés concernent les actions de formation réalisées directement par l’organisme de formation Laure Olivié sur la période indiquée.`,
   scopeExclusions: [
     'Interventions de Laure Olivié réalisées en sous-traitance pour un autre organisme (ex. donneur d’ordre externe), sauf mention contraire et données comparables.',
     'Cours ou contenus en ligne gérés par une plateforme tierce.',

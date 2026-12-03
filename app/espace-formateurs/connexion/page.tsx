@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = createPageMetadata({
   title: 'Connexion — espace formateurs',
-  description: 'Connexion à l’extranet formateurs Laure Olivié (OFC Création d’Entreprise).',
+  description: 'Connexion à l’extranet formateurs Laure Olivié.',
   path: LINKS.espaceFormateursConnexion,
   robots: { index: false, follow: false },
 });

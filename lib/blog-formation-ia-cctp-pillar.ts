@@ -79,7 +79,7 @@ export const blogArticleFormationIaCctpAnalyseDceBtp: BlogArticle = {
       type: 'html',
       title: 'Pourquoi l’IA change la donne sur l’analyse CCTP en 2026',
       content: `
-<p class="text-sm text-slate-500">Dernière mise à jour : avril 2026 · Rédaction : Laure Olivié, formatrice IA pour le BTP (OFC Création d’Entreprise, Qualiopi).</p>
+<p class="text-sm text-slate-500">Dernière mise à jour : avril 2026 · Rédaction : Laure Olivié, formatrice IA pour le BTP (organisme de formation Laure Olivié, Qualiopi).</p>
 <p class="mt-4">Réponse courte : l’IA ne remplace pas votre expertise. Elle accélère la lecture, la structuration et le croisement avec le DPGF. Vous gardez la décision go / no go.</p>
 <h3 class="font-display mt-8 text-lg font-semibold text-slate-900">Le coût caché d’une lecture CCTP manuelle (chiffres terrain)</h3>
 <p class="mt-3">Sur le terrain, je vois encore des équipes qui impriment 200 pages et surlignent à la main. Le coût n’est pas l’imprimante : c’est l’arrêt du chargé d’affaires, le retard sur le chiffrage et la mauvaise lecture d’une clause pénale.</p>

@@ -238,7 +238,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_ETANCHEITE: FormationIaMarchePublicConfi
   shortAnswer:
     "Sur un marché public d’étanchéité, l’IA aide à cartographier le CCTP (toiture-terrasse, relevés, EPDM/bitume), à préparer la note technique et le mémoire — sans trancher la conformité DTU 43.x. Présentiel Île-de-France, Qualiopi, Constructys selon éligibilité. Partenariat pédagogique CSFE.",
   introParagraph:
-    "OFC Création d'Entreprise — formation IA pour répondre à un marché public d’étanchéité : CCTP toiture-terrasse, relevés, EPDM/bitume, note technique et mémoire. Sessions en présentiel en Île-de-France (4 h), Qualiopi. Financement Constructys possible selon éligibilité. Partenariat pédagogique CSFE.",
+    "organisme de formation Laure Olivié — formation IA pour répondre à un marché public d’étanchéité : CCTP toiture-terrasse, relevés, EPDM/bitume, note technique et mémoire. Sessions en présentiel en Île-de-France (4 h), Qualiopi. Financement Constructys possible selon éligibilité. Partenariat pédagogique CSFE.",
   essentielItems: [
     'Lot étanchéité en commande publique : CCTP, interfaces gros œuvre, avis techniques, dépôt dématérialisé.',
     'Repères DTU 43.x, relevés, EEP, systèmes bitume / EPDM — jamais de validation normative par l’IA seule.',

@@ -228,7 +228,7 @@ export default function FormationIaConstructionPage() {
           </ul>
           <p className="mt-6 text-sm text-slate-600">
             <Link href={LINKS.aPropos} className="font-medium text-[#377CF3] hover:underline">
-              OFC Création d&apos;Entreprise
+              organisme de formation Laure Olivié
             </Link>{' '}
             est l&apos;organisme de formation qui dispense ces sessions en présentiel en Île-de-France.
           </p>

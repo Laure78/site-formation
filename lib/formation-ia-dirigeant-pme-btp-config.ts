@@ -22,7 +22,7 @@ export const FORMATION_IA_PME_BTP_INTRO =
   'Vous dirigez une PME du bâtiment ou des travaux publics ? Formez vos équipes à utiliser l’intelligence artificielle sur leurs tâches quotidiennes : préparer un compte rendu de chantier, analyser un CCTP, structurer un devis ou rédiger une relance client. Découvrez des formations en présentiel en Île-de-France, centrées sur les usages métier et la vérification des résultats.' as const;
 
 export const FORMATION_IA_PME_BTP_SHORT_ANSWER =
-  'Les formations Laure Olivié (OFC Création d’Entreprise, Qualiopi) aident les PME du bâtiment et des travaux publics à utiliser ChatGPT et Claude sur leurs documents réels — devis, DCE, comptes rendus, courriers — en présentiel en Île-de-France. L’IA accélère la mise en forme ; prix, conformité technique et signatures restent sous votre contrôle.' as const;
+  'Les formations Laure Olivié (organisme de formation Laure Olivié, Qualiopi) aident les PME du bâtiment et des travaux publics à utiliser ChatGPT et Claude sur leurs documents réels — devis, DCE, comptes rendus, courriers — en présentiel en Île-de-France. L’IA accélère la mise en forme ; prix, conformité technique et signatures restent sous votre contrôle.' as const;
 
 export function formationIaPmeBtpMetadata(): Metadata {
   return createPageMetadata({
@@ -146,7 +146,7 @@ export function getFormationIaPmeBtpFaq(): FAQItem[] {
     },
     {
       q: 'Comment financer la formation pour mon entreprise ?',
-      a: `OFC Création d'Entreprise est certifié Qualiopi et enregistré Constructys. Une prise en charge OPCO / Constructys est possible selon votre éligibilité et les barèmes en vigueur — jamais garantie à 100 %. Guide : <a href="${LINKS.financement}">financement formation IA BTP</a>.`,
+      a: `organisme de formation Laure Olivié est certifié Qualiopi et enregistré Constructys. Une prise en charge OPCO / Constructys est possible selon votre éligibilité et les barèmes en vigueur — jamais garantie à 100 %. Guide : <a href="${LINKS.financement}">financement formation IA BTP</a>.`,
     },
     {
       q: 'ChatGPT comprend-il les marges et la rentabilité BTP ?',

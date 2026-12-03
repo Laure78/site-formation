@@ -1,4 +1,4 @@
-// Données et logique des outils MCP « Conducteur de travaux augmenté » — OFC Création d'Entreprise
+// Données et logique des outils MCP « Conducteur de travaux augmenté » — organisme de formation Laure Olivié
 // Outils en lecture seule : aucune donnée n'est stockée, aucun appel externe.
 
 const norm = (s: string) =>
@@ -273,7 +273,7 @@ Convention : le jour de début est exclu et le jour de fin inclus ; jours féri�
 
 // ---------------------------------------------------------------- Catalogue
 export function catalogue(): string {
-  return `Formations IA pour les professionnels du BTP — OFC Création d'Entreprise (organisme certifié Qualiopi)
+  return `Formations IA pour les professionnels du BTP — organisme de formation Laure Olivié (organisme certifié Qualiopi)
 Présentiel en Île-de-France, en intra-entreprise ou en inter-entreprises.
 
 Trois niveaux pour monter en compétences :

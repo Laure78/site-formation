@@ -31,7 +31,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
     deptCode: '75',
     departementNom: 'Paris',
     intro:
-      "La formation IA bâtiment et construction de Laure Olivié (OFC Création d'Entreprise) se déroule en présentiel à Paris, en intra (dans vos locaux) ou en inter. Cible : entreprises et chantiers parisiens intra-muros — DCE de marchés parisiens, mémoires techniques, comptes rendus de chantier en site occupé.",
+      "La formation IA bâtiment et construction de Laure Olivié se déroule en présentiel à Paris, en intra (dans vos locaux) ou en inter. Cible : entreprises et chantiers parisiens intra-muros — DCE de marchés parisiens, mémoires techniques, comptes rendus de chantier en site occupé.",
     villesEtTrajets:
       `Tout Paris intra-muros, des 20 arrondissements aux franges (porte de la Chapelle, rive gauche, secteur Bercy). ${SITE_DEPUIS_SIEGE_TRAJET} Paris est accessible en transport ou véhicule selon le créneau — temps indicatifs, selon le trafic. La petite et grande couronne sont couvertes via la page formation IA BTP Île-de-France.`,
     tissuBtpLocal:

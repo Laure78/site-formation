@@ -12,7 +12,7 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
   path: '/formation-ia-btp-yvelines-78',
   slug: 'yvelines-78',
   accroche:
-    "Laure Olivié (OFC Création d'Entreprise, siège à Paris 75012) intervient dans les Yvelines (78) en présentiel — intra-entreprise (dans vos locaux) ou inter — sur vos devis, CCTP et comptes rendus réels : Versailles, SQY, Mantes et périphérie Poissy.",
+    "Laure Olivié (organisme de formation Laure Olivié, siège à Paris 75012) intervient dans les Yvelines (78) en présentiel — intra-entreprise (dans vos locaux) ou inter — sur vos devis, CCTP et comptes rendus réels : Versailles, SQY, Mantes et périphérie Poissy.",
   villes: [
     'Versailles',
     'Saint-Quentin-en-Yvelines',

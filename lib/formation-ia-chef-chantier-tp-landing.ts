@@ -191,7 +191,7 @@ export const CHEF_CHANTIER_FAQ = [
   },
   {
     q: 'Comment financer la formation si je suis salarié ?',
-    a: "OFC Création d'Entreprise est certifiée Qualiopi et enregistrée Constructys. Financement OPCO possible selon éligibilité — le guide Constructys est lié en bas de page.",
+    a: "organisme de formation Laure Olivié est certifiée Qualiopi et enregistrée Constructys. Financement OPCO possible selon éligibilité — le guide Constructys est lié en bas de page.",
   },
   {
     q: 'Métrés et % avancement : l’IA calcule-t-elle correctement ?',

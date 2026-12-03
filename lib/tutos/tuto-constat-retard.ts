@@ -34,7 +34,7 @@ export const TUTO_CONSTAT_RETARD: TutoData = {
     'IA juridique BTP',
     'formation IA appliquée au bâtiment',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

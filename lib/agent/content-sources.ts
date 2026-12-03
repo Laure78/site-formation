@@ -43,7 +43,7 @@ const FORMATIONS_DATA = [
 
 const PAGES_DATA: { path: string; title: string; content: string }[] = [
   { path: '/', title: 'Accueil', content: `Formation IA pour le BTP. Devis, DCE, appels d'offres et suivi de chantier avec ChatGPT et Claude. ${SITE_FORMATION_MODALITE_ENCART} · documents réels · Qualiopi. financement possible selon éligibilité (Constructys, OPCO). Laure Olivié, formatrice IA, ${formatAnneesExperienceBTP()}. Siège : ${siteAdresseLigne()}. Création avec l'IA : présentiel Île-de-France uniquement.` },
-  { path: '/a-propos', title: 'À propos', content: 'Laure Olivié — Formatrice IA spécialisée BTP. OFC Création d\'Entreprise, certification Qualiopi. Partenaires : FFB, CSFE, LinkedIn Learning, Constructys.' },
+  { path: '/a-propos', title: 'À propos', content: 'Laure Olivié — Formatrice IA spécialisée BTP. organisme de formation Laure Olivié, certification Qualiopi. Partenaires : FFB, CSFE, LinkedIn Learning, Constructys.' },
   {
     path: '/etudes-de-cas/ffb-csfe',
     title: 'Étude de cas FFB & CSFE — Étanchéité',
@@ -224,7 +224,7 @@ const PAGES_DATA: { path: string; title: string; content: string }[] = [
       "Landing SEO : formation IA et ChatGPT pour routes, VRD, génie civil. Cas d'usage TP (planification, études de sol, marchés publics, rapports chantier). Qualiopi, OPCO Constructys. Fiche catalogue niveau 1 : /formations/ia-batiment-travaux-publics ; page pilier SEO : /formation-ia-travaux-publics.",
   },
   { path: LINKS.formationConducteurTravaux, title: 'Guide IA conducteur de travaux BTP', content: 'L\'IA pour les conducteurs de travaux : CR, planning, DCE, PPSPS. Page métier canonique.' },
-  { path: '/mentions-legales', title: 'Mentions légales', content: "OFC Création d'Entreprise, SIRET 905 244 281 00028, RCS Paris. Hébergement Cloudflare, Inc." },
+  { path: '/mentions-legales', title: 'Mentions légales', content: "organisme de formation Laure Olivié, SIRET 905 244 281 00028, RCS Paris. Hébergement Cloudflare, Inc." },
 ];
 
 /** Extraire le texte d'un article de blog */

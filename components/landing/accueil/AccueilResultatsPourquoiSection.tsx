@@ -94,8 +94,7 @@ export function AccueilResultatsPourquoiSection() {
             </ul>
           </div>
           <p className="mt-3 text-sm text-ofc-ink-muted">
-            Laure Olivié, marque commerciale d&apos;OFC Création d&apos;Entreprise — organisme certifié
-            Qualiopi (actions de formation).
+            Organisme de formation Laure Olivié — certifié Qualiopi (actions de formation).
           </p>
           <p className="mt-2 text-sm">
             <Link href={LINKS.aPropos} className="font-semibold text-[#0755E8] hover:underline">

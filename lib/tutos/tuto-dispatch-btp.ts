@@ -32,7 +32,7 @@ export const TUTO_DISPATCH_BTP: TutoData = {
     'Claude BTP',
     'formation IA pour les pros du BTP',
     'Laure Olivié',
-    "OFC Création d'Entreprise",
+    "organisme de formation Laure Olivié",
     'Constructys',
   ],
   ogImageAlt:

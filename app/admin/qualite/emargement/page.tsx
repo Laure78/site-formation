@@ -98,7 +98,7 @@ function FeuilleEmargementPrint({
       <div className="rounded-2xl border-2 border-slate-200 bg-white p-8 print:border print:shadow-none" id="feuille-emargement">
         <div className="mb-8 text-center">
           <h2 className="font-display text-xl font-bold text-slate-900">FEUILLE D&apos;ÉMARGEMENT</h2>
-          <p className="mt-2 text-slate-600">OFC Création d&apos;Entreprise — {SITE_CONFIG.identifiantsOrganismeLine} — Qualiopi</p>
+          <p className="mt-2 text-slate-600">organisme de formation Laure Olivié — {SITE_CONFIG.identifiantsOrganismeLine} — Qualiopi</p>
         </div>
         <div className="mb-6 grid grid-cols-2 gap-4 text-sm">
           <div>

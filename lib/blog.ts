@@ -343,7 +343,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Les chiffres de cet article sont-ils fiables ? — Ils sont issus d\'études citées en fin d\'article (Observatoire des métiers du BTP 2026, Orisha, sources marché européen). Les pourcentages sont des ordres de grandeur ; les résultats varient selon la taille d\'entreprise et le métier.',
           'Pourquoi si peu d\'entreprises BTP utilisent l\'IA si les dirigeants sont « prêts » ? — Le passage de l\'intention à la pratique quotidienne demande du temps, méthode et souvent une formation. Sans accompagnement, l\'outil reste expérimental.',
           'Quel est le premier levier pour une PME du bâtiment ? — Commencer par un cas d\'usage à forte valeur (souvent compte rendu ou devis), puis standardiser. Les formations courtes sur documents réels accélèrent ce passage.',
-          'La formation IA appliquée au bâtiment est-elle finançable ? — Les formations certifiées Qualiopi proposées par OFC Création d\'Entreprise peuvent être financées par OPCO Constructys selon les règles applicables à votre entreprise (effectif, plan de développement des compétences, délais de dossier).',
+          'La formation IA appliquée au bâtiment est-elle finançable ? — Les formations certifiées Qualiopi proposées par organisme de formation Laure Olivié peuvent être financées par OPCO Constructys selon les règles applicables à votre entreprise (effectif, plan de développement des compétences, délais de dossier).',
           'L\'IA va-t-elle remplacer les métiers du BTP ? — Non dans les usages réalistes : l\'IA assiste l\'écriture, la synthèse et la préparation ; la validation humaine, la responsabilité technique et la relation client restent centrales.',
         ],
       },
@@ -471,7 +471,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Pour conclure',
-        content: `<p class="text-slate-600 leading-relaxed">Automatiser un devis BTP avec ChatGPT, ce n'est pas tricher : c'est arrêter de partir de zéro à chaque fois. La méthode qui tient la route, je la répète en formation : données propres, prompt magique, relecture des prix, adaptation au type de chantier. Si vous maîtrisez ça, le gain de temps devient réel sans vous exposer sur le fond. La landing <a href="${LINKS.iaDevis}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment</a> et la <a href="${LINKS.blogChatgptDevisBtpMethode2026}" class="text-[var(--accent)] font-medium underline">méthode ChatGPT devis BTP pas à pas</a> prolongent cet exemple. Je préfère toujours qu'on travaille sur vos propres exemples (anonymisés) : un devis type de votre métier, une rénovation récurrente, un petit entretien — comme ça, personne ne repart avec un modèle « scolaire » qui ne colle pas à votre entreprise. Et si vous voulez que ce soit votre équipe qui gagne ce réflexe — avec des cas concrets du bâtiment et des consignes pour ne pas coller d'informations sensibles dans l'outil — c'est tout le sens de ma formation IA pour le BTP chez OFC Création d'Entreprise, certifiée Qualiopi et éligible à une prise en charge par OPCO Constructys, selon éligibilité, dans les conditions habituelles des entreprises du secteur.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Automatiser un devis BTP avec ChatGPT, ce n'est pas tricher : c'est arrêter de partir de zéro à chaque fois. La méthode qui tient la route, je la répète en formation : données propres, prompt magique, relecture des prix, adaptation au type de chantier. Si vous maîtrisez ça, le gain de temps devient réel sans vous exposer sur le fond. La landing <a href="${LINKS.iaDevis}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment</a> et la <a href="${LINKS.blogChatgptDevisBtpMethode2026}" class="text-[var(--accent)] font-medium underline">méthode ChatGPT devis BTP pas à pas</a> prolongent cet exemple. Je préfère toujours qu'on travaille sur vos propres exemples (anonymisés) : un devis type de votre métier, une rénovation récurrente, un petit entretien — comme ça, personne ne repart avec un modèle « scolaire » qui ne colle pas à votre entreprise. Et si vous voulez que ce soit votre équipe qui gagne ce réflexe — avec des cas concrets du bâtiment et des consignes pour ne pas coller d'informations sensibles dans l'outil — c'est tout le sens de ma formation IA pour le BTP chez organisme de formation Laure Olivié, certifiée Qualiopi et éligible à une prise en charge par OPCO Constructys, selon éligibilité, dans les conditions habituelles des entreprises du secteur.</p>`,
       },
       {
         type: 'cta',
@@ -569,7 +569,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'En conclusion',
         content:
-          'Ce comparatif ChatGPT Claude Gemini BTP ne remplace pas un essai sur votre bureau : les outils évoluent, et ce qui compte est ce que vous validez devant un client ou dans un marché public. En formation Qualiopi, Laure Olivié enseigne Claude AI (outil principal) et ChatGPT (usages administratifs) sur vos documents réels — devis, modèles de mails, extraits de pièces — pour que chacun reparte avec une feuille de route claire, sans promesse miracle. Pour verrouiller cela avec votre métier (bâtiment, travaux publics, sous-traitance), c’est précisément le programme porté par l’organisme OFC Création d’Entreprise, certifié Qualiopi, avec financement possible via l’OPCO Constructys selon les règles en vigueur.',
+          'Ce comparatif ChatGPT Claude Gemini BTP ne remplace pas un essai sur votre bureau : les outils évoluent, et ce qui compte est ce que vous validez devant un client ou dans un marché public. En formation Qualiopi, Laure Olivié enseigne Claude AI (outil principal) et ChatGPT (usages administratifs) sur vos documents réels — devis, modèles de mails, extraits de pièces — pour que chacun reparte avec une feuille de route claire, sans promesse miracle. Pour verrouiller cela avec votre métier (bâtiment, travaux publics, sous-traitance), c’est précisément le programme porté par l’organisme organisme de formation Laure Olivié, certifié Qualiopi, avec financement possible via l’OPCO Constructys selon les règles en vigueur.',
       },
       {
         type: 'cta',
@@ -945,13 +945,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'definition',
         title: 'En bref',
         content:
-          `La formation IA appliquée au bâtiment proposée par Laure Olivié (OFC Création d'Entreprise) permet aux dirigeants de TPE et PME du bâtiment et des travaux publics, ainsi qu'aux conducteurs de travaux et équipes support, d'intégrer ChatGPT et l'IA dans leurs tâches quotidiennes. ${formatProsFormesEtNoteQualiopi()} Certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO). Basée à Paris (75012), sessions présentiel uniquement · Île-de-France uniquement.`,
+          `La formation IA appliquée au bâtiment proposée par Laure Olivié permet aux dirigeants de TPE et PME du bâtiment et des travaux publics, ainsi qu'aux conducteurs de travaux et équipes support, d'intégrer ChatGPT et l'IA dans leurs tâches quotidiennes. ${formatProsFormesEtNoteQualiopi()} Certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO). Basée à Paris (75012), sessions présentiel uniquement · Île-de-France uniquement.`,
       },
       {
         type: 'paragraph',
         title: 'Qui est Laure Olivié ?',
         content:
-          `Laure Olivié est formatrice IA spécialisée BTP depuis 2022. Ancienne dirigeante d’une entreprise de travaux publics (ALIA BTP), elle s’appuie sur ${formatAnneesExperienceBTP()}. Basée à Paris (75012), satisfaction publiée : ${formatNoteSatisfactionAffichageComplet()}. L'organisme (OFC Création d'Entreprise), marque Laure Olivié, est certifié Qualiopi (${SITE.qualiopi.certificateur} n° ${SITE.qualiopi.numero}) · ${siteIdentifiantsOrganismeLine()}. Instructrice LinkedIn Learning avec 2 formations officielles sur l'IA pour le BTP. Ses clients incluent FFB Grand Paris, FFB Île-de-France Est et Ouest, IFRB 78, CSFE.`,
+          `Laure Olivié est formatrice IA spécialisée BTP depuis 2022. Ancienne dirigeante d’une entreprise de travaux publics (ALIA BTP), elle s’appuie sur ${formatAnneesExperienceBTP()}. Basée à Paris (75012), satisfaction publiée : ${formatNoteSatisfactionAffichageComplet()}. L'organisme de formation Laure Olivié est certifié Qualiopi (${SITE.qualiopi.certificateur} n° ${SITE.qualiopi.numero}) · ${siteIdentifiantsOrganismeLine()}. Instructrice LinkedIn Learning avec 2 formations officielles sur l'IA pour le BTP. Ses clients incluent FFB Grand Paris, FFB Île-de-France Est et Ouest, IFRB 78, CSFE.`,
       },
       {
         type: 'html',
@@ -973,7 +973,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Combien coûte une formation IA pour les pros du BTP ?',
-        content: `<p class="text-slate-600 leading-relaxed">Les sessions catalogue sont calibrées sur 4 h : bases ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}, jusqu'à 12 participants. ${FINANCEMENT_FORMULATION_PRUDENTE} Le dossier doit être soumis 15 jours avant via la plateforme eGestion. ${formatFinancementConstructysPlafondsRenvoiHtml()} Le montage OPCO est détaillé dans mon <a href="${LINKS.blogFinancerFormationIaBtpConstructys}" class="text-[var(--accent)] font-medium underline">guide Constructys pour financer une formation IA BTP</a>. OFC Création d'Entreprise accompagne les entreprises dans les démarches administratives.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Les sessions catalogue sont calibrées sur 4 h : bases ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}, jusqu'à 12 participants. ${FINANCEMENT_FORMULATION_PRUDENTE} Le dossier doit être soumis 15 jours avant via la plateforme eGestion. ${formatFinancementConstructysPlafondsRenvoiHtml()} Le montage OPCO est détaillé dans mon <a href="${LINKS.blogFinancerFormationIaBtpConstructys}" class="text-[var(--accent)] font-medium underline">guide Constructys pour financer une formation IA BTP</a>. L'organisme de formation Laure Olivié accompagne les entreprises dans les démarches administratives.</p>`,
       },
       {
         type: 'paragraph',
@@ -1004,7 +1004,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Combien de temps faut-il pour maîtriser ChatGPT dans le BTP ? — Les sessions catalogue sont calibrées sur 4 heures (niveau débutant ou avancé selon le programme — tarif HT / participant). Devis et emails en une journée ; programmes AO ou RH sur la même durée, avec contenus adaptés au niveau.',
           'Mes données BTP sont-elles sécurisées avec ChatGPT ? — Formation aux bonnes pratiques RGPD : ne jamais coller de données confidentielles dans ChatGPT public, utiliser ChatGPT Team ou Enterprise pour données sensibles.',
           `Quelle est la différence entre les formations de Laure Olivié et d'autres formations IA ? — Spécialisation BTP : ${formatAnneesExperienceBTP()} (direction d’une entreprise de travaux publics) · formatrice IA depuis 2022. Méthode 100% pratique sur vrais documents. ${formatProsFormesEtNoteQualiopi()} Certification Qualiopi.`,
-          'Comment financer une formation IA pour mon équipe BTP ? — Via votre OPCO (Constructys pour le BTP) dans le cadre du plan de développement des compétences, selon éligibilité et barèmes en vigueur. Contactez OFC Création d\'Entreprise pour cadrer votre dossier.',
+          'Comment financer une formation IA pour mon équipe BTP ? — Via votre OPCO (Constructys pour le BTP) dans le cadre du plan de développement des compétences, selon éligibilité et barèmes en vigueur. Contactez organisme de formation Laure Olivié pour cadrer votre dossier.',
         ],
       },
       {
@@ -1412,7 +1412,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Le CR assisté par IA a-t-il une valeur contractuelle ? — Oui, si vous le relisez, l’adaptez et le validez avant diffusion. Engage votre entreprise ce que vous signez ou envoyez sous votre en-tête, quelle que soit la manière dont le texte a été produit.',
           'Quelle application utiliser ? — ChatGPT reste très accessible ; Claude est souvent pertinent sur des documents longs ; des acteurs français existent pour des données sensibles. Le choix dépend du contexte et des politiques de votre entreprise.',
           'Et si le CR contient des erreurs ? — L’IA peut se tromper (noms, lots, participants). La relecture humaine reste non négociable ; avec un bon prompt et des notes fiables, le taux d’erreur diminue fortement.',
-          'Constructys finance-t-il une formation sur ce thème ? — Les formations certifiées Qualiopi d’OFC Création d’Entreprise peuvent être financées par OPCO Constructys selon les règles applicables à votre structure (plafonds, dossier, éligibilité). Vérifiez auprès de votre conseiller.',
+          'Constructys finance-t-il une formation sur ce thème ? — Les formations certifiées Qualiopi de l’organisme de formation Laure Olivié peuvent être financées par OPCO Constructys selon les règles applicables à votre structure (plafonds, dossier, éligibilité). Vérifiez auprès de votre conseiller.',
         ],
       },
       {
@@ -1809,7 +1809,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Peut-on s’appuyer sur ChatGPT gratuit ? — Possible pour des essais courts, avec limites : chargement de PDF, fenêtre de contexte, politique de confidentialité. Pour un usage professionnel régulier sur des DCE, une offre payante ou entreprise est en général plus adaptée.',
           'L’IA remplace-t-elle le chargé d’affaires ? — Non. Elle accélère la lecture et l’extraction ; le métier reste indispensable sur la faisabilité, le prix, la stratégie de réponse et la relation avec le maître d’ouvrage.',
           'Combien de temps pour analyser un CCTP avec l’IA ? — Avec la méthode en cinq étapes et des PDF exploitables, comptez souvent 20 à 50 minutes pour un CCTP d’environ 80 pages selon la complexité, plus votre temps de relecture.',
-          'La formation IA appliquée au bâtiment est-elle financement possible selon éligibilité (Constructys) ? — Les actions certifiées Qualiopi d’OFC Création d’Entreprise peuvent être financées dans le cadre du plan de développement des compétences selon les règles Constructys et votre situation (plafonds à confirmer au moment du dossier sur la page financement du site). Les très petites entreprises disposent aussi de règles spécifiques sur la prise en charge des frais de salaires selon la branche.',
+          'La formation IA appliquée au bâtiment est-elle financement possible selon éligibilité (Constructys) ? — Les actions certifiées Qualiopi de l’organisme de formation Laure Olivié peuvent être financées dans le cadre du plan de développement des compétences selon les règles Constructys et votre situation (plafonds à confirmer au moment du dossier sur la page financement du site). Les très petites entreprises disposent aussi de règles spécifiques sur la prise en charge des frais de salaires selon la branche.',
           'Comment monter un dossier Constructys ? — Le dossier se dépose sur eGestion ; un délai minimum de quinze jours avant le début de l’action est habituellement requis. Nous vous guidons sur le programme et les pièces — prenez rendez-vous pour un premier échange.',
         ],
       },

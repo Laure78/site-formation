@@ -7,7 +7,7 @@ export function FooterGoogleReviewsBadge() {
   return (
     <ExternalLinkAnchor
       href={SCHEMA_GOOGLE_REVIEWS_VIEW_URL}
-      title="Consulter les avis Google sur la fiche OFC Création d’Entreprise"
+      title="Consulter les avis Google sur la fiche organisme de formation Laure Olivié"
       className="inline-flex max-w-full items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 shadow-sm transition hover:bg-white/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <GoogleGLogo size={20} className="shrink-0" />

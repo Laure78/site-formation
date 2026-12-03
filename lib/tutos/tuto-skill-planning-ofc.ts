@@ -32,7 +32,7 @@ export const TUTO_SKILL_PLANNING_OFC: TutoData = {
     'Claude BTP',
     'formation IA pour le BTP',
     'Laure Olivié',
-    "OFC Création d'Entreprise",
+    "organisme de formation Laure Olivié",
   ],
   ogImageAlt: RESSOURCES_MINIATURES.tutoPlanning.alt,
 

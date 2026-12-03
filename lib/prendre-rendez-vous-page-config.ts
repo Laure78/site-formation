@@ -26,7 +26,7 @@ export const PRENDRE_RDV_SUBTITLE =
 export const PRENDRE_RDV_HOST_NAME = 'Laure Olivié';
 
 export const PRENDRE_RDV_HOST_BIO =
-  "Fondatrice d'OFC Création d'Entreprise, organisme certifié Qualiopi. 7 ans dans le BTP (ex-dirigeante d'ALIA BTP), instructrice LinkedIn Learning.";
+  "Fondatrice de l’organisme de formation Laure Olivié, organisme certifié Qualiopi. 7 ans dans le BTP (ex-dirigeante d'ALIA BTP), instructrice LinkedIn Learning.";
 
 export const PRENDRE_RDV_REFERENCES_LINE = PREUVES_FEDERATIONS_OPCO;
 
@@ -129,7 +129,7 @@ export const PRENDRE_RDV_SECOURS_ANCHOR = 'rdv-apres';
 
 /** GEO discret (bas de page) — Laure, BTP, siège Paris 12e / IDF. */
 export const PRENDRE_RDV_GEO_NOTE =
-  `Laure Olivié — formatrice IA appliquée au BTP (OFC Création d’Entreprise, ${siteAdresseLigne()}). Catalogue IA BTP exclusivement en présentiel en Île-de-France, en groupe (intra ou interentreprises). Vous pouvez vous inscrire à une session collective interentreprises ; aucun accompagnement individuel n’est proposé. Le catalogue IA BTP est en présentiel, en Île-de-France. L’échange découverte (30 minutes) peut se faire en visioconférence. Satisfaction ${PREUVES.satisfaction}.`;
+  `Laure Olivié — formatrice IA appliquée au BTP (organisme de formation Laure Olivié, ${siteAdresseLigne()}). Catalogue IA BTP exclusivement en présentiel en Île-de-France, en groupe (intra ou interentreprises). Vous pouvez vous inscrire à une session collective interentreprises ; aucun accompagnement individuel n’est proposé. Le catalogue IA BTP est en présentiel, en Île-de-France. L’échange découverte (30 minutes) peut se faire en visioconférence. Satisfaction ${PREUVES.satisfaction}.`;
 
 /** FAQ visible — sous le formulaire. */
 export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [

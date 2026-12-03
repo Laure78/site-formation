@@ -9,7 +9,7 @@ const PAGE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PAGE_PATH}`;
 export const metadata = createPageMetadata({
   title: 'Candidature envoyée — formateur IA BTP',
   description:
-    'Votre candidature formateur indépendant IA BTP a bien été transmise à OFC Création d’Entreprise.',
+    'Votre candidature formateur indépendant IA BTP a bien été transmise à organisme de formation Laure Olivié.',
   path: PAGE_PATH,
   robots: { index: false, follow: false },
 });

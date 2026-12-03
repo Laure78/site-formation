@@ -63,7 +63,7 @@ const DOCUMENTS = [
   {
     title: 'Certificat Qualiopi',
     description:
-      "Certificat de l'organisme certificateur Certifopac — catégorie actions de formation.",
+      "Certificat de l’organisme certificateur Certifopac — catégorie actions de formation.",
     href: LINKS.certificatQualiopi,
     external: true,
     download: true,

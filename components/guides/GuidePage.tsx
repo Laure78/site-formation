@@ -46,7 +46,7 @@ const AUTHOR_SECTION_ID = 'auteur';
 const CHANGELOG_SECTION_ID = 'historique';
 
 const AUTHOR_BIO =
-  'Laure Olivié est la fondatrice de l’organisme de formation OFC Création d’Entreprise, certifié Qualiopi. Ex-dirigeante d’ALIA BTP, elle a 7 ans d’expérience dans le BTP et est instructrice LinkedIn Learning. Avec son équipe de formateurs issus du BTP, elle forme les PME du BTP à l’IA, en présentiel en Île-de-France.';
+  'Laure Olivié est la fondatrice de l’organisme de formation Laure Olivié, certifié Qualiopi. Ex-dirigeante d’ALIA BTP, elle a 7 ans d’expérience dans le BTP et est instructrice LinkedIn Learning. Avec son équipe de formateurs issus du BTP, elle forme les PME du BTP à l’IA, en présentiel en Île-de-France.';
 
 function guideAuthorLine(guide: SiteGuideEntry): string {
   return `Par ${SITE.marque} et l’équipe ${SITE.raisonSociale} · Mis à jour le ${formatSiteGuideDateFr(guide.dateModified)} · ${guide.pages} pages · ${guide.version}`;

@@ -27,7 +27,7 @@ function getSupabase() {
   return createClient(url, key);
 }
 
-const SYSTEM_PROMPT = `Tu es l'assistant de Laure Olivié, formatrice IA spécialisée BTP (OFC Création d'Entreprise).
+const SYSTEM_PROMPT = `Tu es l'assistant de Laure Olivié, formatrice IA spécialisée BTP .
 Tu réponds aux visiteurs du site laureolivie.fr.
 
 COORDONNÉES OFFICIELLES (à rappeler dès qu'on parle de contact, financement OPCO, devis, ou pour joindre Laure) :

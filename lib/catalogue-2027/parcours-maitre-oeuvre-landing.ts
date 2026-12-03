@@ -25,7 +25,7 @@ export function buildParcoursMoeEnBref(p: ParcoursComputed): string {
     `Les participants apprennent à exploiter l’IA pour leurs missions documentaires, à construire des agents IA et à développer des prototypes d’applications métier sans coder manuellement. ` +
     `Le tarif inter-entreprises est de ${prix} € HT par participant. ` +
     `${PARCOURS_MODALITE_GEO} (${IDF_ZONE_INTERVENTION}) : inter-entreprises à Paris 12e ou intra dans vos locaux. ` +
-    `${PARCOURS_QUALIOPI_ORGANISME} OFC Création d’Entreprise.`
+    `${PARCOURS_QUALIOPI_ORGANISME} organisme de formation Laure Olivié.`
   );
 }
 

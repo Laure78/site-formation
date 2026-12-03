@@ -33,7 +33,7 @@ export const TUTO_PV_LEVEE_RESERVES: TutoData = {
     'Claude BTP',
     'formation IA pour le BTP',
     'Laure Olivié',
-    'OFC Création d\'Entreprise',
+    'organisme de formation Laure Olivié',
     'Constructys',
   ],
   ogImageAlt:

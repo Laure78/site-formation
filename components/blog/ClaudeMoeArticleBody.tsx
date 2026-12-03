@@ -308,7 +308,7 @@ export function ClaudeMoeArticleBody() {
 
       <p className="mt-10 text-[#555F6D]">
         <strong className="text-[#1A1A1A]">À propos de l&apos;auteure</strong> : Laure Olivié,
-        fondatrice de l&apos;organisme de formation OFC Création d&apos;Entreprise (certifié
+        fondatrice de l&apos;organisme de formation organisme de formation Laure Olivié (certifié
         Qualiopi), 7 ans dans le BTP comme ex-dirigeante d&apos;ALIA BTP, instructrice LinkedIn
         Learning. Formations IA pour les PME du BTP, en présentiel en Île-de-France.
       </p>

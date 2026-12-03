@@ -24,7 +24,7 @@ const META_DESCRIPTION =
   'Rédiger un CCTP avec l’IA : méthode MOE en 5 étapes, prompts et contrôles. Formation IA BTP en présentiel Île-de-France, Qualiopi. Prise en charge OPCO selon éligibilité.';
 
 const EN_BREF =
-  'Le CCTP (cahier des clauses techniques particulières) fixe le contenu technique d’un marché de travaux. Laure Olivié, OFC Création d’Entreprise, propose une méthode pour que ChatGPT ou Claude structurent brouillons et trames — la cohérence normative, les quantités et le visa restent à la maîtrise d’œuvre, en présentiel en Île-de-France.';
+  'Le CCTP (cahier des clauses techniques particulières) fixe le contenu technique d’un marché de travaux. Laure Olivié, propose une méthode pour que ChatGPT ou Claude structurent brouillons et trames — la cohérence normative, les quantités et le visa restent à la maîtrise d’œuvre, en présentiel en Île-de-France.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

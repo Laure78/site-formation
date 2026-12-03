@@ -90,7 +90,7 @@ const FAQ = [
   },
   {
     q: 'Comment monter ces skills sur vos vrais chantiers ?',
-    a: `Laure Olivié (OFC Création d’Entreprise) anime des sessions de formation IA pour le BTP en présentiel Île-de-France, dispensées par un organisme certifié Qualiopi, avec financement OPCO possible selon éligibilité (Constructys). ${formatProsFormesEtNoteQualiopi()}`,
+    a: `Laure Olivié anime des sessions de formation IA pour le BTP en présentiel Île-de-France, dispensées par un organisme certifié Qualiopi, avec financement OPCO possible selon éligibilité (Constructys). ${formatProsFormesEtNoteQualiopi()}`,
   },
 ] as const;
 
@@ -98,7 +98,7 @@ const learningResourceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
   '@id': `${CANONICAL}#resource`,
-  name: 'Le Guide du chef de chantier — OFC Création d’Entreprise',
+  name: 'Le Guide du chef de chantier — organisme de formation Laure Olivié',
   description: META_DESCRIPTION,
   url: CANONICAL,
   inLanguage: 'fr-FR',

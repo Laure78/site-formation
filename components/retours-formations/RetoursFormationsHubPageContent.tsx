@@ -31,8 +31,7 @@ export function RetoursFormationsHubPageContent() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ofc-ink-muted">
             Laure Olivié accompagne les PME du bâtiment et des travaux publics dans l’intégration de l’intelligence
-            artificielle à leurs pratiques professionnelles. Organisme de formation certifié Qualiopi, OFC Création
-            d’Entreprise propose des formations IA en présentiel en Île-de-France.
+            artificielle à leurs pratiques professionnelles. Organisme de formation certifié Qualiopi, organisme de formation Laure Olivié propose des formations IA en présentiel en Île-de-France.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ofc-ink-muted">
             Cette rubrique présente les retours de formation, ateliers et interventions professionnelles autour de

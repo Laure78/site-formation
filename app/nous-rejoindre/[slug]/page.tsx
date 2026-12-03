@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return createPageMetadata({
       title: 'Offre d’emploi',
       description:
-        'Offre d’emploi chez OFC Création d’Entreprise : formation IA pour le BTP en présentiel Île-de-France. Consultez la fiche ou déposez une candidature.',
+        'Offre d’emploi chez organisme de formation Laure Olivié : formation IA pour le BTP en présentiel Île-de-France. Consultez la fiche ou déposez une candidature.',
       path: LINKS.nousRejoindre,
     });
   }

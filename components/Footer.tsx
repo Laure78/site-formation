@@ -12,7 +12,7 @@ import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
 import { LINKS } from '@/lib/internal-links';
 import { SITE } from '@/lib/site';
-import { OFC_IDENTITE } from '@/lib/ofc-identite';
+import { ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
 import {
   SITE_FORMATION_MODALITE_ENCART,
   siteAdresseLigne,
@@ -140,9 +140,7 @@ export function Footer() {
               <span className="text-white/60">{SITE_FORMATION_MODALITE_ENCART}</span>
             </p>
             <p className="mt-2 max-w-[16rem] text-[10px] leading-snug text-white/55">
-              {OFC_IDENTITE.raisonSociale} — {OFC_IDENTITE.formeJuridique}
-              <br />
-              Laure Olivié est la marque commerciale d&apos;{OFC_IDENTITE.raisonSociale}.
+              {ORGANISME_FORMATION_QUALIOPI}
               <br />
               Siège : {siteAdresseLigne()}
               <br />
@@ -226,7 +224,7 @@ export function Footer() {
         <div className="border-t border-white/15 py-4">
           <div className="flex flex-col gap-3 text-xs text-white/70 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <p className="min-w-0 leading-relaxed">
-              © {year} {SITE.name} – {SITE.legalName} | SIREN : {siren}
+              © {year} {SITE.name} — organisme de formation certifié Qualiopi | SIREN : {siren}
               {SITE.siret ? ` | SIRET : ${SITE.siret}` : ''} | {siteRcsLibelle()} | NDA : {SITE.nda}
             </p>
             <p className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1">

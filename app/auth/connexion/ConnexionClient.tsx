@@ -144,7 +144,7 @@ export default function ConnexionClient({
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         {extranetTrainerMode
-          ? 'Accès réservé aux intervenants invités par Laure Olivié (OFC Création d’Entreprise) : charte, programmes et interventions.'
+          ? 'Accès réservé aux intervenants invités par Laure Olivié : charte, programmes et interventions.'
           : isAdminLogin
             ? 'Accès réservé aux formateurs et administrateurs de la plateforme.'
             : 'Retrouvez vos supports et ressources de formation.'}

@@ -22,7 +22,7 @@ export const BLOG_FSE_2027_JSON_LD = {
       },
       publisher: {
         '@type': 'Organization',
-        name: "OFC Création d'Entreprise",
+        name: "organisme de formation Laure Olivié",
         url: 'https://www.laureolivie.fr',
       },
       mainEntityOfPage: CANONICAL,

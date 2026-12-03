@@ -88,7 +88,7 @@ const FAQ_RECOURS =
 
 const FAQ_ITEMS = [
   {
-    q: "Comment déposer une réclamation auprès d'OFC Création d'Entreprise ?",
+    q: "Comment déposer une réclamation auprès de l’organisme de formation Laure Olivié ?",
     a: FAQ_DEPOSER,
   },
   {

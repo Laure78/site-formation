@@ -41,7 +41,7 @@ export const PARTENAIRES_PAGE_INTRO: ReactNode[] = [
   </>,
   <>
     Ce n’est pas un agrément, ni une exclusivité, ni un label collé sur tout le catalogue.
-    OFC Création d’Entreprise reste l’organisme certifié Qualiopi ; les réseaux listés
+    organisme de formation Laure Olivié reste l’organisme certifié Qualiopi ; les réseaux listés
     ci-dessous organisent ou relaient des sessions. Le{' '}
     <Link href={LINKS.formations} className={OFC_LINK}>
       catalogue des formations IA pour le BTP

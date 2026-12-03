@@ -352,7 +352,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
         <RenvoiFicheCatalogue programmeRef="NIV-02" />
 
         <footer className="mt-14 border-t border-slate-200 pt-8 text-sm text-slate-500">
-          <p>Laure Olivié — Formatrice IA pour les pros du BTP, OFC Création d&apos;Entreprise</p>
+          <p>Laure Olivié — Formatrice IA pour les pros du BTP, organisme de formation Laure Olivié</p>
           <p>{SITE_CONFIG.blocFooterOrganismeQualiopi}</p>
           <p>
             contact@laureolivie.fr ·{' '}

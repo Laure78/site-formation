@@ -13,7 +13,7 @@ const base = SITE_CONFIG.url.replace(/\/$/, '');
 export const HOME_HERO_IMAGE_CAPTION =
   'Affiche formation IA bâtiment et formation IA travaux publics — Laure Olivié, 4 h présentiel Paris Île-de-France, OFC Qualiopi' as const;
 
-export const HOME_HERO_IMAGE_CREDIT = 'Laure Olivié — OFC Création d\'Entreprise' as const;
+export const HOME_HERO_IMAGE_CREDIT = 'Laure Olivié — organisme de formation Laure Olivié' as const;
 
 /** @id canonique — aligné sur `buildHomeUnifiedGraphJsonLd` (`primaryImageOfPage`). */
 export const HOME_HERO_IMAGE_OBJECT_ID = `${base}/#image-hero` as const;
@@ -41,7 +41,7 @@ export function buildHomeHeroImageObjectNode(): Record<string, unknown> {
     creditText: HOME_HERO_IMAGE_CREDIT,
     license: `${base}/mentions-legales`,
     acquireLicensePage: `${base}/contact`,
-    copyrightNotice: `© ${year} OFC Création d'Entreprise`,
+    copyrightNotice: `© ${year} organisme de formation Laure Olivié`,
     creator: imageCreatorOrg,
     author: { '@type': 'Person', name: 'Laure Olivié' },
     width: hero.width,
@@ -88,7 +88,7 @@ export function buildHomeTerrainImageObjectNodes(): Record<string, unknown>[] {
       creditText: HOME_HERO_IMAGE_CREDIT,
       license: `${base}/mentions-legales`,
       acquireLicensePage: `${base}/contact`,
-      copyrightNotice: `© ${year} OFC Création d'Entreprise`,
+      copyrightNotice: `© ${year} organisme de formation Laure Olivié`,
       creator: imageCreatorOrg,
       width: photo.width,
       height: photo.height,
@@ -113,8 +113,8 @@ export function buildHomePageImageObjectsJsonLd() {
         contentUrl: `${base}${SCHEMA_HEADER_PERSON_IMAGE_PATH}`,
         license: `${base}/mentions-legales`,
         acquireLicensePage: `${base}/contact`,
-        creditText: "OFC Création d'Entreprise",
-        copyrightNotice: `© ${year} OFC Création d'Entreprise`,
+        creditText: "organisme de formation Laure Olivié",
+        copyrightNotice: `© ${year} organisme de formation Laure Olivié`,
         creator: imageCreatorOrg,
         author: { '@type': 'Person', name: 'Laure Olivié' },
       },
@@ -136,7 +136,7 @@ export function buildAProposImageObjectJsonLd() {
     license: `${base}/mentions-legales`,
     acquireLicensePage: `${base}/contact`,
     creditText: HOME_HERO_IMAGE_CREDIT,
-    copyrightNotice: `© ${year} OFC Création d'Entreprise`,
+    copyrightNotice: `© ${year} organisme de formation Laure Olivié`,
     creator: imageCreatorOrg,
     author: { '@type': 'Person', name: 'Laure Olivié' },
   };
@@ -160,7 +160,7 @@ export function buildGuideConducteurTravauxImageObjectJsonLd() {
     creditText: HOME_HERO_IMAGE_CREDIT,
     license: `${base}/mentions-legales`,
     acquireLicensePage: `${base}/contact`,
-    copyrightNotice: `© ${year} OFC Création d'Entreprise`,
+    copyrightNotice: `© ${year} organisme de formation Laure Olivié`,
     creator: imageCreatorOrg,
     author: { '@type': 'Person', name: 'Laure Olivié' },
     width: p.width,
@@ -184,7 +184,7 @@ export function buildFinancementConstructysImageObjectJsonLd() {
     creditText: HOME_HERO_IMAGE_CREDIT,
     license: `${base}/mentions-legales`,
     acquireLicensePage: `${base}/contact`,
-    copyrightNotice: `© ${year} OFC Création d'Entreprise`,
+    copyrightNotice: `© ${year} organisme de formation Laure Olivié`,
     creator: imageCreatorOrg,
     author: { '@type': 'Person', name: 'Laure Olivié' },
     width: p.width,

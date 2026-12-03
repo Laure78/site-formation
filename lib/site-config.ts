@@ -444,9 +444,9 @@ export function buildSiteLayoutEducationalOrganizationNode(
   return {
     '@type': ['Organization', 'EducationalOrganization'],
     '@id': siteSchemaOrganizationId(base),
-    name: SITE.raisonSociale,
+    name: SITE.marque,
     legalName: SITE.raisonSociale,
-    alternateName: SITE.marque,
+    alternateName: [SITE.marque, 'organisme de formation Laure Olivié', SITE.raisonSociale],
     url: base,
     email: SITE.contact.email,
     telephone: SITE.contact.telIntl,

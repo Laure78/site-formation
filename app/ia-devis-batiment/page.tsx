@@ -488,7 +488,7 @@ export default function IADevisBatimentPage() {
               Formatrice IA spécialisée BTP
             </p>
             <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-slate-600 md:text-base">
-              <li>OFC Création d’Entreprise</li>
+              <li>organisme de formation Laure Olivié</li>
               <li>Organisme certifié Qualiopi</li>
               <li>Interventions en Île-de-France</li>
               <li>Ancienne dirigeante en travaux publics — {formatAnneesExperienceBTP()}</li>

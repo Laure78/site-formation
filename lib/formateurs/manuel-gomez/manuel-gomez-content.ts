@@ -25,7 +25,7 @@ export const MANUEL_GOMEZ_METADATA = {
 } as const;
 
 export const MANUEL_GOMEZ_EN_BREF =
-  'Manuel Gomez est formateur en intelligence artificielle appliquée au BTP pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.';
+  'Manuel Gomez est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.';
 
 export const MANUEL_FORMATIONS_SECTION_ID = 'manuel-formations' as const;
 
@@ -155,7 +155,7 @@ export function getManuelGomezFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Quel organisme organise les formations ?',
-      a: 'Les formations sont organisées par OFC Création d’Entreprise, dont Laure Olivié est la marque commerciale. L’organisme est certifié Qualiopi au titre des actions de formation.',
+      a: `Les formations sont organisées par l’organisme de formation Laure Olivié, certifié Qualiopi au titre des actions de formation.`,
     },
   ];
 }
@@ -168,7 +168,7 @@ export const MANUEL_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   enBrefHero: MANUEL_GOMEZ_EN_BREF,
   quiEstHeadingId: 'manuel-qui-est',
   quiEstTitle: 'Qui est Manuel Gomez ?',
-  quiEstBody: `${MANUEL_PARCOURS_VALIDE_COURT} Il anime pour OFC Création d’Entreprise (marque Laure Olivié) les formations IA BTP du catalogue publié, niveaux 1 à 3, auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics — en présentiel selon les zones et disponibilités.`,
+  quiEstBody: `${MANUEL_PARCOURS_VALIDE_COURT} Il anime pour l’organisme de formation Laure Olivié les formations IA BTP du catalogue publié, niveaux 1 à 3, auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics — en présentiel selon les zones et disponibilités.`,
   badge: 'Formateur IA — bâtiment et travaux publics',
   h1: 'Manuel Gomez — Formateur en intelligence artificielle pour le BTP',
   tagline: 'Du terrain à l’intelligence artificielle : des formations conçues pour les réalités du BTP.',

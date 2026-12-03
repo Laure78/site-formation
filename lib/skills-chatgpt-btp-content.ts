@@ -18,7 +18,7 @@ export const SKILLS_CHATGPT_BTP_INTRO = {
   lead: 'Vous répétez les mêmes consignes pour préparer vos documents BTP ? Structurez votre méthode dans un Skill réutilisable. Découvrez le tutoriel et six modèles à adapter aux pratiques de votre entreprise.',
   disclaimer: 'Des modèles à personnaliser. Des résultats à vérifier avant utilisation.',
   auteur:
-    'Laure Olivié — formatrice IA pour le BTP, OFC Création d’Entreprise (organisme certifié Qualiopi, actions de formation). Formations en présentiel en Île-de-France.',
+    'Laure Olivié — formatrice IA pour le BTP, organisme de formation Laure Olivié (organisme certifié Qualiopi, actions de formation). Formations en présentiel en Île-de-France.',
 } as const;
 
 export const OPENAI_SKILLS_DOCS = {

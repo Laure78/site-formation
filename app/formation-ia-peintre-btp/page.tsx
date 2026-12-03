@@ -153,7 +153,7 @@ Ton calme et professionnel. Ne pas diagnostiquer un défaut de produit ou un non
         },
         {
           q: 'Le financement Constructys est-il possible ?',
-          r: 'Financement OPCO possible selon éligibilité (Constructys notamment). OFC Création d’Entreprise est certifié Qualiopi. Aucun financement n’est automatique : le dossier suit les règles en vigueur.',
+          r: 'Financement OPCO possible selon éligibilité (Constructys notamment). organisme de formation Laure Olivié est certifié Qualiopi. Aucun financement n’est automatique : le dossier suit les règles en vigueur.',
         },
         {
           q: 'Comment traiter un SAV « cloques » ou « teinte différente » avec ChatGPT ?',

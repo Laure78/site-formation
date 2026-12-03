@@ -113,7 +113,7 @@ function buildConfirmationHtml(name: string): string {
     <p>Bonjour${firstName ? ` ${escapeHtml(firstName)}` : ''},</p>
     <p>Je confirme la bonne réception de votre message concernant la formation « ${escapeHtml(DEV_WEB_IA_FORMATION_TITRE)} ».</p>
     <p>Je reviendrai vers vous après lecture de votre projet.</p>
-    <p>Laure Olivié<br/>OFC Création d'Entreprise</p>
+    <p>Laure Olivié<br/>organisme de formation Laure Olivié</p>
   `;
 }
 

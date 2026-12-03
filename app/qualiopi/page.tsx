@@ -12,9 +12,9 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 export const revalidate = 3600;
 
 export const metadata = createPageMetadata({
-  title: 'Organisme certifié Qualiopi — OFC Création d\'Entreprise',
+  title: 'Organisme certifié Qualiopi — organisme de formation Laure Olivié',
   description:
-    'Qualiopi OFC Création d’Entreprise : certificat actions de formation, NDA et preuve publique. Formation IA pour le BTP. Réservez votre visio découverte.',
+    'Qualiopi organisme de formation Laure Olivié : certificat actions de formation, NDA et preuve publique. Formation IA pour le BTP. Réservez votre visio découverte.',
   descriptionFinal: true,
   path: LINKS.qualiopi,
 });

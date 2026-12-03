@@ -43,7 +43,7 @@ import { PERIMETRE_FORMATIONS_COURT } from '@/lib/tarifs-sessions';
 export const SITE = {
   name: 'Laure Olivié',
   tagline: 'Formations IA pour les entreprises du BTP',
-  legalName: QUALIOPI_LEGAL.raisonSociale,
+  legalName: 'organisme de formation Laure Olivié',
   url: SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, ''),
   displayUrl: 'www.laureolivie.fr',
   email: CONTACT.email,

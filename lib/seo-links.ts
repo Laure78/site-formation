@@ -152,7 +152,7 @@ export const EXTERNAL_AUTHORITY_LINKS = {
   },
   franceNumActivateur: {
     href: 'https://www.francenum.gouv.fr/activateurs/ofc-creation-dentreprise',
-    label: 'Fiche Activateur France Num — OFC Création d\'Entreprise',
-    title: 'OFC Création d\'Entreprise — Activateur France Num sur francenum.gouv.fr',
+    label: 'Fiche Activateur France Num — organisme de formation Laure Olivié',
+    title: 'organisme de formation Laure Olivié — Activateur France Num sur francenum.gouv.fr',
   },
 } as const;

@@ -14,7 +14,7 @@ export const GUIDE_CHATGPT_BTP_INTRO_SECOND =
 export const GUIDE_CHATGPT_BTP_FORMATION_CODE = 'NIV-03' as const;
 
 export const GUIDE_CHATGPT_BTP_EN_BREF =
-  'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (OFC Création d’Entreprise, certifié Qualiopi) à partir de ses formations en présentiel en Île-de-France.';
+  'Le guide ChatGPT BTP montre, en 24 pages et avec des captures d’écran, comment un conducteur de travaux utilise ChatGPT pour ses comptes rendus, courriers, comparatifs de devis et suivi des réserves. Gratuit et sans inscription, il a été rédigé par Laure Olivié (organisme de formation Laure Olivié, certifié Qualiopi) à partir de ses formations en présentiel en Île-de-France.';
 
 export const GUIDE_CHATGPT_BTP_A_RETENIR = [
   'Un projet ChatGPT par chantier regroupe instructions, fichiers et conversations.',
@@ -303,7 +303,7 @@ export const GUIDE_CHATGPT_BTP_RESSOURCES_LINKS = [
 ] as const;
 
 export const GUIDE_CHATGPT_BTP_AUTHOR_BIO =
-  'Laure Olivié est la fondatrice de l’organisme de formation OFC Création d’Entreprise, certifié Qualiopi. Ex-dirigeante d’ALIA BTP, elle a 7 ans d’expérience dans le BTP et est instructrice LinkedIn Learning. Avec son équipe de formateurs issus du BTP, elle forme les PME du BTP à l’IA, en présentiel en Île-de-France.';
+  'Laure Olivié est la fondatrice de l’organisme de formation Laure Olivié, certifié Qualiopi. Ex-dirigeante d’ALIA BTP, elle a 7 ans d’expérience dans le BTP et est instructrice LinkedIn Learning. Avec son équipe de formateurs issus du BTP, elle forme les PME du BTP à l’IA, en présentiel en Île-de-France.';
 
 export const GUIDE_CHATGPT_BTP_AVANT_APRES = {
   avant:

@@ -271,7 +271,7 @@ export function AProposEeatSections({ hideTimeline = false }: AProposEeatSection
             Références chiffrées
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm text-slate-600">
-            Indicateurs consolidés — OFC Création d&apos;Entreprise, sessions évaluées et parcours
+            Indicateurs consolidés — organisme de formation Laure Olivié, sessions évaluées et parcours
             public.
           </p>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">

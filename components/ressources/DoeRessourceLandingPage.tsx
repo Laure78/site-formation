@@ -145,7 +145,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
                   />
                 </div>
                 <p className="text-xs leading-snug text-ofc-ink-muted md:text-sm">
-                  <span className="font-semibold text-[#081A3D]">Laure Olivié</span> — OFC Création d&apos;Entreprise ·
+                  <span className="font-semibold text-[#081A3D]">Laure Olivié</span> — organisme de formation Laure Olivié ·
                   Qualiopi · {formatNoteSatisfactionAffichageComplet()}
                 </p>
               </div>

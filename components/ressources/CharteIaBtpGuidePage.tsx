@@ -265,7 +265,7 @@ export function CharteIaBtpGuidePage() {
               <p className="mt-4 text-slate-700 leading-relaxed">
                 Ce modèle doit être personnalisé selon vos outils, vos usages et votre organisation
                 avant sa diffusion. Ce n’est ni un formulaire PDF interactif, ni un modèle Word, ni
-                un document officiel de la FFB — rédaction originale OFC Création d’Entreprise.
+                un document officiel de la FFB — rédaction originale organisme de formation Laure Olivié.
               </p>
             </section>
 
@@ -530,7 +530,7 @@ export function CharteIaBtpGuidePage() {
                 })}{' '}
                 dans sa rédaction OFC.{' '}
                 <strong>
-                  Laure Olivié / OFC Création d’Entreprise ne les présente pas comme validés
+                  Laure Olivié / organisme de formation Laure Olivié ne les présente pas comme validés
                   juridiquement sur cette page.
                 </strong>{' '}
                 Avant diffusion interne, faites contrôler notamment :

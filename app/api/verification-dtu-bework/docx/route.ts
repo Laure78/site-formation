@@ -153,7 +153,7 @@ export async function POST(req: Request): Promise<Response> {
     alignment: AlignmentType.CENTER,
     children: [
       new TextRun({
-        text: 'OFC Création d’Entreprise — formation IA pour le BTP · laureolivie.fr',
+        text: 'organisme de formation Laure Olivié — formation IA pour le BTP · laureolivie.fr',
         bold: true,
         color: BLUE,
         size: 16,

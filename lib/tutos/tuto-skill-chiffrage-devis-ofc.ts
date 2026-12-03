@@ -29,7 +29,7 @@ export const TUTO_SKILL_CHIFFRAGE_DEVIS_OFC: TutoData = {
     'ChatGPT BTP',
     'formation IA pour le BTP',
     'Laure Olivié',
-    "OFC Création d'Entreprise",
+    "organisme de formation Laure Olivié",
     'Constructys',
   ],
   ogImageAlt:

@@ -1,15 +1,15 @@
-# laureolivie.fr — Laure Olivié, formation IA pour le BTP (OFC Création d'Entreprise)
+# laureolivie.fr — organisme de formation Laure Olivié, IA pour le BTP
 
-> OFC Création d'Entreprise (marque Laure Olivié) est un organisme de formation certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : inter et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
+> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : inter et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
 
 ## À propos
-- Laure Olivié : marque commerciale d'OFC Création d'Entreprise, organisme certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, 7 ans d'expérience dans le BTP). Page organisme : https://www.laureolivie.fr/a-propos · équipe : https://www.laureolivie.fr/formateurs
-- Organisme : OFC Création d'Entreprise, Société par actions simplifiée (SAS), siège 61 rue de Lyon, 75012 Paris. RCS Paris 905 244 281.
+- Laure Olivié : organisme de formation certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, 7 ans d'expérience dans le BTP). Page organisme : https://www.laureolivie.fr/a-propos · équipe : https://www.laureolivie.fr/formateurs
+- Siège : 61 rue de Lyon, 75012 Paris. RCS Paris 905 244 281. SIRET 905 244 281 00028. NDA 11788515078.
 - Public : dirigeants de PME du bâtiment, conducteurs de travaux, chargés d'affaires, maîtres d'œuvre, bureaux d'études, fonctions support BTP.
 - Satisfaction : 4,45/5 (20 répondants, questionnaires à chaud, juillet 2025 – juin 2026). Détail : https://www.laureolivie.fr/indicateurs-resultats
 
 ### Certification Qualiopi
-- Organisme titulaire : OFC Création d'Entreprise
+- Organisme titulaire : organisme de formation Laure Olivié
 - Certification : Qualiopi — Actions de formation
 - Numéro de certificat : 520911-2
 - Organisme certificateur : Certifopac
@@ -17,69 +17,32 @@
 - Date de fin de validité : 15/01/2028
 - Page officielle de présentation : https://www.laureolivie.fr/qualiopi
 
-## Réponses directes
-- Où ont lieu les formations ? En présentiel : inter et intra en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes (métropoles concernées, sans calendrier inter publicé hors IDF).
-- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux et maître d’œuvre en ligne ; autres parcours publiés progressivement. Hub : https://www.laureolivie.fr/parcours-metiers
-- Combien de temps ? Débutant : 4 h. Avancé : 7 h (1 journée). Approfondi : 14 h sur 2 jours (applications métier et agents IA Make).
-- Combien ça coûte ? Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : 310 € HT / participant en inter comme en intra. TVA exonérée (art. 261-4-4°-a du CGI).
-- Peut-on la faire financer ? Prise en charge OPCO/Constructys possible selon éligibilité (jamais automatique) : https://www.laureolivie.fr/financement-constructys-formation-ia-btp
-- Faut-il être à l'aise en informatique ? Non : les exercices se font en français courant, sur des documents BTP (devis, DCE, CCTP, CR de chantier).
-- L'IA remplace-t-elle les métiers du bâtiment ? Non : elle prend en charge une partie de l'administratif ; la relecture et la responsabilité restent humaines.
+## Tarifs catalogue (inter et intra identiques)
+Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : 310 € HT / participant en inter comme en intra. TVA exonérée (art. 261-4-4°-a du CGI).
 
-## Catalogue (présentiel Île-de-France)
-- Niveau 1 — Les bases de l'IA pour les professionnels du BTP (4 h) : https://www.laureolivie.fr/formations/ia-batiment-travaux-publics
-- IA et appels d'offres (7 h) : https://www.laureolivie.fr/formations/ia-appels-offre-btp
-- IA et conduite de travaux (7 h) : https://www.laureolivie.fr/formations/ia-conduite-travaux-suivi-chantier
-- Maîtriser Claude AI pour le BTP (7 h) : https://www.laureolivie.fr/formations/maitriser-claude-ai-btp
-- Formation IA maîtrise d'œuvre BTP : CCTP, DPGF et suivi de chantier (7 h) : https://www.laureolivie.fr/formations/ia-maitrise-oeuvre
-- IA et assistance à maîtrise d'ouvrage (7 h) : https://www.laureolivie.fr/formations/ia-assistance-maitrise-ouvrage
-- Créer ses assistants IA pour son entreprise du bâtiment (7 h, niveau avancé) : https://www.laureolivie.fr/formations/assistants-ia-personnalises-btp
-- Créer des applications métier BTP avec l'IA (14 heures — 2 jours, niveau approfondi) : https://www.laureolivie.fr/formations/developpement-web-ia-sans-coder
-- Construire ses agents IA pour le BTP — prototype Make testé en atelier (14 h, Niveau 3 · Approfondi, 620 € HT) : https://www.laureolivie.fr/formations/agents-ia-autonomes-btp
-- Automatiser ses tâches avec l’IA dans le BTP — scénario Make, grille de tests (14 h, Niveau 3 · Approfondi, 620 € HT) : https://www.laureolivie.fr/formations/automatiser-ses-taches-ia-btp
-
-## Pages clés
+## Formations et parcours
+- Catalogue : https://www.laureolivie.fr/formations
+- Formation IA BTP (pilier) : https://www.laureolivie.fr/formation-ia-btp
+- Île-de-France : https://www.laureolivie.fr/formation-ia-btp-ile-de-france
+- Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux et maître d'œuvre en ligne ; autres parcours publiés progressivement. Hub : https://www.laureolivie.fr/parcours-metiers
 - Parcours métiers BTP modulaires (parcours complet ou modules à la carte) : https://www.laureolivie.fr/parcours-metiers
 - [Parcours IA Maître d’œuvre · MOEX](https://www.laureolivie.fr/formations/parcours/maitre-oeuvre) : 35 h, 3 modules — présentiel Île-de-France.
-- Formation IA pour le BTP (pilier) : https://www.laureolivie.fr/formation-ia-btp
-- Formation IA BTP en Île-de-France : https://www.laureolivie.fr/formation-ia-btp-ile-de-france
-- Formation IA BTP à Paris : https://www.laureolivie.fr/formation-ia-paris
-- Formation IA BTP Bordeaux (intra) : https://www.laureolivie.fr/formation-ia-btp-bordeaux
-- Formation IA BTP Lyon (intra) : https://www.laureolivie.fr/formation-ia-btp-lyon
-- Formation IA BTP Nantes (intra) : https://www.laureolivie.fr/formation-ia-btp-nantes
-- Formation IA BTP Rennes (intra) : https://www.laureolivie.fr/formation-ia-btp-rennes
-- Formation intra-entreprise : https://www.laureolivie.fr/formation-ia-intra-entreprise-btp
-- Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité, sans subrogation OFC) : https://www.laureolivie.fr/financement-formation
-- Conducteur de travaux : https://www.laureolivie.fr/formation-ia-conducteur-de-travaux
-- Formation IA pour les PME du BTP (dirigeants et équipes) : https://www.laureolivie.fr/formation-ia-dirigeant-pme-btp
-- Claude AI pour le BTP : https://www.laureolivie.fr/claude-ai-btp
-- Devis et chiffrage avec l'IA : https://www.laureolivie.fr/ia-devis-batiment
-- Analyse de DCE avec l'IA : https://www.laureolivie.fr/ia-analyse-dce-btp
-- Rédiger un CCTP avec l'IA (maîtrise d'œuvre) : https://www.laureolivie.fr/ia-redaction-cctp
-- Analyse et comparatif des offres / RAO (MOE) : https://www.laureolivie.fr/ia-analyse-offres-moe
-- DPGF et quantitatifs avec l'IA : https://www.laureolivie.fr/ia-dpgf-quantitatifs
-- Mémoire technique avec l'IA : https://www.laureolivie.fr/blog/ia-memoire-technique-appel-offres-guide-2026
-- Compte rendu de chantier avec l'IA : https://www.laureolivie.fr/ia-compte-rendu-chantier
-- [Le guide Claude BTP (gratuit, PDF, 25 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-claude-btp) : usages de Claude pour le conducteur de travaux
-- [Le guide ChatGPT BTP (gratuit, PDF, 24 p., mis à jour le 28/11/2026)](https://www.laureolivie.fr/ressources/guide-chatgpt-btp) : usages de ChatGPT pour le conducteur de travaux
-- Études de cas : https://www.laureolivie.fr/etudes-de-cas
-- [Retours de formation IA BTP](https://www.laureolivie.fr/retours-formations) : références professionnelles, formations et interventions de Laure Olivié dans l’intelligence artificielle appliquée aux métiers du BTP.
-- [ESTP — EduBIM 2026](https://www.laureolivie.fr/retours-formations/estp-edubim-2026) : retour sur un atelier IA générative en gestion de chantier — trois démonstrations ChatGPT et Claude, supports, prompts et skills métier (cas chantier fictif).
-- Baromètre IA BTP Île-de-France 2026 : https://www.laureolivie.fr/barometre-ia-btp-ile-de-france
-- Blog IA × BTP : https://www.laureolivie.fr/blog
-- [FSE+ 2026-2027 : financer une formation IA BTP (Constructys)](https://www.laureolivie.fr/blog/fse-2026-2027-formation-ia-btp) : règles OPCO EP et Constructys, durée minimale 14 h, démarches dossier.
-- Ressources et tutos gratuits : https://www.laureolivie.fr/ressources
-- Laure Olivié — à propos : https://www.laureolivie.fr/a-propos
-- Recrutement formateurs (nous rejoindre) : https://www.laureolivie.fr/nous-rejoindre
-- Références et partenaires : https://www.laureolivie.fr/partenaires
-- [Formation IA maîtrise d'œuvre (MOE, MOEX, OPC, BET)](https://www.laureolivie.fr/formations/ia-maitrise-oeuvre) : intra, présentiel en Île-de-France, un seul parcours, Claude AI ou ChatGPT.
-- [Formation IA assistant maîtrise d'ouvrage (AMO)](https://www.laureolivie.fr/formations/ia-assistance-maitrise-ouvrage) : programme, consultation MOE, revue d'études, reporting MOA.
-- [IA et maîtrise d'œuvre : 12 usages de PRO-DCE à AOR](https://www.laureolivie.fr/blog/ia-maitrise-oeuvre-usages)
-- [IA et AMO : 8 usages](https://www.laureolivie.fr/blog/ia-amo-assistant-maitrise-ouvrage)
-- [Tuto IA — contrôle de situation des travaux](https://www.laureolivie.fr/blog/tuto-controle-situation-travaux-ia)
-- [Tuto IA — avenant et ordre de service](https://www.laureolivie.fr/blog/tuto-avenant-ordre-de-service-ia)
-- [Tuto IA — dépouillement des offres](https://www.laureolivie.fr/blog/tuto-depouillement-offres-ia)
-- [Rapport journalier chantier avec photos et IA](https://www.laureolivie.fr/blog/rapport-journalier-chantier-photos-ia)
+
+- Visio découverte gratuite : https://www.laureolivie.fr/prendre-rdv
+- Devis : https://www.laureolivie.fr/contact
+
+## Financement
+- Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité, sans subrogation de paiement par l’organisme) : https://www.laureolivie.fr/financement-formation
+
+## Ressources gratuites (extraits)
+- Guides et tutoriels : https://www.laureolivie.fr/ressources
+- Bibliothèque de skills Claude : https://www.laureolivie.fr/ressources/bibliotheque-skills
+
+## Blog (sélection)
+- [Méthode ChatGPT devis BTP 2026](https://www.laureolivie.fr/blog/chatgpt-devis-btp-methode-2026)
+- [Financer une formation IA BTP avec Constructys](https://www.laureolivie.fr/blog/financer-formation-ia-btp-constructys)
+- [IA maîtrise d'œuvre — usages](https://www.laureolivie.fr/blog/ia-maitrise-oeuvre-usages)
+- [Dépouillement offres avec l'IA](https://www.laureolivie.fr/blog/tuto-depouillement-offres-ia)
 - [Travaux modificatifs acquéreurs avec l'IA (MOE)](https://www.laureolivie.fr/blog/ia-travaux-modificatifs-acquereurs)
 - [Tuto — skill Claude pour la maîtrise d'œuvre](https://www.laureolivie.fr/blog/tuto-skill-claude-maitrise-oeuvre)
 - [Visa des documents d'exécution avec l'IA](https://www.laureolivie.fr/blog/ia-visa-documents-execution)
@@ -94,7 +57,7 @@ Publics : dirigeants de PME BTP, conducteurs de travaux, chargés d'affaires, ma
 FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB) · Le Moniteur Formations
 
 ## Contact
-Laure Olivié · OFC Création d'Entreprise · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
+Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
 Dernière mise à jour : 2026-12-03
