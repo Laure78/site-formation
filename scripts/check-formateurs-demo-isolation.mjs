@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 
 const CATALOGUE_IDS = [
   'manuel-gomez',
+  'louis-ndam',
   'thomas-garnier',
   'marc-delcourt',
   'christophe-delgery',

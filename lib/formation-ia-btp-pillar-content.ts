@@ -1,5 +1,6 @@
 import { LINKS } from '@/lib/internal-links';
 import { FORMATION_IA_BTP_DEPT_LANDING_PATHS } from '@/lib/formation-ia-btp-departements-config';
+import { SECONDARY_SERVICE_AREAS } from '@/lib/service-areas';
 
 /** Page pilier SEO — `/formation-ia-btp` (formation IA pour le BTP / formation IA bâtiment). */
 export const FORMATION_IA_BTP_PILLAR_PATH = '/formation-ia-btp' as const;
@@ -26,7 +27,7 @@ export const FORMATION_IA_BTP_A_RETENIR = [
   'Qui : Laure Olivié — organisme de formation IA pour le BTP (Qualiopi, OFC Création d’Entreprise) · fondatrice et formatrice principale.',
   'Quoi : formations pratiques Claude / ChatGPT sur documents métier du BTP.',
   'Pour qui : dirigeants de TPE et PME du bâtiment, conducteurs de travaux, chargés d’affaires, fonctions support.',
-  'Où : présentiel uniquement en Île-de-France (intra ou inter-entreprises).',
+  'Où : présentiel — inter et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes.',
   'Cas d’usage : devis, appels d’offres (DCE/CCTP/CCAP), mémoire technique, CR chantier.',
 ] as const;
 
@@ -54,6 +55,10 @@ export const FORMATION_IA_BTP_GEO_LINKS = [
     href: LINKS.formationIleDeFrance,
     label: 'Formation IA pour le BTP — Île-de-France (pilier géo)',
   },
+  ...SECONDARY_SERVICE_AREAS.map((z) => ({
+    href: z.path,
+    label: `Formation IA BTP ${z.villePrincipale}`,
+  })),
   ...FORMATION_IA_BTP_DEPT_LANDING_PATHS.map((path) => ({
     href: path === '/formation-ia-btp-paris' ? LINKS.formationIaParis : path,
     label: DEPT_LABELS[path] ?? path,

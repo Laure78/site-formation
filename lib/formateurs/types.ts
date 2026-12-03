@@ -6,7 +6,11 @@ export type FormateurId =
   | 'thomas-garnier'
   | 'marc-delcourt'
   | 'manuel-gomez'
+  | 'louis-ndam'
   | 'christophe-delgery';
+
+/** Zone géographique d’intervention présentiel — hub formateurs IA. */
+export type FormateurZoneId = 'idf' | 'lyon' | 'nantes' | 'rennes' | 'bordeaux';
 
 /**
  * Portrait — photo réelle (confirmé) ou avatar initiales (démo / slot).
@@ -93,6 +97,10 @@ export type FormateurProfile = {
   }[];
   /** Modalité pédagogique (ligne sous la bio). */
   modalite?: string;
+  /** Niveaux catalogue IA que le formateur peut animer (badges hub). */
+  interventionNiveaux?: readonly (1 | 2 | 3)[];
+  /** Zones géographiques d’intervention présentiel. */
+  zonesIntervention?: readonly FormateurZoneId[];
   portrait: FormateurPortrait;
   status: FormateurStatus;
   /**

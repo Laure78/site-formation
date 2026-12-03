@@ -18,13 +18,13 @@ export const MANUEL_GOMEZ_SLUG = 'manuel-gomez' as const;
 export const MANUEL_GOMEZ_PATH = `/formateurs/${MANUEL_GOMEZ_SLUG}` as const;
 
 export const MANUEL_GOMEZ_METADATA = {
-  title: 'Manuel Gomez | Formateur IA BTP – Île-de-France',
+  title: 'Manuel Gomez | Formateur IA BTP – multi-villes',
   description:
-    'Manuel Gomez, formateur IA BTP en Île-de-France. Formations ChatGPT, Claude, appels d’offres, conduite de travaux, agents IA et automatisation.',
+    'Manuel Gomez, formateur IA BTP : catalogue niveaux 1 à 3. Zones Paris, Lyon, Nantes, Rennes et Bordeaux. ChatGPT, Claude, appels d’offres, agents IA.',
 } as const;
 
 export const MANUEL_GOMEZ_EN_BREF =
-  'Manuel Gomez est formateur en intelligence artificielle appliquée au BTP pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Il anime l’ensemble des formations IA du catalogue publié, en présentiel en Île-de-France, pour les dirigeants et équipes des PME du bâtiment et des travaux publics.';
+  'Manuel Gomez est formateur en intelligence artificielle appliquée au BTP pour OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.';
 
 export const MANUEL_FORMATIONS_SECTION_ID = 'manuel-formations' as const;
 
@@ -118,7 +118,7 @@ export function manuelFormationsNiveauResume(niveau: FormationNiveau): string {
 }
 
 export const MANUEL_FORMATIONS_INTRO =
-  'Manuel Gomez intervient sur l’ensemble des formations en intelligence artificielle appliquée au BTP proposées par notre organisme, du niveau débutant au niveau approfondi (catalogue publié).';
+  'Manuel Gomez peut animer les dix formations en intelligence artificielle appliquée au BTP du catalogue publié, du niveau débutant au niveau approfondi, selon les dates et lieux.';
 
 export function getManuelGomezFaqItems(): readonly FAQItem[] {
   return [
@@ -128,7 +128,7 @@ export function getManuelGomezFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Quelles formations dispense Manuel Gomez ?',
-      a: 'Manuel Gomez anime l’ensemble des formations IA BTP du catalogue publié par OFC : initiation (niveau 1), perfectionnement métier (niveau 2), assistants IA, agents IA, automatisation et création d’outils (niveau 3).',
+      a: 'Manuel Gomez peut animer les dix formations IA BTP du catalogue publié par OFC : niveau 1 (initiation), niveau 2 (perfectionnement métier), niveau 3 (applications métier, agents IA et automatisation), selon planning et zone.',
     },
     {
       q: 'Peut-il former les conducteurs de travaux ?',

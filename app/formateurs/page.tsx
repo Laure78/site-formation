@@ -12,20 +12,24 @@ import {
 } from '@/components/formateurs/FormateursLandingSections';
 import { JsonLd } from '@/components/JsonLd';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
-import { getFormateursHubProfiles } from '@/lib/formateurs';
+import {
+  getFormateursHubIaProfiles,
+  getFormateursHubMetierProfiles,
+  getFormateursHubProfiles,
+} from '@/lib/formateurs';
 import { formateurPublicProfileAbsoluteUrl } from '@/lib/formateurs/formateur-profile-href';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 
 export const revalidate = 3600;
 
-const PAGE_TITLE = 'Les formateurs qui vous accompagnent | Laure Olivié';
+const PAGE_TITLE = 'Nos formateurs IA BTP | Paris, Lyon, Nantes, Rennes, Bordeaux';
 const PAGE_DESCRIPTION =
-  'Formateurs Laure Olivié (OFC) : expertise métier BTP et pédagogie IA en présentiel Île-de-France. Organisme Qualiopi. Réservez votre visio découverte gratuite.';
+  'Découvrez nos formateurs IA spécialisés BTP, leurs formations et leurs zones d’intervention : Île-de-France, Lyon, Nantes, Rennes et Bordeaux.';
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: 'Les formateurs qui vous accompagnent',
+    title: 'Nos formateurs IA BTP',
     titleAbsolute: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     descriptionFinal: true,
@@ -35,8 +39,9 @@ export const metadata: Metadata = {
       'formateurs IA BTP',
       'formateurs intelligence artificielle bâtiment',
       'formateurs IA construction',
-      'formation IA métiers du BTP',
-      'formation IA conduite de travaux',
+      'formation IA Lyon',
+      'formation IA Nantes',
+      'formation IA Bordeaux',
       'organisme de formation IA BTP',
     ],
   }),
@@ -44,6 +49,8 @@ export const metadata: Metadata = {
 };
 
 export default async function FormateursPage() {
+  const formateursIa = getFormateursHubIaProfiles();
+  const formateursMetier = getFormateursHubMetierProfiles();
   const formateurs = getFormateursHubProfiles();
   const base = SITE_CONFIG.url.replace(/\/$/, '');
 
@@ -96,7 +103,7 @@ export default async function FormateursPage() {
 
       <FormateursHeroSection />
       <FormateursInfoStrip />
-      <FormateursTeamSection formateurs={formateurs} />
+      <FormateursTeamSection formateursIa={formateursIa} formateursMetier={formateursMetier} />
       <FormateursMetiersSection />
       <FormateursPedagogieSection />
       <FormateursPrimaryCtaSection />

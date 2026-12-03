@@ -11,6 +11,7 @@ import { parcoursHref } from '@/lib/catalogue-2027/parcours-href';
 import { getFormateurProfileStaticSlugs } from '@/lib/formateurs/get-formateurs';
 import { formateurPublicProfilePath } from '@/lib/formateurs/formateur-profile-href';
 import { LINKS } from '@/lib/internal-links';
+import { METRO_FORMATION_PAGE_PATHS } from '@/lib/service-areas';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { getParcoursMetiersPublicsComputed } from '@/lib/parcours-metiers-public';
 import { isFormationMetierPath, normSitemapPath } from '@/lib/sitemap-tiers';
@@ -72,6 +73,11 @@ export function getSitemapIaTaskPaths(): string[] {
 /** Pages département IDF (`/formation-ia-btp-*`). */
 export function getSitemapDepartementPaths(): string[] {
   return uniqPaths([...DEPARTEMENT_PAGE_PATHS]);
+}
+
+/** Métropoles hors IDF — intra sur demande. */
+export function getSitemapMetroFormationPaths(): string[] {
+  return uniqPaths([...METRO_FORMATION_PAGE_PATHS]);
 }
 
 /** Fiches formateurs `/formateurs/[slug]` (hors Laure → `/a-propos`). */

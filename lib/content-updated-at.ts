@@ -31,6 +31,10 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formateurs/thomas-garnier': '2026-11-25',
   '/formateurs/manuel-gomez': '2026-11-25',
   '/formateurs/laure-olivie': '2026-11-25',
+  '/formation-ia-btp-bordeaux': '2026-12-03',
+  '/formation-ia-btp-lyon': '2026-12-03',
+  '/formation-ia-btp-nantes': '2026-12-03',
+  '/formation-ia-btp-rennes': '2026-12-03',
 } as const satisfies Record<string, ContentUpdatedDate>;
 
 /** Fiches `/formateurs/[slug]` — alignées sur la source profils. */

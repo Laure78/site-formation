@@ -2,7 +2,7 @@ import { siteDepuisSiege, siteSiegeCourt } from '@/lib/site-config';
 
 /**
  * Configuration des pages formation IA pour les pros du BTP par ville (Île-de-France).
- * Pages hors IDF (Lyon, Bordeaux, Lille) retirées — redirection 301 vers /formation-ia-btp-ile-de-france.
+ * Métropoles hors IDF : pages `/formation-ia-btp-{ville}` (intra sur demande) — voir `lib/service-areas.ts`.
  */
 
 export interface ZoneIntervention {
@@ -82,12 +82,12 @@ export const ILE_DE_FRANCE = {
     'Devis, emails, appels d’offres et organisation chantier — méthode terrain, sans jargon inutile',
   customHeroIntro: [
     'Vous perdez encore du temps sur vos devis, vos emails clients, vos mémoires techniques ou l’organisation de chantier ? L’intelligence artificielle permet aujourd’hui aux entreprises du BTP de gagner plusieurs heures par semaine sur l’administratif et les dossiers — à condition de savoir l’utiliser concrètement, sur des cas réels.',
-    'Les sessions sont animées présentiel uniquement · Île-de-France uniquement (intra (dans vos locaux) ou inter). Objectif : repartir avec des prompts, trames et habitudes directement utilisables au bureau comme sur le terrain.',
+    'Les sessions sont animées en présentiel : inter et intra en Île-de-France. Objectif : repartir avec des prompts, trames et habitudes directement utilisables au bureau comme sur le terrain.',
   ],
   heroBadges: [
-    'Présentiel IDF uniquement',
+    'Présentiel — IDF inter & intra',
     'Cas réels BTP',
-    'Qualiopi · OPCO Constructys',
+    'Qualiopi · OPCO selon éligibilité',
   ],
   zones: [
     { num: '78', nom: 'Yvelines', contenu: `Versailles, Saint-Quentin-en-Yvelines, Poissy, Mantes • Siège OFC à ${siteSiegeCourt()}` },

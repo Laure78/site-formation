@@ -13,6 +13,7 @@ import { MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
 import { OFC_IDENTITE, QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
 import { SCHEMA_CONTACT } from '@/lib/schema-constants';
 import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
+import { siteModalitesPedagogiquesGlobales, sitePresentationZonesFormation } from '@/lib/service-areas';
 import { getFormateursHubProfiles } from '@/lib/formateurs/get-formateurs';
 import { LAURE_OLIVIE_LINKEDIN_LEARNING_COURSES } from '@/lib/laure-olivie-profile';
 
@@ -31,8 +32,7 @@ export const A_PROPOS_PAGE_HERO_LEAD = [
 ] as const;
 
 /** Bloc GEO « En bref » — visible sous le H1. */
-export const A_PROPOS_PAGE_EN_BREF =
-  'Laure Olivié est la marque commerciale d’OFC Création d’Entreprise, organisme certifié Qualiopi spécialisé dans la formation en intelligence artificielle appliquée au BTP. Notre équipe accompagne les PME du bâtiment et des travaux publics exclusivement en présentiel en Île-de-France.';
+export const A_PROPOS_PAGE_EN_BREF = `Laure Olivié est la marque commerciale d’OFC Création d’Entreprise, organisme certifié Qualiopi spécialisé dans la formation en intelligence artificielle appliquée au BTP. ${sitePresentationZonesFormation()}`;
 
 export const A_PROPOS_PAGE_UPDATED_AT = getPillarPageContentUpdatedAt('/a-propos');
 
@@ -40,7 +40,7 @@ export const A_PROPOS_PAGE_META_TITLE =
   'Organisme formation IA BTP certifié Qualiopi | Laure Olivié' as const;
 
 export const A_PROPOS_PAGE_META_DESCRIPTION =
-  'Organisme certifié Qualiopi, Laure Olivié accompagne les PME du BTP avec une équipe de formateurs en intelligence artificielle en Île-de-France.' as const;
+  'Organisme certifié Qualiopi, Laure Olivié accompagne les PME du BTP avec une équipe de formateurs en intelligence artificielle — présentiel IDF, intra à Bordeaux, Lyon, Nantes et Rennes.' as const;
 
 export const A_PROPOS_SPECIALISATION_INTRO = [
   'Nous connaissons les contraintes des entreprises du bâtiment et des travaux publics : rentabilité des chantiers, délais, appels d’offres, production documentaire et organisation des équipes.',
@@ -140,12 +140,13 @@ export const A_PROPOS_METHODE_ETAPES = [
 
 export const A_PROPOS_ZONE_TEXTE = [
   'Nous intervenons auprès des PME du bâtiment et des travaux publics à Paris et dans l’ensemble des départements franciliens.',
-  MODALITE_FORMATIONS_PRESENTIEL,
+  siteModalitesPedagogiquesGlobales(),
 ] as const;
 
 export const A_PROPOS_MODALITES_LIST = [
-  'Formations inter-entreprises.',
-  'Formations intra-entreprise dans les locaux de l’entreprise.',
+  'Formations inter-entreprises en Île-de-France.',
+  'Formations intra-entreprise en Île-de-France.',
+  'Formations intra-entreprise sur demande à Bordeaux, Lyon, Nantes et Rennes.',
 ] as const;
 
 export type AProposEngagementItem = {

@@ -14,7 +14,11 @@ import {
   PRIX_NIVEAU_1_HT,
   PRIX_NIVEAU_2_HT,
 } from '@/data/formations';
-import { IDF_ZONE_INTERVENTION } from '@/lib/constants';
+import {
+  modaliteFormationsPresentielResume,
+  modalitePositionnementCourt,
+  perimetreFormationsCommercialStandard,
+} from '@/lib/service-areas';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { getCatalogueFormationsCount } from '@/lib/formation-catalogue-visibility';
 import {
@@ -231,21 +235,19 @@ export const LIBELLE_EFFECTIF_GROUPE_NIV02 = libelleEffectifFormation(FORMATION_
 export const LIBELLE_EFFECTIF_GROUPE_NIV03 = libelleEffectifMaxFormation(getFormationByCode('NIV-03')!);
 export const LIBELLE_EFFECTIF_GROUPE = `Groupe de ${EFFECTIF_GROUPE_MAX} participants maximum`;
 
-export const MODALITE_POSITIONNEMENT = 'présentiel uniquement · Île-de-France uniquement';
+export const MODALITE_POSITIONNEMENT = modalitePositionnementCourt();
 
 export const MODALITE_INTRA_ENTREPRISE =
   'intra (dans vos locaux) ou en inter-entreprises' as const;
 
 export const PERIMETRE_FORMATIONS_COURT = MODALITE_POSITIONNEMENT;
 
-/** Référence commerciale catalogue IA BTP : présentiel IDF, sessions collectives. */
-export const PERIMETRE_FORMATIONS_STANDARD =
-  `Présentiel uniquement en Île-de-France (${IDF_ZONE_INTERVENTION}) — sessions collectives, dans les locaux de l’entreprise ou en inter-entreprises selon les dates programmées et les places disponibles. Vous pouvez vous inscrire à une session collective. Aucun accompagnement individuel n’est proposé. Catalogue IA BTP : pas de formation à distance ni hors Île-de-France.`;
+/** Référence commerciale catalogue IA BTP — zones via `lib/service-areas.ts`. */
+export const PERIMETRE_FORMATIONS_STANDARD = perimetreFormationsCommercialStandard();
 
 export const MODALITE_FORMATIONS_STANDARD = PERIMETRE_FORMATIONS_STANDARD;
 
-export const MODALITE_FORMATIONS_PRESENTIEL =
-  `Sessions collectives, en ${MODALITE_INTRA_ENTREPRISE} — ${MODALITE_POSITIONNEMENT}.`;
+export const MODALITE_FORMATIONS_PRESENTIEL = modaliteFormationsPresentielResume();
 
 export const EXIGENCE_CLAUDE_PRO_NIVEAU_AVANCE =
   'Un abonnement Claude AI Pro actif par participant, à souscrire par l\'entreprise avant la session — non inclus dans le tarif (abonnement payant selon l\'outil utilisé).';

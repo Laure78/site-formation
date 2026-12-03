@@ -1,6 +1,6 @@
 # laureolivie.fr — Laure Olivié, formation IA pour le BTP (OFC Création d'Entreprise)
 
-> OFC Création d'Entreprise (marque Laure Olivié) est un organisme de formation certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Les sessions en présentiel en Île-de-France forment dirigeants, conducteurs de travaux et fonctions support à ChatGPT et Claude sur leurs documents réels (devis, DCE, CCTP, comptes rendus).
+> OFC Création d'Entreprise (marque Laure Olivié) est un organisme de formation certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : inter et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
 
 ## À propos
 - Laure Olivié : marque commerciale d'OFC Création d'Entreprise, organisme certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, 7 ans d'expérience dans le BTP). Page organisme : https://www.laureolivie.fr/a-propos · équipe : https://www.laureolivie.fr/formateurs
@@ -18,7 +18,7 @@
 - Page officielle de présentation : https://www.laureolivie.fr/qualiopi
 
 ## Réponses directes
-- Où ont lieu les formations ? En présentiel, en Île-de-France uniquement (75, 77, 78, 91, 92, 93, 94, 95), en inter (sessions publiées sur le site) ou en intra dans l'entreprise.
+- Où ont lieu les formations ? En présentiel : inter et intra en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes (métropoles concernées, sans calendrier inter publicé hors IDF).
 - Parcours métiers BTP modulaires ? Formation IA à la carte ou parcours complet — parcours conducteur de travaux et maître d’œuvre en ligne ; autres parcours publiés progressivement. Hub : https://www.laureolivie.fr/parcours-metiers
 - Combien de temps ? Débutant : 4 h. Avancé : 7 h (1 journée). Approfondi : 14 h sur 2 jours (applications métier et agents IA Make).
 - Combien ça coûte ? Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : 310 € HT / participant en inter comme en intra. TVA exonérée (art. 261-4-4°-a du CGI).
@@ -45,6 +45,10 @@
 - Formation IA pour le BTP (pilier) : https://www.laureolivie.fr/formation-ia-btp
 - Formation IA BTP en Île-de-France : https://www.laureolivie.fr/formation-ia-btp-ile-de-france
 - Formation IA BTP à Paris : https://www.laureolivie.fr/formation-ia-paris
+- Formation IA BTP Bordeaux (intra) : https://www.laureolivie.fr/formation-ia-btp-bordeaux
+- Formation IA BTP Lyon (intra) : https://www.laureolivie.fr/formation-ia-btp-lyon
+- Formation IA BTP Nantes (intra) : https://www.laureolivie.fr/formation-ia-btp-nantes
+- Formation IA BTP Rennes (intra) : https://www.laureolivie.fr/formation-ia-btp-rennes
 - Formation intra-entreprise : https://www.laureolivie.fr/formation-ia-intra-entreprise-btp
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité, sans subrogation OFC) : https://www.laureolivie.fr/financement-formation
 - Conducteur de travaux : https://www.laureolivie.fr/formation-ia-conducteur-de-travaux
@@ -94,4 +98,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Laure Olivié · OFC Création d'Entreprise · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-02
+Dernière mise à jour : 2026-12-03

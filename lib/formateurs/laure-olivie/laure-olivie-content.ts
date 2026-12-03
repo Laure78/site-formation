@@ -28,7 +28,7 @@ export const LAURE_OLIVIE_METADATA = {
 } as const;
 
 export const LAURE_OLIVIE_EN_BREF =
-  'Laure Olivié est fondatrice et formatrice principale d’OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Formatrice en intelligence artificielle appliquée au BTP, elle anime l’ensemble du catalogue IA en présentiel en Île-de-France — instructrice LinkedIn Learning, coordinatrice pédagogique de l’équipe.';
+  'Laure Olivié est fondatrice et formatrice principale d’OFC Création d’Entreprise (marque commerciale Laure Olivié), organisme certifié Qualiopi. Formatrice en intelligence artificielle appliquée au BTP, elle coordonne l’équipe, anime les formations de niveaux 1 et 2 du catalogue IA en présentiel en Île-de-France et est instructrice LinkedIn Learning.';
 
 export const LAURE_FORMATIONS_SECTION_ID = 'laure-formations' as const;
 

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FormateurShowcaseCard } from '@/components/formateurs/FormateurShowcaseCard';
+import { FormateursIaHubClient } from '@/components/formateurs/FormateursIaHubClient';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import { CONTACT } from '@/lib/constants';
 import type { FormateurProfile } from '@/lib/formateurs';
@@ -26,10 +27,11 @@ import {
   FORMATEURS_INFO_STRIP,
   FORMATEURS_METIERS_SECTION,
   FORMATEURS_PAGE_HERO,
+  FORMATEURS_IA_TEAM_SECTION,
+  FORMATEURS_METIER_TEAM_SECTION,
   FORMATEURS_PEDAGOGIE_SECTION,
   FORMATEURS_PRIMARY_CTA,
   FORMATEURS_RECRUTEMENT_BAND,
-  FORMATEURS_TEAM_SECTION,
 } from '@/lib/formateurs/page-content';
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -106,7 +108,9 @@ export function FormateursHeroSection() {
             <div className={`mt-4 h-1 w-10 rounded-full ${ORANGE_BAR}`} aria-hidden />
             <h1 id="formateurs-h1" className={`${OFC_TYPE_HERO} mt-3 text-pretty ${INK}`}>
               {H.titleBefore}
-              <span className={ACCENT}>{H.titleHighlight}</span>
+              {H.titleHighlight ? (
+                <span className={ACCENT}>{H.titleHighlight}</span>
+              ) : null}
               {H.titleAfter}
             </h1>
             <p className={`${OFC_TYPE_BODY} mt-4 max-w-none text-ofc-ink-muted text-pretty`}>
@@ -205,45 +209,73 @@ export function FormateursInfoStrip() {
 }
 
 type TeamSectionProps = {
-  formateurs: readonly FormateurProfile[];
+  formateursIa: readonly FormateurProfile[];
+  formateursMetier: readonly FormateurProfile[];
 };
 
-export function FormateursTeamSection({ formateurs }: TeamSectionProps) {
-  const T = FORMATEURS_TEAM_SECTION;
+export function FormateursTeamSection({ formateursIa, formateursMetier }: TeamSectionProps) {
+  const ia = FORMATEURS_IA_TEAM_SECTION;
+  const metier = FORMATEURS_METIER_TEAM_SECTION;
 
   return (
-    <section
-      className={ofcSectionClasses({ tone: 'white', size: 'compact', divide: true })}
-      aria-labelledby="formateurs-team-heading"
-    >
-      <div className={OFC_SECTION_INNER}>
-        <div
-          id="formateurs-profiles"
-          className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)] h-0 overflow-hidden"
-          aria-hidden
-        />
-        <div id={T.id} className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)]">
-          <SectionTitleUnderline id="formateurs-team-heading">{T.heading}</SectionTitleUnderline>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-slate-600">
-            {T.intro}
-          </p>
-
-          <ul className="mt-10 grid list-none grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {formateurs.map((f, index) => (
-              <RevealShell
-                key={f.id}
-                as="li"
-                id={f.slug}
-                delay={index * 50}
-                className="scroll-mt-[var(--site-header-height)] min-w-0"
-              >
-                <FormateurShowcaseCard formateur={f} portraitPriority={index < 4} />
-              </RevealShell>
-            ))}
-          </ul>
+    <>
+      <section
+        className={ofcSectionClasses({ tone: 'white', size: 'compact', divide: true })}
+        aria-labelledby="formateurs-ia-heading"
+      >
+        <div className={OFC_SECTION_INNER}>
+          <div
+            id="formateurs-profiles"
+            className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)] h-0 overflow-hidden"
+            aria-hidden
+          />
+          <div
+            id={ia.id}
+            className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)]"
+          >
+            <SectionTitleUnderline id="formateurs-ia-heading">{ia.heading}</SectionTitleUnderline>
+            <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-slate-600">
+              {ia.intro}
+            </p>
+            <div
+              id="notre-equipe"
+              className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)]"
+            />
+            <FormateursIaHubClient formateurs={formateursIa} />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section
+        className={ofcSectionClasses({ tone: 'muted', size: 'compact', divide: true })}
+        aria-labelledby="formateurs-metiers-team-heading"
+      >
+        <div className={OFC_SECTION_INNER}>
+          <div id={metier.id} className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)]">
+            <SectionTitleUnderline id="formateurs-metiers-team-heading">
+              {metier.heading}
+            </SectionTitleUnderline>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-slate-600">
+              {metier.intro}
+            </p>
+
+            <ul className="mt-10 grid list-none grid-cols-1 gap-6 sm:grid-cols-2 lg:max-w-4xl lg:mx-auto lg:gap-8">
+              {formateursMetier.map((f, index) => (
+                <RevealShell
+                  key={f.id}
+                  as="li"
+                  id={f.slug}
+                  delay={index * 50}
+                  className="scroll-mt-[var(--site-header-height)] min-w-0"
+                >
+                  <FormateurShowcaseCard formateur={f} portraitPriority={index < 2} />
+                </RevealShell>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 

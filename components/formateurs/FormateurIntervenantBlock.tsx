@@ -8,6 +8,10 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
 import { formateurPublicProfileHref } from '@/lib/formateurs/formateur-profile-href';
+import {
+  formatFormateurZonesLabel,
+  getFormateurZonesIntervention,
+} from '@/lib/formateurs/ia-formateurs-config';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 type Props = {
@@ -18,6 +22,7 @@ type Props = {
 
 function IntervenantRow({ formateur }: { formateur: FormateurProfile }) {
   const fullName = `${formateur.prenom} ${formateur.nom}`;
+  const zones = formatFormateurZonesLabel(getFormateurZonesIntervention(formateur));
   return (
     <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] sm:gap-8">
       <div className="mx-auto sm:mx-0">
@@ -26,12 +31,14 @@ function IntervenantRow({ formateur }: { formateur: FormateurProfile }) {
       <div className="min-w-0">
         <p className="font-display text-base font-bold text-ofc-ink md:text-lg">{fullName}</p>
         <p className="mt-1 text-sm font-medium text-ofc-accent">{formateur.intitule}</p>
-        <p className="mt-3 text-base leading-relaxed text-ofc-ink-muted text-pretty">
-          {formateur.parcours}
-        </p>
+        {zones ? (
+          <p className="mt-2 text-sm text-ofc-ink-muted">
+            <span className="font-semibold text-ofc-ink">Zones :</span> {zones}
+          </p>
+        ) : null}
         <p className="mt-4 text-sm">
           <Link href={formateurPublicProfileHref(formateur)} className={OFC_LINK}>
-            Voir le profil formateur
+            Découvrir son profil
           </Link>
         </p>
       </div>
@@ -41,20 +48,21 @@ function IntervenantRow({ formateur }: { formateur: FormateurProfile }) {
 
 /**
  * Bloc intervenant(s) sur fiche formation.
- * Public : confirmés uniquement. Masqué si aucun profil visible.
+ * Public : formateurs pouvant animer le programme (sans affectation session).
  */
 export function FormateurIntervenantBlock({
   formationCode,
-  title = 'Votre formateur',
+  title = 'Les formateurs qui peuvent animer cette formation',
 }: Props) {
   const formateurs = getFormateursForFormationCode(formationCode);
   if (formateurs.length === 0) return null;
 
-  const heading =
-    formateurs.length > 1 ? 'Intervenants' : title;
-
   return (
-    <TrainingSection id={TRAINING_ANCHOR.formateurs} title={heading} tone="white">
+    <TrainingSection id={TRAINING_ANCHOR.formateurs} title={title} tone="white">
+      <p className="mb-8 text-sm leading-relaxed text-ofc-ink-muted">
+        Selon les dates et lieux, l’un de ces intervenants peut animer votre session — confirmation
+        lors de la planification, sans engagement sur une affectation précise à l’avance.
+      </p>
       <ul className="space-y-10">
         {formateurs.map((f) => (
           <li key={f.id}>

@@ -10,6 +10,7 @@ import { TUTOS } from '@/lib/tutos';
 import {
   getSitemapCatalogueFormationPaths,
   getSitemapDepartementPaths,
+  getSitemapMetroFormationPaths,
   getSitemapIaTaskPaths,
   getSitemapMetierLandingPaths,
   getSitemapFormateurProfilePaths,
@@ -269,6 +270,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: resolveSitemapLastModified(path),
   }));
 
+  const metroLandings: MetadataRoute.Sitemap = getSitemapMetroFormationPaths().map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: resolveSitemapLastModified(path),
+  }));
+
   const metierLandings: MetadataRoute.Sitemap = getSitemapMetierLandingPaths().map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: resolveSitemapLastModified(path),
@@ -301,6 +307,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...metierLandings,
     ...formateurProfiles,
     ...deptLandings,
+    ...metroLandings,
     ...blogEntries,
     ...additional,
     ...compliance,

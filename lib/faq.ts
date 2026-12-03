@@ -129,11 +129,11 @@ export const FAQ_ITEMS_HOME: readonly FAQItem[] = [
   },
   {
     q: 'Proposez-vous des formations sur mesure ?',
-    a: `Oui — intra-entreprise en présentiel en Île-de-France, programme adapté à vos métiers et documents. Voir <a href="${LINKS.formationIaIntraEntrepriseBtp}">formation IA intra-entreprise BTP</a> ou <a href="${LINKS.contact}">demander un devis</a>.`,
+    a: `Oui — intra-entreprise en présentiel en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes. Programme adapté à vos métiers et documents. Voir <a href="${LINKS.formationIaIntraEntrepriseBtp}">formation IA intra-entreprise BTP</a> ou <a href="${LINKS.contact}">demander un devis</a>.`,
   },
   {
     q: 'Où se déroulent les formations ?',
-    a: `En présentiel en Île-de-France uniquement (${IDF_ZONE_INTERVENTION}) — inter à ${siteSiegeCourt()} ou intra dans vos locaux. Détails sur <a href="${LINKS.formations}">le catalogue</a>.`,
+    a: `${MODALITE_FORMATIONS_STANDARD} Zones détaillées : <a href="${LINKS.formationIleDeFrance}">Île-de-France</a>, <a href="${LINKS.formationIaBtpBordeaux}">Bordeaux</a>, <a href="${LINKS.formationIaBtpLyon}">Lyon</a>, <a href="${LINKS.formationIaBtpNantes}">Nantes</a>, <a href="${LINKS.formationIaBtpRennes}">Rennes</a>.`,
   },
 ];
 
@@ -183,11 +183,11 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
   },
   {
     q: "La formation se fait-elle en présentiel ?",
-    a: `Oui. Le catalogue IA BTP est en présentiel, en Île-de-France. ${MODALITE_FORMATIONS_STANDARD} Couverture : ${IDF_ZONE_INTERVENTION}. Pour cadrer votre format : <a href="${LINKS.prendreRdv}">Prendre RDV</a> ou <a href="/contact">contact</a>.`,
+    a: `Oui. Le catalogue IA BTP est en présentiel. ${MODALITE_FORMATIONS_STANDARD} Couverture IDF : ${IDF_ZONE_INTERVENTION}. Pour cadrer votre format : <a href="${LINKS.prendreRdv}">Prendre RDV</a> ou <a href="/contact">contact</a>.`,
   },
   {
     q: 'Où se déroulent les formations catalogue ?',
-    a: `Catalogue IA BTP : présentiel uniquement · Île-de-France uniquement (intra (dans vos locaux) ou inter — ${IDF_ZONE_INTERVENTION}). L'échange préalable de 30 min (visio ou téléphone) sert uniquement à cadrer votre projet — voir <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
+    a: `Catalogue IA BTP : ${MODALITE_FORMATIONS_STANDARD} L'échange préalable de 30 min (visio ou téléphone) sert uniquement à cadrer votre projet — voir <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
   },
   {
     q: "Comment mesurer le ROI de la formation IA ?",

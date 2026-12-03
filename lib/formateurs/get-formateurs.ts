@@ -25,6 +25,15 @@ import {
   isFormateurPublie,
   isFormateurVisibleOnHubProduction,
 } from '@/lib/formateurs/hub-display';
+import {
+  getFormateurAssignedFormationCodes,
+  getFormateurZonesIntervention,
+  IA_HUB_FORMATEUR_ORDER,
+  isIaCatalogueFormationCode,
+  isIaHubFormateurId,
+  METIER_HUB_FORMATEUR_ORDER,
+} from '@/lib/formateurs/ia-formateurs-config';
+import type { FormateurZoneId } from '@/lib/formateurs/types';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
 
 /** Métiers parcours → domaines catalogue (section sous-domaine). */
@@ -44,9 +53,9 @@ function isConfirmed(f: FormateurProfile): boolean {
   return f.status === 'confirmed';
 }
 
-/** Intervenants IA (Laure) — inchangé pour les fiches NIV. */
+/** Formateurs IA pouvant animer les fiches catalogue NIV. */
 export function getIaFormateurs(): readonly FormateurProfile[] {
-  return CONFIRMED_FORMATEURS;
+  return getFormateursHubIaProfiles();
 }
 
 /** Profils catalogue parcours métiers publiés (hub + pages domaine). */
@@ -54,20 +63,51 @@ export function getCatalogueFormateurs(): readonly FormateurProfile[] {
   return CATALOGUE_FORMATEURS.filter((f) => !f.hubOnly && isFormateurPublie(f));
 }
 
-/** Manuel Gomez — juste après Laure sur le hub `/formateurs`. */
-const FORMATEUR_AFTER_LAURE_ID: FormateurId = 'manuel-gomez';
-
-function orderEquipeHub(equipe: readonly FormateurProfile[]): FormateurProfile[] {
-  const manuel = equipe.find((f) => f.id === FORMATEUR_AFTER_LAURE_ID);
-  if (!manuel) return [...equipe];
-  const rest = equipe.filter((f) => f.id !== FORMATEUR_AFTER_LAURE_ID);
-  return [manuel, ...rest];
+function hubProfileById(id: FormateurId): FormateurProfile | undefined {
+  if (id === 'laure-olivie') {
+    return isFormateurVisibleOnHubProduction(FORMATEUR_LAURE_OLIVIE)
+      ? FORMATEUR_LAURE_OLIVIE
+      : undefined;
+  }
+  const fromCatalogue = CATALOGUE_FORMATEURS.find((f) => f.id === id);
+  if (!fromCatalogue || !isFormateurVisibleOnHubProduction(fromCatalogue)) {
+    return undefined;
+  }
+  return fromCatalogue;
 }
 
-/** Page /formateurs — Laure en tête, puis les intervenants catalogue publiés. */
+/** Formateurs IA pouvant intervenir dans une zone géographique (pages métropoles). */
+export function getFormateursForFormateurZone(
+  zone: FormateurZoneId,
+): readonly FormateurProfile[] {
+  return getFormateursHubIaProfiles().filter((f) =>
+    getFormateurZonesIntervention(f).includes(zone),
+  );
+}
+
+/** Section « formateurs IA » — hub /formateurs. */
+export function getFormateursHubIaProfiles(): readonly FormateurProfile[] {
+  const out: FormateurProfile[] = [];
+  for (const id of IA_HUB_FORMATEUR_ORDER) {
+    const profile = hubProfileById(id);
+    if (profile) out.push(profile);
+  }
+  return out;
+}
+
+/** Section « experts métiers » — hub /formateurs (parcours 2027). */
+export function getFormateursHubMetierProfiles(): readonly FormateurProfile[] {
+  const out: FormateurProfile[] = [];
+  for (const id of METIER_HUB_FORMATEUR_ORDER) {
+    const profile = hubProfileById(id);
+    if (profile) out.push(profile);
+  }
+  return out;
+}
+
+/** Page /formateurs — IA puis experts métiers. */
 export function getFormateursHubProfiles(): readonly FormateurProfile[] {
-  const equipe = orderEquipeHub(CATALOGUE_FORMATEURS.filter(isFormateurVisibleOnHubProduction));
-  return [FORMATEUR_LAURE_OLIVIE, ...equipe];
+  return [...getFormateursHubIaProfiles(), ...getFormateursHubMetierProfiles()];
 }
 
 /** Profil affiché sur le hub `/formateurs` (équipe publique). */
@@ -133,20 +173,23 @@ export function getFormateursForMetier(
   return out;
 }
 
-/** Formateurs associés à une fiche catalogue (code NIV). */
+/** Formateurs pouvant animer une fiche catalogue (code NIV). */
 export function getFormateursForFormationCode(
   code: string,
   at: Date = new Date(),
 ): readonly FormateurProfile[] {
   const published = new Set(getPublishedFormations(at).map((f) => f.code));
   if (!published.has(code)) {
-    return getVisibleFormateurs().filter(
-      (f) => isConfirmed(f) && f.animatesAllPublished,
+    return [];
+  }
+  if (isIaCatalogueFormationCode(code)) {
+    return getFormateursHubIaProfiles().filter((f) =>
+      getFormateurAssignedFormationCodes(f).includes(code),
     );
   }
   return getVisibleFormateurs().filter((f) => {
-    if (f.animatesAllPublished) return true;
-    return f.formationCodes.includes(code);
+    if (!isConfirmed(f) || isIaHubFormateurId(f.id)) return false;
+    return getFormateurAssignedFormationCodes(f).includes(code);
   });
 }
 
@@ -157,12 +200,13 @@ export function getFormateurFormationLinks(
   opts?: { hub?: boolean },
 ): readonly FormateurFormationLink[] {
   const published = getPublishedFormations(at);
+  const assigned = getFormateurAssignedFormationCodes(formateur);
   const hubCodes = formateur.formationCodesHub;
   const codes =
     opts?.hub && hubCodes && hubCodes.length > 0
       ? hubCodes
-      : formateur.animatesAllPublished
-        ? published.map((f) => f.code)
+      : assigned.length > 0
+        ? assigned
         : formateur.formationCodes;
 
   const links: FormateurFormationLink[] = [];

@@ -5,6 +5,7 @@ import { EnBref } from '@/app/components/EnBref';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait';
+import { FormateurProfileAnimatedFormationsSection } from '@/components/formateurs/FormateurProfileAnimatedFormationsSection';
 import { FormateurProfileDetail } from '@/components/formateurs/FormateurProfileDetail';
 import { JsonLd } from '@/components/JsonLd';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -15,6 +16,11 @@ import {
   getHubFormateurProfileBySlug,
 } from '@/lib/formateurs/get-formateurs';
 import { formateurProfileEnBref } from '@/lib/formateurs/formateur-page-copy';
+import {
+  formatFormateurZonesLabel,
+  getFormateurZonesIntervention,
+  isIaHubFormateurId,
+} from '@/lib/formateurs/ia-formateurs-config';
 import { FormateurMarcDelcourtPage } from '@/components/formateurs/marc-delcourt/FormateurMarcDelcourtPage';
 import {
   MARC_DELCOURT_METADATA,
@@ -43,6 +49,7 @@ import {
   LAURE_OLIVIE_SLUG,
 } from '@/lib/formateurs/laure-olivie/laure-olivie-content';
 import { laureOlivieCanonicalUrl } from '@/lib/formateurs/laure-olivie/laure-olivie-schema';
+import { LOUIS_NDAM_EN_BREF, LOUIS_NDAM_SLUG } from '@/lib/formateurs/louis-ndam/louis-ndam-content';
 import {
   formateurPublicProfileAbsoluteUrl,
   formateurPublicProfilePath,
@@ -270,10 +277,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = pagePath(slug);
   const description =
     slug === 'christophe-delgery'
-      ? 'Christophe Delgery, formateur IA BTP (OFC) : appels d’offres, conformité et logistique chantier. ChatGPT et Claude en présentiel IDF, organisme Qualiopi.'
-      : clampMetaDescription(
-          `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel Île-de-France, organisme Qualiopi.`,
-        );
+      ? 'Christophe Delgery, formateur IA BTP (OFC) : catalogue niveaux 1 à 3. Zones Paris, Lyon, Nantes, Rennes et Bordeaux. Appels d’offres, conformité, chantier.'
+      : slug === LOUIS_NDAM_SLUG
+        ? LOUIS_NDAM_EN_BREF
+        : clampMetaDescription(
+            `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel — Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.`,
+          );
 
   return {
     ...createPageMetadata({
@@ -389,6 +398,12 @@ export default async function FormateurProfilPage({ params }: Props) {
               <p className="mt-4 text-base leading-relaxed text-ofc-ink-muted text-pretty">
                 {formateur.parcours}
               </p>
+              {isIaHubFormateurId(formateur.id) ? (
+                <p className="mt-3 text-sm text-ofc-ink-muted">
+                  <span className="font-semibold text-ofc-ink">Zones d’intervention :</span>{' '}
+                  {formatFormateurZonesLabel(getFormateurZonesIntervention(formateur))}
+                </p>
+              ) : null}
               {formateur.modalite ? (
                 <p className="mt-3 text-sm text-ofc-ink-muted">{formateur.modalite}</p>
               ) : null}
@@ -397,9 +412,20 @@ export default async function FormateurProfilPage({ params }: Props) {
         </div>
       </section>
 
+      {isIaHubFormateurId(formateur.id) ? (
+        <FormateurProfileAnimatedFormationsSection
+          formateur={formateur}
+          heading="Formations animées"
+        />
+      ) : null}
+
       <section className={ofcSectionClasses({ tone: 'muted', size: 'compact', divide: true })}>
         <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-          <FormateurProfileDetail formateur={formateur} includeIntro={false} />
+          <FormateurProfileDetail
+            formateur={formateur}
+            includeIntro={false}
+            hideNivProgrammes={isIaHubFormateurId(formateur.id)}
+          />
         </div>
       </section>
 
@@ -409,7 +435,8 @@ export default async function FormateurProfilPage({ params }: Props) {
             Un projet de formation avec {formateur.prenom} ?
           </h2>
           <p className="mt-2 text-base text-ofc-ink-muted">
-            Échange gratuit pour cadrer vos besoins et le format en présentiel en Île-de-France.
+            Échange gratuit pour cadrer vos besoins, la formation et le lieu d’intervention selon
+            les disponibilités.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CtaVisio src={`formateur-${formateur.slug}`} />

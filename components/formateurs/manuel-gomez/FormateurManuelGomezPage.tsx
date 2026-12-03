@@ -162,9 +162,8 @@ export function FormateurManuelGomezPage({ formateur }: Props) {
                 l&apos;intelligence artificielle.
               </p>
               <p className={`${OFC_TYPE_BODY} mt-3 text-ofc-ink-muted`}>
-                Il intervient sur l&apos;ensemble des formations IA BTP de notre catalogue, de
-                l&apos;initiation à la création d&apos;assistants, d&apos;agents IA et à
-                l&apos;automatisation des processus métier.
+                Il peut animer les dix formations IA BTP du catalogue publié, du niveau débutant au
+                niveau approfondi, en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.
               </p>
               <p className={`${OFC_TYPE_BODY} mt-3 text-ofc-ink-muted`}>
                 Son objectif : permettre aux professionnels du BTP d&apos;intégrer l&apos;intelligence

@@ -30,6 +30,8 @@ type Props = {
   /** `false` sur la page dédiée — intro déjà dans le héros. */
   includeIntro?: boolean;
   portraitPriority?: boolean;
+  /** Masque la liste NIV (affichée ailleurs sur la fiche, par niveau). */
+  hideNivProgrammes?: boolean;
 };
 
 /** Programmes, spécialités et parcours — hub dialog ou fiche `/formateurs/[slug]`. */
@@ -37,6 +39,7 @@ export function FormateurProfileDetail({
   formateur,
   includeIntro = true,
   portraitPriority = false,
+  hideNivProgrammes = false,
 }: Props) {
   const fullName = `${formateur.prenom} ${formateur.nom}`;
   const moduleLinks = getFormateurModuleLinks(formateur);
@@ -54,8 +57,7 @@ export function FormateurProfileDetail({
     ? 'Formations animées'
     : (formateur.formationsHubLabel ?? 'Formations animées');
 
-  const hasProgrammes =
-    modulesDispo.length > 0 || nivLinks.length > 0 || modules2027.length > 0;
+  const nivForDisplay = hideNivProgrammes ? [] : nivLinks;
 
   return (
     <div className="space-y-5">
@@ -96,14 +98,7 @@ export function FormateurProfileDetail({
         </ul>
       ) : null}
 
-      {formateur.animatesAllPublished && hasProgrammes ? (
-        <p className="text-sm leading-relaxed text-ofc-ink-muted text-pretty">
-          Il intervient sur l’ensemble du catalogue des formations intelligence artificielle BTP
-          publiées — présentiel en Île-de-France.
-        </p>
-      ) : null}
-
-      {(modulesDispo.length > 0 || nivLinks.length > 0) && (
+      {(modulesDispo.length > 0 || nivForDisplay.length > 0) && (
         <section
           id={formationsSectionAnchor}
           className={
@@ -117,7 +112,7 @@ export function FormateurProfileDetail({
             {formationsSectionTitle}
           </h2>
           <ul className="mt-3 space-y-4">
-            {nivLinks.map((f) => (
+            {nivForDisplay.map((f) => (
               <li key={f.code} className="rounded-lg border border-ofc-border bg-white p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <DisponibiliteBadge kind="disponible" />

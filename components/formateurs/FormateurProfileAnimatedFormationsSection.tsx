@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import {
-  getFormateurAnimatedFormationLinks,
   getFormateurFormationsSectionAnchor,
   type FormateurProfile,
 } from '@/lib/formateurs';
+import { getFormateurFormationsGroupedByNiveau } from '@/lib/formateurs/formateur-formations-by-niveau';
 import { cn } from '@/lib/cn';
 import { OFC_LINK, OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
@@ -15,14 +15,14 @@ type Props = {
   tone?: 'white' | 'muted';
 };
 
-/** Rubrique formations — intitulés et liens catalogue (même source que le hub /formateurs). */
+/** Rubrique formations — intitulés et liens catalogue, regroupés par niveau (sans accordéon). */
 export function FormateurProfileAnimatedFormationsSection({
   formateur,
   heading = 'Formations animées',
   tone = 'muted',
 }: Props) {
-  const links = getFormateurAnimatedFormationLinks(formateur);
-  if (links.length === 0) return null;
+  const grouped = getFormateurFormationsGroupedByNiveau(formateur);
+  if (grouped.length === 0) return null;
 
   const sectionId = getFormateurFormationsSectionAnchor(formateur.id);
   const headingId = `${formateur.id}-profile-formations-heading`;
@@ -40,15 +40,24 @@ export function FormateurProfileAnimatedFormationsSection({
         <h2 id={headingId} className={OFC_TYPE_H2}>
           {heading}
         </h2>
-        <ul className="mt-6 space-y-3">
-          {links.map((item) => (
-            <li key={item.key}>
-              <Link href={item.href} className={`${OFC_LINK} text-base font-semibold text-pretty`}>
-                {item.titre}
-              </Link>
-            </li>
+        <div className="mt-6 space-y-8">
+          {grouped.map((group) => (
+            <div key={group.niveau}>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-ofc-ink-muted">
+                {group.label}
+              </h3>
+              <ul className="mt-3 space-y-3">
+                {group.links.map((item) => (
+                  <li key={item.key}>
+                    <Link href={item.href} className={`${OFC_LINK} text-base font-semibold text-pretty`}>
+                      {item.titre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

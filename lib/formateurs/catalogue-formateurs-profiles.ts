@@ -1,8 +1,12 @@
 /**
- * Intervenants catalogue parcours métiers 2027 — profils publics confirmés.
+ * Intervenants catalogue parcours métiers 2027 + formateurs IA hub.
  * Biographies et codes module : source unique pour la page /formateurs.
  */
 import type { ModuleCode } from '@/data/catalogue-2027';
+import {
+  IA_FORMATION_CODES_NIV_1_2,
+  IA_FORMATION_CODES_NIV_1_2_3,
+} from '@/lib/formateurs/ia-formateurs-config';
 import type { FormateurExperienceStep, FormateurPortrait, FormateurProfile } from '@/lib/formateurs/types';
 import { PHOTOS } from '@/lib/photos';
 
@@ -36,7 +40,7 @@ const MANUEL_GOMEZ: FormateurProfile = {
   nom: 'Gomez',
   intitule: 'Formateur en intelligence artificielle appliquée au BTP',
   parcours:
-    'Manuel Gomez accompagne les PME du BTP dans l’utilisation opérationnelle de l’intelligence artificielle. Il intervient sur l’ensemble du catalogue de formations, de l’initiation aux agents IA et à l’automatisation.',
+    'Dirigeant d’entreprise de travaux publics et ancien conducteur de travaux chez Eiffage, Manuel Gomez met son expérience terrain au service des formations IA du catalogue OFC, du niveau débutant au niveau approfondi.',
   specialites: [
     'IA appliquée au BTP',
     'Appels d’offres',
@@ -45,14 +49,47 @@ const MANUEL_GOMEZ: FormateurProfile = {
     'Automatisation',
   ],
   domaineIds: ['numerique-ia', 'commercial', 'travaux', 'direction'],
-  formationCodes: [],
-  animatesAllPublished: true,
+  formationCodes: [...IA_FORMATION_CODES_NIV_1_2_3],
+  interventionNiveaux: [1, 2, 3],
+  zonesIntervention: ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
   formationsHubLabel: 'Formations IA BTP animées',
-  modalite: 'Formations en présentiel en Île-de-France.',
-  profileDraft: true,
+  modalite:
+    'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités.',
   portrait: photoPortrait(PHOTOS.formateurManuelGomez),
   status: 'confirmed',
   publie: true,
+};
+
+const LOUIS_NDAM: FormateurProfile = {
+  id: 'louis-ndam',
+  slug: 'louis-ndam',
+  prenom: 'Louis',
+  nom: 'Ndam',
+  intitule: 'Formateur en intelligence artificielle appliquée au BTP',
+  parcours:
+    'Formateur au CNFPT sur l’intelligence artificielle et les tableaux de bord assistés. Pour OFC, il peut intervenir sur les formations IA du catalogue de niveaux 1 et 2, en présentiel selon les zones et disponibilités annoncées.',
+  specialites: [
+    'IA appliquée au BTP',
+    'Synthèses et reporting',
+    'Tableaux de bord assistés',
+    'Formation professionnelle',
+  ],
+  domaineIds: ['numerique-ia'],
+  formationCodes: [...IA_FORMATION_CODES_NIV_1_2],
+  interventionNiveaux: [1, 2],
+  zonesIntervention: ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
+  formationsHubLabel: 'Formations IA BTP animées',
+  modalite:
+    'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités.',
+  profileDraft: true,
+  portrait: {
+    kind: 'initials',
+    initials: 'LN',
+    label: 'Portrait à venir — Louis Ndam',
+  },
+  status: 'confirmed',
+  publie: true,
+  affichageHub: 'actif',
 };
 
 const THOMAS_GARNIER: FormateurProfile = {
@@ -135,9 +172,10 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
     'Automatisation et méthodes vérifiables',
   ],
   domaineIds: ['numerique-ia', 'commercial', 'travaux'],
-  formationCodes: [],
-  formationCodesHub: ['NIV-02', 'NIV-03'],
-  formationsHubLabel: 'Formations associées à ses spécialités',
+  formationCodes: [...IA_FORMATION_CODES_NIV_1_2_3],
+  interventionNiveaux: [1, 2, 3],
+  zonesIntervention: ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
+  formationsHubLabel: 'Formations IA BTP animées',
   experiences: [
     {
       titre: 'Manager logistique — Vinci Construction et Bouygues Bâtiment',
@@ -163,18 +201,20 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
     'Coach certifié (RNCP)',
     'Automatisation et IA — Académie Millenium / Theyo',
   ],
-  modalite: 'Formations en présentiel en Île-de-France.',
+  modalite:
+    'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités.',
   portrait: photoPortrait(PHOTOS.formateurChristopheDelgery),
   status: 'confirmed',
   publie: true,
 };
 
 /**
- * Hub /formateurs — intervenants catalogue parcours métiers 2027.
+ * Hub /formateurs — intervenants catalogue parcours métiers 2027 + formateurs IA.
  * `publie: false` ou `affichageHub: 'a-confirmer'` masque un profil sur /formateurs en production.
  */
 export const CATALOGUE_FORMATEURS: readonly FormateurProfile[] = [
   MANUEL_GOMEZ,
+  LOUIS_NDAM,
   THOMAS_GARNIER,
   MARC_DELCOURT,
   CHRISTOPHE_DELGERY,

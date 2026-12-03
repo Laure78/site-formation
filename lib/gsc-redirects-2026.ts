@@ -160,9 +160,17 @@ export function gscRedirects2026April(): RedirectEntry[] {
     // --- Blog géo hors zone → pilier IDF ---
     ...blogGeoHorsIdfRedirects(),
     // --- Formations géo hors IDF ---
-    { source: '/formations/ia-btp-bordeaux', destination: idf, permanent: true },
+    {
+      source: '/formations/ia-btp-bordeaux',
+      destination: '/formation-ia-btp-bordeaux',
+      permanent: true,
+    },
     { source: '/formations/ia-btp-lille', destination: idf, permanent: true },
-    { source: '/formations/ia-btp-lyon', destination: idf, permanent: true },
+    {
+      source: '/formations/ia-btp-lyon',
+      destination: '/formation-ia-btp-lyon',
+      permanent: true,
+    },
     // --- Doublons landing / transverses ---
     {
       source: '/formation-chatgpt-artisan-electricien',
@@ -261,9 +269,7 @@ export const GSC_EXCLUDED_SITEMAP_PATHS = new Set<string>([
   ...BLOG_GEO_HORS_IDF_REDIRECTED_SLUGS.map((slug) => `/blog/${slug}`),
   '/formations/parcours/chef-dequipe',
   '/formations/parcours/chef-de-chantier',
-  '/formations/ia-btp-bordeaux',
   '/formations/ia-btp-lille',
-  '/formations/ia-btp-lyon',
   '/formation-chatgpt-artisan-electricien',
   '/formation-ia-conducteur-travaux-btp',
   '/formation-ia-conducteur-travaux',

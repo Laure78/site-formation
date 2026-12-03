@@ -34,6 +34,8 @@ export {
   getCatalogueFormateurs,
   getPublishedCatalogueFormateurs,
   getFormateursHubProfiles,
+  getFormateursHubIaProfiles,
+  getFormateursHubMetierProfiles,
   getHubFormateurProfileBySlug,
   getFormateurProfileStaticSlugs,
   getConfirmedFormateurs,
@@ -48,8 +50,20 @@ export {
   getFormateursForDomaine,
   getFormateursForFormationCode,
   getFormateursForMetier,
+  getFormateursForFormateurZone,
   getIaFormateurs,
   getVisibleFormateurs,
   hasVisibleFormateurs,
   isFormateursDemoActive,
 } from '@/lib/formateurs/get-formateurs';
+export {
+  IA_CATALOGUE_FORMATION_CODES,
+  formatFormateurZonesLabel,
+  getFormateurAssignedFormationCodes,
+  getFormateurInterventionNiveaux,
+  getFormateurZonesIntervention,
+  formateurMatchesIaHubFiltres,
+  type FormateurZoneId,
+  type FormateurIaHubFiltres,
+} from '@/lib/formateurs/ia-formateurs-config';
+export { getFormateurFormationsGroupedByNiveau } from '@/lib/formateurs/formateur-formations-by-niveau';

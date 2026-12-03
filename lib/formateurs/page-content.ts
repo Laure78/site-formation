@@ -3,15 +3,15 @@ import { LINKS } from '@/lib/internal-links';
 /** Contenu éditorial — page institutionnelle /formateurs. */
 export const FORMATEURS_PAGE_HERO = {
   eyebrow: 'NOTRE ÉQUIPE · FORMATION IA BTP',
-  titleBefore: 'Les ',
-  titleHighlight: 'formateurs',
-  titleAfter: ' qui vous accompagnent',
+  titleBefore: '',
+  titleHighlight: '',
+  titleAfter: 'Nos formateurs IA et experts métiers du BTP',
   intro:
-    'Une expertise métier et une pédagogie concrète pour les professionnels du bâtiment et des travaux publics.',
+    'Notre équipe de formateurs accompagne les entreprises du bâtiment et des travaux publics dans l’intégration de l’intelligence artificielle à leurs pratiques professionnelles. Nos interventions se déroulent en présentiel en Île-de-France, à Lyon, Nantes, Rennes et Bordeaux, selon les formations et les disponibilités de nos intervenants.',
   badges: [
     { key: 'expertise', label: 'Expertise BTP' },
     { key: 'ia', label: 'IA appliquée aux métiers' },
-    { key: 'idf', label: 'Présentiel Île-de-France' },
+    { key: 'idf', label: 'Présentiel multi-villes' },
   ] as const,
   primaryCtaLabel: 'Découvrir les formateurs',
   primaryCtaHash: '#notre-equipe',
@@ -23,14 +23,21 @@ export const FORMATEURS_INFO_STRIP = [
   { key: 'metier', label: 'Formations métier' },
   { key: 'cas', label: 'Cas concrets' },
   { key: 'presentiel', label: 'Présentiel' },
-  { key: 'idf', label: 'Île-de-France' },
+  { key: 'idf', label: 'IDF · Lyon · Atlantique' },
 ] as const;
 
-export const FORMATEURS_TEAM_SECTION = {
-  id: 'notre-equipe',
-  heading: 'Découvrez notre équipe',
+export const FORMATEURS_IA_TEAM_SECTION = {
+  id: 'formateurs-ia-btp',
+  heading: 'Nos formateurs en intelligence artificielle appliquée au BTP',
   intro:
-    'Des intervenants issus ou proches du terrain BTP et Laure Olivié, référente IA et coordinatrice pédagogique, pour des formations ancrées dans vos documents et vos métiers.',
+    'Quatre intervenants couvrent le catalogue IA : niveaux débutant à approfondi, avec des zones d’intervention selon les profils. Les affectations à une session précise sont confirmées au cas par cas.',
+} as const;
+
+export const FORMATEURS_METIER_TEAM_SECTION = {
+  id: 'formateurs-metiers-btp',
+  heading: 'Nos formateurs spécialisés dans les métiers du BTP',
+  intro:
+    'Des profils terrain pour les parcours métiers du catalogue : appels d’offres, direction et gestion de PME.',
 } as const;
 
 export const FORMATEURS_METIERS_SECTION = {
@@ -71,7 +78,7 @@ export const FORMATEURS_PEDAGOGIE_SECTION = {
   points: [
     'Exercices sur documents métier',
     'Vérification des résultats produits avec l’IA',
-    'Formations en présentiel en Île-de-France',
+    'Formations en présentiel — Île-de-France, Lyon, Nantes, Rennes ou Bordeaux selon les formations',
   ] as const,
 } as const;
 

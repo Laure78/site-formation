@@ -238,6 +238,11 @@ export const LINKS = {
   /** @deprecated Doorway — 301 → `formationIaBtpEssonne91` */
   formationLongjumeau: '/formation-ia-btp-essonne-91',
   formationIleDeFrance: '/formation-ia-btp-ile-de-france',
+  /** Métropoles — intra-entreprise sur demande (pas d’inter publié hors IDF). */
+  formationIaBtpBordeaux: '/formation-ia-btp-bordeaux',
+  formationIaBtpLyon: '/formation-ia-btp-lyon',
+  formationIaBtpNantes: '/formation-ia-btp-nantes',
+  formationIaBtpRennes: '/formation-ia-btp-rennes',
   /** Landing SEO / E-E-A-T — formateur IA BTP (Laure Olivié) */
   formateurIaBtp: '/formateur-ia-btp',
   formationYvelines: '/formation-ia-btp-yvelines-78',

@@ -24,7 +24,7 @@ import {
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-02';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-03';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -45,7 +45,7 @@ export function buildLlmsTxtContent(): string {
     : '';
   return `# laureolivie.fr — Laure Olivié, formation IA pour le BTP (OFC Création d'Entreprise)
 
-> OFC Création d'Entreprise (marque Laure Olivié) est un organisme de formation certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Les sessions en présentiel en Île-de-France forment dirigeants, conducteurs de travaux et fonctions support à ChatGPT et Claude sur leurs documents réels (devis, DCE, CCTP, comptes rendus).
+> OFC Création d'Entreprise (marque Laure Olivié) est un organisme de formation certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : inter et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
 
 ## À propos
 - ${SITE.marque} : marque commerciale d'${SITE.raisonSociale}, organisme certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, ${siteExperienceBtpLong()}). Page organisme : ${BASE}/a-propos · équipe : ${BASE}/formateurs
@@ -63,7 +63,7 @@ export function buildLlmsTxtContent(): string {
 - Page officielle de présentation : ${BASE}/qualiopi
 
 ## Réponses directes
-- Où ont lieu les formations ? En présentiel, en Île-de-France uniquement (75, 77, 78, 91, 92, 93, 94, 95), en inter (sessions publiées sur le site) ou en intra dans l'entreprise.
+- Où ont lieu les formations ? En présentiel : inter et intra en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes (métropoles concernées, sans calendrier inter publicé hors IDF).
 ${parcoursGeoLine}- Combien de temps ? Débutant : 4 h. Avancé : 7 h (1 journée). Approfondi : 14 h sur 2 jours (applications métier et agents IA Make).
 - Combien ça coûte ? ${siteTarifsLlmsGrilleLigne()}
 - Peut-on la faire financer ? Prise en charge OPCO/Constructys possible selon éligibilité (jamais automatique) : ${BASE}/financement-constructys-formation-ia-btp
@@ -86,6 +86,10 @@ ${parcoursGeoLine}- Combien de temps ? Débutant : 4 h. Avancé : 7 h (1 journé
 ${parcoursPagesLines}- Formation IA pour le BTP (pilier) : ${BASE}/formation-ia-btp
 - Formation IA BTP en Île-de-France : ${BASE}/formation-ia-btp-ile-de-france
 - Formation IA BTP à Paris : ${BASE}/formation-ia-paris
+- Formation IA BTP Bordeaux (intra) : ${BASE}/formation-ia-btp-bordeaux
+- Formation IA BTP Lyon (intra) : ${BASE}/formation-ia-btp-lyon
+- Formation IA BTP Nantes (intra) : ${BASE}/formation-ia-btp-nantes
+- Formation IA BTP Rennes (intra) : ${BASE}/formation-ia-btp-rennes
 - Formation intra-entreprise : ${BASE}/formation-ia-intra-entreprise-btp
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité, sans subrogation OFC) : ${BASE}/financement-formation
 - Conducteur de travaux : ${BASE}/formation-ia-conducteur-de-travaux
