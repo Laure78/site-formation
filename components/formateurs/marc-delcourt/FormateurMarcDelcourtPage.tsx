@@ -1,4 +1,5 @@
 import { Calculator, LineChart, Wallet, type LucideIcon } from 'lucide-react';
+import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FAQSectionServer } from '@/components/landing/FAQSectionServer';
 import { JsonLd } from '@/components/JsonLd';
@@ -8,6 +9,7 @@ import { FormateurProfileExperienceSection } from '@/components/formateurs/profi
 import { FormateurProfileExpertiseSection } from '@/components/formateurs/profile/FormateurProfileExpertiseSection';
 import { FormateurProfileHeroSection } from '@/components/formateurs/profile/FormateurProfileHeroSection';
 import { FormateurProfileMaillageSection } from '@/components/formateurs/profile/FormateurProfileMaillageSection';
+import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/profile/FormateurProfileOtherTrainersSection';
 import { FormateurProfileModuleFormationsSection } from '@/components/formateurs/profile/FormateurProfileModuleFormationsSection';
 import { FormateurProfileReassuranceStrip } from '@/components/formateurs/profile/FormateurProfileReassuranceStrip';
 import {
@@ -24,7 +26,6 @@ import {
   getMarcDelcourtFaqItems,
 } from '@/lib/formateurs/marc-delcourt/marc-delcourt-content';
 import { getMarcDelcourtPageJsonLd } from '@/lib/formateurs/marc-delcourt/marc-delcourt-schema';
-import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { SITE_CONFIG } from '@/lib/seo';
@@ -44,22 +45,10 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
   const base = SITE_CONFIG.url.replace(/\/$/, '');
   const parcoursVisible = isParcoursMetiers2027Visible();
   const moduleLinks = getFormateurExplicitModuleLinks(formateur);
-  const hasModuleFormations = moduleLinks.length > 0;
 
   const reassuranceSecond = parcoursVisible
     ? '2 formations prévues en 2027'
     : 'Expertise gestion et pilotage PME BTP';
-
-  const heroPrimary =
-    hasModuleFormations
-      ? {
-          href: `#${MARC_FORMATIONS_SECTION_ID}`,
-          label: 'Découvrir ses formations',
-        }
-      : {
-          href: LINKS.formations,
-          label: 'Voir le catalogue des formations',
-        };
 
   return (
     <main className="min-w-0">
@@ -80,15 +69,7 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
           "Ancien dirigeant d'entreprise de travaux publics, Marc Delcourt accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
           "Son approche s'appuie sur 15 ans d'expérience à la direction d'une entreprise de travaux publics et sur les réalités économiques des entreprises du secteur.",
         ]}
-        primaryCta={heroPrimary}
-        visioCta={
-          <CtaVisio
-            src="formateur-marc-delcourt-hero"
-            variant="secondary"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg px-6 py-2.5 text-base font-semibold"
-            title="Échanger sur votre projet"
-          />
-        }
+        visioSrc="formateur-marc-delcourt-hero"
       />
 
       <FormateurProfileReassuranceStrip
@@ -143,24 +124,22 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
 
       <FormateurProfileClosingCtaSection
         headingId="marc-cta-final-heading"
-        title="Améliorez le pilotage financier de votre entreprise BTP"
-        body="Échangeons sur vos besoins en matière de gestion, de rentabilité et de trésorerie afin d'identifier la formation adaptée à votre équipe."
-        visioCta={
+        title="Formez vos équipes avec un spécialiste de votre métier"
+        body="Échangeons sur vos besoins en gestion, rentabilité et trésorerie pour identifier la formation adaptée à votre entreprise."
+        primaryCta={
+          <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
+        }
+        secondaryCta={
           <CtaVisio
             src="formateur-marc-delcourt-fin"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50"
-            title="Échanger sur votre projet"
+            variant="secondary"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-white px-6 py-2.5 text-base font-semibold text-white hover:bg-white/10"
+            title="Réservez votre visio découverte gratuite"
           />
         }
-        secondaryHref={
-          parcoursVisible ? LINKS.parcoursDirigeantPmeBtp : LINKS.formations
-        }
-        secondaryLabel={
-          parcoursVisible
-            ? 'Découvrir le parcours dirigeant de PME BTP'
-            : 'Voir le catalogue des formations'
-        }
       />
+
+      <FormateurProfileOtherTrainersSection currentFormateurId={formateur.id} />
     </main>
   );
 }

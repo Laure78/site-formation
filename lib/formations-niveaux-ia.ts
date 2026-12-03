@@ -71,7 +71,7 @@ export const FORMATIONS_NIVEAUX_IA: readonly FormationNiveauIaDefinition[] = [
     anchorId: 'catalogue-niveau-2',
     sectionHeading: FORMATION_NIVEAU_OFFICIEL[2],
     accueilAccroche: 'Utiliser l’IA sur ses documents et ses tâches métier.',
-    accueilDuree: '4 h',
+    accueilDuree: '7 h',
     prerequis:
       'Niveau 1 ou pratique régulière de ChatGPT ou Claude sur des documents professionnels.',
     exemplesRealisations: [

@@ -3,9 +3,10 @@
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
+import type { FormateurIaPageContent } from '@/lib/formateurs/formateur-ia-page-content';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { formationNiveauOfficielLabel } from '@/lib/formation-niveaux-officiels';
-import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
+import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-resume';
 import { LINKS } from '@/lib/internal-links';
 import { filterLinksWhenParcoursMetiersHidden } from '@/lib/parcours-metiers-2027-visibility';
 import {
@@ -112,9 +113,7 @@ const TARIF_PAR_NIVEAU: Record<FormationNiveau, number> = {
 };
 
 export function manuelFormationsNiveauResume(niveau: FormationNiveau): string {
-  const def = FORMATIONS_NIVEAUX_IA.find((n) => n.niveau === niveau);
-  const duree = def?.accueilDuree ?? (niveau === 3 ? '14 h' : '4 h');
-  return `${formationNiveauOfficielLabel(niveau)} — ${duree} — ${TARIF_PAR_NIVEAU[niveau]} € HT / participant`;
+  return formateurNiveauResumeLabel(niveau);
 }
 
 export const MANUEL_FORMATIONS_INTRO =
@@ -160,3 +159,56 @@ export function getManuelGomezFaqItems(): readonly FAQItem[] {
     },
   ];
 }
+
+export const MANUEL_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
+  id: 'manuel-gomez',
+  jsonLdId: 'schema-manuel-gomez-profile',
+  h1Id: 'manuel-gomez-h1',
+  enBrefId: 'manuel-en-bref',
+  enBrefHero: MANUEL_GOMEZ_EN_BREF,
+  quiEstHeadingId: 'manuel-qui-est',
+  quiEstTitle: 'Qui est Manuel Gomez ?',
+  quiEstBody: `${MANUEL_PARCOURS_VALIDE_COURT} Il anime pour OFC Création d’Entreprise (marque Laure Olivié) les formations IA BTP du catalogue publié, niveaux 1 à 3, auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics — en présentiel selon les zones et disponibilités.`,
+  badge: 'Formateur IA — bâtiment et travaux publics',
+  h1: 'Manuel Gomez — Formateur en intelligence artificielle pour le BTP',
+  tagline: 'Du terrain à l’intelligence artificielle : des formations conçues pour les réalités du BTP.',
+  introParagraphs: [
+    'Manuel Gomez intervient auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics pour les accompagner dans l’utilisation concrète de l’intelligence artificielle.',
+    'Il peut animer les dix formations IA BTP du catalogue publié, du niveau débutant au niveau approfondi, en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.',
+    'Son objectif : permettre aux professionnels du BTP d’intégrer l’intelligence artificielle dans leurs méthodes de travail quotidiennes.',
+  ],
+  visioSrc: 'formateur-manuel-gomez-hero',
+  reassuranceItems: [
+    'Expérience terrain BTP (éléments validés par l’organisme)',
+    'Niveaux 1 à 3 du catalogue IA',
+    'Dix formations catalogue publiées',
+    'Présentiel — Île-de-France, Lyon, Nantes, Rennes, Bordeaux',
+  ],
+  expertiseHeadingId: 'manuel-intervention-heading',
+  expertiseTitle: 'L’intelligence artificielle appliquée aux métiers du BTP',
+  expertiseIntro:
+    'Domaines d’intervention pédagogique — formations catalogue IA BTP, sans engagement sur des références clients individuelles.',
+  expertiseCards: MANUEL_INTERVENTION_CARDS,
+  parcoursHeadingId: 'manuel-parcours-heading',
+  parcoursTitle: 'Le parcours professionnel de Manuel Gomez',
+  parcoursBody: MANUEL_PARCOURS_VALIDE_COURT,
+  parcoursDraftNotice:
+    'La présentation détaillée des expériences (entreprises, missions, diplômes) est en cours de vérification documentaire et ne sera affichée qu’après validation.',
+  outilsHeadingId: 'manuel-outils-heading',
+  outilsTitle: 'Des outils IA au service des professionnels du BTP',
+  outils: MANUEL_OUTILS_IA,
+  formationsSectionId: MANUEL_FORMATIONS_SECTION_ID,
+  formationsHeadingId: 'manuel-formations-heading',
+  formationsTitle: 'Les formations IA BTP dispensées par Manuel Gomez',
+  formationsIntro: MANUEL_FORMATIONS_INTRO,
+  pedagogieHeadingId: 'manuel-pedagogie-heading',
+  pedagogieTitle: 'Des formations centrées sur les situations professionnelles du BTP',
+  pedagogieItems: MANUEL_PEDAGOGIE,
+  publicHeadingId: 'manuel-public-heading',
+  publicTitle: 'À qui s’adressent les formations de Manuel Gomez ?',
+  publicItems: MANUEL_PUBLIC_CIBLE,
+  zonesHeadingId: 'manuel-zones-heading',
+  zonesTitle: 'Les zones d’intervention de Manuel Gomez',
+  closingHeadingId: 'manuel-closing-cta',
+  getFaqItems: getManuelGomezFaqItems,
+};

@@ -45,11 +45,12 @@ export const IA_FORMATION_CODES_NIV_1_2 = [
 /** Catalogue complet niveaux 1 à 3 — Manuel et Christophe. */
 export const IA_FORMATION_CODES_NIV_1_2_3 = IA_CATALOGUE_FORMATION_CODES;
 
+/** Ordre neutre — alphabétique par nom de famille (hub /formateurs). */
 export const IA_HUB_FORMATEUR_ORDER: readonly FormateurId[] = [
-  'laure-olivie',
+  'christophe-delgery',
   'manuel-gomez',
   'louis-ndam',
-  'christophe-delgery',
+  'laure-olivie',
 ];
 
 export const METIER_HUB_FORMATEUR_ORDER: readonly FormateurId[] = [

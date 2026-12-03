@@ -5,6 +5,8 @@ import { CtaVisio } from '@/components/CtaVisio';
 import { FormateurProfileExpertiseSection } from '@/components/formateurs/profile/FormateurProfileExpertiseSection';
 import { FormateurProfileHeroSection } from '@/components/formateurs/profile/FormateurProfileHeroSection';
 import { FormateurProfileModuleFormationsSection } from '@/components/formateurs/profile/FormateurProfileModuleFormationsSection';
+import { FormateurProfileClosingCtaSection } from '@/components/formateurs/profile/FormateurProfileClosingCtaSection';
+import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/profile/FormateurProfileOtherTrainersSection';
 import { FormateurProfileReassuranceStrip } from '@/components/formateurs/profile/FormateurProfileReassuranceStrip';
 import {
   FORMATEUR_PROFILE_TIMELINE_DOT,
@@ -62,16 +64,6 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
     ? '2 formations prévues en 2027'
     : 'Spécialiste devis et appels d’offres BTP';
 
-  const heroPrimary = hasModuleFormations
-    ? {
-        href: `#${THOMAS_FORMATIONS_SECTION_ID}`,
-        label: 'Découvrir ses formations',
-      }
-    : {
-        href: LINKS.formations,
-        label: 'Voir le catalogue des formations',
-      };
-
   return (
     <main className="min-w-0">
       <JsonLd
@@ -91,15 +83,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
           "Fort de 12 ans d'expérience en tant que chargé d'affaires dans le bâtiment, Thomas Garnier accompagne les professionnels du BTP dans la construction de leurs devis, l'analyse des dossiers de consultation et la préparation de leurs réponses commerciales.",
           "Son approche s'appuie sur les réalités du métier : maîtrise des coûts, compréhension des exigences clients et structuration des offres techniques.",
         ]}
-        primaryCta={heroPrimary}
-        visioCta={
-          <CtaVisio
-            src="formateur-thomas-garnier-hero"
-            variant="secondary"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg px-6 py-2.5 text-base font-semibold"
-            title="Échanger sur votre projet"
-          />
-        }
+        visioSrc="formateur-thomas-garnier-hero"
       />
 
       <FormateurProfileReassuranceStrip
@@ -275,39 +259,24 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         className={ofcSectionClasses({ tone: 'white', size: 'compact' })}
       />
 
-      <section
-        className="bg-[#377CF3] py-10 md:py-12"
-        aria-labelledby="thomas-cta-final-heading"
-      >
-        <div className={`${OFC_SECTION_INNER} max-w-3xl text-center text-white`}>
-          <h2 id="thomas-cta-final-heading" className="font-display text-2xl font-bold text-pretty">
-            Renforcez la performance commerciale de votre PME du BTP
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/95">
-            Vous souhaitez structurer vos devis, améliorer vos mémoires techniques ou développer les
-            compétences de vos chargés d&apos;affaires ? Échangeons sur les besoins de votre
-            entreprise.
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <CtaDevis
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50"
-            />
-            <CtaVisio
-              src="formateur-thomas-garnier-fin"
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-white px-6 py-2.5 text-base font-semibold text-white hover:bg-white/10"
-              title="Échanger sur votre projet"
-            />
-          </div>
-          <p className="mt-6">
-            <Link
-              href={LINKS.formateurs}
-              className="text-sm font-medium text-white/90 underline-offset-2 hover:underline"
-            >
-              Découvrir tous nos formateurs
-            </Link>
-          </p>
-        </div>
-      </section>
+      <FormateurProfileClosingCtaSection
+        headingId="thomas-cta-final-heading"
+        title="Formez vos équipes avec un spécialiste de votre métier"
+        body="Échangeons sur vos besoins en devis, appels d’offres et mémoires techniques pour identifier la formation adaptée à votre entreprise."
+        primaryCta={
+          <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
+        }
+        secondaryCta={
+          <CtaVisio
+            src="formateur-thomas-garnier-fin"
+            variant="secondary"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-white px-6 py-2.5 text-base font-semibold text-white hover:bg-white/10"
+            title="Réservez votre visio découverte gratuite"
+          />
+        }
+      />
+
+      <FormateurProfileOtherTrainersSection currentFormateurId={formateur.id} />
     </main>
   );
 }

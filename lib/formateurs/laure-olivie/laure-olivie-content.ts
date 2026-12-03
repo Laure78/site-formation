@@ -3,19 +3,14 @@
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
+import type { FormateurIaPageContent } from '@/lib/formateurs/formateur-ia-page-content';
 import { A_PROPOS_REFERENCES_LOGOS } from '@/lib/a-propos-page-config';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
-import { formationNiveauOfficielLabel } from '@/lib/formation-niveaux-officiels';
-import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
+import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-resume';
 import { LAURE_OLIVIE_LINKEDIN_LEARNING_COURSES } from '@/lib/laure-olivie-profile';
 import { LINKEDIN_LEARNING_INSTRUCTOR_HREF } from '@/lib/linkedin-learning-a-propos-embeds';
 import { PARTNER_WEBSITES } from '@/lib/client-logos';
 import { LINKS } from '@/lib/internal-links';
-import {
-  TARIF_PARTICIPANT_NIV01_HT,
-  TARIF_PARTICIPANT_NIV02_HT,
-  TARIF_PARTICIPANT_NIV10_14H_HT,
-} from '@/lib/tarifs-catalogue-participant';
 import { SCHEMA_LINKEDIN_LEARNING_INSTRUCTOR_URL } from '@/lib/schema-constants';
 
 export const LAURE_OLIVIE_SLUG = 'laure-olivie' as const;
@@ -162,18 +157,32 @@ export const LAURE_PEDAGOGIE = [
 ] as const;
 
 export const LAURE_FORMATIONS_INTRO =
-  'Laure Olivié intervient sur l’ensemble des formations en intelligence artificielle appliquée au BTP proposées par son organisme, du niveau débutant au niveau approfondi.';
+  'Laure Olivié coordonne l’équipe pédagogique et anime les sept formations IA BTP de niveaux 1 et 2 du catalogue publié (initiation à maîtrise d’œuvre et assistants IA), en présentiel en Île-de-France.';
 
-const TARIF_PAR_NIVEAU: Record<FormationNiveau, number> = {
-  1: TARIF_PARTICIPANT_NIV01_HT,
-  2: TARIF_PARTICIPANT_NIV02_HT,
-  3: TARIF_PARTICIPANT_NIV10_14H_HT,
-};
+export const LAURE_QUI_EST_BODY =
+  'Laure Olivié est fondatrice et coordinatrice pédagogique d’OFC Création d’Entreprise (marque Laure Olivié), organisme certifié Qualiopi. Après sept années dans le BTP dont la direction d’ALIA BTP, et dix années au CNFPT, elle forme les équipes du secteur à l’usage professionnel de ChatGPT et Claude. Elle anime les formations catalogue de niveaux 1 et 2 en présentiel en Île-de-France, pilote l’équipe de formateurs et publie des cours LinkedIn Learning sur l’IA appliquée au BTP.';
+
+export const LAURE_PUBLIC_CIBLE = [
+  'Dirigeants de PME du bâtiment et des travaux publics',
+  'Conducteurs de travaux et chefs de chantier',
+  'Chargés d’affaires et fonctions commerciales',
+  'Maîtres d’œuvre et bureaux d’études',
+  'Assistants travaux et équipes administratives',
+  'Référents digitaux en phase de déploiement IA',
+] as const;
+
+const LAURE_MAILLAGE_ALL = [
+  { href: LINKS.formateurs, label: 'Nos formateurs' },
+  { href: LINKS.formations, label: 'Catalogue des formations IA BTP' },
+  { href: LINKS.aPropos, label: 'Organisme OFC Création d’Entreprise' },
+  { href: LINKS.ressources, label: 'Guides IA BTP' },
+  { href: LINKS.financement, label: 'Financement OPCO' },
+] as const;
+
+export const LAURE_MAILLAGE = LAURE_MAILLAGE_ALL;
 
 export function laureFormationsNiveauResume(niveau: FormationNiveau): string {
-  const def = FORMATIONS_NIVEAUX_IA.find((n) => n.niveau === niveau);
-  const duree = def?.accueilDuree ?? (niveau === 3 ? '14 h' : '4 h');
-  return `${formationNiveauOfficielLabel(niveau)} — ${duree} — ${TARIF_PAR_NIVEAU[niveau]} € HT / participant`;
+  return formateurNiveauResumeLabel(niveau);
 }
 
 export function getLaureOlivieFaqItems(): readonly FAQItem[] {
@@ -192,7 +201,7 @@ export function getLaureOlivieFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Quelles formations dispense-t-elle ?',
-      a: 'Elle intervient sur l’ensemble des formations IA BTP du catalogue publié, de l’initiation aux assistants IA, agents IA et automatisations.',
+      a: 'Elle anime les sept formations IA BTP de niveaux 1 et 2 du catalogue publié (de l’initiation au perfectionnement métier, dont conduite de travaux, appels d’offres, Claude et maîtrise d’œuvre), et coordonne l’équipe pour les autres programmes.',
     },
     {
       q: 'Où intervient-elle ?',
@@ -208,3 +217,49 @@ export function getLaureOlivieFaqItems(): readonly FAQItem[] {
     },
   ];
 }
+
+export const LAURE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
+  id: 'laure-olivie',
+  jsonLdId: 'schema-laure-olivie-profile',
+  h1Id: 'laure-olivie-h1',
+  enBrefId: 'laure-en-bref',
+  enBrefHero: LAURE_OLIVIE_EN_BREF,
+  quiEstHeadingId: 'laure-qui-est',
+  quiEstTitle: 'Qui est Laure Olivié ?',
+  quiEstBody: LAURE_QUI_EST_BODY,
+  badge: 'Fondatrice · formatrice IA BTP · coordinatrice pédagogique',
+  h1: 'Laure Olivié — Formatrice en intelligence artificielle pour le BTP',
+  tagline:
+    'De la direction d’entreprise BTP à la formation IA : une expertise terrain au service des équipes du bâtiment et des travaux publics.',
+  introParagraphs: [
+    'Ancienne dirigeante d’ALIA BTP (travaux publics, Île-de-France, 2017-2024), Laure Olivié s’appuie sur sept années d’expérience dans le BTP et dix années au CNFPT en gestion de formations professionnelles.',
+    'Fondatrice d’OFC Création d’Entreprise, organisme certifié Qualiopi, elle conçoit et anime des formations en intelligence artificielle adaptées aux métiers du bâtiment et des travaux publics.',
+    'Instructrice LinkedIn Learning, elle coordonne l’équipe pédagogique et intervient sur les programmes de niveaux 1 et 2 du catalogue en présentiel en Île-de-France.',
+  ],
+  visioSrc: 'formateur-laure-olivie-hero',
+  reassuranceItems: [
+    '7 ans d’expérience dans le BTP',
+    '10 ans au CNFPT — formation professionnelle',
+    '2 cours LinkedIn Learning publiés',
+    'Formations IA BTP depuis 2022 — présentiel Île-de-France',
+  ],
+  expertiseHeadingId: 'laure-expertise-heading',
+  expertiseTitle: 'Expertise BTP et intelligence artificielle',
+  expertiseCards: LAURE_EXPERTISE_CARDS,
+  formationsSectionId: LAURE_FORMATIONS_SECTION_ID,
+  formationsHeadingId: 'laure-formations-heading',
+  formationsTitle: 'Les formations IA BTP dispensées par Laure Olivié',
+  formationsIntro: LAURE_FORMATIONS_INTRO,
+  pedagogieHeadingId: 'laure-pedagogie-heading',
+  pedagogieTitle: 'Des formations conçues pour les réalités du terrain',
+  pedagogieItems: LAURE_PEDAGOGIE,
+  publicHeadingId: 'laure-public-heading',
+  publicTitle: 'Publics accompagnés',
+  publicItems: LAURE_PUBLIC_CIBLE,
+  zonesHeadingId: 'laure-zones-heading',
+  zonesTitle: 'Les zones d’intervention de Laure Olivié',
+  closingHeadingId: 'laure-closing-cta',
+  audienceModaliteLine:
+    'Formations en présentiel en Île-de-France — inter ou intra, prise en charge OPCO selon éligibilité.',
+  getFaqItems: getLaureOlivieFaqItems,
+};

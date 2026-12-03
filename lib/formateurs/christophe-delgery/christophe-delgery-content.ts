@@ -4,14 +4,9 @@
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
-import { formationNiveauOfficielLabel } from '@/lib/formation-niveaux-officiels';
-import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
+import type { FormateurIaPageContent } from '@/lib/formateurs/formateur-ia-page-content';
+import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-resume';
 import { LINKS } from '@/lib/internal-links';
-import {
-  TARIF_PARTICIPANT_NIV01_HT,
-  TARIF_PARTICIPANT_NIV02_HT,
-  TARIF_PARTICIPANT_NIV10_14H_HT,
-} from '@/lib/tarifs-catalogue-participant';
 
 export const CHRISTOPHE_DELGERY_SLUG = 'christophe-delgery' as const;
 export const CHRISTOPHE_DELGERY_PATH = `/formateurs/${CHRISTOPHE_DELGERY_SLUG}` as const;
@@ -102,16 +97,8 @@ const CHRISTOPHE_MAILLAGE_ALL = [
 
 export const CHRISTOPHE_MAILLAGE = CHRISTOPHE_MAILLAGE_ALL;
 
-const TARIF_PAR_NIVEAU: Record<FormationNiveau, number> = {
-  1: TARIF_PARTICIPANT_NIV01_HT,
-  2: TARIF_PARTICIPANT_NIV02_HT,
-  3: TARIF_PARTICIPANT_NIV10_14H_HT,
-};
-
 export function christopheFormationsNiveauResume(niveau: FormationNiveau): string {
-  const def = FORMATIONS_NIVEAUX_IA.find((n) => n.niveau === niveau);
-  const duree = def?.accueilDuree ?? (niveau === 3 ? '14 h' : '4 h');
-  return `${formationNiveauOfficielLabel(niveau)} — ${duree} — ${TARIF_PAR_NIVEAU[niveau]} € HT / participant`;
+  return formateurNiveauResumeLabel(niveau);
 }
 
 export function getChristopheDelgeryFaqItems(): readonly FAQItem[] {
@@ -142,3 +129,51 @@ export function getChristopheDelgeryFaqItems(): readonly FAQItem[] {
     },
   ];
 }
+
+export const CHRISTOPHE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
+  id: 'christophe-delgery',
+  jsonLdId: 'schema-christophe-delgery-profile',
+  h1Id: 'christophe-delgery-h1',
+  enBrefId: 'christophe-en-bref',
+  enBrefHero: CHRISTOPHE_DELGERY_EN_BREF,
+  quiEstHeadingId: 'christophe-qui-est',
+  quiEstTitle: 'Qui est Christophe Delgery ?',
+  quiEstBody: CHRISTOPHE_PARCOURS_HERO,
+  badge: 'Formateur IA — bâtiment et travaux publics',
+  h1: 'Christophe Delgery — Formateur en intelligence artificielle pour le BTP',
+  tagline: CHRISTOPHE_HERO_LEAD,
+  introParagraphs: [
+    'Christophe Delgery accompagne les équipes BTP pour intégrer ChatGPT et Claude dans les dossiers réels : appels d’offres, conformité, CCTP et suivi de chantier.',
+    'Il peut animer les dix formations IA du catalogue publié, du niveau débutant au niveau approfondi, en présentiel selon les zones et disponibilités.',
+  ],
+  visioSrc: 'formateur-christophe-delgery-hero',
+  reassuranceItems: [
+    'Manager logistique — Vinci Construction et Bouygues Bâtiment',
+    'Référent appels d’offres et conformité fournisseurs',
+    'Niveaux 1 à 3 — catalogue IA BTP complet',
+    'Présentiel — Île-de-France, Lyon, Nantes, Rennes, Bordeaux',
+  ],
+  expertiseHeadingId: 'christophe-expertise-heading',
+  expertiseTitle: 'Domaines d’expertise professionnelle',
+  expertiseCards: CHRISTOPHE_INTERVENTION_CARDS,
+  parcoursHeadingId: 'christophe-parcours-heading',
+  parcoursTitle: 'Parcours et expérience professionnelle',
+  parcoursBody: CHRISTOPHE_PARCOURS_HERO,
+  outilsHeadingId: 'christophe-outils-heading',
+  outilsTitle: 'Outils IA enseignés',
+  outils: CHRISTOPHE_OUTILS_IA,
+  formationsSectionId: CHRISTOPHE_FORMATIONS_SECTION_ID,
+  formationsHeadingId: 'christophe-formations-heading',
+  formationsTitle: 'Les formations IA BTP dispensées par Christophe Delgery',
+  formationsIntro: CHRISTOPHE_FORMATIONS_INTRO,
+  pedagogieHeadingId: 'christophe-pedagogie-heading',
+  pedagogieTitle: 'Approche pédagogique',
+  pedagogieItems: CHRISTOPHE_PEDAGOGIE,
+  publicHeadingId: 'christophe-public-heading',
+  publicTitle: 'Publics accompagnés',
+  publicItems: CHRISTOPHE_PUBLIC_CIBLE,
+  zonesHeadingId: 'christophe-zones-heading',
+  zonesTitle: 'Les zones d’intervention de Christophe Delgery',
+  closingHeadingId: 'christophe-closing-cta',
+  getFaqItems: getChristopheDelgeryFaqItems,
+};

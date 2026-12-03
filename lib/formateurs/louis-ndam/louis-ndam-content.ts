@@ -3,14 +3,10 @@
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
+import type { FormateurIaPageContent } from '@/lib/formateurs/formateur-ia-page-content';
+import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-resume';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
-import { formationNiveauOfficielLabel } from '@/lib/formation-niveaux-officiels';
-import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
 import { LINKS } from '@/lib/internal-links';
-import {
-  TARIF_PARTICIPANT_NIV01_HT,
-  TARIF_PARTICIPANT_NIV02_HT,
-} from '@/lib/tarifs-catalogue-participant';
 
 export const LOUIS_NDAM_SLUG = 'louis-ndam' as const;
 export const LOUIS_NDAM_PATH = `/formateurs/${LOUIS_NDAM_SLUG}` as const;
@@ -69,15 +65,8 @@ const LOUIS_MAILLAGE_ALL = [
 
 export const LOUIS_MAILLAGE = LOUIS_MAILLAGE_ALL;
 
-const TARIF_PAR_NIVEAU_LOUIS: Record<1 | 2, number> = {
-  1: TARIF_PARTICIPANT_NIV01_HT,
-  2: TARIF_PARTICIPANT_NIV02_HT,
-};
-
 export function louisFormationsNiveauResume(niveau: 1 | 2): string {
-  const def = FORMATIONS_NIVEAUX_IA.find((n) => n.niveau === niveau);
-  const duree = def?.accueilDuree ?? (niveau === 1 ? '4 h' : '7 h');
-  return `${formationNiveauOfficielLabel(niveau as FormationNiveau)} — ${duree} — ${TARIF_PAR_NIVEAU_LOUIS[niveau]} € HT / participant`;
+  return formateurNiveauResumeLabel(niveau as FormationNiveau);
 }
 
 export const LOUIS_EXPERTISE_CARDS = [
@@ -136,3 +125,48 @@ export function getLouisNdamFaqItems(): readonly FAQItem[] {
     },
   ];
 }
+
+export const LOUIS_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
+  id: 'louis-ndam',
+  jsonLdId: 'schema-louis-ndam-profile',
+  h1Id: 'louis-ndam-h1',
+  enBrefId: 'louis-en-bref',
+  enBrefHero: LOUIS_NDAM_EN_BREF,
+  quiEstHeadingId: 'louis-qui-est',
+  quiEstTitle: 'Qui est Louis Ndam ?',
+  quiEstBody: LOUIS_PARCOURS_COURT,
+  badge: 'Formateur IA — bâtiment et travaux publics',
+  h1: 'Louis Ndam — Consultant-formateur IA pour le BTP',
+  tagline: LOUIS_HERO_LEAD,
+  introParagraphs: [
+    'Louis Ndam accompagne les professionnels du BTP sur les usages concrets de ChatGPT et Claude : synthèses, tableaux de bord, devis, CCTP et comptes rendus.',
+    'Il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue publié, en présentiel selon les zones et disponibilités.',
+  ],
+  visioSrc: 'formateur-louis-ndam-hero',
+  reassuranceItems: [
+    'Reporting — Grand Paris Express (Société des Grands Projets)',
+    'Formateur CNFPT — management de projet et IA',
+    'Niveaux 1 et 2 — sept formations catalogue',
+    'Présentiel — Île-de-France, Lyon, Nantes, Rennes, Bordeaux',
+  ],
+  expertiseHeadingId: 'louis-expertise-heading',
+  expertiseTitle: 'Domaines d’expertise professionnelle',
+  expertiseCards: LOUIS_EXPERTISE_CARDS,
+  outilsHeadingId: 'louis-outils-heading',
+  outilsTitle: 'Outils IA enseignés',
+  outils: LOUIS_OUTILS_IA,
+  formationsSectionId: LOUIS_NDAM_FORMATIONS_SECTION_ID,
+  formationsHeadingId: 'louis-formations-heading',
+  formationsTitle: 'Les formations IA BTP dispensées par Louis Ndam',
+  formationsIntro: LOUIS_FORMATIONS_INTRO,
+  pedagogieHeadingId: 'louis-pedagogie-heading',
+  pedagogieTitle: 'Approche pédagogique',
+  pedagogieItems: LOUIS_PEDAGOGIE,
+  publicHeadingId: 'louis-public-heading',
+  publicTitle: 'Publics accompagnés',
+  publicItems: LOUIS_PUBLIC_CIBLE,
+  zonesHeadingId: 'louis-zones-heading',
+  zonesTitle: 'Les zones d’intervention de Louis Ndam',
+  closingHeadingId: 'louis-closing-cta',
+  getFaqItems: getLouisNdamFaqItems,
+};
