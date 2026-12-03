@@ -25,7 +25,10 @@ import { isFormationCataloguePublished } from '@/lib/formation-catalogue-visibil
 import { SOCIAL_PROOF, IDF_ZONE_INTERVENTION, CONTACT } from '@/lib/constants';
 import { getLaureOlivieSchemaPersonDescription } from '@/lib/laure-olivie-profile';
 import { LINKS } from '@/lib/internal-links';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
+import {
+  isParcoursMetierPublished,
+  isParcoursMetiers2027Visible,
+} from '@/lib/parcours-metiers-2027-visibility';
 import { formatOrganismeQualiopiCourt, MARQUE_COMMERCIALE } from '@/lib/marque-identite';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 import {
@@ -761,7 +764,7 @@ export const FAQ_CONDUITE_TRAVAUX_NIV03: FAQItem[] = [
   {
     q: 'Je suis conducteur de travaux : quels documents puis-je vraiment accélérer avec l\'IA ?',
     a: `Les CR de réunion, synthèses CCTP/DPGF, brouillons PPSPS, courriers sous-traitants (DC4), PV de réserves et trames DOE — avec relecture humaine avant diffusion. Cette session (${dureeCatalogueParCode('NIV-03')}) travaille ces livrables sur vos documents anonymisés. Complément : <a href="${LINKS.formationConducteurTravaux}">formation IA conducteur de travaux</a>${
-      isParcoursMetiers2027Visible()
+      isParcoursMetierPublished('conducteur-de-travaux')
         ? ` et <a href="${LINKS.parcoursConducteurDeTravaux}">parcours Conducteur de travaux</a>`
         : ''
     }.`,

@@ -38,16 +38,17 @@ import {
   type PillarPagePath,
 } from '@/lib/content-updated-at';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
+import { filterLinksWhenParcoursMetiersHidden } from '@/lib/parcours-metiers-2027-visibility';
 
 const OUTILS_IA = ['ChatGPT (OpenAI)', 'Claude (Anthropic)'] as const;
 
-const PUBLICS_METIER = [
+const PUBLICS_METIER = filterLinksWhenParcoursMetiersHidden([
   { href: LINKS.parcoursConducteurDeTravaux, label: 'Conducteur de travaux' },
   { href: LINKS.parcoursMaitreOeuvre, label: 'Maître d’œuvre' },
   { href: LINKS.parcoursChargeAffairesBtp, label: 'Chargé d’affaires' },
   { href: LINKS.parcoursDirigeantPmeBtp, label: 'Dirigeant PME BTP' },
   { href: LINKS.parcoursAmoBtp, label: 'AMO bâtiment / construction' },
-] as const;
+]);
 
 const ETAPE_INTRA = [
   'Identification des besoins et du public (visio découverte ou échange téléphone).',

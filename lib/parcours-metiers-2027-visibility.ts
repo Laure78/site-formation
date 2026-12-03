@@ -14,7 +14,7 @@ import { LINKS } from '@/lib/internal-links';
 
 /** Parcours en ligne (édition progressive — nov. 2026). */
 export const PARCOURS_METIERS_PUBLISHED_IDS: readonly ParcoursId[] = [
-  'conducteur-de-travaux',
+  // 'conducteur-de-travaux' — masqué (03/12/2026) : ne pas publier ni lier
   'maitre-oeuvre',
   // 'assistant-de-gestion-btp', // assistante travaux — masqué (republier quand prêt)
   // 'referent-ia-btp' — masqué (audit 01/12/2026) : ne pas publier ni lier

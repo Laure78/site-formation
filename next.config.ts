@@ -422,6 +422,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/formations/parcours/conducteur-de-travaux',
+        destination: '/formations',
+        permanent: true,
+      },
+      {
+        source: '/formations/parcours/conducteur-de-travaux/',
+        destination: '/formations',
+        permanent: true,
+      },
+      {
         source: '/parcours/applications-metier-btp',
         destination: '/formations/developpement-web-ia-sans-coder',
         permanent: true,
