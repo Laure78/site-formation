@@ -56,6 +56,13 @@ import {
   LOUIS_NDAM_SLUG,
 } from '@/lib/formateurs/louis-ndam/louis-ndam-content';
 import { louisNdamCanonicalUrl } from '@/lib/formateurs/louis-ndam/louis-ndam-schema';
+import { FormateurChristopheDelgeryPage } from '@/components/formateurs/christophe-delgery/FormateurChristopheDelgeryPage';
+import {
+  CHRISTOPHE_DELGERY_METADATA,
+  CHRISTOPHE_DELGERY_PATH,
+  CHRISTOPHE_DELGERY_SLUG,
+} from '@/lib/formateurs/christophe-delgery/christophe-delgery-content';
+import { christopheDelgeryCanonicalUrl } from '@/lib/formateurs/christophe-delgery/christophe-delgery-schema';
 import {
   formateurPublicProfileAbsoluteUrl,
   formateurPublicProfilePath,
@@ -261,6 +268,53 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  if (slug === CHRISTOPHE_DELGERY_SLUG) {
+    const portrait =
+      formateur.portrait.kind === 'photo' ? formateur.portrait : undefined;
+    const canonical = christopheDelgeryCanonicalUrl();
+    const base = SITE_CONFIG.url.replace(/\/$/, '');
+    return {
+      ...createPageMetadata({
+        title: CHRISTOPHE_DELGERY_METADATA.title,
+        titleAbsolute: CHRISTOPHE_DELGERY_METADATA.title,
+        description: CHRISTOPHE_DELGERY_METADATA.description,
+        descriptionFinal: true,
+        path: CHRISTOPHE_DELGERY_PATH,
+        appendAuthorSuffix: false,
+        keywords: [
+          'Christophe Delgery formateur IA BTP',
+          'Formation IA appels d’offres',
+          'Formation IA conformité BTP',
+          'Formation agents IA BTP',
+          'Vinci Construction',
+          'Île-de-France',
+          'OFC Création d’Entreprise',
+        ],
+      }),
+      title: { absolute: CHRISTOPHE_DELGERY_METADATA.title },
+      alternates: { canonical },
+      openGraph: {
+        type: 'profile',
+        locale: 'fr_FR',
+        url: canonical,
+        title: CHRISTOPHE_DELGERY_METADATA.title,
+        description: CHRISTOPHE_DELGERY_METADATA.description,
+        ...(portrait
+          ? {
+              images: [
+                {
+                  url: `${base}${portrait.src}`,
+                  width: portrait.width,
+                  height: portrait.height,
+                  alt: portrait.alt,
+                },
+              ],
+            }
+          : {}),
+      },
+    };
+  }
+
   if (slug === THOMAS_GARNIER_SLUG) {
     const portrait =
       formateur.portrait.kind === 'photo' ? formateur.portrait : undefined;
@@ -313,12 +367,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const fullName = `${formateur.prenom} ${formateur.nom}`;
   const path = pagePath(slug);
-  const description =
-    slug === 'christophe-delgery'
-      ? 'Christophe Delgery, formateur IA BTP (OFC) : catalogue niveaux 1 à 3. Zones Paris, Lyon, Nantes, Rennes et Bordeaux. Appels d’offres, conformité, chantier.'
-      : clampMetaDescription(
-            `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel — Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.`,
-          );
+  const description = clampMetaDescription(
+    `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel — Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.`,
+  );
 
   return {
     ...createPageMetadata({
@@ -363,6 +414,10 @@ export default async function FormateurProfilPage({ params }: Props) {
 
   if (slug === LOUIS_NDAM_SLUG) {
     return <FormateurLouisNdamPage formateur={formateur} />;
+  }
+
+  if (slug === CHRISTOPHE_DELGERY_SLUG) {
+    return <FormateurChristopheDelgeryPage formateur={formateur} />;
   }
 
   const fullName = `${formateur.prenom} ${formateur.nom}`;
