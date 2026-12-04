@@ -626,6 +626,10 @@ export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
     a: 'Un assistant conversationnel répond quand vous posez une question. Un agent autonome enchaîne des actions sur un déclencheur (email reçu, date atteinte, ligne ajoutée) selon un scénario que vous avez configuré — avec des points où vous validez avant envoi.',
   },
   {
+    q: 'Quelle différence entre un assistant IA personnalisé et un agent IA pour le BTP ?',
+    a: `La <a href="${LINKS.formationAssistantsIaPersonnalisesBtp}">formation assistants IA personnalisés</a> (7 h) crée projets, instructions et skills dans ChatGPT ou Claude — à la demande. Cette formation agents (14 h) prototype un agent Make sur un processus (relances, CR, demandes) avec scénario documenté. La session <a href="${LINKS.formationAutomatiserTachesIaBtp}">automatiser ses tâches IA BTP</a> cible un scénario Make unique pour l’équipe.`,
+  },
+  {
     q: 'Faut-il savoir programmer pour utiliser Make ?',
     a: 'Non. L’interface Make est visuelle : modules, connexions et tests pas à pas. La formation cible dirigeants et conducteurs de travaux du BTP, sans compétence développeur.',
   },
@@ -653,6 +657,10 @@ export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
 
 /** FAQ — Automatiser ses tâches avec l’IA dans le BTP (NIV-14) */
 export const AUTOMATISER_TACHES_IA_FAQ: FAQItem[] = [
+  {
+    q: 'Comment automatiser les relances de devis ou les tâches administratives BTP ?',
+    a: `ChatGPT ou Claude accélèrent surtout la rédaction (brouillon de relance, CR, courrier). Cette formation (NIV-14) relie déclencheur, outils et étape IA dans un scénario Make testé — relances de devis, actions de CR ou demandes d’intervention — avec validation avant envoi. Pour les idées d’usages bureau, voir l’article <a href="${LINKS.blog7TachesAdministrativesIaPmeBtp}">7 tâches administratives IA pour une PME BTP</a>. Les <a href="${LINKS.formationAssistantsIaPersonnalisesBtp}">assistants IA personnalisés</a> restent l’étape intermédiaire avant l’automatisation.`,
+  },
   {
     q: 'Puis-je participer si mes outils d’entreprise ne sont pas accessibles ?',
     a: 'Oui. Vous pouvez construire et tester votre scénario sur des comptes de test, avec des exemples anonymisés ou fictifs. Les accès nécessaires sont vérifiés avant la session.',
@@ -720,6 +728,10 @@ export const FAQ_ASSISTANTS_IA_NIV09: FAQItem[] = [
   {
     q: 'Une prise en charge Constructys est-elle possible ?',
     a: `${FINANCEMENT_FORMULATION_PRUDENTE} Détails : <a href="${LINKS.financement}">financement Constructys formation IA BTP</a>.`,
+  },
+  {
+    q: 'Quelle différence entre un assistant IA personnalisé et un agent IA autonome ?',
+    a: `L’assistant (cette formation) configure ChatGPT ou Claude : vous déclenchez la demande à la main, avec vos modèles et consignes. Un <a href="${LINKS.formationAgentsIaAutonomesBtp}">agent IA autonome</a> ou un scénario <a href="${LINKS.formationAutomatiserTachesIaBtp}">Make (automatiser ses tâches)</a> enchaîne des actions sur un déclencheur (email, date, ligne de suivi) — toujours avec validation humaine aux étapes sensibles.`,
   },
   {
     q: 'Quels supports pourrai-je conserver après la session ?',

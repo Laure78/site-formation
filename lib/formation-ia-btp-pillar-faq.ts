@@ -10,6 +10,8 @@ import {
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
+import { ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
 
 /** FAQ — page pilier /formation-ia-btp (alignée JSON-LD FAQPage) */
 export function getFaqFormationIaBtpPillar(at: Date = new Date()): FAQItem[] {
@@ -18,8 +20,16 @@ export function getFaqFormationIaBtpPillar(at: Date = new Date()): FAQItem[] {
 
   const pillar: FAQItem[] = [
     {
+      q: 'Quelle formation IA choisir pour le BTP, le bâtiment ou les travaux publics ?',
+      a: `Pour une PME du BTP qui débute : niveau 1 (4 h) sur devis, emails et comptes rendus. Ensuite, selon votre métier : appels d’offres et mémoire technique (niveau avancé 7 h), conduite de travaux, maîtrise d’œuvre ou Claude AI. Toutes les formulations (« formation IA bâtiment », « formation ChatGPT BTP », « formation intelligence artificielle travaux publics ») renvoient au même catalogue spécialisé BTP — pas à un cours généraliste. Comparatif : <a href="${LINKS.formations}">catalogue des formations IA BTP</a>.`,
+    },
+    {
       q: 'Quel organisme de formation IA choisir pour une PME du BTP ?',
-      a: `Laure Olivié, organisme certifié Qualiopi, est spécialisé en intelligence artificielle pour le bâtiment et les travaux publics — pas un cours généraliste bureau. Sessions en présentiel en Île-de-France sur devis, appels d'offres et chantier. Présentation : <a href="${LINKS.aPropos}">organisme de formation IA BTP</a> · <a href="${LINKS.formationIaDirigeantPmeBtp}">offre pour les PME du BTP</a> · <a href="${LINKS.formations}">catalogue</a>.`,
+      a: `${ORGANISME_FORMATION_QUALIOPI} est spécialisé en intelligence artificielle pour le bâtiment et les travaux publics — pas un cours généraliste bureau. Sessions en présentiel en Île-de-France sur devis, appels d'offres et chantier. Présentation : <a href="${LINKS.aPropos}">qui est Laure Olivié</a> · <a href="${LINKS.formationIaDirigeantPmeBtp}">offre pour les PME du BTP</a> · <a href="${LINKS.formations}">catalogue</a>.`,
+    },
+    {
+      q: 'Une formation IA dans le BTP, ça vaut le coup pour une entreprise ?',
+      a: `Cela vaut le coup si vous ciblez des tâches documentaires répétitives (devis, CR, pièces d’appels d’offres) et si vous gardez une validation humaine sur les prix, engagements et consignes chantier. Les bénéfices varient selon l’organisation — aucun gain universel garanti. Preuves OFC : ${formatNoteSatisfactionAffichageComplet()} (<a href="${LINKS.indicateursResultats}">indicateurs de résultats Qualiopi</a>) et <a href="${LINKS.retoursFormations}">retours de formation</a>. Essai gratuit de méthode : <a href="${LINKS.iaDevis}">structurer un devis BTP avec l’IA</a>.`,
     },
     {
       q: 'Qu’est-ce qu’une formation IA pour le BTP ?',

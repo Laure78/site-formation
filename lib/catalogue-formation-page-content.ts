@@ -317,6 +317,11 @@ const NIV_01: CatalogueFormationPageContent = {
   ],
   programLinks: [
     {
+      prefix: 'Pour la méthode pas à pas sur les devis (hors programme du jour), voir le guide',
+      href: LINKS.iaDevis,
+      label: 'IA devis bâtiment',
+    },
+    {
       prefix: 'Pour analyser un DCE et structurer un mémoire technique, voir la',
       href: LINKS.formationAO,
       label: 'formation IA appels d’offres BTP',

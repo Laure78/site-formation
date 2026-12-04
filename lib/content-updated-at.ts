@@ -9,9 +9,9 @@ export type ContentUpdatedDate = `${number}-${string}-${string}`;
 /** Pages piliers — clé = chemin absolu du site. */
 export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/': '2026-10-25',
-  '/formation-ia-btp': '2026-04-05',
+  '/formation-ia-btp': '2026-12-04',
   '/formations': '2026-11-25',
-  '/formations/ia-batiment-travaux-publics': '2026-11-25',
+  '/formations/ia-batiment-travaux-publics': '2026-12-04',
   '/formation-ia-btp-ile-de-france': '2026-10-29',
   '/formation-ia-construction': '2026-10-29',
   '/claude-ai-btp': '2026-04-18',
@@ -26,7 +26,9 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formations/ia-appels-offre-btp': '2026-11-25',
   '/formations/ia-conduite-travaux-suivi-chantier': '2026-11-25',
   '/formations/maitriser-claude-ai-btp': '2026-11-25',
-  '/formations/assistants-ia-personnalises-btp': '2026-11-25',
+  '/formations/assistants-ia-personnalises-btp': '2026-12-04',
+  '/formations/automatiser-ses-taches-ia-btp': '2026-12-04',
+  '/formations/agents-ia-autonomes-btp': '2026-12-04',
   '/formation-ia-conducteur-de-travaux': '2026-12-01',
   '/formateurs': '2026-12-04',
   '/formateurs/marc-delcourt': '2026-12-04',
