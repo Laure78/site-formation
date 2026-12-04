@@ -28,6 +28,14 @@ export function parcoursFaqCalculTarifPhrase(intraLibelleLower: string): string 
   return `Le tarif du parcours complet affiché en tête de fiche est la somme des modules obligatoires (${parcoursGrilleTarifsNiveauxLabel()} HT / participant selon le niveau de chaque module). Chaque carte module reprend son tarif unitaire. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Intra-entreprise : ${intraLibelleLower}.`;
 }
 
+/** FAQ parcours maître d’œuvre — 3 modules (4 h + 7 h + 14 h), sans grille « niveau 3 » générique. */
+export function parcoursMoeFaqTarifPhrase(
+  prixParcoursHt: number,
+): string {
+  const { participant4hNiveau1, participant4hNiveau2, participant14hApprofondi } = SITE_TARIFS;
+  return `Sur ce parcours, le tarif affiché est la somme de trois modules (${participant4hNiveau1} € · 4 h, ${participant4hNiveau2} € · 7 h et ${participant14hApprofondi} € · 14 h HT / participant), soit ${prixParcoursHt} € HT le parcours complet en inter. Tarif intra : identique à l’inter. ${PARCOURS_TARIF_INTER_CALCULE_MENTION}`;
+}
+
 /** FAQ conducteur — 6 modules niveau 2 à 310 € HT. */
 export function parcoursConducteurFaqTarifPhrase(
   prixParcoursHt: number,

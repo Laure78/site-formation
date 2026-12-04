@@ -406,9 +406,9 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
       description: 'Fiche catalogue MOE/MOEX — CCTP, DCE, CR, réserves, Qualiopi.',
     },
     {
-      href: LINKS.formationAgentsIaAutonomesBtp,
-      title: 'Construire ses agents IA pour le BTP',
-      description: 'Module approfondi du parcours — prototype testé en atelier.',
+      href: LINKS.formationIaBtpNiveau1BatimentTp,
+      title: 'Les bases de l’IA pour le BTP (4 h)',
+      description: 'Premier module du parcours — initiation et charte d’usage.',
     },
     {
       href: LINKS.formationDeveloppementWebIaSansCoder,

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Building2, FileSearch, HardHat, MapPin, MessageSquare } from 'lucide-react';
+import { Building2, FileSearch, HardHat, MapPin, MessageSquare, PenLine } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_CARD } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
@@ -23,6 +23,12 @@ const CLUSTER_BLOCKS = [
     title: 'IA et appels d\'offres',
     desc: 'DCE, RC, CCTP, CCAP, conformité et mémoire technique.',
     Icon: FileSearch,
+  },
+  {
+    href: LINKS.formationIaMaitriseOeuvre,
+    title: 'IA maîtrise d’œuvre — BET et MOEX',
+    desc: 'Bureaux d’études, économistes de la construction, MOEX et OPC : CCTP, DPGF et suivi de chantier.',
+    Icon: PenLine,
   },
   {
     href: LINKS.formationMaitriserClaudeAiBtp,

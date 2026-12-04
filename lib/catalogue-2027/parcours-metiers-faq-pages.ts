@@ -7,6 +7,7 @@ import {
   libellePrixParcoursCompletInter,
   parcoursConducteurFaqTarifPhrase,
   parcoursFaqCalculTarifPhrase,
+  parcoursMoeFaqTarifPhrase,
 } from '@/lib/catalogue-2027/parcours-affichage';
 import {
   PARCOURS_COMPLET_DISPONIBILITE_LIBELLE,
@@ -117,6 +118,12 @@ export function getParcoursMetierFaqForPage(
       return {
         ...item,
         a: `${libellePrixParcoursCompletInter(computed)} — ${parcoursConducteurFaqTarifPhrase(computed.prixInterHt, intra)}`,
+      };
+    }
+    if (id === 'maitre-oeuvre') {
+      return {
+        ...item,
+        a: `${libellePrixParcoursCompletInter(computed)} — ${parcoursMoeFaqTarifPhrase(computed.prixInterHt)}`,
       };
     }
     return {

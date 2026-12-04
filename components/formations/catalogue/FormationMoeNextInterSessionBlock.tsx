@@ -19,10 +19,14 @@ export async function FormationMoeNextInterSessionBlock({ formationSlug }: Props
   const sessions = await getCataloguePublicSessionsForSlug(formationSlug);
   const next = sessions[0];
 
+  const sectionTitle = next
+    ? 'Prochaine session inter à Paris 12e'
+    : 'Sessions inter et intra : nous contacter';
+
   return (
     <TrainingSection
       id="prochaine-session-moe"
-      title="Prochaine session inter à Paris 12e"
+      title={sectionTitle}
       tone="white"
       icon={CalendarDays}
     >

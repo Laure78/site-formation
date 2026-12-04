@@ -291,7 +291,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Construire une bibliothèque de prompts et modèles réutilisables pour le cabinet ou le service MOE',
     ],
     public:
-      'Maîtres d’œuvre de conception et d’exécution (MOE / MOEX), architectes, économistes de la construction, BET, OPC, conducteurs de travaux MOE et assistants gestion travaux',
+      'Maîtres d’œuvre de conception et d’exécution (MOE / MOEX), bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
     casUsage: 'CCTP, DPGF, analyse DCE, CR chantier, planning court, OS, réserves, réception et GPA',
     pdfProgramme:
       '/formations/ia-maitrise-oeuvre/programme_OFC_NIV-05_IA_Maitrise_oeuvre_20261017.pdf',

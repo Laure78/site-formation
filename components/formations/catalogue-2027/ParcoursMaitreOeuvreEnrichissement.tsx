@@ -10,7 +10,6 @@ import { ParcoursMaitreOeuvreHeroCtas } from './ParcoursMaitreOeuvreHeroCtas';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import {
   buildParcoursMoeEnBref,
-  PARCOURS_MOE_AGENTS,
   PARCOURS_MOE_APPLICATIONS,
   PARCOURS_MOE_COMPARATIF_IA,
   PARCOURS_MOE_FORMATION_DETAILS,
@@ -84,10 +83,14 @@ export function ParcoursMaitreOeuvreIntroSections() {
           Le parcours IA conçu pour les professionnels de la maîtrise d’œuvre
         </h2>
         <p className="mt-4 max-w-3xl text-slate-600">
-          Ce parcours relie trois intentions complémentaires : maîtriser les usages IA sur les livrables MOE et MOEX,
-          automatiser un processus répétitif avec un agent IA, puis prototyper une application métier pour centraliser
-          données et suivis. Chaque formation reste accessible à la carte ; le parcours complet structure la progression
-          pédagogique sans dupliquer les programmes détaillés des fiches catalogue.
+          Ce parcours relie trois intentions complémentaires : consolider les bases IA, maîtriser les usages sur les
+          livrables MOE et MOEX via la{' '}
+          <Link href={LINKS.formationIaMaitriseOeuvre} className="font-semibold text-[#377CF3] underline underline-offset-2">
+            formation IA maîtrise d’œuvre
+          </Link>
+          , puis prototyper une application métier pour centraliser données et suivis. Chaque module reste accessible à la
+          carte ; le parcours complet structure la progression sans dupliquer les programmes détaillés des fiches
+          catalogue.
         </p>
       </section>
 
@@ -139,28 +142,6 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section aria-labelledby="parcours-moe-agents">
-        <h2 id="parcours-moe-agents" className="ofc-type-h2 text-[#101936]">
-          Quels agents IA créer pour la maîtrise d’œuvre ?
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm text-slate-600">
-          Exemples de projets possibles pendant ou après la formation — la complexité et la mise en production dépendent
-          de votre environnement IT et des validations à prévoir.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {PARCOURS_MOE_AGENTS.map((card) => (
-            <article key={card.titre} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h3 className="font-display text-base font-semibold text-[#101936]">{card.titre}</h3>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
-                {card.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
         </div>
       </section>
 
@@ -217,8 +198,8 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
             produire une liste de réserves exploitable, relue avant diffusion.
           </li>
           <li>
-            <strong className="text-[#101936]">Formation 2 —</strong> il construit un agent IA qui exploite les listes
-            validées, repère les échéances dépassées et prépare des relances.
+            <strong className="text-[#101936]">Formation 2 —</strong> il structure les constats et produit une liste de
+            réserves exploitable via les usages documentaires MOE.
           </li>
           <li>
             <strong className="text-[#101936]">Formation 3 —</strong> il développe un prototype pour centraliser réserves,
@@ -256,8 +237,8 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
           </table>
         </div>
         <p className="mt-3 text-sm text-slate-600">
-          Ces catégories se combinent souvent. La mention « assistant IA » est pédagogique : la formation dédiée aux
-          assistants personnalisés ne fait pas partie de ce parcours.
+          Ces catégories se combinent souvent sur le terrain. Ce parcours couvre surtout l’IA générative (modules 1 et 2)
+          et l’application métier (module 3) ; les agents IA autonomes (Make) font l’objet d’une fiche catalogue à part.
         </p>
       </section>
 

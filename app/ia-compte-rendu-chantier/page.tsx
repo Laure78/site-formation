@@ -221,6 +221,20 @@ export default function IaCompteRenduChantierPage() {
               </Link>{' '}
               traite CR, OS et visas en atelier sur dossiers anonymisés.
             </p>
+            <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+              Pour le MOEX et l&apos;OPC
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              En exécution, le MOEX et l&apos;OPC consolident les comptes rendus de réunion de
+              chantier, les tableaux d&apos;actions et les relances entreprise. L&apos;IA structure
+              les puces et propose un plan d&apos;actions — les jalons, les responsabilités
+              contractuelles et la diffusion MOA restent validés par le MOEX ou le pilote OPC. Même
+              méthode de prompts ; voir la{' '}
+              <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
+                formation IA maîtrise d&apos;œuvre
+              </Link>{' '}
+              pour les usages CR, OS et réserves côté maîtrise d&apos;œuvre d&apos;exécution.
+            </p>
           </div>
         </section>
 

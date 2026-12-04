@@ -175,7 +175,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     keyFactsLevel: 'Niveau avancé',
     heroLead: seoSubtitle('NIV-05'),
     heroDescription:
-      'Maîtres d’œuvre de conception et d’exécution : CCTP, DPGF, DCE, comptes rendus, ordres de service et réserves avec ChatGPT et Claude.',
+      'Maîtres d’œuvre, bureaux d’études, économistes de la construction, MOEX et OPC : CCTP, DPGF, DCE, comptes rendus, OS et réserves avec ChatGPT et Claude.',
     benefitsTitle: 'De la conception à la réception — l’IA au service de la MOE',
     benefits: [
       { icon: Layers, titre: 'CCTP et DPGF', texte: 'Descriptifs, métrés et bordereaux à structurer et recouper à chaque consultation.' },
@@ -185,13 +185,13 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     ],
     formatTitle: 'Un format court, concret et ancré dans le BTP',
     formatDescription:
-      'Cinq modules pour 4 heures de formation effective : de l’intégration de l’IA en MOE jusqu’aux réserves et à la réception, sur vos dossiers anonymisés si besoin.',
+      'Six modules pour 7 heures de formation effective (420 min) : de l’intégration de l’IA en MOE jusqu’aux réserves et à la réception, sur vos dossiers anonymisés si besoin.',
     finalCtaTitle: 'Vous souhaitez former votre équipe MOE à l’IA ?',
     finalCtaDescription:
       'Réservez une visio découverte ou demandez un devis pour une session intra ou inter — réponse sous 48 h ouvrées.',
     ctaSrcPrefix: 'fiche-moe',
-    programmeTitleDefault: 'Programme — 5 modules (4 h · 240 min)',
-    programmeFootnote4h: 'Durée totale : 4 h (5 modules, 240 min)',
+    programmeTitleDefault: 'Programme — 6 modules (7 h · 420 min)',
+    programmeFootnote4h: 'Durée totale : 7 h (6 modules, 420 min)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-09': {

@@ -94,7 +94,7 @@ export function Niv05MaquetteMetierCards({
           <HardHat className="mt-0.5 h-8 w-8 shrink-0 text-[#1D4ED8]" aria-hidden />
           <div>
             <h2 id="niv05-format-court-title" className="font-display text-lg font-semibold text-[#101936]">
-              Cinq modules, 70 % de pratique sur vos dossiers MOE
+              Six modules — 7 h, 70 % de pratique sur vos dossiers MOE
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               Ateliers sur CCTP, DCE, DPGF, comptes rendus, OS et réserves — anonymisés si besoin. L&apos;IA prépare

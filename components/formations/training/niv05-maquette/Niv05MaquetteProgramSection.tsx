@@ -18,7 +18,7 @@ export function Niv05MaquetteProgramSection({
   modules,
   programLinks,
   pdfHref,
-  title = 'Programme — 5 modules (4 h · 240 min)',
+  title = 'Programme — 6 modules (7 h · 420 min)',
   programIntro,
 }: Props) {
   const tarifLabel = libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV05_HT);
@@ -35,7 +35,7 @@ export function Niv05MaquetteProgramSection({
         </h2>
         <p className="mt-3 max-w-3xl text-base text-slate-600">
           {programIntro ??
-            'Cinq modules pour 4 heures de formation effective (240 min) : de l’intégration de l’IA en MOE jusqu’aux réserves et à la réception, avec évaluations intégrées aux ateliers.'}
+            'Six modules pour 7 heures de formation effective (420 min) : de l’intégration de l’IA en MOE jusqu’aux réserves et à la réception, avec évaluations intégrées aux ateliers.'}
         </p>
         <div className="mt-8 min-w-0">
           <TrainingProgramAccordion modules={modules} defaultOpenFirst />

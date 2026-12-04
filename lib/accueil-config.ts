@@ -694,7 +694,7 @@ const ACCUEIL_MAQUETTE_FORMATION_COPY: Record<
   'NIV-05': {
     titre: 'IA et maîtrise d’œuvre',
     description:
-      'CCTP, DPGF, analyse DCE, comptes rendus, ordres de service, réserves et réception avec l’IA.',
+      'Bureaux d’études, économistes, MOEX et OPC — CCTP, DPGF, DCE, CR, OS et réserves avec l’IA.',
     imageSrc: '/images/formation-ia-maitrise-oeuvre-btp.webp',
     imageAlt: 'Formation IA maîtrise d’œuvre BTP — MOE, MOEX et OPC en présentiel Île-de-France',
   },

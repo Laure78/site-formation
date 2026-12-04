@@ -10,5 +10,5 @@ import {
 
 export function formationMoeNiv05EnBref(): string {
   const tarif = libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT);
-  return `Formation de ${dureeCatalogueParCode('NIV-05')} en présentiel en Île-de-France pour maîtres d’œuvre, MOEX et pilotes OPC ; CCTP, DPGF, analyse des offres, CR, OS, visas, OPR ; ${tarif}, identique en intra et en inter ; par Laure Olivié, ${formatOrganismeQualiopiCourt()}.`;
+  return `Formation de ${dureeCatalogueParCode('NIV-05')} en présentiel en Île-de-France pour maîtres d’œuvre, bureaux d’études, économistes de la construction, MOEX et pilotes OPC ; CCTP, DPGF, analyse des offres, CR, OS, visas, OPR ; ${tarif}, identique en intra et en inter ; par Laure Olivié, ${formatOrganismeQualiopiCourt()}.`;
 }

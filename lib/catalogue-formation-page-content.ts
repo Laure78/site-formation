@@ -781,7 +781,8 @@ const NIV_05: CatalogueFormationPageContent = {
   parcoursKind: 'usages-ia-btp',
   levelBadgeLabel: 'Niveau 2 — Avancé',
   heroPublicLine:
-    'Maîtres d’œuvre de conception et d’exécution, architectes, économistes, BET, OPC, conducteurs de travaux MOE et assistants gestion travaux.',
+    'Maîtres d’œuvre de conception et d’exécution, bureaux d’études, économistes de la construction, MOEX, pilotes OPC, conducteurs de travaux MOE et assistants travaux.',
+  programmeHeading: 'Programme — 6 modules (7 h · 420 min)',
   heroFacts: [
     `${formationDureeAfficheeParNiveau(2)} (1 journée)`,
     '70 % de pratique',

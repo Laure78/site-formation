@@ -68,13 +68,13 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
       'Parcours référent IA : structuration des usages, Claude et ChatGPT, prototypes métier et plan de déploiement en PME du BTP. Modules facturés à l’unité.',
   },
   'maitre-oeuvre': {
-    titleSegment: 'Formation IA maîtrise d’œuvre : parcours MOE et MOEX',
+    titleSegment: 'Parcours IA maître d’œuvre 25 h',
     description:
-      'Formation IA maîtrise d’œuvre : CCTP, suivi de chantier, agents IA et applications métier sans coder. Parcours de 35 h en présentiel. 1 550 € HT.',
+      'Parcours IA maître d’œuvre : initiation, MOE/MOEX et application métier BTP. 25 h en présentiel Île-de-France, 1 080 € HT par participant. Visio découverte gratuite.',
     keywords:
-      'formation IA maîtrise d’œuvre, formation IA MOEX, agents IA BTP, application métier BTP, CCTP IA, MOE, présentiel Île-de-France',
+      'parcours IA maître d’œuvre, formation IA MOEX, bureaux d’études, économistes construction, CCTP IA, MOE, présentiel Île-de-France',
     schemaDescription:
-      'Parcours MOE/MOEX : IA maîtrise d’œuvre, agents IA et applications métier BTP. 35 h, 3 formations, présentiel Île-de-France, 1 550 € HT le parcours inter.',
+      'Parcours MOE/MOEX : initiation IA, usages documentaires maîtrise d’œuvre et prototype d’application métier. 25 h, 3 modules, présentiel Île-de-France, 1 080 € HT / participant en inter.',
   },
   'amo-btp': {
     titleSegment: 'Parcours IA AMO BTP · Île-de-France',
@@ -114,7 +114,7 @@ export const PARCOURS_METIER_PAGE_H1: Record<ParcoursId, string> = {
   'conducteur-de-travaux': 'Parcours IA conducteur de travaux — 6 modules, ouverture 2027',
   'assistant-de-gestion-btp': 'Formation IA assistant de gestion BTP',
   'referent-ia-btp': 'Formation référent IA BTP',
-  'maitre-oeuvre': 'Formation IA maîtrise d’œuvre : devenez un maître d’œuvre augmenté',
+  'maitre-oeuvre': 'Parcours IA maître d’œuvre en 25 h',
   'amo-btp': 'Formation IA AMO BTP',
 };
 
@@ -123,9 +123,9 @@ export function parcoursMetierPageH1(id: ParcoursId): string {
 }
 
 export const PARCOURS_MOE_OPEN_GRAPH = {
-  title: 'Parcours Maître d’œuvre augmenté par l’IA',
+  title: 'Parcours IA maître d’œuvre en 25 h',
   description:
-    'Maîtrisez l’IA dans vos missions MOE et MOEX, automatisez vos processus avec des agents IA et créez vos applications métier. Trois formations, 35 heures, en présentiel.',
+    'Initiation IA, usages MOE/MOEX et prototype d’application métier : trois modules, 25 h, 1 080 € HT / participant — présentiel Île-de-France.',
 } as const;
 
 export function parcoursMetierPageDescription(p: ParcoursComputed): string {
