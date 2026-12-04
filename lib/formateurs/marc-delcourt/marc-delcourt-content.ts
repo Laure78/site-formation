@@ -16,9 +16,9 @@ export const MARC_DELCOURT_SLUG = 'marc-delcourt' as const;
 export const MARC_DELCOURT_PATH = `/formateurs/${MARC_DELCOURT_SLUG}` as const;
 
 export const MARC_DELCOURT_METADATA = {
-  title: 'Marc Delcourt | Formateur gestion PME BTP – Île-de-France',
+  title: 'Marc Delcourt | Formateur gestion PME BTP – trésorerie',
   description:
-    'Marc Delcourt, ancien dirigeant de travaux publics pendant 15 ans. Formations gestion PME BTP, prix de revient et trésorerie en Île-de-France.',
+    'Découvrez Marc Delcourt, formateur spécialisé en prix de revient et trésorerie pour les PME du BTP. Formations en présentiel en Île-de-France chez Laure Olivié (Qualiopi).',
 } as const;
 
 export const MARC_DELCOURT_EN_BREF =

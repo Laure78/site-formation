@@ -1,6 +1,17 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { formateurPrimarySpecialty, type FormateurProfile } from '@/lib/formateurs';
+import {
+  formateurPrimarySpecialty,
+  getFormateurModuleLinks,
+  type FormateurProfile,
+} from '@/lib/formateurs';
+import { getFormateurProfileComputedStats } from '@/lib/formateurs/formateur-profile-computed-stats';
+import {
+  formatFormateurZonesLabel,
+  getFormateurInterventionNiveaux,
+  getFormateurZonesIntervention,
+} from '@/lib/formateurs/ia-formateurs-config';
+import { formationNiveauOfficielLabel } from '@/lib/formation-niveaux-officiels';
 import { FORMATEUR_HUB_CARD_AVATAR_BAND } from '@/lib/formateurs/formateur-showcase-portrait';
 import { formateurPublicProfileHref } from '@/lib/formateurs/formateur-profile-href';
 import { FormateurShowcaseAnimatedFormations } from '@/components/formateurs/FormateurShowcaseAnimatedFormations';
@@ -30,6 +41,10 @@ export function FormateurShowcaseCard({ formateur, portraitPriority = false }: P
   const specialitesLine = formateur.specialites.slice(0, MAX_SPECIALITES_INLINE).join(' · ');
   const href = formateurPublicProfileHref(formateur);
   const opensHubAnchor = href.includes('#');
+  const stats = getFormateurProfileComputedStats(formateur);
+  const niveaux = getFormateurInterventionNiveaux(formateur);
+  const zonesLabel = formatFormateurZonesLabel(getFormateurZonesIntervention(formateur));
+  const moduleCount = getFormateurModuleLinks(formateur, { includeOuverture2027: true }).length;
 
   return (
     <article
@@ -77,11 +92,30 @@ export function FormateurShowcaseCard({ formateur, portraitPriority = false }: P
             {specialitesLine}
           </p>
         ) : null}
-        {formateur.animatesAllPublished ? (
-          <p className="mt-3 text-sm leading-snug text-slate-600 text-pretty line-clamp-4">
-            {formateur.parcours}
+        <p className="mt-3 text-sm leading-snug text-slate-600 text-pretty line-clamp-4">
+          {formateur.parcours}
+        </p>
+
+        {niveaux.length > 0 ? (
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Niveaux ·{' '}
+            <span className="normal-case text-slate-700">
+              {niveaux.map((n) => formationNiveauOfficielLabel(n)).join(' · ')}
+            </span>
+          </p>
+        ) : moduleCount > 0 ? (
+          <p className="mt-3 text-sm font-semibold text-slate-800">
+            {moduleCount} module{moduleCount > 1 ? 's' : ''} parcours métiers
           </p>
         ) : null}
+
+        {zonesLabel ? (
+          <p className="mt-2 text-sm text-slate-700 text-pretty">{zonesLabel}</p>
+        ) : (
+          <p className="mt-2 text-sm text-slate-700">Île-de-France</p>
+        )}
+
+        <p className="mt-2 text-sm font-semibold text-slate-800">{stats.formationCountLabel}</p>
         <div className={formateurShowcaseCardInteractiveClassName()}>
           <FormateurShowcaseAnimatedFormations formateur={formateur} />
         </div>
@@ -91,11 +125,7 @@ export function FormateurShowcaseCard({ formateur, portraitPriority = false }: P
             {...(opensHubAnchor ? { scroll: false } : {})}
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white shadow-sm motion-safe:transition-[background-color,transform] motion-safe:duration-200 motion-safe:hover:bg-[#2d6ad8] motion-safe:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
           >
-            {formateur.profileHref
-              ? 'Voir le parcours'
-              : formateur.profilePage === false
-                ? 'Voir le profil'
-                : 'Découvrir son profil'}
+            Découvrir le profil
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
         </div>

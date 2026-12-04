@@ -14,6 +14,11 @@ import {
   type FormateurIaHubFiltreZone,
   type FormateurIaHubFiltres,
 } from '@/lib/formateurs/ia-formateurs-config';
+import {
+  FORMATEURS_FILTRES,
+  formateurMatchesHubDomaineFiltre,
+  type FormateursFiltreId,
+} from '@/lib/formateurs/hub-filtres';
 import { cn } from '@/lib/cn';
 
 type Props = {
@@ -69,6 +74,8 @@ function HubFiltersPanel({
   setNiveau,
   setZone,
   setFormation,
+  domaineId,
+  setDomaineId,
   hasActiveFilter,
   reset,
 }: {
@@ -76,12 +83,28 @@ function HubFiltersPanel({
   setNiveau: (n: FormateurIaHubFiltreNiveau) => void;
   setZone: (z: FormateurIaHubFiltreZone) => void;
   setFormation: (f: FormateurIaHubFiltreFormation) => void;
+  domaineId: FormateursFiltreId;
+  setDomaineId: (id: FormateursFiltreId) => void;
   hasActiveFilter: boolean;
   reset: () => void;
 }) {
   return (
     <div className="mt-8 space-y-5 rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-4 sm:p-5">
       <fieldset className="min-w-0 border-0 p-0">
+        <legend className="text-sm font-bold text-[#101936]">Filtrer par spécialité métier</legend>
+        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filtrer par spécialité">
+          {FORMATEURS_FILTRES.map((opt) => (
+            <FilterPill
+              key={opt.id}
+              active={domaineId === opt.id}
+              label={opt.label}
+              onClick={() => setDomaineId(opt.id)}
+            />
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="min-w-0 border-0 border-t border-slate-200/80 pt-5 p-0">
         <legend className="text-sm font-bold text-[#101936]">Filtrer par niveau</legend>
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filtrer par niveau">
           {FORMATEUR_IA_FILTRE_NIVEAU_OPTIONS.map((opt) => (
@@ -140,22 +163,30 @@ function HubFiltersPanel({
 
 export function FormateursIaHubClient({ formateurs }: Props) {
   const [filtres, setFiltres] = useState<FormateurIaHubFiltres>(INITIAL_FILTRES);
+  const [domaineId, setDomaineId] = useState<FormateursFiltreId>('all');
 
   const visibleIds = useMemo(() => {
     const set = new Set<string>();
     for (const f of formateurs) {
-      if (formateurMatchesIaHubFiltres(f, filtres)) {
+      if (
+        formateurMatchesIaHubFiltres(f, filtres) &&
+        formateurMatchesHubDomaineFiltre(f, domaineId)
+      ) {
         set.add(f.id);
       }
     }
     return set;
-  }, [formateurs, filtres]);
+  }, [formateurs, filtres, domaineId]);
 
   const hasActiveFilter =
-    filtres.niveau !== 'all' || filtres.zone !== 'all' || filtres.formation !== 'all';
+    filtres.niveau !== 'all' ||
+    filtres.zone !== 'all' ||
+    filtres.formation !== 'all' ||
+    domaineId !== 'all';
 
   const reset = useCallback(() => {
     setFiltres(INITIAL_FILTRES);
+    setDomaineId('all');
   }, []);
 
   const setNiveau = (niveau: FormateurIaHubFiltreNiveau) => {
@@ -179,6 +210,8 @@ export function FormateursIaHubClient({ formateurs }: Props) {
         setNiveau={setNiveau}
         setZone={setZone}
         setFormation={setFormation}
+        domaineId={domaineId}
+        setDomaineId={setDomaineId}
         hasActiveFilter={hasActiveFilter}
         reset={reset}
       />

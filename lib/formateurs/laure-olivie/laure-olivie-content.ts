@@ -17,9 +17,9 @@ export const LAURE_OLIVIE_SLUG = 'laure-olivie' as const;
 export const LAURE_OLIVIE_PATH = `/formateurs/${LAURE_OLIVIE_SLUG}` as const;
 
 export const LAURE_OLIVIE_METADATA = {
-  title: 'Laure Olivié | Formatrice IA BTP – Île-de-France',
+  title: 'Laure Olivié | Formatrice IA BTP – DCE et chantier',
   description:
-    'Laure Olivié, formatrice IA BTP en Île-de-France. Fondatrice OFC (Qualiopi). Ex-dirigeante ALIA BTP, instructrice LinkedIn Learning. Formations présentiel.',
+    'Découvrez Laure Olivié, formatrice IA spécialisée en analyse de DCE et conduite de travaux. Formations ChatGPT et Claude pour les PME du BTP en Île-de-France.',
 } as const;
 
 export const LAURE_OLIVIE_EN_BREF =

@@ -7,7 +7,14 @@ import { FormateurProfileHeroSection } from '@/components/formateurs/profile/For
 import { FormateurProfileModuleFormationsSection } from '@/components/formateurs/profile/FormateurProfileModuleFormationsSection';
 import { FormateurProfileClosingCtaSection } from '@/components/formateurs/profile/FormateurProfileClosingCtaSection';
 import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/profile/FormateurProfileOtherTrainersSection';
-import { FormateurProfileReassuranceStrip } from '@/components/formateurs/profile/FormateurProfileReassuranceStrip';
+import { FormateurProfileStats } from '@/components/formateurs/profile/FormateurProfileStats';
+import { FormateurProfileTrustBanner } from '@/components/formateurs/profile/FormateurProfileTrustBanner';
+import { formateurProfileMetierBadge } from '@/lib/formateurs/formateur-profile-badge';
+import {
+  FORMATEUR_PROFILE_CLOSING_BODY,
+  FORMATEUR_PROFILE_CLOSING_TITLE,
+  FORMATEUR_PROFILE_EXPERIENCE_TITLE,
+} from '@/lib/formateurs/formateur-profile-experience-copy';
 import {
   FORMATEUR_PROFILE_TIMELINE_DOT,
   FORMATEUR_PROFILE_TIMELINE_ITEM,
@@ -32,7 +39,6 @@ import {
 } from '@/lib/formateurs/thomas-garnier/thomas-garnier-content';
 import { getThomasGarnierPageJsonLd } from '@/lib/formateurs/thomas-garnier/thomas-garnier-schema';
 import { LINKS } from '@/lib/internal-links';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { OFC_LINK, OFC_TYPE_BODY, OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { SITE_CONFIG } from '@/lib/seo';
@@ -56,13 +62,8 @@ type Props = {
 
 export function FormateurThomasGarnierPage({ formateur }: Props) {
   const base = SITE_CONFIG.url.replace(/\/$/, '');
-  const parcoursVisible = isParcoursMetiers2027Visible();
   const moduleLinks = getFormateurExplicitModuleLinks(formateur);
   const hasModuleFormations = moduleLinks.length > 0;
-
-  const reassuranceSecond = parcoursVisible
-    ? '2 formations prévues en 2027'
-    : 'Spécialiste devis et appels d’offres BTP';
 
   return (
     <main className="min-w-0">
@@ -76,8 +77,8 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         h1Id="thomas-garnier-h1"
         enBrefId="thomas-en-bref"
         enBrefText={THOMAS_GARNIER_EN_BREF}
-        badge="Formateur — chiffrage et appels d’offres BTP"
-        h1="Thomas Garnier — Formateur en devis, chiffrage et appels d’offres BTP"
+        badge={formateurProfileMetierBadge()}
+        h1="Thomas Garnier"
         tagline="Chiffrez juste. Structurez vos offres. Démarquez-vous."
         introParagraphs={[
           "Fort de 12 ans d'expérience en tant que chargé d'affaires dans le bâtiment, Thomas Garnier accompagne les professionnels du BTP dans la construction de leurs devis, l'analyse des dossiers de consultation et la préparation de leurs réponses commerciales.",
@@ -86,13 +87,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         visioSrc="formateur-thomas-garnier-hero"
       />
 
-      <FormateurProfileReassuranceStrip
-        items={[
-          "12 ans d'expérience en gestion d'affaires BTP",
-          reassuranceSecond,
-          'Présentiel en Île-de-France',
-        ]}
-      />
+      <FormateurProfileStats formateur={formateur} />
 
       <FormateurProfileExpertiseSection
         headingId="thomas-expertise-heading"
@@ -140,7 +135,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
       >
         <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
           <h2 id="thomas-parcours-heading" className={OFC_TYPE_H2}>
-            12 ans au cœur de la gestion d&apos;affaires dans le bâtiment
+            {FORMATEUR_PROFILE_EXPERIENCE_TITLE}
           </h2>
           <ol className="relative mt-8 space-y-8 border-slate-200 pl-0">
             {formateur.experiences?.map((step, index) => {
@@ -251,6 +246,8 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         </div>
       </section>
 
+      <FormateurProfileTrustBanner />
+
       <FAQSectionServer
         id="thomas-faq"
         title="Questions fréquentes sur Thomas Garnier et ses formations BTP"
@@ -261,8 +258,8 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
 
       <FormateurProfileClosingCtaSection
         headingId="thomas-cta-final-heading"
-        title="Formez vos équipes avec un spécialiste de votre métier"
-        body="Échangeons sur vos besoins en devis, appels d’offres et mémoires techniques pour identifier la formation adaptée à votre entreprise."
+        title={FORMATEUR_PROFILE_CLOSING_TITLE}
+        body={FORMATEUR_PROFILE_CLOSING_BODY}
         primaryCta={
           <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
         }

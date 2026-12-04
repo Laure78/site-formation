@@ -11,7 +11,14 @@ import { FormateurProfileHeroSection } from '@/components/formateurs/profile/For
 import { FormateurProfileMaillageSection } from '@/components/formateurs/profile/FormateurProfileMaillageSection';
 import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/profile/FormateurProfileOtherTrainersSection';
 import { FormateurProfileModuleFormationsSection } from '@/components/formateurs/profile/FormateurProfileModuleFormationsSection';
-import { FormateurProfileReassuranceStrip } from '@/components/formateurs/profile/FormateurProfileReassuranceStrip';
+import { FormateurProfileStats } from '@/components/formateurs/profile/FormateurProfileStats';
+import { FormateurProfileTrustBanner } from '@/components/formateurs/profile/FormateurProfileTrustBanner';
+import { formateurProfileMetierBadge } from '@/lib/formateurs/formateur-profile-badge';
+import {
+  FORMATEUR_PROFILE_CLOSING_BODY,
+  FORMATEUR_PROFILE_CLOSING_TITLE,
+  FORMATEUR_PROFILE_EXPERIENCE_TITLE,
+} from '@/lib/formateurs/formateur-profile-experience-copy';
 import {
   getFormateurExplicitModuleLinks,
   type FormateurProfile,
@@ -26,7 +33,6 @@ import {
   getMarcDelcourtFaqItems,
 } from '@/lib/formateurs/marc-delcourt/marc-delcourt-content';
 import { getMarcDelcourtPageJsonLd } from '@/lib/formateurs/marc-delcourt/marc-delcourt-schema';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { SITE_CONFIG } from '@/lib/seo';
 import { MODALITE_POSITIONNEMENT } from '@/lib/tarifs-sessions';
@@ -43,12 +49,7 @@ type Props = {
 
 export function FormateurMarcDelcourtPage({ formateur }: Props) {
   const base = SITE_CONFIG.url.replace(/\/$/, '');
-  const parcoursVisible = isParcoursMetiers2027Visible();
   const moduleLinks = getFormateurExplicitModuleLinks(formateur);
-
-  const reassuranceSecond = parcoursVisible
-    ? '2 formations prévues en 2027'
-    : 'Expertise gestion et pilotage PME BTP';
 
   return (
     <main className="min-w-0">
@@ -62,8 +63,8 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
         h1Id="marc-delcourt-h1"
         enBrefId="marc-en-bref"
         enBrefText={MARC_DELCOURT_EN_BREF}
-        badge="Formateur — direction et gestion BTP"
-        h1="Marc Delcourt — Formateur en gestion de PME du BTP"
+        badge={formateurProfileMetierBadge()}
+        h1="Marc Delcourt"
         tagline="Pilotez vos marges. Maîtrisez votre trésorerie."
         introParagraphs={[
           "Ancien dirigeant d'entreprise de travaux publics, Marc Delcourt accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
@@ -72,13 +73,7 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
         visioSrc="formateur-marc-delcourt-hero"
       />
 
-      <FormateurProfileReassuranceStrip
-        items={[
-          "15 ans à la direction d'une entreprise de TP",
-          reassuranceSecond,
-          'Présentiel en Île-de-France',
-        ]}
-      />
+      <FormateurProfileStats formateur={formateur} />
 
       <FormateurProfileExpertiseSection
         headingId="marc-expertise-heading"
@@ -99,10 +94,16 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
 
       <FormateurProfileExperienceSection
         headingId="marc-parcours-heading"
-        title="15 ans d'expérience à la direction d'une entreprise de travaux publics"
+        title={FORMATEUR_PROFILE_EXPERIENCE_TITLE}
         formateur={formateur}
         tone="white"
+        narrativeParagraphs={[
+          "Ancien dirigeant d'entreprise de travaux publics, Marc Delcourt accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
+          "Son approche s'appuie sur 15 ans d'expérience à la direction d'une entreprise de travaux publics et sur les réalités économiques des entreprises du secteur.",
+        ]}
       />
+
+      <FormateurProfileTrustBanner />
 
       <FormateurProfileAudienceSection
         headingId="marc-public-heading"
@@ -124,8 +125,8 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
 
       <FormateurProfileClosingCtaSection
         headingId="marc-cta-final-heading"
-        title="Formez vos équipes avec un spécialiste de votre métier"
-        body="Échangeons sur vos besoins en gestion, rentabilité et trésorerie pour identifier la formation adaptée à votre entreprise."
+        title={FORMATEUR_PROFILE_CLOSING_TITLE}
+        body={FORMATEUR_PROFILE_CLOSING_BODY}
         primaryCta={
           <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
         }

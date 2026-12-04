@@ -14,9 +14,9 @@ export const CHRISTOPHE_DELGERY_PATH = `/formateurs/${CHRISTOPHE_DELGERY_SLUG}` 
 export const CHRISTOPHE_FORMATIONS_SECTION_ID = 'christophe-formations' as const;
 
 export const CHRISTOPHE_DELGERY_METADATA = {
-  title: 'Christophe Delgery | Formateur IA BTP – conformité et grands projets',
+  title: 'Christophe Delgery | Formateur IA BTP – conformité et AO',
   description:
-    'Christophe Delgery, formateur IA BTP pour OFC : appels d’offres, conformité, chantier. Catalogue niveaux 1 à 3. Paris, Lyon, Nantes, Rennes, Bordeaux.',
+    'Découvrez Christophe Delgery, formateur IA spécialisé en appels d’offres et conformité BTP. Formations pour les PME du BTP en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.',
 } as const;
 
 export const CHRISTOPHE_DELGERY_EN_BREF =

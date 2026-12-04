@@ -19,9 +19,9 @@ export const MANUEL_GOMEZ_SLUG = 'manuel-gomez' as const;
 export const MANUEL_GOMEZ_PATH = `/formateurs/${MANUEL_GOMEZ_SLUG}` as const;
 
 export const MANUEL_GOMEZ_METADATA = {
-  title: 'Manuel Gomez | Formateur IA BTP – multi-villes',
+  title: 'Manuel Gomez | Formateur IA BTP et travaux publics',
   description:
-    'Manuel Gomez, formateur IA BTP : catalogue niveaux 1 à 3. Zones Paris, Lyon, Nantes, Rennes et Bordeaux. ChatGPT, Claude, appels d’offres, agents IA.',
+    'Découvrez Manuel Gomez, formateur IA spécialisé en travaux publics et appels d’offres. Formations pour les PME du BTP en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.',
 } as const;
 
 export const MANUEL_GOMEZ_EN_BREF =

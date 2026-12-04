@@ -17,4 +17,7 @@ export const FORMATEUR_PROFILE_TIMELINE_DOT =
 export const FORMATEUR_PROFILE_REASSURANCE_STRIP =
   'border-y border-slate-200/90 bg-[#F2F2F2]';
 
-export const FORMATEUR_PROFILE_ACCENT_CTA = 'bg-[#377CF3] py-10 md:py-12';
+export const FORMATEUR_PROFILE_ACCENT_CTA = 'bg-[#101936] py-10 md:py-12';
+
+export const FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME =
+  'relative aspect-[7/9] w-full overflow-hidden rounded-2xl border-4 border-white bg-[#F2F2F2] shadow-xl shadow-slate-300/35';

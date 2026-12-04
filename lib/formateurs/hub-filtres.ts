@@ -1,4 +1,5 @@
 import type { DomaineId } from '@/data/catalogue-2027';
+import type { FormateurProfile } from '@/lib/formateurs/types';
 
 /** Clé URL `?domaine=` — alignée sur les pills du hub /formateurs. */
 export type FormateursFiltreUrlKey =
@@ -46,5 +47,16 @@ export function urlKeyFromFiltreId(id: FormateursFiltreId): string | null {
   return opt?.urlKey ?? null;
 }
 
-/** Laure est présentée dans le héros — exclue de la grille filtrée. */
 export const FORMATEUR_LAURE_ID = 'laure-olivie' as const;
+
+/** Filtre domaine — hub /formateurs (grille IA). */
+export function formateurMatchesHubDomaineFiltre(
+  formateur: FormateurProfile,
+  filtreId: FormateursFiltreId,
+): boolean {
+  if (filtreId === 'all') return true;
+  if (filtreId === 'management-group') {
+    return formateur.domaineIds.includes('management');
+  }
+  return formateur.domaineIds.includes(filtreId as DomaineId);
+}

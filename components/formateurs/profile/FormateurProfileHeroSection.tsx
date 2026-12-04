@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { EnBref } from '@/app/components/EnBref';
@@ -10,9 +11,12 @@ import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { FORMATEUR_PROFILE_CONTENT_UPDATED_AT } from '@/lib/content-updated-at';
 import type { FormateurProfile } from '@/lib/formateurs';
 import { formateurPrimarySpecialty } from '@/lib/formateurs';
-import { FORMATEUR_SHOWCASE_PORTRAIT_FRAME } from '@/lib/formateurs/formateur-showcase-portrait';
+import { FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME } from '@/components/formateurs/profile/formateur-profile-section-styles';
 import { OFC_CTA_PRIMARY, OFC_TYPE_BODY } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
+import { PHOTOS } from '@/lib/photos';
+
+const HERO_BTP_BG = PHOTOS.accueilIaAppliqueeChantierBtp2026;
 
 type Props = {
   formateur: FormateurProfile;
@@ -23,7 +27,6 @@ type Props = {
   h1: string;
   tagline: string;
   introParagraphs: readonly string[];
-  /** CTA hero — défaut devis + visio (conversion organisme). */
   conversion?: 'organisme' | 'custom';
   visioSrc?: string;
   primaryCta?: { href: string; label: string };
@@ -53,23 +56,37 @@ export function FormateurProfileHeroSection({
 
   return (
     <section
-      className={ofcSectionClasses({ tone: 'white', size: 'compact', mesh: false })}
+      className={`${ofcSectionClasses({ tone: 'white', size: 'compact', mesh: false })} relative overflow-hidden`}
       aria-labelledby={h1Id}
     >
-      <div className={`${OFC_SECTION_INNER} max-w-6xl`}>
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <Image
+          src={HERO_BTP_BG.src}
+          alt=""
+          fill
+          className="object-cover object-center opacity-[0.12]"
+          sizes="100vw"
+          priority={false}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-white" />
+      </div>
+
+      <div className={`${OFC_SECTION_INNER} relative max-w-6xl`}>
         <FormateurProfileBreadcrumb currentName={fullName} />
         <ContentUpdatedLine className="mt-4" date={FORMATEUR_PROFILE_CONTENT_UPDATED_AT} />
         <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:items-start lg:gap-12">
           <div className="min-w-0 order-2 lg:order-1">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#377CF3]">{badge}</p>
+            <p className="inline-block rounded-full bg-[#EAF3FF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101936]">
+              {badge}
+            </p>
             <h1
               id={h1Id}
-              className="mt-2 font-display text-2xl font-bold text-[#101936] text-pretty sm:text-3xl"
+              className="mt-3 font-display text-3xl font-bold text-[#101936] text-pretty sm:text-4xl"
             >
               {h1}
             </h1>
+            <p className="mt-2 text-lg font-semibold text-[#377CF3] text-pretty">{tagline}</p>
             <EnBref id={enBrefId} text={enBrefText} className="mt-4" />
-            <p className="mt-4 text-lg font-semibold text-[#101936]">{tagline}</p>
             {introParagraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 48)} className={`${OFC_TYPE_BODY} mt-3 text-ofc-ink-muted`}>
                 {paragraph}
@@ -100,7 +117,7 @@ export function FormateurProfileHeroSection({
               )}
             </div>
           </div>
-          <div className={`${FORMATEUR_SHOWCASE_PORTRAIT_FRAME} order-1 mx-auto w-full max-w-[280px] lg:order-2 lg:mx-0`}>
+          <div className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} order-1 mx-auto w-full max-w-[280px] lg:order-2 lg:mx-0`}>
             <FormateurPortraitView
               portrait={
                 formateur.portrait.kind === 'photo'

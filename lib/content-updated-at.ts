@@ -28,11 +28,13 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formations/maitriser-claude-ai-btp': '2026-11-25',
   '/formations/assistants-ia-personnalises-btp': '2026-11-25',
   '/formation-ia-conducteur-de-travaux': '2026-12-01',
-  '/formateurs': '2026-11-25',
-  '/formateurs/marc-delcourt': '2026-11-25',
-  '/formateurs/thomas-garnier': '2026-11-25',
-  '/formateurs/manuel-gomez': '2026-11-25',
-  '/formateurs/laure-olivie': '2026-11-25',
+  '/formateurs': '2026-12-04',
+  '/formateurs/marc-delcourt': '2026-12-04',
+  '/formateurs/thomas-garnier': '2026-12-04',
+  '/formateurs/manuel-gomez': '2026-12-04',
+  '/formateurs/laure-olivie': '2026-12-04',
+  '/formateurs/louis-ndam': '2026-12-04',
+  '/formateurs/christophe-delgery': '2026-12-04',
   '/formation-ia-btp-bordeaux': '2026-12-03',
   '/formation-ia-btp-lyon': '2026-12-03',
   '/formation-ia-btp-nantes': '2026-12-03',
@@ -40,7 +42,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
 } as const satisfies Record<string, ContentUpdatedDate>;
 
 /** Fiches `/formateurs/[slug]` — alignées sur la source profils. */
-export const FORMATEUR_PROFILE_CONTENT_UPDATED_AT: ContentUpdatedDate = '2026-12-03';
+export const FORMATEUR_PROFILE_CONTENT_UPDATED_AT: ContentUpdatedDate = '2026-12-04';
 
 export type PillarPagePath = keyof typeof PILLAR_PAGE_CONTENT_UPDATED_AT;
 

@@ -14,9 +14,9 @@ export const LOUIS_NDAM_PATH = `/formateurs/${LOUIS_NDAM_SLUG}` as const;
 export const LOUIS_NDAM_FORMATIONS_SECTION_ID = 'louis-formations' as const;
 
 export const LOUIS_NDAM_METADATA = {
-  title: 'Louis Ndam | Formateur IA BTP – management de projet',
+  title: 'Louis Ndam | Formateur IA BTP – pilotage de projet',
   description:
-    'Louis Ndam, formateur IA et management de projet (CNFPT). Pilotage grands projets, Grand Paris Express. Formations IA BTP niveaux 1 et 2 — présentiel Île-de-France, Lyon, Nantes, Rennes, Bordeaux.',
+    'Découvrez Louis Ndam, formateur IA spécialisé en pilotage de projet et reporting chantier. Formations pour les PME du BTP en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.',
 } as const;
 
 /** Biographie officielle — bloc « Qui est » et source hub. */

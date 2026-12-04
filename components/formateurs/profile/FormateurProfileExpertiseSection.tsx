@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
+import { FormateurProfileSectionHeading } from '@/components/formateurs/profile/FormateurProfileSectionHeading';
 import { FORMATEUR_PROFILE_EXPERTISE_CARD } from '@/components/formateurs/profile/formateur-profile-section-styles';
-import { OFC_TYPE_BODY, OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
+import { OFC_TYPE_BODY } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 
 export type FormateurProfileExpertiseCard = {
@@ -33,9 +34,7 @@ export function FormateurProfileExpertiseSection({
       aria-labelledby={headingId}
     >
       <div className={`${OFC_SECTION_INNER} max-w-6xl`}>
-        <h2 id={headingId} className={OFC_TYPE_H2}>
-          {title}
-        </h2>
+        <FormateurProfileSectionHeading id={headingId}>{title}</FormateurProfileSectionHeading>
         {intro ? (
           <p className={`${OFC_TYPE_BODY} mt-4 max-w-3xl text-ofc-ink-muted`}>{intro}</p>
         ) : null}

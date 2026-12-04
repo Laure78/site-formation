@@ -13,9 +13,9 @@ export const THOMAS_GARNIER_SLUG = 'thomas-garnier' as const;
 export const THOMAS_GARNIER_PATH = `/formateurs/${THOMAS_GARNIER_SLUG}` as const;
 
 export const THOMAS_GARNIER_METADATA = {
-  title: 'Thomas Garnier | Formateur chiffrage et appels d’offres BTP',
+  title: 'Thomas Garnier | Formateur devis et appels d’offres BTP',
   description:
-    'Thomas Garnier, 12 ans d’expérience en gestion d’affaires BTP. Formations devis, chiffrage et mémoires techniques en présentiel en Île-de-France.',
+    'Découvrez Thomas Garnier, formateur spécialisé en devis, chiffrage et réponses aux appels d’offres. Formations pour les PME du BTP en présentiel en Île-de-France.',
 } as const;
 
 export const THOMAS_GARNIER_EN_BREF =

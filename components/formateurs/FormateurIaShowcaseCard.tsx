@@ -191,7 +191,7 @@ export function FormateurIaShowcaseCard({
             {...(opensHubAnchor ? { scroll: false } : {})}
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white shadow-sm motion-safe:transition-[background-color,transform] motion-safe:duration-200 motion-safe:hover:bg-[#2d6ad8] motion-safe:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
           >
-            Découvrir son profil
+            Découvrir le profil
           </Link>
         </div>
       </div>

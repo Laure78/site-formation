@@ -2,25 +2,31 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { FAQSectionServer } from '@/components/landing/FAQSectionServer';
 import { JsonLd } from '@/components/JsonLd';
-import Link from 'next/link';
+import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FormateurProfileAudienceSection } from '@/components/formateurs/profile/FormateurProfileAudienceSection';
 import { FormateurProfileCatalogueNivSection } from '@/components/formateurs/profile/FormateurProfileCatalogueNivSection';
 import { FormateurProfileClosingCtaSection } from '@/components/formateurs/profile/FormateurProfileClosingCtaSection';
+import { FormateurProfileExperienceSection } from '@/components/formateurs/profile/FormateurProfileExperienceSection';
 import { FormateurProfileExpertiseSection } from '@/components/formateurs/profile/FormateurProfileExpertiseSection';
 import { FormateurProfileHeroSection } from '@/components/formateurs/profile/FormateurProfileHeroSection';
 import { FormateurProfileMaillageSection } from '@/components/formateurs/profile/FormateurProfileMaillageSection';
 import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/profile/FormateurProfileOtherTrainersSection';
-import { FormateurProfilePedagogySection } from '@/components/formateurs/profile/FormateurProfilePedagogySection';
-import { FormateurProfileReassuranceStrip } from '@/components/formateurs/profile/FormateurProfileReassuranceStrip';
+import { FormateurProfileStats } from '@/components/formateurs/profile/FormateurProfileStats';
+import { FormateurProfileTrustBanner } from '@/components/formateurs/profile/FormateurProfileTrustBanner';
 import { FormateurProfileZonesSection } from '@/components/formateurs/profile/FormateurProfileZonesSection';
 import type { FormateurProfile } from '@/lib/formateurs';
+import { formateurProfileIaBadge } from '@/lib/formateurs/formateur-profile-badge';
+import {
+  FORMATEUR_PROFILE_CLOSING_BODY,
+  FORMATEUR_PROFILE_CLOSING_TITLE,
+  FORMATEUR_PROFILE_EXPERIENCE_TITLE,
+} from '@/lib/formateurs/formateur-profile-experience-copy';
 import type {
   FormateurIaPageContent,
   FormateurIaPageSchemaFn,
 } from '@/lib/formateurs/formateur-ia-page-content';
-import { LINKS } from '@/lib/internal-links';
-import { OFC_TYPE_BODY, OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
+import { OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { SITE_CONFIG } from '@/lib/seo';
 import { MODALITE_POSITIONNEMENT } from '@/lib/tarifs-sessions';
@@ -45,6 +51,10 @@ export function FormateurProfileIaPage({
   const base = SITE_CONFIG.url.replace(/\/$/, '');
   const fullName = `${formateur.prenom} ${formateur.nom}`;
 
+  const narrativeParagraphs = [content.quiEstBody, content.parcoursBody ?? ''].filter(
+    (p) => p.trim().length > 0,
+  );
+
   return (
     <main className="min-w-0">
       <JsonLd id={content.jsonLdId} schema={getPageJsonLd(formateur, base)} />
@@ -54,52 +64,33 @@ export function FormateurProfileIaPage({
         h1Id={content.h1Id}
         enBrefId={content.enBrefId}
         enBrefText={content.enBrefHero}
-        badge={content.badge}
-        h1={content.h1}
-        tagline={content.tagline}
+        badge={formateurProfileIaBadge(formateur)}
+        h1={fullName}
+        tagline={content.tagline || formateur.intitule}
         introParagraphs={content.introParagraphs}
         visioSrc={content.visioSrc}
       />
 
-      <FormateurProfileReassuranceStrip items={content.reassuranceItems} />
-
-      <section
-        className={ofcSectionClasses({ tone: 'white', size: 'compact' })}
-        aria-labelledby={content.quiEstHeadingId}
-      >
-        <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-          <h2 id={content.quiEstHeadingId} className={OFC_TYPE_H2}>
-            {content.quiEstTitle}
-          </h2>
-          <p className={`${OFC_TYPE_BODY} mt-4 text-ofc-ink-muted`}>{content.quiEstBody}</p>
-        </div>
-      </section>
+      <FormateurProfileStats formateur={formateur} />
 
       <FormateurProfileExpertiseSection
         headingId={content.expertiseHeadingId}
-        title={content.expertiseTitle}
+        title="Domaines d’expertise"
         intro={content.expertiseIntro}
         cards={content.expertiseCards}
         icons={expertiseIcons}
         cardsGridClassName="sm:grid-cols-2 lg:grid-cols-3"
       />
 
-      {content.parcoursTitle && content.parcoursBody ? (
-        <section
-          className={ofcSectionClasses({ tone: 'muted', size: 'compact' })}
-          aria-labelledby={content.parcoursHeadingId ?? 'formateur-parcours'}
-        >
-          <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-            <h2 id={content.parcoursHeadingId} className={OFC_TYPE_H2}>
-              {content.parcoursTitle}
-            </h2>
-            <p className={`${OFC_TYPE_BODY} mt-4 text-ofc-ink-muted`}>{content.parcoursBody}</p>
-            {content.parcoursDraftNotice ? (
-              <p className="mt-4 text-sm text-slate-600">{content.parcoursDraftNotice}</p>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
+      <FormateurProfileExperienceSection
+        headingId={content.parcoursHeadingId ?? content.quiEstHeadingId}
+        title={FORMATEUR_PROFILE_EXPERIENCE_TITLE}
+        formateur={formateur}
+        tone="muted"
+        narrativeParagraphs={narrativeParagraphs}
+        pedagogyItems={content.pedagogieItems}
+        draftNotice={content.parcoursDraftNotice}
+      />
 
       {content.outils && content.outils.length > 0 && content.outilsTitle ? (
         <section
@@ -135,12 +126,13 @@ export function FormateurProfileIaPage({
 
       {extraSections}
 
-      <FormateurProfilePedagogySection
-        headingId={content.pedagogieHeadingId}
-        title={content.pedagogieTitle}
-        items={content.pedagogieItems}
-        tone="white"
+      <FormateurProfileZonesSection
+        formateur={formateur}
+        headingId={content.zonesHeadingId}
+        title="Zones d’intervention"
       />
+
+      <FormateurProfileTrustBanner />
 
       <FormateurProfileAudienceSection
         headingId={content.publicHeadingId}
@@ -152,12 +144,6 @@ export function FormateurProfileIaPage({
         }
       />
 
-      <FormateurProfileZonesSection
-        formateur={formateur}
-        headingId={content.zonesHeadingId}
-        title={content.zonesTitle}
-      />
-
       <FAQSectionServer
         items={content.getFaqItems()}
         title={`Questions fréquentes sur ${fullName}`}
@@ -166,15 +152,10 @@ export function FormateurProfileIaPage({
 
       <FormateurProfileClosingCtaSection
         headingId={content.closingHeadingId}
-        title="Formez vos équipes avec un spécialiste de votre métier"
-        body="Échangeons sur vos besoins pour identifier la formation adaptée à votre entreprise et à vos collaborateurs."
+        title={FORMATEUR_PROFILE_CLOSING_TITLE}
+        body={FORMATEUR_PROFILE_CLOSING_BODY}
         primaryCta={
-          <Link
-            href={LINKS.contact}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3]"
-          >
-            Demander un devis
-          </Link>
+          <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
         }
         secondaryCta={
           <CtaVisio
