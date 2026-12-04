@@ -192,8 +192,6 @@ export const MANUEL_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   parcoursHeadingId: 'manuel-parcours-heading',
   parcoursTitle: 'Le parcours professionnel de Manuel Gomez',
   parcoursBody: MANUEL_PARCOURS_VALIDE_COURT,
-  parcoursDraftNotice:
-    'La présentation détaillée des expériences (entreprises, missions, diplômes) est en cours de vérification documentaire et ne sera affichée qu’après validation.',
   outilsHeadingId: 'manuel-outils-heading',
   outilsTitle: 'Des outils IA au service des professionnels du BTP',
   outils: MANUEL_OUTILS_IA,
