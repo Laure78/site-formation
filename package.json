@@ -16,6 +16,7 @@
     "test:robots-txt": "npx tsx scripts/assert-robots-txt.ts",
     "test:llms-txt": "node scripts/assert-llms-txt.mjs",
     "audit:cta-labels": "node scripts/audit-cta-labels.mjs",
+    "audit:formateur-seo": "node scripts/audit-formateur-profile-seo.mjs",
     "audit:sitemap": "node scripts/audit-sitemap-routes.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:meta": "node scripts/check-meta-lengths.mjs",

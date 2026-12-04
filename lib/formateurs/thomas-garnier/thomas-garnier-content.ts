@@ -6,17 +6,14 @@ import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { LINKS } from '@/lib/internal-links';
 import { filterLinksWhenParcoursMetiersHidden } from '@/lib/parcours-metiers-2027-visibility';
 import { PHOTOS } from '@/lib/photos';
+import { THOMAS_GARNIER_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import type { FormateurProfileModuleCardContent } from '@/lib/formateurs/profile-module-card-content';
 
 export const THOMAS_GARNIER_SLUG = 'thomas-garnier' as const;
 
 export const THOMAS_GARNIER_PATH = `/formateurs/${THOMAS_GARNIER_SLUG}` as const;
 
-export const THOMAS_GARNIER_METADATA = {
-  title: 'Thomas Garnier | Formateur devis et appels d’offres BTP',
-  description:
-    'Découvrez Thomas Garnier, formateur spécialisé en devis, chiffrage et réponses aux appels d’offres. Formations pour les PME du BTP en présentiel en Île-de-France.',
-} as const;
+export const THOMAS_GARNIER_METADATA = THOMAS_GARNIER_PROFILE_SEO;
 
 export const THOMAS_GARNIER_EN_BREF =
   'Thomas Garnier est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien chargé d’affaires BTP (12 ans), il forme les dirigeants, chargés d’affaires et équipes commerciales des PME du bâtiment sur le devis, le chiffrage et les réponses aux appels d’offres — présentiel en Île-de-France, deux modules catalogue ouverture 2027.';

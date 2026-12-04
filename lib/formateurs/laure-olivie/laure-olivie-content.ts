@@ -11,16 +11,13 @@ import { LAURE_OLIVIE_LINKEDIN_LEARNING_COURSES } from '@/lib/laure-olivie-profi
 import { LINKEDIN_LEARNING_INSTRUCTOR_HREF } from '@/lib/linkedin-learning-a-propos-embeds';
 import { PARTNER_WEBSITES } from '@/lib/client-logos';
 import { LINKS } from '@/lib/internal-links';
+import { LAURE_OLIVIE_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { SCHEMA_LINKEDIN_LEARNING_INSTRUCTOR_URL } from '@/lib/schema-constants';
 
 export const LAURE_OLIVIE_SLUG = 'laure-olivie' as const;
 export const LAURE_OLIVIE_PATH = `/formateurs/${LAURE_OLIVIE_SLUG}` as const;
 
-export const LAURE_OLIVIE_METADATA = {
-  title: 'Laure Olivié | Formatrice IA BTP – DCE et chantier',
-  description:
-    'Découvrez Laure Olivié, formatrice IA spécialisée en analyse de DCE et conduite de travaux. Formations ChatGPT et Claude pour les PME du BTP en Île-de-France.',
-} as const;
+export const LAURE_OLIVIE_METADATA = LAURE_OLIVIE_PROFILE_SEO;
 
 export const LAURE_OLIVIE_EN_BREF =
   'Laure Olivié est fondatrice et formatrice principale d’organisme de formation Laure Olivié, certifié Qualiopi. Formatrice en intelligence artificielle appliquée au BTP, elle coordonne l’équipe, anime les formations de niveaux 1 et 2 du catalogue IA en présentiel en Île-de-France et est instructrice LinkedIn Learning.';

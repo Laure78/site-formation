@@ -6,6 +6,7 @@ import type { FAQItem } from '@/lib/faq';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import type { FormateurIaPageContent } from '@/lib/formateurs/formateur-ia-page-content';
 import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-resume';
+import { CHRISTOPHE_DELGERY_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { LINKS } from '@/lib/internal-links';
 
 export const CHRISTOPHE_DELGERY_SLUG = 'christophe-delgery' as const;
@@ -13,11 +14,7 @@ export const CHRISTOPHE_DELGERY_PATH = `/formateurs/${CHRISTOPHE_DELGERY_SLUG}` 
 
 export const CHRISTOPHE_FORMATIONS_SECTION_ID = 'christophe-formations' as const;
 
-export const CHRISTOPHE_DELGERY_METADATA = {
-  title: 'Christophe Delgery | Formateur IA BTP – conformité et AO',
-  description:
-    'Découvrez Christophe Delgery, formateur IA spécialisé en appels d’offres et conformité BTP. Formations pour les PME du BTP en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.',
-} as const;
+export const CHRISTOPHE_DELGERY_METADATA = CHRISTOPHE_DELGERY_PROFILE_SEO;
 
 export const CHRISTOPHE_DELGERY_EN_BREF =
   'Christophe Delgery est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ingénieur Centrale Méditerranée, ancien manager logistique chez Vinci Construction et Bouygues Bâtiment, il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel selon les zones et disponibilités.';

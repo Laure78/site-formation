@@ -6,6 +6,7 @@ import type { FAQItem } from '@/lib/faq';
 import type { FormateurIaPageContent } from '@/lib/formateurs/formateur-ia-page-content';
 import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-resume';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
+import { LOUIS_NDAM_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { LINKS } from '@/lib/internal-links';
 
 export const LOUIS_NDAM_SLUG = 'louis-ndam' as const;
@@ -13,11 +14,7 @@ export const LOUIS_NDAM_PATH = `/formateurs/${LOUIS_NDAM_SLUG}` as const;
 
 export const LOUIS_NDAM_FORMATIONS_SECTION_ID = 'louis-formations' as const;
 
-export const LOUIS_NDAM_METADATA = {
-  title: 'Louis Ndam | Formateur IA BTP – pilotage de projet',
-  description:
-    'Découvrez Louis Ndam, formateur IA spécialisé en pilotage de projet et reporting chantier. Formations pour les PME du BTP en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.',
-} as const;
+export const LOUIS_NDAM_METADATA = LOUIS_NDAM_PROFILE_SEO;
 
 /** Biographie officielle — bloc « Qui est » et source hub. */
 export const LOUIS_BIOGRAPHIE =

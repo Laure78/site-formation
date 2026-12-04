@@ -70,6 +70,7 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
+import { getFormateurProfileSeoBySlug } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { clampMetaDescription } from '@/lib/meta-description';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 
@@ -367,14 +368,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const fullName = `${formateur.prenom} ${formateur.nom}`;
   const path = pagePath(slug);
+  const seo = getFormateurProfileSeoBySlug(slug);
+  const titleAbsolute = seo?.title ?? `${fullName} — formateur IA BTP | Laure Olivié`;
   const description = clampMetaDescription(
-    `${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. ChatGPT et Claude en présentiel — Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.`,
+    seo?.description ??
+      `Découvrez ${fullName}, formateur IA BTP chez Laure Olivié : ${formateur.intitule}. Formations pour les PME du BTP en présentiel en Île-de-France.`,
   );
 
   return {
     ...createPageMetadata({
-      title: `${fullName} — formateur IA BTP`,
-      titleAbsolute: `${fullName} — formateur IA BTP | Laure Olivié`,
+      title: titleAbsolute,
+      titleAbsolute,
       description,
       descriptionFinal: true,
       path,
@@ -386,7 +390,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'Laure Olivié',
       ],
     }),
-    title: { absolute: `${fullName} — formateur IA BTP | Laure Olivié` },
+    title: { absolute: titleAbsolute },
   };
 }
 

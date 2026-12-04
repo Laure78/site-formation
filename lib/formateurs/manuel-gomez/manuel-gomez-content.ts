@@ -14,15 +14,12 @@ import {
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { MANUEL_GOMEZ_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 
 export const MANUEL_GOMEZ_SLUG = 'manuel-gomez' as const;
 export const MANUEL_GOMEZ_PATH = `/formateurs/${MANUEL_GOMEZ_SLUG}` as const;
 
-export const MANUEL_GOMEZ_METADATA = {
-  title: 'Manuel Gomez | Formateur IA BTP et travaux publics',
-  description:
-    'Découvrez Manuel Gomez, formateur IA spécialisé en travaux publics et appels d’offres. Formations pour les PME du BTP en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.',
-} as const;
+export const MANUEL_GOMEZ_METADATA = MANUEL_GOMEZ_PROFILE_SEO;
 
 export const MANUEL_GOMEZ_EN_BREF =
   'Manuel Gomez est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.';

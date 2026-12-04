@@ -9,17 +9,14 @@ import {
   isParcoursMetiers2027Visible,
 } from '@/lib/parcours-metiers-2027-visibility';
 import { PHOTOS } from '@/lib/photos';
+import { MARC_DELCOURT_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import type { FormateurProfileModuleCardContent } from '@/lib/formateurs/profile-module-card-content';
 
 export const MARC_DELCOURT_SLUG = 'marc-delcourt' as const;
 
 export const MARC_DELCOURT_PATH = `/formateurs/${MARC_DELCOURT_SLUG}` as const;
 
-export const MARC_DELCOURT_METADATA = {
-  title: 'Marc Delcourt | Formateur gestion PME BTP – trésorerie',
-  description:
-    'Découvrez Marc Delcourt, formateur spécialisé en prix de revient et trésorerie pour les PME du BTP. Formations en présentiel en Île-de-France chez Laure Olivié (Qualiopi).',
-} as const;
+export const MARC_DELCOURT_METADATA = MARC_DELCOURT_PROFILE_SEO;
 
 export const MARC_DELCOURT_EN_BREF =
   'Marc Delcourt est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel en Île-de-France.';
