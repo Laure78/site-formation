@@ -390,7 +390,7 @@ export const FAQ_TARIFS: FAQItem[] = [
   },
   {
     q: "Faut-il avancer des frais ?",
-    a: 'Selon les modalités de votre dossier et de la convention signée, la prise en charge peut être mobilisée sans avance de trésorerie dans certains cas — nous vous accompagnons pour monter le dossier et respecter les délais (15 jours avant le début de la formation) — <a href="/contact">nous contacter</a>.',
+    a: 'Un acompte de 30 % est demandé à la signature de la convention ; la date de session est confirmée à réception de cet acompte. Le solde est réglé à réception de la facture, après la formation. Prise en charge OPCO/Constructys selon éligibilité : l’entreprise règle OFC puis peut se faire rembourser selon l’accord de financement (pas de subrogation, sauf accord écrit d’OFC). Détails : <a href="/cgv">conditions générales de vente</a> et <a href="/financement-formation">financement</a>.',
   },
 ];
 

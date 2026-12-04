@@ -221,7 +221,7 @@ export const FINANCEMENT_ENTREPRISE_REALISE = [
   'Vérification de son OPCO et de son éligibilité',
   'Dépôt du dossier dans eGestion',
   'Suivi de l’accord de prise en charge',
-  'Règlement de la facture lorsque le circuit l’exige',
+  'Versement de l’acompte (30 %) à la signature de la convention et règlement du solde à réception de la facture après la formation',
   'Demande de remboursement auprès de Constructys avec les justificatifs',
 ] as const;
 

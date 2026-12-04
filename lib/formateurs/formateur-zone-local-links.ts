@@ -9,7 +9,7 @@ export type FormateurZoneLink = {
 
 /** Pages locales formation IA — uniquement si route publiée dans LINKS. */
 export const FORMATEUR_ZONE_LOCAL_HREFS: Readonly<Record<FormateurZoneId, string | null>> = {
-  idf: LINKS.formationIaBtpIleDeFrance,
+  idf: LINKS.formationIleDeFrance,
   lyon: LINKS.formationIaBtpLyon,
   nantes: LINKS.formationIaBtpNantes,
   rennes: LINKS.formationIaBtpRennes,

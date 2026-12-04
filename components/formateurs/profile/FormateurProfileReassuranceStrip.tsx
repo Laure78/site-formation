@@ -3,7 +3,7 @@ import { FORMATEUR_PROFILE_REASSURANCE_STRIP } from '@/components/formateurs/pro
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 
 type Props = {
-  items: readonly [string, string, string];
+  items: readonly [string, string, string] | readonly string[];
 };
 
 export function FormateurProfileReassuranceStrip({ items }: Props) {

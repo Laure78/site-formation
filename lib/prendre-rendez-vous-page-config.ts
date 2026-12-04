@@ -151,7 +151,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'La formation est-elle finançable ?',
-    a: `Prise en charge OPCO/Constructys selon éligibilité, sans subrogation : l'entreprise règle la formation puis se fait rembourser. Les formations ne sont pas éligibles au CPF. Voir <a href="${LINKS.financement}">le financement Constructys</a>.`,
+    a: `Prise en charge OPCO/Constructys selon éligibilité. Acompte de 30 % à la signature de la convention ; solde après la formation. Pas de subrogation, sauf accord écrit d'OFC : l'entreprise règle OFC puis se fait rembourser. Non éligible au CPF. Voir <a href="${LINKS.financement}">le financement</a> et les <a href="${LINKS.cgv}">CGV</a>.`,
   },
   {
     q: 'Que faire si aucun créneau ne me convient ?',

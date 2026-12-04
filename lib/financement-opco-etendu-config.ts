@@ -5,7 +5,7 @@
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
 import type { ParcoursId } from '@/data/catalogue-2027/types';
 import { LINKS } from '@/lib/internal-links';
-import { SITE_FINANCEMENT } from '@/lib/site-config';
+import { SITE_FINANCEMENT, SITE_FUNDING_COPY } from '@/lib/site-config';
 import { EXTERNAL_SITE_URLS } from '@/lib/external-site-urls';
 import { FORMATION_IA_BUREAU_ETUDES_BTP_PATH } from '@/lib/formation-ia-bureau-etudes-btp-landing';
 import { FORMATION_IA_METREUR_ECONOMISTE_CONSTRUCTION_PATH } from '@/lib/formation-ia-metreur-economiste-construction-landing';
@@ -74,7 +74,7 @@ export function formatFinancementFaqCatalogueMoeHtml(): string {
     `Entreprises du BTP : <a href="${LINKS.financementConstructys}">${opcoBtp.nom}</a>. ` +
     `Bureaux d’études, ingénierie, maîtrise d’œuvre et économistes de la construction : ` +
     `<a href="${opcoMoe.url}">${opcoMoe.nom}</a> (formations OFC référencées chez Atlas). ` +
-    `L’entreprise règle OFC puis se fait rembourser selon barèmes ; OFC ne pratique pas la subrogation. ` +
+    `${SITE_FUNDING_COPY.pasSubrogation} ` +
     `Non éligible au CPF · pas de formation individuelle. ` +
     `<a href="${LINKS.financement}">Financement et prise en charge</a>.`
   );

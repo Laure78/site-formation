@@ -13,6 +13,7 @@ import {
   siteSiretSiegeFormatted,
   siteTarifsLlmsGrilleLigne,
   SITE,
+  SITE_PAYMENT_COPY,
 } from '@/lib/site-config';
 import { computeParcours, getParcoursById } from '@/data/catalogue-2027';
 import { parcoursHref } from '@/lib/catalogue-2027/parcours-href';
@@ -24,7 +25,7 @@ import {
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-03';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-04';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -74,7 +75,8 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Devis : ${BASE}/contact
 
 ## Financement
-- Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité, sans subrogation de paiement par l’organisme) : ${BASE}/financement-formation
+- Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : ${BASE}/financement-formation
+- Modalités de paiement : ${SITE_PAYMENT_COPY.acompteSolde} ${SITE_PAYMENT_COPY.subrogationOpco}
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : ${BASE}/ressources

@@ -61,7 +61,7 @@ export function FormateurProfileZonesSection({ formateur, headingId, title }: Pr
           ))}
         </ul>
         <p className="mt-4 text-sm text-slate-600">
-          <Link href={LINKS.formationIaBtpIleDeFrance} className={OFC_LINK}>
+          <Link href={LINKS.formationIleDeFrance} className={OFC_LINK}>
             Formation IA BTP en Île-de-France
           </Link>
         </p>

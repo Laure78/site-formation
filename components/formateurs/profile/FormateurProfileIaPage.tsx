@@ -61,7 +61,7 @@ export function FormateurProfileIaPage({
         visioSrc={content.visioSrc}
       />
 
-      <FormateurProfileReassuranceStrip items={[...content.reassuranceItems]} />
+      <FormateurProfileReassuranceStrip items={content.reassuranceItems} />
 
       <section
         className={ofcSectionClasses({ tone: 'white', size: 'compact' })}

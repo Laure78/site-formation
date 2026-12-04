@@ -66,4 +66,4 @@ export type FormateurIaPageContent = {
 export type FormateurIaPageSchemaFn = (
   formateur: import('@/lib/formateurs').FormateurProfile,
   siteUrl: string,
-) => Record<string, unknown>;
+) => Record<string, unknown> | Record<string, unknown>[];

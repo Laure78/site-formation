@@ -5,7 +5,7 @@ import { MentionTVA, MentionTvaAsterisque } from '@/components/MentionTVA';
 import { OFC_IDENTITE, QUALIOPI_CONTACTS, QUALIOPI_RECLAMATIONS } from '@/lib/qualiopi-info';
 import { MARQUE_COMMERCIALE, MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
 import { LINKS } from '@/lib/internal-links';
-import { siteIdentifiantsOrganismeLine } from '@/lib/site-config';
+import { SITE_PAYMENT_COPY, siteIdentifiantsOrganismeLine } from '@/lib/site-config';
 
 export const revalidate = 3600;
 export const metadata = createPageMetadata({
@@ -141,15 +141,16 @@ export default function CGVPage() {
           </h3>
           <p className="mt-2">
             Pour les personnes physiques finançant elles-mêmes la formation : délai de rétractation de 10 jours à
-            compter de la signature du contrat (article L.6353-5 du Code du travail).
+            compter de la signature du contrat (article L.6353-5 du Code du travail).{' '}
+            {SITE_PAYMENT_COPY.retractationAcompte}
           </p>
           <h3 className="mt-6 font-semibold text-[var(--accent)]">
             3.3 Validation de l&apos;inscription
           </h3>
           <ul className="mt-2 list-disc space-y-1 pl-6">
-            <li>Particuliers : contrat signé + acompte 30%</li>
-            <li>Entreprises : convention signée + bon de commande</li>
-            <li>OPCO : accord de prise en charge</li>
+            <li>Particuliers : contrat signé ; acompte 30 % selon article 3.2</li>
+            <li>Entreprises : convention signée + acompte 30 %</li>
+            <li>Financement OPCO : accord de prise en charge + acompte selon convention</li>
           </ul>
           <h3 className="mt-6 font-semibold text-[var(--accent)]">
             3.4 Documents contractuels
@@ -185,10 +186,14 @@ export default function CGVPage() {
             4.2 Modalités de paiement
           </h3>
           <p className="mt-2">
-            Particuliers : acompte 30% à la signature, solde avant le début.
-            Entreprises : 30 jours fin de mois. OPCO : facturation directe ; le
-            Client reste solidairement responsable en cas de refus ou prise en
-            charge partielle.
+            {SITE_PAYMENT_COPY.acompteSolde} {SITE_PAYMENT_COPY.subrogationOpco} Le Client reste
+            solidairement responsable du solde en cas de refus ou de prise en charge partielle par
+            l&apos;OPCO.
+          </p>
+          <p className="mt-2">
+            Personnes physiques finançant elles-mêmes la formation : les modalités ci-dessus
+            s&apos;appliquent, sous réserve de l&apos;article 3.2 sur le délai de rétractation et
+            l&apos;exigibilité de l&apos;acompte.
           </p>
           <h3 className="mt-6 font-semibold text-[var(--accent)]">
             4.3 Moyens de paiement
@@ -201,9 +206,8 @@ export default function CGVPage() {
             4.4 Retard de paiement
           </h3>
           <p className="mt-2">
-            Pénalités de retard à 3 fois le taux d&apos;intérêt légal ;
-            indemnité forfaitaire 40€ (D.441-5 Code de commerce) ; possibilité
-            de suspension de l&apos;accès à la formation.
+            {SITE_PAYMENT_COPY.retardPaiement} Possibilité de suspension de l&apos;accès à la
+            formation en cas de retard.
           </p>
         </section>
 
@@ -212,10 +216,12 @@ export default function CGVPage() {
             ARTICLE 5 — FINANCEMENT DE LA FORMATION
           </h2>
           <p className="mt-4">
-            Demande OPCO au moins 4 semaines avant. L&apos;Organisme transmet les
-            documents nécessaires. En cas de refus partiel, le Client reste redevable.
-            Autres dispositifs : plan de développement des compétences (OPCO),
-            financement personnel. Accompagnement possible dans les démarches.
+            Une demande de prise en charge auprès de l&apos;OPCO est recommandée au moins 4 semaines
+            avant la session. L&apos;Organisme transmet les documents nécessaires. Les modalités de
+            paiement de l&apos;article 4 s&apos;appliquent. {SITE_PAYMENT_COPY.subrogationOpco} En cas de
+            refus ou de prise en charge partielle, le Client reste redevable du solde.
+            Autres dispositifs : plan de développement des compétences, financement par
+            l&apos;entreprise. Accompagnement possible dans les démarches.
           </p>
         </section>
 
@@ -263,18 +269,14 @@ export default function CGVPage() {
             9.1 Par l&apos;Organisme
           </h3>
           <p className="mt-2">
-            Annulation possible en cas de force majeure, effectifs insuffisants
-            (min. 3), indisponibilité formateur. Préavis 7 jours, remboursement
-            intégral ou report.
+            Annulation possible en cas de force majeure, effectifs insuffisants (min. 3),
+            indisponibilité formateur. Préavis de 7 jours lorsque la situation le permet.{' '}
+            {SITE_PAYMENT_COPY.annulationOfc}
           </p>
           <h3 className="mt-6 font-semibold text-[var(--accent)]">
-            9.2 Par le Client — Intra-entreprise
+            9.2 Annulation et report par le Client
           </h3>
-          <ul className="mt-2 list-disc space-y-1 pl-6">
-            <li>Plus de 21 jours : annulation sans frais</li>
-            <li>21 à 14 jours : facturation 50%</li>
-            <li>Moins de 14 jours : facturation intégrale</li>
-          </ul>
+          <p className="mt-2">{SITE_PAYMENT_COPY.annulationEntreprise}</p>
           <h3 className="mt-6 font-semibold text-[var(--accent)]">
             9.4 Remplacement
           </h3>
@@ -399,7 +401,7 @@ export default function CGVPage() {
       {/* Pied de page */}
       <div className="mt-16 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
         <p className="font-semibold text-slate-900">
-          Version en vigueur au 20/08/2026 — OFC Création d&apos;Entreprise
+          Version en vigueur au 04/12/2026 — OFC Création d&apos;Entreprise
         </p>
         <div className="mt-6 space-y-1 text-sm text-slate-600">
           <p className="font-bold text-[var(--accent)]">

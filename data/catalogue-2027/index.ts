@@ -1,6 +1,7 @@
 import {
   SITE_FORMATION_MODALITE_DETAIL,
   SITE_INTER_LIEU,
+  SITE_PAYMENT_COPY,
 } from '@/lib/site-config';
 
 export * from './types';
@@ -38,9 +39,9 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   positionnement: 'Positionnement et évaluation des acquis',
   attestations: 'Attestation de fin de formation et certificat de réalisation',
   financement:
-    'Une prise en charge OPCO peut être étudiée selon votre situation et les critères du financeur.',
-  subrogation:
-    'Absence de subrogation : l’entreprise règle l’organisme puis demande le remboursement selon l’accord de son financeur. Le remboursement n’est pas garanti.',
+    'Prise en charge OPCO/Constructys selon éligibilité — une prise en charge peut être étudiée selon votre situation et les critères du financeur.',
+  modalitesPaiement: SITE_PAYMENT_COPY.acompteSolde,
+  subrogation: SITE_PAYMENT_COPY.subrogationOpco,
   intraTarif: 'Intra-entreprise et plan de formation : sur devis',
   pasCpf: 'Ces formations ne sont pas éligibles au CPF.',
 } as const;

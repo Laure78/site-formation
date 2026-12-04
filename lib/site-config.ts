@@ -256,16 +256,31 @@ export const SITE_FINANCEMENT = {
   constructysDepotJoursCalendairesAvant: 15,
 } as const;
 
+/** Modalités de paiement formations — source unique (CGV, llms, infos pratiques). */
+export const SITE_PAYMENT_COPY = {
+  acompteSolde:
+    "Acompte de 30 % du montant total à la signature de la convention de formation ; la date de session est confirmée à réception de l'acompte. Solde à réception de la facture, après la formation, par virement.",
+  subrogationOpco:
+    "Pas de subrogation de paiement par l'OPCO, sauf accord écrit d'OFC Création d'Entreprise : l'entreprise règle OFC puis se fait rembourser par son OPCO, selon éligibilité.",
+  retardPaiement:
+    "Tout retard de paiement entraîne des pénalités au taux légal en vigueur ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (art. L.441-10 du Code de commerce).",
+  retractationAcompte:
+    "L'acompte de 30 % n'est exigible qu'à l'issue du délai de rétractation prévu à l'article 3.2, sauf exercice de la rétractation dans ce délai.",
+  annulationEntreprise:
+    "À l'initiative de l'entreprise : en cas d'annulation ou de report à moins de quinze (15) jours de la date de session, l'acompte reste acquis à OFC Création d'Entreprise à titre de dédommagement. Cette somme ne constitue pas le prix d'une action de formation et ne peut faire l'objet d'une prise en charge par l'OPCO.",
+  annulationOfc:
+    "À l'initiative d'OFC Création d'Entreprise : l'acompte est intégralement remboursé ou reporté sur une nouvelle date, au choix de l'entreprise.",
+} as const;
+
 /** Formulations financement — source éditoriale unique (pages, FAQ, llms). */
 export const SITE_FUNDING_COPY = {
   opcoConstructysSelonEligibilite:
-    'Prise en charge OPCO Constructys selon éligibilité, plafonds et accord de financement.',
+    'Prise en charge OPCO/Constructys selon éligibilité, plafonds et accord de financement.',
   opcoAtlasEtEpSelonEligibilite:
     'Prise en charge OPCO Atlas ou OPCO EP selon votre convention collective et les critères du financeur.',
   cpfIneligible: 'Non éligible au CPF',
   pasFormationIndividuelle: 'Pas de formation individuelle : sessions en entreprise (intra ou inter).',
-  pasSubrogation:
-    "Pas de subrogation : l'entreprise règle la formation puis se fait rembourser selon les barèmes en vigueur.",
+  pasSubrogation: SITE_PAYMENT_COPY.subrogationOpco,
   etudeFinancement:
     'Une prise en charge OPCO peut être étudiée selon votre situation et les critères du financeur.',
 } as const;

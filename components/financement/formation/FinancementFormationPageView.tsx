@@ -35,6 +35,7 @@ import { FC_CARD, FC_CTA_SECONDARY, FC_SUBTITLE } from '@/lib/financement-constr
 import {
   SITE,
   SITE_FINANCEMENT,
+  SITE_PAYMENT_COPY,
   SITE_TARIFS,
   SITE_TVA_FORMATION,
   formatSiteGuideDateFr,
@@ -350,10 +351,8 @@ export function FinancementFormationPageView() {
               <li>
                 Organisme certifié Qualiopi (n° {SITE.qualiopi.numero}) ; {financementFormationNdaMention()}.
               </li>
-              <li>
-                Pas de subrogation : règlement par l’entreprise, puis remboursement éventuel par son
-                OPCO selon l’accord de financement et l’éligibilité.
-              </li>
+              <li>{SITE_PAYMENT_COPY.acompteSolde}</li>
+              <li>{SITE_PAYMENT_COPY.subrogationOpco}</li>
               <li>Non éligibles au CPF. Formations pour les salariés d’une entreprise.</li>
               <li>
                 Présentiel exclusivement en Île-de-France : sessions inter-entreprises à Paris 12e

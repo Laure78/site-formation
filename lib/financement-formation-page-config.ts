@@ -126,7 +126,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Pratiquez-vous la subrogation ?',
-    a: 'Non. L’entreprise règle la facture puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur.',
+    a: 'Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte à la signature de la convention, solde après la formation) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur. Voir aussi les <a href="/cgv">CGV</a>.',
   },
   {
     q: 'Vos formations sont-elles éligibles au CPF ?',

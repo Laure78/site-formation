@@ -13,6 +13,7 @@ import {
   QUALIOPI_MODALITES_ACCES_EXACT,
   QUALIOPI_NDA_MENTION_REGLEMENTAIRE,
 } from '@/config/qualiopi';
+import { formatOrganismeQualiopiCourt } from '@/lib/marque-identite';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 import { SCHEMA_CONTACT, SCHEMA_GEO } from '@/lib/schema-constants';
 import { SITE, siteQualiopiHasCredentialSchema } from '@/lib/site-config';
@@ -49,6 +50,9 @@ import { withQuestionnairePositionnementMention } from '@/lib/questionnaire-posi
 export { OFC_IDENTITE } from '@/lib/ofc-identite';
 
 export { QUALIOPI_CERTIFICAT_REALISATION } from '@/config/qualiopi';
+
+/** Mention courte organisme + Qualiopi — FAQ métropoles, blocs financement GEO. */
+export const QUALIOPI_MENTION = formatOrganismeQualiopiCourt();
 
 export const QUALIOPI_PROGRAMME_LAST_UPDATED = QUALIOPI_FICHE_META.updatedAt;
 export const QUALIOPI_FICHE_VERSION = QUALIOPI_FICHE_META.version;

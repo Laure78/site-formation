@@ -37,6 +37,7 @@ export function FormationsInfosPratiques2027() {
             <li>{CATALOGUE_2027_INFOS_PRATIQUES.attestations}</li>
             <li>{CATALOGUE_2027_INFOS_PRATIQUES.intraTarif}</li>
             <li>{CATALOGUE_2027_INFOS_PRATIQUES.pasCpf}</li>
+            <li>{CATALOGUE_2027_INFOS_PRATIQUES.modalitesPaiement}</li>
           </ul>
           <p className="mt-4 text-sm text-ofc-ink-muted">{CATALOGUE_2027_INFOS_PRATIQUES.financement}</p>
           <p className="mt-2 text-sm text-ofc-ink-muted">{CATALOGUE_2027_INFOS_PRATIQUES.subrogation}</p>
