@@ -711,7 +711,7 @@ export const PHOTOS = {
   },
   formationsCatalogueCarteClaudeAssistants2026: {
     src: '/images/formations/carte-claude-assistants-ia-btp.webp',
-    alt: 'Ordinateur portable affichant Claude AI — formation IA pour le BTP',
+    alt: 'Portable affichant Claude sur un bureau avec casque BTP — formation Maîtriser Claude AI',
     width: 768,
     height: 512,
   },
@@ -723,9 +723,21 @@ export const PHOTOS = {
   },
   formationsCatalogueCarteApplicationsMetier2026: {
     src: '/images/formations/carte-applications-metier-btp-ia.webp',
-    alt: 'Tableau de bord applicatif sur ordinateur — formation applications métier BTP avec l’IA',
-    width: 1024,
-    height: 576,
+    alt: 'Ordinateur avec code et casque sur chantier — créer des applications métier BTP avec l’IA',
+    width: 768,
+    height: 512,
+  },
+  formationsCatalogueCarteAgentsIaAutonomes2026: {
+    src: '/images/formations/carte-agents-ia-autonomes-btp.webp',
+    alt: 'Écran d’agent IA et workflow sur portable — formation agents IA autonomes pour le BTP',
+    width: 768,
+    height: 512,
+  },
+  formationsCatalogueCarteAutomatisationIa2026: {
+    src: '/images/formations/carte-automatisation-ia-btp.webp',
+    alt: 'Configuration d’un assistant IA au bureau avec plans — automatiser ses tâches IA BTP',
+    width: 768,
+    height: 512,
   },
   formationsCatalogueMethodePedagogique2026: {
     src: '/images/formations/methode-pedagogique-presentiel-groupe.webp',

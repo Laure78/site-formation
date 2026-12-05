@@ -101,8 +101,8 @@ const PHOTO_BY_CODE: Record<string, (typeof PHOTOS)[keyof typeof PHOTOS]> = {
   'NIV-08': PHOTOS.formationNiv08ApplicationAvancee2026,
   'NIV-09': PHOTOS.formationNiv09AssistantsIaPersonnalisesBtp2026,
   'NIV-10': PHOTOS.formationNiv10DevWebIaHero2026,
-  'NIV-13': PHOTOS.formationNiv13AgentsIaAutonomesBtp2026,
-  'NIV-14': PHOTOS.formationNiv13AgentsIaAutonomesBtp2026,
+  'NIV-13': PHOTOS.formationsCatalogueCarteAgentsIaAutonomes2026,
+  'NIV-14': PHOTOS.formationsCatalogueCarteAutomatisationIa2026,
 };
 
 const PROFILE_TAGS_BY_CODE: Record<

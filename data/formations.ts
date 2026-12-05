@@ -148,7 +148,7 @@ export const FORMATIONS: readonly Formation[] = [
       '/formations/agents-ia-autonomes-btp/programme-formation-agents-ia-btp-niveau-3.pdf',
     programmeVersion: 'Référence NIV-13',
     programmeUpdatedAt: '14/11/2026',
-    image: '/images/formation-assistants-ia-personnalises-btp.webp',
+    image: '/images/formations/carte-agents-ia-autonomes-btp.webp',
   },
   {
     code: 'NIV-02',
@@ -261,7 +261,7 @@ export const FORMATIONS: readonly Formation[] = [
       '/formations/maitriser-claude-ai-btp/programme_OFC_NIV-04_Maitriser_Claude_BTP_20261017.pdf',
     programmeVersion: 'Référence NIV-04',
     programmeUpdatedAt: '17/10/2026',
-    image: '/images/formation-claude-ai-btp-catalogue.webp',
+    image: '/images/formations/carte-claude-assistants-ia-btp.webp',
   },
   {
     code: 'NIV-05',
@@ -568,7 +568,7 @@ export const FORMATIONS: readonly Formation[] = [
       '/formations/developpement-web-ia-sans-coder/programme_OFC_Niveau3_Outils_Chantier_IA_14h_20261008.pdf',
     programmeVersion: 'Référence NIV-10',
     programmeUpdatedAt: '08/10/2026',
-    image: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
+    image: '/images/formations/carte-applications-metier-btp-ia.webp',
   },
   {
     code: 'NIV-14',
@@ -608,7 +608,7 @@ export const FORMATIONS: readonly Formation[] = [
       '/formations/automatiser-ses-taches-ia-btp/programme-automatiser-ses-taches-ia-btp.pdf',
     programmeVersion: 'Référence NIV-14',
     programmeUpdatedAt: '14/11/2026',
-    image: '/images/formation-assistants-ia-personnalises-btp.webp',
+    image: '/images/formations/carte-automatisation-ia-btp.webp',
   },
 ] as const;
 
