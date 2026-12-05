@@ -709,9 +709,13 @@ export const PHOTOS = {
     width: 768,
     height: 512,
   },
+  /** Visuel unique NIV-04 — catalogue, fiche, OG, maquette hero. */
   formationsCatalogueCarteClaudeAssistants2026: {
     src: '/images/formations/carte-claude-assistants-ia-btp.webp',
-    alt: 'Portable affichant Claude sur un bureau avec casque BTP — formation Maîtriser Claude AI',
+    alt: 'Casque et portable — usages IA BTP devis, appels d’offres et conduite de travaux, formation Claude',
+    description:
+      `Formation Maîtriser Claude pour le BTP : Projects, Skills, Cowork et connecteurs sur devis, DCE et chantier. Session ${getFormationByCode('NIV-04')!.duree}, présentiel Île-de-France, OFC Qualiopi.`,
+    title: 'Maîtriser Claude AI pour le BTP',
     width: 768,
     height: 512,
   },
@@ -1057,14 +1061,15 @@ export const PHOTOS = {
     width: 1024,
     height: 768,
   },
+  /** @deprecated Préférer formationsCatalogueCarteClaudeAssistants2026 (même fichier). */
   formationNiv04MaitriserClaudeAiBtp2026: {
-    src: '/images/formation-maitriser-claude-ai-btp.webp',
-    alt: 'Formation Claude AI BTP : Projects, skills et assistants sur documents chantier',
+    src: '/images/formations/carte-claude-assistants-ia-btp.webp',
+    alt: 'Casque et portable — usages IA BTP devis, appels d’offres et conduite de travaux, formation Claude',
     description:
-      `Affiche Maîtriser Claude pour le BTP : Projects, compétences, assistants IA et résultats — plans, CCTP, devis et suivi de chantier. Session ${getFormationByCode('NIV-04')!.duree}, OFC Qualiopi.`,
-    title: 'Maîtriser Claude pour le BTP — Projects, skills et assistants',
-    width: 1024,
-    height: 768,
+      `Formation Maîtriser Claude pour le BTP : Projects, Skills, Cowork et connecteurs sur devis, DCE et chantier. Session ${getFormationByCode('NIV-04')!.duree}, présentiel Île-de-France, OFC Qualiopi.`,
+    title: 'Maîtriser Claude AI pour le BTP',
+    width: 768,
+    height: 512,
   },
   formationNiv05IaMaitriseOeuvre2026: {
     src: '/images/formation-maitrise-oeuvre-cr-reception.webp',

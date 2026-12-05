@@ -1,9 +1,13 @@
 /** Visuels refonte maquette — fiche NIV-04 Maîtriser Claude AI pour le BTP. */
+import { PHOTOS } from '@/lib/photos';
+
+const NIV04_VISUEL = PHOTOS.formationsCatalogueCarteClaudeAssistants2026;
+
 export const NIV04_MAQUETTE_HERO = {
-  src: '/images/formations/maitriser-claude-ai-btp-hero.png',
-  alt: 'Conducteur de travaux au bureau de chantier avec ordinateur, plans et casque — formation Claude AI BTP',
-  width: 556,
-  height: 306,
+  src: NIV04_VISUEL.src,
+  alt: NIV04_VISUEL.alt,
+  width: NIV04_VISUEL.width,
+  height: NIV04_VISUEL.height,
 } as const;
 
 export const NIV04_MAQUETTE_PEDAGOGIE_BG = '/images/accueil/03-parcours-metiers-chantier.webp';

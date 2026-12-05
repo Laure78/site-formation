@@ -1395,7 +1395,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/images/formation-niv-04-maitriser-claude-ai-btp-2026.png',
-        destination: '/images/formation-claude-ai-btp-catalogue.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
         permanent: true,
       },
       {
@@ -1516,7 +1516,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/images/formation-claude-ai-btp-maitrise-catalogue.png',
-        destination: '/images/formation-claude-ai-btp-catalogue.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
         permanent: true,
       },
       {
@@ -1667,7 +1667,32 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/images/formation-claude-ai-btp-maitrise-catalogue.webp',
-        destination: '/images/formation-claude-ai-btp-catalogue.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/formation-claude-ai-btp-catalogue.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/formation-claude-ai-btp-catalogue.png',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/formation-maitriser-claude-ai-btp.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/formations/maitriser-claude-ai-btp-hero.png',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/parcours/referent-ia-btp/03-maitriser-claude-ia-btp.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
         permanent: true,
       },
       {
@@ -1939,7 +1964,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/images/formation-claude-ai-btp-catalogue.png',
-        destination: '/images/formation-claude-ai-btp-catalogue.webp',
+        destination: '/images/formations/carte-claude-assistants-ia-btp.webp',
         permanent: true,
       },
       {

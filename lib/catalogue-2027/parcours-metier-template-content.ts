@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { ParcoursId } from '@/data/catalogue-2027';
+import { PHOTOS } from '@/lib/photos';
 
 export type ParcoursMetierBenefitCard = {
   icon: LucideIcon;
@@ -312,8 +313,8 @@ export const PARCOURS_METIER_TEMPLATE_BY_ID: Record<ParcoursId, ParcoursMetierTe
         alt: 'Illustration thématique pour le module NUM-02 — usage pédagogique',
       },
       'NUM-03': {
-        src: `${REFERENT_IMG_BASE}/03-maitriser-claude-ia-btp.webp`,
-        alt: 'Illustration thématique pour le module NUM-03 — usage pédagogique',
+        src: PHOTOS.formationsCatalogueCarteClaudeAssistants2026.src,
+        alt: PHOTOS.formationsCatalogueCarteClaudeAssistants2026.alt,
       },
       'NUM-04': {
         src: `${REFERENT_IMG_BASE}/04-creer-applications-metier-btp.webp`,
