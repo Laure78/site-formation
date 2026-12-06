@@ -1,111 +1,102 @@
 import Link from 'next/link';
-import { GoogleReviewsGrid } from '@/components/avis-clients/GoogleReviewsGrid';
-import { AvisGoogleSection } from '@/components/avis-clients/AvisGoogleSection';
+import { JsonLd } from '@/components/JsonLd';
+import { AvisClientsHero } from '@/components/avis-clients/AvisClientsHero';
+import { AvisClientsTransparencyNotice } from '@/components/avis-clients/AvisClientsTransparencyNotice';
+import { AvisClientsTestimonialsSection } from '@/components/avis-clients/AvisClientsTestimonialsSection';
+import { AvisClientsRetoursSection } from '@/components/avis-clients/AvisClientsRetoursSection';
+import { AvisClientsIndicateursSection } from '@/components/avis-clients/AvisClientsIndicateursSection';
 import { AvisClientsLeaveReviewCta } from '@/components/avis-clients/AvisClientsLeaveReviewCta';
-import { AvisClientsReassurance } from '@/components/avis-clients/AvisClientsReassurance';
 import { AvisClientsFinalCta } from '@/components/avis-clients/AvisClientsFinalCta';
-import { Reveal } from '@/components/motion/Reveal';
+import { FormationsFaqSection } from '@/components/formations/FormationsFaqSection';
 import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
-import { FormationsFaqSection } from '@/components/formations/FormationsFaqSection';
-import { FAQ_AVIS_CLIENTS_PAGE } from '@/lib/avis-clients-page-faq';
-import { getAvisClientsPageData } from '@/lib/google-reviews-page';
-import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 import {
-  OFC_TYPE_HERO,
-  OFC_TYPE_LABEL,
-  OFC_TYPE_LEAD,
-} from '@/lib/ofc-interaction-classes';
-import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+  AVIS_CLIENTS_META_DESCRIPTION,
+  AVIS_CLIENTS_META_TITLE,
+  AVIS_CLIENTS_PATH,
+} from '@/lib/avis-clients-page-config';
+import { FAQ_AVIS_CLIENTS_PAGE } from '@/lib/avis-clients-page-faq';
+import {
+  getAvisClientsPageData,
+  mergeAvisClientsDisplayReviews,
+} from '@/lib/google-reviews-page';
+import { resolveAvisClientsGoogleAggregate } from '@/lib/avis-clients-google-public';
+import { getAvisClientsPageJsonLd } from '@/lib/schema-avis-clients-page';
+import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 
 export const revalidate = 21600;
 
-const PAGE_TITLE = 'Avis clients formations IA BTP | Laure Olivié';
-const PAGE_DESCRIPTION =
-  'Avis Google sur les formations IA BTP de Laure Olivié (OFC) : retours de PME du bâtiment et des TP. Note 4,45/5, Qualiopi, présentiel Île-de-France.';
-
 export const metadata = createPageMetadata({
   title: 'Avis clients formations IA BTP',
-  titleAbsolute: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
+  titleAbsolute: AVIS_CLIENTS_META_TITLE,
+  description: AVIS_CLIENTS_META_DESCRIPTION,
   descriptionFinal: true,
-  path: LINKS.avisClients,
+  path: AVIS_CLIENTS_PATH,
+  keywords: [
+    'avis Laure Olivié',
+    'avis formation IA BTP',
+    'avis formation ChatGPT BTP',
+    'témoignages formation IA bâtiment',
+    'avis OFC Création d\'Entreprise',
+    'retour d\'expérience formation IA BTP',
+  ],
 });
 
 export default async function AvisClientsPage() {
   const { google, additionalReviews } = await getAvisClientsPageData();
-  const mapsUrl = google?.aggregate.googleUrl ?? SCHEMA_GOOGLE_REVIEWS_VIEW_URL;
-  const showComplementary =
-    (google?.reviews.length ?? 0) > 0 && additionalReviews.length > 0;
+  const { aggregate, source: aggregateSource } = resolveAvisClientsGoogleAggregate(google);
+  const mapsUrl = aggregate.googleUrl ?? SCHEMA_GOOGLE_REVIEWS_VIEW_URL;
+  const displayReviews = mergeAvisClientsDisplayReviews(google, additionalReviews);
 
   return (
-    <div>
-      <section className={OFC_SEC.heroWhite}>
-        <div className={OFC_SECTION_INNER}>
-          <Reveal>
-            <p className={OFC_TYPE_LABEL}>PREUVE SOCIALE GOOGLE</p>
-            <h1 className={`${OFC_TYPE_HERO} mt-3`}>Avis clients sur nos formations IA</h1>
-            <p className={`${OFC_TYPE_LEAD} mt-6 max-w-3xl text-slate-600`}>
-              Retours authentiques de professionnels du BTP et de dirigeants formés à l&apos;IA en
-              présentiel en Île-de-France —{' '}
+    <>
+      <JsonLd data={getAvisClientsPageJsonLd()} id="schema-avis-clients" />
+      <div>
+        <AvisClientsHero
+          aggregate={aggregate}
+          aggregateSource={aggregateSource}
+          googleUrl={mapsUrl}
+        />
+
+        <AvisClientsTransparencyNotice selectionCount={displayReviews.length} googleUrl={mapsUrl} />
+
+        <AvisClientsTestimonialsSection reviews={displayReviews} googleUrl={mapsUrl} />
+
+        <AvisClientsRetoursSection />
+
+        <AvisClientsIndicateursSection />
+
+        <AvisClientsLeaveReviewCta />
+
+        <section className="border-t border-slate-100 bg-white py-12 md:py-16">
+          <div className="mx-auto max-w-4xl px-4">
+            <FormationsFaqSection
+              items={FAQ_AVIS_CLIENTS_PAGE}
+              title="Questions sur les avis et la satisfaction"
+              subtitle="Google, sélection publiée ici et indicateurs Qualiopi."
+            />
+            <p className="mt-8 text-center text-sm text-slate-600">
               <Link href={LINKS.formationIaBtp} className="font-medium text-[var(--accent)] hover:underline">
-                formation IA BTP
+                Formations IA BTP
               </Link>
-              ,{' '}
-              <Link
-                href={LINKS.formationIaConducteurDeTravaux}
-                className="font-medium text-[var(--accent)] hover:underline"
-              >
-                parcours conducteur de travaux
-              </Link>{' '}
-              et{' '}
-              <Link
-                href={LINKS.formationIaDirigeantPmeBtp}
-                className="font-medium text-[var(--accent)] hover:underline"
-              >
-                dirigeants de PME
+              {' · '}
+              <Link href={LINKS.parcoursMetiers} className="font-medium text-[var(--accent)] hover:underline">
+                Parcours métiers
               </Link>
-              .
+              {' · '}
+              <Link href={LINKS.formateurs} className="font-medium text-[var(--accent)] hover:underline">
+                Formateurs
+              </Link>
+              {' · '}
+              <Link href={LINKS.qualiopi} className="font-medium text-[var(--accent)] hover:underline">
+                Qualiopi
+              </Link>
             </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className={OFC_SEC.white}>
-        <div className={OFC_SECTION_INNER}>
-          <AvisGoogleSection google={google} fallbackReviews={additionalReviews} />
-        </div>
-      </section>
-
-      <AvisClientsLeaveReviewCta />
-
-      {showComplementary ? (
-        <section className={OFC_SEC.muted}>
-          <div className={OFC_SECTION_INNER}>
-            <Reveal>
-              <h2 className="font-display text-2xl font-bold text-slate-900 md:text-2xl">
-                Autres témoignages complémentaires
-              </h2>
-            </Reveal>
-            <div className="mt-10">
-              <GoogleReviewsGrid reviews={additionalReviews} />
-            </div>
           </div>
         </section>
-      ) : null}
 
-      <section className={OFC_SEC.white}>
-        <div className={OFC_SECTION_INNER}>
-          <FormationsFaqSection
-            items={FAQ_AVIS_CLIENTS_PAGE}
-            title="Où lire les avis sur les formations ?"
-            subtitle="Google Maps, indicateurs Qualiopi et témoignages complémentaires."
-          />
-        </div>
-      </section>
-
-      <AvisClientsReassurance />
-      <AvisClientsFinalCta googleUrl={mapsUrl} />
-    </div>
+        <AvisClientsFinalCta />
+      </div>
+    </>
   );
 }

@@ -14,9 +14,14 @@ type GoogleReviewsGridProps = {
   reviews: GoogleReviewEntry[];
   /** Ne pas afficher le fallback « avis indisponibles » (section Google dédiée). */
   hideEmptyFallback?: boolean;
+  googleUrl?: string;
 };
 
-export function GoogleReviewsGrid({ reviews, hideEmptyFallback = false }: GoogleReviewsGridProps) {
+export function GoogleReviewsGrid({
+  reviews,
+  hideEmptyFallback = false,
+  googleUrl = SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
+}: GoogleReviewsGridProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const shown = reviews.slice(0, visibleCount);
@@ -29,21 +34,23 @@ export function GoogleReviewsGrid({ reviews, hideEmptyFallback = false }: Google
   if (reviews.length === 0) {
     if (hideEmptyFallback) return null;
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm md:p-12">
-        <p className="text-slate-700">
-          Les avis Google seront affichés ici dès qu&apos;ils seront disponibles dans notre système.
-        </p>
-        <p className="mt-3 text-sm text-slate-600">
-          Consultez la fiche Google de Laure Olivié pour lire les retours des entreprises et professionnels
-          du BTP formés à l&apos;intelligence artificielle.
+      <div
+        className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-10"
+        role="status"
+      >
+        <p className="max-w-2xl text-slate-700">
+          Les extraits détaillés de témoignages Google ne sont pas encore publiés sur cette page
+          (accès API Places en cours de rétablissement ou validation des droits de republication).
+          En attendant, tous les avis publics restent consultables sur la fiche Google Business
+          Profile.
         </p>
         <a
-          href={SCHEMA_GOOGLE_REVIEWS_VIEW_URL}
+          href={googleUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={`${OFC_CTA_SECONDARY} mt-6 inline-flex items-center gap-2`}
         >
-          Voir tous les avis Google
+          Consulter tous les avis sur Google
           <ExternalLink size={16} strokeWidth={1.5} aria-hidden="true" />
         </a>
       </div>

@@ -1,5 +1,5 @@
 import type { GoogleReviewEntry } from '@/data/googleReviews';
-import { GoogleReviewsCarousel } from '@/components/avis-clients/GoogleReviewsCarousel';
+import { GoogleReviewsGrid } from '@/components/avis-clients/GoogleReviewsGrid';
 import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { ExternalLink } from 'lucide-react';
@@ -43,15 +43,13 @@ function GoogleReviewsEmptyFallback({ googleUrl }: { googleUrl: string }) {
   );
 }
 
-/**
- * Avis Google — carrousel issu de l’API Places (pas de carte Maps intégrée).
- */
+/** Avis Google — grille responsive (pas de carrousel automatique). */
 export function GoogleReviewsEmbed({
   reviews = [],
   googleUrl = SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
 }: GoogleReviewsEmbedProps) {
   if (reviews.length > 0) {
-    return <GoogleReviewsCarousel reviews={reviews} />;
+    return <GoogleReviewsGrid reviews={reviews} googleUrl={googleUrl} hideEmptyFallback />;
   }
 
   return <GoogleReviewsEmptyFallback googleUrl={googleUrl} />;

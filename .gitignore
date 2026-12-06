@@ -1,6 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # scratch / artefacts locaux
+/.private/
 /.tmp
 /tmp/
 .playwright-check-footer-before/

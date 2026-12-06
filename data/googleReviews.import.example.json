@@ -1,0 +1,30 @@
+{
+  "consultedAtIso": "2026-12-05",
+  "sourceUrl": "https://share.google/7vR5Hk3Ou3TvTpGIZ",
+  "reviews": [
+    {
+      "author": "Prénom N.",
+      "rating": 5,
+      "date": "15 mars 2026",
+      "relativeTime": "il y a 2 mois",
+      "text": "Citation exacte de l'avis tel qu'affiché sur Google.",
+      "optionalRole": "Conducteur de travaux",
+      "optionalCompany": "Entreprise (si affiché publiquement)",
+      "theme": "conduite-travaux",
+      "publicationStatus": "authorized",
+      "sourceReviewUrl": "https://share.google/7vR5Hk3Ou3TvTpGIZ",
+      "collectedAtIso": "2026-12-05"
+    },
+    {
+      "author": "Autre A.",
+      "rating": 4,
+      "date": "3 janvier 2026",
+      "text": "",
+      "screenshotSrc": "/images/avis-clients/exemple-avis.webp",
+      "screenshotAlt": "Avis Google formation IA BTP — extrait anonymisé",
+      "theme": "formation-ia-btp",
+      "publicationStatus": "pending_rights",
+      "collectedAtIso": "2026-12-05"
+    }
+  ]
+}

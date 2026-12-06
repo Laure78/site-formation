@@ -3,7 +3,7 @@
  * Ne jamais inventer de note agrégée ni d’avis fictifs.
  */
 import {
-  getFilledGoogleReviews,
+  getAuthorizedGoogleReviews,
   type GoogleReviewEntry,
 } from '@/data/googleReviews';
 import {
@@ -82,8 +82,19 @@ function excludeDuplicatesFromLocal(
 /**
  * Charge les avis pour la page dédiée (SSR + cache 6 h côté service).
  */
+/** Avis affichables sur `/avis-clients` (API + catalogue local autorisé, dédupliqués). */
+export function mergeAvisClientsDisplayReviews(
+  google: AvisClientsGoogleBlock | null,
+  localAuthorized: GoogleReviewEntry[],
+): GoogleReviewEntry[] {
+  const apiReviews = google?.reviews ?? [];
+  const googleKeys = new Set(apiReviews.map(reviewDedupeKey));
+  const localUnique = excludeDuplicatesFromLocal(localAuthorized, googleKeys);
+  return [...apiReviews, ...localUnique].slice(0, 12);
+}
+
 export async function getAvisClientsPageData(): Promise<AvisClientsPageData> {
-  const localReviews = getFilledGoogleReviews();
+  const localReviews = getAuthorizedGoogleReviews();
   const payload = await getGoogleReviewsPayload();
 
   if (!payload || payload.rating <= 0 || payload.userRatingsTotal <= 0) {
