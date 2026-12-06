@@ -5,6 +5,7 @@ import { formateurPublicProfileHref } from '@/lib/formateurs/formateur-profile-h
 import { getFormationsCatalogue } from '@/lib/formations-catalogue-display';
 import { getCatalogueSiteSearchDescription } from '@/lib/formation-catalogue-visibility';
 import { DEV_WEB_IA_FORMATION_TITRE } from '@/lib/formation-developpement-web-ia-content';
+import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { RESSOURCES_THEMATIC_BLOCKS } from '@/lib/ressources-thematic-hub';
@@ -148,11 +149,10 @@ function buildStaticPages(): SiteSearchEntry[] {
       keywords: 'charge affaires btp dce memoire technique dpgf situation dgd appels offres claude',
     },
     {
-      id: 'guide-repondre-ao-btp-ofc-2026',
+      id: GUIDE_REPONDRE_AO_BTP_OFC_2026.id,
       title: 'Répondre AO BTP — méthode en 5 étapes (2026)',
-      description:
-        'PDF gratuit : DCE, Go/No-Go, chiffrage, mémoire technique, 4 prompts IA et 6 contrôles sur les sorties IA.',
-      href: LINKS.guideRepondreAoBtpOfc2026,
+      description: `PDF gratuit : DCE, Go/No-Go, chiffrage, mémoire technique, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.promptCount} prompts IA et ${GUIDE_REPONDRE_AO_BTP_OFC_2026.controlCount} contrôles sur les sorties IA.`,
+      href: GUIDE_REPONDRE_AO_BTP_OFC_2026.path,
       kind: 'guide',
       keywords: 'appel offres btp dce go no-go memoire technique dpgf prompts ia 2026',
     },

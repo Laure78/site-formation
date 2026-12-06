@@ -1,4 +1,5 @@
 import { LINKS } from '@/lib/internal-links';
+import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
 import { RESSOURCES_MINIATURES, type RessourceMiniature } from '@/lib/ressources-miniatures';
 
 /** Fonction métier dans l’organigramme type d’une entreprise BTP. */
@@ -229,22 +230,20 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     thumbnail: RESSOURCES_MINIATURES.guideDirigeant,
   },
   {
-    href: LINKS.guideRepondreAoBtpOfc2026,
-    pdfHref: LINKS.pdfGuideRepondreAoBtpOfc2026,
-    title: 'Répondre à un appel d’offres BTP avec l’IA',
-    promise:
-      'Une méthode en 5 étapes pour analyser le DCE, décider de répondre et préparer une offre complète — avec contrôle humain.',
-    description:
-      'Édition 2026 : DCE, Go/No-Go, chiffrage, mémoire technique, 4 prompts IA et 6 contrôles sur les sorties IA.',
+    href: GUIDE_REPONDRE_AO_BTP_OFC_2026.path,
+    pdfHref: GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.href,
+    title: GUIDE_REPONDRE_AO_BTP_OFC_2026.titleShort,
+    promise: GUIDE_REPONDRE_AO_BTP_OFC_2026.catalogPromise,
+    description: GUIDE_REPONDRE_AO_BTP_OFC_2026.catalogDescription,
     audience: 'Chargés d’affaires · Dirigeants · Conducteurs de travaux',
     fonctionId: 'charge-affaires',
     categories: ['appels-offres'],
     categoryLabel: 'Appels d’offres',
-    highlights: ['Édition 2026', '4 prompts IA', '6 points de contrôle'],
+    highlights: [...GUIDE_REPONDRE_AO_BTP_OFC_2026.catalogHighlights],
     fileKind: 'pdf',
     downloadLabel: 'Télécharger le PDF',
     primaryActionLabel: 'Consulter le guide',
-    thumbnail: RESSOURCES_MINIATURES.guideRepondreAo,
+    thumbnail: GUIDE_REPONDRE_AO_BTP_OFC_2026.cover,
   },
   {
     href: LINKS.guideChargeAffairesOfc,

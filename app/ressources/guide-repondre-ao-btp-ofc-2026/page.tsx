@@ -5,10 +5,8 @@ import { Download, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
-import { SOCIAL_PROOF } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
-import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import {
@@ -18,29 +16,29 @@ import {
   GUIDE_AO_METHODE_DCE_ETAPES,
 } from '@/lib/geo-pages-copy';
 import { formatContentUpdatedLabel } from '@/lib/content-updated-at';
+import {
+  GUIDE_REPONDRE_AO_BTP_OFC_2026,
+  GUIDE_REPONDRE_AO_PAS_A_PAS,
+  guideRepondreAoPdfPublicSummary,
+} from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
 
-const PATH = LINKS.guideRepondreAoBtpOfc2026;
-const FILE_HREF = LINKS.pdfGuideRepondreAoBtpOfc2026;
+const GUIDE = GUIDE_REPONDRE_AO_BTP_OFC_2026;
+const PATH = GUIDE.path;
+const FILE_HREF = GUIDE.pdfPublic.href;
 const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 const FILE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${FILE_HREF}`;
-const THUMB = RESSOURCES_MINIATURES.guideRepondreAo;
+const THUMB = GUIDE.cover;
 
 export const revalidate = 3600;
 
-const META_TITLE = 'IA appels d’offres BTP : méthode en 5 étapes';
-const CONTENT_UPDATED = '2026-10-25' as const;
-
-const META_DESCRIPTION =
-  'Guide AO BTP 2026 : analyser un DCE avec l’IA, méthode 5 étapes, 4 prompts et 6 contrôles. Présentiel IDF, Qualiopi — PDF OFC, visio découverte gratuite.';
-
 export const metadata = buildMetadata({
-  title: META_TITLE,
-  description: META_DESCRIPTION,
+  title: GUIDE.metaTitle,
+  description: GUIDE.metaDescription,
   descriptionFinal: true,
   path: PATH,
   openGraphType: 'article',
-  openGraphTitle: 'Répondre à un AO BTP — méthode en 5 étapes (PDF 2026)',
-  openGraphDescription: META_DESCRIPTION,
+  openGraphTitle: GUIDE.ogTitle,
+  openGraphDescription: GUIDE.metaDescription,
   image: {
     url: THUMB.src,
     width: THUMB.width,
@@ -115,7 +113,11 @@ const EN_BREF = [
 const FAQ = [
   {
     q: 'Que contient le guide « Répondre à un appel d’offres dans le BTP » ?',
-    a: 'Un PDF (~12 pages, éd. 2026) : méthode en 5 étapes (DCE, Go/No-Go, chiffrage, mémoire technique, remise), 4 prompts IA, cadre réglementaire vérifié au 29 juillet 2026, 6 contrôles sur les sorties IA et une check-list dossier.',
+    a: guideRepondreAoPdfPublicSummary(),
+  },
+  {
+    q: 'La version 2 du PDF (16 pages, pas-à-pas) est-elle en ligne ?',
+    a: `Pas encore : le PDF téléchargeable reste l’édition ${GUIDE.pdfPublic.version} (${GUIDE.pdfPublic.pageCount} pages). Les captures ci-dessous illustrent la version ${GUIDE.pdfDraftV2.version} en cours de validation réglementaire avant publication.`,
   },
   {
     q: 'Est-ce le même document que le guide du chargé d’affaires ?',
@@ -140,7 +142,7 @@ const learningResourceJsonLd = {
   '@type': 'LearningResource',
   '@id': `${CANONICAL}#resource`,
   name: 'Répondre à un appel d’offres dans le BTP — méthode en 5 étapes (OFC 2026)',
-  description: META_DESCRIPTION,
+  description: GUIDE.metaDescription,
   url: CANONICAL,
   inLanguage: 'fr-FR',
   learningResourceType: 'Guide',
@@ -165,9 +167,9 @@ const learningResourceJsonLd = {
     '@type': 'MediaObject',
     contentUrl: FILE_URL,
     encodingFormat: 'application/pdf',
-    name: 'guide-repondre-ao-btp-ofc-2026.pdf',
+    name: GUIDE.pdfPublic.fileName,
   },
-  dateModified: CONTENT_UPDATED,
+  dateModified: GUIDE.dateModified,
 };
 
 const faqSchema = getFAQSchema(FAQ);
@@ -182,7 +184,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
         <div className="ofc-section-inner grid gap-10 py-10 md:items-center md:gap-12 md:py-12 lg:grid-cols-2">
           <div className="min-w-0">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/80">
-              Ressource gratuite · PDF · Édition 2026
+              Ressource gratuite · PDF · {GUIDE.editionLabel}
             </p>
             <h1
               id="hero-guide-repondre-ao"
@@ -239,7 +241,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
           ))}
         </ul>
         <DisclaimerGains className="mt-6 max-w-3xl" />
-        <p className="mt-4 text-xs text-slate-500">{formatContentUpdatedLabel(CONTENT_UPDATED)}</p>
+        <p className="mt-4 text-xs text-slate-500">{formatContentUpdatedLabel(GUIDE.dateModified)}</p>
       </section>
 
       <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="methode-dce-ia">
@@ -267,6 +269,73 @@ export default function GuideRepondreAoBtpOfc2026Page() {
           </Link>
           .
         </p>
+      </section>
+
+      <section className="py-10 md:py-12" aria-labelledby="captures-guide-ao">
+        <div className="ofc-section-inner">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#377CF3]">
+            Aperçu · version {GUIDE.pdfDraftV2.version} (PDF en validation)
+          </p>
+          <h2 id="captures-guide-ao" className="mt-2 font-display text-2xl font-bold text-slate-900">
+            Le pas-à-pas en vraies captures d&apos;écran
+          </h2>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+            Laure Olivié, formatrice IA BTP chez OFC Création d&apos;Entreprise, montre comment créer un projet
+            par consultation dans Claude et ChatGPT, déposer les pièces et lancer les prompts. Les réponses
+            ci-dessous sont réelles (6 décembre 2026, DCE fictif) — chaque source est à vérifier dans la pièce.
+          </p>
+          <p className="mt-3 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            Le PDF en ligne reste l&apos;édition {GUIDE.pdfPublic.version} ({GUIDE.pdfPublic.pageCount} pages).
+            La version {GUIDE.pdfDraftV2.version} ({GUIDE.pdfDraftV2.pageCount} pages, pas-à-pas complet) ne sera
+            publiée qu&apos;après validation réglementaire.
+          </p>
+          <div className="mt-8 space-y-12">
+            {GUIDE_REPONDRE_AO_PAS_A_PAS.map((block) => (
+              <div key={block.tool}>
+                <h3 className="font-display text-xl font-bold text-slate-900">Dans {block.tool}</h3>
+                <ol className="mt-6 grid gap-6 lg:grid-cols-2">
+                  {block.steps.map((c) => (
+                    <li key={c.src}>
+                      <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
+                          <span
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#377CF3] text-[11px] text-white"
+                            aria-hidden
+                          >
+                            {c.step}
+                          </span>
+                          {block.tool}
+                        </div>
+                        <Image
+                          src={c.src}
+                          alt={c.alt}
+                          width={c.width}
+                          height={c.height}
+                          className="h-auto w-full"
+                          sizes="(max-width: 1024px) 92vw, 560px"
+                          quality={75}
+                        />
+                        <figcaption className="border-t border-slate-200 px-4 py-3 text-sm text-slate-600">
+                          {c.caption}
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8">
+            <a
+              href={FILE_HREF}
+              download
+              className="inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2d66d6]"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              Télécharger le PDF (édition {GUIDE.pdfPublic.version})
+            </a>
+          </div>
+        </div>
       </section>
 
       <section className="border-y border-slate-200 bg-[#F8FAFC] ofc-band" aria-labelledby="cinq-etapes">

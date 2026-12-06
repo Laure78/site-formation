@@ -1,0 +1,180 @@
+import { LINKS } from '@/lib/internal-links';
+import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
+
+/** Métadonnées du guide AO BTP — source unique (page, catalogue, recherche, JSON-LD). */
+export const GUIDE_REPONDRE_AO_BTP_OFC_2026 = {
+  id: 'guide-repondre-ao-btp-ofc-2026',
+  path: LINKS.guideRepondreAoBtpOfc2026,
+  title: 'Répondre à un appel d’offres dans le BTP',
+  titleShort: 'Répondre à un appel d’offres BTP avec l’IA',
+  h1: 'Répondre à un appel d’offres dans le BTP',
+  editionLabel: 'Édition 2026',
+  /** PDF actuellement servi au téléchargement (édition validée). */
+  pdfPublic: {
+    href: LINKS.pdfGuideRepondreAoBtpOfc2026,
+    fileName: 'guide-repondre-ao-btp-ofc-2026.pdf',
+    version: 1,
+    pageCount: 12,
+    regulatoryVerifiedAt: '2026-07-29' as const,
+  },
+  /**
+   * Version 2 (16 p.) — non publiée tant que l’audit réglementaire n’est pas bouclé
+   * et qu’aucune source éditable du PDF n’a permis les corrections.
+   */
+  pdfDraftV2: {
+    version: 2,
+    pageCount: 16,
+    regulatoryVerifiedAt: '2026-12-05' as const,
+    publicationBlocked: true as const,
+    stagingNote:
+      'Fichier fourni pour audit uniquement — ne pas remplacer le PDF public sans validation juridique.',
+  },
+  promptCount: 4,
+  stepCount: 5,
+  controlCount: 6,
+  cover: RESSOURCES_MINIATURES.guideRepondreAo,
+  datePublished: '2026-07-29' as const,
+  /** Dernière mise à jour du contenu web (pas du PDF bloqué). */
+  dateModified: '2026-12-06' as const,
+  metaTitle: 'IA appels d’offres BTP : méthode en 5 étapes',
+  metaDescription:
+    'Guide AO BTP 2026 : analyser un DCE avec l’IA, méthode 5 étapes, 4 prompts et 6 contrôles. Présentiel IDF, Qualiopi — PDF OFC, visio découverte gratuite.',
+  ogTitle: 'Répondre à un AO BTP — méthode en 5 étapes (PDF 2026)',
+  catalogPromise:
+    'Une méthode en 5 étapes pour analyser le DCE, décider de répondre et préparer une offre complète — avec contrôle humain.',
+  catalogDescription:
+    'Édition 2026 : DCE, Go/No-Go, chiffrage, mémoire technique, 4 prompts IA et 6 contrôles sur les sorties IA.',
+  catalogHighlights: ['Édition 2026', '4 prompts IA', '6 points de contrôle'] as const,
+  hubDescription:
+    'Méthode en 5 étapes pour répondre à un AO BTP : DCE, Go/No-Go, chiffrage, mémoire technique et contrôles sur les sorties IA.',
+} as const;
+
+export type GuideRepondreAoCaptureStep = {
+  readonly step: string;
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+  readonly caption: string;
+};
+
+export type GuideRepondreAoPasAPas = {
+  readonly tool: 'Claude' | 'ChatGPT';
+  readonly steps: readonly GuideRepondreAoCaptureStep[];
+};
+
+/** Pas-à-pas écran par écran (DCE fictif, 6 décembre 2026) — version 2 du guide. */
+export const GUIDE_REPONDRE_AO_PAS_A_PAS: readonly GuideRepondreAoPasAPas[] = [
+  {
+    tool: 'Claude',
+    steps: [
+      {
+        step: '1',
+        src: '/images/ressources/guide-ao/guide-ao-claude-01-nouveau-projet.webp',
+        width: 1020,
+        height: 860,
+        alt: 'Capture Claude : création d’un projet personnel nommé AO — École Jules Ferry — Lot 03',
+        caption: 'Nouveau projet : un projet par consultation, objectif et coordinateur désactivé.',
+      },
+      {
+        step: '2',
+        src: '/images/ressources/guide-ao/guide-ao-claude-02-instructions-projet.webp',
+        width: 1024,
+        height: 776,
+        alt: 'Capture Claude : instructions du projet avec le kit modèle AO et les règles de citation des pièces',
+        caption: 'Instructions : collez le kit modèle (page 15 du guide), crochets remplis.',
+      },
+      {
+        step: '3',
+        src: '/images/ressources/guide-ao/guide-ao-claude-03-pieces-dce.webp',
+        width: 1024,
+        height: 809,
+        alt: 'Capture Claude : contexte du projet avec RC, CCAP, CCTP, DPGF et fiches références',
+        caption: 'Contexte : déposez uniquement les pièces du lot (RC, CCAP, CCTP, DPGF, références).',
+      },
+      {
+        step: '4',
+        src: '/images/ressources/guide-ao/guide-ao-claude-04-reponse-prompt-1-sourcee.webp',
+        width: 1024,
+        height: 536,
+        alt: 'Capture Claude : fiche de synthèse DCE avec pondération des critères et source RC art. 7.2 p. 6',
+        caption: 'Prompt 1 : fiche des 8 informations — chaque donnée sourcée (pièce, article, page).',
+      },
+    ],
+  },
+  {
+    tool: 'ChatGPT',
+    steps: [
+      {
+        step: '1',
+        src: '/images/ressources/guide-ao/guide-ao-chatgpt-01-nouveau-projet.webp',
+        width: 1016,
+        height: 558,
+        alt: 'Capture ChatGPT : création d’un projet AO — École Jules Ferry — Lot 03',
+        caption: 'Projets › Nouveau projet : nommez la consultation comme sur le DCE.',
+      },
+      {
+        step: '2',
+        src: '/images/ressources/guide-ao/guide-ao-chatgpt-02-instructions-projet.webp',
+        width: 961,
+        height: 1024,
+        alt: 'Capture ChatGPT : paramètres du projet avec instructions métier et règles de citation',
+        caption: 'Paramètres › Instructions : même kit que pour Claude, puis Enregistrer.',
+      },
+      {
+        step: '3',
+        src: '/images/ressources/guide-ao/guide-ao-chatgpt-03-sources-dce.webp',
+        width: 1024,
+        height: 862,
+        alt: 'Capture ChatGPT : onglet Sources avec RC, CCAP, CCTP et DPGF du lot',
+        caption: 'Sources : ajoutez RC, CCAP, CCTP et DPGF (.xlsx de préférence).',
+      },
+      {
+        step: '4',
+        src: '/images/ressources/guide-ao/guide-ao-chatgpt-04-reponse-prompt-2-dpgf-cctp.webp',
+        width: 1024,
+        height: 687,
+        alt: 'Capture ChatGPT : audit CCTP et DPGF avec références CCTP et correspondance DPGF à vérifier',
+        caption:
+          'Prompt 2 : croisement CCTP / DPGF — références Excel (poste, ligne) ; qualifiez chaque écart avant de chiffrer.',
+      },
+    ],
+  },
+] as const;
+
+/** Aplatit les captures pour scripts ou aperçus (2 vignettes max : réponses prompts 1 et 2). */
+export const GUIDE_REPONDRE_AO_CAPTURES = [
+  GUIDE_REPONDRE_AO_PAS_A_PAS[0]!.steps[3]!,
+  GUIDE_REPONDRE_AO_PAS_A_PAS[1]!.steps[3]!,
+] as const;
+
+/** Libellé factuel pour FAQ / JSON-LD selon le PDF réellement en ligne. */
+export function guideRepondreAoPdfPublicSummary(): string {
+  const { pageCount, regulatoryVerifiedAt } = GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic;
+  const { promptCount, controlCount, stepCount } = GUIDE_REPONDRE_AO_BTP_OFC_2026;
+  return `Un PDF (~${pageCount} pages, éd. 2026) : méthode en ${stepCount} étapes (DCE, Go/No-Go, chiffrage, mémoire technique, remise), ${promptCount} prompts IA, cadre réglementaire vérifié au ${formatFrDate(regulatoryVerifiedAt)}, ${controlCount} contrôles sur les sorties IA et une check-list dossier.`;
+}
+
+function formatFrDate(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${Number(d)} ${monthFr(Number(m))} ${y}`;
+}
+
+function monthFr(m: number): string {
+  return (
+    [
+      'janvier',
+      'février',
+      'mars',
+      'avril',
+      'mai',
+      'juin',
+      'juillet',
+      'août',
+      'septembre',
+      'octobre',
+      'novembre',
+      'décembre',
+    ][m - 1] ?? ''
+  );
+}

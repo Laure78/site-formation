@@ -7,6 +7,7 @@ import {
   BIBLIOTHEQUE_SKILLS_COUNT,
   BIBLIOTHEQUE_TUTO_COUNT,
 } from '@/lib/bibliotheque-skills';
+import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
 import { LINKS } from '@/lib/internal-links';
 import { RESSOURCES_LEXIQUE } from '@/lib/ressources-lexique';
 import {
@@ -198,8 +199,7 @@ const TUTO_HUB_DESCRIPTIONS: Partial<Record<string, string>> = {
 
 /** Descriptions hub guides — ton professionnel, sans gain de temps garanti. */
 const GUIDE_HUB_DESCRIPTIONS: Partial<Record<string, string>> = {
-  'guide-repondre-ao-btp-ofc-2026':
-    'Méthode en 5 étapes pour répondre à un AO BTP : DCE, Go/No-Go, chiffrage, mémoire technique et contrôles sur les sorties IA.',
+  'guide-repondre-ao-btp-ofc-2026': GUIDE_REPONDRE_AO_BTP_OFC_2026.hubDescription,
   'guide-charge-affaires-ofc':
     'Cas d’usage Claude pour le chargé d’affaires : DCE, mémoire, DPGF, situations et DGD — du dossier au solde.',
   'guide-rh-btp-ia-ofc':

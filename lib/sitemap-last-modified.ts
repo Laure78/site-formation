@@ -356,7 +356,16 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   ],
   '/ressources/guide-repondre-ao-btp-ofc-2026': [
     'app/ressources/guide-repondre-ao-btp-ofc-2026/page.tsx',
+    'lib/data/guide-repondre-ao-btp-ofc-2026.ts',
     'public/ressources/pdf/guide-repondre-ao-btp-ofc-2026.pdf',
+    'public/images/ressources/guide-ao/guide-ao-claude-01-nouveau-projet.webp',
+    'public/images/ressources/guide-ao/guide-ao-claude-02-instructions-projet.webp',
+    'public/images/ressources/guide-ao/guide-ao-claude-03-pieces-dce.webp',
+    'public/images/ressources/guide-ao/guide-ao-claude-04-reponse-prompt-1-sourcee.webp',
+    'public/images/ressources/guide-ao/guide-ao-chatgpt-01-nouveau-projet.webp',
+    'public/images/ressources/guide-ao/guide-ao-chatgpt-02-instructions-projet.webp',
+    'public/images/ressources/guide-ao/guide-ao-chatgpt-03-sources-dce.webp',
+    'public/images/ressources/guide-ao/guide-ao-chatgpt-04-reponse-prompt-2-dpgf-cctp.webp',
   ],
   '/ressources/tuto-skill-pic': [
     'app/ressources/tuto-skill-pic/page.tsx',

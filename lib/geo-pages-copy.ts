@@ -30,8 +30,8 @@ export const GUIDE_AO_CONTROLES_IA = [
     text: 'Aucun prix, pénalité acceptée ou engagement contractuel ne part sans relecture du signataire habilité.',
   },
   {
-    title: 'Confidentialité',
-    text: 'Ne pas déposer de DCE nominatif ou de données personnelles dans un outil IA sans cadre entreprise (paramètres, compte pro, charte interne).',
+    title: 'Confidentialité et données',
+    text: 'Désactiver l’entraînement des modèles (paramètres OpenAI / Anthropic) ne vaut pas confidentialité contractuelle ni effacement des données : lire le RC/CCAP, obtenir les autorisations internes, anonymiser si besoin, privilégier un espace projet dédié quand il existe — sans promettre une confidentialité absolue.',
   },
 ] as const;
 
@@ -55,7 +55,7 @@ export const GUIDE_AO_METHODE_DCE_ETAPES = [
   {
     step: '4. Croiser CCTP et DPGF',
     detail:
-      'Repérer écarts entre descriptif technique et bordereau (postes absents, unités incohérentes) avant d’ouvrir le chiffrage.',
+      'Repérer les écarts entre descriptif technique et bordereau en les qualifiant : prestation absente, poste potentiellement compris dans un prix global, incohérence documentaire, information manquante ou quantité à vérifier au métré — avant d’ouvrir le chiffrage.',
   },
   {
     step: '5. Formaliser Go / No-Go',
