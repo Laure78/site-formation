@@ -8,34 +8,41 @@ export const GUIDE_REPONDRE_AO_BTP_OFC_2026 = {
   title: 'Répondre à un appel d’offres dans le BTP',
   titleShort: 'Répondre à un appel d’offres BTP avec l’IA',
   h1: 'Répondre à un appel d’offres dans le BTP',
-  editionLabel: 'Édition 2026 · version 2',
+  editionLabel: 'Édition 2026 · version 4',
+  heroSubtitle:
+    'Guide gratuit · PDF de 24 pages · Édition 2026, version 4 · avec Claude et ChatGPT',
   /** PDF servi au téléchargement (`public/ressources/pdf/`). */
   pdfPublic: {
     href: LINKS.pdfGuideRepondreAoBtpOfc2026,
     fileName: 'guide-repondre-ao-btp-ofc-2026.pdf',
-    version: 2,
-    pageCount: 16,
+    version: 4,
+    pageCount: 24,
     regulatoryVerifiedAt: '2026-12-05' as const,
+    toolsHelpVerifiedAt: '2026-12-06' as const,
     publishedAt: '2026-12-06' as const,
   },
-  promptCount: 4,
+  promptCount: 6,
+  bonusPromptCount: 2,
+  tutorialCount: 3,
+  vigilancePointCount: 7,
+  goNoGoCriteriaCount: 9,
   stepCount: 5,
   controlCount: 6,
   cover: RESSOURCES_MINIATURES.guideRepondreAo,
   datePublished: '2026-07-29' as const,
   /** Dernière mise à jour du contenu web (pas du PDF bloqué). */
   dateModified: '2026-12-06' as const,
-  metaTitle: 'IA appels d’offres BTP : méthode en 5 étapes',
+  metaTitle: 'Guide AO BTP 2026 : Claude et ChatGPT',
   metaDescription:
-    'Guide AO BTP 2026 : analyser un DCE avec l’IA, méthode 5 étapes, 4 prompts et 6 contrôles. Présentiel IDF, Qualiopi — PDF OFC, visio découverte gratuite.',
-  ogTitle: 'Répondre à un AO BTP — méthode en 5 étapes (PDF 2026)',
+    'Guide PDF gratuit 2026 : répondre à un appel d’offres BTP avec Claude et ChatGPT. Méthode en 5 étapes, 6 prompts, tutos Projets et Skills, check-list.',
+  ogTitle: 'Guide AO BTP 2026 : Claude et ChatGPT',
   catalogPromise:
     'Une méthode en 5 étapes pour analyser le DCE, décider de répondre et préparer une offre complète — avec contrôle humain.',
   catalogDescription:
-    'Version 2 (16 p.) : pas-à-pas Claude/ChatGPT, DCE, Go/No-Go, chiffrage, mémoire, 4 prompts et 6 contrôles IA.',
-  catalogHighlights: ['Version 2 · 16 p.', '4 prompts IA', 'Pas-à-pas écran par écran'] as const,
+    'Version 4 (24 p.) : Claude et ChatGPT, DCE, Go/No-Go, chiffrage, mémoire, 6 prompts, tutos Projets et Skills, 6 contrôles IA.',
+  catalogHighlights: ['Version 4 · 24 p.', '6 prompts IA', 'Claude et ChatGPT'] as const,
   hubDescription:
-    'Méthode en 5 étapes pour répondre à un AO BTP : DCE, Go/No-Go, chiffrage, mémoire technique et contrôles sur les sorties IA.',
+    'Méthode en 5 étapes pour répondre à un AO BTP (PDF v4, 24 p.) : DCE, Go/No-Go, chiffrage, mémoire technique, 6 prompts Claude et ChatGPT, contrôles sur les sorties IA.',
 } as const;
 
 export type GuideRepondreAoCaptureStep = {
@@ -52,7 +59,7 @@ export type GuideRepondreAoPasAPas = {
   readonly steps: readonly GuideRepondreAoCaptureStep[];
 };
 
-/** Pas-à-pas écran par écran (DCE fictif, 6 décembre 2026) — version 2 du guide. */
+/** Pas-à-pas écran par écran (DCE fictif, 6 décembre 2026) — version 4 du guide. */
 export const GUIDE_REPONDRE_AO_PAS_A_PAS: readonly GuideRepondreAoPasAPas[] = [
   {
     tool: 'Claude',
@@ -137,11 +144,10 @@ export const GUIDE_REPONDRE_AO_CAPTURES = [
   GUIDE_REPONDRE_AO_PAS_A_PAS[1]!.steps[3]!,
 ] as const;
 
-/** Libellé factuel pour FAQ / JSON-LD selon le PDF réellement en ligne. */
+/** Réponse FAQ « Que contient le guide… » — alignée PDF v4 en ligne. */
 export function guideRepondreAoPdfPublicSummary(): string {
-  const { pageCount, regulatoryVerifiedAt } = GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic;
-  const { promptCount, controlCount, stepCount } = GUIDE_REPONDRE_AO_BTP_OFC_2026;
-  return `Un PDF (~${pageCount} pages, éd. 2026) : méthode en ${stepCount} étapes (DCE, Go/No-Go, chiffrage, mémoire technique, remise), ${promptCount} prompts IA, cadre réglementaire vérifié au ${formatFrDate(regulatoryVerifiedAt)}, ${controlCount} contrôles sur les sorties IA et une check-list dossier.`;
+  const { pageCount, promptCount, controlCount, stepCount } = GUIDE_REPONDRE_AO_BTP_OFC_2026;
+  return `Un PDF gratuit de ${pageCount} pages : la méthode en ${stepCount} étapes, ${promptCount} prompts pour Claude et ChatGPT, les fonctions utiles de chaque outil, 3 tutos Projets et Skills, le cadre réglementaire 2026, ${controlCount} contrôles et une check-list.`;
 }
 
 function formatFrDate(iso: string): string {
@@ -166,4 +172,9 @@ function monthFr(m: number): string {
       'décembre',
     ][m - 1] ?? ''
   );
+}
+
+/** Date réglementaire formatée pour l’affichage (ex. FAQ version en ligne). */
+export function guideRepondreAoRegulatoryVerifiedLabel(): string {
+  return formatFrDate(GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.regulatoryVerifiedAt);
 }

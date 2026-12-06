@@ -535,7 +535,7 @@ export const LINKS = {
   pdfGuideChargeAffairesOfc: '/ressources/pdf/guide-charge-affaires-ofc.pdf',
   /** Lead magnet — Répondre AO BTP méthode 5 étapes (éd. 2026) */
   guideRepondreAoBtpOfc2026: '/ressources/guide-repondre-ao-btp-ofc-2026',
-  /** PDF gratuit — Guide répondre AO BTP OFC 2026 (~12 p.) */
+  /** PDF gratuit — Guide répondre AO BTP OFC 2026 (24 p., v4) */
   pdfGuideRepondreAoBtpOfc2026: '/ressources/pdf/guide-repondre-ao-btp-ofc-2026.pdf',
   /** Tuto — skill Analyse CCAP (OFC) */
   tutoSkillAnalyseCcapOfc: '/ressources/tuto-skill-analyse-ccap-ofc',

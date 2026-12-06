@@ -37,6 +37,7 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : https://www.laureolivie.fr/ressources
+- Guide AO BTP 2026, v4 du 6 décembre 2026, 24 pages, Claude et ChatGPT : https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026
 - Bibliothèque de skills Claude : https://www.laureolivie.fr/ressources/bibliotheque-skills
 
 ## Blog (sélection)
@@ -61,4 +62,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-04
+Dernière mise à jour : 2026-12-06

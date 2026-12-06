@@ -41,7 +41,8 @@ const FORMATION_PRACTICE_RESOURCES: Partial<
     {
       href: LINKS.guideRepondreAoBtpOfc2026,
       title: 'Guide répondre aux AO BTP (2026)',
-      description: 'Méthode en 5 étapes, prompts et contrôles IA — PDF gratuit.',
+      description:
+        'PDF v4 — 24 pages, 6 prompts, tutos Projets et Skills, Claude et ChatGPT — méthode en 5 étapes.',
     },
     {
       href: LINKS.tutoAnalyseDce,

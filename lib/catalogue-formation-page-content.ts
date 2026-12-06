@@ -535,7 +535,7 @@ const NIV_02: CatalogueFormationPageContent = {
     {
       prefix: 'Avant la session, vous pouvez télécharger le',
       href: LINKS.guideRepondreAoBtpOfc2026,
-      label: 'guide AO BTP — méthode en 5 étapes (PDF gratuit)',
+      label: 'guide AO BTP 2026 v4 — 24 pages, 6 prompts, Claude et ChatGPT (PDF gratuit)',
     },
     {
       prefix: 'Pour les bases IA avant ce niveau, voir la',

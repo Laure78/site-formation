@@ -1301,6 +1301,11 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
           description: 'Méthode pas à pas CCTP, CCAP et pièces jointes.',
         },
         {
+          href: LINKS.guideRepondreAoBtpOfc2026,
+          label: 'Guide AO BTP 2026 (PDF gratuit)',
+          description: 'Version 4 — 24 pages, 6 prompts, Claude et ChatGPT, méthode en 5 étapes.',
+        },
+        {
           href: LINKS.iaMemoireTechnique,
           label: 'Rédiger un mémoire technique avec l’IA',
           description: 'Enchaîner après l’analyse DCE — structure et relecture.',
@@ -1334,7 +1339,7 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
         {
           href: LINKS.guideRepondreAoBtpOfc2026,
           label: 'Guide répondre aux AO BTP (2026)',
-          description: 'PDF gratuit — méthode en 5 étapes OFC.',
+          description: 'PDF v4 — 24 pages, 6 prompts, Claude et ChatGPT, méthode en 5 étapes OFC.',
         },
         {
           href: LINKS.formationIaIntraEntrepriseBtp,

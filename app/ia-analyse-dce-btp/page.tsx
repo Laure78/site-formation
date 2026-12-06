@@ -372,10 +372,14 @@ export default function IaAnalyseDceBtpPage() {
               </Link>{' '}
               permet de travailler cette méthode sur des dossiers réels, en présentiel en
               Île-de-France. En amont, le{' '}
+              <Link href={LINKS.guideRepondreAoBtpOfc2026} className={OFC_LINK}>
+                guide AO BTP 2026 (PDF v4, 24 pages, 6 prompts, Claude et ChatGPT)
+              </Link>{' '}
+              et le{' '}
               <Link href={LINKS.tutoAnalyseDce} className={OFC_LINK}>
                 tutoriel PDF analyse DCE
               </Link>{' '}
-              reprend la même logique pas à pas.               Vue d&apos;ensemble :{' '}
+              reprennent la même logique pas à pas. Vue d&apos;ensemble :{' '}
               <Link href={LINKS.formationIaBtp} className={OFC_LINK}>
                 formation IA pour le BTP
               </Link>

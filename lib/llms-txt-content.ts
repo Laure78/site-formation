@@ -21,11 +21,13 @@ import {
   isParcoursMetiers2027Visible,
   PARCOURS_METIERS_PUBLISHED_IDS,
 } from '@/lib/parcours-metiers-2027-visibility';
+import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
+import { LINKS } from '@/lib/internal-links';
 
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-04';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-06';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -80,6 +82,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : ${BASE}/ressources
+- Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}
 - Bibliothèque de skills Claude : ${BASE}/ressources/bibliotheque-skills
 
 ## Blog (sélection)
