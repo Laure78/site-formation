@@ -292,6 +292,7 @@ export const GSC_EXCLUDED_SITEMAP_PATHS = new Set<string>([
   '/llms.txt',
   '/ia-conducteur-travaux',
   '/formation-ia/btp-saint-quentin-en-yvelines',
+  '/formations/ia-btp-saint-quentin-en-yvelines',
   // Préfectures hub → départements (juil. 2026)
   '/formation-ia/btp-versailles',
   '/formation-ia/btp-creteil',

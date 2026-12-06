@@ -27,8 +27,6 @@ const EXACT: Record<string, string> = {
 const FORMATION_PATH_EXTRA_TITLES: Record<string, string> = {
   '/formations/ia-btp-morangis': 'Formation IA pour le BTP à Morangis',
   '/formations/ia-btp-longjumeau': 'Formation IA pour les pros du BTP à Longjumeau',
-  '/formations/ia-btp-saint-quentin-en-yvelines':
-    'Formation IA appliquée au bâtiment Saint-Quentin-en-Yvelines',
   '/formations/ia-pme-btp': 'Déployer l’IA dans une PME BTP',
   '/formations/ia-etudes-prix-chiffrage-btp': 'IA études de prix et chiffrage BTP',
   '/formations/application-metier-btp-niveau-1': 'Créer sa première application métier BTP',

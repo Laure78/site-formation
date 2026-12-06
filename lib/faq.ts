@@ -555,7 +555,10 @@ export const FAQ_IA_BTP_YVELINES: FAQItem[] = [
   },
 ];
 
-/** FAQ — page Formation IA pour le BTP Saint-Quentin-en-Yvelines (SQY, 78) */
+/**
+ * @deprecated Page SQY fusionnée dans `/formation-ia-btp-yvelines-78` (301, déc. 2026).
+ * FAQ SQY portée par `lib/departement-pages/yvelines-78.ts`.
+ */
 export const FAQ_IA_BTP_SAINT_QUENTIN_YVELINES: FAQItem[] = [
   {
     q: 'Intervenez-vous dans toute la communauté d’agglomération de Saint-Quentin-en-Yvelines ?',

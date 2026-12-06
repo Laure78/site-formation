@@ -1004,7 +1004,12 @@ const nextConfig: NextConfig = {
       { source: '/formation-ia/btp-paris', destination: '/formation-ia-paris', permanent: true },
       {
         source: '/formation-ia/btp-saint-quentin-en-yvelines',
-        destination: '/formations/ia-btp-saint-quentin-en-yvelines',
+        destination: '/formation-ia-btp-yvelines-78',
+        permanent: true,
+      },
+      {
+        source: '/formations/ia-btp-saint-quentin-en-yvelines',
+        destination: '/formation-ia-btp-yvelines-78',
         permanent: true,
       },
 

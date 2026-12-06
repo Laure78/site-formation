@@ -12,11 +12,15 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
   path: '/formation-ia-btp-yvelines-78',
   slug: 'yvelines-78',
   accroche:
-    "Laure Olivié (organisme de formation Laure Olivié, siège à Paris 75012) intervient dans les Yvelines (78) en présentiel — intra-entreprise (dans vos locaux) ou inter — sur vos devis, CCTP et comptes rendus réels : Versailles, SQY, Mantes et périphérie Poissy.",
+    "Laure Olivié (organisme de formation Laure Olivié, siège à Paris 75012) intervient dans les Yvelines (78) en présentiel — intra dans vos locaux ou inter en Île-de-France — sur vos devis, CCTP et comptes rendus réels : Versailles, Saint-Quentin-en-Yvelines (Montigny, Trappes, Élancourt…), Mantes et périphérie Poissy.",
   villes: [
     'Versailles',
     'Saint-Quentin-en-Yvelines',
+    'Montigny-le-Bretonneux',
     'Guyancourt',
+    'Trappes',
+    'Élancourt',
+    'Maurepas',
     'Mantes-la-Jolie',
     'Poissy',
     'Saint-Germain-en-Laye',
@@ -37,6 +41,10 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
     {
       q: 'Peut-on faire une session intra à Versailles ou à Saint-Quentin-en-Yvelines ?',
       a: 'Oui, directement en intra (dans vos locaux) ou inter, sur une demi-journée de 4 h, sur vos documents réels. Poissy, Mantes et Rambouillet se planifient de la même façon.',
+    },
+    {
+      q: 'Intervenez-vous dans toute la communauté d’agglomération de Saint-Quentin-en-Yvelines ?',
+      a: `Oui. Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux et communes voisines : sessions en présentiel en intra dans vos locaux ou en inter en Île-de-France (lieu communiqué à l’inscription). Siège OFC à ${siteSiegeCourt()}.`,
     },
     {
       q: 'Sous quel délai peut-on organiser une session ?',

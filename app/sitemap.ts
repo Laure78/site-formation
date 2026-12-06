@@ -101,7 +101,6 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     LINKS.formationIaConducteurDeTravaux,
     LINKS.formationAO,
     LINKS.formationMaitriserClaudeAiBtp,
-    '/formations/ia-btp-saint-quentin-en-yvelines',
     // Pages conformité : voir getComplianceSitemapRoutes
     '/annuaire-handicap',
     LINKS.qualiopi,

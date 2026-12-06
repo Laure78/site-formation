@@ -211,10 +211,6 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   ],
   '/formations/ia-btp-morangis': ['app/formations/ia-btp-morangis/page.tsx', 'lib/formation-cities.ts'],
   '/formations/ia-btp-longjumeau': ['app/formations/ia-btp-longjumeau/page.tsx', 'lib/formation-cities.ts'],
-  '/formations/ia-btp-saint-quentin-en-yvelines': [
-    'app/formations/ia-btp-saint-quentin-en-yvelines/page.tsx',
-    'lib/formation-cities.ts',
-  ],
   '/formation-ia-metreur-economiste-construction': [
     'app/formation-ia-metreur-economiste-construction/page.tsx',
     'lib/formation-ia-metreur-economiste-construction-landing.ts',

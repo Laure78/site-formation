@@ -247,7 +247,8 @@ export const LINKS = {
   formateurIaBtp: '/formateur-ia-btp',
   formationYvelines: '/formation-ia-btp-yvelines-78',
   /** Page SEO locale Saint-Quentin-en-Yvelines (CA SQY, 78) */
-  formationSaintQuentinYvelines: '/formations/ia-btp-saint-quentin-en-yvelines',
+  /** Canonique Yvelines (78) — ancienne URL SQY en 301. */
+  formationSaintQuentinYvelines: '/formation-ia-btp-yvelines-78',
   /** Landing SEO local Yvelines (78) — pilier (l'ancien `/formation-ia-btp-yvelines` redirige en 308) */
   formationIABTPYvelines: '/formation-ia-btp-yvelines-78',
   /** Alias historique — même URL que `formationIaParis` */
