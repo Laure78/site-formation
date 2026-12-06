@@ -221,6 +221,7 @@ export const BLOG_MDX_INLINE_COVER_SLUGS = new Set([
   'ia-confidentialite-donnees-maitrise-oeuvre',
   'ia-opr-levee-reserves',
   'chatgpt-ou-claude-maitrise-oeuvre',
+  'cours-gratuits-claude-ai-conducteur-travaux-pme-btp',
 ]);
 
 export function shouldShowMdxInlineCover(slug: string): boolean {

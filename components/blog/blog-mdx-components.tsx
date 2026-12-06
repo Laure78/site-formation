@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types';
+import Image from 'next/image';
 import { CitationSentence } from '@/components/seo/CitationSentence';
 import { CTAInline } from '@/components/blog/CTAInline';
 import { CharteIaBtpDownloadButton } from '@/components/blog/CharteIaBtpDownloadButton';
@@ -29,6 +30,43 @@ const proseUl = 'mt-4 list-disc space-y-2 pl-6 text-slate-700';
 const proseOl = 'mt-4 list-decimal space-y-2 pl-6 text-slate-700';
 const proseBlockquote =
   'my-6 border-l-4 border-slate-300 bg-slate-50 py-2 pl-4 text-slate-700 italic';
+
+type BlogMdxFigureProps = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+};
+
+/** Figure article MDX — `next/image`, légende optionnelle. */
+function BlogMdxFigure({
+  src,
+  alt,
+  caption,
+  width = 1200,
+  height = 675,
+}: BlogMdxFigureProps) {
+  return (
+    <figure className="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+      <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className="object-contain object-center bg-white p-2"
+          sizes="(max-width: 768px) 100vw, 768px"
+          quality={80}
+        />
+      </div>
+      {caption ? (
+        <figcaption className="border-t border-slate-100 px-4 py-3 text-sm text-slate-600">
+          {caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
 
 /**
  * Composants MDX — passés à `compileMDX` (next-mdx-remote RSC).
@@ -95,6 +133,7 @@ export function getBlogMdxComponents(): MDXComponents {
     BlogArticleRessourcesTrio,
     BlogFormationsEquipeCta,
     BlogFormationAssocieeMoe,
+    BlogMdxFigure,
     table: (props) => (
       <div className="my-6 overflow-x-auto rounded-xl border border-slate-200">
         <table className="min-w-[640px] w-full text-left text-sm text-slate-700" {...props} />
