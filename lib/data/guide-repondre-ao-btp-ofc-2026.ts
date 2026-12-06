@@ -8,26 +8,15 @@ export const GUIDE_REPONDRE_AO_BTP_OFC_2026 = {
   title: 'Répondre à un appel d’offres dans le BTP',
   titleShort: 'Répondre à un appel d’offres BTP avec l’IA',
   h1: 'Répondre à un appel d’offres dans le BTP',
-  editionLabel: 'Édition 2026',
-  /** PDF actuellement servi au téléchargement (édition validée). */
+  editionLabel: 'Édition 2026 · version 2',
+  /** PDF servi au téléchargement (`public/ressources/pdf/`). */
   pdfPublic: {
     href: LINKS.pdfGuideRepondreAoBtpOfc2026,
     fileName: 'guide-repondre-ao-btp-ofc-2026.pdf',
-    version: 1,
-    pageCount: 12,
-    regulatoryVerifiedAt: '2026-07-29' as const,
-  },
-  /**
-   * Version 2 (16 p.) — non publiée tant que l’audit réglementaire n’est pas bouclé
-   * et qu’aucune source éditable du PDF n’a permis les corrections.
-   */
-  pdfDraftV2: {
     version: 2,
     pageCount: 16,
     regulatoryVerifiedAt: '2026-12-05' as const,
-    publicationBlocked: true as const,
-    stagingNote:
-      'Fichier fourni pour audit uniquement — ne pas remplacer le PDF public sans validation juridique.',
+    publishedAt: '2026-12-06' as const,
   },
   promptCount: 4,
   stepCount: 5,
@@ -43,8 +32,8 @@ export const GUIDE_REPONDRE_AO_BTP_OFC_2026 = {
   catalogPromise:
     'Une méthode en 5 étapes pour analyser le DCE, décider de répondre et préparer une offre complète — avec contrôle humain.',
   catalogDescription:
-    'Édition 2026 : DCE, Go/No-Go, chiffrage, mémoire technique, 4 prompts IA et 6 contrôles sur les sorties IA.',
-  catalogHighlights: ['Édition 2026', '4 prompts IA', '6 points de contrôle'] as const,
+    'Version 2 (16 p.) : pas-à-pas Claude/ChatGPT, DCE, Go/No-Go, chiffrage, mémoire, 4 prompts et 6 contrôles IA.',
+  catalogHighlights: ['Version 2 · 16 p.', '4 prompts IA', 'Pas-à-pas écran par écran'] as const,
   hubDescription:
     'Méthode en 5 étapes pour répondre à un AO BTP : DCE, Go/No-Go, chiffrage, mémoire technique et contrôles sur les sorties IA.',
 } as const;

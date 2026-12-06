@@ -117,7 +117,7 @@ const FAQ = [
   },
   {
     q: 'La version 2 du PDF (16 pages, pas-à-pas) est-elle en ligne ?',
-    a: `Pas encore : le PDF téléchargeable reste l’édition ${GUIDE.pdfPublic.version} (${GUIDE.pdfPublic.pageCount} pages). Les captures ci-dessous illustrent la version ${GUIDE.pdfDraftV2.version} en cours de validation réglementaire avant publication.`,
+    a: `Oui. Le PDF téléchargeable est la version ${GUIDE.pdfPublic.version} (${GUIDE.pdfPublic.pageCount} pages) : méthode, cadre réglementaire vérifié au 5 décembre 2026, pas-à-pas Claude et ChatGPT, prompts et check-list. Les captures ci-dessous reprennent les écrans du guide.`,
   },
   {
     q: 'Est-ce le même document que le guide du chargé d’affaires ?',
@@ -274,7 +274,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
       <section className="py-10 md:py-12" aria-labelledby="captures-guide-ao">
         <div className="ofc-section-inner">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#377CF3]">
-            Aperçu · version {GUIDE.pdfDraftV2.version} (PDF en validation)
+            Nouveau dans la version {GUIDE.pdfPublic.version}
           </p>
           <h2 id="captures-guide-ao" className="mt-2 font-display text-2xl font-bold text-slate-900">
             Le pas-à-pas en vraies captures d&apos;écran
@@ -284,10 +284,12 @@ export default function GuideRepondreAoBtpOfc2026Page() {
             par consultation dans Claude et ChatGPT, déposer les pièces et lancer les prompts. Les réponses
             ci-dessous sont réelles (6 décembre 2026, DCE fictif) — chaque source est à vérifier dans la pièce.
           </p>
-          <p className="mt-3 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-            Le PDF en ligne reste l&apos;édition {GUIDE.pdfPublic.version} ({GUIDE.pdfPublic.pageCount} pages).
-            La version {GUIDE.pdfDraftV2.version} ({GUIDE.pdfDraftV2.pageCount} pages, pas-à-pas complet) ne sera
-            publiée qu&apos;après validation réglementaire.
+          <p className="mt-3 max-w-3xl text-sm text-slate-600">
+            Le même pas-à-pas est inclus dans le{' '}
+            <a href={FILE_HREF} download className="font-medium text-[#377CF3] underline">
+              PDF {GUIDE.pdfPublic.pageCount} pages
+            </a>
+            . Ce guide donne une méthode, pas un conseil juridique : les clauses de chaque marché prévalent.
           </p>
           <div className="mt-8 space-y-12">
             {GUIDE_REPONDRE_AO_PAS_A_PAS.map((block) => (
@@ -332,7 +334,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
               className="inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2d66d6]"
             >
               <Download className="h-4 w-4" aria-hidden />
-              Télécharger le PDF (édition {GUIDE.pdfPublic.version})
+              Télécharger le guide avec le pas-à-pas
             </a>
           </div>
         </div>

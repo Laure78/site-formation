@@ -1,5 +1,5 @@
-# Guide AO BTP — PDF version 2 (staging)
+# Guide AO BTP — PDF version 2
 
-**Ne pas déployer** le fichier `guide-repondre-ao-btp-ofc-2026-v2.pdf` dans `public/ressources/pdf/` tant que l’audit réglementaire n’est pas validé et qu’aucune source éditable n’a permis les corrections listées dans le rapport de préparation (branche `feat/guide-ao-v2-prep`).
+**Publié le 6 décembre 2026** dans `public/ressources/pdf/guide-repondre-ao-btp-ofc-2026.pdf` (16 pages).
 
-Copie de travail pour audit : déposer le PDF v2 validé par Laure dans ce dossier (hors `public/`).
+Copie de référence locale : `guide-repondre-ao-btp-ofc-2026-v2.pdf` (gitignored si volumineux).
