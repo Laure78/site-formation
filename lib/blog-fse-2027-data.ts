@@ -125,7 +125,7 @@ export const FSE_2027_BTP_GRID = [
   },
   {
     title: 'Quelle prise en charge',
-    text: 'Le FSE+ finance 50 % des coûts pédagogiques et 50 % des rémunérations, dans la limite des plafonds de branche. En juin 2026, Constructys annonçait jusqu’à 100 % des coûts pédagogiques, dont 50 % FSE+.',
+    text: 'Le FSE+ finance une partie des coûts pédagogiques et des rémunérations, dans la limite des plafonds de branche et selon éligibilité. Les annonces Constructys (juin 2026) évoquaient des compléments possibles aux fonds OPCO — à valider avec votre conseiller, sans financement automatique.',
   },
   {
     title: 'Non éligibles',

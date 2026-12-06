@@ -23,8 +23,11 @@ export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-01';
 export const FINANCEMENT_FORMATION_HERO_SUBTITLE =
   'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie et bureaux d’études : nous vous aidons à préparer votre dossier selon éligibilité — sans garantie de prise en charge.';
 
-export const FINANCEMENT_FORMATION_FSE_DISCLAIMER =
-  'Certains dispositifs européens, notamment le FSE+, peuvent soutenir les projets de développement des compétences numériques. Leur mobilisation dépend des conditions de votre OPCO, de votre éligibilité et des modalités administratives applicables. Contactez votre conseiller pour étudier les solutions adaptées à votre entreprise.';
+/** Formulation éditoriale unique — pages financement, FSE+ et FAQ associées. */
+export const FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION =
+  'Des dispositifs FSE+ peuvent être mobilisés via votre OPCO, sous conditions et selon éligibilité ; ils ne constituent pas un financement automatique.' as const;
+
+export const FINANCEMENT_FORMATION_FSE_DISCLAIMER = FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION;
 
 /** Incompatibilité commerciale — FSE+ Atlas et subrogation. */
 export const FINANCEMENT_FORMATION_FSE_ATLAS_OFC = `Les dispositifs FSE+ de l’${SITE_FINANCEMENT.opcoMoe.nom} peuvent imposer la subrogation (prise en charge directe par l’OPCO). ${SITE.raisonSociale} ne pratique pas la subrogation dans le cadre de ses modalités commerciales actuelles : nos formations ne peuvent donc pas être présentées comme automatiquement finançables via le FSE+ Atlas tant que les modalités ne sont pas compatibles — contactez votre conseiller Atlas et ${SITE.marque} pour étudier les solutions selon éligibilité.`;

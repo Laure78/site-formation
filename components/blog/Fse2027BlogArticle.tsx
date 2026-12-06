@@ -24,6 +24,7 @@ import { LINKS } from '@/lib/internal-links';
 import { buildPrendreRdvHref } from '@/lib/prendre-rdv-href';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION } from '@/lib/financement-formation-page-config';
 import {
   FSE_2027_ACTION_STEPS,
   FSE_2027_BTP_GRID,
@@ -72,8 +73,8 @@ const TOC_ITEMS = [
 ] as const;
 
 export function Fse2027BlogArticle() {
-  const rdvHero = buildPrendreRdvHref('blog-fse-2027-hero');
-  const rdvCta = buildPrendreRdvHref('blog-fse-2027-formation-associee');
+  const rdvHero = buildPrendreRdvHref('blog-fse');
+  const rdvCta = buildPrendreRdvHref('blog-fse');
 
   return (
     <div className="mx-auto w-full max-w-[1320px] px-3 pb-16 pt-0 sm:px-4 md:px-5">
@@ -118,9 +119,16 @@ export function Fse2027BlogArticle() {
             FSE+ 2026-2027 : comment financer une formation IA quand on est une entreprise du BTP
           </h1>
           <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-[#334155] sm:text-xl">
-            OPCO EP vient de valider son FSE+ 2026-2027, avec une prise en charge pouvant aller jusqu&apos;à
-            100 % des coûts pédagogiques sous 50 salariés. Mais dans le bâtiment et les travaux publics, ce
-            n&apos;est pas OPCO EP qui finance vos formations : c&apos;est Constructys.
+            OPCO EP a publié son calendrier FSE+ 2026-2027 ; les plafonds dépendent de l&apos;effectif et de
+            l&apos;éligibilité du dossier. Dans le bâtiment et les travaux publics, ce n&apos;est en principe
+            pas OPCO EP qui finance vos formations : c&apos;est Constructys.
+          </p>
+          <p className="mt-3 max-w-[560px] text-sm leading-relaxed text-[#475569]">
+            {FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION}{' '}
+            <Link href={LINKS.financement} className={OFC_LINK}>
+              Hub financement formation IA BTP
+            </Link>
+            .
           </p>
           <div className="mt-6 flex flex-wrap gap-3.5">
             <Link href={rdvHero} className={BTN_PRIMARY}>
@@ -263,9 +271,9 @@ export function Fse2027BlogArticle() {
               TPE · PME
             </span>
             <h3 className="mt-2 text-[22px] font-extrabold text-[#0F172A]">Moins de 50 salariés</h3>
-            <p className="text-[40px] font-extrabold leading-none text-[#2563EB]">jusqu&apos;à 100 %</p>
+            <p className="text-[40px] font-extrabold leading-none text-[#2563EB]">50 % + 50 %</p>
             <p className="mt-1 text-base text-[#334155]">
-              des coûts pédagogiques : 50 % FSE+ et 50 % OPCO EP
+              répartition indicative FSE+ / OPCO EP sur les coûts pédagogiques — selon éligibilité et dossier
             </p>
             <ul className="mt-3 divide-y divide-[#E2E8F0]">
               {[
@@ -638,6 +646,10 @@ export function Fse2027BlogArticle() {
               <Link href={rdvCta} className={BTN_PRIMARY}>
                 <Phone className="h-[18px] w-[18px]" aria-hidden />
                 Réserver un appel de 20 min
+              </Link>
+              <Link href={LINKS.financement} className={BTN_OUTLINE}>
+                Financement OPCO et FSE+
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden />
               </Link>
               <Link href={LINKS.formations} className={BTN_OUTLINE}>
                 Voir le catalogue
