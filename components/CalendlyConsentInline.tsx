@@ -9,6 +9,7 @@ import {
 } from '@/lib/calendly';
 import { useCookieConsent } from '@/hooks/useCookieConsent';
 import { writeCookieConsent } from '@/lib/cookie-consent';
+import { CalendlyWidgetSkeleton } from '@/components/calendly/CalendlyWidgetSkeleton';
 import { CALENDLY_INLINE_DEFAULT_HEIGHT_PX } from '@/lib/calendly-embed-config';
 
 /**
@@ -51,13 +52,7 @@ export function CalendlyConsentInline({
 
   if (!isClient) {
     return (
-      <div
-        className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500"
-        style={{ minHeight: frameStyle.height ?? heightPx }}
-        aria-busy="true"
-      >
-        Chargement de l’agenda…
-      </div>
+      <CalendlyWidgetSkeleton heightPx={heightPx} containerStyle={frameStyle} />
     );
   }
 

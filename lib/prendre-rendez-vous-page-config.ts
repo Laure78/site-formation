@@ -86,6 +86,9 @@ export const PRENDRE_RDV_CALENDLY_SECTION_TITLE = 'Réserver votre créneau';
 export const PRENDRE_RDV_CALENDLY_SECTION_SUBTITLE =
   'Accès direct à mon agenda Calendly — choisissez le jour et l’heure qui vous conviennent.';
 
+/** Bloc SSR au-dessus du widget — visio + financement (SEO / no-JS). */
+export const PRENDRE_RDV_CALENDLY_EN_BREF = `Visio découverte gratuite de ${PRENDRE_RDV_DUREE_MINUTES} minutes pour cadrer votre besoin de formation IA BTP en présentiel (Île-de-France) et les pistes de prise en charge OPCO/Constructys selon éligibilité.` as const;
+
 /** Conservé pour FAQ / SEO bas de page — plus affiché avant le formulaire. */
 export const PRENDRE_RDV_AGENDA_POINTS = PRENDRE_RDV_PROCESS_STEPS.map((s) => ({
   title: s.title,

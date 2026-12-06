@@ -5,7 +5,7 @@ import { ContactPageIntro } from '@/components/contact/ContactPageIntro';
 import { ContactPathCards } from '@/components/contact/ContactPathCards';
 import { ContactFormSection } from '@/components/contact/ContactFormSection';
 import { ContactAfterSendInfo } from '@/components/contact/ContactAfterSendInfo';
-import { ContactPageCalendlyPanel } from '@/components/contact/ContactPageCalendlyPanel';
+import { ContactPageCalendlyAside } from '@/components/contact/ContactPageCalendlyAside';
 import {
   CONTACT_FOOTER_LINKS,
   CONTACT_PAGE_META_DESCRIPTION,
@@ -55,7 +55,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <ContactPageIntro />
 
           <div className="ofc-card min-w-0 p-4 sm:p-5 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+0.75rem)]">
-            <ContactPageCalendlyPanel />
+            <ContactPageCalendlyAside />
           </div>
         </div>
 

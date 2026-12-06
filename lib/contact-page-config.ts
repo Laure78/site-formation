@@ -57,6 +57,10 @@ export const CONTACT_CALENDLY_INLINE_HINT =
 export const CONTACT_CALENDLY_TEXT =
   'Réservez un échange de 30 minutes pour présenter votre contexte et identifier la suite pertinente.' as const;
 
+/** Bloc SSR au-dessus du widget — visio + financement (SEO / no-JS). */
+export const CONTACT_CALENDLY_EN_BREF =
+  'Visio découverte gratuite de 30 minutes pour cadrer votre besoin de formation et les pistes de financement OPCO selon éligibilité, avant un devis écrit si besoin.' as const;
+
 export const CONTACT_COORDINATES_INTRO =
   `Si vous préférez un contact direct, voici les coordonnées professionnelles. Formations en présentiel — ${IDF_ZONE_INTERVENTION}.` as const;
 

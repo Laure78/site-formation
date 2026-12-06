@@ -8,6 +8,8 @@ import { PrendreRdvAgenda } from '@/components/prendre-rendez-vous/PrendreRdvAge
 import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreRdvLeadTracker';
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
 import { RdvStickyMobileCta } from '@/components/prendre-rendez-vous/RdvStickyMobileCta';
+import { CalendlyBookingServerIntro } from '@/components/calendly/CalendlyBookingServerIntro';
+import { CalendlyWidgetSkeleton } from '@/components/calendly/CalendlyWidgetSkeleton';
 import { PrendreRdvCalendlyServerFallback } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyServerFallback';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import { JsonLd } from '@/components/JsonLd';
@@ -23,6 +25,7 @@ import {
   PRENDRE_RDV_APRES,
   PRENDRE_RDV_AUDIENCE_CARDS,
   PRENDRE_RDV_AUDIENCE_TITLE,
+  PRENDRE_RDV_CALENDLY_EN_BREF,
   PRENDRE_RDV_CALENDLY_SECTION_TITLE,
   PRENDRE_RDV_CONTACT_HREF,
   PRENDRE_RDV_CTA_SECONDARY,
@@ -149,13 +152,16 @@ export default function PrendreRendezVousPage() {
           </p>
 
           <div className="mt-2 w-full sm:mt-3">
-            <h2 className="sr-only">{PRENDRE_RDV_CALENDLY_SECTION_TITLE}</h2>
+            <CalendlyBookingServerIntro
+              titleId="rdv-calendly-booking-title"
+              title={PRENDRE_RDV_CALENDLY_SECTION_TITLE}
+              enBref={PRENDRE_RDV_CALENDLY_EN_BREF}
+              className="mb-3"
+            />
             <Suspense
               fallback={
-                <div className="space-y-3" aria-busy="true">
-                  <div className="flex min-h-[400px] items-center justify-center rounded-xl bg-slate-50 text-sm text-slate-500">
-                    Chargement de l’agenda…
-                  </div>
+                <div className="space-y-3">
+                  <CalendlyWidgetSkeleton />
                   <PrendreRdvCalendlyServerFallback />
                 </div>
               }
