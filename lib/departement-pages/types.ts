@@ -25,8 +25,10 @@ export type DepartementPageData = {
   tissuLocal: string;
   /** 2 cas d’usage prioritaires du département */
   casUsageLocaux: readonly [string, string];
-  /** 3 questions FAQ propres */
-  faqLocale: readonly [FAQItem, FAQItem, FAQItem];
+  /** 3 à 4 questions FAQ propres (4 ex. Yvelines après fusion SQY) */
+  faqLocale:
+    | readonly [FAQItem, FAQItem, FAQItem]
+    | readonly [FAQItem, FAQItem, FAQItem, FAQItem];
   /** Page métier pertinente pour le cluster IDF */
   metierPertinent: { href: string; label: string; description: string };
   keywords?: string[];

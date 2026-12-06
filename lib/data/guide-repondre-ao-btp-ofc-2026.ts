@@ -146,7 +146,8 @@ export const GUIDE_REPONDRE_AO_CAPTURES = [
 
 /** Réponse FAQ « Que contient le guide… » — alignée PDF v4 en ligne. */
 export function guideRepondreAoPdfPublicSummary(): string {
-  const { pageCount, promptCount, controlCount, stepCount } = GUIDE_REPONDRE_AO_BTP_OFC_2026;
+  const { promptCount, controlCount, stepCount, pdfPublic } = GUIDE_REPONDRE_AO_BTP_OFC_2026;
+  const { pageCount } = pdfPublic;
   return `Un PDF gratuit de ${pageCount} pages : la méthode en ${stepCount} étapes, ${promptCount} prompts pour Claude et ChatGPT, les fonctions utiles de chaque outil, 3 tutos Projets et Skills, le cadre réglementaire 2026, ${controlCount} contrôles et une check-list.`;
 }
 

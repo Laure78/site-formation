@@ -4,7 +4,7 @@
  */
 import { LINKS } from '@/lib/internal-links';
 import { DEV_WEB_IA_FORMATION_TITRE } from '@/lib/formation-developpement-web-ia-content';
-import { FORMATION_NIV05 } from '@/data/formations';
+import { FORMATION_NIV02 } from '@/data/formations';
 import {
   libelleTarifParticipantCatalogue,
   SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS,
@@ -45,7 +45,7 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
   {
     niveau: 2,
     title: 'Niveau 2 — Avancé',
-    formatLabel: FORMATION_NIV05.duree,
+    formatLabel: FORMATION_NIV02.duree,
     description:
       'Approfondir l’utilisation de l’IA sur les appels d’offres, la conduite de travaux, Claude AI et la maîtrise d’œuvre.',
     effectifMin: SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS,
