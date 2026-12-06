@@ -6,8 +6,11 @@ import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 
 export function AvisClientsIndicateursSection() {
   return (
-    <section className={OFC_SEC.white} aria-labelledby="indicateurs-satisfaction-title">
-      <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
+    <section
+      className={`${OFC_SEC.soft} border-y border-[#377CF3]/10`}
+      aria-labelledby="indicateurs-satisfaction-title"
+    >
+      <div className={`${OFC_SECTION_INNER} max-w-4xl`}>
         <Reveal>
           <h2
             id="indicateurs-satisfaction-title"
@@ -27,26 +30,29 @@ export function AvisClientsIndicateursSection() {
             </Link>
             .
           </p>
-          <ul className="mt-6 space-y-3 text-sm text-slate-700 md:text-base">
-            <li>
-              <span className="font-semibold text-slate-900">Satisfaction globale :</span> {PREUVES.satisfaction}
-              /5 — {PREUVES.repondants} répondants, période {PREUVES.periode}.
-            </li>
-            <li>
-              <span className="font-semibold text-slate-900">Dernière mise à jour :</span>{' '}
-              {formatPreuvesMajLe(PREUVES.majAt)}.
-            </li>
-            <li>
-              <span className="font-semibold text-slate-900">Source :</span> questionnaires Qualiopi OFC
-              (pas la note Google Business Profile).
-            </li>
-          </ul>
+
+          <div className="mt-8 rounded-2xl border border-white/80 bg-white/90 p-6 shadow-sm md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
+              Questionnaires à chaud (sessions OFC)
+            </p>
+            <p className="mt-3 font-display text-4xl font-bold text-[#377CF3] md:text-5xl">
+              {PREUVES.satisfaction}
+            </p>
+            <p className="mt-2 text-base text-slate-700">
+              {PREUVES.repondants} répondants · période {PREUVES.periode}
+            </p>
+            <p className="mt-4 text-sm text-slate-600">
+              Dernière mise à jour : {formatPreuvesMajLe(PREUVES.majAt)}. Source : questionnaires
+              Qualiopi OFC — pas la note Google Business Profile.
+            </p>
+          </div>
+
           <p className="mt-6">
             <Link
               href={LINKS.indicateursResultats}
               className="font-semibold text-[var(--accent)] hover:underline"
             >
-              Consulter tous les indicateurs de résultats
+              Voir les indicateurs de résultats →
             </Link>
           </p>
         </Reveal>

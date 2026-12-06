@@ -7,6 +7,7 @@ import { AvisClientsRetoursSection } from '@/components/avis-clients/AvisClients
 import { AvisClientsIndicateursSection } from '@/components/avis-clients/AvisClientsIndicateursSection';
 import { AvisClientsLeaveReviewCta } from '@/components/avis-clients/AvisClientsLeaveReviewCta';
 import { AvisClientsFinalCta } from '@/components/avis-clients/AvisClientsFinalCta';
+import { AvisClientsMetiersAnchors } from '@/components/avis-clients/AvisClientsMetiersAnchors';
 import { FormationsFaqSection } from '@/components/formations/FormationsFaqSection';
 import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
@@ -61,6 +62,8 @@ export default async function AvisClientsPage() {
         <AvisClientsTransparencyNotice selectionCount={displayReviews.length} googleUrl={mapsUrl} />
 
         <AvisClientsTestimonialsSection reviews={displayReviews} googleUrl={mapsUrl} />
+
+        <AvisClientsMetiersAnchors />
 
         <AvisClientsRetoursSection />
 

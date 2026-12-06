@@ -7,8 +7,8 @@ import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { ExternalLink } from 'lucide-react';
 
-/** Affiche 6 à 9 avis au chargement (Places API renvoie au plus ~5 avis). */
-const PAGE_SIZE = 9;
+/** Affichage initial — 6 cartes, puis chargement progressif. */
+const PAGE_SIZE = 6;
 
 type GoogleReviewsGridProps = {
   reviews: GoogleReviewEntry[];
@@ -74,7 +74,7 @@ export function GoogleReviewsGrid({
             onClick={loadMore}
             className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 items-center gap-2 px-8`}
           >
-            Afficher plus d&apos;avis ↓
+            Afficher plus d&apos;avis
           </button>
         </div>
       ) : null}

@@ -21,10 +21,10 @@ export function AvisClientsRetoursSection() {
             id="retours-formation-title"
             className="font-display text-2xl font-bold text-slate-900 md:text-2xl"
           >
-            Découvrez nos interventions auprès des professionnels du BTP
+            Nos formations sur le terrain
           </h2>
           <p className="mt-4 max-w-3xl text-slate-600 md:text-lg">
-            Retours de terrain, photos et contextes des sessions menées par{' '}
+            Retours d&apos;expérience, photos et contextes des sessions menées par{' '}
             <Link href={LINKS.formateurs} className="font-medium text-[var(--accent)] hover:underline">
               l&apos;équipe de formateurs
             </Link>{' '}

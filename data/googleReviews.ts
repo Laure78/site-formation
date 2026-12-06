@@ -22,6 +22,8 @@
  * ```
  */
 
+import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
+
 export type GoogleReviewSource = 'google';
 
 /** Thématique affichée sur la carte — doit refléter le contenu de l'avis. */
@@ -93,7 +95,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     source: 'google',
     theme: "pedagogie",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -107,7 +109,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     optionalRole: "Menuiserie",
     theme: "chatgpt-claude",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -120,7 +122,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     source: 'google',
     theme: "formation-ia-btp",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -133,7 +135,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     source: 'google',
     theme: "formation-ia-btp",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -148,7 +150,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     optionalRole: "Responsable de formation",
     theme: "formation-ia-btp",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -161,7 +163,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     source: 'google',
     theme: "pedagogie",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -174,7 +176,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     source: 'google',
     theme: "gain-de-temps",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   {
@@ -187,7 +189,7 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     source: 'google',
     theme: "formation-ia-btp",
     publicationStatus: "authorized",
-    sourceReviewUrl: "https://centre.contact/f/formation-intelligence-artificielle-btp-i-laure-olivie-225279/",
+    sourceReviewUrl: SCHEMA_GOOGLE_REVIEWS_VIEW_URL,
     collectedAtIso: "2026-12-05",
   },
   // END_GOOGLE_REVIEWS_CATALOG

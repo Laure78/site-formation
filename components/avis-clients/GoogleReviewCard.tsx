@@ -9,7 +9,7 @@ import { AvisClientScreenshotLightbox } from '@/components/avis-clients/AvisClie
 import { OFC_CARD } from '@/lib/ofc-interaction-classes';
 import { StarRating } from '@/components/avis-clients/StarRating';
 import { GoogleGLogo } from '@/components/avis-clients/GoogleGLogo';
-import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
+import { resolveGoogleReviewSourceLink } from '@/lib/avis-clients-review-links';
 import { clampPhotoAlt } from '@/lib/image-alt';
 
 type GoogleReviewCardProps = {
@@ -26,16 +26,15 @@ export function GoogleReviewCard({ review }: GoogleReviewCardProps) {
   const textContent = review.text.trim();
   const showText = textContent.length > 0 && !hasScreenshot;
   const isLong = textContent.length > 280;
-  const sourceHref =
-    review.sourceReviewUrl?.trim() ||
-    review.authorUrl?.trim() ||
-    SCHEMA_GOOGLE_REVIEWS_VIEW_URL;
+  const { href: sourceHref, label: sourceLinkLabel } = resolveGoogleReviewSourceLink(review);
   const themeLabel = review.theme ? AVIS_CLIENT_THEME_LABELS[review.theme] : null;
 
   const toggle = useCallback(() => setExpanded((v) => !v), []);
 
   return (
-    <article className={`${OFC_CARD} flex h-full flex-col p-6`}>
+    <article
+      className={`${OFC_CARD} flex h-full flex-col border border-slate-200/90 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition hover:border-[#377CF3]/25 hover:shadow-[0_8px_28px_rgba(55,124,243,0.08)]`}
+    >
       <header className="flex items-start gap-4">
         {review.profilePhotoUrl ? (
           <Image
@@ -130,7 +129,7 @@ export function GoogleReviewCard({ review }: GoogleReviewCardProps) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
         >
-          Voir sur Google
+          {sourceLinkLabel}
           <ExternalLink size={12} aria-hidden />
         </a>
       </footer>

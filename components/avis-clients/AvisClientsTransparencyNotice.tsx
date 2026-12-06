@@ -41,9 +41,9 @@ export function AvisClientsTransparencyNotice({
             </p>
             <p>
               Source des avis : fiche Google Business Profile OFC / Laure Olivié (extraits cités
-              fidèlement, consultés via agrégat public centre.contact le {collectedFr}). Date de collecte
-              documentée pour la note agrégée : {collectedFr}. Nous n&apos;utilisons pas la mention « avis
-              vérifiés » sans dispositif de contrôle documenté.
+              fidèlement, collecte documentée le {collectedFr}). Date de relevé de la note agrégée
+              Google : {collectedFr}. Nous n&apos;utilisons pas la mention « avis vérifiés » sans
+              dispositif de contrôle documenté.
             </p>
             <p>
               <a
