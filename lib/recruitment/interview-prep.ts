@@ -95,7 +95,7 @@ const PREP_BY_EMAIL: Record<string, RecruitmentInterviewPrep> = {
     vigilance: ['NDA en instruction', 'Expérience BTP entreprise à confirmer', 'Aligner démos sur ChatGPT/Claude OFC'],
     questions: [
       'Exemple d’échange mensuel avec une entreprise de travaux sur le GPE.',
-      'Démo ChatGPT ou Claude (pas Copilot) : synthèse ou CR chantier.',
+      'Démo ChatGPT ou Claude uniquement : synthèse ou CR chantier.',
       'Quels parcours métiers catalogue 2027 visez-vous ?',
       'NDA, statut indép., tarif jour.',
     ],

@@ -21,6 +21,7 @@
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:meta": "node scripts/check-meta-lengths.mjs",
     "check:meta-routes": "npx tsx scripts/check-meta.ts",
+    "check:interdits": "npx tsx scripts/check-interdits.ts",
     "audit:meta-lengths": "node scripts/audit-page-metadata.mjs && node scripts/check-meta-lengths.mjs",
     "audit:meta-descriptions": "node scripts/audit-meta-descriptions-quality.mjs",
     "audit:metadescriptions-seo-geo": "npx tsx scripts/audit-metadescriptions-seo-geo.ts",
