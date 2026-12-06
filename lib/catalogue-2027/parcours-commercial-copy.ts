@@ -65,4 +65,4 @@ export const PARCOURS_ORGANISATION_RESUME =
   'Organisation : cas pratiques BTP, documents anonymisés, livrables réutilisables ; outils IA (ChatGPT, Claude) selon le module.';
 
 export const PARCOURS_ADAPTATION_INTRA =
-  'Adaptation en intra-entreprise : ordre des modules, documents d’entreprise, effectif et calendrier — sur devis.';
+  'Adaptation en intra-entreprise : ordre des modules, documents d’entreprise, effectif et calendrier — tarif HT / participant identique à l’inter.';

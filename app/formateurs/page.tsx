@@ -23,7 +23,7 @@ import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 
 export const revalidate = 3600;
 
-const PAGE_TITLE = 'Nos formateurs IA BTP | Paris, Lyon, Nantes, Rennes, Bordeaux';
+const PAGE_TITLE = 'Formateurs IA BTP — équipe, IDF | Laure Olivié';
 const PAGE_DESCRIPTION =
   'Découvrez nos formateurs IA spécialisés BTP, leurs formations et leurs zones d’intervention : Île-de-France, Lyon, Nantes, Rennes et Bordeaux.';
 

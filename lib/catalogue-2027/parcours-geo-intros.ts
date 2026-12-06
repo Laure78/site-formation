@@ -50,15 +50,15 @@ const PREREQUIS: Record<ParcoursId, string> = {
 
 const FINANCEMENT: Record<ParcoursId, string> = {
   'dirigeant-pme-btp':
-    'Le parcours peut être financé module par module selon l’éligibilité OPCO ; l’intra-entreprise est sur devis. organisme de formation Laure Olivié, organisme certifié Qualiopi, dispense les sessions en présentiel.',
+    'Le parcours peut être financé module par module selon l’éligibilité OPCO ; en intra, le tarif HT / participant est identique à l’inter. organisme de formation Laure Olivié, organisme certifié Qualiopi, dispense les sessions en présentiel.',
   'charge-affaires-btp':
     'Inter ou intra en Île-de-France : calendrier confirmé après étude de votre demande. Une prise en charge Constructys peut être étudiée selon vos critères — sans garantie de remboursement.',
   'conducteur-de-travaux':
-    'Parcours complet ou modules à la carte : tarifs HT / participant sur chaque carte. Adaptation intra possible (ordre des modules, documents d’entreprise, effectif) — sur devis.',
+    'Parcours complet ou modules à la carte : tarifs HT / participant sur chaque carte. Adaptation intra possible (ordre des modules, documents d’entreprise, effectif) — tarif intra identique à l’inter.',
   'assistant-de-gestion-btp':
     'Formation non certifiante : attestation de fin de formation et certificat de réalisation. Tarif parcours (somme des modules) et prix unitaires ; pas de session datée affichée sans confirmation écrite.',
   'referent-ia-btp':
-    'Le module NUM-04 (14 h) suit les règles tarifaires du niveau 3 du catalogue. Déploiement IA et gouvernance peuvent être regroupés en intra sur devis.',
+    'Le module NUM-04 (14 h) suit les règles tarifaires du niveau 3 du catalogue. Déploiement IA et gouvernance peuvent être regroupés en intra au même tarif HT / participant.',
   'maitre-oeuvre':
     'Modules initiation (NUM-01), MOE (NUM-08) et application métier (NUM-04) : prise en charge Constructys ou Atlas selon éligibilité ; tarif intra identique à l’inter en Île-de-France.',
   'amo-btp':

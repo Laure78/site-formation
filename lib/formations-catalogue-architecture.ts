@@ -463,7 +463,7 @@ export const CATALOGUE_POSITIONNEMENT = {
     'Parcours par métier pour les PME du BTP',
     'Présentiel en Île-de-France',
     'Modules disponibles et ouverture 2027 explicites',
-    'Tarifs inter clairs, intra sur devis',
+    'Tarifs inter et intra identiques (HT / participant)',
     'Organisme certifié Qualiopi',
   ] as const,
 };

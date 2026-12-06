@@ -147,7 +147,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'Combien coûte une formation ?',
-    a: `Le Niveau 1 (4 h) en interentreprises à Paris 12e coûte ${TARIF_PARTICIPANT_NIV01_HT} € HT par participant. En intra, dans vos locaux en Île-de-France, le tarif est établi sur devis.`,
+    a: `Le Niveau 1 (4 h) coûte ${TARIF_PARTICIPANT_NIV01_HT} € HT par participant, en inter à Paris 12e comme en intra dans vos locaux en Île-de-France (même grille tarifaire).`,
   },
   {
     q: 'La formation est-elle finançable ?',

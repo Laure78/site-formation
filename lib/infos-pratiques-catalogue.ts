@@ -21,6 +21,7 @@ import { withQuestionnairePositionnementMention } from '@/lib/questionnaire-posi
 import {
   MENTIONS_TVA_INTRA_COURTE,
   PREREQUIS_NIVEAU_2,
+  tarifHtDepuisBadgeCatalogue,
 } from '@/lib/tarifs-sessions';
 import {
   libelleTarifParticipantCatalogue,
@@ -471,7 +472,10 @@ function tarifPourRef(ref: FormationCode): string {
   if (!formation || !entry) {
     throw new Error(`[getInfosPratiquesForCatalogue] Référence inconnue : ${ref}`);
   }
-  return `Sur devis (${entry.effectif.toLowerCase()}). ${MENTIONS_TVA_INTRA_COURTE}`;
+  const tarifHt = tarifHtDepuisBadgeCatalogue(
+    entry.level === 'DÉBUTANT' ? 'DÉBUTANT' : 'AVANCÉ',
+  );
+  return `${libelleTarifParticipantCatalogue(tarifHt)} (${entry.effectif.toLowerCase()}). ${MENTIONS_TVA_INTRA_COURTE}`;
 }
 
 export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormation {

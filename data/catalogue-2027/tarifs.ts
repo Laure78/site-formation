@@ -13,8 +13,8 @@ import { prixInterHtPourNiveau } from './module-niveaux';
 
 export { TARIF_JOURNEE_7H_INTER_HT, TARIF_NUM01_4H_INTER_HT };
 
-/** Intra-entreprise et plan de formation — pas de montant catalogue. */
-export const TARIF_INTRA_LIBELLE = 'Sur devis' as const;
+/** Intra-entreprise — grille alignée sur l’inter (source SITE_TARIFS). */
+export const TARIF_INTRA_LIBELLE = 'Identique à l’inter (même grille HT / participant)' as const;
 
 /** Prix d’un module catalogue — dérivé du niveau pédagogique. */
 export function prixModuleInterHt(

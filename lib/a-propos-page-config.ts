@@ -40,7 +40,7 @@ export const A_PROPOS_PAGE_META_TITLE =
   'Organisme formation IA BTP certifié Qualiopi | Laure Olivié' as const;
 
 export const A_PROPOS_PAGE_META_DESCRIPTION =
-  'Organisme certifié Qualiopi, Laure Olivié accompagne les PME du BTP avec une équipe de formateurs en intelligence artificielle — présentiel IDF, intra à Bordeaux, Lyon, Nantes et Rennes.' as const;
+  'Laure Olivié, organisme de formation IA pour les PME du BTP certifié Qualiopi : fondatrice, équipe et méthode CRAFT. Sessions en présentiel en Île-de-France.' as const;
 
 export const A_PROPOS_SPECIALISATION_INTRO = [
   'Nous connaissons les contraintes des entreprises du bâtiment et des travaux publics : rentabilité des chantiers, délais, appels d’offres, production documentaire et organisation des équipes.',

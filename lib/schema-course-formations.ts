@@ -175,7 +175,8 @@ function buildCatalogOffer(
     return tarifHtDepuisBadgeCatalogue(entry.level);
   })();
   if (offer.price == null) {
-    offer.description = 'Session intra ou interentreprises — tarif sur devis';
+    offer.description =
+      'Session intra ou inter — tarif HT / participant selon grille catalogue (identique en intra et en inter)';
     delete offer.price;
   }
   return offer;
@@ -313,7 +314,7 @@ function buildDedicatedFormationCourseObject(opts: {
   if (priceString != null) {
     offer.price = priceString;
   } else {
-    offer.description = 'Session intra sur devis';
+    offer.description = 'Session intra — tarif HT / participant identique à l’inter (grille catalogue)';
   }
   return {
     ...buildFormationFicheCourseJsonLd({

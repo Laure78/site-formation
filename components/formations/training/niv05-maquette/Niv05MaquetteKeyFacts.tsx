@@ -22,7 +22,7 @@ export function Niv05MaquetteKeyFacts({ effectifMin, effectifMax, levelBadgeLabe
             { icon: Clock, sub: '4 h · 240 min' },
             {
               icon: Coins,
-              sub: `${formatNumberFr(TARIF_PARTICIPANT_NIV05_HT)} € HT / participant (inter)`,
+              sub: `${formatNumberFr(TARIF_PARTICIPANT_NIV05_HT)} € HT / participant`,
             },
             { icon: MapPin, sub: SITE_FORMATION_MODALITE_ENCART },
             { icon: Users, sub: `${effectifMin} à ${effectifMax} participants` },
@@ -37,7 +37,7 @@ export function Niv05MaquetteKeyFacts({ effectifMin, effectifMax, levelBadgeLabe
           ))}
         </div>
         <p className="mt-3 text-center text-xs text-slate-500 lg:text-left">
-          Session intra sur devis — TVA exonérée, article 261-4-4° du CGI. Financement OPCO possible selon
+          Tarif intra identique à l’inter — TVA exonérée, article 261-4-4°-a du CGI. Financement OPCO possible selon
           éligibilité.
         </p>
       </div>

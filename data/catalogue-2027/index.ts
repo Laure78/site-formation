@@ -42,6 +42,7 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
     'Prise en charge OPCO/Constructys selon éligibilité — une prise en charge peut être étudiée selon votre situation et les critères du financeur.',
   modalitesPaiement: SITE_PAYMENT_COPY.acompteSolde,
   subrogation: SITE_PAYMENT_COPY.subrogationOpco,
-  intraTarif: 'Intra-entreprise et plan de formation : sur devis',
+  intraTarif:
+    'Intra-entreprise : même grille tarifaire qu’en inter (HT / participant), 6 à 12 participants en général',
   pasCpf: 'Ces formations ne sont pas éligibles au CPF.',
 } as const;
