@@ -65,18 +65,6 @@ export const IA_OUTILS_BTP_CATALOGUE: readonly IaOutilBtpCatalogueRow[] = [
     taughtInFormation: false,
   },
   {
-    id: 'copilot',
-    tool: 'Microsoft Copilot',
-    editor: 'Microsoft',
-    editorDocUrl: 'https://www.microsoft.com/fr-fr/copilot',
-    usageBtp:
-      'Aider à rédiger dans Word ou Outlook lorsque Microsoft 365 Copilot est déployé dans l’entreprise.',
-    limits: 'Licence et périmètre M365 requis ; non pratiqué en session OFC.',
-    resourceHref: LINKS.outilsIaBtp,
-    resourceLabel: 'Cette page — sélection d’outils',
-    taughtInFormation: false,
-  },
-  {
     id: 'perplexity',
     tool: 'Perplexity',
     editor: 'Perplexity AI',

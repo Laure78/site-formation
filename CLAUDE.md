@@ -51,7 +51,7 @@ Ces règles sont porteuses. Le détail complet est dans `.cursorrules` ; voici c
 
 ⦿ **Images (SEO + WCAG)** : alt factuel + 1 mot-clé, ≤ 125 car., sans « image de » ; décoratif → `alt=""` ; alts centralisés (`lib/photos.ts`, `lib/client-logos.ts`) ; 1 seule image/article de blog (hero).
 
-⦿ **Qualiopi (juridique — ne jamais retirer)** : footer avec SIRET `905 244 281 00010` + NDA `11788515078` + « Cet enregistrement ne vaut pas agrément de l'État » + `<QualiopiBadge />` (jamais le logo seul). Fiches formation : les 9 sections réglementaires via `InfosQualiopi`/`CatalogueInfosQualiopi`, aucune supprimée. Jamais « financement garanti » → « financement OPCO possible selon éligibilité ». Toute promesse chiffrée → `<DisclaimerGains />`.
+⦿ **Qualiopi (juridique — ne jamais retirer)** : footer avec SIRET `905 244 281 00028` + NDA `11788515078` + « Cet enregistrement ne vaut pas agrément de l'État » + `<QualiopiBadge />` (jamais le logo seul). Fiches formation : les 9 sections réglementaires via `InfosQualiopi`/`CatalogueInfosQualiopi`, aucune supprimée. Jamais « financement garanti » → « financement OPCO possible selon éligibilité ». Toute promesse chiffrée → `<DisclaimerGains />`.
 
 ## Les deux marques (séparation stricte)
 

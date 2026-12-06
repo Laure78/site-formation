@@ -31,7 +31,7 @@ export const metadata = createPageMetadata({
 });
 
 const EN_BREF =
-  'Pour une entreprise du bâtiment ou des travaux publics, ChatGPT (OpenAI) et Claude (Anthropic) aident sur devis, DCE (dont CCTP), mémoires techniques et comptes rendus — avec relecture métier obligatoire. D’autres assistants (Gemini, Copilot, Perplexity, Le Chat de Mistral AI) peuvent compléter une veille ou la bureautique ; ils ne sont pas enseignés au catalogue OFC.';
+  'Pour une entreprise du bâtiment ou des travaux publics, ChatGPT (OpenAI) et Claude (Anthropic) aident sur devis, DCE (dont CCTP), mémoires techniques et comptes rendus — avec relecture métier obligatoire. D’autres assistants (Gemini, Perplexity, Le Chat de Mistral AI) peuvent compléter une veille ou la bureautique ; ils ne sont pas enseignés au catalogue OFC.';
 
 const ARTICLES_OUTILS = [
   {
@@ -284,14 +284,6 @@ export default function OutilsIABTPPage() {
             <li>
               <a href="https://gemini.google/" className={OFC_LINK} target="_blank" rel="noopener noreferrer">
                 Google — Gemini
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.microsoft.com/fr-fr/copilot"
-                className={OFC_LINK} target="_blank" rel="noopener noreferrer"
-              >
-                Microsoft — Copilot
               </a>
             </li>
             <li>

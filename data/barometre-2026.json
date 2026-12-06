@@ -37,7 +37,6 @@
   "toolsAlreadyUsed": [
     { "label": "ChatGPT (compte perso ou pro)", "count": 12, "n": 20 },
     { "label": "Claude", "count": 5, "n": 20 },
-    { "label": "Copilot Microsoft 365", "count": 4, "n": 20 },
     { "label": "Gemini", "count": 2, "n": 20 },
     { "label": "Aucun outil IA à ce jour", "count": 7, "n": 20 }
   ],
