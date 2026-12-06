@@ -4,6 +4,7 @@
  */
 import type { FormationIaMetierBtpConfig } from '@/lib/formation-ia-metier-btp-types';
 import {
+  formationCatalogueCardDescription,
   formationCatalogueLinkLabel,
   getCatalogueFormationsCount,
   getFormationCatalogueByRef,
@@ -102,27 +103,27 @@ const ALL_FORMATION_CATALOGUE_CORE: ContextualLinkCard[] = [
   {
     href: LINKS.formationIaBtpNiveau1BatimentTp,
     title: formationCatalogueLinkLabel(NIV01),
-    description: 'Devis, CR chantier, emails — session 4 h Qualiopi.',
+    description: formationCatalogueCardDescription('NIV-01', 'Devis, CR chantier, emails'),
   },
   {
     href: LINKS.formationAO,
     title: formationCatalogueLinkLabel(NIV02),
-    description: 'DCE, mémoire technique, analyse CCTP avec Claude AI.',
+    description: formationCatalogueCardDescription('NIV-02', 'DCE, mémoire technique, analyse CCTP avec Claude AI'),
   },
   {
     href: LINKS.formationConduiteTravauxSuiviChantier,
     title: formationCatalogueLinkLabel(NIV03),
-    description: 'Skills Claude, CCTP, PPSPS, CR, réception chantier — 8 participants max.',
+    description: formationCatalogueCardDescription('NIV-03', 'Skills Claude, CCTP, PPSPS, CR, réception chantier'),
   },
   {
     href: LINKS.formationMaitriserClaudeAiBtp,
     title: formationCatalogueLinkLabel(NIV04),
-    description: 'Projets, Skills, Cowork, connecteurs, Claude Code — matin 9h–13h.',
+    description: formationCatalogueCardDescription('NIV-04', 'Projets, Skills, Cowork, connecteurs, Claude Code'),
   },
   {
     href: LINKS.formationIaMaitriseOeuvre,
     title: formationCatalogueLinkLabel(NIV05),
-    description: 'DCE, CR chantier, OS, courriers MOE et réserves — 3 à 8 participants.',
+    description: formationCatalogueCardDescription('NIV-05', 'DCE, CR chantier, OS, courriers MOE et réserves'),
   },
   {
     href: LINKS.financement,

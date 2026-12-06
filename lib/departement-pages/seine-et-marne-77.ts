@@ -1,3 +1,4 @@
+import { libelleEffectifCatalogueGrille } from '@/data/formations';
 import { LINKS } from '@/lib/internal-links';
 import type { DepartementPageData } from '@/lib/departement-pages/types';
 import { buildDeptMetaDescription } from '@/lib/meta-description';
@@ -40,7 +41,7 @@ export const DEPARTEMENT_SEINE_ET_MARNE_77: DepartementPageData = {
     },
     {
       q: 'Combien de participants par session ?',
-      a: "Jusqu'à 12 pour le niveau 1, effectifs réduits pour les niveaux avancés — selon le programme catalogue choisi. Idéal pour une équipe chantier + support d’une PME seine-et-marnaise.",
+      a: `${libelleEffectifCatalogueGrille()} — selon le programme catalogue choisi. Idéal pour une équipe chantier + support d’une PME seine-et-marnaise.`,
     },
   ],
   metierPertinent: {

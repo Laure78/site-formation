@@ -15,8 +15,10 @@ import {
 } from '@/lib/tarifs-catalogue-participant';
 import { FORMATION_HORAIRES_JOURNEE_7H } from '@/lib/formation-niveaux-officiels';
 
-/** Effectif standard — toutes les formations catalogue IA BTP (niveaux 1, 2 et 3). */
+/** Effectif minimum — Niveaux 1 et 3 du catalogue IA BTP. */
 export const CATALOGUE_EFFECTIF_MIN = 6 as const;
+/** Effectif minimum — Niveau 2 (sessions avancées 7 h). */
+export const CATALOGUE_EFFECTIF_MIN_NIVEAU_2 = 5 as const;
 export const CATALOGUE_EFFECTIF_MAX = 12 as const;
 
 export type FormationNiveau = 1 | 2 | 3;
@@ -91,8 +93,8 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-01',
     duree: '4 h',
     horaires: '9h00 – 13h00',
-    effectifMin: 6,
-    effectifMax: 12,
+    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV01_HT,
     accroche:
@@ -167,8 +169,8 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-02',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: 6,
-    effectifMax: 12,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV02_HT,
     accroche:
@@ -203,8 +205,8 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-07',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: 6,
-    effectifMax: 12,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV03_HT,
     accroche:
@@ -239,8 +241,8 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-03',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: 6,
-    effectifMax: 12,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV04_HT,
     accroche:
@@ -276,8 +278,8 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau 2 — Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: 6,
-    effectifMax: 12,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV05_HT,
     accroche:
@@ -312,7 +314,7 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau 2',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV02_HT,
@@ -346,9 +348,9 @@ export const FORMATIONS: readonly Formation[] = [
     theme: 'maitrise-oeuvre',
     niveau: 2,
     niveauLabel: 'Niveau 2',
-    duree: '4 h',
-    horaires: '9h00 – 13h00 ou 13h30 – 17h30',
-    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    duree: '7 h',
+    horaires: FORMATION_HORAIRES_JOURNEE_7H,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV02_HT,
@@ -508,8 +510,8 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: 6,
-    effectifMax: 12,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV09_HT,
     accroche:
@@ -684,6 +686,19 @@ export function libelleEffectifFormation(
     return `${f.effectifMax} participants`;
   }
   return `${f.effectifMin} à ${f.effectifMax} participants`;
+}
+
+/** Effectifs catalogue — une ligne pour pages départements, livret, FAQ. */
+export function libelleEffectifCatalogueGrille(): string {
+  return `${CATALOGUE_EFFECTIF_MIN} à ${CATALOGUE_EFFECTIF_MAX} participants (Niveaux 1 et 3), ${CATALOGUE_EFFECTIF_MIN_NIVEAU_2} à ${CATALOGUE_EFFECTIF_MAX} (Niveau 2)`;
+}
+
+/** Durées catalogue — livret et pages institutionnelles. */
+export function libelleDureesCatalogueLivret(): string {
+  const n1 = getFormationByCode('NIV-01')!;
+  const n2 = getFormationByCode('NIV-05')!;
+  const n3 = getFormationByCode('NIV-10')!;
+  return `${n1.duree}, ${n2.duree} ou ${n3.duree} selon le niveau`;
 }
 
 export function libelleEffectifMaxFormation(f: Pick<Formation, 'effectifMax'>): string {

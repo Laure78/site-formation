@@ -32,11 +32,19 @@ import { isProgrammePdfObsoleteForLegacyCode } from '@/lib/catalogue-2027/pdf-pr
 
 export type CatalogueLevel = 'DÉBUTANT' | 'AVANCÉ';
 
+/** Description carte maillage — durée, effectif et tarif depuis la source catalogue. */
+export function formationCatalogueCardDescription(
+  ref: string,
+  pitch: string,
+): string {
+  const entry = getFormationCatalogueByRef(ref);
+  if (!entry) return pitch;
+  const tarif = libelleTarifParcoursCatalogue(getFormationByCode(ref)!);
+  return `${pitch} — ${entry.duree}, ${entry.effectif.toLowerCase()}, ${tarif}.`;
+}
+
 /** Tarif affiché sur le catalogue public — HT / participant uniquement. */
 export function libelleTarifParcoursCatalogue(f: Formation): string {
-  if (f.code === 'NIV-12') {
-    return `Sur demande — grille inter ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (session 7 h)`;
-  }
   if (f.tarifParticipantHt && f.tarifParticipantHt > 0) {
     return libelleTarifParticipantCatalogue(f.tarifParticipantHt);
   }

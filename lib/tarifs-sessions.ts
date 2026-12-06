@@ -9,6 +9,7 @@ import {
   FORMATION_NIV02,
   getFormationByCode,
   libelleDureeFormation,
+  libelleEffectifCatalogueGrille,
   libelleEffectifFormation,
   libelleEffectifMaxFormation,
   PRIX_NIVEAU_1_HT,
@@ -33,6 +34,11 @@ import {
 export type TarifDureeHeures = 2 | 4 | 7 | 14;
 
 export const SESSION_DUREE_LIBELLE = FORMATION_NIV01.duree;
+
+/** Grille HT / participant — inter et intra identiques (pages commerciales, intra). */
+export function libelleGrilleTarifCatalogueHtParticipant(): string {
+  return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (niveau 1 · 4 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (niveau 2 · 7 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} (niveau 3 · 14 h) — ${libelleEffectifCatalogueGrille()}.`;
+}
 
 /** NIV-04 — session matin uniquement */
 export const SESSION_DUREE_MATIN_NIV04 = libelleDureeFormation(getFormationByCode('NIV-04')!);

@@ -49,8 +49,11 @@ export const TARIF_NUM01_4H_INTER_HT = TARIF_PARTICIPANT_NIV01_HT;
 /** @deprecated Alias — préférer TARIF_PARTICIPANT_NIV02_HT. */
 export const TARIF_PARTICIPANT_NIVEAU_2_4H_HT = TARIF_PARTICIPANT_NIV02_HT;
 
-/** Minimum participants — sessions convoquées par un réseau. */
+/** Minimum participants — sessions convoquées par un réseau (Niveaux 1 et 3). */
 export const SESSION_CONVOQUEE_MIN_PARTICIPANTS = 6 as const;
+
+/** Minimum participants — Niveau 2 (7 h). */
+export const SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS = 5 as const;
 
 /** « 310 € HT / participant » — format d’affichage catalogue (sessions avancées 7 h). */
 export function libelleTarifParticipantCatalogue(tarifHt: number): string {

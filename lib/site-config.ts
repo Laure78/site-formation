@@ -302,6 +302,10 @@ export const SITE_TVA_FORMATION = {
     'https://bofip.impots.gouv.fr/bofip/1436-les-operations-exonerees-de-tva-sans-droit-a-deduction/les-exonerations-legales.html',
 } as const;
 
+/** Libellé intra — grille identique à l’inter (financement, parcours, pages commerciales). */
+export const SITE_INTRA_TARIF_IDENTIQUE_COPY =
+  'Tarif identique en intra-entreprise (dans vos locaux, en Île-de-France ou à Bordeaux, Lyon, Nantes, Rennes sur demande).' as const;
+
 export const SITE_TARIFS = {
   /** Niveau 1 — Les bases de l’IA (4 h). */
   participant4hNiveau1: 150,

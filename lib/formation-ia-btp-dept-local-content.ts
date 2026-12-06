@@ -1,4 +1,4 @@
-import { CATALOGUE_NIV_RANGE } from '@/data/formations';
+import { CATALOGUE_NIV_RANGE, libelleEffectifCatalogueGrille } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { LINKS } from '@/lib/internal-links';
@@ -96,7 +96,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
       },
       {
         q: 'Combien de participants par session ?',
-        a: "Jusqu'à 12 pour le niveau 1, effectifs réduits pour les niveaux 2.",
+        a: libelleEffectifCatalogueGrille(),
       },
     ],
     internalLinks: [

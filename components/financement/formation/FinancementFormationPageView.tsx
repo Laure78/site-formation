@@ -35,6 +35,7 @@ import { FC_CARD, FC_CTA_SECONDARY, FC_SUBTITLE } from '@/lib/financement-constr
 import {
   SITE,
   SITE_FINANCEMENT,
+  SITE_INTRA_TARIF_IDENTIQUE_COPY,
   SITE_PAYMENT_COPY,
   SITE_TARIFS,
   SITE_TVA_FORMATION,
@@ -392,13 +393,7 @@ export function FinancementFormationPageView() {
                 <TarifRow label="Niveau 2 — Avancé — 7 h" value={tarifNiv2} />
                 <TarifRow label="Niveau 3 — Approfondi — 14 h" value={tarifNiv3} border={false} />
               </dl>
-              <p className="mt-4 text-sm text-[#64748B]">
-                Intra-entreprise :{' '}
-                <Link href={LINKS.contact} className="font-medium text-[#377CF3] hover:underline">
-                  sur devis
-                </Link>
-                .
-              </p>
+              <p className="mt-4 text-sm text-[#64748B]">{SITE_INTRA_TARIF_IDENTIQUE_COPY}</p>
               <p className="mt-3 text-xs leading-relaxed text-[#64748B]">
                 Prise en charge OPCO selon éligibilité — un reste à charge peut s’appliquer.
               </p>

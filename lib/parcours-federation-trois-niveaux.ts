@@ -4,11 +4,13 @@
  */
 import { LINKS } from '@/lib/internal-links';
 import { DEV_WEB_IA_FORMATION_TITRE } from '@/lib/formation-developpement-web-ia-content';
+import { FORMATION_NIV05 } from '@/data/formations';
 import {
   libelleTarifParticipantCatalogue,
+  SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS,
   SESSION_CONVOQUEE_MIN_PARTICIPANTS,
   TARIF_PARTICIPANT_NIV01_HT,
-  TARIF_PARTICIPANT_NIV09_HT,
+  TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
 
@@ -19,8 +21,7 @@ export type FederationParcoursNiveau = {
   title: string;
   formatLabel: string;
   description: string;
-  /** Complément niveau 3 (salon / démo). */
-  note?: string;
+  effectifMin: number;
   tarifHtParParticipant: number;
   /** Ex. « par jour » pour le niveau 3. */
   tarifSuffix?: string;
@@ -35,6 +36,7 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
     formatLabel: '4 heures',
     description:
       'Découvrir et utiliser l’IA générative dans les tâches professionnelles du BTP : mails, devis, comptes rendus, documents chantier et premiers cas d’usage métier.',
+    effectifMin: SESSION_CONVOQUEE_MIN_PARTICIPANTS,
     tarifHtParParticipant: TARIF_PARTICIPANT_NIV01_HT,
     /** Pas la fiche NIV-01 : réservée à la carte CPB sur `/partenaires` (1 URL / page). */
     programmeHref: LINKS.formationsCatalogueModules,
@@ -42,11 +44,12 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
   },
   {
     niveau: 2,
-    title: 'Niveau 2 — Perfectionnement',
-    formatLabel: '4 heures',
+    title: 'Niveau 2 — Avancé',
+    formatLabel: FORMATION_NIV05.duree,
     description:
       'Approfondir l’utilisation de l’IA sur les appels d’offres, la conduite de travaux, Claude AI et la maîtrise d’œuvre.',
-    tarifHtParParticipant: TARIF_PARTICIPANT_NIV09_HT,
+    effectifMin: SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS,
+    tarifHtParParticipant: TARIF_PARTICIPANT_NIV02_HT,
     programmeHref: LINKS.formationsIaDisponibles,
     programmeLabel: 'Catalogue — formations IA disponibles',
   },
@@ -56,8 +59,7 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
     formatLabel: '14 heures sur 2 jours (2 × 7 h)',
     description:
       'Concevoir et déployer ses propres applications et outils métier BTP avec l’IA, sans être développeur.',
-    note:
-      'C’est notamment ce que nous avons évoqué lors de la démonstration réalisée par Mess sur le salon.',
+    effectifMin: SESSION_CONVOQUEE_MIN_PARTICIPANTS,
     tarifHtParParticipant: TARIF_PARTICIPANT_NIV10_14H_HT,
     programmeHref: LINKS.formationDeveloppementWebIaSansCoder,
     programmeLabel: 'Programme niveau 3 — création et déploiement d’applications métier BTP',
@@ -73,4 +75,4 @@ export function libelleTarifFederationParParticipant(
 }
 
 export const FEDERATION_PARCOURS_INTRO =
-  'Tarifs HT / participant pour les sessions convoquées par un réseau ou une entreprise. Minimum 6 participants par session.' as const;
+  'Tarifs HT / participant pour les sessions convoquées par un réseau ou une entreprise. Minimum 6 participants (Niveaux 1 et 3), 5 participants (Niveau 2).' as const;

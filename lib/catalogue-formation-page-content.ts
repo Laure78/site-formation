@@ -1165,7 +1165,7 @@ const NIV_09: CatalogueFormationPageContent = {
   ],
   intraExtraBullets: [
     'Intra-entreprise : dans vos locaux en Île-de-France',
-    'Tarif sur devis',
+    `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV09_HT)}, même grille qu’en inter (${MENTIONS_TVA_REGIMES_COURT})`,
   ],
   iaLimits: [
     { iaAide: 'Rédiger brouillons (devis, CR, courriers, synthèses DCE)', validation: 'Relire et valider avant envoi client ou marché' },

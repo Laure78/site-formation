@@ -5,6 +5,8 @@
 import { CPB_NOM_COMPLET, CPB_OFFICIAL_URL } from '@/lib/cpb';
 import { CONTACT } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
+import { SITE_PAYMENT_COPY } from '@/lib/site-config';
+import { libelleGrilleTarifCatalogueHtParticipant } from '@/lib/tarifs-sessions';
 import { ALT_LOGO_CPB } from '@/lib/client-logos';
 
 export const INTRA_PATH = LINKS.formationIaIntraEntrepriseBtp;
@@ -210,7 +212,7 @@ export const INTRA_PRATIQUE = {
     },
     {
       label: 'Tarif',
-      text: 'Sur devis selon le programme, la durée, l’effectif et l’adaptation.',
+      text: `Grille catalogue identique à l’inter : ${libelleGrilleTarifCatalogueHtParticipant()}`,
     },
     {
       label: 'Accessibilité',
@@ -218,7 +220,7 @@ export const INTRA_PRATIQUE = {
     },
   ],
   financement:
-    'Une prise en charge peut être possible selon votre situation et les critères de l’organisme financeur. Elle reste soumise à son accord.',
+    `Une prise en charge peut être possible selon votre situation et les critères de l’organisme financeur (Constructys ou autre OPCO). Elle reste soumise à son accord. ${SITE_PAYMENT_COPY.subrogationOpco}`,
   financementHref: LINKS.financement,
   financementLabel: 'Financement des formations IA BTP',
 } as const;
@@ -246,7 +248,7 @@ export const INTRA_FAQ = [
   },
   {
     q: 'Comment connaître le tarif ?',
-    a: 'Un devis est établi après qualification du besoin.',
+    a: `La grille catalogue est identique en intra et en inter : ${libelleGrilleTarifCatalogueHtParticipant()} Un devis détaille le montant total selon le programme et l’effectif retenus.`,
   },
 ] as const;
 

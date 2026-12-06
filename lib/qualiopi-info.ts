@@ -168,7 +168,7 @@ function tarifsPourCatalogue(entry: FormationCatalogueEntry): { inter: string; i
   }
   if (entry.ref === 'NIV-12') {
     const label = `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (${effectif})`;
-    return { inter: 'Session inter sur demande', intra: label };
+    return { inter: label, intra: label };
   }
   if (formation?.tarifParticipantHt && formation.tarifParticipantHt > 0) {
     const label = `${libelleTarifParticipantCatalogue(formation.tarifParticipantHt)} (${effectif})`;

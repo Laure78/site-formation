@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {
-  FEDERATION_PARCOURS_EFFECTIF_MIN,
   FEDERATION_PARCOURS_INTRO,
   FEDERATION_PARCOURS_TROIS_NIVEAUX,
   libelleTarifFederationParParticipant,
@@ -37,14 +36,11 @@ export function PartenairesParcoursTroisNiveauxSection() {
             </h3>
             <p className="mt-2 text-sm font-semibold text-[#334155]">Format : {niveau.formatLabel}</p>
             <p className="mt-3 text-base leading-relaxed text-[#475569]">{niveau.description}</p>
-            {niveau.note ? (
-              <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{niveau.note}</p>
-            ) : null}
             <p className="mt-4 font-display text-lg font-bold text-[#377CF3]">
               Tarif : {libelleTarifFederationParParticipant(niveau.tarifHtParParticipant, niveau.tarifSuffix)}
             </p>
             <p className="mt-1 text-sm text-[#64748B]">
-              Minimum : {FEDERATION_PARCOURS_EFFECTIF_MIN} participants
+              Minimum : {niveau.effectifMin} participants
             </p>
             <p className="mt-4">
               <Link href={niveau.programmeHref} className={`${OFC_LINK} text-sm font-semibold`}>

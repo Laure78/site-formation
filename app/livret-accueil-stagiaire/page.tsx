@@ -22,12 +22,12 @@ import {
   createPageMetadata,
   siteAbsoluteUrl,
 } from '@/lib/seo';
-import {
-  MODALITE_FORMATIONS_PRESENTIEL,
-  SESSION_DUREE_LIBELLE,
-} from '@/lib/tarifs-sessions';
+import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
 import { SCHEMA_CONTACT, SCHEMA_GEO, SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
-import { EFFECTIF_CATALOGUE_MAX } from '@/data/formations';
+import {
+  libelleDureesCatalogueLivret,
+  libelleEffectifCatalogueGrille,
+} from '@/data/formations';
 
 export const revalidate = 3600;
 
@@ -199,9 +199,8 @@ export default function LivretAccueilStagiairePage() {
               Île-de-France.
             </p>
             <p>
-              Durée type du catalogue : <strong>{SESSION_DUREE_LIBELLE}</strong> (selon fiche formation).
-              Effectif : de 1 à {EFFECTIF_CATALOGUE_MAX} participants selon le parcours — détail sur chaque
-              fiche. Un poste informatique par participant, ou un binôme si vous préférez travailler à
+              Durées catalogue : <strong>{libelleDureesCatalogueLivret()}</strong>. Effectif :{' '}
+              {libelleEffectifCatalogueGrille()} — détail sur chaque fiche. Un poste informatique par participant, ou un binôme si vous préférez travailler à
               deux sur les mêmes exercices.
             </p>
             <p>

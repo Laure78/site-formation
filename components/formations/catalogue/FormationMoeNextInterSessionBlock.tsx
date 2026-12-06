@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CalendarDays } from 'lucide-react';
 import { TrainingSection } from '@/components/formations/training/TrainingSection';
 import { CtaVisio } from '@/components/CtaVisio';
+import { CATALOGUE_EFFECTIF_MIN_NIVEAU_2 } from '@/data/formations';
 import { SITE_SIEGE_LIEU_COURT } from '@/lib/site-config';
 import {
   formatSessionDateFr,
@@ -44,7 +45,7 @@ export async function FormationMoeNextInterSessionBlock({ formationSlug }: Props
       ) : (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-6">
           <p className="text-base leading-relaxed text-slate-700">
-            Session intra possible dès 6 participants — demandez une date.
+            Session intra possible dès {CATALOGUE_EFFECTIF_MIN_NIVEAU_2} participants — demandez une date.
           </p>
           <div className="mt-4">
             <CtaVisio src="fiche-moe-date" variant="primary" />
