@@ -9,7 +9,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
  * GA4 — optionnel via NEXT_PUBLIC_GA_MEASUREMENT_ID (ex. G-XXXXXXXXXX).
  * Chargé en `lazyOnload` après consentement cookies (RGPD + perf).
  *
- * Conversions à marquer dans GA4 Admin : cta_rdv_click, download_guide, blog_read_complete.
+ * Conversions à marquer dans GA4 Admin : clic_visio, rdv_click, cta_rdv_click, download_guide, blog_read_complete.
  */
 export function GoogleAnalytics() {
   const consent = useCookieConsent();

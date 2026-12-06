@@ -5,6 +5,7 @@ import {
 } from '@/lib/tarifs-applications-metier-btp';
 import { MentionTvaAsterisque } from '@/components/MentionTVA';
 import { CtaDevis } from '@/components/CtaDevis';
+import { CtaVisio } from '@/components/CtaVisio';
 import { CTA_TELECHARGER_PROGRAMME_LABEL } from '@/lib/cta-programme-label';
 import { trainingDevisHref } from '@/lib/training-page-helpers';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
@@ -69,8 +70,13 @@ export function ApplicationMetierFormationHero({ config, stepBadge }: Props) {
         <FormationHeroOutilsNote catalogueRef={config.ref} className="mt-5" />
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <CtaVisio
+            src={`formation-${config.slug}-hero`}
+            className="inline-flex min-h-11 w-full items-center justify-center px-6 py-3 sm:w-auto"
+          />
           <CtaDevis
             href={trainingDevisHref(config.h1)}
+            variant="secondary"
             className="inline-flex min-h-11 w-full items-center justify-center px-6 py-3 sm:w-auto"
           />
           <a

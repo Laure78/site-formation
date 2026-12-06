@@ -32,7 +32,7 @@ export type CtaVisioProps = Omit<
 };
 
 /**
- * CTA visio unique — `/prendre-rdv`, libellé « Prendre RDV » ({@link CTA_RDV_LABEL}).
+ * CTA visio unique — `/prendre-rdv`, libellé {@link CTA_RDV_LABEL}.
  */
 export function CtaVisio({
   src,

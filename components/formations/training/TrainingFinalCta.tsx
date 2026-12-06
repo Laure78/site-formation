@@ -132,8 +132,9 @@ export function TrainingFinalCta({
   variant = 'light',
   visioSrc = 'training-final-cta',
 }: Props) {
-  const resolvedPrimary = primaryHref ?? devisHref ?? LINKS.prendreRdv;
-  const resolvedSecondary = secondaryHref ?? LINKS.contact;
+  const resolvedPrimary = primaryHref ?? LINKS.prendreRdv;
+  const resolvedSecondary =
+    secondaryHref ?? (devisHref && devisHref !== resolvedPrimary ? devisHref : LINKS.contact);
   const isDark = variant === 'dark';
 
   return (

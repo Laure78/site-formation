@@ -178,7 +178,7 @@ const DEFAULT_FINAL_CTA = {
   title: 'Vous souhaitez former votre équipe à l’IA ?',
   description:
     'Cadrage métier, niveau et cas pratiques avant la session pour adapter le programme.',
-  primaryLabel: 'Prendre RDV',
+  primaryLabel: 'Réservez votre visio découverte gratuite',
   primaryHref: LINKS.prendreRdv,
   secondaryLabel: 'Demander un devis',
   secondaryHref: LINKS.contact,
@@ -336,7 +336,7 @@ const NIV_01: CatalogueFormationPageContent = {
     title: 'Vous souhaitez former votre équipe à l’IA ?',
     description:
       'Les besoins et cas d’usage de votre entreprise sont étudiés avant la session, pour adapter le programme à votre équipe.',
-    primaryLabel: 'Prendre RDV',
+    primaryLabel: 'Réservez votre visio découverte gratuite',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,
@@ -1043,7 +1043,7 @@ const NIV_13: CatalogueFormationPageContent = {
     title: 'Prêt à automatiser une première tâche métier ?',
     description:
       'Demandez le programme ou un devis pour une session intra dans vos locaux — Île-de-France uniquement.',
-    primaryLabel: 'Prendre RDV',
+    primaryLabel: 'Réservez votre visio découverte gratuite',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,
@@ -1121,7 +1121,7 @@ const NIV_14: CatalogueFormationPageContent = {
     title: 'Quel processus voulez-vous automatiser ?',
     description:
       'Indiquez le cas d’usage, les outils de votre équipe et le nombre de participants — réponse sous 48 h ouvrées.',
-    primaryLabel: 'Prendre RDV',
+    primaryLabel: 'Réservez votre visio découverte gratuite',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,

@@ -1,8 +1,10 @@
 /**
  * Liste les occurrences de termes interdits ou à contrôler (charte éditoriale).
  * Usage : npx tsx scripts/check-interdits.ts
+ *         npx tsx scripts/check-interdits.ts --modalite  (E1 : distanciel / à distance / en ligne / e-learning uniquement)
  *
  * Ne modifie aucun fichier — sortie tableau Markdown sur stdout.
+ * E1 : classer manuellement (a) négation OK, (b) visio découverte, (c) à corriger — voir `docs/suivi-seo.md`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -127,12 +129,19 @@ for (const root of SCAN_ROOTS) {
   walkFiles(path.join(ROOT, root), files);
 }
 
-const allHits = files.flatMap(scanFile).sort((a, b) => {
+const MODALITE_ONLY = process.argv.includes('--modalite');
+const MODALITE_TERMS = new Set(['distanciel', 'à distance', 'en ligne', 'e-learning']);
+
+let allHits = files.flatMap(scanFile).sort((a, b) => {
   const fc = a.file.localeCompare(b.file, 'fr');
   if (fc !== 0) return fc;
   if (a.line !== b.line) return a.line - b.line;
   return a.term.localeCompare(b.term, 'fr');
 });
+
+if (MODALITE_ONLY) {
+  allHits = allHits.filter((h) => MODALITE_TERMS.has(h.term));
+}
 
 if (allHits.length === 0) {
   console.log('Aucune occurrence des termes contrôlés.');

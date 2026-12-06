@@ -5,6 +5,7 @@
  *
  * Conversions à activer dans GA4 Admin → Événements → marquer comme conversion :
  * - `clic_visio` (paramètres : src, metier, page_path)
+ * - `rdv_click` (paramètres : src, metier, page_path) — alias conversion C1 / GTM
  * - `cta_rdv_click` (paramètres : origin, page_path) — conservé pour rétrocompat GTM
  * - `download_guide` (paramètres : guide_type, file_name, page_path)
  * - `blog_read_complete` (paramètres : article_slug, page_path)
@@ -104,12 +105,10 @@ export function trackPrendreRdvPageLead(src: string, metier: string, pagePath?: 
 /** Clic CTA visio découverte — paramètre `src` (query `?src=` sur `/prendre-rdv`). */
 export function trackClicVisio(src: string, pagePath?: string): void {
   const metier = deduceRdvMetierFromSrc(src);
-  sendGa4Event('clic_visio', {
-    src,
-    metier,
-    page_path: pagePath ?? getPagePath(),
-    ...aiSourceEventParams(),
-  });
+  const page_path = pagePath ?? getPagePath();
+  const base = { src, metier, page_path, ...aiSourceEventParams() };
+  sendGa4Event('clic_visio', base);
+  sendGa4Event('rdv_click', base);
 }
 
 /** Conversion — clic CTA prise de RDV (vers `/prendre-rdv`). */
