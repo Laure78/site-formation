@@ -114,11 +114,16 @@ export function CalendlyConsentInline({
       data-cta-position="inline"
     >
       <iframe
+        ref={(node) => {
+          if (node) {
+            if (prioritizeLoad) node.setAttribute('fetchpriority', 'high');
+            else node.removeAttribute('fetchpriority');
+          }
+        }}
         src={iframeSrc}
         title="Réserver un créneau Calendly — formation IA BTP"
         className="h-full w-full border-0"
         loading="eager"
-        fetchPriority={prioritizeLoad ? 'high' : undefined}
         referrerPolicy="no-referrer-when-downgrade"
         allow="payment"
       />

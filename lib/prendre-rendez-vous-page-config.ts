@@ -124,7 +124,7 @@ const PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN = 'prendre-rdv-page' as const;
 /** URL de réservation Calendly avec UTM — page `/prendre-rdv`. */
 export function buildPrendreRdvCalendlyBookingUrl(
   utmContent?: string,
-  campaign = PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN,
+  campaign: string = PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN,
 ): string {
   return buildCalendlyUrlWithUtm({
     baseUrl: PRENDRE_RDV_CALENDLY_URL,
@@ -138,7 +138,7 @@ export function buildPrendreRdvCalendlyBookingUrl(
 /** `src` iframe embed Calendly — prêt pour `<iframe>` ou prefetch. */
 export function buildPrendreRdvCalendlyIframeSrc(
   utmContent?: string,
-  campaign = PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN,
+  campaign: string = PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN,
 ): string {
   return buildCalendlyInlineIframeUrl(buildPrendreRdvCalendlyBookingUrl(utmContent, campaign));
 }
