@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import {
   CALENDLY_BOOKING_URL,
   buildCalendlyInlineIframeUrl,
@@ -9,6 +9,7 @@ import {
 } from '@/lib/calendly';
 import { useCookieConsent } from '@/hooks/useCookieConsent';
 import { writeCookieConsent } from '@/lib/cookie-consent';
+import { ensureCalendlyPreconnect } from '@/lib/calendly-preconnect';
 import { CalendlyWidgetSkeleton } from '@/components/calendly/CalendlyWidgetSkeleton';
 import { CALENDLY_INLINE_DEFAULT_HEIGHT_PX } from '@/lib/calendly-embed-config';
 
@@ -21,6 +22,9 @@ export function CalendlyConsentInline({
   utmContent,
   heightPx = CALENDLY_INLINE_DEFAULT_HEIGHT_PX,
   containerStyle,
+  iframeSrc: iframeSrcProp,
+  bookingUrl: bookingUrlProp,
+  prioritizeLoad = false,
 }: {
   campaign?: string;
   /** Emplacement CTA d’origine (`?src=` sur `/prendre-rdv`). */
@@ -28,6 +32,11 @@ export function CalendlyConsentInline({
   heightPx?: number;
   /** Hauteur viewport ou autre — évite une barre de défilement sur le conteneur parent. */
   containerStyle?: CSSProperties;
+  /** URLs pré-calculées côté serveur — évite recalcul et permet prefetch aligné. */
+  iframeSrc?: string;
+  bookingUrl?: string;
+  /** `fetchPriority="high"` sur l’iframe (page agenda hero). */
+  prioritizeLoad?: boolean;
 }) {
   const frameStyle: CSSProperties = {
     minWidth: 320,
@@ -41,14 +50,23 @@ export function CalendlyConsentInline({
     () => false,
   );
 
-  const bookingUrl = buildCalendlyUrlWithUtm({
-    baseUrl: CALENDLY_BOOKING_URL,
-    utmSource: 'site',
-    utmMedium: 'cta',
-    utmCampaign: campaign,
-    utmContent,
-  });
-  const iframeSrc = buildCalendlyInlineIframeUrl(bookingUrl);
+  useEffect(() => {
+    if (!isClient) return;
+    if (consent === 'accepted' || consent === null) {
+      ensureCalendlyPreconnect();
+    }
+  }, [isClient, consent]);
+
+  const bookingUrl =
+    bookingUrlProp ??
+    buildCalendlyUrlWithUtm({
+      baseUrl: CALENDLY_BOOKING_URL,
+      utmSource: 'site',
+      utmMedium: 'cta',
+      utmCampaign: campaign,
+      utmContent,
+    });
+  const iframeSrc = iframeSrcProp ?? buildCalendlyInlineIframeUrl(bookingUrl);
 
   if (!isClient) {
     return (
@@ -100,6 +118,7 @@ export function CalendlyConsentInline({
         title="Réserver un créneau Calendly — formation IA BTP"
         className="h-full w-full border-0"
         loading="eager"
+        fetchPriority={prioritizeLoad ? 'high' : undefined}
         referrerPolicy="no-referrer-when-downgrade"
         allow="payment"
       />

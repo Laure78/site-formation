@@ -4,7 +4,11 @@
  */
 import { CONTACT, PREUVES, PREUVES_FEDERATIONS_OPCO } from '@/lib/constants';
 import { TARIF_PARTICIPANT_NIV01_HT } from '@/lib/tarifs-catalogue-participant';
-import { CALENDLY_BOOKING_URL } from '@/lib/calendly';
+import {
+  buildCalendlyInlineIframeUrl,
+  buildCalendlyUrlWithUtm,
+  CALENDLY_BOOKING_URL,
+} from '@/lib/calendly';
 import { LINKS } from '@/lib/internal-links';
 import { siteAdresseLigne } from '@/lib/site-config';
 
@@ -114,6 +118,30 @@ export const PRENDRE_RDV_DEVIS_FORMULATION =
 export const PRENDRE_RDV_EMAIL = CONTACT.email;
 
 export const PRENDRE_RDV_CALENDLY_URL = CALENDLY_BOOKING_URL;
+
+const PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN = 'prendre-rdv-page' as const;
+
+/** URL de réservation Calendly avec UTM — page `/prendre-rdv`. */
+export function buildPrendreRdvCalendlyBookingUrl(
+  utmContent?: string,
+  campaign = PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN,
+): string {
+  return buildCalendlyUrlWithUtm({
+    baseUrl: PRENDRE_RDV_CALENDLY_URL,
+    utmSource: 'site',
+    utmMedium: 'cta',
+    utmCampaign: campaign,
+    utmContent,
+  });
+}
+
+/** `src` iframe embed Calendly — prêt pour `<iframe>` ou prefetch. */
+export function buildPrendreRdvCalendlyIframeSrc(
+  utmContent?: string,
+  campaign = PRENDRE_RDV_CALENDLY_DEFAULT_CAMPAIGN,
+): string {
+  return buildCalendlyInlineIframeUrl(buildPrendreRdvCalendlyBookingUrl(utmContent, campaign));
+}
 
 export const PRENDRE_RDV_CONTACT_HREF = LINKS.contact;
 

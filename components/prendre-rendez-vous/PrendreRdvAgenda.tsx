@@ -2,11 +2,9 @@
 
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { CalendlyConsentInline } from '@/components/CalendlyConsentInline';
-import { buildCalendlyUrlWithUtm } from '@/lib/calendly';
 import {
-  PRENDRE_RDV_CALENDLY_URL,
+  buildPrendreRdvCalendlyBookingUrl,
   PRENDRE_RDV_PRIVACY_HREF,
 } from '@/lib/prendre-rendez-vous-page-config';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -24,35 +22,37 @@ export function PrendreRdvAgenda({
   heightPx = CALENDLY_INLINE_DEFAULT_HEIGHT_PX,
   campaign = 'prendre-rdv-page',
   compactFooter = false,
+  utmContent,
+  bookingUrl: bookingUrlProp,
+  iframeSrc,
 }: {
   heightPx?: number;
   campaign?: string;
   /** Pied de widget réduit — page hero calendrier. */
   compactFooter?: boolean;
+  /** Tracking `?src=` — fourni par la page serveur. */
+  utmContent?: string;
+  bookingUrl?: string;
+  iframeSrc?: string;
 } = {}) {
-  const searchParams = useSearchParams();
-  const src = searchParams.get('src')?.trim() || undefined;
-  const url = buildCalendlyUrlWithUtm({
-    baseUrl: PRENDRE_RDV_CALENDLY_URL,
-    utmSource: 'site',
-    utmMedium: 'cta',
-    utmCampaign: campaign,
-    utmContent: src,
-  });
+  const bookingUrl = bookingUrlProp ?? buildPrendreRdvCalendlyBookingUrl(utmContent, campaign);
 
   return (
     <div className={compactFooter ? 'space-y-1.5' : 'space-y-3'}>
       <CalendlyConsentInline
         campaign={campaign}
-        utmContent={src}
+        utmContent={utmContent}
+        bookingUrl={bookingUrl}
+        iframeSrc={iframeSrc}
         heightPx={heightPx}
         containerStyle={calendlyViewportHeight}
+        prioritizeLoad
       />
       <p
         className={`text-center text-slate-600 ${compactFooter ? 'text-xs leading-snug' : 'text-sm'}`}
       >
         <a
-          href={url}
+          href={bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={`${OFC_LINK} font-semibold ${compactFooter ? '' : 'inline-flex min-h-11 items-center'}`}

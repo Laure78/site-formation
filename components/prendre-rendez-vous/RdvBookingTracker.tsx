@@ -1,14 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { deduceRdvMetierFromSrc } from '@/lib/rdv-src-metier';
 import { getPagePath, sendGa4Event } from '@/lib/ga4-analytics';
 
 /** Conversion GA4 — réservation confirmée dans l’iframe Calendly (`calendly.event_scheduled`). */
-export function RdvBookingTracker() {
-  const searchParams = useSearchParams();
-  const src = searchParams.get('src') ?? 'direct';
+export function RdvBookingTracker({ trackingSrc = 'direct' }: { trackingSrc?: string }) {
+  const src = trackingSrc.trim() || 'direct';
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {

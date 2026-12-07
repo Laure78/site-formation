@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { trackClicVisio } from '@/lib/ga4-analytics';
+import { ensureCalendlyPreconnect } from '@/lib/calendly-preconnect';
 import { buildPrendreRdvHref } from '@/lib/prendre-rdv-href';
 import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 
@@ -41,6 +42,8 @@ export function CtaVisio({
   className = '',
   leadingAdornment,
   onClick,
+  onPointerEnter,
+  onFocus,
   ...rest
 }: CtaVisioProps) {
   const pathname = usePathname();
@@ -56,12 +59,25 @@ export function CtaVisio({
     onClick?.(event);
   };
 
+  const warmCalendlyNetwork = () => {
+    ensureCalendlyPreconnect();
+  };
+
   return (
     <Link
       href={href}
       data-cta="visio"
       className={mergedClassName || undefined}
       onClick={handleClick}
+      onPointerEnter={(event) => {
+        warmCalendlyNetwork();
+        onPointerEnter?.(event);
+      }}
+      onFocus={(event) => {
+        warmCalendlyNetwork();
+        onFocus?.(event);
+      }}
+      prefetch
       aria-label={CTA_RDV_LABEL}
       {...rest}
     >

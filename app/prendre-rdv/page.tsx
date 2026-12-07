@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Suspense } from 'react';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { RdvBookingFlowIsland } from '@/components/prendre-rendez-vous/RdvBookingFlowIsland';
 import { PrendreRdvAgenda } from '@/components/prendre-rendez-vous/PrendreRdvAgenda';
@@ -9,7 +8,6 @@ import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreR
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
 import { RdvStickyMobileCta } from '@/components/prendre-rendez-vous/RdvStickyMobileCta';
 import { CalendlyBookingServerIntro } from '@/components/calendly/CalendlyBookingServerIntro';
-import { CalendlyWidgetSkeleton } from '@/components/calendly/CalendlyWidgetSkeleton';
 import { PrendreRdvCalendlyServerFallback } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyServerFallback';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import { JsonLd } from '@/components/JsonLd';
@@ -20,7 +18,10 @@ import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PrendreRdvCalendlyEmbedPrefetch } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyEmbedPrefetch';
 import {
+  buildPrendreRdvCalendlyBookingUrl,
+  buildPrendreRdvCalendlyIframeSrc,
   FAQ_PRENDRE_RDV_PAGE,
   PRENDRE_RDV_APRES,
   PRENDRE_RDV_AUDIENCE_CARDS,
@@ -78,7 +79,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function PrendreRendezVousPage() {
+type PrendreRendezVousPageProps = {
+  searchParams: Promise<{ src?: string }>;
+};
+
+export default async function PrendreRendezVousPage({ searchParams }: PrendreRendezVousPageProps) {
+  const params = await searchParams;
+  const trackingSrc = params.src?.trim() || undefined;
+  const calendlyBookingUrl = buildPrendreRdvCalendlyBookingUrl(trackingSrc);
+  const calendlyIframeSrc = buildPrendreRdvCalendlyIframeSrc(trackingSrc);
+
   const faqSchema = getFAQSchema([...FAQ_PRENDRE_RDV_PAGE]);
 
   const pageGraph = {
@@ -158,16 +168,13 @@ export default function PrendreRendezVousPage() {
               enBref={PRENDRE_RDV_CALENDLY_EN_BREF}
               className="mb-3"
             />
-            <Suspense
-              fallback={
-                <div className="space-y-3">
-                  <CalendlyWidgetSkeleton />
-                  <PrendreRdvCalendlyServerFallback />
-                </div>
-              }
-            >
-              <PrendreRdvAgenda compactFooter />
-            </Suspense>
+            <PrendreRdvAgenda
+              compactFooter
+              utmContent={trackingSrc}
+              bookingUrl={calendlyBookingUrl}
+              iframeSrc={calendlyIframeSrc}
+            />
+            <PrendreRdvCalendlyEmbedPrefetch href={calendlyIframeSrc} />
             <PrendreRdvCalendlyServerFallback className="mt-3" />
           </div>
 
@@ -346,10 +353,8 @@ export default function PrendreRendezVousPage() {
       </section>
 
       <RdvStickyMobileCta />
-      <Suspense fallback={null}>
-        <PrendreRdvLeadTracker />
-        <RdvBookingTracker />
-      </Suspense>
+      <PrendreRdvLeadTracker trackingSrc={trackingSrc ?? 'direct'} />
+      <RdvBookingTracker trackingSrc={trackingSrc ?? 'direct'} />
     </main>
   );
 }
