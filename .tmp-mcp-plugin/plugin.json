@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "conducteur-travaux-laure-olivie",
+  "version": "1.0.0",
+  "description": "Sept compétences IA pour préparer, piloter et réceptionner les chantiers BTP. Par Laure Olivié.",
+  "author": {
+    "name": "Laure Olivié — OFC Création d’Entreprise",
+    "url": "https://www.laureolivie.fr"
+  },
+  "homepage": "https://www.laureolivie.fr/ressources/guide-conducteur-de-travaux",
+  "keywords": [
+    "BTP",
+    "chantier",
+    "conducteur de travaux",
+    "CCTP",
+    "CCAP",
+    "DOE",
+    "planning",
+    "PPSPS"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Conducteur de travaux augmenté",
+        "shortDescription": "7 assistants IA pour le BTP",
+        "longDescription": "Sept compétences métiers : comptes rendus, DCE/CCTP/CCAP, planning, retards, réserves, DOE et PPSPS. Documents à relire et valider avant diffusion.",
+        "developerName": "Laure Olivié",
+        "category": "Productivity",
+        "websiteURL": "https://www.laureolivie.fr",
+        "defaultPrompt": [
+          "Rédige un compte rendu à partir de mes notes de chantier.",
+          "Analyse mon CCTP et mon CCAP et liste les points de vigilance.",
+          "Recale mon planning à partir des aléas constatés."
+        ]
+      }
+    }
+  }
+}

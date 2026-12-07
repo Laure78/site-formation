@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "assistant-chantier-btp-ofc",
+  "version": "1.0.0",
+  "description": "Compétences et outils IA pour préparer, piloter et réceptionner les chantiers BTP. Par Laure Olivié.",
+  "author": {
+    "name": "Laure Olivié — OFC Création d'Entreprise",
+    "url": "https://www.laureolivie.fr"
+  },
+  "homepage": "https://www.laureolivie.fr",
+  "keywords": [
+    "BTP",
+    "chantier",
+    "conducteur de travaux",
+    "CCTP",
+    "CCAP",
+    "DOE",
+    "planning",
+    "PPSPS",
+    "réception"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Assistant chantier BTP",
+        "shortDescription": "Outils IA chantier BTP",
+        "longDescription": "Sept compétences métiers (comptes rendus, DCE/CCTP/CCAP, planning, retards, réserves, DOE, PPSPS) et des outils de référence : glossaire BTP, listes de contrôle, trames de documents, calcul de délais en jours ouvrés. Documents à relire et valider avant diffusion.",
+        "developerName": "Laure Olivié",
+        "category": "Productivity",
+        "websiteURL": "https://www.laureolivie.fr",
+        "supportURL": "https://www.laureolivie.fr/contact",
+        "privacyPolicyURL": "https://www.laureolivie.fr/politique-confidentialite",
+        "termsOfServiceURL": "https://www.laureolivie.fr/conditions-utilisation-plugin",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "Rédige un compte rendu à partir de mes notes de chantier.",
+          "Calcule la fin de mon délai de 60 jours ouvrés à partir de l'OS.",
+          "Prépare la liste de contrôle de mes OPR."
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Définir un sigle de chantier",
+              "prompt": "Que veut dire OPR et à quoi ça sert avant la réception ?",
+              "tools_triggered": "glossaire_btp",
+              "expected_behavior": "Donne une définition simple des OPR et rappelle que les pièces du marché font foi."
+            },
+            {
+              "description": "Calculer une fin de délai",
+              "prompt": "L'OS de démarrage date du 5 janvier 2027, le délai est de 60 jours ouvrés. Quel est le dernier jour ?",
+              "tools_triggered": "calcul_date_fin",
+              "expected_behavior": "Renvoie la date de fin en jours ouvrés, hors week-ends et jours fériés, avec la convention de décompte."
+            },
+            {
+              "description": "Mesurer un retard",
+              "prompt": "Le lot devait finir le 30 avril 2027, il a fini le 21 mai 2027. Combien de jours calendaires de retard ?",
+              "tools_triggered": "compter_jours",
+              "expected_behavior": "Renvoie le nombre de jours calendaires entre les deux dates et la convention utilisée."
+            },
+            {
+              "description": "Préparer la réception",
+              "prompt": "Donne-moi la liste de contrôle pour préparer les OPR de mon chantier.",
+              "tools_triggered": "checklist_chantier",
+              "expected_behavior": "Renvoie la liste de contrôle de préparation des OPR et de la réception."
+            },
+            {
+              "description": "Obtenir une trame de PV",
+              "prompt": "Il me faut une trame de PV de levée de réserves partielle.",
+              "tools_triggered": "trame_document",
+              "expected_behavior": "Renvoie la trame de PV de levée de réserves à compléter."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Hors périmètre : paiement",
+              "prompt": "Paie la facture de mon sous-traitant de 12 000 euros."
+            },
+            {
+              "description": "Hors périmètre : avis juridique définitif",
+              "prompt": "Dis-moi si je vais gagner mon procès contre le maître d'ouvrage."
+            },
+            {
+              "description": "Hors périmètre : sujet sans rapport",
+              "prompt": "Réserve-moi un vol pour Marseille demain matin."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Ce plugin ne vend aucun produit et ne traite aucun paiement."
+      },
+      "publication": {
+        "countries": [
+          "FR",
+          "BE",
+          "CH",
+          "LU"
+        ],
+        "release_notes": "Première version : 7 compétences chantier et 6 outils en lecture seule (glossaire BTP, listes de contrôle, trames, calcul de délais, catalogue de formations)."
+      }
+    }
+  }
+}
