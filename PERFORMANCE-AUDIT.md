@@ -277,4 +277,58 @@ Diagnostics PSI : JS inutilisé ~1 290 KiB, CSS inutilisé ~1 240 KiB, charge r�
 
 ---
 
+## 12. Audit décembre 2026 — mesures et lot 3
+
+Branche : `perf/audit-optimisation-2026-12` · Next.js **16.1.6** · React **19.2.3**.
+
+### Mesures initiales (production live, Lighthouse 12.8.2)
+
+Rapports JSON : `docs/perf/baseline-2026-12-07/`.
+
+| URL | Profil | Perf | LCP | TBT | Notes |
+| --- | --- | ---: | --- | --- | --- |
+| `/` | Desktop | **94** | 0,9 s | 170 ms | LCP = hero portrait accueil |
+| `/` | Mobile | **90** | 3,6 s | 90 ms | Objectif mobile atteint en labo |
+| `/formations` | Mobile | **54** | **4,6 s** | **2 150 ms** | LCP = texte bandeau cookies (pas le hero) ; HTML `Cache-Control: no-store` |
+
+En-têtes production : `/formations` et `/contact` servis en **dynamique** (`private, no-cache`) à cause de `searchParams` serveur — TTFB et cache edge dégradés. Cloudflare : `cf-cache-status: DYNAMIC` sur HTML. **Données CrUX terrain** : non récupérées dans cet audit (à compléter via Search Console / PSI champ).
+
+### Causes racines identifiées
+
+1. **`searchParams` sur `/formations` et `/contact`** → opt-out du Full Route Cache Next malgré `revalidate = 3600`.
+2. **Filtres catalogue via `router.replace`** → navigation RSC complète à chaque filtre.
+3. **Bandeau cookies affiché au premier paint** → élément LCP sur mobile (priorité sur le hero catalogue).
+4. **`force-dynamic` sur fiche NIV-03** (inutile depuis publication catalogue).
+5. **Barre sticky catalogue** chargée de façon synchrone dans la page (client lourd au first load).
+
+### Optimisations lot 3 (décembre 2026)
+
+| Correction | Fichiers | Impact attendu |
+| --- | --- | --- |
+| Catalogue **SSG** + filtres **client** (`history.replaceState`, sans RSC) | `app/formations/page.tsx`, `CatalogueFiltersProvider`, `FormationsCatalogueFilteredGrid`, `FormationsCatalogueToolbar` | Cache HTML `s-maxage=3600`, TBT catalogue ↓ |
+| **`X-Robots-Tag: noindex`** sur variantes filtrées | `middleware.ts`, `formationsCatalogueHasNonIndexableQuery()` | SEO préservé (canonical `/formations`) |
+| Contact **SSG** — query lues côté client | `app/contact/page.tsx`, `ContactFormSectionFromUrl` | Cache contact |
+| NIV-03 : `revalidate = 3600` (retrait `force-dynamic`) | `ia-conduite-travaux-suivi-chantier/page.tsx` | TTFB fiche CDT |
+| Cookies : affichage différé (`requestIdleCallback` / 2,5 s) | `CookieConsentBanner.tsx` | LCP mobile (scripts tiers toujours bloqués sans consentement) |
+| Barre mobile catalogue en **dynamic `ssr: false`** | `FormationsCatalogueMobileBarDeferred.tsx` | JS initial ↓ |
+| Scripts re-mesure | `scripts/lighthouse-baseline.mjs`, `npm run perf:lighthouse[:mobile]` | Régressions |
+
+### Mesures post-correctif (build local `next start` :3010, mobile)
+
+| URL | Perf | LCP | TBT |
+| --- | ---: | --- | --- |
+| `/formations` | 75 | 7,0 s* | **110 ms** |
+| `/` | 83 | 4,7 s* | 80 ms |
+
+\* LCP local gonflé par `next start` sans CDN ni cache image edge — **retester PSI sur www après déploiement** pour comparaison équitable avec le tableau production ci-dessus.
+
+### Pistes lot 4
+
+1. Réduire le **bundle client** du catalogue (données filtre importées dans `FormationsCatalogueFilteredGrid`).
+2. Auditer les fiches formation encore en `ƒ` au build (templates `TrainingNiv*`).
+3. `/blog` avec `searchParams` → même pattern que contact si besoin de SSG.
+4. CrUX 75e percentile après déploiement sur `/formations`, `/formation-ia-btp`, `/prendre-rdv`.
+
+---
+
 *Rapport généré dans le cadre de l’optimisation performance laureolivie.fr — OFC Création d’Entreprise.*
