@@ -42,6 +42,7 @@ import { BLOG_CATEGORY_PATH_SLUGS } from '../lib/blog-index-urls';
 import { ETUDES_DE_CAS_SEO } from '../lib/etudes-de-cas-hub';
 import { getHubFormateurProfileBySlug } from '../lib/formateurs/get-formateurs';
 import { DEPARTEMENT_PAGES } from '../lib/departement-pages';
+import { SERVICE_AREAS } from '../lib/service-areas';
 import { buildDeptMetaDescription } from '../lib/meta-description';
 import {
   PARCOURS_CATALOGUE_2027,
@@ -679,6 +680,15 @@ function buildRegistry(): Map<string, RegistryEntry> {
   }
 
   scanLandingConfigs(m);
+
+  for (const area of Object.values(SERVICE_AREAS)) {
+    if (!area.active || !area.path) continue;
+    m.set(normUrl(area.path), {
+      description: area.seo.metaDescription,
+      descriptionFinal: true,
+      sourceFile: 'lib/service-areas.ts',
+    });
+  }
 
   const metierCfg = readFileSync(path.join(ROOT, 'lib/formation-ia-metier-btp-config.ts'), 'utf8');
   for (const hit of metierCfg.matchAll(

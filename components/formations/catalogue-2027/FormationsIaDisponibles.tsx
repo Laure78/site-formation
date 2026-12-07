@@ -1,34 +1,11 @@
-import { Suspense } from 'react';
-import {
-  CATALOGUE_GRILLE_MODALITES_LIGNE,
-  getCataloguePageCoreFormations,
-} from '@/lib/formations-catalogue-page-config';
-import { getUpcomingCatalogueFormationEntries } from '@/lib/catalogue-formation-schedule';
-import { FormationsCatalogueGrid } from '@/components/formations/catalogue-2027/FormationsCatalogueGrid';
+import { getCataloguePageCoreFormations } from '@/lib/formations-catalogue-page-config';
 import { FormationsCatalogueToolbar } from '@/components/formations/catalogue-2027/FormationsCatalogueToolbar';
 import { CatalogModulesLegacyAnchor } from '@/components/formations/catalogue-2027/CatalogModulesLegacyAnchor';
-import type { FormationsCataloguePageFilters } from '@/lib/catalogue-filter-url';
-import {
-  buildFormationsCatalogueGridRows,
-  countFormationsCatalogueGridResults,
-} from '@/lib/catalogue-page-grid';
-import { formationsIaHasActiveFilters } from '@/lib/catalogue-formations-ia-filter';
+import { CatalogueFiltersProvider } from '@/components/formations/catalogue-2027/CatalogueFiltersProvider';
+import { FormationsCatalogueFilteredGrid } from '@/components/formations/catalogue-2027/FormationsCatalogueFilteredGrid';
 
-type Props = {
-  filters: FormationsCataloguePageFilters;
-};
-
-export function FormationsIaDisponibles({ filters }: Props) {
-  const availableEntries = getCataloguePageCoreFormations();
-  const upcomingEntries = getUpcomingCatalogueFormationEntries();
-  const rows = buildFormationsCatalogueGridRows(availableEntries, upcomingEntries, filters);
-  const totalVisible = countFormationsCatalogueGridResults(
-    availableEntries,
-    upcomingEntries,
-    filters,
-  );
-  const catalogueProgrammeCount = availableEntries.length;
-  const hasActiveFilters = formationsIaHasActiveFilters(filters);
+export function FormationsIaDisponibles() {
+  const catalogueProgrammeCount = getCataloguePageCoreFormations().length;
 
   return (
     <section
@@ -49,19 +26,12 @@ export function FormationsIaDisponibles({ filters }: Props) {
         </p>
       </div>
 
-      <div className="mt-8">
-        <Suspense fallback={null}>
+      <CatalogueFiltersProvider>
+        <div className="mt-8">
           <FormationsCatalogueToolbar />
-        </Suspense>
-      </div>
-
-      <p className="mt-4 text-center text-xs text-slate-500 sm:text-sm">{CATALOGUE_GRILLE_MODALITES_LIGNE}</p>
-
-      <FormationsCatalogueGrid
-        rows={rows}
-        totalVisible={totalVisible}
-        hasActiveFilters={hasActiveFilters}
-      />
+        </div>
+        <FormationsCatalogueFilteredGrid />
+      </CatalogueFiltersProvider>
     </section>
   );
 }

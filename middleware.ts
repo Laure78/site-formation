@@ -6,6 +6,7 @@ import { needsSupabaseSession } from '@/lib/middleware/public-marketing-paths';
 import { blockDevApiInProduction, enforceAdminAccess } from '@/lib/middleware/admin-guard';
 import { isFormationPathPublished } from '@/lib/formation-catalogue-visibility';
 import { LINKS } from '@/lib/internal-links';
+import { formationsCatalogueHasNonIndexableQuery } from '@/lib/catalogue-filter-url';
 
 export async function middleware(request: NextRequest) {
   const apexRedirect = redirectApexToWww(request);
@@ -35,7 +36,14 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!needsSupabaseSession(pathname)) {
-    return nextWithPathname(request);
+    const response = nextWithPathname(request);
+    if (
+      pathname === '/formations' &&
+      formationsCatalogueHasNonIndexableQuery(request.nextUrl.searchParams)
+    ) {
+      response.headers.set('X-Robots-Tag', 'noindex, follow');
+    }
+    return response;
   }
 
   return withPathnameHeader(request, await updateSession(request));

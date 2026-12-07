@@ -198,3 +198,23 @@ export function buildFormationsIaHref(filters: FormationsIaFilterParams): string
 export function buildFormationsThematiqueHref(thematique: CatalogueThematiqueId): string {
   return buildFormationsIaHref({ thematique });
 }
+
+/** Variantes filtrées du catalogue — ne pas indexer (canonical = `/formations`). */
+export function formationsCatalogueHasNonIndexableQuery(
+  searchParams: URLSearchParams | Readonly<Record<string, string | string[] | undefined>>,
+): boolean {
+  const filters = parseFormationsCataloguePageFilters(searchParams);
+  if (filters.niveau || filters.segment) return true;
+
+  const get = (key: string): string | undefined => {
+    if (searchParams instanceof URLSearchParams) {
+      const v = searchParams.get(key);
+      return v && v.trim() ? v.trim() : undefined;
+    }
+    const raw = searchParams[key];
+    if (Array.isArray(raw)) return raw[0]?.trim() || undefined;
+    return raw?.trim() || undefined;
+  };
+
+  return Boolean(get('duree') || get('thematique') || get('domaine') || get('metier') || get('q'));
+}

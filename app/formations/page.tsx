@@ -14,13 +14,12 @@ import { FormationsCatalogueFinancementEncadre } from '@/components/formations/c
 import { FormationsContact2027 } from '@/components/formations/catalogue-2027/FormationsContact2027';
 import { FormationsCatalogueConversionRdv } from '@/components/formations/catalogue-2027/FormationsCatalogueConversionRdv';
 import { FormationsCatalogueFaqSection } from '@/components/formations/catalogue-2027/FormationsCatalogueFaqSection';
-import { FormationsCatalogueMobileBar } from '@/components/formations/catalogue-2027/FormationsCatalogueMobileBar';
 import { FormationsCatalogueTerrainBar } from '@/components/formations/catalogue-2027/FormationsCatalogueTerrainBar';
 import { FormationsCatalogueBottomCta } from '@/components/formations/catalogue-2027/FormationsCatalogueBottomCta';
 import { buildFormationsPageUnifiedGraphJsonLd } from '@/lib/schema-formations-page-graph';
 import Link from 'next/link';
-import { parseFormationsCataloguePageFilters } from '@/lib/catalogue-filter-url';
 import { LINKS } from '@/lib/internal-links';
+import { FormationsCatalogueMobileBarDeferred } from '@/components/formations/catalogue-2027/FormationsCatalogueMobileBarDeferred';
 
 const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
 
@@ -30,64 +29,37 @@ const CATALOGUE_DESCRIPTION =
 
 export const revalidate = 3600;
 
-type FormationsPageProps = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: CATALOGUE_TITLE,
+    titleAbsolute: CATALOGUE_TITLE,
+    description: CATALOGUE_DESCRIPTION,
+    descriptionFinal: true,
+    path: '/formations',
+    appendAuthorSuffix: false,
+    openGraphTitle: CATALOGUE_TITLE,
+    openGraphDescription: CATALOGUE_DESCRIPTION,
+    keywords: [
+      'formation IA pour le BTP',
+      'catalogue formation IA BTP',
+      'formation IA Île-de-France',
+      'ChatGPT BTP',
+      'Claude AI BTP',
+    ],
+    image: {
+      url: PHOTOS.formationsCatalogueHero2026.src,
+      width: PHOTOS.formationsCatalogueHero2026.width,
+      height: PHOTOS.formationsCatalogueHero2026.height,
+      alt: PHOTOS.formationsCatalogueHero2026.alt,
+    },
+  }),
+  alternates: {
+    canonical: `${baseUrl}/formations`,
+    languages: { 'fr-FR': `${baseUrl}/formations` },
+  },
 };
 
-function hasCatalogueFilterParams(
-  sp: Record<string, string | string[] | undefined>,
-): boolean {
-  const filters = parseFormationsCataloguePageFilters(sp);
-  if (filters.niveau || filters.segment) return true;
-  const get = (key: string): string | undefined => {
-    const raw = sp[key];
-    if (Array.isArray(raw)) return raw[0]?.trim() || undefined;
-    return raw?.trim() || undefined;
-  };
-  /** Variantes d’URL historiques — ne pas indexer les variantes filtrées. */
-  return Boolean(get('duree') || get('thematique') || get('domaine') || get('metier') || get('q'));
-}
-
-export async function generateMetadata({ searchParams }: FormationsPageProps): Promise<Metadata> {
-  const sp = await searchParams;
-  const hasCatalogueFilters = hasCatalogueFilterParams(sp);
-
-  return {
-    ...createPageMetadata({
-      title: CATALOGUE_TITLE,
-      titleAbsolute: CATALOGUE_TITLE,
-      description: CATALOGUE_DESCRIPTION,
-      descriptionFinal: true,
-      path: '/formations',
-      appendAuthorSuffix: false,
-      openGraphTitle: CATALOGUE_TITLE,
-      openGraphDescription: CATALOGUE_DESCRIPTION,
-      keywords: [
-        'formation IA pour le BTP',
-        'catalogue formation IA BTP',
-        'formation IA Île-de-France',
-        'ChatGPT BTP',
-        'Claude AI BTP',
-      ],
-      robots: hasCatalogueFilters ? { index: false, follow: true } : { index: true, follow: true },
-      image: {
-        url: PHOTOS.formationsCatalogueHero2026.src,
-        width: PHOTOS.formationsCatalogueHero2026.width,
-        height: PHOTOS.formationsCatalogueHero2026.height,
-        alt: PHOTOS.formationsCatalogueHero2026.alt,
-      },
-    }),
-    alternates: {
-      canonical: `${baseUrl}/formations`,
-      languages: { 'fr-FR': `${baseUrl}/formations` },
-    },
-  };
-}
-
-export default async function FormationsPage({ searchParams }: FormationsPageProps) {
-  const sp = await searchParams;
-  const catalogueFilters = parseFormationsCataloguePageFilters(sp);
-
+export default function FormationsPage() {
   return (
     <>
       <JsonLd id="schema-formations-page-graph" schema={buildFormationsPageUnifiedGraphJsonLd()} />
@@ -102,7 +74,7 @@ export default async function FormationsPage({ searchParams }: FormationsPagePro
           {' '}
           — présentiel en Île-de-France.
         </p>
-        <FormationsIaDisponibles filters={catalogueFilters} />
+        <FormationsIaDisponibles />
         <FormationsCatalogueTerrainBar />
 
         <div className="space-y-10 rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FAFBFC] p-5 sm:p-6 md:space-y-12 md:p-8">
@@ -127,7 +99,7 @@ export default async function FormationsPage({ searchParams }: FormationsPagePro
 
       <FormationsCatalogueBottomCta />
 
-      <FormationsCatalogueMobileBar />
+      <FormationsCatalogueMobileBarDeferred />
     </>
   );
 }

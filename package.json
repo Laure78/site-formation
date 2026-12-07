@@ -25,6 +25,7 @@
     "audit:meta-lengths": "node scripts/audit-page-metadata.mjs && node scripts/check-meta-lengths.mjs",
     "audit:meta-descriptions": "node scripts/audit-meta-descriptions-quality.mjs",
     "audit:metadescriptions-seo-geo": "npx tsx scripts/audit-metadescriptions-seo-geo.ts",
+    "audit:qc-renforce": "npx tsx scripts/audit-metadescriptions-seo-geo.ts && node scripts/audit-images-seo.mjs --json tmp/audit-images-seo.json && node scripts/audit-qc-renforce-prod-local.mjs",
     "audit:faq": "node scripts/audit-faq-pages.mjs",
     "check:training-satisfaction": "node scripts/assert-training-satisfaction-workflow.mjs",
     "skills:build": "node scripts/build-bibliotheque-skills.mjs",

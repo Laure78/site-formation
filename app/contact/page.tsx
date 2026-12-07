@@ -3,7 +3,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { ContactPageIntro } from '@/components/contact/ContactPageIntro';
 import { ContactPathCards } from '@/components/contact/ContactPathCards';
-import { ContactFormSection } from '@/components/contact/ContactFormSection';
+import { ContactFormSectionFromUrl } from '@/components/contact/ContactFormSectionFromUrl';
 import { ContactAfterSendInfo } from '@/components/contact/ContactAfterSendInfo';
 import { ContactPageCalendlyAside } from '@/components/contact/ContactPageCalendlyAside';
 import {
@@ -28,16 +28,7 @@ export const metadata = createPageMetadata({
   appendAuthorSuffix: false,
 });
 
-type ContactPageProps = {
-  searchParams: Promise<{ objet?: string; formation?: string; metier?: string }>;
-};
-
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const params = await searchParams;
-  const initialObjet = typeof params.objet === 'string' ? params.objet : null;
-  const formationHint = typeof params.formation === 'string' ? params.formation : null;
-  const initialMetier = typeof params.metier === 'string' ? params.metier : null;
-
+export default function ContactPage() {
   return (
     <>
       <JsonLd id="schema-contact-page" schema={getContactPageJsonLd()} />
@@ -68,12 +59,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             Formulaire de contact
           </h2>
           <div className="ofc-card mx-auto max-w-3xl p-5 sm:p-6">
-            <ContactFormSection
-              initialObjet={initialObjet}
-              formationHint={formationHint}
-              initialMetier={initialMetier}
-              density="compact"
-            />
+            <ContactFormSectionFromUrl density="compact" />
             <ContactAfterSendInfo compact className="mt-4" />
           </div>
         </section>

@@ -44,7 +44,7 @@ const FAQ_NIV03 = mergeCatalogueFormationFaq('NIV-03', FAQ_CONDUITE_TRAVAUX_NIV0
 const faqSchema = getFAQSchema(FAQ_NIV03);
 const courseSchema = buildCatalogueCourseConduiteTravauxNiv03JsonLd();
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 /** Fiche NIV-03 — refonte UI maquette (contenu catalogue + Qualiopi inchangés). */
 export default async function FormationIaConduiteTravauxSuiviChantierPage() {

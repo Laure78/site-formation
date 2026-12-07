@@ -16,11 +16,25 @@ export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(readCookieConsent() === null);
-
     const onOpen = () => setVisible(true);
     window.addEventListener(COOKIE_CONSENT_OPEN_EVENT, onOpen);
-    return () => window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onOpen);
+
+    let cancelDelayedShow: (() => void) | undefined;
+    if (readCookieConsent() === null) {
+      const show = () => setVisible(true);
+      if (typeof window.requestIdleCallback === 'function') {
+        const id = window.requestIdleCallback(show, { timeout: 4500 });
+        cancelDelayedShow = () => window.cancelIdleCallback(id);
+      } else {
+        const timer = setTimeout(show, 2500);
+        cancelDelayedShow = () => clearTimeout(timer);
+      }
+    }
+
+    return () => {
+      cancelDelayedShow?.();
+      window.removeEventListener(COOKIE_CONSENT_OPEN_EVENT, onOpen);
+    };
   }, []);
 
   const accept = useCallback(() => {
