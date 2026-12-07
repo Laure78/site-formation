@@ -48,6 +48,8 @@ export type HeaderNavItem = {
   megaQuickLinks?: readonly HeaderNavLink[];
   megaFooterNote?: string;
   footer?: HeaderNavLink;
+  /** Pastille sur rubrique sans sous-menu (ex. « Nos formateurs »). */
+  badge?: string;
   variant?: 'default' | 'catalogue';
   dropdownAlign?: 'start' | 'end';
   /** Panneau sans titre de rubrique (ex. Ressources). */
@@ -91,6 +93,12 @@ function financementNavActive(pathname: string): boolean {
     pathname === LINKS.financementConstructys ||
     pathname.startsWith(`${LINKS.financement}/`) ||
     pathname.startsWith(`${LINKS.financementConstructys}/`)
+  );
+}
+
+function formateursNavActive(pathname: string): boolean {
+  return (
+    pathname === LINKS.formateurs || pathname.startsWith(`${LINKS.formateurs}/`)
   );
 }
 
@@ -145,6 +153,13 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
           } satisfies HeaderNavItem,
         ]
       : []),
+    {
+      id: 'formateurs',
+      label: 'Nos formateurs',
+      href: LINKS.formateurs,
+      isActive: formateursNavActive,
+      badge: 'Équipe',
+    },
     {
       id: 'financement',
       label: 'Financement',

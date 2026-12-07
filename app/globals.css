@@ -1389,10 +1389,15 @@
     @apply lg:flex lg:flex-1 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
   }
 
-  /* Pas assez de place : nav horizontale masquée — menu hamburger (évite chevauchement logo / liens / CTA). */
+  /* Desktop : la nav reste visible ; défilement horizontal dans le slot si les rubriques dépassent (pas de burger ≥ lg). */
   @media (min-width: 1024px) {
-    .site-header[data-header-desktop-overflow='true'] .site-header__nav-pill {
-      display: none !important;
+    .site-header__nav-slot {
+      @apply overflow-x-auto [scrollbar-width:none];
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .site-header__nav-slot::-webkit-scrollbar {
+      display: none;
     }
   }
 
@@ -1506,7 +1511,8 @@
 
   /* ——— Navigation header — triggers, dropdowns, mobile ——— */
   .header-nav-trigger {
-    @apply inline-flex min-h-11 w-auto items-stretch rounded-xl text-[0.8125rem] font-medium transition-all duration-150 motion-reduce:transition-none lg:min-h-[2.5rem] lg:text-[0.8125rem] xl:min-h-[2.625rem] xl:text-[0.875rem] 2xl:text-[0.9375rem];
+    /* Tailles en px : indépendantes de l’échelle html (évite que la nav déborde sur le CTA après hausse typo globale). */
+    @apply inline-flex min-h-11 w-auto items-stretch rounded-xl text-[13px] font-medium transition-all duration-150 motion-reduce:transition-none lg:min-h-[2.5rem] lg:text-[13px] xl:min-h-[2.625rem] xl:text-[14px] 2xl:text-[15px];
   }
 
   .header-nav-trigger--idle {
@@ -1531,6 +1537,14 @@
 
   .header-nav-trigger__toggle {
     @apply inline-flex items-center rounded-r-xl py-2 pr-2 pl-px text-current/70 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current lg:py-2 xl:pr-2;
+  }
+
+  .header-nav-trigger__badge {
+    @apply shrink-0 rounded-md bg-[#EAF3FF] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#0755E8] xl:text-[11px];
+  }
+
+  .header-nav-trigger--active .header-nav-trigger__badge {
+    @apply bg-[#DBEAFE] text-[#1D4ED8];
   }
 
   .header-nav-dropdown-panel {

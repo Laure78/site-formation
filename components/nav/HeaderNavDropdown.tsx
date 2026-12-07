@@ -549,7 +549,10 @@ export function HeaderNavSimpleLink({
         className="header-nav-trigger__link"
       >
         {icon}
-        {item.label}
+        <span className="min-w-0">{item.label}</span>
+        {item.badge ? (
+          <span className="header-nav-trigger__badge">{item.badge}</span>
+        ) : null}
       </Link>
     </div>
   );
@@ -690,7 +693,10 @@ export function HeaderMobileNavSection({
             }`}
           >
             {icon}
-            {item.label}
+            <span className="min-w-0 flex-1">{item.label}</span>
+            {item.badge ? (
+              <span className="header-mobile-submenu-link__badge">{item.badge}</span>
+            ) : null}
           </Link>
         )}
       </div>
