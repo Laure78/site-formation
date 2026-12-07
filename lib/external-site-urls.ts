@@ -43,6 +43,8 @@ export const EXTERNAL_SITE_URLS = {
   questionnairePositionnement: 'https://tally.so/r/mVK6Ay',
   /** Questionnaire de satisfaction à chaud (Tally) — toutes les sessions IA BTP. */
   questionnaireSatisfaction: 'https://tally.so/r/3NNq7l',
+  /** Alerte ouverture parcours métiers BTP (Tally). */
+  parcoursMetiersAlerteOuverture: 'https://tally.so/r/4a8xPo',
 } as const;
 
 /** Chemins utiles sur app.laureolivie.fr */

@@ -13,7 +13,7 @@ import { CALENDLY_URL } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
-import { catalogueDemandeHref } from '@/lib/training-page-helpers';
+import { AccueilParcoursMetiersAlerteTally } from '@/components/landing/accueil/AccueilParcoursMetiersAlerteTally';
 
 const MAQUETTE_BTN_PRIMARY =
   'inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0755E8] px-4 py-2.5 text-sm font-semibold text-white motion-safe:transition-[transform,background-color] motion-safe:duration-200 motion-safe:hover:-translate-y-px motion-safe:hover:bg-[#0648c7] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0755E8]';
@@ -139,16 +139,7 @@ export function AccueilDeuxOffresSection() {
                 </div>
                 <OffreCarteMedia photo={photoParcours} />
               </div>
-              <Link
-                href={`${catalogueDemandeHref({
-                  formationOuParcours: 'Parcours métiers BTP — alerte ouverture',
-                  nature: 'choix-formation',
-                })}#contact-form`}
-                className={`${MAQUETTE_BTN_SECONDARY} mt-4`}
-              >
-                Être prévenu de l&apos;ouverture
-                <ArrowRight className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
-              </Link>
+              <AccueilParcoursMetiersAlerteTally className={`${MAQUETTE_BTN_SECONDARY} mt-4`} />
             </div>
           </article>
         ) : null}
