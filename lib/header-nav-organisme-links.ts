@@ -6,14 +6,16 @@ import { LINKS } from '@/lib/internal-links';
 
 const ORGANISME_EXPERTISE_LINKS: readonly HeaderNavLink[] = [
   {
+    href: LINKS.formateurs,
+    label: 'Nos formateurs',
+    title: 'Équipe de formateurs IA BTP — profils et programmes',
+    description: 'Laure Olivié et intervenants métier, en présentiel.',
+    badge: 'Équipe',
+  },
+  {
     href: LINKS.aPropos,
     label: 'Présentation de l’organisme',
     title: 'Laure Olivié — formatrice et organisme IA BTP',
-  },
-  {
-    href: LINKS.formateurs,
-    label: 'Nos formateurs',
-    title: 'Équipe de formateurs IA BTP',
   },
   {
     href: LINKS.retoursFormations,
@@ -70,6 +72,9 @@ export const UTILITY_ORGANISME_NAV_LINKS: readonly HeaderNavLink[] = [
 
 export function utilityOrganismeNavActive(pathname: string): boolean {
   if (pathname === LINKS.formationIaIntraEntrepriseBtp || pathname.startsWith(`${LINKS.formationIaIntraEntrepriseBtp}/`)) {
+    return false;
+  }
+  if (pathname === LINKS.formateurs || pathname.startsWith(`${LINKS.formateurs}/`)) {
     return false;
   }
   return UTILITY_ORGANISME_NAV_LINKS.some((link) => {

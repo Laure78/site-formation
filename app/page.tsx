@@ -9,6 +9,7 @@ import { AccueilParcoursMetiersMaquetteSection } from '@/components/landing/accu
 import { AccueilResultatsPourquoiSection } from '@/components/landing/accueil/AccueilResultatsPourquoiSection';
 import { AccueilRessourcesGratuitesSection } from '@/components/landing/accueil/AccueilRessourcesGratuitesSection';
 import { AccueilMethodeAccompagnementSection } from '@/components/landing/accueil/AccueilMethodeAccompagnementSection';
+import { AccueilFormateursMaquetteSection } from '@/components/landing/accueil/AccueilFormateursMaquetteSection';
 import { AccueilPreuvesConfianceSection } from '@/components/landing/accueil/AccueilPreuvesConfianceSection';
 import { AccueilFaqSection } from '@/components/landing/accueil/AccueilFaqSection';
 import { AccueilCtaFinalSection } from '@/components/landing/accueil/AccueilCtaFinalSection';
@@ -95,6 +96,7 @@ export default function HomePage() {
       <AccueilResultatsPourquoiSection />
       <AccueilRessourcesGratuitesSection />
       <AccueilMethodeAccompagnementSection />
+      <AccueilFormateursMaquetteSection />
       <AccueilPreuvesConfianceSection />
       <AccueilFaqSection />
       <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance}>
