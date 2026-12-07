@@ -152,11 +152,6 @@ export const PARTENAIRES_LOGO_BAND: PartenaireLogoBandItem[] = [
     },
   },
   {
-    id: 'cnam',
-    name: 'CNAM Entreprises',
-    href: PARTNER_WEBSITES.cnamIdf,
-  },
-  {
     id: 'moniteur-formations',
     name: 'Le Moniteur Formations',
     href: PARTNER_WEBSITES.moniteurFormations,

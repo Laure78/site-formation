@@ -53,7 +53,7 @@ export const GEO_FORMATION_YVELINES_78: GeoFormationPageProps = {
   code: '78',
   slug: 'yvelines-78',
   villes: [
-    'Guyancourt',
+    'Trappes',
     'Versailles',
     'Rambouillet',
     'Saint-Quentin-en-Yvelines',
@@ -109,7 +109,7 @@ export const GEO_FORMATION_PARIS_75: GeoFormationPageProps = {
     'Pour les entreprises et chantiers parisiens (intra-muros) : devis, DCE et CR en présentiel, intra ou inter — Qualiopi, Constructys selon éligibilité.',
   conversionLink: {
     href: LINKS.formationIaBtpNiveau1BatimentTp,
-    label: 'Voir la fiche formation catalogue (session 4 h, tarifs & financement)',
+    label: 'Voir la fiche formation catalogue (durée et tarifs sur la fiche)',
   },
 };
 

@@ -247,7 +247,7 @@ export const FAQ_GEO: FAQItem[] = [
   },
   {
     q: "Formation IA appels d'offres BTP : quel programme ?",
-    a: `Formation <a href="/formations/ia-appels-offre-btp">IA appels d'offres BTP</a> (session 4 h, niveau intermédiaire) : méthode guidée pour analyser un DCE, préparer le chiffrage et structurer un mémoire technique avec l'IA. Public : responsables d'affaires, conducteurs de travaux, chargés d'études, bureaux d'études. ${FINANCEMENT_FORMULATION_COURTE} Formatrice : Laure Olivié (${formatProsFormesEtNoteQualiopi()}). Programme certifié Qualiopi.`,
+    a: `Formation <a href="/formations/ia-appels-offre-btp">IA appels d'offres BTP</a> (session ${dureeCatalogueParCode('NIV-02')}, niveau 2 · avancé) : méthode guidée pour analyser un DCE, préparer le chiffrage et structurer un mémoire technique avec l'IA. Public : responsables d'affaires, conducteurs de travaux, chargés d'études, bureaux d'études. ${FINANCEMENT_FORMULATION_COURTE} Formatrice : Laure Olivié (${formatProsFormesEtNoteQualiopi()}). Programme certifié Qualiopi.`,
   },
 ];
 
@@ -255,7 +255,7 @@ export const FAQ_GEO: FAQItem[] = [
 export const FAQ_CATALOGUE_PAGE: readonly FAQItem[] = [
   {
     q: 'Quelles formations en intelligence artificielle pour le BTP propose Laure Olivié ?',
-    a: `Laure Olivié propose huit formations IA pour le BTP au catalogue public : sept sessions en 4 h (bases, appels d’offres, chantier, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage, assistants IA) et la formation approfondie « Créer des applications métier BTP avec l’IA » en 14 h sur 2 jours. Toutes les actions sont en présentiel en Île-de-France — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
+    a: `Laure Olivié propose dix formations IA pour le BTP au catalogue public : niveau 1 en 4 h (bases), sessions métier en 7 h (appels d’offres, chantier, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage, assistants IA) et parcours approfondi 14 h sur 2 jours (applications métier BTP avec l’IA, agents IA Make). Toutes les actions sont en présentiel en Île-de-France — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
   },
   {
     q: 'À qui s’adressent ces formations ?',
@@ -317,7 +317,7 @@ export const FAQ_FORMATIONS: FAQItem[] = [
   },
   {
     q: 'Quelles formations IA appliquées au bâtiment sont proposées au catalogue ?',
-    a: `Notre catalogue de formations IA pour le BTP comprend le niveau 1 en 4 h (bases) et le niveau 2 · avancé en 7 h (appels d&apos;offres, chantier, Claude, maîtrise d&apos;œuvre, assistance à maîtrise d&apos;ouvrage, assistants IA), ainsi que la formation <a href="${LINKS.formationDeveloppementWebIaSansCoder}">Créer des applications métier BTP avec l&apos;IA</a> (14 heures — 2 jours, niveau 3). Toutes les actions sont dispensées par ${formatOrganismeQualiopiCourt()}. ${MODALITE_FORMATIONS_PRESENTIEL} ${FINANCEMENT_FORMULATION_COURTE} Fiches détaillées : cartes ci-dessus.`,
+    a: `Notre catalogue de formations IA pour le BTP comprend le niveau 1 en 4 h (bases) et le niveau 2 · avancé en 7 h (appels d&apos;offres, chantier, Claude, maîtrise d&apos;œuvre, assistance à maîtrise d&apos;ouvrage, assistants IA), ainsi que le niveau 3 · approfondi en 14 h sur 2 jours : <a href="${LINKS.formationDeveloppementWebIaSansCoder}">Créer des applications métier BTP avec l&apos;IA</a> et <a href="${LINKS.formationAgentsIaAutonomesBtp}">Construire ses agents IA pour le BTP</a> (Make). Toutes les actions sont dispensées par ${formatOrganismeQualiopiCourt()}. ${MODALITE_FORMATIONS_PRESENTIEL} ${FINANCEMENT_FORMULATION_COURTE} Fiches détaillées : cartes ci-dessus.`,
   },
   {
     q: 'Comment choisir la bonne formation IA pour le BTP pour mon entreprise ?',
@@ -341,7 +341,7 @@ export const FAQ_FORMATIONS: FAQItem[] = [
   },
   {
     q: 'Les formations sont-elles disponibles en intra-entreprise ?',
-    a: `${MODALITE_FORMATIONS_STANDARD} Format : 4 heures, ${EFFECTIF_GROUPE_MAX} participants maximum, supports inclus. Vue d&apos;ensemble : <a href="${LINKS.formationIleDeFrance}">formation IA pour le BTP en Île-de-France</a>.`,
+    a: `${MODALITE_FORMATIONS_STANDARD} Durée selon fiche : 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) — effectif maximum indiqué sur chaque programme, supports inclus. Vue d&apos;ensemble : <a href="${LINKS.formationIleDeFrance}">formation IA pour le BTP en Île-de-France</a>.`,
   },
 ];
 
@@ -357,7 +357,7 @@ export function getFaqFormations(at: Date = new Date()): FAQItem[] {
     if (item.q === 'Quelles formations IA appliquées au bâtiment sont proposées au catalogue ?') {
       return {
         ...item,
-        a: `Notre catalogue de formations IA pour le BTP comprend des sessions en 4 h (bases, appels d&apos;offres, Claude, maîtrise d&apos;œuvre, assistance à maîtrise d&apos;ouvrage${count > 5 ? ', conduite de travaux' : ''}, assistants IA) et la formation <a href="${LINKS.formationDeveloppementWebIaSansCoder}">Créer des applications métier BTP avec l&apos;IA</a> (14 heures — 2 jours). Toutes les actions sont dispensées par ${formatOrganismeQualiopiCourt()}. ${MODALITE_FORMATIONS_PRESENTIEL} ${FINANCEMENT_FORMULATION_COURTE} Fiches détaillées : cartes ci-dessus.`,
+        a: `Notre catalogue de formations IA pour le BTP comprend le niveau 1 en 4 h (bases) et le niveau 2 · avancé en 7 h (appels d&apos;offres, Claude, maîtrise d&apos;œuvre, assistance à maîtrise d&apos;ouvrage${count > 5 ? ', conduite de travaux' : ''}, assistants IA), ainsi que le niveau 3 · approfondi en 14 h sur 2 jours : <a href="${LINKS.formationDeveloppementWebIaSansCoder}">Créer des applications métier BTP avec l&apos;IA</a> et <a href="${LINKS.formationAgentsIaAutonomesBtp}">Construire ses agents IA pour le BTP</a> (Make). Toutes les actions sont dispensées par ${formatOrganismeQualiopiCourt()}. ${MODALITE_FORMATIONS_PRESENTIEL} ${FINANCEMENT_FORMULATION_COURTE} Fiches détaillées : cartes ci-dessus.`,
       };
     }
     if (item.q === 'Comment choisir la bonne formation IA pour le BTP pour mon entreprise ?') {
@@ -746,7 +746,7 @@ export const FAQ_ASSISTANTS_IA_NIV09: FAQItem[] = [
 export const FAQ_MAITRISER_CLAUDE_NIV04: FAQItem[] = [
   {
     q: 'On utilise déjà Claude au bureau : cette formation m\'apporte quoi de plus ?',
-    a: `Il structure l'usage en entreprise : Projets partagés, bibliothèque de skills, Cowork supervisé, connecteurs messagerie/drive/agenda et premières automatisations Claude Code. En 4 h, vous repartez avec des workflows réutilisables — pas seulement des prompts isolés. Public : référents IA, dirigeants, responsables digitaux, chargés d'affaires et conducteurs de travaux déjà à l'aise avec Claude Pro. Voir le <a href="${LINKS.claudeAiBtp}">guide Claude AI BTP</a>.`,
+    a: `Il structure l'usage en entreprise : Projets partagés, bibliothèque de skills, Cowork supervisé, connecteurs messagerie/drive/agenda et premières automatisations Claude Code. En ${dureeCatalogueParCode('NIV-04')} (1 journée), vous repartez avec des workflows réutilisables — pas seulement des prompts isolés. Public : référents IA, dirigeants, responsables digitaux, chargés d'affaires et conducteurs de travaux déjà à l'aise avec Claude Pro. Voir le <a href="${LINKS.claudeAiBtp}">guide Claude AI BTP</a>.`,
   },
   {
     q: 'Claude est-il adapté aux documents BTP (DCE, CCTP) ?',

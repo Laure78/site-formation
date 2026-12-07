@@ -615,7 +615,7 @@ const CATALOGUE_CLUSTER: CatalogueCluster[] = [
     metier: {
       href: LINKS.parcoursMaitreOeuvre,
       label: 'Parcours IA maître d’œuvre · MOEX',
-      description: 'Initiation, MOE, Claude et assistants — modules 4 h.',
+      description: 'Initiation, MOE, Claude et assistants — modules 4 h, 7 h et 14 h.',
     },
     geo: {
       href: LINKS.formationIleDeFrance,
@@ -1179,7 +1179,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
     return {
       cluster: 'moe-amo',
       title: 'Montée en compétences MOE et AMO',
-      subtitle: 'Sessions catalogue et parcours modulaires — présentiel Île-de-France uniquement.',
+      subtitle: 'Sessions catalogue et parcours modulaires — présentiel IDF (inter et intra) · intra métropoles sur demande.',
       links: dedupeLinks([
         {
           href: LINKS.formationIaMaitriseOeuvre,
@@ -1194,7 +1194,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         {
           href: LINKS.parcoursMaitreOeuvre,
           label: 'Parcours IA maître d’œuvre',
-          description: 'Quatre modules de 4 h — catalogue 2027.',
+          description: 'Trois modules (4 h + 7 h + 14 h) — parcours 1 080 € HT.',
         },
         {
           href: LINKS.parcoursAmoBtp,

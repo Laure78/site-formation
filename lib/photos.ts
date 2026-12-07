@@ -1084,7 +1084,7 @@ export const PHOTOS = {
     src: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
     alt: 'Formation application métier BTP — créer un prototype avec le développement assisté par l’IA',
     description:
-      'Parcours applications métier BTP : cadrage, prototype et développement assisté par l’IA — session 4 h (parcours historique). Laure Olivié, OFC Qualiopi.',
+      'Parcours applications métier BTP — remplacé par NIV-10 (14 h sur 2 jours). Laure Olivié, OFC Qualiopi.',
     title: 'Applications métier BTP avec l’IA — niveau 1',
     width: 1200,
     height: 800,
@@ -1184,7 +1184,7 @@ export const PHOTOS = {
     src: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
     alt: 'Formation application métier BTP connectée avec l’IA — Niveau 2',
     description:
-      'Parcours applications métier BTP niveau 2 : données, utilisateurs, workflows et services connectés — session 4 h (parcours historique).',
+      'Parcours applications métier BTP niveau 2 — fiche historique, voir NIV-10 (14 h).',
     title: 'Applications métier BTP connectée — niveau 2',
     width: 1200,
     height: 800,
@@ -1193,7 +1193,7 @@ export const PHOTOS = {
     src: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
     alt: 'Formation application métier BTP avancée avec l’IA — Niveau 3',
     description:
-      'Parcours applications métier BTP niveau 3 : IA, automatisations et industrialisation — session 4 h (parcours historique).',
+      'Parcours applications métier BTP niveau 3 — fiche historique, voir NIV-10 (14 h).',
     title: 'Applications métier BTP avancée — niveau 3',
     width: 1200,
     height: 800,

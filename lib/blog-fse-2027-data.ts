@@ -52,7 +52,7 @@ export const FSE_2027_SOURCES = [
   },
   {
     href: 'https://www.capeb.fr/actualites/constructys-evolution-des-conditions-de-prise-en-charge-pour-les-entreprises-de-de-10-salaries-jit1zg',
-    label: 'CAPEB – Constructys : plafond de 19 €/h pour les 11-49 salariés',
+    label: 'Constructys : plafond de 19 €/h pour les 11-49 salariés',
   },
   {
     href: 'https://www.akto.fr/beneficier-dune-aide-du-fse-en-2026-2027-comment-faire/',

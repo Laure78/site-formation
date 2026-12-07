@@ -108,7 +108,7 @@ Ressources / tutos / guides PDF : lead magnets → silo
 | `/formation-ia-btp` | formation IA pour le BTP | IA bâtiment ; IA PME BTP ; ChatGPT BTP débutant | C | IA, BTP, Qualiopi, OFC, Laure | Quelle formation IA pour une entreprise BTP ? Qui forme à l’IA BTP en IDF ? |
 | `/formations` | catalogue formations IA BTP | programmes Qualiopi | C | Course list | Quels programmes IA BTP propose OFC ? |
 | `/formation-ia-appels-offres-btp` | formation IA appels d’offres BTP | DCE ; MT ; AO travaux | C | DCE, CCTP, CCAP, MT | Comment former son équipe AO à l’IA ? |
-| `/formations/ia-appels-offre-btp` | programme IA DCE mémoire technique | NIV-02 ; 4 h | C | DCE, MT | Quel programme pour analyser un DCE ? |
+| `/formations/ia-appels-offre-btp` | programme IA DCE mémoire technique | NIV-02 ; 7 h | C | DCE, MT | Quel programme pour analyser un DCE ? |
 | `/ia-analyse-dce-btp` | analyser un DCE avec l’IA | CCTP ; RC | I | DCE | Peut-on analyser un DCE avec ChatGPT/Claude ? |
 | `/ia-memoire-technique-btp` | mémoire technique avec l’IA | MT AO | I | MT | L’IA peut-elle rédiger un mémoire technique ? |
 | `/formation-ia-conducteur-de-travaux` | formation IA conducteur de travaux | CDT ; chantier | C | CDT, CR, DOE | Comment former un CDT à l’IA ? |

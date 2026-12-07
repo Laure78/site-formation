@@ -31,7 +31,7 @@ export const SEO_GEO_DEPARTEMENTS = {
   '78': {
     nom: 'Yvelines',
     prep: 'des Yvelines',
-    villes: ['Versailles', 'Saint-Quentin-en-Yvelines', 'Guyancourt', 'Mantes-la-Jolie'],
+    villes: ['Versailles', 'Saint-Quentin-en-Yvelines', 'Trappes', 'Mantes-la-Jolie'],
   },
   '91': {
     nom: 'Essonne',
@@ -75,7 +75,7 @@ export const SEO_GEO_VILLES_MAJEURES = [
   'Massy',
   'Boulogne-Billancourt',
   'Saint-Quentin-en-Yvelines',
-  'Guyancourt',
+  'Trappes',
 ] as const;
 
 export const PHOTO_ALT_MAX = 125;
@@ -112,7 +112,6 @@ export function hasSeoGeoSignal(text: string): boolean {
     lower.includes('île-de-france') ||
     lower.includes('ile-de-france') ||
     /\bidf\b/.test(lower) ||
-    lower.includes('guyancourt') ||
     lower.includes('versailles') ||
     lower.includes('francilien') ||
     /\b(75|77|78|91|92|93|94|95)\b/.test(lower) ||

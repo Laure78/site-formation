@@ -47,7 +47,7 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
   subtitle:
     'Analyse DCE, préparation du chiffrage, mémoire technique et assistants IA réutilisables — sur vos DCE et devis réels (marchés privés et publics), avec ChatGPT et Claude.',
   shortAnswer:
-    'Formation IA appels d\'offres BTP : process DCE (RC, CCTP, CCAP, DPGF, BPU), chiffrage assisté, mémoire technique, 8 assistants IA. Pour l\'angle commande publique (CCAG-Travaux, dématérialisation), voir aussi la page marché public. 4 h présentiel, Qualiopi.',
+    'Formation IA appels d\'offres BTP : process DCE (RC, CCTP, CCAP, DPGF, BPU), chiffrage assisté, mémoire technique, 8 assistants IA. Pour l\'angle commande publique (CCAG-Travaux, dématérialisation), voir aussi la page marché public. 7 h présentiel, Qualiopi.',
   introParagraphs: [
     'Répondre à un appel d\'offres BTP demande de lire des centaines de pages, croiser RC, CCTP, CCAP et DPGF, préparer le chiffrage et produire un mémoire technique cohérent. L\'intelligence artificielle appels d\'offres BTP facilite l\'analyse et la structuration — pas la décision commerciale ni la validation finale du prix.',
     `Ce n'est pas une formation théorique : ${AO_FORMATION_CAS_PRATIQUE_QUOTE} ${AO_FORMATION_PERSONNALISATION}`,

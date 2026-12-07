@@ -121,9 +121,9 @@ export const LAURE_TIMELINE: readonly LaureTimelineStep[] = [
 
 export const LAURE_DIPLOMES = [
   {
-    id: 'cnam',
+    id: 'master-strategie-entreprise',
     title: 'Master Stratégie d’entreprise',
-    body: 'CNAM Paris — 2021.',
+    body: 'Master Stratégie d’entreprise — 2021.',
   },
   {
     id: 'linkedin',
@@ -157,7 +157,7 @@ export const LAURE_FORMATIONS_INTRO =
   'Laure Olivié coordonne l’équipe pédagogique et anime les sept formations IA BTP de niveaux 1 et 2 du catalogue publié (initiation à maîtrise d’œuvre et assistants IA), en présentiel en Île-de-France.';
 
 export const LAURE_QUI_EST_BODY =
-  'Laure Olivié est fondatrice et coordinatrice pédagogique d’organisme de formation Laure Olivié, certifié Qualiopi. Après sept années dans le BTP dont la direction d’ALIA BTP, et dix années au CNFPT, elle forme les équipes du secteur à l’usage professionnel de ChatGPT et Claude. Elle anime les formations catalogue de niveaux 1 et 2 en présentiel en Île-de-France, pilote l’équipe de formateurs et publie des cours LinkedIn Learning sur l’IA appliquée au BTP.';
+  'Laure Olivié est fondatrice et coordinatrice pédagogique d’organisme de formation Laure Olivié, certifié Qualiopi. Après sept années dans le BTP dont la direction d’ALIA BTP, et une expérience de chargée de formation au CNFPT (2009-2019), elle forme les équipes du secteur à l’usage professionnel de ChatGPT et Claude. Elle anime les formations catalogue de niveaux 1 et 2 en présentiel, pilote l’équipe de formateurs et publie des cours LinkedIn Learning sur l’IA appliquée au BTP.';
 
 export const LAURE_PUBLIC_CIBLE = [
   'Dirigeants de PME du bâtiment et des travaux publics',
@@ -194,7 +194,7 @@ export function getLaureOlivieFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Quelle est son expérience dans la formation professionnelle ?',
-      a: 'Elle a exercé pendant dix ans au CNFPT Grande Couronne dans la gestion et la coordination de formations professionnelles, avant de devenir formatrice indépendante puis de se spécialiser dans l’intelligence artificielle appliquée au BTP.',
+      a: 'Elle a exercé au CNFPT Grande Couronne (2009-2019) dans la gestion et la coordination de formations professionnelles, avant de devenir formatrice indépendante puis de se spécialiser dans l’intelligence artificielle appliquée au BTP.',
     },
     {
       q: 'Quelles formations dispense-t-elle ?',
@@ -202,7 +202,7 @@ export function getLaureOlivieFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Où intervient-elle ?',
-      a: 'En présentiel, exclusivement en Île-de-France, auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics.',
+      a: 'En présentiel en Île-de-France (et intra sur demande à Bordeaux, Lyon, Nantes et Rennes pour l’organisme), auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics.',
     },
     {
       q: 'Laure Olivié, c’est l’organisme ou la personne ?',
@@ -229,16 +229,16 @@ export const LAURE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   tagline:
     'De la direction d’entreprise BTP à la formation IA : une expertise terrain au service des équipes du bâtiment et des travaux publics.',
   introParagraphs: [
-    'Ancienne dirigeante d’ALIA BTP (travaux publics, Île-de-France, 2017-2024), Laure Olivié s’appuie sur sept années d’expérience dans le BTP et dix années au CNFPT en gestion de formations professionnelles.',
+    'Ancienne dirigeante d’ALIA BTP (travaux publics, Île-de-France, 2017-2024), Laure Olivié s’appuie sur sept années d’expérience dans le BTP et une expérience de chargée de formation au CNFPT (2009-2019).',
     `Fondatrice de l’organisme de formation Laure Olivié, certifié Qualiopi, elle conçoit et anime des formations en intelligence artificielle adaptées aux métiers du bâtiment et des travaux publics.`,
     'Instructrice LinkedIn Learning, elle coordonne l’équipe pédagogique et intervient sur les programmes de niveaux 1 et 2 du catalogue en présentiel en Île-de-France.',
   ],
   visioSrc: 'formateur-laure-olivie-hero',
   reassuranceItems: [
     '7 ans d’expérience dans le BTP',
-    '10 ans au CNFPT — formation professionnelle',
+    'CNFPT Grande Couronne (2009-2019) — formation professionnelle',
     '2 cours LinkedIn Learning publiés',
-    'Formations IA BTP depuis 2022 — présentiel Île-de-France',
+    'Formations IA BTP depuis 2022 — présentiel (IDF et intra métropoles sur demande)',
   ],
   expertiseHeadingId: 'laure-expertise-heading',
   expertiseTitle: 'Expertise BTP et intelligence artificielle',

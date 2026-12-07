@@ -480,13 +480,14 @@ export function GuideConducteurTravauxLandingPage() {
               Qui est Laure Olivié ?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ofc-ink-muted md:text-base">
-              Formatrice IA spécialisée BTP — Laure Olivié, organisme certifié Qualiopi. Sessions avec la FFB, le CNAM et
-              de nombreuses PME du bâtiment en présentiel Île-de-France.
+              Formatrice IA spécialisée BTP — Laure Olivié, organisme certifié Qualiopi. Sessions avec la FFB et de
+              nombreuses PME du bâtiment en présentiel (Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et
+              Rennes).
             </p>
             <p className="mt-2 text-sm font-semibold text-[#081A3D]">
               {formatNoteSatisfactionAffichageComplet()} · Qualiopi · Constructys
             </p>
-            <p className="mt-2 text-xs font-medium text-ofc-ink-subtle">Références : FFB · CNAM</p>
+            <p className="mt-2 text-xs font-medium text-ofc-ink-subtle">Références : FFB · CSFE · Le Moniteur Formations</p>
           </div>
         </div>
       </AccueilMaquetteSection>

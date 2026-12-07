@@ -322,7 +322,7 @@ export default function FormationsLinkedInLearningPage() {
               </p>
               <p>
                 Les actions de formation organisme de formation Laure Olivié sont dispensées par un organisme certifié Qualiopi.
-                Interventions et partenariats : FFB Grand Paris · CSFE · CNAM · Le Moniteur Formations.
+                Interventions et partenariats : FFB Grand Paris · CSFE · Le Moniteur Formations.
               </p>
               <p>
                 <a
@@ -556,7 +556,7 @@ export default function FormationsLinkedInLearningPage() {
               </p>
               <p className="mt-3">
                 Ancienne dirigeante d’une entreprise de travaux publics, {formatAnneesExperienceBTP()} · formatrice IA depuis 2022. organisme de formation Laure Olivié —
-                Qualiopi. {formatProsFormesEtNoteQualiopi()} Partenaires : FFB Grand Paris, CSFE, CNAM, Le Moniteur Formations.
+                Qualiopi. {formatProsFormesEtNoteQualiopi()} Partenaires : FFB Grand Paris, CSFE, Le Moniteur Formations.
               </p>
             </div>
           </div>

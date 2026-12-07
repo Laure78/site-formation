@@ -103,8 +103,8 @@ const FAQ_IDF: FAQItem[] = [
   {
     q: 'Comment choisir une formation selon mon métier (conducteur, chargé d’affaires, MOE) ?',
     a: isParcoursMetiers2027Visible()
-      ? `Le <a href="${LINKS.parcoursMetiers}">parcours métiers</a> regroupe les modules par fonction ; le <a href="${LINKS.formations}">catalogue</a> détaille durées et prérequis (4 h ou 14 h sur 2 jours selon la fiche).`
-      : `Le <a href="${LINKS.formations}">catalogue des formations IA BTP</a> détaille durées, prérequis et publics cibles (4 h ou 14 h sur 2 jours selon la fiche).`,
+      ? `Le <a href="${LINKS.parcoursMetiers}">parcours métiers</a> regroupe les modules par fonction ; le <a href="${LINKS.formations}">catalogue</a> détaille durées et prérequis (4 h, 7 h ou 14 h sur 2 jours selon la fiche).`
+      : `Le <a href="${LINKS.formations}">catalogue des formations IA BTP</a> détaille durées, prérequis et publics cibles (4 h, 7 h ou 14 h sur 2 jours selon la fiche).`,
   },
 ];
 
@@ -317,7 +317,7 @@ export default function FormationIaBtpIleDeFrancePage() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
               Formatrice IA spécialisée BTP depuis 2022, après {formatAnneesExperienceBTP()} comme ancienne dirigeante d’une entreprise de travaux publics (ALIA
-              BTP). Références : FFB Grand Paris, {CSFE_NOM_COMPLET}, CNAM Entreprise, instructrice LinkedIn Learning.
+              BTP). Références : FFB Grand Paris, {CSFE_NOM_COMPLET}, instructrice LinkedIn Learning.
               Méthode entièrement pratique, présentiel en Île-de-France.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">

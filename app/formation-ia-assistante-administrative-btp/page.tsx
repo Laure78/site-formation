@@ -71,7 +71,7 @@ const PROMPT_RELANCES = `Crée un plan de relance clients impayés (PME BTP, avr
 
 Clients impayés :
 - ABC Immobilier : facture 4 500€ TTC datée 15/03, due depuis 15/04, pas de paiement
-- Syndic Guyancourt : facture 2 100€ TTC datée 01/04, due depuis 01/05, pas de paiement
+- Syndic Versailles : facture 2 100€ TTC datée 01/04, due depuis 01/05, pas de paiement
 - Particulier Dupont : facture 1 200€ TTC datée 10/04, due 24/04, relancé une fois, promesse demain
 
 Plan doit contenir :

@@ -88,15 +88,6 @@ const TEASER_BY_ID: readonly TeaserContent[] = [
     },
   },
   {
-    referenceId: 'cnam-entreprise',
-    hubDescription:
-      'Formatrice invitée pour stagiaires CNAM Entreprise : modules IA productivité et rédaction, calibrés sur des situations de bureau en entreprise.',
-    relatedLink: {
-      href: LINKS.formationIaAssistanteBtp,
-      label: 'Formation IA assistante BTP',
-    },
-  },
-  {
     referenceId: 'moniteur-formations',
     hubDescription:
       'Interventions invitée Moniteur Formations : structuration de documents BTP, prompts métier et relecture avant diffusion aux clients ou équipes.',

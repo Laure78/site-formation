@@ -203,7 +203,7 @@ export const blogArticleFormationIaCctpAnalyseDceBtp: BlogArticle = {
       type: 'cta',
       title: 'Formation IA appels d’offres BTP',
       content:
-        'Session NIV-02 — DCE, mémoire technique, Cowork & Skills. 4 h en présentiel, Qualiopi, financement possible selon éligibilité OPCO Constructys.',
+        'Session NIV-02 — DCE, mémoire technique, Cowork & Skills. 7 h en présentiel, Qualiopi, financement possible selon éligibilité OPCO Constructys.',
       formationHref: AO_DCE_PILAR,
     },
   ],

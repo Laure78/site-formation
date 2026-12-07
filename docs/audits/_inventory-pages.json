@@ -1,0 +1,2206 @@
+{
+  "generatedAt": "2026-12-07T07:52:19.532Z",
+  "count": 275,
+  "inventory": [
+    {
+      "url": "https://www.laureolivie.fr/a-propos",
+      "type": "Marketing / outil",
+      "file": "app/a-propos/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/acces-admin",
+      "type": "Marketing / outil",
+      "file": "app/acces-admin/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/accessibilite-handicap",
+      "type": "Conformité / légal",
+      "file": "app/accessibilite-handicap/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/achat/succes",
+      "type": "Marketing / outil",
+      "file": "app/achat/succes/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/apprenants/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/apprenants/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/apprenants",
+      "type": "Admin / back-office",
+      "file": "app/admin/apprenants/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/candidatures",
+      "type": "Admin / back-office",
+      "file": "app/admin/candidatures/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/cours/nouveau",
+      "type": "Admin / back-office",
+      "file": "app/admin/cours/nouveau/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/dashboard",
+      "type": "Admin / back-office",
+      "file": "app/admin/dashboard/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/disponibilites",
+      "type": "Admin / back-office",
+      "file": "app/admin/disponibilites/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs/charte",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/charte/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs/planning",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/planning/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs/programmes",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/programmes/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs/qualite",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/qualite/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formateurs/supports",
+      "type": "Admin / back-office",
+      "file": "app/admin/formateurs/supports/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations/[id]/modules/[moduleId]/lecons/[lessonId]",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/[id]/modules/[moduleId]/lecons/[lessonId]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations/[id]/modules/[moduleId]/lecons/nouvelle",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/[id]/modules/[moduleId]/lecons/nouvelle/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations/[id]/modules/[moduleId]",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/[id]/modules/[moduleId]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations/[id]/modules/nouveau",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/[id]/modules/nouveau/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations/nouveau",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/nouveau/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/formations",
+      "type": "Admin / back-office",
+      "file": "app/admin/formations/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/leads",
+      "type": "Admin / back-office",
+      "file": "app/admin/leads/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/agenda",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/agenda/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/favoris",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/favoris/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/listes/[listId]",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/listes/[listId]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/listes",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/listes/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/notes",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/notes/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/ressources",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/ressources/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/suivi-administratif",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/suivi-administratif/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/mon-espace/taches",
+      "type": "Admin / back-office",
+      "file": "app/admin/mon-espace/taches/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin",
+      "type": "Admin / back-office",
+      "file": "app/admin/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/pipeline",
+      "type": "Admin / back-office",
+      "file": "app/admin/pipeline/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/progression",
+      "type": "Admin / back-office",
+      "file": "app/admin/progression/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/annuaires/[id]/entreprises",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/annuaires/[id]/entreprises/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/annuaires/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/annuaires/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/annuaires",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/annuaires/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/campagnes",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/campagnes/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/emails",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/emails/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/entreprises",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/entreprises/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/modeles",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/modeles/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/prospects/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/prospects/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/prospects/nouveau",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/prospects/nouveau/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/prospects",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/prospects/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospection/relances",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospection/relances/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospects/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospects/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/prospects",
+      "type": "Admin / back-office",
+      "file": "app/admin/prospects/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/qualite/emargement",
+      "type": "Admin / back-office",
+      "file": "app/admin/qualite/emargement/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/qualite",
+      "type": "Admin / back-office",
+      "file": "app/admin/qualite/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/recrutement/candidats/[id]/evaluation/etape-1",
+      "type": "Admin / back-office",
+      "file": "app/admin/recrutement/candidats/[id]/evaluation/etape-1/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/recrutement/candidats/[id]/evaluation/etape-2",
+      "type": "Admin / back-office",
+      "file": "app/admin/recrutement/candidats/[id]/evaluation/etape-2/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/recrutement/candidats/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/recrutement/candidats/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/recrutement/candidats",
+      "type": "Admin / back-office",
+      "file": "app/admin/recrutement/candidats/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/recrutement",
+      "type": "Admin / back-office",
+      "file": "app/admin/recrutement/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/recrutement/planning",
+      "type": "Admin / back-office",
+      "file": "app/admin/recrutement/planning/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/satisfaction/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/satisfaction/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/satisfaction/emails",
+      "type": "Admin / back-office",
+      "file": "app/admin/satisfaction/emails/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/satisfaction",
+      "type": "Admin / back-office",
+      "file": "app/admin/satisfaction/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/satisfaction/parametres",
+      "type": "Admin / back-office",
+      "file": "app/admin/satisfaction/parametres/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/sessions/[id]",
+      "type": "Admin / back-office",
+      "file": "app/admin/sessions/[id]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/sessions/entreprises",
+      "type": "Admin / back-office",
+      "file": "app/admin/sessions/entreprises/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/sessions/nouvelle",
+      "type": "Admin / back-office",
+      "file": "app/admin/sessions/nouvelle/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/sessions",
+      "type": "Admin / back-office",
+      "file": "app/admin/sessions/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/admin/sessions/tableau-de-bord",
+      "type": "Admin / back-office",
+      "file": "app/admin/sessions/tableau-de-bord/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "hors périmètre marketing"
+    },
+    {
+      "url": "https://www.laureolivie.fr/annuaire-handicap",
+      "type": "Conformité / légal",
+      "file": "app/annuaire-handicap/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/auth/confirm",
+      "type": "Auth",
+      "file": "app/auth/confirm/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/auth/connexion",
+      "type": "Auth",
+      "file": "app/auth/connexion/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/auth/inscription",
+      "type": "Auth",
+      "file": "app/auth/inscription/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/auth/portail",
+      "type": "Auth",
+      "file": "app/auth/portail/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/auth/reset-password",
+      "type": "Auth",
+      "file": "app/auth/reset-password/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/avis-clients",
+      "type": "Marketing / outil",
+      "file": "app/avis-clients/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/barometre-ia-btp-ile-de-france",
+      "type": "Marketing / outil",
+      "file": "app/barometre-ia-btp-ile-de-france/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/bework",
+      "type": "BeWork",
+      "file": "app/bework/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog/[slug]",
+      "type": "Blog",
+      "file": "app/blog/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog/categorie/[slug]/[page]",
+      "type": "Blog",
+      "file": "app/blog/categorie/[slug]/[page]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog/categorie/[slug]",
+      "type": "Blog",
+      "file": "app/blog/categorie/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog/claude-ia-maitrise-oeuvre",
+      "type": "Blog",
+      "file": "app/blog/claude-ia-maitrise-oeuvre/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog/fse-2026-2027-formation-ia-btp",
+      "type": "Blog",
+      "file": "app/blog/fse-2026-2027-formation-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog",
+      "type": "Blog",
+      "file": "app/blog/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/blog/page/[page]",
+      "type": "Blog",
+      "file": "app/blog/page/[page]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/cgv",
+      "type": "Conformité / légal",
+      "file": "app/cgv/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/checklist-ia-btp",
+      "type": "Marketing / outil",
+      "file": "app/checklist-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/claude-ai-btp",
+      "type": "Marketing / outil",
+      "file": "app/claude-ai-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/communaute-formateurs",
+      "type": "Marketing / outil",
+      "file": "app/communaute-formateurs/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/conditions-utilisation-plugin",
+      "type": "Marketing / outil",
+      "file": "app/conditions-utilisation-plugin/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/contact",
+      "type": "Marketing / outil",
+      "file": "app/contact/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/cours/[slug]",
+      "type": "Marketing / outil",
+      "file": "app/cours/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "redirigé / noindex",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/dates-et-lieux",
+      "type": "Marketing / outil",
+      "file": "app/dates-et-lieux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/diagnostic-ia-btp",
+      "type": "Marketing / outil",
+      "file": "app/diagnostic-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-apprenant/attestation/[courseId]",
+      "type": "LMS apprenant",
+      "file": "app/espace-apprenant/attestation/[courseId]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-apprenant/cours/[slug]",
+      "type": "LMS apprenant",
+      "file": "app/espace-apprenant/cours/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-apprenant/mes-formations",
+      "type": "LMS apprenant",
+      "file": "app/espace-apprenant/mes-formations/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-apprenant",
+      "type": "LMS apprenant",
+      "file": "app/espace-apprenant/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/agenda",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/agenda/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/charte",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/charte/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/conformite",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/conformite/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/documents",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/documents/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/interventions/[id]",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/interventions/[id]/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/interventions",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/interventions/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/profil",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/profil/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/programmes/[id]",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/programmes/[id]/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/programmes",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/programmes/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/qualite",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/qualite/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/(app)/supports",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/(app)/supports/page.tsx",
+      "http": "non vérifié",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/espace-formateurs/connexion",
+      "type": "LMS formateur",
+      "file": "app/espace-formateurs/connexion/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex (espace privé)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/etudes-de-cas/compte-rendu-vocal-chantier-btp",
+      "type": "Marketing / outil",
+      "file": "app/etudes-de-cas/compte-rendu-vocal-chantier-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/etudes-de-cas/ffb-csfe",
+      "type": "Marketing / outil",
+      "file": "app/etudes-de-cas/ffb-csfe/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/etudes-de-cas",
+      "type": "Marketing / outil",
+      "file": "app/etudes-de-cas/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/expert-ia-btp",
+      "type": "Marketing / outil",
+      "file": "app/expert-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/financement-constructys-formation-ia-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/financement-constructys-formation-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/financement-formation",
+      "type": "Marketing / outil",
+      "file": "app/financement-formation/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formateur-ia-btp",
+      "type": "Marketing / outil",
+      "file": "app/formateur-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formateurs/[slug]",
+      "type": "Formateurs",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formateurs",
+      "type": "Formateurs",
+      "file": "app/formateurs/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-chatgpt-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-chatgpt-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-claude-ai-batiment",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-claude-ai-batiment/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-claude-ai-travaux-publics",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-claude-ai-travaux-publics/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-claude-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-claude-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-[metier]-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-[metier]-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-achats-approvisionnement-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-achats-approvisionnement-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-assistante-administrative-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-assistante-administrative-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-assistante-travaux",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-assistante-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-bordeaux",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-bordeaux/page.tsx",
+      "http": "non vérifié",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-essonne-91",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-essonne-91/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-hauts-de-seine-92",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-hauts-de-seine-92/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-ile-de-france",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-ile-de-france/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-lyon",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-lyon/page.tsx",
+      "http": "non vérifié",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-nantes",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-nantes/page.tsx",
+      "http": "non vérifié",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-paris",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-paris/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-rennes",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-rennes/page.tsx",
+      "http": "non vérifié",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-seine-et-marne-77",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-seine-et-marne-77/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-seine-saint-denis-93",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-seine-saint-denis-93/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-val-de-marne-94",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-val-de-marne-94/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-val-doise-95",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-val-doise-95/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp-yvelines-78",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp-yvelines-78/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-bureau-etudes-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-bureau-etudes-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-canalisateur-tp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-canalisateur-tp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-carreleur-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-carreleur-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-charge-affaires-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-charge-affaires-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-charpentier-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-charpentier-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-charpentier-menuisier-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-charpentier-menuisier-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-chef-chantier-tp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-chef-chantier-tp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-cloturiste-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-cloturiste-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-conducteur-de-travaux-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-conducteur-de-travaux-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-conducteur-de-travaux",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-conducteur-de-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-conducteur-engins-tp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-conducteur-engins-tp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-conducteur-travaux",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-conducteur-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-construction",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-construction/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-couvreur-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-couvreur-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-dirigeant-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-dirigeant-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-dirigeant-pme-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-dirigeant-pme-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-electricien-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-electricien-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-entreprise-batiment-paris",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-entreprise-batiment-paris/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-etancheur-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-etancheur-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-etancheur",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-etancheur/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-ferrailleur-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-ferrailleur-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-genie-climatique-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-genie-climatique-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-geometre-tp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-geometre-tp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-gros-oeuvre-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-gros-oeuvre-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-intra-entreprise-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-intra-entreprise-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-isolation-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-isolation-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-macon-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-macon-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-macon-paysagiste-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-macon-paysagiste-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-marche-public-etancheite",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-marche-public-etancheite/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-marche-public-travaux",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-marche-public-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-menuisier-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-menuisier-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-metallerie-serrurerie-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-metallerie-serrurerie-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-metreur-economiste-construction",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-metreur-economiste-construction/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-paris",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-paris/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-paysagiste-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-paysagiste-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-peintre-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-peintre-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-pisciniste-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-pisciniste-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-plaquiste-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-plaquiste-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-plombier-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-plombier-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-qse-prevention-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-qse-prevention-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-solier-revetements",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-solier-revetements/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-travaux-publics",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-travaux-publics/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formation-ia-vitrier-btp",
+      "type": "Landing SEO géo/métier",
+      "file": "app/formation-ia-vitrier-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations-linkedin-learning",
+      "type": "Catalogue / parcours",
+      "file": "app/formations-linkedin-learning/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/[slug]",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/agents-ia-autonomes-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/agents-ia-autonomes-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/application-metier-btp-niveau-1",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/application-metier-btp-niveau-1/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/application-metier-btp-niveau-2",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/application-metier-btp-niveau-2/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/application-metier-btp-niveau-3",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/application-metier-btp-niveau-3/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/assistants-ia-personnalises-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/assistants-ia-personnalises-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/automatiser-ses-taches-ia-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/automatiser-ses-taches-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/developpement-web-ia-sans-coder",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/developpement-web-ia-sans-coder/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-appels-offre-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-appels-offre-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-assistance-maitrise-ouvrage",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-assistance-maitrise-ouvrage/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-batiment-travaux-publics",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-batiment-travaux-publics/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-btp-longjumeau",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-btp-longjumeau/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-btp-morangis",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-btp-morangis/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-conduite-travaux-suivi-chantier",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-conduite-travaux-suivi-chantier/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-etudes-prix-chiffrage-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-etudes-prix-chiffrage-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-maitrise-oeuvre",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-maitrise-oeuvre/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/ia-pme-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/ia-pme-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/maitriser-claude-ai-btp",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/maitriser-claude-ai-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/parcours/[slug]",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/parcours/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/formations/plateforme",
+      "type": "Catalogue / parcours",
+      "file": "app/formations/plateforme/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/guide-skill-ia-conducteur-travaux",
+      "type": "Marketing / outil",
+      "file": "app/guide-skill-ia-conducteur-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-analyse-dce-btp",
+      "type": "Page tâche IA",
+      "file": "app/ia-analyse-dce-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-analyse-offres-moe",
+      "type": "Page tâche IA",
+      "file": "app/ia-analyse-offres-moe/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-compte-rendu-chantier",
+      "type": "Page tâche IA",
+      "file": "app/ia-compte-rendu-chantier/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-conducteur-travaux",
+      "type": "Page tâche IA",
+      "file": "app/ia-conducteur-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-devis-batiment",
+      "type": "Page tâche IA",
+      "file": "app/ia-devis-batiment/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-dpgf-quantitatifs",
+      "type": "Page tâche IA",
+      "file": "app/ia-dpgf-quantitatifs/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ia-redaction-cctp",
+      "type": "Page tâche IA",
+      "file": "app/ia-redaction-cctp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/indicateurs-de-resultats",
+      "type": "Marketing / outil",
+      "file": "app/indicateurs-de-resultats/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/indicateurs-resultats",
+      "type": "Marketing / outil",
+      "file": "app/indicateurs-resultats/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/informations-reglementaires",
+      "type": "Conformité / légal",
+      "file": "app/informations-reglementaires/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/install-pwa",
+      "type": "Marketing / outil",
+      "file": "app/install-pwa/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "noindex",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/invitation/[token]",
+      "type": "Marketing / outil",
+      "file": "app/invitation/[token]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/livret-accueil-stagiaire",
+      "type": "Conformité / légal",
+      "file": "app/livret-accueil-stagiaire/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/marketing-export/bework/home-journee",
+      "type": "BeWork",
+      "file": "app/marketing-export/bework/home-journee/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mentions-legales",
+      "type": "Conformité / légal",
+      "file": "app/mentions-legales/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/merci-rdv",
+      "type": "Marketing / outil",
+      "file": "app/merci-rdv/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/messages",
+      "type": "Marketing / outil",
+      "file": "app/messages/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mon-espace/agenda",
+      "type": "Marketing / outil",
+      "file": "app/mon-espace/agenda/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mon-espace/favoris",
+      "type": "Marketing / outil",
+      "file": "app/mon-espace/favoris/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mon-espace/notes",
+      "type": "Marketing / outil",
+      "file": "app/mon-espace/notes/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mon-espace",
+      "type": "Marketing / outil",
+      "file": "app/mon-espace/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mon-espace/ressources",
+      "type": "Marketing / outil",
+      "file": "app/mon-espace/ressources/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/mon-espace/taches",
+      "type": "Marketing / outil",
+      "file": "app/mon-espace/taches/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/nous-rejoindre/[slug]",
+      "type": "Marketing / outil",
+      "file": "app/nous-rejoindre/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/nous-rejoindre/merci",
+      "type": "Marketing / outil",
+      "file": "app/nous-rejoindre/merci/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/nous-rejoindre",
+      "type": "Marketing / outil",
+      "file": "app/nous-rejoindre/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/outils-ia-btp",
+      "type": "Marketing / outil",
+      "file": "app/outils-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/outils/cas-usage-ia-btp",
+      "type": "Marketing / outil",
+      "file": "app/outils/cas-usage-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/outils/demo-cursor-vitrine-ffb",
+      "type": "Marketing / outil",
+      "file": "app/outils/demo-cursor-vitrine-ffb/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/outils/verification-dtu-bework",
+      "type": "Marketing / outil",
+      "file": "app/outils/verification-dtu-bework/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/page.tsx",
+      "type": "Marketing / outil",
+      "file": "app/page.tsx",
+      "http": "non vérifié",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/parcours-metiers",
+      "type": "Marketing / outil",
+      "file": "app/parcours-metiers/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/partenaires",
+      "type": "Marketing / outil",
+      "file": "app/partenaires/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/politique-confidentialite",
+      "type": "Conformité / légal",
+      "file": "app/politique-confidentialite/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/prendre-rdv",
+      "type": "Marketing / outil",
+      "file": "app/prendre-rdv/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/prompts-ia-conducteur-travaux",
+      "type": "Marketing / outil",
+      "file": "app/prompts-ia-conducteur-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/qualiopi",
+      "type": "Conformité / légal",
+      "file": "app/qualiopi/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/questionnaire/[token]",
+      "type": "Marketing / outil",
+      "file": "app/questionnaire/[token]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/rdv/[token]",
+      "type": "Marketing / outil",
+      "file": "app/rdv/[token]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/reclamations",
+      "type": "Conformité / légal",
+      "file": "app/reclamations/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/reglement-interieur",
+      "type": "Conformité / légal",
+      "file": "app/reglement-interieur/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/[slug]",
+      "type": "Ressource",
+      "file": "app/ressources/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/bibliotheque-prompts-btp-par-metier",
+      "type": "Ressource",
+      "file": "app/ressources/bibliotheque-prompts-btp-par-metier/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/bibliotheque-skills",
+      "type": "Ressource",
+      "file": "app/ressources/bibliotheque-skills/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/charte-ia-btp",
+      "type": "Ressource",
+      "file": "app/ressources/charte-ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/creer-skill-chatgpt-claude-btp",
+      "type": "Ressource",
+      "file": "app/ressources/creer-skill-chatgpt-claude-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-assistants-travaux-ofc",
+      "type": "Ressource",
+      "file": "app/ressources/guide-assistants-travaux-ofc/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-charge-affaires-ofc",
+      "type": "Ressource",
+      "file": "app/ressources/guide-charge-affaires-ofc/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-chatgpt-btp",
+      "type": "Ressource",
+      "file": "app/ressources/guide-chatgpt-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-chef-de-chantier-ofc",
+      "type": "Ressource",
+      "file": "app/ressources/guide-chef-de-chantier-ofc/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-claude-btp-ofc",
+      "type": "Ressource",
+      "file": "app/ressources/guide-claude-btp-ofc/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-claude-btp",
+      "type": "Ressource",
+      "file": "app/ressources/guide-claude-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-conducteur-de-travaux/merci",
+      "type": "Ressource",
+      "file": "app/ressources/guide-conducteur-de-travaux/merci/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-conducteur-de-travaux",
+      "type": "Ressource",
+      "file": "app/ressources/guide-conducteur-de-travaux/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-dirigeant-btp-ofc",
+      "type": "Ressource",
+      "file": "app/ressources/guide-dirigeant-btp-ofc/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-maitrise-oeuvre-ia",
+      "type": "Ressource",
+      "file": "app/ressources/guide-maitrise-oeuvre-ia/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026",
+      "type": "Ressource",
+      "file": "app/ressources/guide-repondre-ao-btp-ofc-2026/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/guide-rh-btp-ia-ofc",
+      "type": "Ressource",
+      "file": "app/ressources/guide-rh-btp-ia-ofc/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/ia-btp/10-cas-usage-concrets",
+      "type": "Ressource",
+      "file": "app/ressources/ia-btp/10-cas-usage-concrets/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/ia-btp",
+      "type": "Ressource",
+      "file": "app/ressources/ia-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources",
+      "type": "Ressource",
+      "file": "app/ressources/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/tuto-skill-pic",
+      "type": "Ressource",
+      "file": "app/ressources/tuto-skill-pic/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/ressources/tutos",
+      "type": "Ressource",
+      "file": "app/ressources/tutos/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/retours-formations/[slug]",
+      "type": "Marketing / outil",
+      "file": "app/retours-formations/[slug]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/retours-formations",
+      "type": "Marketing / outil",
+      "file": "app/retours-formations/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/satisfaction/formation/[token]",
+      "type": "Marketing / outil",
+      "file": "app/satisfaction/formation/[token]/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/skills-chatgpt-btp",
+      "type": "Marketing / outil",
+      "file": "app/skills-chatgpt-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    },
+    {
+      "url": "https://www.laureolivie.fr/skills-claude-btp",
+      "type": "Marketing / outil",
+      "file": "app/skills-claude-btp/page.tsx",
+      "http": "non vérifié (échantillon prod)",
+      "indexability": "indexable (sauf robots déploiement)",
+      "audit": "analysé (code)"
+    }
+  ]
+}

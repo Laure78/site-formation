@@ -6,6 +6,7 @@ import { OFC_IDENTITE, QUALIOPI_CONTACTS, QUALIOPI_RECLAMATIONS } from '@/lib/qu
 import { MARQUE_COMMERCIALE, MENTION_MARQUE_EXPLOITANTE } from '@/lib/marque-identite';
 import { LINKS } from '@/lib/internal-links';
 import { SITE_PAYMENT_COPY, siteIdentifiantsOrganismeLine } from '@/lib/site-config';
+import { siteCgvModalitesRealisationCatalogue } from '@/lib/service-areas';
 
 export const revalidate = 3600;
 export const metadata = createPageMetadata({
@@ -230,11 +231,9 @@ export default function CGVPage() {
             ARTICLE 6 — MODALITÉS DE RÉALISATION
           </h2>
           <p className="mt-4">
-            <strong>Présentiel en Île-de-France uniquement :</strong> lieu indiqué dans la
-            convention (intra (dans vos locaux) ou inter du Client en Île-de-France),
-            horaires dans la convocation (7 jours avant), matériel fourni.{' '}
-            <strong>Présentiel uniquement · Île-de-France uniquement</strong> pour les
-            sessions catalogue OFC.
+            <strong>Modalités catalogue OFC :</strong> {siteCgvModalitesRealisationCatalogue()}{' '}
+            Lieu et horaires précisés dans la convention et la convocation ; matériel fourni selon
+            programme.
           </p>
         </section>
 

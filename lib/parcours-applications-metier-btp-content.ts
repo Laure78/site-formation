@@ -666,7 +666,7 @@ export const APPLICATION_METIER_NIVEAU_3: ApplicationMetierNiveauConfig = {
     'Je transforme mon application en outil avancé intégrant intelligence artificielle, automatisations et workflows métier.',
   metaTitle: 'Application métier BTP IA : niveau 3',
   metaDescription:
-    'Formation IA pour les pros du BTP : application métier BTP avec intelligence artificielle, automatisations et workflows. 4 h, Qualiopi, présentiel IDF.',
+    'Parcours historique retiré — voir NIV-10 : application métier BTP avec l’IA (14 h sur 2 jours, 620 € HT / participant). Qualiopi, présentiel IDF.',
   h1: 'Développer une application métier BTP avancée avec l’IA',
   subtitle:
     'Intégrer des fonctionnalités avancées d’intelligence artificielle dans une application métier — analyse documentaire, workflows et déploiement.',

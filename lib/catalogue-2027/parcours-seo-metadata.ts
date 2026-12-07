@@ -83,7 +83,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
     keywords:
       'formation IA AMO, assistance maîtrise d’ouvrage, IA BTP, appels d’offres, MOA, présentiel Île-de-France',
     schemaDescription:
-      'Parcours AMO/MOA : initiation IA, mission AMO et analyse d’appels d’offres. Modules 4 h en présentiel Île-de-France.',
+      'Parcours AMO/MOA : initiation IA (4 h), mission AMO et appels d’offres (7 h + 7 h) — 770 € HT / participant en inter. Présentiel Île-de-France.',
   },
 };
 

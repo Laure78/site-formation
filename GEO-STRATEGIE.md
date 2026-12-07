@@ -115,8 +115,8 @@ Titles absolus accueil et IDF : **inchangés** (déjà conformes).
 
 ## 5. Incohérences commerciales signalées (validation humaine possible)
 
-1. **MOE/AMO 170 € / 4 h** vs journées métier **310 € / 7 h** — vérifier affichage sur chaque fiche NIV-05/NIV-11 (tarifs `SITE_TARIFS`).
-2. **Page IDF** : phrase « Chaque session de 4 h » généralise tout le catalogue — à nuancer (sessions 7 h et 14 h).
+1. **MOE/AMO** : aligné sur **310 € / 7 h** (`SITE_TARIFS`, fiches NIV-05/NIV-11) — anciens 170 € / 4 h obsolètes.
+2. **Page IDF** : durées catalogue **4 h / 7 h / 14 h** harmonisées (déc. 2026).
 3. **NIV-01 public** : libellé « TPE/PME » dans `formation-catalogue-seo` — aligné positionnement PME, pas « artisans » en tête.
 4. **GEO-RESUME-EXECUTIF.md** : archive obsolète (Guyancourt, 4,85/5) — ne pas utiliser pour production.
 5. **Décisions structurelles non faites :** fusion de landings métiers nombreuses ; 301 déjà documentés dans `internal-links.ts` — toute suppression de page indexée reste soumise à validation.

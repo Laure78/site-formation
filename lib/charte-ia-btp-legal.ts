@@ -16,5 +16,5 @@ export const CHARTE_IA_BTP_CLAIMS_TO_VERIFY = [
   'Bases RGPD, AIPD, DPO, contrats fournisseurs et transferts hors EEE pour chaque outil retenu.',
   'Interdiction ou exceptions autour de l’inférence d’émotions (article 5 du règlement IA) dans vos usages.',
   'Obligations article 50 (transparence contenus synthétiques) pour vos cas d’usage client ou communication.',
-  'Mention FFB / CAPEB / OPPBTP : le modèle OFC n’est pas un document homologué par ces organisations.',
+  'Mention FFB / OPPBTP : le modèle OFC n’est pas un document homologué par ces organisations.',
 ] as const;

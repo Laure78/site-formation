@@ -116,7 +116,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Exploitez l’écosystème Claude (Projects, Cowork, Skills, connecteurs) sur vos documents BTP — formation avancée distincte du parcours applications métier.',
     metaDescription:
-      'Formation Claude AI BTP : Projects, Cowork, Skills et connecteurs sur vos dossiers chantier. 4 h présentiel IDF, Qualiopi, financement OPCO selon éligibilité.',
+      `Formation Claude AI BTP (${dureeCatalogueParCode('NIV-04')}) : Projects, Cowork, Skills et connecteurs sur vos dossiers chantier. Présentiel IDF, Qualiopi, financement OPCO selon éligibilité.`,
     enBref: `La Formation Claude AI BTP apprend à structurer des Projets Claude, créer des Skills métier, déléguer la production documentaire à Cowork et connecter Claude à la messagerie et au drive. ${dureeCatalogueParCode('NIV-04')} en présentiel — ${QUALIOPI_MENTION}. Distincte du parcours applications métier BTP.`,
     publicTargets: [
       'Référents IA et responsables digitaux',
@@ -157,8 +157,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Transformer un problème métier en prototype fonctionnel avec le développement assisté par l’intelligence artificielle — sans compétence préalable en programmation.',
     metaDescription:
-      'Formation IA pour le BTP : créer sa première application métier avec le développement assisté par l’IA. 4 h, prototype, Qualiopi, présentiel IDF.',
-    enBref: `La formation niveau 1 applications métier BTP apprend à cadrer un besoin métier, rédiger un cahier des charges simple et construire un prototype fonctionnel avec le développement assisté par l’IA. Session 4 h en présentiel — ${QUALIOPI_MENTION}. Chaque participant repart avec un prototype ou le socle de son application — pas une application professionnelle complète.`,
+      `Fiche retirée — voir NIV-10 « Créer des applications métier BTP avec l’IA » (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+    enBref: `Cette fiche historique (modules 4 h) est retirée du catalogue public. L’offre actuelle est la formation NIV-10 — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} — prototype d’application métier avec le développement assisté par l’IA. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants PME BTP et responsables méthodes',
       'Conducteurs de travaux et chargés d’affaires porteurs d’un projet d’outil',
@@ -177,8 +177,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Base de données, utilisateurs, workflows et services externes — faire évoluer un prototype vers une application métier connectée.',
     metaDescription:
-      'Formation IA appliquée au bâtiment : application métier connectée (BDD, API, automatisations). 4 h présentiel, Qualiopi, financement selon éligibilité.',
-    enBref: `La formation niveau 2 applications métier BTP enseigne la structuration d’une base de données, la gestion des accès, les workflows métier et la connexion à des services externes. Session 4 h en présentiel — ${QUALIOPI_MENTION}. Les cas d’usage (CRM, devis, trésorerie…) sont des exemples, pas des modules obligatoires.`,
+      `Fiche retirée — remplacée par NIV-10 (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+    enBref: `Fiche historique retirée du catalogue. Voir NIV-10 : application métier BTP avec l’IA — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Participants ayant suivi le niveau 1 ou disposant d’un prototype',
       'Dirigeants et responsables digitaux PME BTP',
@@ -197,8 +197,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Intégrer l’intelligence artificielle dans une application métier : analyse documentaire, workflows IA et déploiement.',
     metaDescription:
-      'Formation IA pour les pros du BTP : intégrer l’IA dans une application métier (documents, workflows). 4 h, Qualiopi, présentiel IDF.',
-    enBref: `La formation niveau 3 applications métier BTP enseigne l’intégration de l’IA dans une application (analyse, extraction, classification, génération) avec validation humaine. Session 4 h en présentiel — ${QUALIOPI_MENTION}. L’assistant DCE est un exemple parmi d’autres cas d’usage avancés.`,
+      `Fiche retirée — remplacée par NIV-10 (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+    enBref: `Fiche historique retirée du catalogue. Voir NIV-10 pour l’offre applications métier — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Participants autonomes sur une application simple (niveau 2 ou équivalent)',
       'Dirigeants et référents digitaux PME BTP',
@@ -217,8 +217,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'CCTP, descriptif, métré et DPGF, analyse des offres, CR de chantier, planning court et emails avec ChatGPT ou Claude.',
     metaDescription:
-      'Formation IA pour le BTP côté maîtrise d’œuvre : CCTP, DPGF, comparatif des offres, CR et plannings sur vos dossiers. 4 h intra, Qualiopi.',
-    enBref: `La formation IA pour la maîtrise d'œuvre de conception apprend à rédiger CCTP et descriptifs, produire métré et DPGF, comparer les offres des entreprises, rédiger CR et plannings courts avec ChatGPT ou Claude. 4 h en intra — ${QUALIOPI_MENTION}.`,
+      `Fiche fusionnée dans NIV-05 (${dureeCatalogueParCode('NIV-05')}, maîtrise d’œuvre).`,
+    enBref: `Cette fiche est fusionnée dans la formation IA maîtrise d’œuvre BTP (NIV-05, ${dureeCatalogueParCode('NIV-05')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}). ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Maîtres d’œuvre de conception et d’exécution',
       'Architectes et économistes de la construction',
@@ -256,12 +256,12 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-09': {
-    metaTitle: 'Créer ses assistants IA BTP | Formation 4 h',
+    metaTitle: `Créer ses assistants IA BTP | Formation ${dureeCatalogueParCode('NIV-09')}`,
     h1: 'Créer ses assistants IA pour son entreprise du bâtiment',
     subtitle: 'ChatGPT & Claude : fonctionnalités clés et assistants métier',
     metaDescription:
-      'Formation de 4 h pour concevoir vos assistants IA BTP avec ChatGPT et Claude. Devis, chantier, appels d’offres. Présentiel inter ou intra en Île-de-France.',
-    enBref: `Formation NIV-09 (4 h, présentiel, niveau avancé) : concevoir et tester des assistants IA avec ChatGPT et Claude — projets, skills, modèles entreprise. ${SITE_INTER_LIEU}, inter et intra en Île-de-France. Environ 70 % de pratique, bibliothèque de skills BTP, accès plateforme 1 an. Abonnement ChatGPT Plus ou Claude Pro (ou compte entreprise) requis — un des deux suffit. ${QUALIOPI_MENTION}.`,
+      `Formation ${dureeCatalogueParCode('NIV-09')} pour concevoir vos assistants IA BTP avec ChatGPT et Claude. Devis, chantier, appels d’offres. Présentiel inter ou intra en Île-de-France.`,
+    enBref: `Formation NIV-09 (${dureeCatalogueParCode('NIV-09')}, présentiel, niveau 2 · avancé) : concevoir et tester des assistants IA avec ChatGPT et Claude — projets, skills, modèles entreprise. ${SITE_INTER_LIEU}, inter et intra en Île-de-France. Environ 70 % de pratique, bibliothèque de skills BTP, accès plateforme 1 an. Abonnement ChatGPT Plus ou Claude Pro (ou compte entreprise) requis — un des deux suffit. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants et professionnels du BTP',
       'Conducteurs de travaux et chargés d’affaires',
@@ -357,5 +357,5 @@ export function getFormationCatalogueSeo(ref: FormationCatalogueCode): Formation
 
 /** Bloc autorité E-E-A-T — harmonisé sur toutes les fiches catalogue. */
 export function getFormationCatalogueAutoriteParagraph(programmeUpdatedAt: string): string {
-  return `Laure Olivié, formatrice IA générative spécialisée BTP (${formatAnneesExperienceBTP()}), dispense cette formation via ${formatOrganismeQualiopiCourt()}. Satisfaction ${formatNoteSatisfactionAffichageComplet()} (${indicateursResultats.periodeReference}). Programme mis à jour le ${programmeUpdatedAt}. Références : FFB Grand Paris, FFB Île-de-France, CSFE, CNAM Entreprise, Le Moniteur Formations.`;
+  return `Laure Olivié, formatrice IA générative spécialisée BTP (${formatAnneesExperienceBTP()}), dispense cette formation via ${formatOrganismeQualiopiCourt()}. Satisfaction ${formatNoteSatisfactionAffichageComplet()} (${indicateursResultats.periodeReference}). Programme mis à jour le ${programmeUpdatedAt}. Références : FFB Grand Paris, FFB Île-de-France, CSFE, Le Moniteur Formations.`;
 }

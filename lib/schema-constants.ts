@@ -93,10 +93,6 @@ export const SCHEMA_PERSON_AFFILIATIONS: ReadonlyArray<{
     url: 'https://www.csfe.fr/',
   },
   {
-    name: 'CNAM Entreprise',
-    url: 'https://www.cnam-idf.fr/',
-  },
-  {
     name: 'Le Moniteur Formations',
     url: 'https://formations.lemoniteur.fr/',
   },
@@ -189,7 +185,7 @@ export const SCHEMA_PERSON_KNOWS_ABOUT = [
   "appels d'offres BTP",
 ] as const;
 
-/** Affiliations Person — page /a-propos (FFB Grand Paris, CSFE, CNAM). */
+/** Affiliations Person — page /a-propos (FFB Grand Paris, CSFE, Le Moniteur). */
 export const SCHEMA_PERSON_AFFILIATIONS_A_PROPOS = SCHEMA_PERSON_AFFILIATIONS.slice(0, 3);
 
 /**

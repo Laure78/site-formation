@@ -213,7 +213,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
         type: 'paragraph',
         title: 'Financement OPCO et passage à l’action',
         content:
-          'organisme de formation Laure Olivié est un organisme certifié Qualiopi (actions de formation). Selon votre branche et votre plan de développement des compétences, un financement OPCO Constructys est possible — session 4 h en présentiel, déploiement des cas d’usage dès la semaine suivante selon votre organisation. Consultez la page financement Constructys ou le catalogue formations pour en savoir plus.',
+          'organisme de formation Laure Olivié est un organisme certifié Qualiopi (actions de formation). Selon votre branche et votre plan de développement des compétences, un financement OPCO Constructys est possible — sessions catalogue (4 h, 7 h ou 14 h selon la fiche) en présentiel Île-de-France, déploiement des cas d’usage dès la semaine suivante selon votre organisation. Consultez la page financement Constructys ou le catalogue formations pour en savoir plus.',
       },
       {
         type: 'paragraph',

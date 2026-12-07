@@ -18,6 +18,7 @@ import {
 import { DEPARTEMENT_PAGE_PATHS, TEMOIGNAGES_REGION_IDF } from '@/lib/departement-pages';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
+import { libelleGrilleDureesCatalogue } from '@/lib/catalogue-duree-copy';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 
 /** Titre + citations région — même jeu que `TemoignagesRegion` (pas de localisation inventée). */
@@ -28,6 +29,7 @@ const TEMOIGNAGES_REGION_BLOCK = {
 
 /** Marque commerciale — textes promotionnels départements. */
 const MARQUE = MARQUE_COMMERCIALE;
+const GRILLE_DUREES_CATALOGUE = libelleGrilleDureesCatalogue();
 /** Entité juridique — siège, Qualiopi. */
 const ENTITE = OFC_IDENTITE.raisonSociale;
 
@@ -41,7 +43,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '78': [
     {
       q: 'Quelle formation IA choisir pour une PME yvelinoise qui débute ?',
-      a: `NIV-01 (4 h) pour devis, emails et CR — puis NIV-02 si les appels d’offres dominent. Orientation : <a href="${LINKS.formations}">catalogue formations</a> ou <a href="${LINKS.prendreRdv}">visio découverte</a>.`,
+      a: `NIV-01 (4 h) pour devis, emails et CR — puis NIV-02 (7 h) si les appels d’offres dominent. Orientation : <a href="${LINKS.formations}">catalogue formations</a> ou <a href="${LINKS.prendreRdv}">visio découverte</a>.`,
     },
     {
       q: 'Les frais de déplacement sont-ils facturés en intra dans les Yvelines ?',
@@ -51,7 +53,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '91': [
     {
       q: 'Une entreprise du plateau de Saclay peut-elle former plusieurs métiers le même jour ?',
-      a: `Chaque module catalogue = 4 h. Deux demi-journées sur deux thèmes (ex. devis + AO) sont possibles la même semaine selon disponibilités — voir <a href="${LINKS.formationAO}">formation appels d’offres</a>.`,
+      a: `Les modules catalogue durent 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) selon la fiche. Deux sessions sur deux thèmes (ex. devis NIV-01 puis appels d’offres NIV-02) sont possibles la même semaine selon disponibilités — voir <a href="${LINKS.formationAO}">formation appels d’offres</a> (7 h).`,
     },
     {
       q: 'Combien de temps à l’avance réserver une date en Essonne ?',
@@ -110,7 +112,7 @@ function faqGeoBase(grammar: DeptGrammar, code: string, villes: string): FAQItem
     },
     {
       q: 'Comment se déroule une session intra-entreprise pour mon équipe ?',
-      a: `Session réservée à votre entreprise, 4 h, sur vos devis, CCTP et courriers — format fréquent des PME du ${code}.`,
+      a: `Session réservée à votre entreprise (durée selon fiche : 4 h, 7 h ou 14 h), sur vos devis, CCTP et courriers — format fréquent des PME du ${code}.`,
     },
     {
       q: 'Les formations ont-elles lieu en présentiel dans le département ?',
@@ -152,7 +154,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
   path: '/formation-ia-btp-yvelines-78',
   h1: 'Formation IA pour le BTP dans les Yvelines (78) — Versailles et agglomération',
   metaTitle: buildIdfDeptPageTitle('Yvelines', '78'),
-  metaDescription: buildDeptMetaDescription('Yvelines', '78', 'Versailles, SQY, Guyancourt'),
+  metaDescription: buildDeptMetaDescription('Yvelines', '78', 'Versailles, SQY, Trappes'),
   keywords: [
     'formation IA appliquée au bâtiment Yvelines',
     'formation ChatGPT 78',
@@ -172,17 +174,17 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
     'Saint-Quentin-en-Yvelines',
     'Mantes-la-Jolie',
     'Poissy',
-    'Guyancourt',
+    'Trappes',
     'Saint-Germain-en-Laye',
   ],
   courseName: 'Formation IA pour le BTP Yvelines (78) — Qualiopi, financement possible selon éligibilité',
-  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP dans les Yvelines (78). Sessions 4 h, exclusivement en présentiel, devis et chantier. Organisme certifié Qualiopi, financement possible selon éligibilité. Guyancourt, Versailles, Mantes, SQY.`,
+  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP dans les Yvelines (78). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France uniquement. Organisme certifié Qualiopi, financement possible selon éligibilité. Versailles, Mantes, SQY, Trappes.`,
   serviceName: `Accompagnement formation IA pour les pros du BTP — département des Yvelines (78)`,
   serviceDescription: `Prestation de formation professionnelle en intelligence artificielle appliquée au bâtiment et aux travaux publics pour les entreprises implantées dans le département des Yvelines (78) : interventions intra-entreprise, calendrier Île-de-France, organisme certifié Qualiopi.`,
   areaServedCourse: [
     'Yvelines',
     'Versailles',
-    'Guyancourt',
+    'Trappes',
     'Saint-Germain-en-Laye',
     'Mantes-la-Jolie',
     'Île-de-France',
@@ -194,11 +196,11 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
     `Yvelines denses (Versailles, SQY, Mantes) et périurbaines (Rambouillet) : délais serrés, concurrence sur les offres, admin qui s'accumule entre chantier et bureau.`,
     `L'efficacité se joue aussi sur les documents — devis, CR, CCTP, mémoires. Sans méthode, copier-coller et modèles Word vieillissants coûtent des heures chaque semaine.`,
     `L'IA accélère mise en forme et structuration — si vous savez quoi demander et quoi ne jamais soumettre tel quel. Sans formation Qualiopi : risque d'automatisation naïve et de fuite de données.`,
-    `Les dirigeants du 78 veulent un gain mesurable sur l'admin, pas une transformation de trois ans. Objectif ${MARQUE} : 4 h terrain, livrables utilisables dès le lendemain.`,
+    `Les dirigeants du 78 veulent un gain mesurable sur l'admin, pas une transformation de trois ans. Objectif ${MARQUE} : sessions courtes selon fiche (${GRILLE_DUREES_CATALOGUE}), livrables utilisables dès le lendemain.`,
   ],
-  solutionTitle: 'Formation IA BTP 4 h, Qualiopi, centrée sur vos documents',
+  solutionTitle: 'Formation IA BTP Qualiopi, centrée sur vos documents',
   solutionBody: [
-    `Format standard 4 h, présentiel intra (dans vos locaux) ou inter IDF. Alternance démo, exercice guidé, pratique sur vos devis, courriers et CR. Siège à Paris (75012) : logistique simple pour Versailles, Poissy, Mantes.`,
+    `Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel intra (dans vos locaux) ou inter IDF. Alternance démo, exercice guidé, pratique sur vos devis, courriers et CR. Siège à Paris (75012) : logistique simple pour Versailles, Poissy, Mantes.`,
     `Financement Constructys possible selon éligibilité — plafonds nationaux, pièces pédagogiques cohérentes Qualiopi fournies pour le dossier OPCO.`,
     `Montée progressive : courriers et relances d'abord, puis DCE et mémoires quand l'équipe maîtrise la relecture humaine.`,
     `Directions multi-chantiers : volet standardisation des consignes — mêmes prompts CR, mêmes grilles de relecture.`,
@@ -209,7 +211,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
     `Versailles, SQY, Vélizy : exemples adaptés tertiaire, rénovation, réseaux ou gros œuvre — pas de one size fits all.`,
     `Entreprises actives aussi à Paris ou en petite couronne : voir la fiche formation IA Paris du catalogue.`,
   ],
-  programmeTitle: 'Contenu des 4 heures (aperçu)',
+  programmeTitle: 'Aperçu niveau 1 — 4 h',
   programmeBody: [
     `Consignes claires pour un premier jet exploitable (devis, mail, CR) — itération et relecture humaine systématique.`,
     `Bibliothèque de prompts réutilisables, vocabulaire CCTP et bordereaux.`,
@@ -234,7 +236,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
   faq: faqGeoBase(
     getDeptGrammar('78'),
     '78',
-    'Versailles, Guyancourt, Mantes-la-Jolie, Saint-Germain-en-Laye, Rambouillet',
+    'Versailles, Trappes, Mantes-la-Jolie, Saint-Germain-en-Laye, Rambouillet',
   ),
 };
 
@@ -278,7 +280,7 @@ function buildDeptConfig(opts: {
     badgeLine: opts.badgeLine,
     cities: opts.cities,
     courseName,
-    courseDescription: `${MARQUE} : formation IA et ChatGPT pour le BTP ${locatif} (${deptCode}). Sessions 4 h, exclusivement en présentiel en Île-de-France. Qualiopi, financement possible selon éligibilité. ${opts.perimetre}`,
+    courseDescription: `${MARQUE} : formation IA et ChatGPT pour le BTP ${locatif} (${deptCode}). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France uniquement. Qualiopi, financement possible selon éligibilité. ${opts.perimetre}`,
     serviceName: `Accompagnement formation IA appliquée au bâtiment — département ${d}`,
     serviceDescription: `Formation professionnelle en intelligence artificielle appliquée au bâtiment et aux travaux publics pour les entreprises ${de} (${deptCode}) : intra-entreprise, calendrier Île-de-France, organisme certifié Qualiopi.`,
     areaServedCourse: [grammar.nom, opts.chefLieu, 'Île-de-France', 'France'],
@@ -290,9 +292,9 @@ function buildDeptConfig(opts: {
       `Support et conducteurs manquent de méthode partagée. Une intra ${opts.temoignageZone} aligne réflexes, prompts et garde-fous.`,
       `Financement Constructys : règles nationales au ${deptCode} — programme clair, objectifs mesurables, convention conforme Qualiopi.`,
     ],
-    solutionTitle: `Formation IA BTP ${deptCode} : 4 h, résultats opérationnels`,
+    solutionTitle: `Formation IA BTP ${deptCode} : résultats opérationnels`,
     solutionBody: [
-      `${MARQUE} pour ${avecArticle} (${deptCode}) : 4 h, vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons mémoires — itérations guidées.`,
+      `${MARQUE} pour ${avecArticle} (${deptCode}) : sessions catalogue (${GRILLE_DUREES_CATALOGUE}), vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons mémoires — itérations guidées.`,
       `Siège à Paris (75012) : déplacements IDF réalistes ${opts.temoignageZone}. Présentiel intra (dans vos locaux) ou inter uniquement.`,
       `Catalogue NIV-01 (bases), NIV-02 (appels d'offres), NIV-03 (conduite de travaux), NIV-04 (Maîtriser Claude AI) et NIV-05 (maîtres d'œuvre). Programmes PDF sur chaque fiche.`,
       `Repartez avec modèles réutilisables et feuille de route 15 jours — quoi tester, quoi mesurer, comment partager en équipe.`,
@@ -303,7 +305,7 @@ function buildDeptConfig(opts: {
       `Enjeux locaux : ${opts.perimetre}. Exemples d'atelier adaptés à votre mix public/privé.`,
       `Vue régionale : page formation IA Île-de-France et catalogue des formations.`,
     ],
-    programmeTitle: 'Programme type — 4 h',
+    programmeTitle: 'Aperçu niveau 1 — 4 h',
     programmeBody: [
       `Usages IA BTP : ce qui s'automatise, ce qui ne s'automatise pas — relecture humaine.`,
       `Ateliers sur vos documents : courriers, CR, extraits CCTP — garde-fous confidentialité.`,
@@ -340,7 +342,7 @@ function faqSeineEtMarne77(): FAQItem[] {
   }).concat([
     {
       q: 'Peut-on enchaîner devis et appels d’offres sur deux demi-journées en Seine-et-Marne ?',
-      a: `Chaque référence catalogue (${CATALOGUE_NIV_RANGE}) = 4 h. Deux modules la même semaine sont possibles selon disponibilités — voir <a href="${LINKS.formations}">catalogue</a>.`,
+      a: `Chaque référence catalogue (${CATALOGUE_NIV_RANGE}) a sa durée (4 h, 7 h ou 14 h selon la fiche). Deux modules la même semaine sont possibles selon disponibilités — voir <a href="${LINKS.formations}">catalogue</a>.`,
     },
     {
       q: 'Le 77 étant étendu, comment cadrer les déplacements vers l’est du département ?',
@@ -382,7 +384,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   ],
   courseName:
     'Formation IA pour le BTP Seine-et-Marne (77) — Qualiopi, financement possible selon éligibilité',
-  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP en Seine-et-Marne (77). Sessions 4 h, exclusivement en présentiel en Île-de-France. Melun, Meaux, Marne-la-Vallée, Sénart. Qualiopi, financement possible selon éligibilité.`,
+  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP en Seine-et-Marne (77). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France uniquement. Melun, Meaux, Marne-la-Vallée, Sénart. Qualiopi, financement possible selon éligibilité.`,
   serviceName: 'Accompagnement formation IA appliquée au bâtiment — département Seine-et-Marne (77)',
   serviceDescription:
     'Formation professionnelle en intelligence artificielle appliquée au bâtiment et aux travaux publics pour les entreprises de la Seine-et-Marne (77) : intra-entreprise, calendrier Île-de-France, organisme certifié Qualiopi.',
@@ -402,9 +404,9 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
     `Support et conducteurs manquent de méthode partagée. Une intra en Seine-et-Marne aligne réflexes, prompts et garde-fous pour les équipes support et les conducteurs de travaux.`,
     `Financement Constructys : règles nationales — programme clair, objectifs mesurables, convention conforme Qualiopi.`,
   ],
-  solutionTitle: 'Formation IA BTP 77 : 4 h, résultats opérationnels',
+  solutionTitle: 'Formation IA BTP 77 : résultats opérationnels',
   solutionBody: [
-    `${MARQUE} pour la Seine-et-Marne : 4 h, vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons de mémoires — itérations guidées.`,
+    `${MARQUE} pour la Seine-et-Marne : sessions catalogue (${GRILLE_DUREES_CATALOGUE}), vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons de mémoires — itérations guidées.`,
     `Siège à Paris (75012) : déplacements réalistes vers l'ouest du 77 (Marne-la-Vallée, Sénart, Melun) ; pour l'est (Provins, Coulommiers, Fontainebleau), journée bloquée ou demi-journées. Présentiel intra (dans vos locaux) ou inter uniquement.`,
     `Catalogue NIV-01 (bases), NIV-02 (appels d'offres), NIV-03 (conduite de travaux). Programmes PDF sur chaque fiche.`,
     `Repartez avec modèles réutilisables et feuille de route 15 jours — quoi tester, quoi mesurer, comment partager en équipe.`,
@@ -416,7 +418,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
     `Enjeux locaux : pôle de Marne-la-Vallée / Val d'Europe, logistique de Sénart, rénovation énergétique, logements collectifs, marchés publics des intercommunalités (Melun Val de Seine, Marne et Gondoire, Paris-Vallée de la Marne, Grand Paris Sud). Ateliers adaptés à votre mix public / privé.`,
     `Vue régionale : page formation IA Île-de-France et catalogue des formations.`,
   ],
-  programmeTitle: 'Programme type — 4 h',
+  programmeTitle: 'Aperçu niveau 1 — 4 h',
   programmeBody: [
     `Usages IA BTP : ce qui s'automatise, ce qui ne s'automatise pas — relecture humaine systématique.`,
     `Ateliers sur vos documents : courriers, CR, extraits CCTP — garde-fous confidentialité.`,
@@ -433,7 +435,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   ],
   tissuBtpLocal: [
     `Seine-et-Marne : le plus vaste département francilien, à deux visages — ouest urbain dense (Marne-la-Vallée, Sénart, Melun, Meaux) et est plus rural (Provins, Coulommiers, Nemours, Fontainebleau). Neuf, rénovation, logements collectifs, logistique et marchés publics intercommunaux.`,
-    `Sessions ${MARQUE} : 4 h Qualiopi, ChatGPT / Claude AI — validation humaine systématique, présentiel uniquement en Île-de-France.`,
+    `Sessions ${MARQUE} : catalogue ${GRILLE_DUREES_CATALOGUE}, Qualiopi, ChatGPT / Claude AI — validation humaine systématique, présentiel uniquement en Île-de-France.`,
   ],
   casUsageStandard: CAS_USAGE_FORMATION_BTP,
   deplacementDepuisSiege: DEPLACEMENT_DEPUIS_SIEGE_77,
@@ -500,7 +502,7 @@ export const FORMATION_IA_BTP_HAUTS_DE_SEINE_92 = buildDeptConfig({
   temoignageZone: 'dans les Hauts-de-Seine',
   tissuBtpLocal: [
     `Hauts-de-Seine : La Défense, Nanterre, Boulogne — grands marchés tertiaires, rénovation, PME de proximité.`,
-    `Sessions ${MARQUE} : 4 h, vos modèles, ChatGPT/Claude AI — Qualiopi et confidentialité.`,
+    `Sessions ${MARQUE} : ${GRILLE_DUREES_CATALOGUE}, vos modèles, ChatGPT/Claude AI — Qualiopi et confidentialité.`,
   ],
 });
 
@@ -562,7 +564,7 @@ export const FORMATION_IA_BTP_VAL_DE_MARNE_94 = buildDeptConfig({
   temoignageZone: 'dans le Val-de-Marne',
   tissuBtpLocal: [
     `Val-de-Marne : ceinture parisienne dense — rénovation, neuf, site occupé, marchés publics locaux.`,
-    `Sessions ${MARQUE} : 4 h Qualiopi, ChatGPT/Claude AI — validation humaine systématique.`,
+    `Sessions ${MARQUE} : catalogue ${GRILLE_DUREES_CATALOGUE}, Qualiopi, ChatGPT/Claude AI — validation humaine systématique.`,
   ],
 });
 

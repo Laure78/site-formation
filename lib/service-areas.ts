@@ -278,6 +278,15 @@ export function modalitePositionnementCourt(): string {
   return 'présentiel — IDF (inter et intra) · Bordeaux, Lyon, Nantes, Rennes (intra sur demande)';
 }
 
+/** CGV art. 6 — modalités de réalisation catalogue (source unique juridique + commercial). */
+export function siteCgvModalitesRealisationCatalogue(): string {
+  return (
+    'Présentiel : en Île-de-France (Paris et départements 75, 77, 78, 91, 92, 93, 94, 95), en inter-entreprises (lieu de formation communiqué à l’inscription, convocation au moins 7 jours avant la session) ou en intra-entreprise dans les locaux du client. ' +
+    'À Bordeaux, Lyon, Nantes et Rennes : intra-entreprise sur demande uniquement, dans les locaux du client ou un lieu convenu — sans session inter-entreprises publiée dans ces métropoles. ' +
+    'Pas de formation à distance dans le catalogue IA BTP.'
+  );
+}
+
 export function libelleModalitePourZone(area: ServiceArea): string {
   if (area.primary) {
     return 'Inter-entreprises et intra-entreprise en Île-de-France';

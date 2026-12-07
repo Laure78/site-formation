@@ -33,7 +33,7 @@ export {
 export const TARIF_JOURNEE_7H_INTER_HT = TARIF_PARTICIPANT_JOURNEE_7H_HT;
 
 /**
- * @deprecated Ancien forfait session intra MOE/AMO — remplacé par tarif / participant (170 € HT).
+ * @deprecated Ancien forfait session intra MOE/AMO — remplacé par tarif / participant (310 € HT, 7 h).
  * Conservé pour compatibilité imports ; ne plus afficher « session de 4 h » à ce montant.
  */
 export const TARIF_SESSION_INTRA_NIV11_HT = TARIF_PARTICIPANT_NIV02_HT;

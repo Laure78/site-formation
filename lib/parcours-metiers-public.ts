@@ -1,5 +1,5 @@
 /**
- * Parcours métiers affichés publiquement (catalogue 2027 — 6 parcours publiés).
+ * Parcours métiers affichés publiquement (catalogue 2027 — filtrés via `PARCOURS_METIERS_PUBLISHED_IDS`).
  */
 import {
   getAllParcoursComputed,

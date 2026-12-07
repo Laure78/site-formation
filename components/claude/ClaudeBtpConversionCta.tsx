@@ -21,7 +21,7 @@ export function ClaudeBtpConversionCta() {
         'Financement Constructys selon éligibilité et barèmes en vigueur',
         'Dépôt eGestion : anticipez le dossier avant le début de session',
       ]}
-      footnote="FFB Grand Paris, FFB IDF, CSFE, CNAM Entreprise, Le Moniteur Formations"
+      footnote="FFB Grand Paris, FFB IDF, CSFE, Le Moniteur Formations"
       primaryCta={{ href: calendlyClaudeBtpGuideUrl('bottom-cta'), label: CTA_RDV_LABEL }}
       secondaryCta={{ href: LINKS.contact, label: 'Contact formation IA appliquée au bâtiment', external: false }}
     />

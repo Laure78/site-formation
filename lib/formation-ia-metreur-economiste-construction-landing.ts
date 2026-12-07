@@ -156,7 +156,7 @@ export function getMetreurEconomisteRelated(at: Date = new Date()) {
     {
       href: LINKS.formationIaMaitriseOeuvre,
       title: 'Formation IA maîtrise d’œuvre (MOE, MOEX)',
-      description: 'CCTP, DPGF, dépouillement, OS et réception — session 4 h.',
+      description: 'CCTP, DPGF, dépouillement, OS et réception — session 7 h (NIV-05).',
     },
     {
       href: LINKS.formationAO,

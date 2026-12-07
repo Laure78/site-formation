@@ -60,7 +60,7 @@ export const PARCOURS_OUVERTURE_2027 = PARCOURS_DISPONIBILITE_LIBELLE;
 
 export { PARCOURS_DISPONIBILITE_LIBELLE } from '@/lib/catalogue-2027/parcours-commercial-copy';
 
-/** « 170 € HT / participant » — une seule fois HT. */
+/** Libellé tarif HT / participant — montants depuis SITE_TARIFS. */
 export function libellePrixModuleInter(mod: Pick<CatalogueModule, 'prixInterHt'>): string {
   return libellePrixParticipantInter(mod.prixInterHt);
 }

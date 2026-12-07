@@ -555,7 +555,7 @@ const NIV_02: CatalogueFormationPageContent = {
   ],
   instructorTitle: 'Une formation conçue par une spécialiste de l’IA appliquée au BTP',
   instructorBody:
-    'Laure Olivié, organisme certifié Qualiopi . Expérience du bâtiment et des travaux publics, spécialisation IA appliquée aux métiers du BTP. Références : FFB Grand Paris, CSFE, CNAM Entreprise, Le Moniteur Formations.',
+    'Laure Olivié, organisme certifié Qualiopi . Expérience du bâtiment et des travaux publics, spécialisation IA appliquée aux métiers du BTP. Références : FFB Grand Paris, CSFE, Le Moniteur Formations.',
   instructorExtraLinks: [{ href: LINKS.qualiopi, label: 'Certification Qualiopi' }],
   finalCta: DEFAULT_FINAL_CTA,
   pdfHref: LINKS.pdfProgrammeIaBtpNiveau2AppelsOffre,
@@ -927,7 +927,7 @@ const NIV_10: CatalogueFormationPageContent = {
   heroFacts: [
     '14 heures — 2 jours',
     '9h00 – 12h30 · 13h30 – 17h00',
-    'Présentiel Île-de-France uniquement',
+    SITE_FORMATION_MODALITE_ENCART,
     DEV_WEB_IA_EFFECTIF_LABEL,
     '70 % pratique · 30 % méthodologie',
   ],
@@ -1042,7 +1042,7 @@ const NIV_13: CatalogueFormationPageContent = {
   finalCta: {
     title: 'Prêt à automatiser une première tâche métier ?',
     description:
-      'Demandez le programme ou un devis pour une session intra dans vos locaux — Île-de-France uniquement.',
+      'Demandez le programme ou un devis pour une session intra — Île-de-France ou métropoles sur demande (Bordeaux, Lyon, Nantes, Rennes).',
     primaryLabel: 'Réservez votre visio découverte gratuite',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
@@ -1055,7 +1055,7 @@ const NIV_14: CatalogueFormationPageContent = {
   parcoursKind: 'usages-ia-btp',
   levelBadgeLabel: 'Niveau 3 · Approfondi',
   heroPublicLine:
-    'Présentiel en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise — Île-de-France uniquement.',
+    `Présentiel en inter-entreprises et en intra-entreprise — ${SITE_FORMATION_MODALITE_ENCART}.`,
   heroFacts: [
     '14 h sur 2 jours',
     'Dont 10 h de pratique',

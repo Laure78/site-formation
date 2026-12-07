@@ -234,7 +234,7 @@ Ne réécris pas le devis, signale uniquement les manques.`,
       content: `
 <p>Le module chiffrage est intégré à la formation IA pour les pros du BTP de 4 heures : méthode en 5 étapes, prompts prêts à l'emploi, vérification anti-oubli et intégration à vos outils.</p>
 <p>Sessions exclusivement en présentiel, en Île-de-France. Financement possible via Constructys selon barèmes en vigueur.</p>
-<p>Références : FFB Grand Paris, FFB Île-de-France, CSFE, CNAM Île-de-France, Le Moniteur Formations — ${formatProsFormesEtNoteQualiopi()}</p>
+<p>Références : FFB Grand Paris, FFB Île-de-France, CSFE, Le Moniteur Formations — ${formatProsFormesEtNoteQualiopi()}</p>
 <p class="mt-4">Pour aller plus loin : <a href="${LINKS.formations}" class="font-medium text-[var(--accent)] underline hover:no-underline">catalogue des formations IA appliquées au bâtiment</a>, <a href="${LINKS.financement}" class="font-medium text-[var(--accent)] underline hover:no-underline">financement Constructys formation IA appliquée au bâtiment</a>, ou <a href="${LINKS.prendreRdv}" class="font-medium text-[var(--accent)] underline hover:no-underline">diagnostic IA BTP gratuit</a>.</p>`,
     },
     {

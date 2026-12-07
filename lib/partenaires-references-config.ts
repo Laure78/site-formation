@@ -365,21 +365,6 @@ export const PARTENAIRES_REFERENCES: readonly PartenaireReference[] = [
     displayOrder: 9,
   },
   {
-    id: 'cnam-entreprise',
-    name: 'CNAM Entreprise',
-    category: 'autres',
-    organizationType: 'Institut de formation',
-    relationshipLabel: 'Formatrice invitée',
-    officialUrl: PARTNER_WEBSITES.cnamIdf,
-    interventionSummary:
-      'Modules IA appliquée pour des stagiaires inscrits via le dispositif CNAM Entreprise en Île-de-France.',
-    audiences: ['Stagiaires en formation continue', 'Fonctions support'],
-    topics: ['Productivité de bureau', 'Rédaction', 'Cadres de prompts'],
-    deliveryModes: DELIVERY,
-    locations: LOCATIONS,
-    displayOrder: 11,
-  },
-  {
     id: 'moniteur-formations',
     name: 'Le Moniteur Formations',
     shortName: 'Moniteur Formations',

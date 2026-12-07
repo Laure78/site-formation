@@ -75,7 +75,7 @@ function buildStaticPages(): SiteSearchEntry[] {
     {
       id: 'page-a-propos',
       title: 'Laure Olivié — formatrice IA BTP',
-      description: 'Parcours, Qualiopi, clients institutionnels FFB, CSFE, CNAM.',
+      description: 'Parcours, Qualiopi, clients institutionnels FFB, CSFE, Le Moniteur Formations.',
       href: LINKS.aPropos,
       kind: 'page',
       keywords: 'laure olivie formatrice qualiopi',

@@ -720,7 +720,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           '<li><a href="/formations/ia-appels-offre-btp/Kit_IA_AO_BTP_7_prompts.html">Kit IA appels d\'offres BTP — 7 prompts (HTML, imprimer en PDF)</a></li>' +
           '<li><a href="/formations/ia-appels-offre-btp/Support_complementaire_AO_BTP.pdf">Support complémentaire AO BTP (PDF)</a></li>' +
           '<li><a href="/formations/ia-appels-offre-btp/programme_OFC_NIV-02_IA_Appels_offres_20261017.pdf">Programme détaillé NIV-02 — IA et appels d&apos;offres BTP (PDF)</a></li>' +
-          '<li><a href="/formations/ia-appels-offre-btp">Page formation « L\'IA appliquée aux appels d\'offres BTP »</a> — parcours NIV-02 (3 modules sur 4 h), financement possible selon éligibilité</li>' +
+          '<li><a href="/formations/ia-appels-offre-btp">Page formation « L\'IA appliquée aux appels d\'offres BTP »</a> — parcours NIV-02 (7 h), financement possible selon éligibilité</li>' +
           '</ul>',
       },
       {
@@ -957,7 +957,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'html',
         title: 'Quelles formations IA appliquées au bâtiment sont proposées en 2026 ?',
         content:
-          `<p class="text-slate-600 leading-relaxed">Le catalogue 2026 propose des sessions de 4 h — présentiel uniquement · Île-de-France uniquement : &quot;L&apos;IA au service du bâtiment&quot; pour découvrir ChatGPT appliqué aux devis, emails et CR chantier ; &quot;Répondre aux appels d&apos;offres avec l&apos;IA&quot; pour l&apos;analyse DCE/CCTP et les mémoires techniques ; &quot;IA pour la fonction RH&quot; (recrutement, GEPP) ; « L&apos;IA au service des Travaux Publics » pour les conducteurs de travaux et bureaux d&apos;études. Côté Claude AI, la fiche catalogue est <a href="${LINKS.formationMaitriserClaudeAiBtp}" class="text-[var(--accent)] font-medium underline">Maîtriser Claude AI pour le BTP</a> (NIV-04).</p>`,
+          `<p class="text-slate-600 leading-relaxed">Le catalogue propose des sessions de 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) — présentiel uniquement · Île-de-France uniquement : bases IA pour devis, emails et CR ; appels d&apos;offres et analyse DCE/CCTP (7 h) ; conduite de travaux ; maîtrise d&apos;œuvre et AMO. Côté Claude AI, la fiche catalogue est <a href="${LINKS.formationMaitriserClaudeAiBtp}" class="text-[var(--accent)] font-medium underline">Maîtriser Claude AI pour le BTP</a> (NIV-04, 7 h).</p>`,
       },
       {
         type: 'list',
@@ -1100,7 +1100,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Formation ChatGPT pour devis BTP : comment aller plus loin ?',
-        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié forme les dirigeants et équipes du BTP à automatiser leurs devis avec ChatGPT. La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (session 4 h), certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO), reprend ces prompts sur vos documents. ${formatProsFormesEtNoteQualiopi()} Présentiel uniquement · Île-de-France uniquement. Pour la méthode pilier (5 étapes, logiciels métier), voir <a href="${LINKS.blogIaDevisBatimentChiffrageAutomatise}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment : chiffrage automatisé</a>.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié forme les dirigeants et équipes du BTP à automatiser leurs devis avec ChatGPT. La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (session 4 h), certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO), reprend ces prompts sur vos documents. ${formatProsFormesEtNoteQualiopi()} Présentiel : inter et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. Pour la méthode pilier (5 étapes, logiciels métier), voir <a href="${LINKS.blogIaDevisBatimentChiffrageAutomatise}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment : chiffrage automatisé</a>.</p>`,
       },
       {
         type: 'faq',
@@ -1108,7 +1108,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         content: [
           'ChatGPT peut-il remplacer mon logiciel de devis ? — Non. ChatGPT génère le contenu (descriptifs, quantitatifs). Vous devez ensuite l\'intégrer dans votre logiciel de devis pour mise en forme, calculs automatiques, envoi client.',
           'Les prix générés par ChatGPT sont-ils fiables ? — ChatGPT donne des ordres de grandeur basés sur des moyennes. Toujours vérifier et ajuster selon votre grille tarifaire et le marché local.',
-          'Puis-je utiliser ChatGPT pour des devis marchés publics ? — Oui, mais la formation "Répondre aux appels d\'offres avec l\'IA" (4 h) est recommandée pour maîtriser l\'analyse DCE/CCTP et la rédaction de mémoires techniques.',
+          'Puis-je utiliser ChatGPT pour des devis marchés publics ? — Oui, mais la formation IA appels d\'offres BTP (NIV-02, 7 h) est recommandée pour maîtriser l\'analyse DCE/CCTP et la rédaction de mémoires techniques.',
           'ChatGPT gratuit ou payant pour les devis BTP ? — ChatGPT gratuit suffit pour commencer. ChatGPT Plus (20€/mois) offre des réponses plus rapides et prioritaires. ChatGPT Team recommandé pour confidentialité données clients.',
           'Combien de temps pour maîtriser ChatGPT pour mes devis ? — 4 heures de formation suffisent. Laure Olivié vous forme sur vos vrais documents. Résultat : autonomie complète dès le lendemain.',
         ],
@@ -1175,7 +1175,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Le plan de développement des compétences et votre OPCO',
         content:
-          "Le plan de développement des compétences (PDC) est le levier principal pour financer vos salariés : entreprises du BTP, financement mutualisé pour les structures de moins de 50 salariés selon les règles applicables. Pour le BTP, l'OPCO est en général Constructys. Les sessions catalogue OFC (4 h, présentiel Île-de-France) s'inscrivent dans ce cadre — éligibilité, plafonds et délais de dossier à confirmer au moment du montage. Toute simulation définitive repose sur votre situation et les textes en vigueur.",
+          "Le plan de développement des compétences (PDC) est le levier principal pour financer vos salariés : entreprises du BTP, financement mutualisé pour les structures de moins de 50 salariés selon les règles applicables. Pour le BTP, l'OPCO est en général Constructys. Les sessions catalogue OFC (4 h, 7 h ou 14 h selon la fiche, présentiel Île-de-France) s'inscrivent dans ce cadre — éligibilité, plafonds et délais de dossier à confirmer au moment du montage. Toute simulation définitive repose sur votre situation et les textes en vigueur.",
       },
       {
         type: 'paragraph',
@@ -1418,7 +1418,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Comment se former à l’automatisation des comptes rendus de chantier',
-        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié propose une formation IA pour les pros du BTP de 4 heures, certifiée Qualiopi, avec un module dédié aux comptes rendus : prompts personnalisés, exercices sur vos documents réels, modèles réutilisables et rappels sur la confidentialité. Le cas d'usage dédié est sur la page <a href="${LINKS.iaCompteRenduChantier}" class="text-[var(--accent)] font-medium underline">IA compte-rendu de chantier</a> ; pour le gain de temps côté conduite de travaux, voir aussi comment <a href="${LINKS.blogCommentIaGagne5hConducteursTravaux}" class="text-[var(--accent)] font-medium underline">l'IA fait gagner 5 h aux conducteurs de travaux</a>. Sessions en présentiel en Île-de-France ; formations intra (dans vos locaux) ou inter au même tarif HT / participant. Financement : vos droits à la formation et les dispositifs entreprise (dont Constructys) sont mobilisables selon les barèmes et plafonds en vigueur au moment du dossier. ${formatFinancementConstructysPlafondsRenvoiHtml()}</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié propose une formation IA conduite de travaux (7 h) ou les bases (4 h), certifiée Qualiopi, avec un module dédié aux comptes rendus : prompts personnalisés, exercices sur vos documents réels, modèles réutilisables et rappels sur la confidentialité. Le cas d'usage dédié est sur la page <a href="${LINKS.iaCompteRenduChantier}" class="text-[var(--accent)] font-medium underline">IA compte-rendu de chantier</a> ; pour le gain de temps côté conduite de travaux, voir aussi comment <a href="${LINKS.blogCommentIaGagne5hConducteursTravaux}" class="text-[var(--accent)] font-medium underline">l'IA fait gagner 5 h aux conducteurs de travaux</a>. Sessions en présentiel en Île-de-France ; formations intra (dans vos locaux) ou inter au même tarif HT / participant. Financement : vos droits à la formation et les dispositifs entreprise (dont Constructys) sont mobilisables selon les barèmes et plafonds en vigueur au moment du dossier. ${formatFinancementConstructysPlafondsRenvoiHtml()}</p>`,
       },
       {
         type: 'paragraph',
@@ -1619,7 +1619,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'html',
         title: 'À propos de l\'auteure',
         content:
-          `<p>Laure Olivié est formatrice IA &amp; ChatGPT spécialisée BTP. Références : FFB, Le Moniteur Formations, CNAM. Satisfaction publiée : ${formatNoteSatisfactionAffichageComplet()}. Certifiée Qualiopi, ses formations sont éligibles à un financement selon dossier (Constructys).</p>`,
+          `<p>Laure Olivié est formatrice IA &amp; ChatGPT spécialisée BTP. Références : FFB, Le Moniteur Formations. Satisfaction publiée : ${formatNoteSatisfactionAffichageComplet()}. Certifiée Qualiopi, ses formations sont éligibles à un financement selon dossier (Constructys).</p>`,
       },
       {
         type: 'cta',
@@ -1817,7 +1817,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Se former à l’analyse de CCTP avec l’IA',
         content:
-          `Laure Olivié propose une formation IA pour le BTP de 4 heures, certifiée Qualiopi, avec un module appels d'offres et analyse de DCE : méthode en cinq étapes sur vos documents, prompts personnalisés selon votre corps de métier, confidentialité et choix d'outil. Sessions en présentiel en Île-de-France ; formations intra ou inter au même tarif HT / participant (grille catalogue). Partenaires et références : FFB Grand Paris, FFB Île-de-France (78, 91, 95), FFB Île-de-France Est, CSFE, CNAM Entreprise. ${formatProsFormesEtNoteQualiopi()}`,
+          `Laure Olivié propose la formation IA appels d'offres BTP (7 h), certifiée Qualiopi, pour l'analyse de DCE : méthode en cinq étapes sur vos documents, prompts personnalisés selon votre corps de métier, confidentialité et choix d'outil. Sessions en présentiel en Île-de-France ; formations intra ou inter au même tarif HT / participant (grille catalogue). Partenaires et références : FFB Grand Paris, FFB Île-de-France (78, 91, 95), FFB Île-de-France Est, CSFE. ${formatProsFormesEtNoteQualiopi()}`,
       },
       {
         type: 'html',

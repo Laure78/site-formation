@@ -123,7 +123,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
     intro:
       "Laure Olivié (siège OFC à Paris 75012) intervient dans les Yvelines (78) en présentiel — intra (dans vos locaux) ou inter — sur vos documents réels.",
     villesEtTrajets:
-      `Versailles (préfecture), Saint-Quentin-en-Yvelines, Guyancourt, Poissy, Mantes-la-Jolie, Sartrouville, Trappes. Sessions inter-entreprises collectives en Île-de-France ; déplacements intra depuis le siège OFC (${siteSiegeCourt()}).`,
+      `Versailles (préfecture), Saint-Quentin-en-Yvelines, Poissy, Mantes-la-Jolie, Sartrouville, Trappes. Sessions inter-entreprises collectives en Île-de-France ; déplacements intra depuis le siège OFC (${siteSiegeCourt()}).`,
     tissuBtpLocal:
       "Les Yvelines combinent un tissu dense de PME du bâtiment, des sièges d'entreprises et des zones d'activité importantes (Saint-Quentin-en-Yvelines). Beaucoup de structures y cumulent chantier et bureau avec peu de bande passante administrative.",
     casUsage: [

@@ -46,3 +46,8 @@ export function phraseSessionCatalogueMetierQualiopi(): string {
 export function phraseSessionCataloguePresentielIdf(): string {
   return `Session catalogue ${CATALOGUE_DUREE_SESSION_METIER}, en présentiel uniquement, en Île-de-France uniquement`;
 }
+
+/** Résumé grille durées — pages géo, encarts catalogue. */
+export function libelleGrilleDureesCatalogue(): string {
+  return `${CATALOGUE_DUREE_STANDARD} (niveau 1), ${CATALOGUE_DUREE_SESSION_METIER} (niveau 2) ou ${CATALOGUE_DUREE_NIV10} sur 2 jours (niveau 3)`;
+}

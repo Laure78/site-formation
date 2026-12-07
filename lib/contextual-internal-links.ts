@@ -39,7 +39,7 @@ export const GEO_DEPARTMENT_LINKS: (ContextualLinkCard & { slug: string })[] = [
     slug: 'yvelines-78',
     href: LINKS.formationIaBtpYvelines78,
     title: 'Yvelines (78)',
-    description: 'Versailles, SQY, Guyancourt — intra (dans vos locaux) ou inter-entreprises en Île-de-France.',
+    description: 'Versailles, SQY, Trappes — intra (dans vos locaux) ou inter-entreprises en Île-de-France.',
   },
   {
     slug: 'essonne-91',

@@ -699,7 +699,7 @@ export default function FormationIaBtpPillarPage() {
                 <strong>{formatNoteSatisfactionAffichageComplet()}</strong>
               </li>
               <li>
-                Clients : FFB Grand Paris, FFB Île-de-France, CSFE, CNAM Entreprise, Le Moniteur Formations
+                Clients : FFB Grand Paris, FFB Île-de-France, CSFE, Le Moniteur Formations
               </li>
             </ul>
           </Reveal>
@@ -713,11 +713,11 @@ export default function FormationIaBtpPillarPage() {
             Qualiopi (organisme de formation Laure Olivié · {SITE_CONFIG.identifiantsOrganismeLine}). Son parcours croise la{' '}
             <strong>direction d&apos;ALIA BTP</strong>{' '}
             (travaux publics, 2017-2024), la <strong>gestion de formations au CNFPT</strong> (2009-2019) et un{' '}
-            <strong>Master Stratégie d&apos;entreprise au CNAM</strong> (2021) — une expertise rare : IA générative × réalités terrain.
+            <strong>Master Stratégie d&apos;entreprise</strong> (2021) — une expertise rare : IA générative × réalités terrain.
           </p>
           <p>
             Depuis 2022, elle forme les équipes des fédérations (FFB Grand Paris, FFB IDF, FFB IDF Est), des institutions
-            (CNAM Entreprise, Le Moniteur Formations, CSFE) et des PME d&apos;Île-de-France sur Claude AI (outil principal) et
+            (Le Moniteur Formations, CSFE) et des PME d&apos;Île-de-France sur Claude AI (outil principal) et
             ChatGPT (usages administratifs et comparaison) —
             devis, DCE, CCTP, CR chantier, DOE, PPSPS et mémoires techniques. <strong>Instructrice LinkedIn Learning</strong>{' '}
             (deux cours publiés en 2026).

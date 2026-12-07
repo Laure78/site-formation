@@ -77,7 +77,7 @@ export function GeoFormationPage(props: GeoFormationPageProps) {
 
   const defaultH1 = `Formation IA BTP ${deptLabel} — Présentiel, intra ou inter`;
   const defaultIntro =
-    "Devis, comptes rendus, appels d'offres et administratif : session 4 h sur vos documents réels — ChatGPT et Claude AI, organisme certifié Qualiopi.";
+    "Devis, comptes rendus, appels d'offres et administratif : catalogue 4 h, 7 h ou 14 h selon la fiche — sur vos documents réels, ChatGPT et Claude AI, organisme certifié Qualiopi.";
 
   const localContent = getDeptLocalSeoContent(code);
 

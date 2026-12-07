@@ -72,13 +72,6 @@ const MISSION_ICONS: Record<
   doe: FolderOpen,
 };
 
-const PARCOURS_RECRUTEMENT_ORDER = [
-  'conducteur-de-travaux',
-  'charge-affaires-btp',
-  'assistant-de-gestion-btp',
-  'dirigeant-pme-btp',
-  'referent-ia-btp',
-] as const;
 
 function candidatureHref(category?: 'parcours-metiers' | 'formations-ia-btp') {
   if (!category) return LINKS.nousRejoindreCandidatureFormateur;
@@ -184,10 +177,7 @@ export function NousRejoindreInfoStrip() {
 }
 
 export function NousRejoindreMissionsCardsSection() {
-  const parcoursById = new Map(getConsultantParcoursMetiersOptions().map((p) => [p.id, p]));
-  const parcoursList = PARCOURS_RECRUTEMENT_ORDER.map((id) => parcoursById.get(id)).filter(
-    (p): p is NonNullable<typeof p> => p != null,
-  );
+  const parcoursList = getConsultantParcoursMetiersOptions();
   const formatBuckets = getRecruitmentFormationFormatBuckets();
 
   return (

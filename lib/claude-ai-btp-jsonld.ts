@@ -293,7 +293,7 @@ export function buildClaudeAiBtpJsonLdGraph(): Record<string, unknown> {
     '@type': 'Dataset',
     '@id': `${CANONICAL}#dataset-gains-temps`,
     name: 'Gains de temps avec Claude AI dans le BTP (mesures OFC 2026)',
-    description: `Mesures de gain de temps sur 8 tâches BTP, établies lors des sessions OFC avec la FFB Grand Paris, FFB IDF, CSFE, CNAM (${formatProsFormesEtNoteQualiopi()}.`,
+    description: `Mesures de gain de temps sur 8 tâches BTP, établies lors des sessions OFC avec la FFB Grand Paris, FFB IDF, CSFE (${formatProsFormesEtNoteQualiopi()}.`,
     creator: { '@type': 'Organization', name: "organisme de formation Laure Olivié", '@id': ORG_ID },
     datePublished: '2026-04-15',
     license: 'https://creativecommons.org/licenses/by-nc/4.0/',

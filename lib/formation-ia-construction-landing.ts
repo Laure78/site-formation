@@ -63,7 +63,7 @@ export const CONSTRUCTION_PROGRAMMES_ORIENTATION = [
   {
     label: 'DCE, mémoire technique et appels d’offres',
     href: LINKS.formationAO,
-    programme: 'NIV-02 — IA appliquée aux appels d’offres BTP (4 h)',
+    programme: 'NIV-02 — IA appliquée aux appels d’offres BTP (7 h)',
   },
   {
     label: 'Suivi de chantier, CR et coordination',

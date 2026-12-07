@@ -239,7 +239,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Oui — jeu de données professionnelles anonymisées recommandé pour l’atelier de construction.',
     iaRemplacePro:
       'Non. Le développement assisté par l’IA aide à produire un prototype ; architecture, sécurité et maintenance peuvent nécessiter un développeur ou un DSI.',
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique sur le poste du participant — session 4 h (niveau 1 du parcours applications métier).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir NIV-10 (14 h sur 2 jours, applications métier BTP avec l’IA).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationApplicationMetierBtpNiveau2, label: 'Application métier BTP connectée — niveau 2' },
@@ -269,7 +269,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Oui — prototype ou socle existant recommandé ; données anonymisées pour les tests de connexion et d’automatisation.',
     iaRemplacePro:
       'Non. L’objectif est une application connectée fonctionnelle ; la sécurité avancée et la mise en production peuvent nécessiter un développeur ou un DSI.',
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — session 4 h (niveau 2 du parcours applications métier).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir NIV-10 (14 h sur 2 jours).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationApplicationMetierBtpNiveau1, label: 'Créer sa première application métier BTP' },
@@ -298,7 +298,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Oui — documents métier anonymisés pour tester l’analyse documentaire et les workflows IA.',
     iaRemplacePro:
       'Non. La validation finale des documents et décisions métier reste sous la responsabilité de l’utilisateur — l’IA assiste, ne remplace pas le métier.',
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — session 4 h (niveau 3 du parcours applications métier).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir NIV-10 (14 h sur 2 jours).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationApplicationMetierBtpNiveau2, label: 'Application métier BTP connectée — niveau 2' },

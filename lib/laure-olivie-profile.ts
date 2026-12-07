@@ -32,15 +32,13 @@ export const LAURE_OLIVIE_RESIDENCE = 'Saint-Quentin-en-Yvelines (78)' as const;
 
 /** Références clients & partenaires (affichage court). */
 export const LAURE_OLIVIE_CLIENT_REFERENCES_SHORT =
-  'FFB Grand Paris, FFB Île-de-France (78, 91, 95), FFB IDF Est, CAPEB, CSFE, CNAM Entreprise (IDF)' as const;
+  'FFB Grand Paris, FFB Île-de-France (78, 91, 95), FFB IDF Est, CSFE, Le Moniteur Formations' as const;
 
 export const LAURE_OLIVIE_CLIENT_REFERENCES = [
   'FFB Grand Paris',
   'FFB Île-de-France (78, 91, 95)',
   'FFB Île-de-France Est',
-  'CAPEB',
   'CSFE',
-  'CNAM Entreprise (Île-de-France)',
   'Le Moniteur Formations',
 ] as const;
 
@@ -100,7 +98,7 @@ export const LAURE_OLIVIE_PARCOURS_TIMELINE = [
   },
   {
     period: '2017-2024',
-    title: 'Ancienne dirigeante ALIA BTP — travaux publics & revêtements (Guyancourt)',
+    title: 'Ancienne dirigeante ALIA BTP — travaux publics & revêtements (Île-de-France)',
     body: `Fondation et direction (jusqu’en 2024) d'une PME de **terrassement, voirie et revêtements extérieurs** (SIRET 853 687 317 00018). **Management chantier** : suivi performance, délais, aléas. **Recrutement** : tests préalables à l'embauche, formation équipes (sécurité, EPI, sensibilisation IA BTP). **Commercial** : prospection, partenariats, suivi client. **Digital & SEO** : site vitrine, netlinking, ligne éditoriale, réseaux sociaux. **Apprentissage clé** : un outil n'est adopté que s'il fait gagner du temps dès la première semaine.`,
   },
   {
@@ -110,13 +108,13 @@ export const LAURE_OLIVIE_PARCOURS_TIMELINE = [
   },
   {
     period: '2021',
-    title: 'Master Stratégie d\'entreprise — CNAM Paris',
+    title: 'Master Stratégie d\'entreprise',
     body: `Renforcement de la vision stratégique, du pilotage d'organisme et de la structuration d'offres de formation. **Apprentissage clé** : aligner pédagogie, financement et développement commercial sur des objectifs mesurables.`,
   },
   {
     period: '2022',
     title: 'Formatrice IA générative · création d\'organisme de formation Laure Olivié (SAS)',
-    body: `Lancement de l'activité **formatrice IA spécialiste BTP** et structuration juridique d'**organisme de formation Laure Olivié** — sessions courtes (4 h), intra ou inter, exclusivement en **présentiel en Île-de-France**. Programmes : « L'IA au service du Bâtiment », appels d'offres, assistants métier. ${LAURE_OLIVIE_PROMPTS_DELIVERY} **Apprentissage clé** : Qualiopi et financement OPCO imposent une pédagogie claire et mesurable.`,
+    body: `Lancement de l'activité **formatrice IA spécialiste BTP** et structuration juridique d'**organisme de formation Laure Olivié** — sessions catalogue (4 h, 7 h ou 14 h selon la fiche), intra ou inter en **présentiel** (Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes). Programmes : « L'IA au service du Bâtiment », appels d'offres, assistants métier. ${LAURE_OLIVIE_PROMPTS_DELIVERY} **Apprentissage clé** : Qualiopi et financement OPCO imposent une pédagogie claire et mesurable.`,
   },
   {
     period: '2023',
@@ -125,13 +123,13 @@ export const LAURE_OLIVIE_PARCOURS_TIMELINE = [
   },
   {
     period: '2024-2026',
-    title: 'Formation ChatGPT Pro · LinkedIn Learning · partenariats FFB & CAPEB',
-    body: `Parcours **ChatGPT Pro** (bases, contenu LinkedIn, automatisation). Publication de **deux cours LinkedIn Learning** sur l'IA appliquée au BTP et aux TPE. Renforcement des partenariats **FFB** (Grand Paris, IDF, IDF Est), **CAPEB**, **CSFE** et **CNAM Entreprise**. **Apprentissage clé** : vulgariser sans trahir le vocabulaire chantier (CCTP, DCE, CR, OS).`,
+    title: 'Formation ChatGPT Pro · LinkedIn Learning · partenariats FFB',
+    body: `Parcours **ChatGPT Pro** (bases, contenu LinkedIn, automatisation). Publication de **deux cours LinkedIn Learning** sur l'IA appliquée au BTP et aux TPE. Renforcement des partenariats **FFB** (Grand Paris, IDF, IDF Est) et **CSFE**. **Apprentissage clé** : vulgariser sans trahir le vocabulaire chantier (CCTP, DCE, CR, OS).`,
   },
   {
     period: '2026',
     title: 'Satisfaction mesurée · indicateurs Qualiopi publiés',
-    body: `Chiffres consolidés sur les sessions de l’organisme (${LAURE_OLIVIE_STATS_FRESHNESS}) : ${formatNoteSatisfactionAffichageComplet()} — questionnaires de fin de formation. Parcours intra ou inter en Île-de-France, financement **Constructys** selon éligibilité.`,
+    body: `Chiffres consolidés sur les sessions de l’organisme (${LAURE_OLIVIE_STATS_FRESHNESS}) : ${formatNoteSatisfactionAffichageComplet()} — questionnaires de fin de formation. Sessions en présentiel (Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes), financement **Constructys** selon éligibilité.`,
   },
 ] as const;
 
@@ -150,7 +148,7 @@ export function getLaureOlivieFormationPortraitParagraph(contextLine?: string): 
 
 /** Bio blog — angle expertise éditoriale & références institutionnelles. */
 export function getLaureOlivieArticleAuthorBio(): string {
-  return `${LAURE_OLIVIE_BIO_REFERENCE} organisme de formation Laure Olivié est certifié Qualiopi — ${formatNoteSatisfactionAffichageComplet()}. Partenaires FFB, CAPEB et CSFE. Instructrice LinkedIn Learning.`;
+  return `${LAURE_OLIVIE_BIO_REFERENCE} organisme de formation Laure Olivié est certifié Qualiopi — ${formatNoteSatisfactionAffichageComplet()}. Références : FFB, CSFE, Le Moniteur Formations. Instructrice LinkedIn Learning.`;
 }
 
 /** Bio auteure fiches formation — angle crédibilité & lien /a-propos. */

@@ -186,35 +186,6 @@ export const PARTENAIRES_PAGE_SECTIONS: PartenairePageSection[] = [
     ],
   },
   {
-    id: 'cnam-entreprise',
-    h2: 'CNAM Entreprise',
-    subtitle: 'Conservatoire national des arts et métiers — offre entreprises',
-    officialHref: PARTNER_WEBSITES.cnamIdf,
-    officialLabel: 'Site officiel CNAM Entreprises Île-de-France',
-    paragraphs: [
-      <>
-        Le CNAM Entreprise (Conservatoire national des arts et métiers, offre destinée
-        aux organisations en Île-de-France) s’adresse aux salariés et aux entreprises qui
-        montent en compétence — y compris des profils bâtiment et fonctions support.
-      </>,
-      <>
-        J’y interviens pour des modules IA appliquée : productivité de bureau, rédaction
-        professionnelle, cadres de prompts. Public : stagiaires inscrits via le dispositif
-        CNAM Entreprise. Les sessions que j’anime ont lieu en présentiel en Île-de-France.
-      </>,
-      <>
-        Le public n’est pas uniquement « BTP pur » : on y croise des fonctions support et
-        des organisations qui veulent un cadre d’usage avant de généraliser l’outil. Je
-        reste sur des cas professionnels (mails, notes, trames), sans livrer un cursus
-        CNAM ni un titre RNCP.
-      </>,
-      <>
-        Le rôle est celui d’une formatrice invitée / formation déléguée. OFC ne délivre
-        pas un diplôme CNAM ; le CNAM ne labellise pas le catalogue OFC.
-      </>,
-    ],
-  },
-  {
     id: 'moniteur-formations',
     h2: 'Le Moniteur Formations',
     subtitle: 'Formations professionnelles pour le BTP et la construction',

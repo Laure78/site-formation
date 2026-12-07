@@ -101,8 +101,8 @@ Nouvel ordre : Hero → Recherche → Orientation → Catalogue → Bandeau parc
 
 ## Vérifications tarifs / légal (non modifiés à la source)
 
-- NIV-01 : 120 € HT/participant (4 h) — `lib/tarifs-catalogue-participant.ts`
-- Autres sessions catalogue : 310 € HT/participant (7 h) — idem
+- NIV-01 : 150 € HT/participant (4 h) — `lib/site-config.ts` (`SITE_TARIFS`)
+- Niveau 2 · avancé (7 h) : 310 € HT/participant · niveau 3 · approfondi (14 h) : 620 € HT/participant — idem
 - Note satisfaction : `formatNoteSatisfactionSur5()` / indicateurs Qualiopi
 - OPCO : « Prise en charge OPCO/Constructys selon éligibilité »
 - Contact : 06 95 66 18 18 · contact@laureolivie.fr

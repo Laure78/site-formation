@@ -17,7 +17,7 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
     'Versailles',
     'Saint-Quentin-en-Yvelines',
     'Montigny-le-Bretonneux',
-    'Guyancourt',
+    'Trappes',
     'Trappes',
     'Élancourt',
     'Maurepas',
@@ -57,7 +57,7 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
     description: 'CR, CCTP et suivi chantier — cœur de métier des équipes yvelinoises.',
   },
   metaTitle: buildIdfDeptPageTitle('Yvelines', '78'),
-  metaDescription: buildDeptMetaDescription('Yvelines', '78', 'Versailles, SQY, Guyancourt'),
+  metaDescription: buildDeptMetaDescription('Yvelines', '78', 'Versailles, SQY, Trappes'),
   keywords: [
     'formation IA appliquée au bâtiment Yvelines',
     'formation ChatGPT 78',

@@ -7,7 +7,7 @@ import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import type { FAQItem } from '@/lib/faq';
-import { IDF_ZONE_INTERVENTION } from '@/lib/constants';
+import { modaliteFormationsPresentielResume } from '@/lib/service-areas';
 import { LINKS } from '@/lib/internal-links';
 import { CSFE_NOM_COMPLET } from '@/lib/csfe';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -238,8 +238,8 @@ export default function FormateurIaBtpPage() {
                 Où intervient votre formatrice IA BTP
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Présentiel uniquement · Île-de-France uniquement. Sessions <strong>intra</strong> (dans vos
-                locaux) ou <strong>inter</strong> en salle — {IDF_ZONE_INTERVENTION}.
+                {modaliteFormationsPresentielResume()} Sessions <strong>intra</strong> (dans vos locaux) ou{' '}
+                <strong>inter</strong> — lieu communiqué à l’inscription pour les dates collectives.
               </p>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
                 Pour choisir un programme précis, parcourez les{' '}
@@ -298,7 +298,6 @@ export default function FormateurIaBtpPage() {
                 {[
                   'FFB Grand Paris',
                   CSFE_NOM_COMPLET,
-                  'CNAM Entreprise',
                   'Le Moniteur Formations',
                   'LinkedIn Learning',
                 ].map((label) => (

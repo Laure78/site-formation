@@ -1,7 +1,7 @@
 import { Award, Building2, HardHat, Sparkles } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
 import Link from 'next/link';
-import { IDF_ZONE_INTERVENTION } from '@/lib/constants';
+import { modaliteFormationsPresentielResume } from '@/lib/service-areas';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_BENEFIT_CARD } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
@@ -20,7 +20,7 @@ const REASSURANCE_BLOCKS = [
   {
     icon: Building2,
     title: 'Présentiel en entreprise',
-    text: `Sessions intra-entreprise sur site — ${IDF_ZONE_INTERVENTION} uniquement. Catalogue IA BTP : pas de distanciel.`,
+    text: `${modaliteFormationsPresentielResume()} Catalogue IA BTP : pas de distanciel.`,
   },
   {
     icon: Award,

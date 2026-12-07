@@ -37,9 +37,9 @@ export const A_PROPOS_OFFRE_CLIENTS = LAURE_OLIVIE_CLIENT_REFERENCES;
 export const A_PROPOS_TIMELINE = LAURE_OLIVIE_PARCOURS_TIMELINE;
 
 export const A_PROPOS_AUTORITE_PARAGRAPHS = [
-  `Parcours terrain BTP : ancienne dirigeante d'une entreprise de travaux publics (ALIA BTP, 2017-2024), puis structuration d'**organisme de formation Laure Olivié** en 2022 — organisme certifié **Qualiopi** (${SCHEMA_CONTACT.sirenFormatted}, ${SCHEMA_CONTACT.rcsLibelle}, NDA ${SCHEMA_CONTACT.nda}). Les sessions restent en **présentiel, Île-de-France uniquement**, sur documents réels (DCE, devis, CR, mémoire technique).`,
+  `Parcours terrain BTP : ancienne dirigeante d'une entreprise de travaux publics (ALIA BTP, 2017-2024), puis structuration d'**organisme de formation Laure Olivié** en 2022 — organisme certifié **Qualiopi** (${SCHEMA_CONTACT.sirenFormatted}, ${SCHEMA_CONTACT.rcsLibelle}, NDA ${SCHEMA_CONTACT.nda}). Sessions en **présentiel** (inter et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes), sur documents réels (DCE, devis, CR, mémoire technique).`,
   `**Instructrice officielle LinkedIn Learning** — cours publics vérifiables sur ChatGPT et l'IA appliquée au bâtiment, complémentaires aux formations OFC sur site ou en salle partenaire.`,
-  `Interventions et références auprès de **FFB Grand Paris**, **CSFE**, **CNAM Entreprise**, **Le Moniteur Formations** et **CAPEB** — cadres de confiance pour des sessions finançables **Constructys** selon éligibilité.`,
+  `Interventions et références auprès de **FFB Grand Paris**, **CSFE** et **Le Moniteur Formations** — cadres de confiance pour des sessions finançables **Constructys** selon éligibilité.`,
   `Indicateurs consolidés (${getStatsFreshnessLabel()}) : **${formatNoteSatisfactionAffichageComplet()}**. Les retours portent sur le gain de temps administratif, la clarté des livrables et la montée en compétence sans jargon — preuve sociale alignée sur le profil LinkedIn public.`,
 ] as const;
 
@@ -82,7 +82,7 @@ export const A_PROPOS_CERTIFICATIONS = [
   },
   {
     label: 'Master Stratégie d\'entreprise',
-    detail: 'CNAM Paris — 2021',
+    detail: '2021',
   },
   {
     label: 'Formation ChatGPT Pro',
@@ -101,7 +101,7 @@ export const A_PROPOS_CERTIFICATIONS = [
 export const A_PROPOS_CLIENTS_CATEGORIES = [
   {
     title: 'Fédérations BTP',
-    items: ['FFB Grand Paris', 'FFB Île-de-France (78, 91, 95)', 'FFB Île-de-France Est', 'CAPEB', 'CSFE'],
+    items: ['FFB Grand Paris', 'FFB Île-de-France (78, 91, 95)', 'FFB Île-de-France Est', 'CSFE'],
   },
   {
     title: 'OPCO & financement',
@@ -113,6 +113,6 @@ export const A_PROPOS_CLIENTS_CATEGORIES = [
   },
   {
     title: 'Bureaux d\'études & grands comptes formation',
-    items: ['CNAM Entreprise (Île-de-France)', 'Le Moniteur Formations', 'Bureaux d\'études structure et fluides'],
+    items: ['Le Moniteur Formations', 'Bureaux d\'études structure et fluides'],
   },
 ] as const;

@@ -155,7 +155,7 @@ Ne pas inventer de décisions absentes des notes : marquer [à confirmer] si bes
   bio: {
     titreH2: 'Laure Olivié — formatrice IA, terrain BTP',
     paragraphes: [
-      `Je suis Laure Olivié, fondatrice de ${MARQUE}, organisme certifié Qualiopi. ${formatAnneesExperienceBTP()} comme ancienne dirigeante d'une entreprise de travaux publics (ALIA BTP), j’interviens auprès de dirigeants et d’équipes du bâtiment en Île-de-France : FFB, CSFE, CNAM Entreprise, Le Moniteur Formations.`,
+      `Je suis Laure Olivié, fondatrice de ${MARQUE}, organisme certifié Qualiopi. ${formatAnneesExperienceBTP()} comme ancienne dirigeante d'une entreprise de travaux publics (ALIA BTP), j’interviens auprès de dirigeants et d’équipes du bâtiment en Île-de-France : FFB, CSFE, Le Moniteur Formations.`,
       `Les sessions plâtrerie–cloisons s’appuient sur des cas réels : métrés linéaires, interfaces réseaux, reprises après lots techniques, relecture de productions IA avant envoi MOE. Je n’enseigne pas le geste de pose ; j’enseigne une méthode documentaire qui respecte le DTU et le contrat.`,
       `Intervenante LinkedIn Learning sur l’IA appliquée au BTP, Laure Olivié maintient la même exigence de prudence sur les chiffres et les normes que sur le terrain chantier.`,
     ],

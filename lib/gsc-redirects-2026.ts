@@ -53,7 +53,7 @@ type RedirectEntry = {
 
 /**
  * Articles blog ciblant des villes hors Île-de-France — 301 vers pilier IDF.
- * Présentiel IDF uniquement (pas de déplacement hors zone).
+ * Blog geo hors IDF historique — redirige vers le hub IDF (landings intra métropoles = `lib/service-areas.ts`).
  */
 export const BLOG_GEO_HORS_IDF_REDIRECTED_SLUGS = [
   'appels-offres-btp-ia-lille',

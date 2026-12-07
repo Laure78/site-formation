@@ -27,9 +27,10 @@ import {
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV02_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import { siteModalitesPedagogiquesGlobales } from '@/lib/service-areas';
 /** Modalité pédagogique fixe — toutes les actions catalogue OFC. */
-export const MODALITE_PEDAGOGIQUE_CATALOGUE =
-  'Présentiel — Île-de-France uniquement (intra-entreprise (dans vos locaux) ou inter)' as const;
+export const MODALITE_PEDAGOGIQUE_CATALOGUE = SITE_FORMATION_MODALITE_ENCART;
 
 /** Encart accessibilité handicap — texte réglementaire affiché dans le composant. */
 export const INFOS_PRATIQUES_HANDICAP_ENCART =
@@ -306,11 +307,10 @@ export const PREREQUIS_NIV10 =
 
 export const DELAI_ACCES_NIV10 = DELAI_ACCES_NIV09;
 
-export const MODALITE_PEDAGOGIQUE_NIV10 =
-  'Action de formation — présentiel en Île-de-France uniquement (inter-entreprises ou intra) — 70 % pratique / 30 % apports méthodologiques — chaque participant travaille sur son outil métier BTP avec un cas pratique fil rouge.';
+export const MODALITE_PEDAGOGIQUE_NIV10 = `Action de formation — ${siteModalitesPedagogiquesGlobales()} — 70 % pratique / 30 % apports méthodologiques — chaque participant travaille sur son outil métier BTP avec un cas pratique fil rouge.`;
 
 export const METHODES_NIV10 = [
-  'Présentiel en Île-de-France uniquement (inter-entreprises ou intra dans vos locaux)',
+  siteModalitesPedagogiquesGlobales(),
   'Pédagogie active : exposés courts, démonstrations, ateliers guidés et production individuelle sur le projet de chaque participant.',
   'Supports pédagogiques remis selon convention (PDF, fiches méthode).',
   'Moyens techniques : ordinateur par participant, connexion internet, abonnement actif à ChatGPT ou Claude AI, à la charge du participant.',
