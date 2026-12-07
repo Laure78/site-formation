@@ -34,7 +34,7 @@ export function AccueilParcoursMetiersMaquetteSection() {
           id="accueil-parcours-metiers-title"
           title="Les parcours métiers BTP avec l’IA"
         />
-        <AccueilMaquettePill variant="violet" className="text-[10px]">
+        <AccueilMaquettePill variant="violet">
           Ouverture des parcours et modules en 2027
         </AccueilMaquettePill>
       </div>
@@ -61,7 +61,7 @@ export function AccueilParcoursMetiersMaquetteSection() {
                 <span className="accueil-maquette-metier-card__icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#0755E8]">
                   <Icon className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
                 </span>
-                <h3 className="min-w-0 flex-1 text-left text-xs font-semibold leading-snug text-[#081A3D] sm:text-[0.8125rem]">
+                <h3 className="min-w-0 flex-1 text-left text-sm font-semibold leading-snug text-[#081A3D] sm:text-base">
                   {p.titre}
                 </h3>
               </div>

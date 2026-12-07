@@ -16,7 +16,7 @@ export function AccueilMaquettePill({
   return (
     <span
       className={cn(
-        'inline-flex w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none',
+        'inline-flex w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold leading-snug',
         variant === 'accent'
           ? 'bg-[#EAF3FF] text-[#0755E8]'
           : variant === 'violet'

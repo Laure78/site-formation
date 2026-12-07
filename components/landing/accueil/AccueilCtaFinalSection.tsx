@@ -35,7 +35,7 @@ export function AccueilCtaFinalSection() {
               >
                 Formons vos équipes sur vos propres documents
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/90 md:text-[0.9375rem]">
+              <p className="mt-3 text-base leading-relaxed text-white/90">
                 Devis, DCE, comptes rendus, mémoires techniques… des formations concrètes et
                 opérationnelles pour vos équipes.
               </p>

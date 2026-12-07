@@ -5,19 +5,19 @@
   /* ——— Typographie (corps Inter via --font-body, titres Outfit via --font-display) ——— */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  --text-xs: 0.8125rem;
+  --text-xs: 0.9375rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 0.9375rem;
+  --text-sm: 1.0625rem;
   --text-sm--line-height: 1.55;
-  --text-base: 1.0625rem;
+  --text-base: 1.1875rem;
   --text-base--line-height: 1.65;
-  --text-lg: 1.1875rem;
+  --text-lg: 1.3125rem;
   --text-lg--line-height: 1.6;
-  --text-xl: 1.3125rem;
+  --text-xl: 1.4375rem;
   --text-xl--line-height: 1.5;
-  --text-2xl: 1.5rem;
+  --text-2xl: 1.625rem;
   --text-2xl--line-height: 1.35;
-  --text-3xl: 1.875rem;
+  --text-3xl: 2.0625rem;
   --text-3xl--line-height: 1.25;
 
   /* ——— Couleurs OFC (utilitaires Tailwind : bg-ofc-accent, text-ofc-ink, etc.) ——— */
@@ -148,13 +148,13 @@
     scroll-padding-top: var(--site-header-height);
     overflow-x: clip;
     max-width: 100%;
-    /* 17px mobile → 18px desktop (base navigateur 16px) */
-    font-size: 106.25%;
+    /* ~18px mobile → ~19px desktop (base navigateur 16px) */
+    font-size: 112.5%;
   }
 
   @media (min-width: 768px) {
     html {
-      font-size: 112.5%;
+      font-size: 118.75%;
     }
   }
 
@@ -1387,13 +1387,6 @@
   .site-header__nav-pill {
     @apply hidden min-w-0 items-stretch justify-center gap-0 overflow-visible [scrollbar-width:none];
     @apply lg:flex lg:flex-1 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
-  }
-
-  /* Pas assez de place : nav horizontale masquée — menu hamburger (évite chevauchement logo / liens / CTA). */
-  @media (min-width: 1024px) {
-    .site-header[data-header-desktop-overflow='true'] .site-header__nav-pill {
-      display: none !important;
-    }
   }
 
   .site-header__nav-pill > * {

@@ -50,7 +50,7 @@ export function AccueilRessourcesGratuitesSection() {
                 <span className="accueil-maquette-card__icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#377CF3] motion-safe:transition-[transform,background-color] motion-safe:duration-200 motion-reduce:transition-none">
                   <Icon className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
                 </span>
-                <span className="mt-3 block font-display text-xs font-bold text-[#101936] sm:text-[0.8125rem]">
+                <span className="mt-3 block font-display text-sm font-bold text-[#101936]">
                   {r.label}
                 </span>
                 <span className="mt-0.5 block font-display text-sm font-bold leading-snug text-[#101936]">

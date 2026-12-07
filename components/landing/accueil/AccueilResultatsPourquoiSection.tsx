@@ -59,7 +59,7 @@ export function AccueilResultatsPourquoiSection() {
               );
             })}
           </ul>
-          <p className="mt-3 text-[11px] leading-relaxed text-ofc-ink-muted">
+          <p className="mt-3 text-xs leading-relaxed text-ofc-ink-muted">
             Les documents produits avec l&apos;IA doivent être relus et validés par un professionnel.
           </p>
         </div>

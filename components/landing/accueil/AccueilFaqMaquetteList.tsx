@@ -28,7 +28,7 @@ export function AccueilFaqMaquetteList({ items }: AccueilFaqMaquetteListProps) {
               strokeWidth={1.875}
               aria-hidden
             />
-            <span className="min-w-0 flex-1 text-[0.8125rem] font-semibold leading-snug text-[#101936] sm:text-sm">
+            <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-[#101936] sm:text-base">
               {item.q}
             </span>
             <ChevronDown

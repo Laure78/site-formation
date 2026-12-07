@@ -29,7 +29,7 @@ export function AccueilDiagnosticIaBtpSection() {
         <div className="overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm">
           <div className="grid gap-6 p-5 md:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0755E8] sm:text-[11px]">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0755E8]">
                 Outil gratuit
               </p>
               <h2
@@ -38,7 +38,7 @@ export function AccueilDiagnosticIaBtpSection() {
               >
                 Diagnostic IA BTP — où gagner du temps en priorité ?
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">
+              <p className="mt-2 text-base leading-relaxed text-ofc-ink-muted">
                 En 2 minutes, identifiez les tâches à fort potentiel dans votre entreprise : devis, DCE,
                 chantier, appels d&apos;offres et pilotage.
               </p>

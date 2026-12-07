@@ -68,7 +68,7 @@ export function AccueilDeuxOffresSection() {
                 <Laptop className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
               </span>
               <h3 className="font-display text-lg font-bold text-[#081A3D]">Formations IA BTP</h3>
-              <AccueilMaquettePill variant="accent" className="text-[10px]">
+              <AccueilMaquettePill variant="accent">
                 Disponible maintenant
               </AccueilMaquettePill>
             </div>
@@ -115,7 +115,7 @@ export function AccueilDeuxOffresSection() {
                 <h3 className="font-display text-lg font-bold text-[#081A3D]">
                   Parcours métiers BTP avec l&apos;IA
                 </h3>
-                <AccueilMaquettePill variant="violet" className="text-[10px]">
+                <AccueilMaquettePill variant="violet">
                   Ouverture 2027
                 </AccueilMaquettePill>
               </div>

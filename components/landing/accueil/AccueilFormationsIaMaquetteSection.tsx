@@ -108,7 +108,7 @@ export function AccueilFormationsIaMaquetteSection() {
                 </span>
                 <AccueilMaquetteArrowButton className="!h-9 !w-9 opacity-90" />
               </div>
-              <h3 className="mt-2.5 font-display text-[0.9375rem] font-bold leading-snug text-[#081A3D]">
+              <h3 className="mt-2.5 font-display text-base font-bold leading-snug text-[#081A3D]">
                 {f.titre}
               </h3>
               <p className="mt-1.5 line-clamp-3 flex-1 text-xs leading-relaxed text-ofc-ink-muted">

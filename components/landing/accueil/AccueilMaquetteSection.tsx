@@ -54,7 +54,7 @@ export function AccueilMaquetteHeading({ id, title, description }: AccueilMaquet
         {title}
       </h2>
       {description ? (
-        <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">
+        <p className="mt-2 text-base leading-relaxed text-ofc-ink-muted">
           {description}
         </p>
       ) : null}

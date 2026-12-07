@@ -22,15 +22,13 @@ export function AccueilHeroSection() {
       <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 sm:px-6 lg:px-8`}>
         <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:gap-8">
           <div className="accueil-hero-content min-w-0 order-1">
-            <p className="inline-block rounded-full bg-[#EAF3FF] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#081A3D] sm:text-[11px]">
+            <p className="inline-block rounded-full bg-[#EAF3FF] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#081A3D]">
               Formations professionnelles · BTP
             </p>
-            <h1 className="mt-3 font-display text-[clamp(1.5rem,1.05rem+1.45vw,2.125rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance">
+            <h1 className="mt-3 font-display text-[clamp(1.625rem,1.15rem+1.55vw,2.375rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance">
               Formations IA et parcours métiers pour les professionnels du BTP
             </h1>
-            <p
-              className={`${OFC_TYPE_LEAD} mt-3 max-w-xl text-[0.875rem] leading-[1.5] text-ofc-ink-muted md:text-[0.9375rem]`}
-            >
+            <p className={`${OFC_TYPE_LEAD} mt-3 max-w-xl`}>
               Développez les compétences de vos équipes et intégrez l&apos;IA dans vos devis, appels
               d&apos;offres, chantiers et activités administratives.
             </p>
