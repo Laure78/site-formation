@@ -66,10 +66,6 @@ export function AccueilFormationsIaMaquetteSection() {
         })}
       </RevealGroupShell>
 
-      <p className="mt-3 text-center text-xs text-ofc-ink-muted">
-        Ateliers avancés de 14 h également disponibles.
-      </p>
-
       <div className="mt-4 flex flex-col items-end gap-2 text-right">
         <Link
           href={LINKS.formations}
