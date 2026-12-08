@@ -27,6 +27,10 @@ export const QUALIOPI_FICHE_META = {
 export const QUALIOPI_MENTION_PERIMETRE =
   "La certification qualité a été délivrée au titre de la catégorie d'action suivante : ACTIONS DE FORMATION.";
 
+/** Mention affichée sur les fiches formation catalogue (bas de page Qualiopi). */
+export const QUALIOPI_MENTION_FICHE_FORMATION =
+  'Certification qualité Qualiopi n° 520911-2 délivrée au titre de la catégorie : actions de formation.';
+
 export const QUALIOPI_CERTIFICAT_PDF_LABEL = 'Télécharger notre certificat Qualiopi (PDF)';
 
 export const QUALIOPI_NDA_MENTION_REGLEMENTAIRE =

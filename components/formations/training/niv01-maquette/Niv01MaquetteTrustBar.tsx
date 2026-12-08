@@ -1,12 +1,15 @@
 import { BadgeCheck, Percent, Users } from 'lucide-react';
+import { getFormationByCode, libelleEffectifFormation } from '@/data/formations';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 
 const ICON_STROKE = 2;
 
+const EFFECTIF_NIV01 = libelleEffectifFormation(getFormationByCode('NIV-01')!);
+
 const ITEMS = [
   { icon: BadgeCheck, label: 'Organisme certifié Qualiopi' },
   { icon: Percent, label: '70 % pratique' },
-  { icon: Users, label: '6 à 12 participants' },
+  { icon: Users, label: EFFECTIF_NIV01 },
 ] as const;
 
 /** Bandeau de confiance — trois repères horizontaux. */

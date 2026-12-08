@@ -27,7 +27,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-06';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-08';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();

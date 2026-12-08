@@ -8,7 +8,7 @@ import {
   formatNoteSatisfactionAffichageComplet,
   indicateursResultats,
 } from '@/lib/data/indicateurs-resultats';
-import { getFormationByCode } from '@/data/formations';
+import { getFormationByCode, libelleEffectifFormation } from '@/data/formations';
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { SITE_FORMATION_MODALITE_ENCART, SITE_INTER_LIEU } from '@/lib/site-config';
 import { SESSION_DUREE_LIBELLE } from '@/lib/tarifs-sessions';
@@ -301,7 +301,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Un devis à relancer, des actions de chantier à reporter dans un tableau, une demande d’intervention à enregistrer. Apportez une tâche que votre équipe répète. En deux jours, vous reliez vos outils avec Make, ajoutez une étape IA et testez votre automatisation.',
     metaDescription:
       'Formation IA BTP : scénario Make pour relances devis, CR chantier ou demandes d’intervention. 14 h en présentiel Île-de-France, organisme Qualiopi.',
-    enBref: `Laure Olivié propose une formation IA pour le BTP, niveau 3 approfondi (14 h sur 2 jours, dont 10 h de pratique, 6 à 12 participants, présentiel Île-de-France) : un scénario Make testé sur cinq situations, avec grille de tests et fiche de fonctionnement pour l’équipe. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} en inter comme en intra.`,
+    enBref: `Laure Olivié propose une formation IA pour le BTP, niveau 3 approfondi (14 h sur 2 jours, dont 10 h de pratique, ${libelleEffectifFormation(getFormationByCode('NIV-14')!)}, présentiel Île-de-France) : un scénario Make testé sur cinq situations, avec grille de tests et fiche de fonctionnement pour l’équipe. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} en inter comme en intra.`,
     publicTargets: [
       'Dirigeants et chargés d’affaires',
       'Conducteurs de travaux',
@@ -321,8 +321,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Concevez une application adaptée à votre entreprise, sans savoir coder.',
     metaDescription:
       'Formation IA pour le BTP : créer une application métier sur mesure avec l’IA, sans coder. 14 heures — 2 jours, présentiel Île-de-France, Qualiopi.',
-    enBref:
-      'Formation IA pour le BTP : concevoir, construire et tester une application métier avec l’IA générative, sans compétence en programmation. 14 heures — 2 jours, 6 à 12 participants, présentiel Île-de-France uniquement. Qualiopi — Laure Olivié.',
+    enBref: `Formation IA pour le BTP : concevoir, construire et tester une application métier avec l’IA générative, sans compétence en programmation. 14 heures — 2 jours, ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}, présentiel Île-de-France uniquement. Qualiopi — Laure Olivié.`,
     publicTargets: [
       'Dirigeants de TPE et PME du BTP',
       'Conducteurs de travaux et chargés d’affaires',

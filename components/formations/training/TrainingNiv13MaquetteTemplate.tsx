@@ -17,7 +17,7 @@ import { TrainingMaquetteMarketing } from '@/components/formations/training/Trai
 import { Niv13AgentsCasPratiques } from '@/components/formations/training/niv13-maquette/Niv13AgentsCasPratiques';
 import { Niv13PrototypePiloteSection } from '@/components/formations/training/niv13-maquette/Niv13PrototypePiloteSection';
 import type { CatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
-import { getFormationByCode } from '@/data/formations';
+import { getFormationByCode, libelleEffectifFormation } from '@/data/formations';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
 import type { FAQItem } from '@/lib/faq';
 import { mergeCatalogueFormationFaq } from '@/lib/catalogue-formation-faq';
@@ -47,7 +47,7 @@ const NIV13_KEY_FACTS = [
   { icon: Layers, sub: formationNiveauOfficielLabel(3) },
   { icon: Clock, sub: '14 h sur 2 jours (dont 10 h de pratique)' },
   { icon: Coins, sub: `${formatNumberFr(TARIF_PARTICIPANT_NIV13_HT)} € HT / participant` },
-  { icon: Users, sub: '6 à 12 participants' },
+  { icon: Users, sub: libelleEffectifFormation(getFormationByCode('NIV-13')!) },
   {
     icon: MapPin,
     sub: 'Présentiel inter et intra en locaux client — Île-de-France',

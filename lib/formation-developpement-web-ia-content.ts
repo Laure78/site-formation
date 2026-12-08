@@ -49,7 +49,7 @@ export const DEV_WEB_IA_PARCOURS_14H = {
 
 export const DEV_WEB_IA_PDF_14H_HREF = LINKS.pdfProgrammeDeveloppementWebIaSansCoder14h;
 
-export const PROGRAMME_PDF_14H = 'programme_OFC_Niveau3_Outils_Chantier_IA_14h_20261008.pdf' as const;
+export const PROGRAMME_PDF_14H = 'Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf' as const;
 
 export const DEV_WEB_IA_BADGE_NOUVELLE = 'Nouvelle formation' as const;
 export const DEV_WEB_IA_BADGE_NOUVEAU = 'Nouveau' as const;

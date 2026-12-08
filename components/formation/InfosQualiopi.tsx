@@ -227,7 +227,8 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
             </ul>
             <p className="mt-3 flex items-center gap-2 text-slate-600">
               <Award className="h-4 w-4 shrink-0 text-[#377CF3]" aria-hidden />
-              Organisme certifié Qualiopi — actions de formation
+              Certification qualité Qualiopi n° 520911-2 délivrée au titre de la catégorie : actions de
+              formation
             </p>
           </QualiopiItem>
         </div>

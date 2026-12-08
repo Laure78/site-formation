@@ -1,7 +1,7 @@
 /**
  * Programme catalogue NIV-10 — parcours 14 h (2 × 7 h hors pauses).
  * Jour 1 : séquences horaires validées (`DEV_WEB_IA_PROGRAM_MODULES`, source programmes-ofc-2026-10-17).
- * Jour 2 : contenu validé (`DEV_WEB_IA_MODULES_JOUR2`) — durées par séquence non publiées à ce jour.
+ * Jour 2 : contenu validé (`DEV_WEB_IA_MODULES_JOUR2`) — 5 × 7 h (2 h 45 + 1 h 30 + 1 h 45 + 1 h).
  */
 import type { CatalogueProgramModule } from '@/lib/catalogue-formation-page-content';
 import {

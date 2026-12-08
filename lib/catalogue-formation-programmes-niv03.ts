@@ -4,7 +4,7 @@ import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/P
 export const NIV03_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
     heading: 'ACCUEIL — Accueil, cadrage et positionnement',
-    meta: '10 min',
+    meta: '15 min',
     objectifs: [
       'Ouverture de session',
       'Émargement, présentation des objectifs et du déroulé',
@@ -88,7 +88,7 @@ export const NIV03_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   },
   {
     heading: 'CLÔTURE — Bilan, plan d’action et évaluation',
-    meta: '15 min',
+    meta: '10 min',
     objectifs: [
       'Clôture de session',
       'Prise de rendez-vous du point de suivi en visio à J+30',

@@ -16,7 +16,7 @@ import {
 import { FORMATION_HORAIRES_JOURNEE_7H } from '@/lib/formation-niveaux-officiels';
 
 /** Effectif minimum — Niveaux 1 et 3 du catalogue IA BTP. */
-export const CATALOGUE_EFFECTIF_MIN = 6 as const;
+export const CATALOGUE_EFFECTIF_MIN = 5 as const;
 /** Effectif minimum — Niveau 2 (sessions avancées 7 h). */
 export const CATALOGUE_EFFECTIF_MIN_NIVEAU_2 = 5 as const;
 export const CATALOGUE_EFFECTIF_MAX = 12 as const;
@@ -109,9 +109,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Dirigeants BTP (gros œuvre, second œuvre, étanchéité, bardage, couverture, électricité, plomberie, peinture, VRD, TP), chargés d’affaires, conducteurs de travaux, techniciens bureau d’études, assistant(e)s administratives et fonctions support',
     casUsage: 'Devis, DOE, PV, CR, communication digitale',
-    pdfProgramme: '/formations/pdf/programme_OFC_NIV-01_Bases_IA_BTP_20261017.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-01_Bases_IA_BTP_4h.pdf',
     programmeVersion: 'Référence NIV-01',
-    programmeUpdatedAt: '17/10/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formation-ia-batiment-travaux-publics.webp',
   },
   {
@@ -146,10 +146,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Dirigeants, conducteurs de travaux, chargés d’affaires et fonctions support des PME du bâtiment et des travaux publics',
     casUsage: 'Agents IA — relances devis, actions CR, demandes d’intervention',
-    pdfProgramme:
-      '/formations/agents-ia-autonomes-btp/programme-formation-agents-ia-btp-niveau-3.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf',
     programmeVersion: 'Référence NIV-13',
-    programmeUpdatedAt: '14/11/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formations/carte-agents-ia-autonomes-btp.webp',
   },
   {
@@ -186,10 +185,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Dirigeants de PME du BTP, responsables d’affaires, chargés d’études, conducteurs de travaux, responsables appels d’offres et entreprises répondant déjà à des consultations',
     casUsage: 'DCE, checklist de chiffrage, mémoire technique',
-    pdfProgramme:
-      '/formations/ia-appels-offre-btp/programme_OFC_NIV-02_IA_Appels_offres_20261017.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-02_IA_Appels_offres_BTP_7h.pdf',
     programmeVersion: 'Référence NIV-02',
-    programmeUpdatedAt: '17/10/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formation-ia-appels-offres-btp.webp',
   },
   {
@@ -222,10 +220,9 @@ export const FORMATIONS: readonly Formation[] = [
       'Conducteurs de travaux, chefs de chantier, responsables travaux, assistant(e)s travaux',
     casUsage:
       'Analyse CCTP & DPGF, PPSPS, CR, sous-traitants (DC4), PV de réserves, DOE, bibliothèque de skills',
-    pdfProgramme:
-      '/formations/ia-conduite-travaux-suivi-chantier/programme_OFC_NIV-03_IA_Conduite_travaux_20261017.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-03_IA_Conduite_de_travaux_7h.pdf',
     programmeVersion: 'Référence NIV-03',
-    programmeUpdatedAt: '01/12/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formation-ia-conduite-travaux-btp.webp',
   },
   {
@@ -259,10 +256,9 @@ export const FORMATIONS: readonly Formation[] = [
       "Référents IA, dirigeants, responsables digitaux, chargés d'affaires et conducteurs de travaux souhaitant industrialiser l'usage de Claude dans l'entreprise",
     casUsage:
       'Projets Claude, bibliothèque de skills BTP, Cowork, connecteurs messagerie/drive/agenda, Claude Code — fil rouge PME BTP',
-    pdfProgramme:
-      '/formations/maitriser-claude-ai-btp/programme_OFC_NIV-04_Maitriser_Claude_BTP_20261017.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-04_Maitriser_Claude_AI_BTP_7h.pdf',
     programmeVersion: 'Référence NIV-04',
-    programmeUpdatedAt: '17/10/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formations/carte-claude-assistants-ia-btp.webp',
   },
   {
@@ -295,10 +291,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Maîtres d’œuvre de conception et d’exécution (MOE / MOEX), bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
     casUsage: 'CCTP, DPGF, analyse DCE, CR chantier, planning court, OS, réserves, réception et GPA',
-    pdfProgramme:
-      '/formations/ia-maitrise-oeuvre/programme_OFC_NIV-05_IA_Maitrise_oeuvre_20261017.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf',
     programmeVersion: 'Référence NIV-05 (intègre l’ancienne réf. NIV-12)',
-    programmeUpdatedAt: '01/12/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
   {
@@ -331,10 +326,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Ingénieurs, chefs de projet et chargés d’opération en assistance à maîtrise d’ouvrage, conduite d’opération, programmation et maîtrise d’ouvrage déléguée',
     casUsage: 'Analyse des consultations, rapport d’analyse des offres, revue des livrables MOE, avis CT et CSPS, CR de pilotage',
-    pdfProgramme:
-      '/formations/ia-assistance-maitrise-ouvrage/programme_OFC_NIV-11_IA_AMO_20261104.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-11_IA_Assistance_maitrise_ouvrage_7h.pdf',
     programmeVersion: 'Référence NIV-11',
-    programmeUpdatedAt: '12/11/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
   {
@@ -526,10 +520,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Professionnels du BTP : dirigeants, conducteurs de travaux, chefs d’équipe, chargés d’affaires, assistant(e)s administratifs et travaux, conjoints collaborateurs, fonctions support',
     casUsage: 'Assistants devis, CR chantier, courriers, appels d’offres, administratif, communication',
-    pdfProgramme:
-      '/formations/assistants-ia-personnalises-btp/programme_OFC_Assistants_IA_BTP_7h_20261022.pdf',
-    programmeVersion: '22/10/2026',
-    programmeUpdatedAt: '22/10/2026',
+    pdfProgramme: '/programmes/Programme_NIV-09_Assistants_IA_entreprise_batiment_7h.pdf',
+    programmeVersion: 'Référence NIV-09',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formation-sensibilisation-assistants-ia-btp.png',
   },
   {
@@ -566,10 +559,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Dirigeants de TPE et PME du BTP, conducteurs de travaux et chargés d’affaires, assistant(e)s travaux et fonctions support, indépendants du second œuvre',
     casUsage: 'Outil métier BTP — première version assistée par IA',
-    pdfProgramme:
-      '/formations/developpement-web-ia-sans-coder/programme_OFC_Niveau3_Outils_Chantier_IA_14h_20261008.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf',
     programmeVersion: 'Référence NIV-10',
-    programmeUpdatedAt: '08/10/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formations/carte-applications-metier-btp-ia.webp',
   },
   {
@@ -606,10 +598,9 @@ export const FORMATIONS: readonly Formation[] = [
     public:
       'Dirigeants et chargés d’affaires, conducteurs de travaux, assistants administratifs et fonctions support des PME du bâtiment et des travaux publics',
     casUsage: 'Automatisation Make — devis, actions chantier, demandes d’intervention',
-    pdfProgramme:
-      '/formations/automatiser-ses-taches-ia-btp/programme-automatiser-ses-taches-ia-btp.pdf',
+    pdfProgramme: '/programmes/Programme_NIV-14_Automatiser_taches_IA_BTP_14h.pdf',
     programmeVersion: 'Référence NIV-14',
-    programmeUpdatedAt: '14/11/2026',
+    programmeUpdatedAt: '08/12/2026',
     image: '/images/formations/carte-automatisation-ia-btp.webp',
   },
 ] as const;

@@ -17,7 +17,7 @@ import { TrainingMaquetteMarketing } from '@/components/formations/training/Trai
 import { Niv14AtelierContext } from '@/components/formations/training/niv14-maquette/Niv14AtelierContext';
 import { Niv14AutomatisationCasPratiques } from '@/components/formations/training/niv14-maquette/Niv14AutomatisationCasPratiques';
 import type { CatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
-import { getFormationByCode } from '@/data/formations';
+import { getFormationByCode, libelleEffectifFormation } from '@/data/formations';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
 import type { FAQItem } from '@/lib/faq';
 import { mergeCatalogueFormationFaq } from '@/lib/catalogue-formation-faq';
@@ -47,7 +47,7 @@ const NIV14_KEY_FACTS = [
   { icon: Layers, sub: formationNiveauOfficielLabel(3) },
   { icon: Clock, sub: '14 h sur 2 jours (dont 10 h de pratique)' },
   { icon: Coins, sub: `${formatNumberFr(TARIF_PARTICIPANT_NIV10_14H_HT)} € HT / participant` },
-  { icon: Users, sub: '6 à 12 participants' },
+  { icon: Users, sub: libelleEffectifFormation(getFormationByCode('NIV-14')!) },
   {
     icon: MapPin,
     sub: 'Présentiel en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise — Île-de-France',

@@ -2,10 +2,7 @@ import Link from 'next/link';
 import { MessageSquareQuote } from 'lucide-react';
 import { TrainingSection } from '@/components/formations/training/TrainingSection';
 import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
-import {
-  QUALIOPI_MENTION_PERIMETRE,
-  QUALIOPI_STATS,
-} from '@/config/qualiopi';
+import { QUALIOPI_MENTION_FICHE_FORMATION, QUALIOPI_STATS } from '@/config/qualiopi';
 import { PREUVES_MENTION_SOURCE } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 
@@ -36,7 +33,7 @@ export function TrainingAvisQualiopiSection() {
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 className="font-display text-lg font-semibold text-slate-900">Certification Qualiopi</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">{QUALIOPI_MENTION_PERIMETRE}</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">{QUALIOPI_MENTION_FICHE_FORMATION}</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <Link href={LINKS.qualiopi} className="font-semibold text-[#377CF3] hover:underline">

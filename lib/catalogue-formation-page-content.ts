@@ -452,7 +452,7 @@ const NIV_02: CatalogueFormationPageContent = {
   programIntro: '7 h · 70 % pratique · fil rouge appels d’offres.',
   programModules: [
     {
-      title: 'Accueil et cadrage — 10 min',
+      title: 'Accueil, cadrage et positionnement — 15 min',
       points: [
         'Vérification des prérequis',
         'Présentation du dossier fil rouge',
@@ -460,7 +460,7 @@ const NIV_02: CatalogueFormationPageContent = {
       ],
     },
     {
-      title: 'Module 1 — Préparer l’analyse du DCE — 45 min',
+      title: 'Module 1 — Comprendre le dossier de consultation — 45 min',
       competence: 'Organiser les pièces et cadrer l’analyse du DCE',
       points: [
         'Rôle du RC, du CCAP, du CCTP, de la DPGF et du BPU',
@@ -473,7 +473,7 @@ const NIV_02: CatalogueFormationPageContent = {
         'Exercice pratique : classer le fil rouge et rédiger une consigne avec obligation de citation des pièces sources.',
     },
     {
-      title: 'Module 2 — Analyser et croiser les pièces — 55 min',
+      title: 'Module 2 — Analyser et croiser les informations — 55 min',
       competence: 'Extraire et croiser les exigences avec références',
       points: [
         'Extraction des exigences avec références (Claude / Artifacts)',
@@ -497,7 +497,7 @@ const NIV_02: CatalogueFormationPageContent = {
         'Exercice pratique : checklist chiffrage — critère : échantillon recalculé manuellement par le professionnel.',
     },
     {
-      title: 'Module 4 — Structurer le mémoire technique — 1 h 10',
+      title: 'Module 4 — Construire un mémoire technique — 70 min',
       competence: 'Structurer un mémoire aligné sur les critères du RC',
       points: [
         'Lecture des critères et pondérations du RC',
@@ -510,19 +510,19 @@ const NIV_02: CatalogueFormationPageContent = {
         'Exercice pratique : plan de mémoire + brouillon d’une section avec grille d’audit avant dépôt.',
     },
     {
-      title: 'Module 5 — Atelier fil rouge : dossier complet AO — 3 h',
-      competence: 'Consolider la méthode sur un DCE de bout en bout',
+      title: 'Module 5 — Atelier fil rouge : répondre à une consultation de bout en bout — 175 min',
+      competence: 'Enchaîner toute la méthode sur un même dossier anonymisé',
       points: [
-        'Enchaînement guidé : organisation → extraction → croisement → checklist chiffrage → plan de mémoire → section rédigée',
-        'Travail en binôme avec contrôle croisé des références et des hypothèses',
-        'Cas d’ambiguïté contractuelle : formulation des questions à la MOE',
-        'Grille de relecture avant dépôt et plan d’action 30 jours',
+        'Du classement du DCE au tableau d’exigences sourcé et au tableau d’écarts CCTP/DPGF',
+        'Liste de questions à adresser à la maîtrise d’œuvre',
+        'Rédaction et audit croisé de deux sections du mémoire technique en binôme',
+        'Checklist avant dépôt et bibliothèque de prompts réutilisable pour les prochains dossiers',
       ],
       practice:
-        'Atelier : dossier fil rouge complet avec livrables intermédiaires validés à chaque étape.',
+        'Livrable : dossier de réponse fil rouge contrôlé + bibliothèque de prompts AO.',
     },
     {
-      title: 'Bilan, plan d’action et clôture — 15 min',
+      title: 'Clôture — Bilan, plan d’action et évaluation — 15 min',
       points: [
         'Checklist finale avant dépôt',
         'Plan d’action individuel',
@@ -603,7 +603,7 @@ const NIV_03: CatalogueFormationPageContent = {
     },
   ],
   outcomes: [
-    'Comprendre le fonctionnement des skills Claude et accéder à la bibliothèque BTP OFC',
+    'Utiliser et adapter les skills Claude de la bibliothèque BTP OFC (activer, personnaliser, créer un skill)',
     'Préparer et démarrer un chantier avec l’IA : CCTP, DPGF, DICT, OS, planning',
     'Sécuriser le chantier (PPSPS, DUERP, SOGED) et piloter le quotidien (CR, suivi, ST, métré, budget)',
     'Gérer l’administratif jusqu’à la réception : situations, réserves, DOE, litiges',
@@ -792,7 +792,7 @@ const NIV_05: CatalogueFormationPageContent = {
     `${formationDureeAfficheeParNiveau(2)} (1 journée)`,
     '70 % de pratique',
     '6 modules — conception à réception',
-    '6 à 12 participants en inter',
+    `${getFormationByCode('NIV-05')!.effectifMin} à ${getFormationByCode('NIV-05')!.effectifMax} participants en inter`,
     SITE_FORMATION_MODALITE_ENCART,
     'Intra et inter-entreprises',
   ],
@@ -1217,7 +1217,7 @@ const NIV_11: CatalogueFormationPageContent = {
   formatLabel: 'Présentiel',
   locationLabel: SITE_FORMATION_LOCATION_LABEL,
   pedagogicalNote: 'L’IA prépare et structure. Le professionnel contrôle et valide.',
-  objectivesTitle: 'Après la formation, vous saurez…',
+  objectivesTitle: 'À l’issue de la formation, les participants seront capables de :',
   painPointsTitle: 'L’AMO croule sous les pièces à relire ?',
   painPoints: [
     {
@@ -1238,11 +1238,11 @@ const NIV_11: CatalogueFormationPageContent = {
     },
   ],
   outcomes: [
-    'Protéger les données des consultations et appliquer une charte IA',
-    'Choisir ChatGPT ou Claude et utiliser Projets, Skills et connecteurs pour l’AMO',
-    'Préparer un rapport d’analyse des offres sourcé (MOE, entreprises, CT, CSPS)',
-    'Contrôler les livrables MOE et suivre les avis du CT et du CSPS',
-    'Rédiger CR de pilotage et notes d’alerte au maître d’ouvrage',
+    'Appliquer les règles de confidentialité et une charte de bonnes pratiques avant tout usage de l’IA en AMO',
+    'Choisir entre ChatGPT et Claude selon la tâche et structurer ses demandes avec la méthode CRAFT',
+    'Analyser une consultation (MOE, entreprises, contrôleur technique, CSPS) et préparer une grille et un rapport d’analyse des offres',
+    'Piloter les intervenants : revue des livrables MOE, suivi du contrôleur technique et du CSPS, CR de pilotage et note d’alerte MOA',
+    'Construire des assistants « Consultations » et « Pilotage » réutilisables, avec validation humaine systématique',
   ],
   outcomesDescription:
     'Consultations, analyse des offres et pilotage des intervenants pour l’AMO — ChatGPT et Claude, validation humaine.',

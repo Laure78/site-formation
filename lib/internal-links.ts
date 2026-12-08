@@ -7,7 +7,7 @@
 
 /** Programme PDF NIV-02 — fichier unique (alias catalogue + fiche détaillée AO). */
 export const PDF_PROGRAMME_NIV02_AO_BTP =
-  '/formations/ia-appels-offre-btp/programme_OFC_NIV-02_IA_Appels_offres_20261017.pdf' as const;
+  '/programmes/Programme_NIV-02_IA_Appels_offres_BTP_7h.pdf' as const;
 
 export const LINKS = {
   // Tier 1 — Pages principales
@@ -155,7 +155,7 @@ export const LINKS = {
   /** NIV-03 — conduite de travaux & suivi chantier (catalogue) */
   formationConduiteTravauxSuiviChantier: '/formations/ia-conduite-travaux-suivi-chantier',
   pdfProgrammeConduiteTravauxNiv03:
-    '/formations/ia-conduite-travaux-suivi-chantier/programme_OFC_NIV-03_IA_Conduite_travaux_20261017.pdf',
+    '/programmes/Programme_NIV-03_IA_Conduite_de_travaux_7h.pdf',
   /**
    * @deprecated Hub `/parcours/applications-metier-btp` — 301 → NIV-10.
    * Préférer `formationDeveloppementWebIaSansCoder`.
@@ -180,11 +180,11 @@ export const LINKS = {
   /** NIV-04 — Maîtriser Claude AI pour le BTP (catalogue) */
   formationMaitriserClaudeAiBtp: '/formations/maitriser-claude-ai-btp',
   pdfProgrammeMaitriserClaudeBtpNiv04:
-    '/formations/maitriser-claude-ai-btp/programme_OFC_NIV-04_Maitriser_Claude_BTP_20261017.pdf',
+    '/programmes/Programme_NIV-04_Maitriser_Claude_AI_BTP_7h.pdf',
   /** NIV-05 — L'IA au service des maîtres d'œuvre (catalogue) */
   formationIaMaitriseOeuvre: '/formations/ia-maitrise-oeuvre',
   pdfProgrammeIaMaitriseOeuvre:
-    '/formations/ia-maitrise-oeuvre/programme_OFC_NIV-05_IA_Maitrise_oeuvre_20261017.pdf',
+    '/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf',
   /** NIV-12 — IA et maîtrise d'œuvre : CCTP, DPGF, CR et plannings (catalogue, 4 h) */
   formationIaMaitriseOeuvreCctpDpgf: '/formations/ia-maitrise-oeuvre-cctp-dpgf',
   pdfProgrammeIaMaitriseOeuvreCctpDpgf:
@@ -192,19 +192,19 @@ export const LINKS = {
   /** NIV-11 — L'IA au service de l'assistance à maîtrise d'ouvrage (catalogue) */
   formationIaAssistanceMaitriseOuvrage: '/formations/ia-assistance-maitrise-ouvrage',
   pdfProgrammeIaAssistanceMaitriseOuvrage:
-    '/formations/ia-assistance-maitrise-ouvrage/programme_OFC_NIV-11_IA_AMO_20261104.pdf',
+    '/programmes/Programme_NIV-11_IA_Assistance_maitrise_ouvrage_7h.pdf',
   /** NIV-13 — Agents IA autonomes (Make) pour le BTP — approfondi 14 h */
   formationAgentsIaAutonomesBtp: '/formations/agents-ia-autonomes-btp',
   pdfProgrammeAgentsIaBtpNiv13:
-    '/formations/agents-ia-autonomes-btp/programme-formation-agents-ia-btp-niveau-3.pdf',
+    '/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf',
   /** NIV-14 — Automatiser ses tâches avec l’IA dans le BTP — Make · 14 h */
   formationAutomatiserTachesIaBtp: '/formations/automatiser-ses-taches-ia-btp',
   pdfProgrammeAutomatiserTachesIaBtp:
-    '/formations/automatiser-ses-taches-ia-btp/programme-automatiser-ses-taches-ia-btp.pdf',
+    '/programmes/Programme_NIV-14_Automatiser_taches_IA_BTP_14h.pdf',
   /** NIV-09 — Créer des assistants IA personnalisés pour le BTP (catalogue) */
   formationAssistantsIaPersonnalisesBtp: '/formations/assistants-ia-personnalises-btp',
   pdfProgrammeAssistantsIaPersonnalisesBtp:
-    '/formations/assistants-ia-personnalises-btp/programme_OFC_Assistants_IA_BTP_7h_20261022.pdf',
+    '/programmes/Programme_NIV-09_Assistants_IA_entreprise_batiment_7h.pdf',
   /** @deprecated Alias — préférer formationAssistantsIaPersonnalisesBtp */
   formationAssistantsIaPersonnalisesBtpLegacy: '/formations/assistants-ia-personnalises-btp',
   /** NIV-10 — Créer des applications métier BTP avec l’IA */
@@ -214,12 +214,12 @@ export const LINKS = {
     '/formations/developpement-web-ia-sans-coder/programme_OFC_NIV-10_Applications_metier_BTP_IA_20261017.pdf',
   /** Programme 14 h — référence catalogue NIV-10 (2 × 7 h). */
   pdfProgrammeDeveloppementWebIaSansCoder14h:
-    '/formations/developpement-web-ia-sans-coder/programme_OFC_Niveau3_Outils_Chantier_IA_14h_20261008.pdf',
+    '/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf',
   /** Programmes PDF — Outils chantier IA (7 h / 14 h) */
   pdfProgrammeOutilsChantierIa7h: '/programmes/programme-outils-chantier-ia-7h.pdf',
   pdfProgrammeOutilsChantierIa14h: '/programmes/programme-outils-chantier-ia-14h.pdf',
   pdfProgrammeIaBtpNiveau1BatimentTp:
-    '/formations/pdf/programme_OFC_NIV-01_Bases_IA_BTP_20261017.pdf',
+    '/programmes/Programme_NIV-01_Bases_IA_BTP_4h.pdf',
   pdfProgrammeIaBtpNiveau2AppelsOffre: PDF_PROGRAMME_NIV02_AO_BTP,
   /** Alias explicite — même fichier que `pdfProgrammeIaBtpNiveau2AppelsOffre` */
   pdfProgrammeFormationAoBtpDetail2026: PDF_PROGRAMME_NIV02_AO_BTP,

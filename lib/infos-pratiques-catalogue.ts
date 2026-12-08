@@ -46,19 +46,21 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
   ],
   'NIV-02': [
     'Accueil, cadrage et positionnement (15 min)',
-    'Module 1 — Préparer l’analyse du DCE (1 h 15)',
-    'Module 2 — Analyser et croiser les pièces (1 h 45)',
-    'Module 3 — Préparer le chiffrage (1 h 30)',
-    'Module 4 — Structurer le mémoire technique (2 h)',
+    'Module 1 — Comprendre le dossier de consultation (45 min)',
+    'Module 2 — Analyser et croiser les informations (55 min)',
+    'Module 3 — Préparer le chiffrage (45 min)',
+    'Module 4 — Construire un mémoire technique (70 min)',
+    'Module 5 — Atelier fil rouge : répondre à une consultation de bout en bout (175 min)',
     'Clôture — Bilan, plan d’action et évaluation (15 min)',
   ],
   'NIV-03': [
     'Accueil, cadrage et positionnement (15 min)',
-    'Module 1 — Installation et démarrage de chantier (1 h 40)',
-    'Module 2 — Sécurité de chantier (1 h)',
-    'Module 3 — Gestion de chantier au quotidien (2 h)',
-    'Module 4 — Administratif jusqu’à la réception (1 h 50)',
-    'Clôture — Bilan, plan d’action et évaluation (15 min)',
+    'Module 1 — Installation et démarrage de chantier (55 min)',
+    'Module 2 — Sécurité de chantier (35 min)',
+    'Module 3 — Gestion de chantier au quotidien (1 h 30)',
+    'Module 4 — Administratif jusqu’à la réception (55 min)',
+    'Module 5 — Atelier fil rouge : industrialiser le suivi chantier (2 h 40)',
+    'Clôture — Bilan, plan d’action et évaluation (10 min)',
   ],
   'NIV-04': [
     'Accueil, cadrage et positionnement (15 min)',
@@ -66,7 +68,7 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
     'Module 2 — Cowork : déléguer la production documentaire (1 h 35)',
     'Module 3 — Connecteurs : relier Claude à ses outils (1 h 30)',
     'Module 4 — Claude Code : automatiser ses tâches (1 h 45)',
-    'Clôture — Bilan, plan d’action et évaluation (15 min)',
+    'Clôture — Bilan, plan d’action et évaluation (10 min)',
   ],
   'NIV-05': [
     'Module 1 — IA et maîtrise d’œuvre (30 min)',
@@ -74,6 +76,7 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
     'Module 3 — Analyse DCE et comparaison des offres (45 min)',
     'Module 4 — Comptes rendus et plannings de chantier (50 min)',
     'Module 5 — Ordres de service, réserves et réception (60 min)',
+    'Module 6 — Atelier fil rouge MOE : de la consultation à la réception (3 h)',
   ],
   'NIV-12': [
     'Séquence 1 — Cadrage, confidentialité et prise en main (15 min)',
@@ -120,9 +123,11 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
   ],
   'NIV-09': [
     'Module 1 — Panorama outils, cadre d’usage et confidentialité (60 min de formation effective)',
-    'Module 2 — Concevoir un assistant sur vos modèles (60 min de formation effective)',
-    'Module 3 — Skills et cas pratique BTP prioritaire (60 min de formation effective)',
-    'Module 4 — Déploiement, évaluation des acquis et plan d’action (60 min de formation effective)',
+    'Module 2 — Concevoir un assistant aligné sur votre entreprise (60 min de formation effective)',
+    'Module 3 — Skills et automatisation d’une tâche métier (70 min de formation effective)',
+    'Module 4 — Atelier famille métier au choix (1 h 30 de formation effective)',
+    'Module 5 — Second assistant ou skill complémentaire (1 h 20 de formation effective)',
+    'Module 6 — Déploiement, évaluation des acquis et plan d’action (60 min de formation effective)',
   ],
   'NIV-13': [
     'Jour 1 — Module 1 — Choisir le processus (1 h 30)',
@@ -151,12 +156,17 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
     'Jour 1 — Module 3 — Construire une première version (2 h 15)',
     'Jour 1 — Module 4 — Tester, corriger et pérenniser (1 h 30)',
     'Jour 1 — Clôture — Bilan, plan d’action et évaluation (15 min)',
-    'Jour 2 — Diagnostiquer et prioriser les améliorations',
-    'Jour 2 — Améliorer et enrichir le module',
-    'Jour 2 — Relier plusieurs modules',
-    'Jour 2 — Préparer validations, exports et accès',
+    'Jour 2 — Étape 1 — Diagnostiquer et prioriser les améliorations (1 h)',
+    'Jour 2 — Étape 2 — Améliorer et enrichir le module (1 h 45)',
+    'Jour 2 — Étape 3 — Relier plusieurs modules (1 h 45)',
+    'Jour 2 — Étape 4 — Préparer validations, exports et accès (1 h 30)',
+    'Jour 2 — Étape 5 — Tester, préparer le déploiement et bilan (1 h)',
   ],
 };
+
+/** Délai d’accès — libellé unique fiches catalogue (10 parcours publiés). */
+export const DELAI_ACCES_CATALOGUE_15_JOURS =
+  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des places disponibles.";
 
 const PREREQUIS_NIV01 =
   'Savoir utiliser un ordinateur et un smartphone. Bonne maîtrise du français écrit et oral. La formation de niveau débutant ne nécessite aucune pratique préalable de l’IA ni abonnement payant : les versions gratuites suffisent. Un compte payant (Claude Pro, ChatGPT Plus) est seulement recommandé pour aller plus loin ensuite — non inclus dans le tarif.';
@@ -170,8 +180,7 @@ export const PREREQUIS_NIV14 =
 const MODALITES_ACCES_NIV01 =
   `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : analyse du besoin → acceptation du devis → signature de la convention de formation → demande de prise en charge OPCO → convocation. Un questionnaire de positionnement est adressé à chaque participant avant la session.`;
 
-const DELAI_ACCES_NIV01 =
-  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des disponibilités de la formatrice et du client. Ce délai correspond au minimum exigé par les OPCO pour l'instruction d'une demande de prise en charge. Le délai exact est confirmé lors de la demande de formation.";
+const DELAI_ACCES_NIV01 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const MODALITE_PEDAGOGIQUE_NIV02 =
   'Action de formation — intra-entreprise — 100 % présentiel — 75 % pratique / 25 % théorie';
@@ -182,8 +191,7 @@ export const PREREQUIS_NIV02 =
 export const MODALITES_ACCES_NIV02 =
   `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : entretien d'analyse du besoin et vérification des prérequis → devis et programme personnalisé → convention de formation signée → demande de prise en charge OPCO → convocation des participants. Un questionnaire de positionnement est adressé à chaque participant avant la session.`;
 
-export const DELAI_ACCES_NIV02 =
-  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des disponibilités de la formatrice et du client. Ce délai correspond au minimum exigé par les OPCO pour l'instruction d'une demande de prise en charge. Le délai exact est confirmé lors de la demande de formation.";
+export const DELAI_ACCES_NIV02 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const PREREQUIS_NIV03 =
   "Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le Niveau 1 ou pratiquer déjà un outil d'IA générative. Compte Claude Pro recommandé.";
@@ -191,8 +199,7 @@ export const PREREQUIS_NIV03 =
 export const MODALITE_PEDAGOGIQUE_NIV03 =
   'Action de formation — Présentiel — 70 % pratique / 30 % théorie';
 
-export const DELAI_ACCES_NIV03 =
-  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des disponibilités de la formatrice et du client. Ce délai correspond au minimum exigé par les OPCO pour l'instruction d'une demande de prise en charge. Le délai exact est confirmé lors de la demande de formation.";
+export const DELAI_ACCES_NIV03 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const PREREQUIS_NIV04 =
   "Formation de niveau avancé : utilisation régulière de Claude déjà acquise. Abonnement Claude Pro actif (environ 18 € HT / mois, à la charge de l'entreprise) avec l'option « Exécution de code » activée. Chaque participant apporte ses propres pièces de chantier (CCTP, CCAP, modèles, dossiers).";
@@ -203,8 +210,7 @@ export const MODALITE_PEDAGOGIQUE_NIV04 =
 export const MODALITES_ACCES_NIV04 =
   `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : entretien d'analyse du besoin et vérification des prérequis → devis et programme personnalisé → convention de formation signée → demande de prise en charge OPCO → convocation des participants. Un recueil des attentes est adressé à chaque participant avant la session.`;
 
-export const DELAI_ACCES_NIV04 =
-  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des disponibilités de la formatrice et du client. Ce délai correspond au minimum exigé par les OPCO pour l'instruction d'une demande de prise en charge. Le délai exact est confirmé lors de la demande de formation.";
+export const DELAI_ACCES_NIV04 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const EVALUATION_NIV04 = [
   'Évaluation en amont : vérification des prérequis, recueil des attentes et auto-positionnement en début de session.',
@@ -280,8 +286,7 @@ export const PREREQUIS_NIV11 =
 /** Prérequis NIV-09 — assistants IA (lien initiation via URL interne). */
 export const PREREQUIS_NIV09 = `${PREREQUIS_MATERIEL_ABONNEMENT_CHATGPT_OU_CLAUDE} Savoir utiliser un ordinateur et naviguer sur internet. Utilisation courante de l’IA (ChatGPT ou Claude).`;
 
-export const DELAI_ACCES_NIV09 =
-  'Inscription via laureolivie.fr/contact jusqu’à 7 jours avant la session, sous réserve de places disponibles.';
+export const DELAI_ACCES_NIV09 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const MODALITE_PEDAGOGIQUE_NIV09 =
   `Action de formation — Présentiel — ${SITE_INTER_LIEU_PREFIX}, intra : locaux de l’entreprise en Île-de-France. Groupe de ${libelleEffectifFormation(getFormationByCode('NIV-09')!)}. 70 % de pratique / 30 % de théorie sur les cas réels des participants.`;
@@ -333,8 +338,7 @@ export const MODALITE_PEDAGOGIQUE_NIV05 =
 export const MODALITES_ACCES_NIV05 =
   `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : entretien d'analyse du besoin et vérification des prérequis → devis et programme personnalisé → convention de formation signée → demande de prise en charge OPCO → convocation des participants. Un recueil des attentes est adressé à chaque participant avant la session.`;
 
-export const DELAI_ACCES_NIV05 =
-  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des disponibilités de la formatrice et du client. Ce délai correspond au minimum exigé par les OPCO pour l'instruction d'une demande de prise en charge. Le délai exact est confirmé lors de la demande de formation.";
+export const DELAI_ACCES_NIV05 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const PREREQUIS_NIV12 =
   "Aisance avec les outils numériques courants — aucun prérequis IA. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — un des deux suffit ; non inclus, à la charge de l'entreprise. Chaque participant apporte des documents réels du cabinet (CCTP types, plans, DPGF, CR, notes de chantier), anonymisés si besoin.";

@@ -95,7 +95,6 @@ export async function TrainingNiv11MaquetteTemplate({
         pdfHref={pdfHref}
         programModules={modules}
         programmeHeading={content.programmeHeading}
-        programmeMaxBullets={3}
         enBref={seo.enBref}
         indicatorItems={amoKeyFacts}
       />
