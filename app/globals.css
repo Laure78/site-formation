@@ -1389,15 +1389,23 @@
     @apply lg:flex lg:flex-1 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
   }
 
-  /* Desktop : la nav reste visible ; défilement horizontal dans le slot si les rubriques dépassent (pas de burger ≥ lg). */
+  /* Desktop : nav horizontale toujours visible (jamais remplacée par le burger ≥ lg). */
   @media (min-width: 1024px) {
     .site-header__nav-slot {
-      @apply overflow-x-auto [scrollbar-width:none];
+      @apply flex min-h-[2.75rem] min-w-0 flex-1 items-stretch justify-center overflow-x-auto [scrollbar-width:none];
       -webkit-overflow-scrolling: touch;
     }
 
     .site-header__nav-slot::-webkit-scrollbar {
       display: none;
+    }
+
+    .site-header__nav-pill {
+      display: flex !important;
+    }
+
+    .site-header__menu-toggle {
+      display: none !important;
     }
   }
 
