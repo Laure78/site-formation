@@ -1385,15 +1385,16 @@
   }
 
   .site-header__nav-pill {
-    @apply hidden min-w-0 items-stretch justify-center gap-0 overflow-visible [scrollbar-width:none];
-    @apply lg:flex lg:flex-1 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
+    @apply hidden min-w-0 items-stretch justify-start gap-0 overflow-visible [scrollbar-width:none];
+    @apply lg:flex lg:w-max lg:max-w-none lg:shrink-0 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
   }
 
   /* Desktop : nav horizontale toujours visible (jamais remplacée par le burger ≥ lg). */
   @media (min-width: 1024px) {
     .site-header__nav-slot {
-      @apply flex min-h-[2.75rem] min-w-0 flex-1 items-stretch justify-center overflow-x-auto [scrollbar-width:none];
+      @apply flex min-h-[2.75rem] min-w-0 flex-1 items-center justify-center overflow-x-auto overflow-y-visible [scrollbar-width:none];
       -webkit-overflow-scrolling: touch;
+      scroll-padding-inline: 0.5rem;
     }
 
     .site-header__nav-slot::-webkit-scrollbar {
@@ -1406,6 +1407,37 @@
 
     .site-header__menu-toggle {
       display: none !important;
+    }
+
+    /* 1024–1279 px : logo + CTA sur la 1re ligne, menu pleine largeur en dessous (évite « Formations… » / « Notre org… » tronqués). */
+    .site-header__main-row {
+      @apply flex-wrap gap-y-1;
+    }
+
+    .site-header__brand-group {
+      @apply order-1;
+    }
+
+    .site-header__main-row > .site-header__desktop-only-actions {
+      @apply order-2 ml-auto;
+    }
+
+    .site-header__main-row > .site-header__nav-slot {
+      @apply order-3 min-w-full basis-full justify-center;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-header__main-row {
+      @apply flex-nowrap gap-y-0;
+    }
+
+    .site-header__main-row > .site-header__nav-slot {
+      @apply order-none min-w-0 basis-auto;
+    }
+
+    .site-header__main-row > .site-header__desktop-only-actions {
+      @apply order-none ml-0;
     }
   }
 
@@ -1536,19 +1568,19 @@
   }
 
   .header-nav-trigger__link {
-    @apply inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-l-xl py-2 pl-2.5 pr-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:py-2 lg:pl-2 xl:pl-2.5 2xl:pl-3;
+    @apply inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-l-xl py-2 pl-2.5 pr-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:gap-1 lg:py-1.5 lg:pl-1.5 xl:gap-1.5 xl:py-2 xl:pl-2.5 2xl:pl-3;
   }
 
   .header-nav-trigger--simple .header-nav-trigger__link {
-    @apply rounded-xl px-2 lg:px-2 xl:px-2.5 2xl:px-3;
+    @apply rounded-xl px-2 lg:px-1.5 xl:px-2.5 2xl:px-3;
   }
 
   .header-nav-trigger__toggle {
-    @apply inline-flex items-center rounded-r-xl py-2 pr-2 pl-px text-current/70 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current lg:py-2 xl:pr-2;
+    @apply inline-flex items-center rounded-r-xl py-2 pr-2 pl-px text-current/70 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current lg:py-1.5 lg:pr-1.5 xl:py-2 xl:pr-2;
   }
 
   .header-nav-trigger__badge {
-    @apply shrink-0 rounded-md bg-[#EAF3FF] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#0755E8] xl:text-[11px];
+    @apply hidden shrink-0 rounded-md bg-[#EAF3FF] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#0755E8] xl:inline-flex xl:text-[11px];
   }
 
   .header-nav-trigger--active .header-nav-trigger__badge {

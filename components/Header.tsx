@@ -260,17 +260,17 @@ export function Header() {
             </div>
           ) : (
             <div className="site-header__main-row flex min-h-[3.25rem] min-w-0 items-center justify-between gap-2 sm:gap-2.5 lg:min-h-[3.5rem] lg:gap-2">
-              <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-2.5">
+              <div className="site-header__brand-group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-2.5">
                 {brandLink}
                 <span
                   className="site-header__brand-divider hidden h-9 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
                   aria-hidden
                 />
               </div>
-              <div className="site-header__nav-slot relative min-w-0 flex-1 lg:flex lg:min-h-[2.75rem] lg:min-w-0 lg:items-stretch lg:justify-center">
+              <div className="site-header__nav-slot relative min-w-0 flex-1 lg:flex lg:min-h-[2.75rem] lg:min-w-0">
                 <nav
                   ref={desktopNavRef}
-                  className="site-header__nav-pill hidden w-full min-w-0 lg:flex lg:flex-1"
+                  className="site-header__nav-pill hidden min-w-0 lg:flex"
                   aria-label="Navigation principale"
                   data-header-nav-pill=""
                 >
@@ -280,7 +280,10 @@ export function Header() {
               <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center lg:flex">
                 <HeaderPrimaryCta
                   origin="header-desktop"
-                  leadingAdornment={<Calendar className="h-4 w-4 shrink-0" aria-hidden />}
+                  className="lg:px-3 lg:py-2 lg:text-xs xl:px-5 xl:py-2.5 xl:text-sm"
+                  leadingAdornment={
+                    <Calendar className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden />
+                  }
                 />
               </div>
               {mobileMenuButton}
