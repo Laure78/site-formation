@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { FormateurHubMaquettePortrait } from '@/components/formateurs/FormateurHubMaquettePortrait';
-import { formateurHubCardSpecialty } from '@/lib/formateurs/formateur-hub-card-specialty';
+import { formateurHubCardExpertise } from '@/lib/formateurs/formateur-hub-card-specialty';
 import { formateurPublicProfileHref } from '@/lib/formateurs/formateur-profile-href';
 import type { FormateurProfile } from '@/lib/formateurs';
 
@@ -12,14 +12,14 @@ type Props = {
 
 export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }: Props) {
   const fullName = `${formateur.prenom} ${formateur.nom}`;
-  const specialty = formateurHubCardSpecialty(formateur);
+  const expertise = formateurHubCardExpertise(formateur);
   const href = formateurPublicProfileHref(formateur);
   const opensHubAnchor = href.includes('#');
 
   const portraitAlt =
     formateur.portrait.kind === 'photo'
       ? formateur.portrait.alt
-      : `Portrait de ${fullName}, ${specialty}`;
+      : `Portrait de ${fullName}, ${expertise.savoirFaire}`;
 
   return (
     <article
@@ -45,7 +45,14 @@ export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }
         >
           {fullName}
         </h3>
-        <p className="text-xs leading-snug text-slate-600 text-pretty sm:text-sm">{specialty}</p>
+        <div className="space-y-0.5">
+          <p className="text-xs font-semibold leading-snug text-[#101936] text-pretty sm:text-sm">
+            {expertise.savoirFaire}
+          </p>
+          <p className="text-xs leading-snug text-slate-600 text-pretty sm:text-[0.8125rem]">
+            {expertise.casUsage}
+          </p>
+        </div>
         <p className="mt-auto pt-2">
           <Link
             href={href}

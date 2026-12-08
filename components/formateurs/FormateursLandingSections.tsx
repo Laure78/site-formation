@@ -5,12 +5,16 @@ import { ArrowRight } from 'lucide-react';
 import { FormateursIaHubClient } from '@/components/formateurs/FormateursIaHubClient';
 import { RevealShell } from '@/components/motion/RevealShell';
 import type { FormateurProfile } from '@/lib/formateurs';
+import { formateurHubCardExpertise } from '@/lib/formateurs/formateur-hub-card-specialty';
 import { getHubFormationFilterOptions } from '@/lib/formateurs/hub-formation-filter-options';
+import { formateurPublicProfileHref } from '@/lib/formateurs/formateur-profile-href';
 import {
   FORMATEURS_DIRECTORY_SECTION,
+  FORMATEURS_LAURE_FORMATRICE_BAND,
   FORMATEURS_NAVY_CTA,
   FORMATEURS_PAGE_HERO,
   FORMATEURS_RECRUTEMENT_BAND,
+  FORMATEURS_TEAM_EXPERTS_BAND,
 } from '@/lib/formateurs/page-content';
 import { buildPrendreRdvHref } from '@/lib/prendre-rdv-href';
 import { LINKS } from '@/lib/internal-links';
@@ -102,6 +106,98 @@ export function FormateursHeroSection() {
 type DirectorySectionProps = {
   formateurs: readonly FormateurProfile[];
 };
+
+export function FormateursLaureFormatriceBand() {
+  const L = FORMATEURS_LAURE_FORMATRICE_BAND;
+
+  return (
+    <section
+      className="border-b border-[#377CF3]/15 bg-[#EAF3FF]"
+      aria-labelledby="formateurs-laure-formatrice-heading"
+    >
+      <div className={`${OFC_SECTION_INNER} py-6 sm:py-7`}>
+        <div className="border-l-4 border-[#377CF3] pl-4 sm:pl-5">
+          <h2
+            id="formateurs-laure-formatrice-heading"
+            className="text-xs font-bold uppercase leading-snug tracking-[0.06em] text-[#377CF3] sm:text-[0.8125rem]"
+          >
+            {L.heading}
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[0.9375rem]">
+            <Link
+              href={L.profileHref}
+              className="font-bold text-[#101936] underline decoration-transparent hover:decoration-[#377CF3]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            >
+              {L.nameDisplay}
+            </Link>
+            {L.bodyAfterName}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FormateursTeamExpertsBand({
+  formateurs,
+}: {
+  formateurs: readonly FormateurProfile[];
+}) {
+  const B = FORMATEURS_TEAM_EXPERTS_BAND;
+  const intervenants = formateurs.filter((f) => f.id !== 'laure-olivie');
+
+  return (
+    <section
+      className="border-b border-[#377CF3]/15 bg-[#EAF3FF]"
+      aria-labelledby="formateurs-team-experts-heading"
+    >
+      <div className={`${OFC_SECTION_INNER} py-6 sm:py-7`}>
+        <div className="border-l-4 border-[#377CF3] pl-4 sm:pl-5">
+          <h2
+            id="formateurs-team-experts-heading"
+            className="text-xs font-bold uppercase leading-snug tracking-[0.06em] text-[#377CF3] sm:text-[0.8125rem]"
+          >
+            {B.heading}
+          </h2>
+          <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#101936]">
+            {intervenants.map((f) => {
+              const href = formateurPublicProfileHref(f);
+              const { savoirFaire, casUsage } = formateurHubCardExpertise(f);
+              const nomAffiche = `${f.prenom} ${f.nom.toLocaleUpperCase('fr-FR')}`;
+              return (
+                <li key={f.id} className="flex gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-sm bg-[#377CF3]" aria-hidden />
+                  <span className="min-w-0 text-pretty">
+                    <Link
+                      href={href}
+                      className="font-bold text-[#101936] underline decoration-transparent hover:decoration-[#377CF3]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                    >
+                      {nomAffiche}
+                    </Link>
+                    <span className="font-normal text-slate-700">
+                      {' '}
+                      — {savoirFaire}
+                      {casUsage ? ` — ${casUsage}` : ''}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-5 text-sm text-slate-700">
+            {B.profilesCtaLabel}{' '}
+            <Link
+              href={B.profilesCtaHref}
+              className="font-semibold text-[#377CF3] underline decoration-[#377CF3]/35 underline-offset-2 hover:decoration-[#377CF3]"
+            >
+              laureolivie.fr/formateurs
+            </Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function FormateursDirectorySection({ formateurs }: DirectorySectionProps) {
   const D = FORMATEURS_DIRECTORY_SECTION;

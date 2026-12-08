@@ -14,14 +14,14 @@ export const FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS = 'bg-[#F2F2F2]' as const;
 
 /** Grille maquette /formateurs — bandeau photo uniforme (ratio 4:3). */
 export const FORMATEUR_MAQUETTE_HUB_PHOTO_BAND =
-  `formateurs-hub-maquette-photo-band relative flex w-full shrink-0 items-center justify-center overflow-hidden ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS} px-1.5 py-1.5 sm:px-2 sm:py-2` as const;
+  `formateurs-hub-maquette-photo-band relative flex w-full shrink-0 items-center justify-center overflow-hidden ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS} px-1 py-1 sm:px-1.5 sm:py-1.5` as const;
 
 /** Cadre portrait 7:9 commun — fond gris identique pour toutes les photos. */
 export const FORMATEUR_MAQUETTE_HUB_PORTRAIT_FRAME =
-  `relative aspect-[7/9] h-[min(100%,8.75rem)] w-full max-w-[min(56%,8rem)] overflow-hidden rounded-md ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS} ring-1 ring-slate-200/80 sm:h-[min(100%,9.25rem)] sm:max-w-[min(54%,8.5rem)]` as const;
+  `relative aspect-[7/9] h-[min(100%,6.5rem)] w-full max-w-[min(46%,6.25rem)] overflow-hidden rounded-md ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS} ring-1 ring-slate-200/80 sm:h-[min(100%,7rem)] sm:max-w-[min(44%,6.75rem)]` as const;
 
 export const FORMATEUR_MAQUETTE_HUB_PORTRAIT_IMAGE =
-  'h-full w-full object-contain object-center p-1.5 sm:p-2' as const;
+  'h-full w-full object-contain object-center p-1 sm:p-1.5' as const;
 
 /** Cadrage vertical par défaut — buste, yeux dans le tiers supérieur. */
 export const FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION = '50% 16%' as const;

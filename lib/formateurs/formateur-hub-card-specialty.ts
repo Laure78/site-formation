@@ -1,19 +1,57 @@
 import type { FormateurId, FormateurProfile } from '@/lib/formateurs/types';
 
-/** Accroches courtes — cartes hub /formateurs (dérivées des spécialités profil). */
-const HUB_CARD_SPECIALTY: Readonly<Partial<Record<FormateurId, string>>> = {
-  'christophe-delgery': 'Logistique et conformité',
-  'manuel-gomez': 'Travaux publics et agents IA',
-  'louis-ndam': 'Pilotage de projet',
-  'laure-olivie': 'Appels d’offres et assistants IA',
-  'thomas-garnier': 'Devis et chiffrage',
-  'marc-delcourt': 'Gestion de PME',
+/** Savoir-faire + cas d’usage — cartes hub /formateurs (aligné plaquette équipe). */
+export type FormateurHubCardExpertise = {
+  savoirFaire: string;
+  casUsage: string;
 };
 
-export function formateurHubCardSpecialty(formateur: FormateurProfile): string {
-  const mapped = HUB_CARD_SPECIALTY[formateur.id];
+const HUB_CARD_EXPERTISE: Readonly<Record<FormateurId, FormateurHubCardExpertise>> = {
+  'christophe-delgery': {
+    savoirFaire: 'Ingénieur (Centrale Méditerranée), spécialiste BTP',
+    casUsage:
+      'Logistique et IA — appels d’offres, conformité, CCTP et suivi de chantier',
+  },
+  'manuel-gomez': {
+    savoirFaire: 'Dirigeant d’une entreprise de travaux publics',
+    casUsage: 'Ancien conducteur de travaux',
+  },
+  'louis-ndam': {
+    savoirFaire: 'Formateur IA et management de projet',
+    casUsage: 'Plus de dix ans de pilotage de projets complexes',
+  },
+  'laure-olivie': {
+    savoirFaire: 'Fondatrice et coordinatrice pédagogique',
+    casUsage:
+      '7 ans d’expérience dans le BTP, ancienne dirigeante d’une entreprise de travaux publics',
+  },
+  'thomas-garnier': {
+    savoirFaire: 'Ancien chargé d’affaires BTP',
+    casUsage: 'Devis et mémoires techniques',
+  },
+  'marc-delcourt': {
+    savoirFaire: 'Ancien dirigeant d’entreprise de travaux publics',
+    casUsage: 'Gestion de PME',
+  },
+};
+
+export function formateurHubCardExpertise(formateur: FormateurProfile): FormateurHubCardExpertise {
+  const mapped = HUB_CARD_EXPERTISE[formateur.id];
   if (mapped) return mapped;
-  const first = formateur.specialites[0];
-  if (first) return first;
-  return formateur.intitule;
+  return {
+    savoirFaire: formateur.intitule,
+    casUsage: formateur.specialites.slice(0, 3).join(' · ') || formateur.parcours,
+  };
+}
+
+/** Libellé liste — prénom NOM + description (plaquette / bandeau équipe). */
+export function formateurHubCardListLabel(formateur: FormateurProfile): string {
+  const { savoirFaire, casUsage } = formateurHubCardExpertise(formateur);
+  const nom = formateur.nom.toLocaleUpperCase('fr-FR');
+  return `${formateur.prenom} ${nom} — ${savoirFaire}${casUsage ? ` — ${casUsage}` : ''}`;
+}
+
+export function formateurHubCardSpecialty(formateur: FormateurProfile): string {
+  const { savoirFaire, casUsage } = formateurHubCardExpertise(formateur);
+  return `${savoirFaire} — ${casUsage}`;
 }

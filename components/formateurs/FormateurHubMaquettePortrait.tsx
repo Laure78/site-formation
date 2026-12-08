@@ -64,7 +64,7 @@ export function FormateurHubMaquettePortrait({
           portrait={portrait}
           shape="portrait"
           priority={priority}
-          className={`!h-auto !w-full !max-w-[min(54%,8.5rem)] ring-1 ring-slate-200/80 ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS}`}
+          className={`!h-auto !w-full !max-w-[min(44%,6.75rem)] ring-1 ring-slate-200/80 ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS}`}
         />
       )}
     </div>
