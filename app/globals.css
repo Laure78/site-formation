@@ -1389,10 +1389,18 @@
     @apply lg:flex lg:w-max lg:max-w-none lg:shrink-0 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
   }
 
-  /* Desktop : nav horizontale toujours visible (jamais remplacée par le burger ≥ lg). */
+  /* Desktop : logo à gauche · menu sur la même ligne · CTA à droite (scroll horizontal si besoin). */
   @media (min-width: 1024px) {
+    .site-header__main-row {
+      @apply flex-nowrap items-center justify-between gap-2;
+    }
+
+    .site-header__brand-group {
+      @apply shrink-0;
+    }
+
     .site-header__nav-slot {
-      @apply flex min-h-[2.75rem] min-w-0 flex-1 items-center justify-center overflow-x-auto overflow-y-visible [scrollbar-width:none];
+      @apply flex min-h-[2.75rem] min-w-0 flex-1 items-center justify-start overflow-x-auto overflow-y-visible [scrollbar-width:none];
       -webkit-overflow-scrolling: touch;
       scroll-padding-inline: 0.5rem;
     }
@@ -1409,35 +1417,27 @@
       display: none !important;
     }
 
-    /* 1024–1279 px : logo + CTA sur la 1re ligne, menu pleine largeur en dessous (évite « Formations… » / « Notre org… » tronqués). */
-    .site-header__main-row {
-      @apply flex-wrap gap-y-1;
-    }
-
-    .site-header__brand-group {
-      @apply order-1;
-    }
-
     .site-header__main-row > .site-header__desktop-only-actions {
-      @apply order-2 ml-auto;
-    }
-
-    .site-header__main-row > .site-header__nav-slot {
-      @apply order-3 min-w-full basis-full justify-center;
+      @apply shrink-0;
     }
   }
 
-  @media (min-width: 1280px) {
+  /* Mobile : logo à gauche, burger à droite. */
+  @media (max-width: 1023px) {
     .site-header__main-row {
-      @apply flex-nowrap gap-y-0;
+      @apply justify-between;
+    }
+
+    .site-header__brand-group {
+      @apply shrink-0;
     }
 
     .site-header__main-row > .site-header__nav-slot {
-      @apply order-none min-w-0 basis-auto;
+      @apply hidden;
     }
 
-    .site-header__main-row > .site-header__desktop-only-actions {
-      @apply order-none ml-0;
+    .site-header__menu-toggle {
+      @apply shrink-0;
     }
   }
 

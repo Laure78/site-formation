@@ -259,7 +259,7 @@ export function Header() {
               {mobileMenuButton}
             </div>
           ) : (
-            <div className="site-header__main-row flex min-h-[3.25rem] min-w-0 items-center justify-between gap-2 sm:gap-2.5 lg:min-h-[3.5rem] lg:gap-2">
+            <div className="site-header__main-row flex min-h-[3.25rem] min-w-0 items-center gap-2 sm:gap-2.5 lg:min-h-[3.5rem] lg:gap-2">
               <div className="site-header__brand-group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-2.5">
                 {brandLink}
                 <span
@@ -267,7 +267,7 @@ export function Header() {
                   aria-hidden
                 />
               </div>
-              <div className="site-header__nav-slot relative min-w-0 flex-1 lg:flex lg:min-h-[2.75rem] lg:min-w-0">
+              <div className="site-header__nav-slot relative min-w-0 flex-1">
                 <nav
                   ref={desktopNavRef}
                   className="site-header__nav-pill hidden min-w-0 lg:flex"
