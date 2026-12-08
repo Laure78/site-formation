@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { AccueilHeroSection } from '@/components/landing/AccueilHeroSection';
-import { AccueilEnBrefSection } from '@/components/landing/accueil/AccueilEnBrefSection';
 import { AccueilBandeauReassuranceSection } from '@/components/landing/accueil/AccueilBandeauReassuranceSection';
 import { AccueilDiagnosticIaBtpSection } from '@/components/landing/accueil/AccueilDiagnosticIaBtpSection';
 import { AccueilDeuxOffresSection } from '@/components/landing/accueil/AccueilDeuxOffresSection';
@@ -87,7 +86,6 @@ export default function HomePage() {
   return (
     <div className="accueil-maquette">
       <AccueilHeroSection />
-      <AccueilEnBrefSection />
       <AccueilBandeauReassuranceSection />
       <AccueilDiagnosticIaBtpSection />
       <AccueilDeuxOffresSection />
