@@ -2,21 +2,14 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { FormateursProfileDialogHost } from '@/components/formateurs/FormateursProfileDialogHost';
 import {
+  FormateursDirectorySection,
   FormateursHeroSection,
-  FormateursInfoStrip,
-  FormateursMetiersSection,
-  FormateursPedagogieSection,
-  FormateursPrimaryCtaSection,
+  FormateursNavyCtaSection,
   FormateursRecrutementBandSection,
-  FormateursTeamSection,
 } from '@/components/formateurs/FormateursLandingSections';
 import { JsonLd } from '@/components/JsonLd';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
-import {
-  getFormateursHubIaProfiles,
-  getFormateursHubMetierProfiles,
-  getFormateursHubProfiles,
-} from '@/lib/formateurs';
+import { getFormateursHubProfiles } from '@/lib/formateurs';
 import { formateurPublicProfileAbsoluteUrl } from '@/lib/formateurs/formateur-profile-href';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -49,8 +42,6 @@ export const metadata: Metadata = {
 };
 
 export default async function FormateursPage() {
-  const formateursIa = getFormateursHubIaProfiles();
-  const formateursMetier = getFormateursHubMetierProfiles();
   const formateurs = getFormateursHubProfiles();
   const base = SITE_CONFIG.url.replace(/\/$/, '');
 
@@ -84,7 +75,7 @@ export default async function FormateursPage() {
   });
 
   return (
-    <div className="formateurs-page min-w-0">
+    <div className="formateurs-page min-w-0 overflow-x-hidden">
       <JsonLd id="schema-formateurs-itemlist" schema={itemListSchema} />
       {personSchemas.map((schema, index) => (
         <JsonLd
@@ -102,11 +93,8 @@ export default async function FormateursPage() {
       />
 
       <FormateursHeroSection />
-      <FormateursInfoStrip />
-      <FormateursTeamSection formateursIa={formateursIa} formateursMetier={formateursMetier} />
-      <FormateursMetiersSection />
-      <FormateursPedagogieSection />
-      <FormateursPrimaryCtaSection />
+      <FormateursDirectorySection formateurs={formateurs} />
+      <FormateursNavyCtaSection />
       <FormateursRecrutementBandSection />
 
       <Suspense fallback={null}>

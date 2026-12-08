@@ -331,6 +331,14 @@ export const PHOTOS = {
     height: 74,
   },
 
+  /** Hero page /formateurs — visuel BTP (découpe diagonale transparente). */
+  formateursPageHero: {
+    src: '/images/header-formateurs-btp.webp',
+    alt: 'Plan de chantier, casque de sécurité et ordinateur portable sur un bureau BTP',
+    width: 739,
+    height: 436,
+  },
+
   /** Hub /formateurs — Laure (même cadrage 7:9 que les autres intervenants, fond gris appliqué en CSS). */
   formateurLaureOlivieHub: {
     src: '/images/laure-olivie-linkedin-graz.png',
@@ -359,8 +367,7 @@ export const PHOTOS = {
     alt: 'Manuel Gomez, formateur en intelligence artificielle appliquée au BTP',
     width: 286,
     height: 272,
-    /** PNG circulaire — remonte le sujet dans le cadre gris. */
-    objectPosition: '50% 22%',
+    objectPosition: '50% 18%',
   },
   formateurChristopheDelgery: {
     src: '/images/formateurs/christophe-delgery.jpg',
@@ -374,7 +381,7 @@ export const PHOTOS = {
     alt: 'Louis Ndam, formateur IA et management de projet BTP',
     width: 319,
     height: 319,
-    objectPosition: '50% 20%',
+    objectPosition: '50% 14%',
   },
   /** Visuels formations 2026 */
   formationIATP2026: {

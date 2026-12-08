@@ -2,21 +2,29 @@ import { LINKS } from '@/lib/internal-links';
 
 /** Contenu éditorial — page institutionnelle /formateurs. */
 export const FORMATEURS_PAGE_HERO = {
-  eyebrow: 'NOTRE ÉQUIPE · FORMATION IA BTP',
-  titleBefore: '',
-  titleHighlight: '',
-  titleAfter: 'Nos formateurs IA et experts métiers du BTP',
+  titleBefore: 'Les formateurs IA ',
+  titleHighlight: 'du BTP',
+  titleAfter: '',
   intro:
-    'Notre équipe de formateurs accompagne les entreprises du bâtiment et des travaux publics dans l’intégration de l’intelligence artificielle à leurs pratiques professionnelles. Nos interventions se déroulent en présentiel en Île-de-France, à Lyon, Nantes, Rennes et Bordeaux, selon les formations et les disponibilités de nos intervenants.',
-  badges: [
-    { key: 'expertise', label: 'Expertise BTP' },
-    { key: 'ia', label: 'IA appliquée aux métiers' },
-    { key: 'idf', label: 'Présentiel multi-villes' },
-  ] as const,
-  primaryCtaLabel: 'Découvrir les formateurs',
-  primaryCtaHash: '#notre-equipe',
-  secondaryCtaLabel: 'Trouver ma formation',
-  imageBadge: 'IA + expertise terrain',
+    'Des professionnels du bâtiment pour former vos équipes sur leurs dossiers de chantier.',
+  enBref:
+    'Laure Olivié, marque commerciale d’OFC Création d’Entreprise, réunit une équipe de six formateurs certifiés Qualiopi : intelligence artificielle appliquée au BTP et experts métiers terrain. Interventions en présentiel en Île-de-France et, selon les programmes, à Lyon, Nantes, Rennes ou Bordeaux.',
+  catalogueLinkLabel: 'Voir le catalogue de formations',
+} as const;
+
+export const FORMATEURS_DIRECTORY_SECTION = {
+  heading: 'Trouver un formateur',
+  moreFiltersLabel: 'Plus de filtres',
+  formationFilterLabel: 'Formation',
+  resetLabel: 'Réinitialiser les filtres',
+  emptyMessage: 'Aucun formateur ne correspond à ces critères.',
+} as const;
+
+export const FORMATEURS_NAVY_CTA = {
+  heading: 'Quelle formation pour votre équipe ?',
+  buttonLabel: 'Prendre rendez-vous',
+  visioSrc: 'formateurs-bandeau-rdv',
+  catalogueLinkLabel: 'Parcourir les programmes',
 } as const;
 
 export const FORMATEURS_INFO_STRIP = [
