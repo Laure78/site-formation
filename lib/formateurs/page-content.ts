@@ -12,21 +12,6 @@ export const FORMATEURS_PAGE_HERO = {
   catalogueLinkLabel: 'Voir le catalogue de formations',
 } as const;
 
-export const FORMATEURS_LAURE_FORMATRICE_BAND = {
-  heading: 'Votre formatrice',
-  nameDisplay: 'Laure OLIVIÉ',
-  bodyAfterName:
-    ', fondatrice et coordinatrice pédagogique, 7 ans d’expérience dans le BTP, ancienne dirigeante d’une entreprise de travaux publics.',
-  profileHref: `${LINKS.formateurs}/laure-olivie`,
-} as const;
-
-export const FORMATEURS_TEAM_EXPERTS_BAND = {
-  heading:
-    'Une équipe de formateurs experts de l’IA, du bâtiment et des travaux publics',
-  profilesCtaLabel: 'Découvrez leurs profils :',
-  profilesCtaHref: `${LINKS.formateurs}#notre-equipe`,
-} as const;
-
 export const FORMATEURS_DIRECTORY_SECTION = {
   heading: 'Trouver un formateur',
   moreFiltersLabel: 'Plus de filtres',
