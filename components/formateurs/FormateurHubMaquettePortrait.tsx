@@ -3,13 +3,16 @@ import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait
 import {
   FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION,
   FORMATEUR_MAQUETTE_HUB_PHOTO_BAND,
+  FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS,
   FORMATEUR_MAQUETTE_HUB_PORTRAIT_FRAME,
   FORMATEUR_MAQUETTE_HUB_PORTRAIT_IMAGE,
+  formateurHubMaquetteUsesCoverPortrait,
 } from '@/lib/formateurs/formateur-showcase-portrait';
-import type { FormateurPortrait } from '@/lib/formateurs/types';
+import type { FormateurId, FormateurPortrait } from '@/lib/formateurs/types';
 import { cn } from '@/lib/cn';
 
 type Props = {
+  formateurId: FormateurId;
   portrait: FormateurPortrait;
   alt: string;
   priority?: boolean;
@@ -20,34 +23,48 @@ type Props = {
  * Portrait hub maquette — même cadre 7:9, même cadrage pour tous les profils.
  */
 export function FormateurHubMaquettePortrait({
+  formateurId,
   portrait,
   alt,
   priority = false,
   className,
 }: Props) {
+  const coverPortrait = formateurHubMaquetteUsesCoverPortrait(formateurId);
+
   return (
     <div className={cn(FORMATEUR_MAQUETTE_HUB_PHOTO_BAND, className)}>
       {portrait.kind === 'photo' ? (
         <div className={FORMATEUR_MAQUETTE_HUB_PORTRAIT_FRAME}>
-          <Image
-            src={portrait.src}
-            alt={alt}
-            fill
-            className={FORMATEUR_MAQUETTE_HUB_PORTRAIT_IMAGE}
-            style={{
-              objectPosition:
-                portrait.objectPosition ?? FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION,
-            }}
-            sizes="(max-width: 768px) 45vw, (max-width: 1200px) 30vw, 280px"
-            priority={priority}
-          />
+          <div
+            className={cn(
+              'relative h-full w-full',
+              coverPortrait && 'absolute inset-0 scale-[1.32] motion-reduce:scale-100',
+            )}
+          >
+            <Image
+              src={portrait.src}
+              alt={alt}
+              fill
+              className={cn(
+                coverPortrait
+                  ? 'h-full w-full object-cover object-center p-0'
+                  : FORMATEUR_MAQUETTE_HUB_PORTRAIT_IMAGE,
+              )}
+              style={{
+                objectPosition:
+                  portrait.objectPosition ?? FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION,
+              }}
+              sizes="(max-width: 768px) 45vw, (max-width: 1200px) 30vw, 280px"
+              priority={priority}
+            />
+          </div>
         </div>
       ) : (
         <FormateurPortraitView
           portrait={portrait}
           shape="portrait"
           priority={priority}
-          className="!w-full !max-w-[min(72%,13.25rem)] !h-auto shadow-[inset_0_0_0_1px_rgba(16,25,54,0.08)]"
+          className={`!h-auto !w-full !max-w-[min(54%,8.5rem)] ring-1 ring-slate-200/80 ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS}`}
         />
       )}
     </div>

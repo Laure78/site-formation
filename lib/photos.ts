@@ -367,7 +367,8 @@ export const PHOTOS = {
     alt: 'Manuel Gomez, formateur en intelligence artificielle appliquée au BTP',
     width: 286,
     height: 272,
-    objectPosition: '50% 18%',
+    /** Hub maquette : cover dans le cadre 7:9 (fichier source en médaillon). */
+    objectPosition: '50% 14%',
   },
   formateurChristopheDelgery: {
     src: '/images/formateurs/christophe-delgery.jpg',

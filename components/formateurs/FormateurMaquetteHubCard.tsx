@@ -28,6 +28,7 @@ export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }
       data-formateur-hub-card={formateur.id}
     >
       <FormateurHubMaquettePortrait
+        formateurId={formateur.id}
         portrait={
           formateur.portrait.kind === 'photo'
             ? { ...formateur.portrait, alt: portraitAlt }
@@ -37,22 +38,22 @@ export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }
         priority={portraitPriority}
       />
 
-      <div className="flex flex-1 flex-col gap-2 px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
+      <div className="flex flex-1 flex-col gap-1 px-2.5 pb-2.5 pt-2.5 sm:px-3 sm:pb-3">
         <h3
           id={`hub-card-${formateur.id}-name`}
-          className="font-display text-lg font-bold leading-snug text-[#101936] text-pretty"
+          className="font-display text-sm font-bold leading-snug text-[#101936] text-pretty sm:text-[0.95rem]"
         >
           {fullName}
         </h3>
-        <p className="text-sm leading-snug text-slate-600 text-pretty">{specialty}</p>
-        <p className="mt-auto pt-4">
+        <p className="text-xs leading-snug text-slate-600 text-pretty sm:text-sm">{specialty}</p>
+        <p className="mt-auto pt-2">
           <Link
             href={href}
             {...(opensHubAnchor ? { scroll: false } : {})}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#377CF3] underline decoration-[#377CF3]/35 underline-offset-2 hover:decoration-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[#377CF3] underline decoration-[#377CF3]/35 underline-offset-2 hover:decoration-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] sm:text-sm"
           >
             Voir le profil
-            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
           </Link>
         </p>
       </div>

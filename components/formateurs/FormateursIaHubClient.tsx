@@ -213,7 +213,7 @@ export function FormateursIaHubClient({ formateurs, formationOptions }: Props) {
       ) : null}
 
       <ul
-        className="mt-8 grid list-none grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+        className="mt-6 grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
         aria-live="polite"
       >
         {formateurs.map((f, index) => (

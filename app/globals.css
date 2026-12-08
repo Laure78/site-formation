@@ -2760,17 +2760,17 @@
   }
 
   .formateurs-hub-maquette-photo-band {
-    aspect-ratio: 5 / 4;
-    max-height: 15.75rem;
+    aspect-ratio: 3 / 2;
+    max-height: 9.25rem;
   }
 
   .formateurs-maquette-hero-image {
-    max-height: min(52vw, 22rem);
+    max-height: min(44vw, 16rem);
   }
 
   @media (min-width: 1024px) {
     .formateurs-maquette-hero-image {
-      max-height: 26rem;
+      max-height: 19rem;
     }
   }
 
