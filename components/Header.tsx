@@ -180,7 +180,7 @@ export function Header() {
   );
 
   const mobileMenuButton = (
-    <div className="flex shrink-0 items-center gap-0.5 lg:hidden">
+    <div className="site-header__menu-toggle flex shrink-0 items-center gap-0.5 lg:hidden">
       <button
         ref={menuButtonRef}
         type="button"
@@ -270,7 +270,7 @@ export function Header() {
               <div className="site-header__nav-slot relative min-w-0 flex-1 lg:flex lg:min-h-[2.75rem] lg:min-w-0 lg:items-stretch lg:justify-center">
                 <nav
                   ref={desktopNavRef}
-                  className="site-header__nav-pill w-full min-w-0 lg:flex-1"
+                  className="site-header__nav-pill hidden w-full min-w-0 lg:flex lg:flex-1"
                   aria-label="Navigation principale"
                   data-header-nav-pill=""
                 >
