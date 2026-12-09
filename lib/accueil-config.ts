@@ -37,6 +37,16 @@ const FORMATION_HREF_BY_CODE = {
 /** Format catalogue affiché sur les cartes accueil (présentiel IDF). */
 const ACCUEIL_FORMAT_FORMATION = SITE_FORMATION_MODALITE_ENCART;
 
+/** Chapô hero accueil — équipe, documents BTP, usages atelier. */
+export const ACCUEIL_HERO_LEAD =
+  'Avec Laure Olivié et son équipe, formez vos collaborateurs à l’IA sur leurs propres documents BTP. En atelier, ils apprennent à analyser un DCE, à préparer un devis ou à rédiger un compte rendu de chantier à partir de notes de terrain.' as const;
+
+/** Modalités géographiques — premier écran (une seule mention des quatre villes). */
+export const ACCUEIL_HERO_MODALITES_LIGNES = [
+  'Île-de-France → formations en présentiel, en inter-entreprises ou dans vos locaux.',
+  'Rennes, Bordeaux, Lyon et Nantes → formations en présentiel dans vos locaux, sur demande.',
+] as const;
+
 /** Ligne compacte hero — modalités commerciales (filtre immédiat). */
 export function getAccueilHeroModalitesLine(): string {
   return `${SITE_FORMATION_MODALITE_ENCART} · Vos documents réels · Organisme certifié Qualiopi`;

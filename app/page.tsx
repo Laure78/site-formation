@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AccueilHeroSection } from '@/components/landing/AccueilHeroSection';
+import { AccueilEnBrefSection } from '@/components/landing/accueil/AccueilEnBrefSection';
 import { AccueilBandeauReassuranceSection } from '@/components/landing/accueil/AccueilBandeauReassuranceSection';
 import { AccueilDiagnosticIaBtpSection } from '@/components/landing/accueil/AccueilDiagnosticIaBtpSection';
 import { AccueilDeuxOffresSection } from '@/components/landing/accueil/AccueilDeuxOffresSection';
@@ -23,7 +24,7 @@ import { buildHomeUnifiedGraphJsonLd } from '@/lib/schema-home-unified-graph';
 const HOME_META_TITLE_ABSOLUTE =
   'Formations IA BTP en Île-de-France | Laure Olivié';
 const HOME_META_DESCRIPTION =
-  'Formation IA BTP IDF : devis, DCE, chantier 4 h/14 h. Présentiel Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio gratuite.';
+  'Formation IA pour le BTP : devis, DCE, chantier en présentiel. Inter IDF, intra dans vos locaux. Qualiopi, OPCO selon éligibilité. Réservez une visio gratuite.';
 
 const HOME_FAQ_PAGE_JSON_LD = buildHomeFAQPageJsonLd();
 
@@ -86,6 +87,7 @@ export default function HomePage() {
   return (
     <div className="accueil-maquette">
       <AccueilHeroSection />
+      <AccueilEnBrefSection />
       <AccueilBandeauReassuranceSection />
       <AccueilDiagnosticIaBtpSection />
       <AccueilDeuxOffresSection />

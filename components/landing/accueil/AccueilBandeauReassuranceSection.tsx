@@ -14,7 +14,7 @@ const ITEMS = [
   {
     icon: MapPin,
     title: 'Présentiel',
-    detail: 'Île-de-France',
+    detail: 'Inter et intra',
   },
   {
     icon: Coins,

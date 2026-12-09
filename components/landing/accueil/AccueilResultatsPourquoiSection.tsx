@@ -17,7 +17,7 @@ import { PHOTOS } from '@/lib/photos';
 const ARGUMENTS = [
   'Expertise du BTP et de l’IA.',
   'Cas pratiques sur documents métier.',
-  'Formations en présentiel en Île-de-France.',
+  'Formations en présentiel : inter en Île-de-France ou intra dans vos locaux.',
   'Accompagnement adapté aux entreprises.',
 ] as const;
 

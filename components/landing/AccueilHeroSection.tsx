@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_TYPE_LEAD } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { ACCUEIL_HERO_LEAD, ACCUEIL_HERO_MODALITES_LIGNES } from '@/lib/accueil-config';
 import { PHOTOS } from '@/lib/photos';
 import { ACCUEIL_MAQUETTE_ICON_STROKE } from '@/components/landing/accueil/accueil-maquette-icons';
 
@@ -28,10 +29,12 @@ export function AccueilHeroSection() {
             <h1 className="mt-3 font-display text-[clamp(1.625rem,1.15rem+1.55vw,2.375rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance">
               Formations IA et parcours métiers pour les professionnels du BTP
             </h1>
-            <p className={`${OFC_TYPE_LEAD} mt-3 max-w-xl`}>
-              Développez les compétences de vos équipes et intégrez l&apos;IA dans vos devis, appels
-              d&apos;offres, chantiers et activités administratives.
-            </p>
+            <p className={`${OFC_TYPE_LEAD} mt-3 max-w-xl`}>{ACCUEIL_HERO_LEAD}</p>
+            <div className="mt-4 max-w-xl space-y-1.5 text-sm leading-snug text-ofc-ink-muted">
+              {ACCUEIL_HERO_MODALITES_LIGNES.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
             <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <Link href="#accueil-formations-ia" data-cta="voir-formations" className={BTN_PRIMARY}>
                 Voir les formations IA

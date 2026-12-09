@@ -53,7 +53,7 @@ export function AccueilDeuxOffresSection() {
       <AccueilMaquetteHeading
         id="accueil-deux-offres-title"
         title="Deux façons de faire progresser vos équipes avec l'IA"
-        description="Une formation courte pour démarrer vite, ou un parcours métier complet. En présentiel en Île-de-France."
+        description="Une formation courte pour démarrer vite, ou un parcours métier complet. Tout en présentiel avec l’équipe pédagogique — inter ou intra selon votre zone."
       />
 
       <RevealGroupShell
