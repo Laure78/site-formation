@@ -527,24 +527,24 @@ export const PHOTOS = {
     height: 682,
   },
 
-  /** Veille /appels-offres — hub (bureau + plans + veille marchés). */
+  /** Veille /appels-offres — hub (bureau + plans + veille marchés, UI FR). */
   veilleAoHubHero2026: {
-    src: '/images/appels-offres/veille-ao-hub-hero.webp',
-    alt: "Bureau BTP avec plans et ordinateur : veille des appels d'offres travaux et maîtrise d'œuvre",
+    src: '/images/appels-offres/veille-ao-hub-hero-v2.webp',
+    alt: "Bureau BTP en Île-de-France : plans, casque et veille des appels d'offres sur ordinateur",
     width: 1280,
     height: 720,
   },
-  /** Veille /appels-offres/travaux — chantier. */
+  /** Veille /appels-offres/travaux — chantier béton / grue. */
   veilleAoTravaux2026: {
-    src: '/images/appels-offres/veille-ao-travaux.webp',
-    alt: "Chantier de rénovation en Île-de-France — appels d'offres travaux BTP",
+    src: '/images/appels-offres/veille-ao-travaux-v2.webp',
+    alt: "Chantier de construction en Île-de-France avec grue — appels d'offres travaux BTP",
     width: 1280,
     height: 720,
   },
   /** Veille /appels-offres/architecture-ingenierie — plans / bureau d'études. */
   veilleAoArchiInge2026: {
-    src: '/images/appels-offres/veille-ao-architecture-ingenierie.webp',
-    alt: "Plans techniques et bureau d'études — appels d'offres architecture et ingénierie",
+    src: '/images/appels-offres/veille-ao-architecture-ingenierie-v2.webp',
+    alt: "Bureau d'études : plans, règles et maquette 3D — AO architecture et ingénierie",
     width: 1280,
     height: 720,
   },

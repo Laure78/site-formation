@@ -2116,10 +2116,14 @@ export function getCommercialLinksForArticle(slug: string): { href: string; labe
       );
       break;
     case 'appels-offres':
-      links.push(
-        { href: INTERNAL_LINKS.appelsOffres.path, label: getAnchor('appelsOffres') },
-        { href: INTERNAL_LINKS.iaConducteur.path, label: getAnchor('iaConducteur') },
-      );
+      // Évite un 2ᵉ lien /appels-offres si déjà présent dans le corps (MDX).
+      if (slug !== 'ia-memoire-technique-appel-offres-guide-2026') {
+        links.push({
+          href: INTERNAL_LINKS.appelsOffres.path,
+          label: getAnchor('appelsOffres'),
+        });
+      }
+      links.push({ href: INTERNAL_LINKS.iaConducteur.path, label: getAnchor('iaConducteur') });
       break;
     case 'rh':
       links.push(

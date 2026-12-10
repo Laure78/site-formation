@@ -353,6 +353,62 @@ function geoBtpDeptTrail(pathNorm: string): BreadcrumbHrefCrumb[] | null {
   ];
 }
 
+const APPELS_OFFRES_TITLES: Record<string, string> = {
+  '/appels-offres': 'Appels d’offres BTP',
+  '/appels-offres/travaux': 'Travaux',
+  '/appels-offres/architecture-ingenierie': 'Architecture et ingénierie',
+  '/appels-offres/sources': 'Sources et licences',
+  '/appels-offres/archives': 'Archives',
+  '/appels-offres/barometre-ile-de-france': 'Baromètre Île-de-France',
+};
+
+/** Fil d’Ariane veille AO — Accueil › Ressources › Appels d’offres [› …]. */
+function appelsOffresTrail(pathNorm: string): BreadcrumbHrefCrumb[] | null {
+  if (!pathNorm.startsWith('/appels-offres')) return null;
+
+  const ressources = { label: 'Ressources', href: LINKS.ressources };
+  const hub = { label: 'Appels d’offres BTP', href: LINKS.appelsOffres };
+
+  if (pathNorm === '/appels-offres') {
+    return [{ label: 'Accueil', href: '/' }, ressources, hub];
+  }
+
+  const avisMatch = pathNorm.match(/^\/appels-offres\/avis\/([^/]+)$/);
+  if (avisMatch) {
+    return [
+      { label: 'Accueil', href: '/' },
+      ressources,
+      hub,
+      { label: 'Avis', href: pathNorm },
+    ];
+  }
+
+  const travauxDept = pathNorm.match(/^\/appels-offres\/travaux\/([^/]+)$/);
+  if (travauxDept) {
+    return [
+      { label: 'Accueil', href: '/' },
+      ressources,
+      hub,
+      { label: 'Travaux', href: LINKS.appelsOffresTravaux },
+      { label: humanizeSegment(travauxDept[1]), href: pathNorm },
+    ];
+  }
+
+  const archiDept = pathNorm.match(/^\/appels-offres\/architecture-ingenierie\/([^/]+)$/);
+  if (archiDept) {
+    return [
+      { label: 'Accueil', href: '/' },
+      ressources,
+      hub,
+      { label: 'Architecture et ingénierie', href: LINKS.appelsOffresArchiInge },
+      { label: humanizeSegment(archiDept[1]), href: pathNorm },
+    ];
+  }
+
+  const title = APPELS_OFFRES_TITLES[pathNorm] ?? humanizeSegment(pathNorm.replace(/^\/appels-offres\//, ''));
+  return [{ label: 'Accueil', href: '/' }, ressources, hub, { label: title, href: pathNorm }];
+}
+
 function ressourcesTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
   const hub = { label: 'Ressources', href: '/ressources' };
   if (pathNorm === '/ressources') {
@@ -426,6 +482,9 @@ export function buildBreadcrumbTrail(pathname: string): BreadcrumbHrefCrumb[] {
   if (pathNorm.startsWith('/ressources')) {
     return ressourcesTrail(pathNorm);
   }
+
+  const appelsOffres = appelsOffresTrail(pathNorm);
+  if (appelsOffres) return appelsOffres;
 
   const geoRegional = geoBtpRegionalTrail(pathNorm);
   if (geoRegional) return geoRegional;

@@ -14,10 +14,7 @@ import {
   utilityOrganismeNavActive,
 } from '@/lib/header-nav-organisme-links';
 import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
-import {
-  buildRessourcesMobileNavGroups,
-  buildRessourcesNavMegaColumns,
-} from '@/lib/header-nav-ressources';
+import { RESSOURCES_NAV_CHILDREN } from '@/lib/header-nav-ressources';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { LINKS } from '@/lib/internal-links';
 
@@ -27,6 +24,10 @@ export type HeaderNavLink = {
   title?: string;
   description?: string;
   badge?: string;
+  /** Entrée mise en avant (fond bleu clair + description). */
+  featured?: boolean;
+  /** Icône Lucide affichée à gauche (ex. recherche pour la veille AO). */
+  icon?: 'search';
   children?: readonly HeaderNavLink[];
 };
 
@@ -108,6 +109,8 @@ function ressourcesNavActive(pathname: string): boolean {
     pathname.startsWith(`${LINKS.ressources}/`) ||
     pathname === LINKS.ressourcesTutos ||
     pathname.startsWith(`${LINKS.ressourcesTutos}/`) ||
+    pathname === LINKS.appelsOffres ||
+    pathname.startsWith(`${LINKS.appelsOffres}/`) ||
     pathname === LINKS.blog ||
     pathname.startsWith(`${LINKS.blog}/`) ||
     pathname === LINKS.claudeAiBtp ||
@@ -174,10 +177,8 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       label: 'Ressources',
       href: LINKS.ressources,
       isActive: ressourcesNavActive,
-      megaColumns: buildRessourcesNavMegaColumns(),
-      children: buildRessourcesMobileNavGroups(),
+      children: RESSOURCES_NAV_CHILDREN,
       hideDropdownHeading: true,
-      dropdownPanelFormationsDual: true,
       dropdownAlign: 'end',
     },
     {

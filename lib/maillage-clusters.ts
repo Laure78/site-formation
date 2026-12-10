@@ -1273,12 +1273,17 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
     [LINKS.iaAnalyseDce]: {
       title: 'Se former sur l’analyse de DCE avec l’IA',
       subtitle:
-        'Formation Qualiopi, parcours chargé d’affaires, tutoriel PDF et financement OPCO selon éligibilité.',
+        'Formation Qualiopi, veille marchés publics, tutoriel PDF et financement OPCO selon éligibilité.',
       links: dedupeLinks([
         {
           href: LINKS.formationAO,
           label: 'Formation IA appels d’offres BTP',
           description: 'DCE, checklist et mémoire technique — session catalogue NIV-02.',
+        },
+        {
+          href: LINKS.appelsOffres,
+          label: 'Veille appels d’offres BTP',
+          description: 'Marchés publics travaux et maîtrise d’œuvre — gratuit, mis à jour 2×/jour.',
         },
         {
           href: LINKS.formationIaAssistanceMaitriseOuvrage,
@@ -1319,12 +1324,17 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
     },
     [LINKS.iaMemoireTechnique]: {
       title: 'Formations et ressources — mémoire technique BTP',
-      subtitle: 'Catalogue appels d’offres, méthode DCE et parcours commercial.',
+      subtitle: 'Catalogue appels d’offres, veille marchés publics et méthode DCE.',
       links: dedupeLinks([
         {
           href: LINKS.formationAO,
           label: 'Formation IA appels d’offres BTP',
           description: 'Atelier mémoire technique et DCE en présentiel Île-de-France.',
+        },
+        {
+          href: LINKS.appelsOffres,
+          label: 'Veille appels d’offres BTP',
+          description: 'Repérer les consultations en cours avant de rédiger le mémoire.',
         },
         {
           href: LINKS.iaAnalyseDce,

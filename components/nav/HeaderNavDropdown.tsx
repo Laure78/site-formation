@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { HeaderNavDesktopHover } from '@/hooks/useHeaderNavDesktopHover';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import {
   headerNavItemHasPanel,
   headerNavItemIsActive,
@@ -187,6 +187,17 @@ function HeaderNavFormationsFooter({
   );
 }
 
+function HeaderNavLinkIcon({ icon }: { icon?: HeaderNavLink['icon'] }) {
+  if (icon === 'search') {
+    return (
+      <span className="header-nav-dropdown-link__icon" aria-hidden>
+        <Search size={16} strokeWidth={2.25} />
+      </span>
+    );
+  }
+  return null;
+}
+
 function HeaderNavDropdownLinks({
   links,
   pathname,
@@ -203,6 +214,7 @@ function HeaderNavDropdownLinks({
       {links.map((child) => {
         const childActive = headerNavLinkTreeIsActive(child, pathname);
         const hasNested = Boolean(child.children?.length);
+        const featured = Boolean(child.featured);
         return (
           <li key={`${child.href}-${child.label}`}>
             <Link
@@ -212,9 +224,10 @@ function HeaderNavDropdownLinks({
               className={`header-nav-dropdown-link ${
                 nested ? 'header-nav-dropdown-link--nested' : ''
               } ${hasNested ? 'header-nav-dropdown-link--group' : ''} ${
-                childActive ? 'header-nav-dropdown-link--active' : ''
-              }`}
+                featured ? 'header-nav-dropdown-link--featured' : ''
+              } ${childActive ? 'header-nav-dropdown-link--active' : ''}`}
             >
+              <HeaderNavLinkIcon icon={child.icon} />
               <span className="min-w-0 flex-1">
                 <span className="header-nav-dropdown-link__label">{child.label}</span>
                 {child.description ? (
@@ -260,6 +273,7 @@ function HeaderMobileNavLinks({
       {links.map((child) => {
         const childActive = headerNavLinkTreeIsActive(child, pathname);
         const hasNested = Boolean(child.children?.length);
+        const featured = Boolean(child.featured);
         return (
           <li key={`${child.href}-${child.label}`}>
             <Link
@@ -274,12 +288,13 @@ function HeaderMobileNavLinks({
                   : hasNested
                     ? 'font-medium text-slate-800'
                     : ''
-              } ${
+              } ${featured ? 'header-mobile-submenu-link--featured' : ''} ${
                 childActive
                   ? 'header-mobile-submenu-link--active'
                   : 'header-mobile-submenu-link--idle'
               }`}
             >
+              <HeaderNavLinkIcon icon={child.icon} />
               <span className="min-w-0 flex-1">
                 <span className="header-mobile-submenu-link__label">{child.label}</span>
                 {child.description ? (

@@ -54,7 +54,8 @@ export default async function AvisPage({ params }: Props) {
     dateModified: avis.maj_le || avis.date_publication,
     breadcrumbs: [
       { name: 'Accueil', path: '/' },
-      { name: "Appels d'offres", path: aoPathHub() },
+      { name: 'Ressources', path: '/ressources' },
+      { name: "Appels d'offres BTP", path: aoPathHub() },
       {
         name: avis.famille === 'travaux' ? 'Travaux' : 'Archi/ingénierie',
         path: aoPathFamille(avis.famille || 'travaux'),

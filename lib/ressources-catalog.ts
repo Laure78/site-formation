@@ -251,6 +251,7 @@ const GUIDE_STATUS: Partial<Record<string, RessourceStatus>> = {
 };
 
 const FEATURED_IDS = new Set([
+  'appels-offres-btp',
   'charte-ia-btp',
   'guide-repondre-ao-btp-ofc-2026',
   'guide-conducteur-de-travaux',
@@ -384,6 +385,31 @@ function tutoFromEntry(tuto: TutoData, index: number): RessourceCatalogEntry {
 
 function buildSpecialEntries(): RessourceCatalogEntry[] {
   return [
+    {
+      id: 'appels-offres-btp',
+      title: 'Appels d’offres BTP — veille marchés publics',
+      shortDescription:
+        'Veille gratuite des marchés publics de travaux (CPV 45) et de maîtrise d’œuvre (CPV 71), mise à jour deux fois par jour.',
+      resourceType: 'outil',
+      format: 'Page web',
+      topic: 'Marchés publics',
+      needs: ['appels-offres'],
+      audiences: ['charge-affaires', 'dirigeant', 'maitrise-oeuvre'],
+      useCases: [
+        'Repérer les consultations en cours',
+        'Filtrer travaux ou architecture-ingénierie',
+        'Suivre les marchés IDF',
+      ],
+      isFree: true,
+      requiresRegistration: false,
+      viewUrl: LINKS.appelsOffres,
+      featured: true,
+      external: false,
+      sortOrder: 5,
+      primaryAction: 'Ouvrir la veille',
+      status: 'actif',
+      safetyLevel: 'general',
+    },
     {
       id: 'lexique-btp',
       title: 'Lexique BTP — vocabulaire chantier et marchés publics',
@@ -568,9 +594,9 @@ export const RESSOURCES_HUB_INTRO =
 
 /** Ressources du hero hub — ordre fixe, identifiants stables (catalogue unifié). */
 export const RESSOURCES_HUB_SPOTLIGHT_IDS = [
+  'appels-offres-btp',
   'guide-repondre-ao-btp-ofc-2026',
   'guide-conducteur-de-travaux',
-  'skills-claude-btp',
 ] as const;
 
 /** Phrase bénéfice hero — `promise` guide si disponible, sinon description hub. */

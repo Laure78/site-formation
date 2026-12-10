@@ -156,8 +156,13 @@ export function getNavFooterColFormations(): readonly NavItem[] {
   return filterLinksWhenParcoursMetiersHidden(NAV_FOOTER_COL_FORMATIONS_ALL);
 }
 
-/** Footer maquette 2026 — colonne Ressources. */
+/** Footer maquette 2026 — colonne Ressources (alignée menu header). */
 export const NAV_FOOTER_COL_RESSOURCES: readonly NavItem[] = [
+  {
+    href: LINKS.appelsOffres,
+    label: 'Appels d’offres BTP',
+    title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
+  },
   {
     href: `${LINKS.ressources}#guides-pdf`,
     label: 'Guides pratiques',
@@ -172,11 +177,6 @@ export const NAV_FOOTER_COL_RESSOURCES: readonly NavItem[] = [
     href: LINKS.bibliothequePromptsBtpParMetier,
     label: 'Modèles et prompts',
     title: 'Bibliothèque prompts IA BTP',
-  },
-  {
-    href: LINKS.appelsOffres,
-    label: "Appels d'offres BTP",
-    title: "Veille appels d'offres travaux et maîtrise d'œuvre",
   },
   {
     href: LINKS.diagnostic,

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, CirclePlay, FileText, type LucideIcon } from 'lucide-react';
+import { BookOpen, CirclePlay, FileText, Search, type LucideIcon } from 'lucide-react';
 import { ACCUEIL_RESSOURCES_MAQUETTE } from '@/lib/accueil-config';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -13,6 +13,7 @@ import { RevealGroupShell } from '@/components/motion/RevealShell';
 import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maquette-icons';
 
 const ICONS: Record<(typeof ACCUEIL_RESSOURCES_MAQUETTE)[number]['icon'], LucideIcon> = {
+  search: Search,
   book: BookOpen,
   play: CirclePlay,
   file: FileText,
@@ -35,7 +36,7 @@ export function AccueilRessourcesGratuitesSection() {
       <RevealGroupShell
         as="ul"
         itemAs="li"
-        className="accueil-maquette__grid grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-2 lg:gap-3.5"
+        className="accueil-maquette__grid grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-2 lg:gap-3.5 xl:grid-cols-4"
         staggerMs={ACCUEIL_MOTION_REVEAL.staggerMs}
         distance={ACCUEIL_MOTION_REVEAL.distance}
       >

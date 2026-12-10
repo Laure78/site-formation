@@ -46,7 +46,8 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
     items: avis,
     breadcrumbs: [
       { name: 'Accueil', path: '/' },
-      { name: "Appels d'offres", path: aoPathHub() },
+      { name: 'Ressources', path: '/ressources' },
+      { name: "Appels d'offres BTP", path: aoPathHub() },
       { name: label, path },
     ],
   });

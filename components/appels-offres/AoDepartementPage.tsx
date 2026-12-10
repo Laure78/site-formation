@@ -62,7 +62,8 @@ export async function AoDepartementPage({
     items: avis,
     breadcrumbs: [
       { name: 'Accueil', path: '/' },
-      { name: "Appels d'offres", path: aoPathHub() },
+      { name: 'Ressources', path: '/ressources' },
+      { name: "Appels d'offres BTP", path: aoPathHub() },
       { name: familleLabel, path: aoPathFamille(famille) },
       { name: label, path },
     ],

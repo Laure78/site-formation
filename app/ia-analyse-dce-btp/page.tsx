@@ -357,6 +357,7 @@ export default function IaAnalyseDceBtpPage() {
             LINKS.formationIaAppelsOffresBtp,
             LINKS.formationIaMaitriseOeuvre,
             LINKS.formationIaAssistanceMaitriseOuvrage,
+            LINKS.appelsOffres,
           ]}
         />
 

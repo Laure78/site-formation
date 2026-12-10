@@ -135,10 +135,10 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
   catalogueHref: LINKS.formationAO,
   catalogueLabel: 'Voir le programme',
   relatedLinks: [
-    { href: LINKS.formationChatgptBtp, label: 'Formation ChatGPT pour le BTP' },
-    { href: LINKS.formationMaitriserClaudeAiBtp, label: 'Formation Claude pour le bâtiment' },
+    { href: LINKS.appelsOffres, label: 'Veille appels d’offres BTP (gratuit)' },
     { href: LINKS.iaAnalyseDce, label: 'Analyser un DCE avec l\'IA' },
     { href: LINKS.iaMemoireTechnique, label: 'Mémoire technique BTP avec l\'IA' },
+    { href: LINKS.guideRepondreAoBtpOfc2026, label: 'Guide répondre aux AO BTP 2026' },
     { href: LINKS.formationIaBtpPillar, label: 'Formation IA pour le BTP — pilier' },
   ],
 };

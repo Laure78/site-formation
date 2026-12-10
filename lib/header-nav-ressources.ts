@@ -1,63 +1,42 @@
 /**
- * Sous-menu « Ressources » — guides et outils.
+ * Sous-menu « Ressources » — veille AO en tête, puis guides et outils.
  */
-import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
+import type { HeaderNavLink } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
 
-const RESSOURCES_GUIDES_LINKS: readonly HeaderNavLink[] = [
+/** Entrées du menu déroulant Ressources (ordre d’affichage desktop + mobile). */
+export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
   {
-    href: LINKS.ressources,
-    label: 'Toutes les ressources',
-    title: 'Hub ressources IA BTP',
+    href: LINKS.appelsOffres,
+    label: 'Appels d’offres BTP',
+    title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
+    description: 'Veille gratuite des marchés publics BTP et maîtrise d’œuvre.',
+    featured: true,
+    icon: 'search',
   },
   {
     href: `${LINKS.ressources}#guides-pdf`,
-    label: 'Guides pratiques IA BTP',
+    label: 'Guides pratiques',
     title: 'Guides PDF gratuits — conducteur de travaux, MOE, dirigeant…',
   },
-  {
-    href: LINKS.bibliothequePromptsBtpParMetier,
-    label: 'Modèles et prompts BTP',
-    title: 'Bibliothèque de prompts IA BTP par métier',
-  },
-] as const;
-
-const RESSOURCES_OUTILS_LINKS: readonly HeaderNavLink[] = [
   {
     href: `${LINKS.ressources}#bibliotheque-ressources`,
     label: 'Tutoriels et Skills IA',
     title: 'Tutoriels, skills Claude et ChatGPT pour le BTP',
   },
   {
+    href: LINKS.bibliothequePromptsBtpParMetier,
+    label: 'Modèles et prompts',
+    title: 'Bibliothèque de prompts IA BTP par métier',
+  },
+  {
     href: LINKS.diagnostic,
     label: 'Diagnostic IA BTP',
     title: 'Auto-diagnostic — maturité IA de votre entreprise',
   },
-  {
-    href: LINKS.blog,
-    label: 'Articles et actualités',
-    title: 'Blog IA et bâtiment — conseils et méthodes',
-  },
 ] as const;
 
-export function buildRessourcesNavMegaColumns(): readonly HeaderMegaColumn[] {
-  return [
-    { title: 'Guides et documentation', links: RESSOURCES_GUIDES_LINKS },
-    { title: 'Outils et mise en pratique', links: RESSOURCES_OUTILS_LINKS },
-  ];
-}
-
+/** Alias stable pour le menu mobile (même liste plate). */
 export function buildRessourcesMobileNavGroups(): readonly HeaderNavLink[] {
-  return [
-    {
-      href: LINKS.ressources,
-      label: 'Guides et documentation',
-      children: RESSOURCES_GUIDES_LINKS,
-    },
-    {
-      href: LINKS.ressources,
-      label: 'Outils et mise en pratique',
-      children: RESSOURCES_OUTILS_LINKS,
-    },
-  ];
+  return RESSOURCES_NAV_CHILDREN;
 }

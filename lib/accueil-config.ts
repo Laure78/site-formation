@@ -488,6 +488,12 @@ export const ACCUEIL_CAS_USAGE_RESULTATS = [
 
 export const ACCUEIL_RESSOURCES = [
   {
+    titre: 'Appels d’offres BTP',
+    phrase: 'Veille gratuite des marchés publics BTP et maîtrise d’œuvre.',
+    category: 'Veille',
+    href: LINKS.appelsOffres,
+  },
+  {
     titre: 'Diagnostic IA BTP',
     phrase: '2 min — maturité, priorités et parcours recommandé.',
     category: 'Outil',
@@ -516,30 +522,30 @@ export const ACCUEIL_RESSOURCES = [
 /** Ressources accueil — cartes maquette (URLs = {@link ACCUEIL_RESSOURCES}). */
 export const ACCUEIL_RESSOURCES_MAQUETTE = [
   {
+    icon: 'search',
+    label: 'Veille gratuite',
+    titre: 'Appels d’offres BTP',
+    phrase: ACCUEIL_RESSOURCES[0].phrase,
+    href: ACCUEIL_RESSOURCES[0].href,
+  },
+  {
     icon: 'play',
     label: 'Outil gratuit',
     titre: 'Diagnostic IA BTP',
-    phrase: ACCUEIL_RESSOURCES[0].phrase,
-    href: ACCUEIL_RESSOURCES[0].href,
+    phrase: ACCUEIL_RESSOURCES[1].phrase,
+    href: ACCUEIL_RESSOURCES[1].href,
   },
   {
     icon: 'book',
     label: 'Guide pratique',
     titre: 'L’IA dans les métiers du BTP',
-    phrase: ACCUEIL_RESSOURCES[1].phrase,
-    href: ACCUEIL_RESSOURCES[1].href,
+    phrase: ACCUEIL_RESSOURCES[2].phrase,
+    href: ACCUEIL_RESSOURCES[2].href,
   },
   {
     icon: 'file',
     label: 'Tutoriel',
     titre: 'Analyse DCE et appels d’offres',
-    phrase: ACCUEIL_RESSOURCES[2].phrase,
-    href: ACCUEIL_RESSOURCES[2].href,
-  },
-  {
-    icon: 'book',
-    label: 'Tutoriel',
-    titre: 'Compte rendu de chantier',
     phrase: ACCUEIL_RESSOURCES[3].phrase,
     href: ACCUEIL_RESSOURCES[3].href,
   },
