@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { TrainingNiv02MaquetteTemplate } from '@/components/formations/training/TrainingNiv02MaquetteTemplate';
 import { createPageMetadata, getFAQSchema } from '@/lib/seo';
@@ -8,6 +9,8 @@ import { LINKS } from '@/lib/internal-links';
 import { buildCatalogueCourseIaAppelsOffreNiv02JsonLd } from '@/lib/schema-catalogue-course-jsonld';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
 import { getCatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
+import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { OFC_SEC } from '@/lib/ofc-section-classes';
 
 const CATALOGUE_SEO = getFormationCatalogueSeo('NIV-02');
 const CATALOGUE_VISUEL = getFormationCatalogueVisuel('NIV-02');
@@ -54,6 +57,19 @@ export default async function FormationIAAppelsOffreBTPPage() {
         faqSectionId="faq-niv-02"
         h1Id="formation-niv-02-h1"
       />
+
+      <section className={OFC_SEC.muted}>
+        <div className="mx-auto max-w-3xl px-4 py-8">
+          <p className="text-sm leading-relaxed text-slate-700">
+            Pour repérer les consultations en cours (travaux CPV 45, architecture / ingénierie
+            CPV 71) :{' '}
+            <Link href={LINKS.appelsOffres} className={OFC_LINK}>
+              veille appels d&apos;offres BTP
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
     </>
   );
 }

@@ -75,6 +75,9 @@
     "db:migrate:extranet": "node scripts/apply-extranet-migrations.mjs",
     "db:migrate:recruitment": "node --env-file=.env.local scripts/apply-recruitment-migration.mjs",
     "db:migrate:recruitment-profile": "node --env-file=.env.local scripts/apply-recruitment-migration.mjs 077_recruitment_candidat_profile_fields.sql",
+    "db:migrate:veille-ao": "node --env-file=.env.local scripts/apply-veille-ao-migration.mjs",
+    "import:ao:7j": "npx tsx --env-file=.env.local scripts/import-ao/run-7jours.ts",
+    "import:ao": "npx tsx --env-file=.env.local scripts/import-ao/run-incremental.ts",
     "db:verify:extranet": "node scripts/verify-extranet-supabase.mjs",
     "setup:career-supabase": "node scripts/setup-career-supabase.mjs",
     "test:lms-automation": "npm run test:satisfaction-j1 && npm run test:invitation-secure && npm run check:training-satisfaction",
@@ -98,7 +101,6 @@
     "@supabase/supabase-js": "^2.99.0",
     "@tailwindcss/postcss": "^4",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vercel/og": "^0.11.1",
@@ -108,6 +110,7 @@
     "googleapis": "^171.4.0",
     "gray-matter": "^4.0.3",
     "gsap": "^3.15.0",
+    "hyparquet": "^1.35.0",
     "lenis": "^1.3.27",
     "lucide-react": "^0.577.0",
     "mammoth": "^1.12.2",
@@ -131,6 +134,7 @@
     "estree-walker": "2.0.2"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "dotenv": "^17.3.1",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",

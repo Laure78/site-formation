@@ -147,3 +147,34 @@ un effectif ou une prise en charge. En cas de doute sur un chiffre : ne pas l'é
 
 ## Audit CTA
 `npm run audit:cta-labels` — repère liens `/prendre-rdv` et `/contact` hors composants canoniques.
+
+# --- Section Veille appels d'offres (/appels-offres) ---
+
+## Périmètre
+- AO travaux et BTP (CPV 45) + architecture et ingénierie (CPV 71), en cours et archivés, France entière.
+- Effort SEO concentré sur Paris et 77-78-91-92-93-94-95.
+
+## Données
+- Sources autorisées uniquement : API BOAMP (DILA), API TED, DECP (data.gouv.fr).
+- Interdit : scraper une plateforme acheteur (marches-publics.info, achatpublic.com, e-marchespublics.com, marches-publics.gouv.fr…) ou un site concurrent ; recopier un avis ou un DCE en entier ; reprendre le design, les textes ou le nom d'un site existant.
+- Lien sortant vers l'avis officiel : rel="nofollow noopener".
+- Nom d'un titulaire personne physique : jamais affiché.
+- Aucun chiffre en dur : tout vient de la base ou de lib/site-config.ts.
+
+## Indexation
+- index : /appels-offres, /appels-offres/travaux, /appels-offres/architecture-ingenierie, les 16 pages départementales IDF, les avis en cours IDF avec résumé.
+- noindex, follow : autres départements, archives, avis clôturés ou sans résumé, toute URL avec paramètre de filtre.
+- Canonical sans paramètres.
+
+## Conversion
+- CTA unique « Réservez votre visio découverte gratuite » → /prendre-rdv?src=veille-ao
+- Encart vers /formations/ia-appels-offre-btp et /ia-analyse-dce-btp sur chaque page.
+- Ne jamais présenter la veille comme une formation ; aucune promesse de gain d'AO.
+
+## Baromètre IDF (/appels-offres/barometre-ile-de-france)
+- Chiffres uniquement calculés depuis les DECP, jamais écrits à la main ; médianes, période et taux de couverture toujours affichés.
+- Pas d'indicateur publié sous 30 marchés.
+
+## Mentions
+- « Sources : BOAMP (DILA), TED (Office des publications de l'UE), DECP (data.gouv.fr) » + lien /appels-offres/sources
+- « Informations indicatives : seul l'avis officiel fait foi. »

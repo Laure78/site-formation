@@ -75,6 +75,35 @@ export function getSitemapDepartementPaths(): string[] {
   return uniqPaths([...DEPARTEMENT_PAGE_PATHS]);
 }
 
+/**
+ * Veille AO indexable : hub, 2 familles, 16 pages départementales IDF, baromètre, sources.
+ * Les fiches avis indexables sont ajoutées dynamiquement dans `app/sitemap.ts`.
+ */
+export function getSitemapAppelsOffresHubPaths(): string[] {
+  const idfSlugs = [
+    'paris',
+    'seine-et-marne',
+    'yvelines',
+    'essonne',
+    'hauts-de-seine',
+    'seine-saint-denis',
+    'val-de-marne',
+    'val-d-oise',
+  ] as const;
+  return uniqPaths([
+    LINKS.appelsOffres,
+    LINKS.appelsOffresTravaux,
+    LINKS.appelsOffresArchiInge,
+    LINKS.appelsOffresSources,
+    // Baromètre : ajouté au sitemap après validation des chiffres DECP (aujourd’hui noindex)
+    ...idfSlugs.flatMap((slug) => [
+      `${LINKS.appelsOffresTravaux}/${slug}`,
+      `${LINKS.appelsOffresArchiInge}/${slug}`,
+    ]),
+  ]);
+}
+
+
 /** Métropoles hors IDF — intra sur demande. */
 export function getSitemapMetroFormationPaths(): string[] {
   return uniqPaths([...METRO_FORMATION_PAGE_PATHS]);

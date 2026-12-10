@@ -154,6 +154,10 @@ export default function FormationIaBtpIleDeFrancePage() {
               <Link href={LINKS.formationIaConstruction} className={OFC_LINK}>
                 Formations IA pour la construction
               </Link>
+              {' · '}
+              <Link href={LINKS.appelsOffres} className={OFC_LINK}>
+                Veille appels d&apos;offres IDF
+              </Link>
             </p>
           </div>
         </section>

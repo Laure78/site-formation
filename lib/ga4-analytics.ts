@@ -109,6 +109,10 @@ export function trackClicVisio(src: string, pagePath?: string): void {
   const base = { src, metier, page_path, ...aiSourceEventParams() };
   sendGa4Event('clic_visio', base);
   sendGa4Event('rdv_click', base);
+  // Alias demandé pour la veille AO / baromètre (même système gtag, pas un second tracker)
+  if (src === 'veille-ao' || src === 'barometre-ao') {
+    sendGa4Event('clic_cta_rdv', base);
+  }
 }
 
 /** Conversion — clic CTA prise de RDV (vers `/prendre-rdv`). */

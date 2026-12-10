@@ -371,7 +371,11 @@ export default function IaAnalyseDceBtpPage() {
                 formation IA appels d&apos;offres BTP
               </Link>{' '}
               permet de travailler cette méthode sur des dossiers réels, en présentiel en
-              Île-de-France. En amont, le{' '}
+              Île-de-France. Pour repérer les consultations en cours :{' '}
+              <Link href={LINKS.appelsOffres} className={OFC_LINK}>
+                veille appels d&apos;offres travaux et maîtrise d&apos;œuvre
+              </Link>
+              . En amont, le{' '}
               <Link href={LINKS.guideRepondreAoBtpOfc2026} className={OFC_LINK}>
                 guide AO BTP 2026 (PDF v4, 24 pages, 6 prompts, Claude et ChatGPT)
               </Link>{' '}

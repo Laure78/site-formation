@@ -1,0 +1,54 @@
+# Import veille appels d'offres — BOAMP + TED (2×/jour) et DECP (1×/jour)
+name: Veille AO — import
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    # 6h et 18h UTC ≈ 7h/8h et 19h/20h Paris selon l'heure d'été
+    - cron: '0 6,18 * * *'
+  workflow_dispatch:
+    inputs:
+      with_decp:
+        description: 'Inclure DECP (attributions, ~280 Mo)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - yes
+          - no
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Import BOAMP + TED (+ DECP le matin)
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          HOUR=$(date -u +%H)
+          INPUT="${{ github.event.inputs.with_decp }}"
+          WITH_DECP=""
+          if [ "$INPUT" = "yes" ]; then
+            WITH_DECP="--with-decp"
+          elif [ "$INPUT" = "no" ]; then
+            WITH_DECP=""
+          elif [ "$HOUR" = "06" ]; then
+            # auto : DECP une fois par jour (cron du matin UTC)
+            WITH_DECP="--with-decp"
+          fi
+          # Fenêtre glissante 3 jours (rafraîchissement), upsert Supabase
+          npx tsx scripts/import-ao/run-incremental.ts --upsert --days 3 $WITH_DECP

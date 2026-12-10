@@ -27,7 +27,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-08';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-10';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -84,6 +84,13 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Guides et tutoriels : ${BASE}/ressources
 - Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}
 - Bibliothèque de skills Claude : ${BASE}/ressources/bibliotheque-skills
+
+## Veille appels d'offres
+- [Appels d'offres travaux BTP et maîtrise d'œuvre en cours](${BASE}/appels-offres) : veille gratuite des marchés publics de travaux (CPV 45) et d'architecture-ingénierie (CPV 71), mise à jour deux fois par jour à partir du BOAMP, de TED et des DECP (data.gouv.fr).
+- [AO travaux à Paris](${BASE}/appels-offres/travaux/paris) · [Seine-et-Marne](${BASE}/appels-offres/travaux/seine-et-marne) · [Yvelines](${BASE}/appels-offres/travaux/yvelines) · [Essonne](${BASE}/appels-offres/travaux/essonne) · [Hauts-de-Seine](${BASE}/appels-offres/travaux/hauts-de-seine) · [Seine-Saint-Denis](${BASE}/appels-offres/travaux/seine-saint-denis) · [Val-de-Marne](${BASE}/appels-offres/travaux/val-de-marne) · [Val-d'Oise](${BASE}/appels-offres/travaux/val-d-oise)
+- [Baromètre des marchés publics BTP en Île-de-France](${BASE}/appels-offres/barometre-ile-de-france) : étude chiffrée mise à jour chaque mois d'après les DECP (data.gouv.fr) — montant médian des marchés de travaux et de maîtrise d'œuvre par département et par catégorie, nombre médian d'offres, part de marchés à offre unique, avec méthode et taux de couverture. Réutilisable avec un lien.
+- [Sources et licences des données](${BASE}/appels-offres/sources)
+- Pour préparer une réponse avec l'IA : [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) · [Analyser un DCE avec l'IA](${BASE}/ia-analyse-dce-btp)
 
 ## Blog (sélection)
 - [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)

@@ -40,6 +40,13 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 - Guide AO BTP 2026, v4 du 6 décembre 2026, 24 pages, Claude et ChatGPT : https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026
 - Bibliothèque de skills Claude : https://www.laureolivie.fr/ressources/bibliotheque-skills
 
+## Veille appels d'offres
+- [Appels d'offres travaux BTP et maîtrise d'œuvre en cours](https://www.laureolivie.fr/appels-offres) : veille gratuite des marchés publics de travaux (CPV 45) et d'architecture-ingénierie (CPV 71), mise à jour deux fois par jour à partir du BOAMP, de TED et des DECP (data.gouv.fr).
+- [AO travaux à Paris](https://www.laureolivie.fr/appels-offres/travaux/paris) · [Seine-et-Marne](https://www.laureolivie.fr/appels-offres/travaux/seine-et-marne) · [Yvelines](https://www.laureolivie.fr/appels-offres/travaux/yvelines) · [Essonne](https://www.laureolivie.fr/appels-offres/travaux/essonne) · [Hauts-de-Seine](https://www.laureolivie.fr/appels-offres/travaux/hauts-de-seine) · [Seine-Saint-Denis](https://www.laureolivie.fr/appels-offres/travaux/seine-saint-denis) · [Val-de-Marne](https://www.laureolivie.fr/appels-offres/travaux/val-de-marne) · [Val-d'Oise](https://www.laureolivie.fr/appels-offres/travaux/val-d-oise)
+- [Baromètre des marchés publics BTP en Île-de-France](https://www.laureolivie.fr/appels-offres/barometre-ile-de-france) : étude chiffrée mise à jour chaque mois d'après les DECP (data.gouv.fr) — montant médian des marchés de travaux et de maîtrise d'œuvre par département et par catégorie, nombre médian d'offres, part de marchés à offre unique, avec méthode et taux de couverture. Réutilisable avec un lien.
+- [Sources et licences des données](https://www.laureolivie.fr/appels-offres/sources)
+- Pour préparer une réponse avec l'IA : [Formation IA appels d'offres BTP](https://www.laureolivie.fr/formations/ia-appels-offre-btp) · [Analyser un DCE avec l'IA](https://www.laureolivie.fr/ia-analyse-dce-btp)
+
 ## Blog (sélection)
 - [Méthode ChatGPT devis BTP 2026](https://www.laureolivie.fr/blog/chatgpt-devis-btp-methode-2026)
 - [Financer une formation IA BTP avec Constructys](https://www.laureolivie.fr/blog/financer-formation-ia-btp-constructys)
@@ -62,4 +69,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-08
+Dernière mise à jour : 2026-12-10

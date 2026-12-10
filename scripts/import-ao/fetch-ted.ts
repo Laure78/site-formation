@@ -1,0 +1,196 @@
+/**
+ * Import TED (Office des publications UE) — mode ITERATION obligatoire.
+ * Filtre : buyer-country = FRA + CPV 45* / 71* (hiérarchie classification-cpv).
+ */
+import { AO_TED_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
+import { pickPrincipalCpv } from '../../lib/ao/cpv';
+import {
+  computeStatut,
+  departementFromNuts,
+  withDerivedFields,
+} from '../../lib/ao/normalize';
+import type { AoAvisNormalized, AoImportStats } from '../../lib/ao/types';
+
+type TedNotice = {
+  'publication-number'?: string;
+  'notice-title'?: Record<string, string[]> | string;
+  'buyer-name'?: Record<string, string[]> | string;
+  'classification-cpv'?: string[];
+  'publication-date'?: string;
+  'deadline-date-lot'?: string[] | string;
+  'notice-type'?: string;
+  'place-of-performance'?: string[];
+  links?: { html?: Record<string, string> };
+};
+
+const PAGE_LIMIT = 250;
+
+function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function tedPost(
+  body: Record<string, unknown>,
+  retries = 6
+): Promise<Response> {
+  let last: Response | null = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const res = await fetch(AO_TED_API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+    if (res.status !== 429 && res.status !== 503) return res;
+    last = res;
+    const backoff = Math.min(60_000, 2_000 * 2 ** attempt);
+    await sleep(backoff);
+  }
+  return last!;
+}
+
+export async function fetchTedSince(
+  sinceYyyymmdd: string,
+  opts?: { maxIterations?: number; onPage?: (n: number, total: number | null) => void }
+): Promise<{ avis: AoAvisNormalized[]; stats: AoImportStats }> {
+  const avis: AoAvisNormalized[] = [];
+  const stats: AoImportStats = {
+    source: 'ted',
+    fetched: 0,
+    kept: 0,
+    skippedNoCpv: 0,
+    errors: 0,
+    byFamille: {},
+    byDepartement: {},
+  };
+
+  let token: string | undefined;
+  let iteration = 0;
+  const maxIterations = opts?.maxIterations ?? 200;
+
+  while (iteration < maxIterations) {
+    iteration += 1;
+    const body: Record<string, unknown> = {
+      query: `buyer-country = FRA AND publication-date >= ${sinceYyyymmdd} AND (classification-cpv = 45000000 OR classification-cpv = 71000000)`,
+      fields: [
+        'publication-number',
+        'notice-title',
+        'buyer-name',
+        'classification-cpv',
+        'publication-date',
+        'deadline-date-lot',
+        'notice-type',
+        'place-of-performance',
+      ],
+      limit: PAGE_LIMIT,
+      paginationMode: 'ITERATION',
+      scope: 'ACTIVE',
+    };
+    if (token) body.iterationNextToken = token;
+
+    // Pause entre pages pour respecter le rate-limit TED
+    if (iteration > 1) await sleep(1200);
+
+    const res = await tedPost(body);
+    if (!res.ok) {
+      stats.errors += 1;
+      throw new Error(`TED HTTP ${res.status} : ${await res.text().then((t) => t.slice(0, 200))}`);
+    }
+
+    const data = (await res.json()) as {
+      notices?: TedNotice[];
+      totalNoticeCount?: number;
+      iterationNextToken?: string;
+      timedOut?: boolean;
+    };
+    opts?.onPage?.(iteration, data.totalNoticeCount ?? null);
+
+    const notices = data.notices ?? [];
+    for (const notice of notices) {
+      stats.fetched += 1;
+      try {
+        const mapped = mapTedNotice(notice);
+        if (!mapped) {
+          stats.skippedNoCpv += 1;
+          continue;
+        }
+        avis.push(mapped);
+        stats.kept += 1;
+        const f = mapped.famille ?? 'inconnu';
+        stats.byFamille[f] = (stats.byFamille[f] ?? 0) + 1;
+        const d = mapped.departement ?? 'inconnu';
+        stats.byDepartement[d] = (stats.byDepartement[d] ?? 0) + 1;
+      } catch {
+        stats.errors += 1;
+      }
+    }
+
+    token = data.iterationNextToken;
+    if (!token || notices.length === 0) break;
+  }
+
+  return { avis, stats };
+}
+
+function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
+  const idSource = String(notice['publication-number'] || '').trim();
+  if (!idSource) return null;
+
+  const cpv = pickPrincipalCpv(notice['classification-cpv'] ?? []);
+  if (!isCpvTravauxOrArchi(cpv)) return null;
+
+  const titre = pickLocalized(notice['notice-title']) || `Avis TED ${idSource}`;
+  const acheteur = pickLocalized(notice['buyer-name']);
+  const pubRaw = notice['publication-date'] || null;
+  const datePublication = pubRaw ? pubRaw.slice(0, 10) : null;
+  const deadlineRaw = Array.isArray(notice['deadline-date-lot'])
+    ? notice['deadline-date-lot'][0]
+    : notice['deadline-date-lot'];
+  const dateLimite = deadlineRaw || null;
+  const noticeType = (notice['notice-type'] || '').toLowerCase();
+  const forceAttribue = noticeType.startsWith('can-') || noticeType.includes('award');
+  const geo = departementFromNuts(notice['place-of-performance']);
+  const lien =
+    notice.links?.html?.FRA ||
+    notice.links?.html?.ENG ||
+    `https://ted.europa.eu/fr/notice/-/detail/${idSource}`;
+
+  return withDerivedFields({
+    source: 'ted',
+    id_source: idSource,
+    titre,
+    acheteur,
+    cpv_principal: cpv,
+    departement: geo.departement,
+    region: geo.region,
+    date_publication: datePublication,
+    date_limite: dateLimite,
+    statut: computeStatut({
+      source: 'ted',
+      dateLimite,
+      datePublication,
+      forceAttribue,
+    }),
+    titulaire: null,
+    montant_ht: null,
+    duree_mois: null,
+    lien_officiel: lien,
+  });
+}
+
+function pickLocalized(
+  value: Record<string, string[]> | string | undefined
+): string | null {
+  if (!value) return null;
+  if (typeof value === 'string') return value.trim() || null;
+  const fra = value.fra?.[0] || value.FRA?.[0];
+  if (fra) return fra.trim();
+  const eng = value.eng?.[0] || value.ENG?.[0];
+  if (eng) return eng.trim();
+  for (const arr of Object.values(value)) {
+    if (Array.isArray(arr) && arr[0]) return String(arr[0]).trim();
+  }
+  return null;
+}

@@ -174,6 +174,11 @@ export const NAV_FOOTER_COL_RESSOURCES: readonly NavItem[] = [
     title: 'Bibliothèque prompts IA BTP',
   },
   {
+    href: LINKS.appelsOffres,
+    label: "Appels d'offres BTP",
+    title: "Veille appels d'offres travaux et maîtrise d'œuvre",
+  },
+  {
     href: LINKS.diagnostic,
     label: 'Diagnostic IA BTP',
     title: 'Diagnostic maturité IA — PME BTP',

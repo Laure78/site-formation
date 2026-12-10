@@ -270,6 +270,14 @@ export const LINKS = {
   iaDevis: '/ia-devis-batiment',
   /** Méthode transactionnelle — analyser un DCE (CCTP, CCAP, RC) avec l'IA */
   iaAnalyseDce: '/ia-analyse-dce-btp',
+  /** Veille appels d'offres travaux + archi/ingé (BOAMP, TED, DECP) */
+  appelsOffres: '/appels-offres',
+  appelsOffresTravaux: '/appels-offres/travaux',
+  appelsOffresArchiInge: '/appels-offres/architecture-ingenierie',
+  appelsOffresSources: '/appels-offres/sources',
+  appelsOffresArchives: '/appels-offres/archives',
+  appelsOffresBarometreIdf: '/appels-offres/barometre-ile-de-france',
+
   /** Méthode — rédiger un CCTP (maîtrise d’œuvre) avec l’IA */
   iaRedactionCctp: '/ia-redaction-cctp',
   /** Méthode — comparatif des offres et RAO (maîtrise d’œuvre) */

@@ -15,7 +15,10 @@ import {
   getSitemapMetierLandingPaths,
   getSitemapFormateurProfilePaths,
   SITEMAP_CORE_STATIC_PATHS,
+  getSitemapAppelsOffresHubPaths,
 } from '@/lib/sitemap-public-routes';
+import { listAvis } from '@/lib/ao/queries';
+import { avisPublicId, aoPathAvis } from '@/lib/ao/routes';
 import {
   SITEMAP_FORMATION_CATALOG_PATHS,
   SITEMAP_TIER1_STATIC_PATHS,
@@ -297,6 +300,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   }));
 
+  const appelsOffresHubs: MetadataRoute.Sitemap = getSitemapAppelsOffresHubPaths().map(
+    (path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: resolveSitemapLastModified(path),
+    }),
+  );
+
+  let appelsOffresAvis: MetadataRoute.Sitemap = [];
+  try {
+    const indexables = await listAvis({ indexableOnly: true, limit: 2000 });
+    appelsOffresAvis = indexables.map((a) => {
+      const path = aoPathAvis(avisPublicId(a));
+      return {
+        url: `${baseUrl}${path}`,
+        lastModified: resolveSitemapLastModified(path, {
+          supabaseUpdatedAt: a.maj_le || a.date_publication,
+        }),
+      };
+    });
+  } catch {
+    appelsOffresAvis = [];
+  }
+
   const merged = dedupeByUrl([
     ...tier1Static,
     ...coreStatic,
@@ -307,6 +333,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...formateurProfiles,
     ...deptLandings,
     ...metroLandings,
+    ...appelsOffresHubs,
+    ...appelsOffresAvis,
     ...blogEntries,
     ...additional,
     ...compliance,
