@@ -2,14 +2,13 @@ import { notFound } from 'next/navigation';
 import { AoDepartementPage } from '@/components/appels-offres/AoDepartementPage';
 import { formatDateFr, listAvis } from '@/lib/ao/queries';
 import {
-  AO_REVALIDATE_SECONDS,
-  aoPathDepartement,
+    aoPathDepartement,
   idfDepartementStaticParams,
   resolveDepartementParam,
 } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 
-export const revalidate = AO_REVALIDATE_SECONDS;
+export const revalidate = 43200; // 12 h ISR
 export const dynamicParams = true;
 
 export function generateStaticParams() {

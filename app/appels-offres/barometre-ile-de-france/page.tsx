@@ -3,13 +3,13 @@ import { EnBref } from '@/app/components/EnBref';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
-import { AO_REVALIDATE_SECONDS, aoPathBarometre, aoPathHub } from '@/lib/ao';
+import { aoPathBarometre, aoPathHub } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
 import { SITE } from '@/lib/site-config';
 
-export const revalidate = AO_REVALIDATE_SECONDS;
+export const revalidate = 43200; // 12 h ISR
 
 export const metadata = buildMetadata({
   title: 'Baromètre marchés publics BTP IDF',

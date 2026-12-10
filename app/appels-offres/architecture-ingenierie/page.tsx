@@ -1,9 +1,10 @@
 import { AoFamillePage } from '@/components/appels-offres/AoFamillePage';
 import { formatDateFr, listAvis } from '@/lib/ao/queries';
-import { AO_REVALIDATE_SECONDS, aoPathFamille } from '@/lib/ao';
+import { aoPathFamille } from '@/lib/ao';
+import { PHOTOS } from '@/lib/photos';
 import { buildMetadata } from '@/lib/seo';
 
-export const revalidate = AO_REVALIDATE_SECONDS;
+export const revalidate = 43200; // 12 h ISR
 
 export async function generateMetadata() {
   const avis = await listAvis({ famille: 'archi_inge', statut: 'en_cours', limit: 500 });
@@ -15,6 +16,12 @@ export async function generateMetadata() {
     descriptionFinal: true,
     path: aoPathFamille('archi_inge'),
     openGraphType: 'website',
+    image: {
+      url: PHOTOS.veilleAoArchiInge2026.src,
+      width: PHOTOS.veilleAoArchiInge2026.width,
+      height: PHOTOS.veilleAoArchiInge2026.height,
+      alt: PHOTOS.veilleAoArchiInge2026.alt,
+    },
   });
 }
 

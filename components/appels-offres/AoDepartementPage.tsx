@@ -3,6 +3,7 @@ import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
+import { AoHeroImage } from '@/components/appels-offres/AoHeroImage';
 import { AoListe } from '@/components/appels-offres/AoListe';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
@@ -88,6 +89,7 @@ export async function AoDepartementPage({
               : `Appels d'offres maîtrise d'œuvre en ${label}`}
           </h1>
           <EnBref text={enBref} />
+          <AoHeroImage variant={famille} />
 
           <p className="mt-6 text-sm leading-relaxed text-slate-700">
             Au {formatDateFr(maj)}, le département {label} ({code}) compte {stats.enCours}{' '}

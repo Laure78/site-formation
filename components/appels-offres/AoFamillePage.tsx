@@ -3,6 +3,7 @@ import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
+import { AoHeroImage } from '@/components/appels-offres/AoHeroImage';
 import { AoListe } from '@/components/appels-offres/AoListe';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
@@ -65,6 +66,7 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
             {AO_FAMILLE_H1[famille]}
           </h1>
           <EnBref text={enBref} />
+          <AoHeroImage variant={famille} />
           <div className="mt-8">
             <AoListe avis={avis} />
           </div>

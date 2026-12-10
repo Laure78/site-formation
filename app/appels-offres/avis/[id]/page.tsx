@@ -8,8 +8,7 @@ import { CtaVisio } from '@/components/CtaVisio';
 import { formatDateFr, getAvisByPublicId } from '@/lib/ao/queries';
 import {
   AO_CTA_SRC,
-  AO_REVALIDATE_SECONDS,
-  avisPublicId,
+    avisPublicId,
   aoPathAvis,
   aoPathFamille,
   aoPathHub,
@@ -19,7 +18,7 @@ import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
 
-export const revalidate = AO_REVALIDATE_SECONDS;
+export const revalidate = 43200; // 12 h ISR
 
 type Props = { params: Promise<{ id: string }> };
 

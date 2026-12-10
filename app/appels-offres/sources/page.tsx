@@ -5,13 +5,13 @@ import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
 import { getLastMajLe, formatDateFr } from '@/lib/ao/queries';
-import { AO_CTA_SRC, AO_REVALIDATE_SECONDS, aoPathHub, aoPathSources } from '@/lib/ao';
+import { AO_CTA_SRC, aoPathHub, aoPathSources } from '@/lib/ao';
 import { buildAoSourcesDatasetJsonLd } from '@/lib/ao/schema';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
 
-export const revalidate = AO_REVALIDATE_SECONDS;
+export const revalidate = 43200; // 12 h ISR
 
 export const metadata = buildMetadata({
   title: "Sources veille appels d'offres",

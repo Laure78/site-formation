@@ -3,10 +3,13 @@ import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
+import { AoFamilleCards } from '@/components/appels-offres/AoFamilleCards';
+import { AoHeroImage } from '@/components/appels-offres/AoHeroImage';
 import { AoListe } from '@/components/appels-offres/AoListe';
 import { AoSearchForm } from '@/components/appels-offres/AoSearchForm';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
+import { PHOTOS } from '@/lib/photos';
 import { faqVeilleAo } from '@/lib/ao/faq';
 import {
   formatDateFr,
@@ -18,8 +21,7 @@ import {
   AO_IDF_DEPARTEMENTS,
   AO_IDF_LABELS,
   AO_IDF_SLUGS,
-  AO_REVALIDATE_SECONDS,
-  aoPathBarometre,
+    aoPathBarometre,
   aoPathDepartement,
   aoPathFamille,
   aoPathHub,
@@ -32,7 +34,7 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
 import { SITE } from '@/lib/site-config';
 
-export const revalidate = AO_REVALIDATE_SECONDS;
+export const revalidate = 43200; // 12 h ISR
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -54,6 +56,12 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     path: aoPathHub(),
     openGraphType: 'website',
     robots: hasFilters ? { index: false, follow: true } : undefined,
+    image: {
+      url: PHOTOS.veilleAoHubHero2026.src,
+      width: PHOTOS.veilleAoHubHero2026.width,
+      height: PHOTOS.veilleAoHubHero2026.height,
+      alt: PHOTOS.veilleAoHubHero2026.alt,
+    },
   });
 }
 
@@ -113,8 +121,10 @@ export default async function AppelsOffresHubPage({
             Appels d&apos;offres travaux BTP et maîtrise d&apos;œuvre en cours
           </h1>
           <EnBref text={enBref} />
+          <AoHeroImage variant="hub" priority />
+          <AoFamilleCards />
 
-          <div className="mt-6">
+          <div className="mt-8">
             <AoSearchForm
               initialQ={q}
               initialFamille={famille || ''}

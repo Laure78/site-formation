@@ -527,6 +527,28 @@ export const PHOTOS = {
     height: 682,
   },
 
+  /** Veille /appels-offres — hub (bureau + plans + veille marchés). */
+  veilleAoHubHero2026: {
+    src: '/images/appels-offres/veille-ao-hub-hero.webp',
+    alt: "Bureau BTP avec plans et ordinateur : veille des appels d'offres travaux et maîtrise d'œuvre",
+    width: 1280,
+    height: 720,
+  },
+  /** Veille /appels-offres/travaux — chantier. */
+  veilleAoTravaux2026: {
+    src: '/images/appels-offres/veille-ao-travaux.webp',
+    alt: "Chantier de rénovation en Île-de-France — appels d'offres travaux BTP",
+    width: 1280,
+    height: 720,
+  },
+  /** Veille /appels-offres/architecture-ingenierie — plans / bureau d'études. */
+  veilleAoArchiInge2026: {
+    src: '/images/appels-offres/veille-ao-architecture-ingenierie.webp',
+    alt: "Plans techniques et bureau d'études — appels d'offres architecture et ingénierie",
+    width: 1280,
+    height: 720,
+  },
+
   /** Page /ressources — affiche hero tutos PDF, guides et fiches pratiques IA BTP gratuits */
   ressourcesIaBtpHero2026: {
     src: '/images/ressources-gratuites-ia-btp-hero.png',
