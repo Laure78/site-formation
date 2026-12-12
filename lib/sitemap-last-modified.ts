@@ -372,6 +372,10 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/ia-redaction-cctp': ['app/ia-redaction-cctp/page.tsx'],
   '/ia-analyse-offres-moe': ['app/ia-analyse-offres-moe/page.tsx'],
   '/ia-dpgf-quantitatifs': ['app/ia-dpgf-quantitatifs/page.tsx'],
+  '/blog/ia-donnees-chantier-rgpd': ['content/blog/ia-donnees-chantier-rgpd.mdx'],
+  '/blog/ia-fiabilite-btp-verifier-chatgpt-claude': [
+    'content/blog/ia-fiabilite-btp-verifier-chatgpt-claude.mdx',
+  ],
   '/blog/ia-memoire-technique-appel-offres-guide-2026': [
     'content/blog/ia-memoire-technique-appel-offres-guide-2026.mdx',
   ],

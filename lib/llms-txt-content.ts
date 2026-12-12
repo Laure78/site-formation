@@ -94,6 +94,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Blog (sélection)
 - [Fiabilité de l'IA dans le BTP : vérifier ChatGPT et Claude](${BASE}/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
+- [IA et données de chantier (RGPD) : quoi envoyer à ChatGPT ou Claude](${BASE}/blog/ia-donnees-chantier-rgpd)
 - [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)
 - [Financer une formation IA BTP avec Constructys](${BASE}/blog/financer-formation-ia-btp-constructys)
 - [IA maîtrise d'œuvre — usages](${BASE}/blog/ia-maitrise-oeuvre-usages)

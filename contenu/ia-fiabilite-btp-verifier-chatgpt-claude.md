@@ -42,7 +42,7 @@ Les situations les plus à risque dans le BTP :
 
 C'est le réflexe qui change tout. Au lieu de demander « que dit le CCTP sur l'étanchéité ? », joignez le CCTP et demandez à l'IA de travailler **uniquement à partir de ce fichier**. L'outil ne s'appuie plus sur sa mémoire générale, il lit votre document.
 
-Pensez à anonymiser les pièces sensibles (noms de clients, montants confidentiels) avant de les envoyer. Ce point fera l'objet d'un prochain article sur l'IA, les données de chantier et le RGPD.
+Pensez à anonymiser les pièces sensibles (noms de clients, montants confidentiels) avant de les envoyer. Ce point est détaillé dans notre [article sur l'IA, les données de chantier et le RGPD](/blog/ia-donnees-chantier-rgpd).
 
 ### 2. Exigez la source de chaque affirmation
 

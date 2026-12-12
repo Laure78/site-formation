@@ -49,6 +49,7 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 
 ## Blog (sélection)
 - [Fiabilité de l'IA dans le BTP : vérifier ChatGPT et Claude](https://www.laureolivie.fr/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
+- [IA et données de chantier (RGPD) : quoi envoyer à ChatGPT ou Claude](https://www.laureolivie.fr/blog/ia-donnees-chantier-rgpd)
 - [Méthode ChatGPT devis BTP 2026](https://www.laureolivie.fr/blog/chatgpt-devis-btp-methode-2026)
 - [Financer une formation IA BTP avec Constructys](https://www.laureolivie.fr/blog/financer-formation-ia-btp-constructys)
 - [IA maîtrise d'œuvre — usages](https://www.laureolivie.fr/blog/ia-maitrise-oeuvre-usages)
