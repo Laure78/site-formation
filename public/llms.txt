@@ -48,6 +48,7 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 - Pour préparer une réponse avec l'IA : [Formation IA appels d'offres BTP](https://www.laureolivie.fr/formations/ia-appels-offre-btp) · [Analyser un DCE avec l'IA](https://www.laureolivie.fr/ia-analyse-dce-btp)
 
 ## Blog (sélection)
+- [Fiabilité de l'IA dans le BTP : vérifier ChatGPT et Claude](https://www.laureolivie.fr/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
 - [Méthode ChatGPT devis BTP 2026](https://www.laureolivie.fr/blog/chatgpt-devis-btp-methode-2026)
 - [Financer une formation IA BTP avec Constructys](https://www.laureolivie.fr/blog/financer-formation-ia-btp-constructys)
 - [IA maîtrise d'œuvre — usages](https://www.laureolivie.fr/blog/ia-maitrise-oeuvre-usages)
@@ -69,4 +70,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-10
+Dernière mise à jour : 2026-12-12

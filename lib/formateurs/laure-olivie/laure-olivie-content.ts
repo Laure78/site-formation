@@ -20,7 +20,7 @@ export const LAURE_OLIVIE_PATH = `/formateurs/${LAURE_OLIVIE_SLUG}` as const;
 export const LAURE_OLIVIE_METADATA = LAURE_OLIVIE_PROFILE_SEO;
 
 export const LAURE_OLIVIE_EN_BREF =
-  'Laure Olivié est fondatrice et formatrice principale d’organisme de formation Laure Olivié, certifié Qualiopi. Formatrice en intelligence artificielle appliquée au BTP, elle coordonne l’équipe, anime les formations de niveaux 1 et 2 du catalogue IA en présentiel en Île-de-France et est instructrice LinkedIn Learning.';
+  'Laure Olivié est fondatrice et formatrice IA bâtiment : ancienne dirigeante d’ALIA BTP (travaux publics, Yvelines), elle forme les PME du BTP à ChatGPT et Claude en présentiel en Île-de-France. Organisme certifié Qualiopi, instructrice LinkedIn Learning.';
 
 export const LAURE_FORMATIONS_SECTION_ID = 'laure-formations' as const;
 
@@ -157,7 +157,7 @@ export const LAURE_FORMATIONS_INTRO =
   'Laure Olivié coordonne l’équipe pédagogique et anime les sept formations IA BTP de niveaux 1 et 2 du catalogue publié (initiation à maîtrise d’œuvre et assistants IA), en présentiel en Île-de-France.';
 
 export const LAURE_QUI_EST_BODY =
-  'Laure Olivié est fondatrice et coordinatrice pédagogique d’organisme de formation Laure Olivié, certifié Qualiopi. Après sept années dans le BTP dont la direction d’ALIA BTP, et une expérience de chargée de formation au CNFPT (2009-2019), elle forme les équipes du secteur à l’usage professionnel de ChatGPT et Claude. Elle anime les formations catalogue de niveaux 1 et 2 en présentiel, pilote l’équipe de formateurs et publie des cours LinkedIn Learning sur l’IA appliquée au BTP.';
+  'Avant de former les entreprises du BTP à l’intelligence artificielle, Laure Olivié a dirigé ALIA BTP, une entreprise de travaux publics dans les Yvelines. Après sept années dans le BTP et une expérience de chargée de formation au CNFPT (2009-2019), elle conçoit des formations IA directement applicables — devis, appels d’offres, comptes rendus — avec ChatGPT et Claude. Fondatrice et formatrice principale de l’organisme certifié Qualiopi, elle anime les formations catalogue de niveaux 1 et 2 en présentiel en Île-de-France, coordonne l’équipe et publie des cours LinkedIn Learning.';
 
 export const LAURE_PUBLIC_CIBLE = [
   'Dirigeants de PME du bâtiment et des travaux publics',
@@ -224,14 +224,14 @@ export const LAURE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   quiEstHeadingId: 'laure-qui-est',
   quiEstTitle: 'Qui est Laure Olivié ?',
   quiEstBody: LAURE_QUI_EST_BODY,
-  badge: 'Fondatrice · formatrice IA BTP · coordinatrice pédagogique',
+  badge: 'Fondatrice · formatrice IA spécialisée BTP',
   h1: 'Laure Olivié — Formatrice en intelligence artificielle pour le BTP',
   tagline:
-    'De la direction d’entreprise BTP à la formation IA : une expertise terrain au service des équipes du bâtiment et des travaux publics.',
+    'Avant de former les entreprises du BTP à l’IA, j’en ai dirigé une. Des méthodes applicables dès le retour en entreprise.',
   introParagraphs: [
-    'Ancienne dirigeante d’ALIA BTP (travaux publics, Île-de-France, 2017-2024), Laure Olivié s’appuie sur sept années d’expérience dans le BTP et une expérience de chargée de formation au CNFPT (2009-2019).',
-    `Fondatrice de l’organisme de formation Laure Olivié, certifié Qualiopi, elle conçoit et anime des formations en intelligence artificielle adaptées aux métiers du bâtiment et des travaux publics.`,
-    'Instructrice LinkedIn Learning, elle coordonne l’équipe pédagogique et intervient sur les programmes de niveaux 1 et 2 du catalogue en présentiel en Île-de-France.',
+    'J’ai dirigé ALIA BTP, une entreprise de travaux publics dans les Yvelines. Pendant sept ans, j’ai connu les devis après chantier, les appels d’offres, les imprévus de planning et la rentabilité à préserver.',
+    'Cette expérience guide aujourd’hui ma façon de concevoir les formations en intelligence artificielle destinées aux professionnels du bâtiment et des travaux publics.',
+    'Fondatrice de l’organisme certifié Qualiopi, instructrice LinkedIn Learning, je coordonne l’équipe et anime les programmes de niveaux 1 et 2 en présentiel en Île-de-France.',
   ],
   visioSrc: 'formateur-laure-olivie-hero',
   reassuranceItems: [

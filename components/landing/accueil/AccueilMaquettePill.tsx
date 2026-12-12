@@ -18,7 +18,7 @@ export function AccueilMaquettePill({
       className={cn(
         'inline-flex w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold leading-snug',
         variant === 'accent'
-          ? 'bg-[#EAF3FF] text-[#0755E8]'
+          ? 'bg-[#EAF3FF] text-[#377CF3]'
           : variant === 'violet'
             ? 'bg-[#EDE9FE] text-[#5B21B6] uppercase tracking-wide'
             : 'bg-[#E8E8E8] text-[#101936]',

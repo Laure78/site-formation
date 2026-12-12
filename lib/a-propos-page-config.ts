@@ -27,8 +27,8 @@ export const A_PROPOS_PAGE_HOOK =
 
 export const A_PROPOS_PAGE_HERO_LEAD = [
   'Nous accompagnons les PME du bâtiment et des travaux publics dans l’intégration concrète de l’intelligence artificielle à leurs activités quotidiennes.',
-  'Notre équipe de formateurs associe expérience terrain, expertise métier et intelligence artificielle pour proposer des formations directement applicables en entreprise.',
-  'De l’initiation à l’automatisation des processus métier, nous formons vos équipes sur leurs documents et leurs problématiques professionnelles.',
+  'Notre fondatrice a dirigé une entreprise de travaux publics dans les Yvelines ; nos formateurs IA sont issus de la direction d’entreprise, de la conduite de travaux, de l’ingénierie chantier et du pilotage de projets.',
+  'De l’initiation à l’automatisation des processus métier, nous formons vos équipes sur leurs documents et leurs problématiques professionnelles — en présentiel en Île-de-France.',
 ] as const;
 
 /** Bloc GEO « En bref » — visible sous le H1. */
@@ -44,21 +44,21 @@ export const A_PROPOS_PAGE_META_DESCRIPTION =
 
 export const A_PROPOS_SPECIALISATION_INTRO = [
   'Nous connaissons les contraintes des entreprises du bâtiment et des travaux publics : rentabilité des chantiers, délais, appels d’offres, production documentaire et organisation des équipes.',
-  'Nos formations sont conçues pour répondre à ces enjeux.',
+  'Cette expérience terrain oriente nos formations en intelligence artificielle BTP : vocabulaire métier, documents de chantier et contrôle systématique des productions de l’IA.',
 ] as const;
 
 export const A_PROPOS_SPECIALISATION_CARDS = [
   {
     title: 'Expertise métier BTP',
-    text: 'Des intervenants issus ou proches des métiers de la construction.',
+    text: 'Des formateurs IA issus du BTP : direction d’entreprise, conduite de travaux, ingénierie et pilotage de projets.',
   },
   {
     title: 'Intelligence artificielle appliquée',
-    text: 'Des usages de ChatGPT, Claude et des outils IA adaptés aux besoins des entreprises.',
+    text: 'Des usages de ChatGPT et Claude adaptés aux devis, DCE, CCTP, comptes rendus et mémoires techniques.',
   },
   {
     title: 'Pédagogie opérationnelle',
-    text: 'Des exercices sur des situations professionnelles et des documents métier.',
+    text: 'Des exercices sur vos documents métier, dans le respect de la confidentialité.',
   },
   {
     title: 'Utilisation responsable',
@@ -67,17 +67,17 @@ export const A_PROPOS_SPECIALISATION_CARDS = [
 ] as const;
 
 export const A_PROPOS_EQUIPE_INTRO = [
-  'Notre équipe réunit des professionnels issus de la direction d’entreprise, de la conduite de travaux, de l’ingénierie, du chiffrage et de l’intelligence artificielle.',
-  'Cette complémentarité nous permet de proposer des formations adaptées aux métiers et aux besoins des PME du BTP.',
+  'Pour former vos équipes, nous réunissons des professionnels du BTP avant d’être formateurs en IA — dirigeants, conducteurs de travaux, ingénieurs et experts en pilotage de projets.',
+  'Cette complémentarité permet une formation IA entreprise du bâtiment ancrée dans vos documents, votre vocabulaire technique et vos enjeux de rentabilité.',
 ] as const;
 
 export const A_PROPOS_LAURE_EQUIPE_ROLE = 'Fondatrice et coordinatrice pédagogique' as const;
 
 export const A_PROPOS_HISTOIRE_PARAGRAPHS = [
-  'Notre organisme est né de l’expérience professionnelle de sa fondatrice, Laure Olivié, ancienne dirigeante d’une entreprise de travaux publics.',
-  `Forte de ${formatAnneesExperienceBTP()} et d’une expérience de chargée de formation au CNFPT (2009-2019), elle a développé une offre spécialisée dans l’intelligence artificielle appliquée à la construction.`,
-  'Depuis 2022, cette offre s’est progressivement enrichie pour répondre aux besoins des entreprises.',
-  'Aujourd’hui, notre organisme poursuit son développement avec une équipe de formateurs aux expertises complémentaires.',
+  'Avant de former les entreprises du BTP à l’intelligence artificielle, Laure Olivié a dirigé ALIA BTP, une entreprise de travaux publics dans les Yvelines.',
+  `Forte de ${formatAnneesExperienceBTP()} et d’une expérience de chargée de formation au CNFPT (2009-2019), elle a développé une offre de formatrice IA bâtiment spécialisée dans les usages concrets de ChatGPT et Claude.`,
+  'Depuis 2022, cette offre s’est progressivement enrichie pour répondre aux besoins des entreprises du bâtiment et des travaux publics en Île-de-France.',
+  'Aujourd’hui, l’organisme s’appuie sur une équipe de formateurs aux parcours terrain complémentaires — sans confondre parcours professionnel et partenariats commerciaux.',
 ] as const;
 
 export type AProposDomaineFormationCard = {
@@ -228,7 +228,7 @@ export const A_PROPOS_REFERENCES_LOGOS = [
 
 /** Description JSON-LD Person — extrait legacy (fiche fondatrice = source détaillée). */
 export function getAProposPagePersonDescription(): string {
-  return `Fondatrice et coordinatrice pédagogique — ${MENTION_MARQUE_EXPLOITANTE} Formation IA BTP en présentiel Île-de-France.`;
+  return `Fondatrice et formatrice IA spécialisée BTP — ${MENTION_MARQUE_EXPLOITANTE}. Ancienne dirigeante d’ALIA BTP (travaux publics, Yvelines). Formation IA en présentiel en Île-de-France.`;
 }
 
 export const FAQ_A_PROPOS_PAGE: FAQItem[] = [

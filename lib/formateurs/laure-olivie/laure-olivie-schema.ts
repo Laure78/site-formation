@@ -9,6 +9,9 @@ import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 
 const KNOWS_ABOUT = [
   'intelligence artificielle BTP',
+  'formatrice IA bâtiment',
+  'formation intelligence artificielle BTP',
+  'formation IA travaux publics',
   'ChatGPT BTP',
   'Claude AI BTP',
   'appels d’offres',
@@ -16,6 +19,8 @@ const KNOWS_ABOUT = [
   'conduite de travaux',
   'mémoires techniques',
   'formation professionnelle',
+  'formation IA BTP Île-de-France',
+  'formation IA BTP Yvelines',
 ] as const;
 
 export function getLaureOliviePageJsonLd(
@@ -36,12 +41,21 @@ export function getLaureOliviePageJsonLd(
     '@type': 'Person',
     '@id': personId,
     name: fullName,
-    jobTitle: 'Formatrice en intelligence artificielle appliquée au BTP',
+    jobTitle: 'Formatrice IA spécialisée BTP',
     description: formateur.parcours,
     url: pageUrl,
     ...(image ? { image } : {}),
     knowsAbout: [...KNOWS_ABOUT],
     worksFor: { '@id': orgId },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Formatrice en intelligence artificielle appliquée au BTP',
+      occupationLocation: {
+        '@type': 'AdministrativeArea',
+        name: 'Île-de-France',
+      },
+      skills: 'ChatGPT, Claude AI, pédagogie BTP, analyse DCE, devis, conduite de travaux',
+    },
   };
 
   const profilePage: Record<string, unknown> = {

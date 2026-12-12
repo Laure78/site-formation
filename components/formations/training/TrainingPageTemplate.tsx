@@ -22,6 +22,7 @@ import { TrainingModalitiesSection } from '@/components/formations/training/Trai
 import { TrainingParticipantsReviewsSection } from '@/components/formations/training/TrainingParticipantsReviewsSection';
 import { TrainingContinueSection } from '@/components/formations/training/TrainingContinueSection';
 import { FormateurIntervenantBlock } from '@/components/formateurs/FormateurIntervenantBlock';
+import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
 import { FormationIaApplicationsSection } from '@/components/formations/ia/FormationIaApplicationsSection';
 import type { CatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
 import { getFormationByCode, isFormationSurDevis } from '@/data/formations';
@@ -220,6 +221,12 @@ export async function TrainingPageTemplate({
           programmeVersionLabel={`Programme mis à jour le ${formation.programmeUpdatedAt} — Référence ${ref}`}
         />
       ) : null}
+
+      <div className="border-b border-slate-200 bg-white px-4 py-4 md:py-5">
+        <div className="mx-auto max-w-[78rem]">
+          <FormationFormateursBtpEncart />
+        </div>
+      </div>
 
       {navItems.length > 0 ? <TrainingNavigationWithSpy items={navItems} /> : null}
 

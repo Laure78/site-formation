@@ -36,8 +36,13 @@ export const metadata: Metadata = {
     keywords: [
       'organisme de formation IA construction',
       'organisme de formation IA pour le bâtiment',
+      'formation intelligence artificielle BTP',
       'formation intelligence artificielle travaux publics',
+      'formation IA par des professionnels du BTP',
+      'formatrice IA bâtiment',
+      'formateur IA spécialisé BTP',
       'organisme de formation IA Île-de-France',
+      'formation IA BTP Yvelines',
       'formation IA PME BTP',
       'équipe de formateurs IA BTP',
       'organisme de formation certifié Qualiopi',

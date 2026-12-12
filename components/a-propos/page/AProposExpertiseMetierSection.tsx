@@ -2,6 +2,7 @@ import {
   A_PROPOS_SPECIALISATION_CARDS,
   A_PROPOS_SPECIALISATION_INTRO,
 } from '@/lib/a-propos-page-config';
+import { A_PROPOS_POSITIONNEMENT_HOOK } from '@/lib/positionnement-experience-btp';
 import { Bot, HardHat, Scale, Wrench } from 'lucide-react';
 
 const CARD_ICONS = [HardHat, Bot, Wrench, Scale] as const;
@@ -21,7 +22,10 @@ export function AProposExpertiseMetierSection() {
         Le BTP n&apos;est pas un secteur parmi d&apos;autres.{' '}
         <span className="text-ofc-accent">C&apos;est notre spécialité.</span>
       </h2>
-      <div className="mt-4 max-w-3xl space-y-3 text-[0.9375rem] leading-relaxed text-ofc-ink-muted sm:text-base">
+      <p className="mt-4 max-w-3xl text-[0.9375rem] font-medium leading-relaxed text-[#0F172A] sm:text-base">
+        {A_PROPOS_POSITIONNEMENT_HOOK}
+      </p>
+      <div className="mt-3 max-w-3xl space-y-3 text-[0.9375rem] leading-relaxed text-ofc-ink-muted sm:text-base">
         {A_PROPOS_SPECIALISATION_INTRO.map((p) => (
           <p key={p.slice(0, 36)}>{p}</p>
         ))}

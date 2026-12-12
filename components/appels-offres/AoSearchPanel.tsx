@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import { Search } from 'lucide-react';
+import { HardHat, Ruler, Search } from 'lucide-react';
 import { sendGa4Event, getPagePath } from '@/lib/ga4-analytics';
 import { aoPathFamille, aoPathHub } from '@/lib/ao/routes';
 import { AO_IDF_DEPARTEMENTS, AO_IDF_LABELS } from '@/lib/ao/constants';
@@ -45,7 +45,7 @@ export function AoSearchPanel({
 
   const tabClass = (active: boolean) =>
     [
-      'rounded-t-[8px] px-4 py-2.5 text-sm font-semibold transition-colors',
+      'inline-flex items-center gap-2 rounded-t-[8px] px-4 py-2.5 text-sm font-semibold transition-colors',
       active
         ? 'bg-[#377CF3] text-white'
         : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
@@ -53,20 +53,28 @@ export function AoSearchPanel({
 
   return (
     <div className="overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 px-2 pt-2">
+      <div
+        className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 px-2 pt-2"
+        role="tablist"
+        aria-label="Famille d'appels d'offres"
+      >
         <Link
           href={`${aoPathHub()}?famille=travaux`}
           className={tabClass(famille === 'travaux')}
-          aria-current={famille === 'travaux' ? 'page' : undefined}
+          role="tab"
+          aria-selected={famille === 'travaux'}
         >
-          Travaux BTP — CPV 45
+          <HardHat className="h-4 w-4" aria-hidden />
+          Travaux BTP (CPV 45)
         </Link>
         <Link
           href={`${aoPathHub()}?famille=archi_inge`}
           className={tabClass(famille === 'archi_inge')}
-          aria-current={famille === 'archi_inge' ? 'page' : undefined}
+          role="tab"
+          aria-selected={famille === 'archi_inge'}
         >
-          Architecture &amp; ingénierie — CPV 71
+          <Ruler className="h-4 w-4" aria-hidden />
+          Architecture &amp; ingénierie (CPV 71)
         </Link>
         <span className="ml-auto hidden items-center gap-2 px-2 pb-2 text-xs text-slate-500 sm:flex">
           <Link href={aoPathFamille('travaux')} className="hover:text-[#377CF3]">
@@ -92,7 +100,7 @@ export function AoSearchPanel({
               name="q"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Mot-clé (ex. : réhabilitation, étanchéité, toiture…)"
+              placeholder="Mot-clé…"
               className="w-full rounded-[8px] border border-slate-300 py-2.5 pl-9 pr-3 text-sm"
             />
           </span>

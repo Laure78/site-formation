@@ -27,7 +27,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-10';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-12';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -93,6 +93,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Pour préparer une réponse avec l'IA : [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) · [Analyser un DCE avec l'IA](${BASE}/ia-analyse-dce-btp)
 
 ## Blog (sélection)
+- [Fiabilité de l'IA dans le BTP : vérifier ChatGPT et Claude](${BASE}/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
 - [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)
 - [Financer une formation IA BTP avec Constructys](${BASE}/blog/financer-formation-ia-btp-constructys)
 - [IA maîtrise d'œuvre — usages](${BASE}/blog/ia-maitrise-oeuvre-usages)

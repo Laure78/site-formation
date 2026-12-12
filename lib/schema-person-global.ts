@@ -55,6 +55,16 @@ export function buildPersonLaureSchemaNode(
       '@type': 'AdministrativeArea',
       name: SITE_AREA_SERVED_LABEL,
     },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Formatrice en intelligence artificielle appliquée au BTP',
+      occupationLocation: {
+        '@type': 'AdministrativeArea',
+        name: SITE_AREA_SERVED_LABEL,
+      },
+      skills:
+        'ChatGPT, Claude AI, pédagogie professionnelle BTP, analyse DCE, devis, conduite de travaux',
+    },
   };
 }
 

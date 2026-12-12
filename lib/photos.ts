@@ -534,6 +534,13 @@ export const PHOTOS = {
     width: 1280,
     height: 720,
   },
+  /** Veille /appels-offres — photo métier hero (équipe autour des plans). */
+  veilleAoEquipePlans2026: {
+    src: '/images/appels-offres/veille-ao-equipe-plans.webp',
+    alt: "Équipe BTP autour d'un ordinateur et de plans de construction — veille et préparation des appels d'offres",
+    width: 1024,
+    height: 576,
+  },
   /** Veille /appels-offres/travaux — chantier béton / grue. */
   veilleAoTravaux2026: {
     src: '/images/appels-offres/veille-ao-travaux-v2.webp',

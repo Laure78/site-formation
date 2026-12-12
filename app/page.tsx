@@ -6,10 +6,10 @@ import { AccueilDiagnosticIaBtpSection } from '@/components/landing/accueil/Accu
 import { AccueilDeuxOffresSection } from '@/components/landing/accueil/AccueilDeuxOffresSection';
 import { AccueilFormationsIaMaquetteSection } from '@/components/landing/accueil/AccueilFormationsIaMaquetteSection';
 import { AccueilParcoursMetiersMaquetteSection } from '@/components/landing/accueil/AccueilParcoursMetiersMaquetteSection';
+import { AccueilPositionnementTerrainSection } from '@/components/landing/accueil/AccueilPositionnementTerrainSection';
 import { AccueilResultatsPourquoiSection } from '@/components/landing/accueil/AccueilResultatsPourquoiSection';
 import { AccueilRessourcesGratuitesSection } from '@/components/landing/accueil/AccueilRessourcesGratuitesSection';
 import { AccueilMethodeAccompagnementSection } from '@/components/landing/accueil/AccueilMethodeAccompagnementSection';
-import { AccueilFormateursMaquetteSection } from '@/components/landing/accueil/AccueilFormateursMaquetteSection';
 import { AccueilPreuvesConfianceSection } from '@/components/landing/accueil/AccueilPreuvesConfianceSection';
 import { AccueilFaqSection } from '@/components/landing/accueil/AccueilFaqSection';
 import { AccueilCtaFinalSection } from '@/components/landing/accueil/AccueilCtaFinalSection';
@@ -40,6 +40,15 @@ const homeMetadata = buildMetadata({
     'formation IA appliquée au bâtiment',
     'formation IA bâtiment',
     'formation IA construction',
+    'formation intelligence artificielle BTP',
+    'formation IA par des professionnels du BTP',
+    'formatrice IA bâtiment',
+    'formateur IA spécialisé BTP',
+    'expert IA BTP',
+    'formation IA BTP Île-de-France',
+    'formation IA BTP Yvelines',
+    'formation IA travaux publics',
+    'formation IA entreprise du bâtiment',
     'intelligence artificielle bâtiment',
     'ChatGPT BTP',
     'devis BTP',
@@ -89,6 +98,7 @@ export default function HomePage() {
       <AccueilHeroSection />
       <AccueilEnBrefSection />
       <AccueilBandeauReassuranceSection />
+      <AccueilPositionnementTerrainSection />
       <AccueilDiagnosticIaBtpSection />
       <AccueilDeuxOffresSection />
       <AccueilFormationsIaMaquetteSection />
@@ -96,7 +106,6 @@ export default function HomePage() {
       <AccueilResultatsPourquoiSection />
       <AccueilRessourcesGratuitesSection />
       <AccueilMethodeAccompagnementSection />
-      <AccueilFormateursMaquetteSection />
       <AccueilPreuvesConfianceSection />
       <AccueilFaqSection />
       <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance}>

@@ -169,20 +169,25 @@ export function schemaPersonNodeId(baseUrl: string = SCHEMA_PUBLIC_SITE_URL): st
 export const SCHEMA_PERSON_LAURE = {
   '@type': 'Person' as const,
   name: SITE.marque,
-  jobTitle: 'Formatrice IA pour les professionnels du BTP',
+  jobTitle: 'Formatrice IA spécialisée BTP',
   description:
-    `Ancienne dirigeante d’une entreprise de travaux publics (ALIA BTP), Laure Olivié s’appuie sur ${formatAnneesExperienceBTP()} pour former les équipes aux usages concrets de l’intelligence artificielle, en présentiel en Île-de-France.`,
+    `Ancienne dirigeante d’ALIA BTP (travaux publics, Yvelines), Laure Olivié s’appuie sur ${formatAnneesExperienceBTP()} pour former les équipes aux usages concrets de l’intelligence artificielle — formatrice IA bâtiment en présentiel en Île-de-France.`,
 } as const;
 
 /** Thématiques Person — schéma global layout (entité Laure Olivié). */
 export const SCHEMA_PERSON_KNOWS_ABOUT = [
   'Intelligence artificielle appliquée au BTP',
+  'formation intelligence artificielle BTP',
+  'formatrice IA bâtiment',
+  'formation IA travaux publics',
   'ChatGPT',
   'Claude AI',
   'mémoire technique',
   'analyse de DCE',
+  'CCTP',
   'devis BTP',
   "appels d'offres BTP",
+  'conduite de travaux',
 ] as const;
 
 /** Affiliations Person — page /a-propos (FFB Grand Paris, CSFE, Le Moniteur). */
@@ -201,9 +206,9 @@ export const SCHEMA_ORGANIZATION_OFC = {
   /** @deprecated Alias historique — préférer `legalNameForme`. */
   legalNameSasu: `${OFC_IDENTITE.raisonSociale} ${OFC_IDENTITE.formeJuridique}`,
   description:
-    "Organisme de formation : intelligence artificielle et ChatGPT pour le BTP, PME bâtiment et professionnels du secteur. Automatisation administrative, IA devis bâtiment, IA gestion chantier. Certifié Qualiopi.",
+    "Organisme de formation IA pour le BTP : formateurs issus du terrain (direction d’entreprise, conduite de travaux, ingénierie chantier). ChatGPT et Claude pour PME du bâtiment — devis, DCE, comptes rendus. Certifié Qualiopi. Présentiel Île-de-France.",
   descriptionShortGraph:
-    'Organisme de formation certifié Qualiopi spécialisé en formation IA et ChatGPT pour les entreprises du BTP. Finançable par Constructys selon éligibilité.',
+    'Organisme de formation certifié Qualiopi : formation IA par des professionnels du BTP. ChatGPT et Claude pour les entreprises du bâtiment. Finançable par Constructys selon éligibilité.',
   foundingYear: '2021',
 } as const;
 

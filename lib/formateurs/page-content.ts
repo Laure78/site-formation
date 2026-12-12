@@ -1,14 +1,15 @@
 import { LINKS } from '@/lib/internal-links';
 
+import { FORMATEURS_POSITIONNEMENT_INTRO } from '@/lib/positionnement-experience-btp';
+
 /** Contenu éditorial — page institutionnelle /formateurs. */
 export const FORMATEURS_PAGE_HERO = {
   titleBefore: 'Les formateurs IA ',
   titleHighlight: 'du BTP',
   titleAfter: '',
-  intro:
-    'Des professionnels du bâtiment pour former vos équipes sur leurs dossiers de chantier.',
+  intro: FORMATEURS_POSITIONNEMENT_INTRO,
   enBref:
-    'Laure Olivié, marque commerciale d’OFC Création d’Entreprise, réunit une équipe de six formateurs certifiés Qualiopi : intelligence artificielle appliquée au BTP et experts métiers terrain. Interventions en présentiel en Île-de-France et, selon les programmes, à Lyon, Nantes, Rennes ou Bordeaux.',
+    'Laure Olivié, marque commerciale d’OFC Création d’Entreprise, réunit une équipe de formateurs certifiés Qualiopi : intelligence artificielle appliquée au BTP et experts métiers terrain. Interventions en présentiel en Île-de-France et, selon les programmes, à Lyon, Nantes, Rennes ou Bordeaux.',
   catalogueLinkLabel: 'Voir le catalogue de formations',
 } as const;
 
@@ -38,7 +39,7 @@ export const FORMATEURS_IA_TEAM_SECTION = {
   id: 'formateurs-ia-btp',
   heading: 'Nos formateurs en intelligence artificielle appliquée au BTP',
   intro:
-    'Quatre intervenants couvrent le catalogue IA : niveaux débutant à approfondi, avec des zones d’intervention selon les profils. Les affectations à une session précise sont confirmées au cas par cas.',
+    'Des formateurs IA spécialisés BTP issus du terrain : niveaux débutant à approfondi, zones d’intervention selon les profils. Les affectations à une session précise sont confirmées au cas par cas.',
 } as const;
 
 export const FORMATEURS_METIER_TEAM_SECTION = {
@@ -82,7 +83,7 @@ export const FORMATEURS_METIERS_SECTION = {
 export const FORMATEURS_PEDAGOGIE_SECTION = {
   heading: 'Une pédagogie concrète, adaptée au terrain',
   body:
-    'Les participants travaillent sur des cas pratiques liés à leurs fonctions : devis, DCE, CCTP, comptes rendus, planning, DOE ou PPSPS — selon le programme choisi, avec relecture et vérification des productions de l’IA.',
+    'Formation IA par des professionnels du BTP : les participants travaillent sur des cas liés à leurs fonctions — devis, DCE, CCTP, comptes rendus, planning, DOE ou PPSPS — avec relecture et vérification des productions de l’IA.',
   points: [
     'Exercices sur documents métier',
     'Vérification des résultats produits avec l’IA',

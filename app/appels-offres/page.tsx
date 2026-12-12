@@ -1,9 +1,9 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { AoDepartementsGrid } from '@/components/appels-offres/AoDepartementsGrid';
-import { AoHeroIllustration } from '@/components/appels-offres/AoHeroIllustration';
 import { AoResultsTable } from '@/components/appels-offres/AoResultsTable';
 import { AoSearchPanel } from '@/components/appels-offres/AoSearchPanel';
 import { AoSidebarIa } from '@/components/appels-offres/AoSidebarIa';
@@ -38,14 +38,14 @@ function first(v: string | string[] | undefined): string {
   return v || '';
 }
 
-/** Title SERP exact (≤ 60 car. avec suffixe) — intention veille, distinct de la formation NIV-02. */
+/** Title SERP (≤ 60 car. avec suffixe) — intention veille, distinct de la formation NIV-02. */
 const AO_HUB_TITLE =
   "Appels d'offres BTP et MOE en Île-de-France | Laure Olivié" as const;
 
-/** Meta description figée — sans chiffre ni promesse d'exhaustivité. */
 const AO_HUB_DESCRIPTION =
   "Trouvez les appels d'offres publics du BTP et de la maîtrise d'œuvre en Île-de-France. Consultez les marchés et préparez vos réponses avec l'IA." as const;
 
+/** H1 SEO — mot-clé + zone IDF (maquette visuelle sans « en cours »). */
 const AO_HUB_H1 =
   "Appels d'offres BTP et maîtrise d'œuvre en Île-de-France" as const;
 
@@ -65,10 +65,10 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     openGraphDescription: AO_HUB_DESCRIPTION,
     robots: hasFilters ? { index: false, follow: true } : undefined,
     image: {
-      url: PHOTOS.veilleAoHubHero2026.src,
-      width: PHOTOS.veilleAoHubHero2026.width,
-      height: PHOTOS.veilleAoHubHero2026.height,
-      alt: PHOTOS.veilleAoHubHero2026.alt,
+      url: PHOTOS.veilleAoEquipePlans2026.src,
+      width: PHOTOS.veilleAoEquipePlans2026.width,
+      height: PHOTOS.veilleAoEquipePlans2026.height,
+      alt: PHOTOS.veilleAoEquipePlans2026.alt,
     },
   });
 }
@@ -118,21 +118,21 @@ export default async function AppelsOffresHubPage({
     ],
   });
 
+  const heroPhoto = PHOTOS.veilleAoEquipePlans2026;
+
   return (
     <main className="bg-[#F7FAFF]">
       <JsonLd data={jsonLd} />
       <JsonLd data={getFAQSchema(faq)} />
 
-      {/* Hero maquette */}
       <section className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:py-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10 md:py-14">
           <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[#1e3a5f] md:text-4xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[#1e3a5f] md:text-[2.35rem] md:leading-tight">
               {AO_HUB_H1}
             </h1>
             <p className="mt-3 text-base text-slate-600 md:text-lg">
-              Marchés publics travaux et maîtrise d&apos;œuvre — focus Île-de-France pour
-              dirigeants, chargés d&apos;affaires, bureaux d&apos;études et maîtres d&apos;œuvre.
+              Identifiez les marchés publics adaptés à votre entreprise.
             </p>
             <AoSourceBadges />
             <EnBref text={enBref} className="mt-5" />
@@ -145,13 +145,21 @@ export default async function AppelsOffresHubPage({
               </p>
             ) : null}
           </div>
-          <div className="mx-auto w-full max-w-md md:max-w-none">
-            <AoHeroIllustration className="h-auto w-full" />
-          </div>
+          <figure className="relative mx-auto w-full max-w-lg overflow-hidden rounded-[12px] shadow-[0_16px_40px_-20px_rgba(30,58,95,0.35)] ring-1 ring-slate-200/80 md:max-w-none">
+            <Image
+              src={heroPhoto.src}
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              className="h-auto w-full object-cover"
+              sizes="(max-width: 768px) 100vw, 480px"
+              priority
+              quality={75}
+            />
+          </figure>
         </div>
       </section>
 
-      {/* Recherche + tableau + sidebar */}
       <section className="mx-auto max-w-6xl px-4 py-8 md:py-10">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
           <div className="space-y-4">

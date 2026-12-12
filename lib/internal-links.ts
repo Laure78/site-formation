@@ -54,6 +54,11 @@ export const LINKS = {
   aPropos: '/a-propos',
   /** Hub présentation des formateurs OFC */
   formateurs: '/formateurs',
+  /** Fiche formateur — Laure Olivié */
+  formateurLaureOlivie: '/formateurs/laure-olivie',
+  formateurManuelGomez: '/formateurs/manuel-gomez',
+  formateurChristopheDelgery: '/formateurs/christophe-delgery',
+  formateurLouisNdam: '/formateurs/louis-ndam',
   /** Page preuve sociale — avis Google des clients BTP formés */
   avisClients: '/avis-clients',
   partenaires: '/partenaires',

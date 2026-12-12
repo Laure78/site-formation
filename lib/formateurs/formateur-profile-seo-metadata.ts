@@ -24,7 +24,7 @@ const ZONE_IDF_META = 'présentiel en Île-de-France' as const;
 export const LAURE_OLIVIE_PROFILE_SEO = {
   title: 'Laure Olivié | Formatrice IA BTP – DCE et chantier',
   description:
-    'Découvrez Laure Olivié, formatrice IA spécialisée dans les DCE et la conduite de travaux. Formations ChatGPT BTP pour les PME du bâtiment en Île-de-France.',
+    'Formatrice IA bâtiment, ancienne dirigeante ALIA BTP (Yvelines). Formations ChatGPT et Claude pour PME du BTP en présentiel en Île-de-France.',
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MANUEL_GOMEZ_PROFILE_SEO = {

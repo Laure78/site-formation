@@ -18,7 +18,7 @@ export const revalidate = 3600;
 
 const PAGE_TITLE = 'Formateurs IA BTP — équipe, IDF | Laure Olivié';
 const PAGE_DESCRIPTION =
-  'Découvrez nos formateurs IA spécialisés BTP, leurs formations et leurs zones d’intervention : Île-de-France, Lyon, Nantes, Rennes et Bordeaux.';
+  'Formation IA par des professionnels du BTP : direction, conduite de travaux, ingénierie. Formateurs en Île-de-France, Lyon, Nantes, Rennes et Bordeaux.';
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     appendAuthorSuffix: false,
     keywords: [
       'formateurs IA BTP',
+      'formateur IA spécialisé BTP',
+      'formation IA par des professionnels du BTP',
+      'formatrice IA bâtiment',
       'formateurs intelligence artificielle bâtiment',
       'formateurs IA construction',
       'formation IA Lyon',

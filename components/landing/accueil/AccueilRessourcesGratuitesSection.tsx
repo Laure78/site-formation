@@ -19,7 +19,7 @@ const ICONS: Record<(typeof ACCUEIL_RESSOURCES_MAQUETTE)[number]['icon'], Lucide
   file: FileText,
 };
 
-/** Trois ressources gratuites — cartes verticales en grille (maquette). */
+/** Quatre ressources gratuites — cartes en grille (maquette). */
 export function AccueilRessourcesGratuitesSection() {
   return (
     <AccueilMaquetteSection

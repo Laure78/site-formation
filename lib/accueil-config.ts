@@ -537,8 +537,8 @@ export const ACCUEIL_RESSOURCES_MAQUETTE = [
   },
   {
     icon: 'book',
-    label: 'Guide pratique',
-    titre: 'L’IA dans les métiers du BTP',
+    label: 'Guide Skills IA',
+    titre: 'Guide conducteur de travaux',
     phrase: ACCUEIL_RESSOURCES[2].phrase,
     href: ACCUEIL_RESSOURCES[2].href,
   },
@@ -590,8 +590,8 @@ export const ACCUEIL_RESULTATS_PRODUITS_MAQUETTE = [
     id: 'cr',
     titre: 'Compte rendu de chantier',
     phrase: 'Structurer notes terrain, décisions et actions à suivre.',
-    href: LINKS.formationConduiteTravauxSuiviChantier,
-    ariaLabel: 'Compte rendu de chantier — formation IA conduite de travaux',
+    href: LINKS.iaCompteRenduChantier,
+    ariaLabel: 'Compte rendu de chantier — méthode IA BTP',
   },
   {
     id: 'memoire',

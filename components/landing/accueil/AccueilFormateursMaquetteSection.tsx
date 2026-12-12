@@ -7,16 +7,27 @@ import {
 } from '@/components/landing/accueil/AccueilMaquetteSection';
 import { AccueilMaquettePill } from '@/components/landing/accueil/AccueilMaquettePill';
 import { ACCUEIL_MAQUETTE_ICON_STROKE } from '@/components/landing/accueil/accueil-maquette-icons';
+import { ACCUEIL_LINK_ACCENT } from '@/components/landing/accueil/accueil-maquette-buttons';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maquette-icons';
-import { getFormateursHubProfiles } from '@/lib/formateurs';
+import { getFormateursHubProfiles, type FormateurProfile } from '@/lib/formateurs';
 import { LINKS } from '@/lib/internal-links';
 
 const ACCUEIL_FORMATEURS_TEASER_COUNT = 3;
+const ACCUEIL_FORMATEUR_LAURE_ID = 'laure-olivie';
+
+/** Teaser accueil — Laure en tête, puis les autres profils hub. */
+function getAccueilFormateursTeaser(): readonly FormateurProfile[] {
+  const all = getFormateursHubProfiles();
+  const laure = all.find((f) => f.id === ACCUEIL_FORMATEUR_LAURE_ID);
+  const others = all.filter((f) => f.id !== ACCUEIL_FORMATEUR_LAURE_ID);
+  const ordered = laure ? [laure, ...others] : [...all];
+  return ordered.slice(0, ACCUEIL_FORMATEURS_TEASER_COUNT);
+}
 
 /** Équipe pédagogique — aperçu des profils publiés (maquette accueil). */
 export function AccueilFormateursMaquetteSection() {
-  const formateurs = getFormateursHubProfiles().slice(0, ACCUEIL_FORMATEURS_TEASER_COUNT);
+  const formateurs = getAccueilFormateursTeaser();
 
   return (
     <AccueilMaquetteSection
@@ -62,10 +73,7 @@ export function AccueilFormateursMaquetteSection() {
           Découvrir toute l&apos;équipe
           <ArrowRight className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
         </Link>
-        <Link
-          href={LINKS.aPropos}
-          className="text-sm font-semibold text-[#0755E8] hover:underline"
-        >
+        <Link href={LINKS.aPropos} className={`text-sm ${ACCUEIL_LINK_ACCENT}`}>
           Notre organisme OFC
         </Link>
       </RevealShell>

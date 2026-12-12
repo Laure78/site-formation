@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { TrainingFormationBreadcrumb } from '@/components/formations/training/TrainingFormationBreadcrumb';
 import { TrainingFormationHeroActions } from '@/components/formations/training/TrainingFormationHeroActions';
+import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CtaDevis } from '@/components/CtaDevis';
 import { LINKS } from '@/lib/internal-links';
@@ -196,6 +197,7 @@ export function TrainingMaquetteMarketing({
               </div>
             ))}
           </div>
+          <FormationFormateursBtpEncart className="mt-6" />
         </section>
 
         <section aria-labelledby={`${programmeRef}-benefices-title`}>

@@ -14,12 +14,14 @@ import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maqu
 export function AccueilPreuvesConfianceSection() {
   return (
     <AccueilMaquetteSection tone="white" aria-labelledby="accueil-preuves-title">
-      <h2 id="accueil-preuves-title" className="sr-only">
-        Preuves de confiance
-      </h2>
-
-      <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance}>
-        <p className="text-center font-display text-base font-bold leading-snug text-ofc-ink">
+      <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance} className="text-center">
+        <h2
+          id="accueil-preuves-title"
+          className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl"
+        >
+          Preuves de confiance
+        </h2>
+        <p className="mt-2 font-display text-base font-bold leading-snug text-ofc-ink">
           Des entreprises du BTP en Île-de-France nous font confiance.
         </p>
       </RevealShell>
