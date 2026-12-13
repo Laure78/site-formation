@@ -20,7 +20,7 @@ const PATH = '/ia-compte-rendu-chantier';
 const META_TITLE = "Compte rendu de chantier avec l'IA";
 /** 151 car. — brief à 162, allégée pour ≤160 */
 const META_DESCRIPTION =
-  "Rédigez vos comptes rendus de chantier avec l'IA à partir de notes ou d'une dictée : méthode et prompts BTP. Vous validez. Présentiel IDF. RDV gratuit.";
+  "Rédigez vos comptes rendus de chantier avec l'IA à partir de notes ou d'une dictée : méthode et prompts BTP. Vous validez. Présentiel IDF. Visio gratuite.";
 
 const EN_BREF =
   'Un compte rendu de chantier structure les faits, décisions et actions d’une réunion. L’IA peut transformer notes ou dictée en document structuré par lot — à condition d’interdire l’invention et de valider qui / quoi / quand avant diffusion.';

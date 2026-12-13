@@ -8,9 +8,9 @@ import {
 } from '@/lib/blog-index-urls';
 import type { BlogCategoryId } from '@/lib/blog';
 
-/** Meta description index blog — 155 car., phrase complète. */
+/** Meta description index blog — 140–160 car., phrase complète. */
 const DESC =
-  "Articles IA pour le BTP : devis, CCTP/DCE, appels d'offres, ChatGPT, Constructys. 34 guides pratiques par Laure Olivié, Qualiopi, présentiel Île-de-France.";
+  "Articles IA pour le BTP : devis, CCTP, DCE, appels d'offres, ChatGPT, Constructys. Guides pratiques Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.";
 
 const OG = {
   url: '/og/og-blog-formation-ia-btp.png',
@@ -105,15 +105,24 @@ export function getBlogCategoryMetadata(
     excludeFeatured: false,
   });
 
-  const categoryDescriptions: Partial<Record<BlogCategoryId, string>> = {
+  /** Descriptions manuelles 140–160 car. — mot-clé en tête + CTA éditorial. */
+  const categoryDescriptions: Record<BlogCategoryId, string> = {
     chatgpt:
-      'ChatGPT et bonnes pratiques BTP : prompts, devis et DCE expliqués pour le chantier, sans jargon tech. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
-    rh: 'RH et recrutement BTP avec l’IA : offres d’emploi, annonces et sourcing. Guides pratiques Laure Olivié pour les PME du bâtiment et des travaux publics.',
+      'ChatGPT et bonnes pratiques BTP : fiabilité, RGPD, DTU et premiers pas IA. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio gratuite.',
+    devis:
+      'IA devis et chiffrage BTP : comparer offres, structurer un devis, contrôler les totaux. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.',
+    'appels-offres':
+      "IA appels d'offres BTP : mémoire technique, CCTP, plans d'exécution et DCE. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio.",
+    financement:
+      "Financer une formation IA : Constructys, OPCO Atlas, inter ou intra. Étapes OFC Création d'Entreprise, Qualiopi, présentiel Île-de-France. Visio.",
+    metiers:
+      'IA par métier BTP : conducteur de travaux, MOE, AMO, entreprises spécialisées. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.',
+    rh: 'RH et recrutement BTP avec l’IA : offres d’emploi, annonces et sourcing. Guides Laure Olivié (OFC) pour les PME du bâtiment, Qualiopi, présentiel IDF.',
+    productivite:
+      'Productivité BTP avec l’IA : mails, Excel, relances, DOE et échéances. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio gratuite.',
   };
 
-  const categoryDescription =
-    categoryDescriptions[categoryId] ??
-    `Catégorie « ${categoryLabel} » du blog IA BTP : devis, CCTP/DCE, appels d'offres, Constructys. Guides Laure Olivié, Qualiopi, présentiel Île-de-France.`;
+  const categoryDescription = categoryDescriptions[categoryId];
 
   const meta = createPageMetadata({
     title: shortTitle,

@@ -92,8 +92,12 @@ export default function FinancementConstructysPage() {
                 { href: LINKS.formations, label: 'Catalogue des formations IA pour le BTP' },
                 { href: LINKS.parcoursMetiers, label: 'Parcours métiers — formation IA BTP' },
                 {
-                  href: LINKS.blogFinancerFormationIaBtpConstructys,
-                  label: 'Article — financer une formation IA BTP avec Constructys',
+                  href: LINKS.blogFinancerFormationIaConstructys,
+                  label: 'Article — financer une formation IA (Constructys ou Atlas)',
+                },
+                {
+                  href: LINKS.blogFormationIaInterIntraBtp,
+                  label: 'Article — formation IA inter ou intra BTP',
                 },
                 { href: LINKS.formationIleDeFrance, label: 'Formation IA BTP en Île-de-France' },
                 { href: LINKS.prendreRdv, label: 'Prendre RDV' },

@@ -247,8 +247,8 @@ export default function IaRedactionCctpPage() {
                 méthode comparatif des offres et RAO
               </Link>
               , le{' '}
-              <Link href={LINKS.blogTutoDepouillementOffresIa} className={OFC_LINK}>
-                tutoriel dépouillement des offres
+              <Link href={LINKS.blogIaCctpPlansExecution} className={OFC_LINK}>
+                appliquer le CCTP aux plans d&apos;exécution
               </Link>{' '}
               et le{' '}
               <Link href={LINKS.guideMaitriseOeuvreIa} className={OFC_LINK}>

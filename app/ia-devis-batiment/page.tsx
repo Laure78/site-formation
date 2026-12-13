@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
+import { EnBref } from '@/app/components/EnBref';
 import { CtaRdv } from '@/components/CtaRdv';
 import { IaDevisFaqAccordion } from '@/components/ia-devis-batiment/IaDevisFaqAccordion';
 import { IaDevisHeroDemo } from '@/components/ia-devis-batiment/IaDevisHeroDemo';
@@ -16,6 +17,7 @@ import {
   IA_DEVIS_CHECKLIST,
   IA_DEVIS_DEMO_NOTES,
   IA_DEVIS_DEMO_POSTES,
+  IA_DEVIS_EN_BREF,
   IA_DEVIS_ERREURS,
   IA_DEVIS_ETAPES,
   IA_DEVIS_ETUDES_PRIX_TABLE,
@@ -89,6 +91,9 @@ export default function IADevisBatimentPage() {
             >
               {IA_DEVIS_SEO.h1}
             </h1>
+            <EnBref className="mt-5 max-w-xl">
+              <p>{IA_DEVIS_EN_BREF}</p>
+            </EnBref>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
               Apprenez à utiliser ChatGPT et l’IA pour préparer vos descriptifs, structurer vos
               postes, créer des variantes et accélérer la rédaction de vos devis — tout en gardant

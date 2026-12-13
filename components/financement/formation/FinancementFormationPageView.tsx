@@ -428,9 +428,9 @@ export function FinancementFormationPageView() {
             <AllerPlusLoin
               links={[
                 { href: LINKS.financementConstructys, label: 'Guide Constructys — démarches' },
+                { href: LINKS.blogFinancerFormationIaConstructys, label: 'Étapes Constructys ou Atlas (blog)' },
+                { href: LINKS.blogFormationIaInterIntraBtp, label: 'Formation IA inter ou intra BTP' },
                 { href: LINKS.formations, label: 'Catalogue des formations IA BTP' },
-                { href: LINKS.formationIaMaitriseOeuvre, label: 'Formation IA maîtrise d’œuvre' },
-                { href: LINKS.parcoursMetiers, label: 'Parcours métiers IA BTP' },
                 { href: FINANCEMENT_FORMATION_BLOG_FSE, label: 'Article d’information FSE+ (blog)' },
                 { href: LINKS.contact, label: 'Demander un devis' },
               ]}

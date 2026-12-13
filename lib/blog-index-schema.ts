@@ -2,7 +2,7 @@
  * JSON-LD @graph — index blog : CollectionPage, ItemList, Blog (BlogPosting enrichis), SearchAction.
  */
 
-import type { BlogArticle } from '@/lib/blog';
+import type { BlogArticle, BlogCategoryId } from '@/lib/blog';
 import { getBlogArticleCanonicalPath } from '@/lib/blog-article-path';
 import {
   BLOG_CATEGORIES,
@@ -48,17 +48,24 @@ export type BlogIndexSchemaOptions = {
   canonicalPath: string;
   /** Dernière modification connue (ex. article le plus récent). */
   dateModifiedIso: string;
+  /** Si défini, JSON-LD limité à la catégorie (pages `/blog/categorie/…`). */
+  categoryId?: BlogCategoryId;
 };
 
 export function buildBlogListingJsonLd(
   options: BlogIndexSchemaOptions
 ): Record<string, unknown> {
-  const articles = getAllArticles();
+  const allArticles = getAllArticles();
+  const articles = options.categoryId
+    ? allArticles.filter((a) => getArticleCategory(a.slug) === options.categoryId)
+    : allArticles;
   const canonicalUrl = `${BASE}${options.canonicalPath.replace(/\/$/, '') || '/'}`;
-  const pagePath = options.canonicalPath.replace(/\/$/, '') || '/blog';
   const webpageId = `${canonicalUrl}#webpage`;
   const itemListId = `${canonicalUrl}#itemlist`;
   const blogId = `${BASE}/blog#blog`;
+  const categoryLabel = options.categoryId
+    ? BLOG_CATEGORIES[options.categoryId]
+    : null;
 
   const itemListElements = articles.map((a, i) => ({
     '@type': 'ListItem',
@@ -73,20 +80,28 @@ export function buildBlogListingJsonLd(
     '@type': 'CollectionPage',
     '@id': webpageId,
     url: canonicalUrl,
-    name: 'Blog Formation IA pour le BTP — guides, prompts & cas d’usage',
-    description: `${articles.length} articles et guides sur l’IA dans le BTP (devis, appels d’offres, ChatGPT, Constructys).`,
+    name: categoryLabel
+      ? `Articles IA BTP — ${categoryLabel}`
+      : 'Blog Formation IA pour le BTP — guides, prompts & cas d’usage',
+    description: categoryLabel
+      ? `${articles.length} articles « ${categoryLabel} » sur l’IA pour le BTP — Laure Olivié, OFC Création d'Entreprise, Qualiopi, présentiel Île-de-France.`
+      : `${allArticles.length} articles et guides sur l’IA dans le BTP (devis, appels d’offres, ChatGPT, Constructys).`,
     isPartOf: { '@id': `${BASE}/#website` },
     inLanguage: 'fr-FR',
     dateModified: options.dateModifiedIso,
     mainEntity: { '@id': itemListId },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${BASE}/blog?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    ...(categoryLabel
+      ? { about: categoryLabel }
+      : {
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: `${BASE}/blog?q={search_term_string}`,
+            },
+            'query-input': 'required name=search_term_string',
+          },
+        }),
   };
 
   const itemList: Record<string, unknown> = {

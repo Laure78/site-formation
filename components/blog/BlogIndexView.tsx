@@ -24,23 +24,40 @@ import { formatNoteSatisfactionSur5 , formatNoteSatisfactionAffichageComplet } f
 import { blogCategoryListingHref, blogIndexListingHref } from '@/lib/blog-index-urls';
 
 const STARTER_SLUGS = [
-  'formation-ia-btp-guide-complet-2026',
-  'chatgpt-devis-btp-methode-2026',
+  'ia-btp-par-ou-commencer',
   'financer-formation-ia-constructys',
+  'ia-courriers-mails-chantier',
 ] as const;
 
 const TOP_SLUGS = [
   'ia-memoire-technique-appel-offres-guide-2026',
-  'formation-ia-btp-guide-complet-2026',
+  'ia-btp-par-ou-commencer',
   'financer-formation-ia-constructys',
-  '5-cas-usage-chatgpt-pme-batiment',
-  'compte-rendu-chantier-ia-automatiser-gagner-temps',
+  'ia-comparer-devis-offres',
+  'ia-rapport-intervention-doe',
 ] as const;
 
 function resolveBySlugs(slugs: readonly string[]): BlogArticle[] {
   const map = new Map(getAllArticles().map((a) => [a.slug, a]));
   return slugs.map((s) => map.get(s)).filter((a): a is BlogArticle => a != null);
 }
+
+/** Intro H1 — une phrase par catégorie (SEO + lisibilité). */
+const BLOG_CATEGORY_INTROS: Record<BlogCategoryId, string> = {
+  chatgpt:
+    'Fiabilité des réponses, données de chantier, DTU et premiers pas avec ChatGPT ou Claude — méthodes pour le BTP.',
+  devis:
+    'Structurer, comparer et contrôler devis et offres avec l’IA, sans laisser l’outil fixer vos prix.',
+  'appels-offres':
+    'Mémoire technique, CCTP, plans d’exécution et DCE : l’IA prépare, vous validez avant envoi.',
+  financement:
+    'Constructys, OPCO Atlas, format inter ou intra : les étapes pour financer une formation IA Qualiopi.',
+  productivite:
+    'Mails, Excel, relances, DOE et échéances : gagner du temps sur l’administratif chantier et bureau.',
+  metiers:
+    'Usages IA par métier : conducteurs de travaux, MOE, AMO et entreprises spécialisées du BTP.',
+  rh: 'Recrutement et RH dans le BTP : annonces, sourcing et organisation assistés par l’IA.',
+};
 
 export type BlogIndexViewProps = {
   items: BlogArticle[];
@@ -71,6 +88,7 @@ export function BlogIndexView({
   const listingLd = buildBlogListingJsonLd({
     canonicalPath,
     dateModifiedIso: getBlogIndexLastModifiedIso(),
+    categoryId: mode === 'category' ? categoryId : undefined,
   });
   const faqSchema = getFAQSchema(FAQ_BLOG);
 
@@ -95,7 +113,9 @@ export function BlogIndexView({
               : 'Blog Formation IA pour le BTP : ressources et articles'}
           </h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-600 md:text-xl">
-            Guides pratiques sur l&apos;IA pour le BTP, le financement des formations et les gains de productivité.
+            {mode === 'category' && categoryId
+              ? BLOG_CATEGORY_INTROS[categoryId]
+              : "Guides pratiques sur l'IA pour le BTP, le financement des formations et les gains de productivité."}
           </p>
           <p className="mt-2 text-sm font-medium text-slate-700">
             {allCount} articles · satisfaction {formatNoteSatisfactionAffichageComplet()} (OFC)

@@ -28,6 +28,7 @@ const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
 export const LLMS_TXT_LAST_UPDATED = '2026-12-13';
+/** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -92,23 +93,46 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Sources et licences des données](${BASE}/appels-offres/sources)
 - Pour préparer une réponse avec l'IA : [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) · [Analyser un DCE avec l'IA](${BASE}/ia-analyse-dce-btp)
 
-## Blog (sélection)
-- [Fiabilité de l'IA dans le BTP : vérifier ChatGPT et Claude](${BASE}/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
-- [IA et données de chantier (RGPD) : quoi envoyer à ChatGPT ou Claude](${BASE}/blog/ia-donnees-chantier-rgpd)
-- [Mémoire technique avec l'IA depuis son devis](${BASE}/blog/ia-memoire-technique-devis)
-- [Financer une formation IA : Constructys ou Atlas](${BASE}/blog/financer-formation-ia-constructys)
-- [Formation IA inter ou intra BTP](${BASE}/blog/formation-ia-inter-intra-btp)
-- [IA dans le BTP : par où commencer](${BASE}/blog/ia-btp-par-ou-commencer)
-- [Comparer devis et offres avec l'IA](${BASE}/blog/ia-comparer-devis-offres)
-- [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)
-- [IA maîtrise d'œuvre — usages](${BASE}/blog/ia-maitrise-oeuvre-usages)
-- [Dépouillement offres avec l'IA](${BASE}/blog/tuto-depouillement-offres-ia)
-- [Travaux modificatifs acquéreurs avec l'IA (MOE)](${BASE}/blog/ia-travaux-modificatifs-acquereurs)
-- [Tuto — skill Claude pour la maîtrise d'œuvre](${BASE}/blog/tuto-skill-claude-maitrise-oeuvre)
-- [Visa des documents d'exécution avec l'IA](${BASE}/blog/ia-visa-documents-execution)
-- [IA et confidentialité des données en maîtrise d'œuvre](${BASE}/blog/ia-confidentialite-donnees-maitrise-oeuvre)
-- [OPR et levée des réserves avec l'IA](${BASE}/blog/ia-opr-levee-reserves)
-- [ChatGPT ou Claude pour la maîtrise d'œuvre](${BASE}/blog/chatgpt-ou-claude-maitrise-oeuvre)
+## Blog (arborescence)
+Hub : ${BASE}/blog
+- ChatGPT & bonnes pratiques → ${BASE}/blog/categorie/chatgpt-bonnes-pratiques
+  - [Par où commencer avec l'IA dans le BTP](${BASE}/blog/ia-btp-par-ou-commencer) (entrée)
+  - [Fiabilité IA BTP — vérifier ChatGPT et Claude](${BASE}/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
+  - [IA et données de chantier (RGPD)](${BASE}/blog/ia-donnees-chantier-rgpd)
+  - [DTU et réglementation avec l'IA](${BASE}/blog/ia-dtu-reglementation)
+  - [Cours LinkedIn Learning « L'IA pour le BTP »](${BASE}/blog/ia-pour-le-btp-cours-linkedin-learning)
+- Appels d'offres → ${BASE}/blog/categorie/appels-offres
+  - [Guide mémoire technique et appels d'offres 2026](${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026) (pilier)
+  - [Mémoire technique depuis son devis](${BASE}/blog/ia-memoire-technique-devis)
+  - [CCTP → plans d'exécution](${BASE}/blog/ia-cctp-plans-execution)
+  - [Analyser un CCAP avec l'IA](${BASE}/blog/analyser-ccap-ia-btp)
+  - [Dépouillement des offres](${BASE}/blog/tuto-depouillement-offres-ia)
+  - [Mémoire de réclamation BTP](${BASE}/blog/memoire-reclamation-btp-ia)
+- Devis & chiffrage → ${BASE}/blog/categorie/devis-chiffrage
+  - [Comparer devis et offres avec l'IA](${BASE}/blog/ia-comparer-devis-offres)
+  - [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)
+- Financement OPCO → ${BASE}/blog/categorie/financement-opco
+  - [Financer une formation IA (Constructys / Atlas)](${BASE}/blog/financer-formation-ia-constructys)
+  - [Formation IA inter ou intra BTP](${BASE}/blog/formation-ia-inter-intra-btp)
+  - [Subrogation Constructys](${BASE}/blog/subrogation-constructys-financement-formation-ia-btp-2026)
+- Productivité & emails → ${BASE}/blog/categorie/productivite-emails
+  - [Courriers et mails de chantier](${BASE}/blog/ia-courriers-mails-chantier)
+  - [Excel et IA pour le BTP](${BASE}/blog/ia-excel-btp)
+  - [Relances devis et factures](${BASE}/blog/ia-relances-devis-factures-btp)
+  - [Recherche dans la boîte mail](${BASE}/blog/ia-recherche-boite-mail)
+  - [Tableau de bord des échéances](${BASE}/blog/ia-tableau-de-bord-echeances-btp)
+  - [Rapport d'intervention et DOE](${BASE}/blog/ia-rapport-intervention-doe)
+  - [ChatGPT BTP : 7 leviers de productivité](${BASE}/blog/chatgpt-btp-7-leviers-productivite-2026)
+- IA par métier → ${BASE}/blog/categorie/ia-par-metier
+  - [IA maîtrise d'œuvre — usages](${BASE}/blog/ia-maitrise-oeuvre-usages)
+  - [Skill Claude maîtrise d'œuvre](${BASE}/blog/tuto-skill-claude-maitrise-oeuvre)
+  - [Visa documents d'exécution](${BASE}/blog/ia-visa-documents-execution)
+  - [OPR et levée des réserves](${BASE}/blog/ia-opr-levee-reserves)
+  - [ChatGPT ou Claude pour la MOE](${BASE}/blog/chatgpt-ou-claude-maitrise-oeuvre)
+  - [Confidentialité données MOE](${BASE}/blog/ia-confidentialite-donnees-maitrise-oeuvre)
+  - [Travaux modificatifs acquéreurs](${BASE}/blog/ia-travaux-modificatifs-acquereurs)
+- Autres catégories : [RH](${BASE}/blog/categorie/rh-recrutement)
+
 
 ## Expertise
 Publics : dirigeants de PME BTP, conducteurs de travaux, chargés d'affaires, maîtres d'œuvre (MOE/MOEX/OPC), bureaux d'études, AMO, fonctions support.

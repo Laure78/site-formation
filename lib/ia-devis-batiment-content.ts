@@ -26,7 +26,7 @@ const PREREQUIS_NIV01_IA_DEVIS =
 export const IA_DEVIS_SEO = {
   title: 'IA devis BTP : structurer vos devis avec l’IA',
   description:
-    'Apprenez à utiliser l’IA pour structurer vos devis BTP, rédiger vos descriptifs et créer vos variantes. Formation IA pour le BTP, présentiel IDF, Qualiopi.',
+    'IA pour structurer vos devis BTP : descriptifs, postes et variantes. Formation IA pour le BTP, présentiel Île-de-France, Qualiopi. Visio découverte.',
   h1: 'Créer et structurer ses devis BTP plus rapidement avec l’IA',
 } as const;
 
@@ -54,6 +54,10 @@ export const IA_DEVIS_HERO_BENEFICES = [
 
 export const IA_DEVIS_REASSURANCE =
   '4 h de pratique • Cas BTP réels • Présentiel en Île-de-France • Organisme certifié Qualiopi' as const;
+
+/** Bloc En bref sous H1 — citable GEO (Laure Olivié + OFC). */
+export const IA_DEVIS_EN_BREF =
+  'Structurer un devis BTP avec ChatGPT ou Claude : descriptifs, postes et variantes plus vite, prix et marges validés par vous. Laure Olivié (OFC Création d’Entreprise) forme en présentiel en Île-de-France, organisme certifié Qualiopi.' as const;
 
 export const IA_DEVIS_PREUVES = [
   { label: 'Formation pratique', detail: 'Session courte, ateliers sur documents réels' },

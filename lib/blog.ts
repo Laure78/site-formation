@@ -2161,8 +2161,33 @@ export function getCommercialLinksForArticle(slug: string): { href: string; labe
   );
 }
 
+/**
+ * Catégories explicites — lot FAQ prospects (12/2026) et overrides stables.
+ * Prioritaire sur les heuristiques de slug.
+ */
+const BLOG_ARTICLE_CATEGORY_BY_SLUG: Partial<Record<string, BlogCategoryId>> = {
+  'ia-fiabilite-btp-verifier-chatgpt-claude': 'chatgpt',
+  'ia-donnees-chantier-rgpd': 'chatgpt',
+  'ia-dtu-reglementation': 'chatgpt',
+  'ia-btp-par-ou-commencer': 'chatgpt',
+  'ia-memoire-technique-devis': 'appels-offres',
+  'ia-cctp-plans-execution': 'appels-offres',
+  'financer-formation-ia-constructys': 'financement',
+  'formation-ia-inter-intra-btp': 'financement',
+  'ia-comparer-devis-offres': 'devis',
+  'ia-courriers-mails-chantier': 'productivite',
+  'ia-excel-btp': 'productivite',
+  'ia-relances-devis-factures-btp': 'productivite',
+  'ia-recherche-boite-mail': 'productivite',
+  'ia-tableau-de-bord-echeances-btp': 'productivite',
+  'ia-rapport-intervention-doe': 'productivite',
+};
+
 /** Détermine la catégorie d'un article à partir du slug */
 export function getArticleCategory(slug: string): BlogCategoryId {
+  const explicit = BLOG_ARTICLE_CATEGORY_BY_SLUG[slug];
+  if (explicit) return explicit;
+
   const s = slug.toLowerCase();
   if (s.includes('cours-gratuits-claude')) return 'chatgpt';
   if (s.includes('appels-d-offres') || s.includes('appels-offres') || s.includes('cctp') || s.includes('ccap') || s.includes('memoire-reclamation') || s.includes('reclamation-btp') || s.includes('memoire-technique') || s.includes('repondre-appel') || s.includes('analyse-dce')) return 'appels-offres';
@@ -2170,6 +2195,7 @@ export function getArticleCategory(slug: string): BlogCategoryId {
     s.includes('financement') ||
     s.includes('financer-formation') ||
     s.includes('formation-ia-btp-ce-qu-il') ||
+    s.includes('formation-ia-inter-intra') ||
     s.includes('intra-btp-constructys') ||
     s.includes('dossier-constructys') ||
     s.includes('fse-2026')
@@ -2194,13 +2220,31 @@ export function getArticleCategory(slug: string): BlogCategoryId {
   if (s.includes('garage-automobile') || s.includes('garage-auto')) return 'metiers';
   if (s.includes('gagner-temps-devis') || s.includes('devis-ia')) return 'devis';
   if (s.includes('avis-google') || s.includes('organisation-chantier') || s.includes('planning-chantier')) return 'productivite';
-  if (s.includes('compte-rendu') || s.includes('cr-chantier') || s.includes('doe') || s.includes('pv-reception')) return 'productivite';
-  if (s.includes('emails') || s.includes('automatiser-vos') || s.includes('emails-clients')) return 'productivite';
+  if (s.includes('compte-rendu') || s.includes('cr-chantier') || s.includes('doe') || s.includes('pv-reception') || s.includes('rapport-intervention')) return 'productivite';
+  if (
+    s.includes('emails') ||
+    s.includes('automatiser-vos') ||
+    s.includes('emails-clients') ||
+    s.includes('courriers') ||
+    s.includes('mails-chantier') ||
+    s.includes('boite-mail') ||
+    s.includes('relances') ||
+    s.includes('excel-btp') ||
+    s.includes('echeances')
+  )
+    return 'productivite';
   if (s.includes('7-taches-administratives') || s.includes('administratives-ia-pme')) return 'productivite';
   if (s.includes('devis') || s.includes('ia-devis')) return 'devis';
   if (s.includes('peintre') || s.includes('peinture')) return 'metiers';
   if (s.includes('ia-et-') || s.includes('remplacer-les')) return 'metiers';
-  if (s.includes('confidentialite-donnees') || s.includes('securite-donnees-chatgpt')) return 'chatgpt';
+  if (
+    s.includes('confidentialite-donnees') ||
+    s.includes('securite-donnees-chatgpt') ||
+    s.includes('donnees-chantier-rgpd') ||
+    s.includes('fiabilite') ||
+    s.includes('dtu-reglementation')
+  )
+    return 'chatgpt';
   if (s.includes('charte-ia')) return 'chatgpt';
   return 'chatgpt'; // défaut : ChatGPT & bonnes pratiques
 }
@@ -2267,8 +2311,8 @@ export const BLOG_FEATURED_SLUGS: string[] = [
 
 /** Cartes secondaires « À la une » sur `/blog` (ordre affiché). */
 export const BLOG_LANDING_SECONDARY_FEATURED_SLUGS: string[] = [
-  'creer-skill-chatgpt-claude-btp',
-  'charte-ia-btp',
+  'ia-btp-par-ou-commencer',
+  'ia-memoire-technique-devis',
 ];
 
 /** Articles mis en avant (résolus depuis le catalogue ; slug inconnu ignoré) */
