@@ -118,7 +118,7 @@ Exemples : charge d’affaires, dirigeant, assistante, métreur, électricien, p
 | `/blog/compte-rendu-chantier-ia-automatiser-gagner-temps` | CR chantier IA | → CDT | conserver |
 | `/blog/chatgpt-devis-btp-methode-2026` | ChatGPT devis BTP | → ChatGPT / devis | conserver |
 | `/blog/5-assistants-ia-btp-chatgpt-productivite` | 5 assistants IA BTP | → NIV-09 | conserver |
-| `/blog/financer-formation-ia-btp-constructys` | financer formation IA Constructys | → financement | conserver |
+| `/blog/financer-formation-ia-constructys` | financer formation IA Constructys | → financement | conserver |
 | `/blog/formation-ia-paris-choisir` | choisir formation IA Paris | → Paris | conserver |
 
 **Ne pas créer** (déjà couvert) : pages « formation IA générative BTP », « formation IA PME BTP » génériques, « formation ChatGPT BTP débutant » séparées du pilier, doorway villes hors contenu distinct.

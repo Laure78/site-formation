@@ -97,6 +97,14 @@ const FAQ_ITEMS: FAQItem[] = [
     q: 'Existe-t-il un retour terrain sur les CR vocaux ?',
     a: `Oui — étude de cas documentée (FFB / CSFE) sur la structuration de CR à partir de notes : <a href="${LINKS.etudesCasCrVocalChantier}">compte rendu vocal chantier BTP</a>.`,
   },
+  {
+    q: "L'IA peut-elle utiliser les photos du chantier ?",
+    a: 'Elle peut décrire une photo et l’intégrer au compte rendu, mais vérifiez chaque description : elle peut se tromper sur un matériau ou un défaut.',
+  },
+  {
+    q: 'Comment vérifier les noms et les dates ?',
+    a: 'Comparez le tableau d’actions avec vos notes d’origine et la feuille de présence. C’est la relecture la plus importante, car les engagements y figurent.',
+  },
 ];
 
 export default function IaCompteRenduChantierPage() {
@@ -257,6 +265,134 @@ export default function IaCompteRenduChantierPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className={OFC_SEC.muted} aria-labelledby="cr-planning-ppsps">
+          <div className="ofc-section-inner max-w-4xl">
+            <h2 id="cr-planning-ppsps" className="font-display text-2xl font-bold text-slate-900">
+              Du compte rendu au planning et au PPSPS : ce que l&apos;IA fait bien, ce qu&apos;elle fait mal
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Dans les questionnaires remplis avant nos formations, plusieurs participants citent les
+              comptes rendus de chantier et de réunion parmi les tâches à accélérer. Les mêmes
+              personnes demandent souvent davantage : le planning, le PPSPS, le suivi des actions.
+              Voici où l&apos;IA est fiable, et où elle ne l&apos;est pas.
+            </p>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="min-w-full text-left text-sm text-slate-700">
+                <thead className="bg-[#F2F2F2] text-slate-900">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Document</th>
+                    <th className="px-4 py-3 font-semibold">Ce que l&apos;IA fait bien</th>
+                    <th className="px-4 py-3 font-semibold">Ce qu&apos;il faut vérifier soi-même</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3 font-medium">Compte rendu de réunion</td>
+                    <td className="px-4 py-3">
+                      Structurer des notes brutes ou une dictée, sortir un tableau d&apos;actions
+                      avec responsable et échéance
+                    </td>
+                    <td className="px-4 py-3">Les noms, les dates, les engagements pris en réunion</td>
+                  </tr>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3 font-medium">Planning court</td>
+                    <td className="px-4 py-3">
+                      Proposer un enchaînement logique des tâches à partir d&apos;une liste et de
+                      durées
+                    </td>
+                    <td className="px-4 py-3">
+                      Les durées réelles, les contraintes du site, les interfaces entre lots
+                    </td>
+                  </tr>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3 font-medium">PPSPS</td>
+                    <td className="px-4 py-3">
+                      Structurer le document, proposer une analyse des risques à partir du mode
+                      opératoire
+                    </td>
+                    <td className="px-4 py-3">
+                      Tout le contenu : la validation reste humaine et engage l&apos;entreprise
+                    </td>
+                  </tr>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3 font-medium">Suivi des observations</td>
+                    <td className="px-4 py-3">
+                      Regrouper les observations de plusieurs CR, repérer celles qui ne sont pas
+                      levées
+                    </td>
+                    <td className="px-4 py-3">L&apos;état réel sur le chantier</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              La règle est la même partout : l&apos;IA met en forme ce que vous lui donnez. Elle ne
+              doit rien ajouter que vous n&apos;ayez pas dit. Dans vos prompts, exigez qu&apos;elle
+              écrive [À COMPLÉTER] quand une information manque. Pour ancrer la méthode en équipe, la{' '}
+              <Link href={LINKS.formationConduiteTravauxSuiviChantier} className={OFC_LINK}>
+                formation IA conduite de travaux et suivi de chantier
+              </Link>{' '}
+              travaille ces cas en présentiel en Île-de-France.
+            </p>
+            <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+              Exemple : des notes brutes au compte rendu (exemple fictif)
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              <strong>Notes dictées en sortie de réunion :</strong> réunion n°7 chantier école,
+              présents MOE, plombier, électricien, nous. Retard livraison menuiseries, arrivée
+              prévue mardi prochain. Électricien doit finir les gaines niveau 1 avant jeudi. MOE
+              demande les fiches techniques des portes coupe-feu. Prochaine réunion même heure dans
+              15 jours.
+            </p>
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="min-w-full text-left text-sm text-slate-700">
+                <thead className="bg-[#F2F2F2] text-slate-900">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">N°</th>
+                    <th className="px-4 py-3 font-semibold">Action</th>
+                    <th className="px-4 py-3 font-semibold">Responsable</th>
+                    <th className="px-4 py-3 font-semibold">Échéance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3">1</td>
+                    <td className="px-4 py-3">Confirmer la date de livraison des menuiseries</td>
+                    <td className="px-4 py-3">Entreprise menuiserie</td>
+                    <td className="px-4 py-3">Mardi [date à compléter]</td>
+                  </tr>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3">2</td>
+                    <td className="px-4 py-3">Terminer les gaines du niveau 1</td>
+                    <td className="px-4 py-3">Électricien</td>
+                    <td className="px-4 py-3">Jeudi [date à compléter]</td>
+                  </tr>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3">3</td>
+                    <td className="px-4 py-3">Transmettre les fiches techniques des portes coupe-feu</td>
+                    <td className="px-4 py-3">[À COMPLÉTER]</td>
+                    <td className="px-4 py-3">[À COMPLÉTER]</td>
+                  </tr>
+                  <tr className="border-t border-slate-200">
+                    <td className="px-4 py-3">4</td>
+                    <td className="px-4 py-3">Prochaine réunion de chantier n°8</td>
+                    <td className="px-4 py-3">Tous</td>
+                    <td className="px-4 py-3">[date à compléter], même heure</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-500">
+              Notez les repères [À COMPLÉTER] : les notes ne disent pas qui doit transmettre les
+              fiches techniques. Une IA bien guidée le signale au lieu de l&apos;inventer. Voir aussi{' '}
+              <Link href="/blog/ia-rapport-intervention-doe" className={OFC_LINK}>
+                rapports d&apos;intervention et DOE avec l&apos;IA
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

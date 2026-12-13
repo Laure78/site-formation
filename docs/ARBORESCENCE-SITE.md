@@ -32,7 +32,7 @@ laureolivie.fr
 ├── BLOG / RESSOURCES
 │   ├── /blog                  Liste des articles
 │   └── /blog/[slug]           Article
-│       ├── /blog/financer-formation-ia-btp-constructys
+│       ├── /blog/financer-formation-ia-constructys
 │       ├── /blog/5-cas-usage-chatgpt-artisans-btp
 │       └── /blog/ia-devis-gain-temps-pme-btp
 │

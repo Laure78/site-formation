@@ -1,0 +1,228 @@
+---
+title: "Comparer deux documents avec l'IA : devis, CCTP, offres"
+seoTitle: "Comparer devis et offres avec l'IA"
+description: "Comparer deux devis, deux CCTP ou plusieurs offres avec l'IA : tableau des écarts, totaux à vérifier, précautions données. Visio découverte."
+slug: ia-comparer-devis-offres
+publishedAt: "2026-12-13"
+updatedAt: "2026-12-13"
+cover: /images/blog/ia-comparer-devis-offres.webp
+coverAlt: "Comparaison de devis et offres BTP avec l'IA"
+keywords:
+  - comparer devis IA
+  - comparer deux CCTP
+  - tableau comparatif d'offres
+  - formation IA pour le BTP
+readingTime: "8 min"
+hideEndCta: true
+enBref: "Comparer deux devis de location, deux offres de sous-traitants ou deux versions d'un CCTP prend du temps et fait rater des écarts. L'IA peut produire en quelques minutes un tableau des différences, poste par poste, avec ce qui est compris ou non dans chaque offre. Deux règles : lui demander de citer la ligne ou l'article d'origine, et recalculer vous-même les totaux."
+relatedSlugs:
+  - tuto-depouillement-offres-ia
+  - ia-donnees-chantier-rgpd
+  - ia-fiabilite-btp-verifier-chatgpt-claude
+faq:
+  - question: "L'IA recalcule-t-elle les totaux sans erreur ?"
+    answer: "Pas toujours. Demandez-lui de reprendre les montants tels qu'écrits, et faites les calculs vous-même ou dans un tableur."
+  - question: "Combien de documents peut-on comparer à la fois ?"
+    answer: "Deux ou trois offres se comparent bien en une fois. Au-delà, procédez par paires ou rangez chaque offre dans un cadre commun."
+  - question: "Faut-il anonymiser les devis ?"
+    answer: "Sur une offre personnelle, retirez les éléments sensibles ou désactivez l'entraînement sur vos données. Sur une offre entreprise, appliquez la règle interne de l'entreprise."
+  - question: "L'IA peut-elle choisir le meilleur fournisseur ?"
+    answer: "Elle met les offres à plat et signale les écarts. Le choix, qui tient compte des délais, des références et de la relation, reste le vôtre."
+---
+
+## Pourquoi comparer à la main fait rater des écarts
+
+Un dirigeant d'une entreprise de menuiserie l'a formulé ainsi dans son questionnaire avant formation : il aimerait que l'IA analyse un document, en sorte les informations principales, puis compare ces données avec un autre document.
+
+C'est un besoin quotidien dans le BTP :
+
+- deux devis de location d'engins ou d'échafaudage pour le même chantier ;
+- trois offres de sous-traitants pour un lot ;
+- deux devis fournisseurs pour les mêmes matériaux ;
+- le CCTP de la consultation et celui du marché signé.
+
+Le problème n'est pas de lire les documents, c'est de les mettre en face. Chaque fournisseur a sa présentation, ses libellés, ses unités, ses conditions en bas de page. Un transport non compris, une franchise d'assurance, une durée minimale de location : ce sont ces détails qui font la différence de prix réelle, et ce sont ceux qu'on rate.
+
+## Le prompt pour un tableau des écarts
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — comparer des documents"
+  text={`Contexte : je suis chargé d'affaires dans une entreprise de menuiserie.
+Voici deux devis de location de nacelle pour le même chantier.
+Rôle : tu es un acheteur rigoureux.
+Action : compare les deux devis poste par poste. Pour chaque poste,
+indique le prix de chaque devis, l'unité et la durée.
+Liste ensuite ce qui est compris dans un devis et pas dans l'autre
+(transport, montage, assurance, carburant, formation, franchise,
+durée minimale). Cite la ligne ou la page d'origine pour chaque
+élément. Si une information manque, écris « non précisé ».
+Ne recalcule aucun total : reprends les montants tels qu'écrits.
+Format : tableau « Poste / Devis A / Devis B / Écart / Source »,
+puis liste « Compris dans A seulement » et « Compris dans B seulement ».
+Ton : factuel.`}
+/>
+
+Pourquoi demander de ne pas recalculer ? Parce que l'IA peut faire des erreurs d'arithmétique ou mal lire un montant. Vous lui demandez de reprendre les chiffres tels quels, et c'est vous qui vérifiez les totaux, ou qui faites le calcul dans un tableur.
+
+<BlogCtaVisio src="blog-ia-comparer-devis-offres" label="Mettre cette méthode dans votre équipe études ?" />
+
+## Devis fournisseurs : ce qui est compris ou non
+
+C'est souvent là que se cache l'écart réel. Une fois le tableau obtenu, demandez une seconde étape :
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — comparer des documents"
+  text={`Action : à partir du tableau, liste les questions à poser à chaque
+fournisseur pour pouvoir comparer à périmètre égal.
+Format : une liste par fournisseur, 5 questions maximum.`}
+/>
+
+Vous obtenez directement le mail de demande de précisions à envoyer, que vous pouvez faire rédiger dans la foulée (voir [rédiger ses mails de chantier avec l'IA](/blog/ia-courriers-mails-chantier)).
+
+## Deux versions d'un CCTP : ce qui a changé
+
+Entre la consultation et le marché, ou entre deux indices, un CCTP peut changer sans que personne ne le signale clairement. Une comparaison ciblée évite les mauvaises surprises :
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — CCTP vers plans"
+  text={`Action : compare la version 1 et la version 2 du CCTP joint.
+Liste uniquement les articles modifiés, ajoutés ou supprimés.
+Pour chacun, cite le numéro d'article, l'ancien texte en résumé,
+le nouveau texte en résumé, et l'impact possible sur le prix
+ou les plans. Ne mentionne pas les articles identiques.
+Format : tableau.`}
+/>
+
+C'est un complément direct de la méthode [retrouver une exigence du CCTP et l'appliquer à ses plans](/blog/ia-cctp-plans-execution).
+
+## Comparer des offres de sous-traitants
+
+Pour comparer plusieurs offres de sous-traitants sur un même lot, ajoutez un cadre commun : les postes de votre propre décomposition (ou du DPGF). Demandez à l'IA de ranger chaque offre dans ce cadre, en signalant les postes absents ou regroupés. Vous voyez immédiatement qui a oublié quoi.
+
+Gardez en tête que le choix ne se fait pas que sur le prix : délais, références, assurances, capacité réelle. L'IA vous aide à mettre les offres à plat ; la décision reste la vôtre.
+
+## Vérifier les calculs et les totaux
+
+Avant d'utiliser le tableau :
+
+1. **Recalculez les totaux** vous-même ou dans un tableur.
+2. **Vérifiez trois lignes au hasard** dans les documents d'origine, grâce à la colonne « Source ».
+3. **Relisez les conditions générales** : l'IA les résume, mais une clause importante peut être mal interprétée.
+4. **Contrôlez les unités** : jour, semaine, forfait, m², ml. Une unité mal lue fausse toute la comparaison.
+
+Pour aller plus loin sur la vérification, voir [comment vérifier une réponse de l'IA](/blog/ia-fiabilite-btp-verifier-chatgpt-claude).
+
+## Et les données des fournisseurs ?
+
+Les devis contiennent des prix négociés et des conditions commerciales. Sur une offre personnelle d'IA, vérifiez vos réglages de confidentialité, ou retirez les éléments sensibles avant d'envoyer. Les règles détaillées sont dans notre article [données de chantier et IA](/blog/ia-donnees-chantier-rgpd).
+
+## Comparer le devis fournisseur et votre budget interne : où ça coince ?
+
+Sur un chantier, vous ne comparez pas seulement deux fournisseurs entre eux : vous comparez aussi **l’offre reçue** à votre estimation interne ou au montant engagé auprès du client. L’écart utile n’est pas toujours le plus bas prix, c’est le poste qui **n’existe que d’un côté** : socle non compris, option oubliée, unité différente (jour versus semaine de nacelle).
+
+Un responsable d’études dans une entreprise de métallerie en Île-de-France utilisait déjà un tableur ; l’IA lui sert à **homogénéiser les libellés** avant import. Il garde la règle : jamais de décision achat sans ouvrir les PDF sources sur trois lignes au hasard.
+
+### Comment ranger plusieurs offres de sous-traitants dans un même cadre ?
+
+Quand vous avez trois ou quatre offres sur un lot, demandez d’abord une **décomposition commune** (la vôtre ou extraite du DPGF), puis faites remplir chaque colonne offre sans fusionner les postes.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — offres dans un cadre DPGF"
+  text={`Contexte : je compare des offres de sous-traitance pour le lot […].
+Je joins le cadre de prix (décomposition ou extrait DPGF)
+et les offres A, B, C.
+Rôle : acheteur travaux.
+Action : pour chaque ligne du cadre, indique le montant
+ou « absent » dans chaque offre, l'unité et une courte note
+si l'offre regroupe plusieurs postes. Cite la page de chaque
+montant. Ne calcule pas de total général.
+Signale les postes du cadre sans réponse dans aucune offre.
+Format : tableau « Poste cadre / Offre A / Offre B / Offre C / Source ».
+Ton : factuel.`}
+/>
+
+Ensuite seulement, vous recalculez les totaux et vous préparez les questions à poser aux candidats — comme dans la section sur les fournisseurs.
+
+## Détailer une comparaison pour le dossier chantier
+
+Un tableau IA n’a de valeur que s’il est **archivé** : date, version des documents comparés, nom du chantier (ou repère interne), décision prise. Sur les marchés publics en tant qu’entreprise attributaire, cette trace peut servir en cas de contestation fournisseur ou pour justifier un choix technique auprès du maître d’œuvre.
+
+L’IA peut faire gagner du temps sur la mise en forme ; elle ne remplace pas votre analyse des **délais, assurances, références chantier et capacité réelle** de l’entreprise pressentie. Pour le dépouillement côté maître d’ouvrage ou maîtrise d’œuvre, le guide [tutoriel dépouillement des offres avec l’IA](/blog/tuto-depouillement-offres-ia) complète cette logique — toujours avec relecture humaine des pièces officielles.
+
+## Locations, sous-traitance et petits montants : les pièges récurrents
+
+Les comparaisons « simples » sont souvent celles qui coûtent le plus cher. Location d’engin avec **durée minimale** facturée, échafaudage sans filet de sécurité compris, livraison béton avec fuseau horaire strict : chaque ligne a une unité différente. Demandez systématiquement à l’IA de créer une colonne **Unité / Quantité supposée** et de signaler les postes où l’unité change entre les documents.
+
+Pour la sous-traitance, ajoutez une lecture **qualitative** que l’IA ne décide pas : délai d’intervention annoncé, pénalités évoquées, clauses d’assurance, références similaires. Vous pouvez lui demander de **résumer en trois lignes** ce que chaque offre propose sur ces thèmes, en citant la page, puis de conclure par « points à clarifier » plutôt que par une recommandation.
+
+Une chargée d’affaires en Île-de-France comparait chaque vendredi quatre devis « urgents » pour le lundi. En standardisant le prompt et en archivant le tableau, elle a réduit le temps passé — et surtout évité deux commandes au mauvais périmètre la même année. Le gain peut être réel, mais les totaux et les clauses restent **votre** responsabilité.
+
+Nommez vos fichiers exports avec la date et la version des devis (`2026-03-12_nacelle_A-B`) : quand un fournisseur conteste un mois plus tard, vous retrouvez la comparaison sans refaire le travail.
+
+## Comparer une offre « forfait » et une offre « au poste »
+
+Deux fournisseurs peuvent arriver au même total avec des logiques opposées : l’un regroupe la pose et la fourniture, l’autre détaille chaque ligne. Demandez à l’IA de **reconstituer un périmètre commun** avant de parler d’écart de prix : colonne « équivalent forfait / détail », unité normalisée, mention « non comparable sans précision » quand un poste n’a pas d’équivalent. Vous évitez ainsi de commander le moins cher sur le papier alors qu’il manque une prestation incluse chez le concurrent.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — forfait vs détail"
+  text={`Contexte : deux devis pour le même besoin chantier. L'un est au forfait,
+l'autre décomposé. Je joins les deux PDF.
+Rôle : acheteur travaux.
+Action : aligne chaque ligne du devis détaillé sur une ligne du forfait
+ou écris « absent du forfait » / « absent du détail ». Reprends les montants
+tels qu'écrits, sans totaliser. Cite page et libellé.
+Format : tableau « Poste / Forfait / Détail / Commentaire périmètre ».
+Ton : factuel.`}
+/>
+
+### Cas terrain : façades et options de nacelle
+
+Une entreprise de ravalement en Île-de-France comparait régulièrement trois locations de nacelle pour des façades en cœur d’îlot. Un devis incluait l’opérateur, l’autre non ; un troisième mentionnait une durée minimale de location en petits caractères. Le tableau IA a mis en évidence les postes « compris dans A seulement » ; le chargé d’affaires a négocié au téléphone avant de signer. Il archive désormais le tableau avec la commande signée : en cas de surfacturation, la colonne « Source » lui fait gagner du temps, sans remplacer la relecture du bon de commande.
+
+## Tracer les questions envoyées aux fournisseurs
+
+Une comparaison propre se termine souvent par **cinq questions** à chaque candidat. Faites rédiger ces questions par l’IA à partir du tableau des écarts, puis enregistrez-les dans le dossier chantier avec la date d’envoi et la date de réponse. Si la réponse modifie le devis, relancez une comparaison sur la version mise à jour plutôt que de corriger de mémoire le premier tableau.
+
+Pour les échanges formels avec le maître d’œuvre ou le client sur un écart de prix, les formulations passent par [courriers et mails de chantier](/blog/ia-courriers-mails-chantier) — toujours avec relecture humaine des montants.
+
+## Quand la comparaison concerne le CCTP et non le prix
+
+Parfois l’enjeu n’est pas le tarif mais **l’adéquation technique** : deux mémoires ou deux fiches techniques pour le même ouvrage. Utilisez le même principe de citation (article, page, « non précisé ») et refusez toute synthèse qui recommande un fournisseur : demandez « points de clarification » uniquement. Cela prolonge la logique [comparer deux versions de CCTP](/blog/ia-cctp-plans-execution) lorsque vous recevez une proposition modificative d’un sous-traitant.
+
+## Comparer plusieurs devis reçus à J+1 après une consultation urgente
+
+Quand les offres arrivent le même jour pour un besoin chantier urgent, la priorité est de **séparer comparabilité et décision**. L’IA produit le tableau en une passe ; vous bloquez dix minutes pour recalculer les totaux et téléphoner aux deux fournisseurs sur les lignes « non précisé ». Ne commandez pas tant qu’une ligne majeure (transport, mise en service, reprise de support) reste floue : le moins cher incomplet devient souvent le plus cher en exécution.
+
+### Cas terrain : métallerie et acier de structure
+
+Un responsable d’études en métallerie en Île-de-France recevait trois propositions pour une livraison acier avec délai serré. Le tableau IA a révélé que seul un devis incluait la **galvanisation** explicite ; les autres renvoyaient à une note en page 4. La commande a été passée après clarification écrite, pas sur le montant de la ligne 1. L’archive du tableau joint au mail de confirmation lui a servi un mois plus tard, lors d’une facture contestée.
+
+<BlogCtaVisio src="blog-ia-comparer-devis-offres" label="Réservez votre visio découverte gratuite" />
+
+## FAQ
+
+### L'IA recalcule-t-elle les totaux sans erreur ?
+
+Pas toujours. Demandez-lui de reprendre les montants tels qu'écrits, et faites les calculs vous-même ou dans un tableur.
+
+### Combien de documents peut-on comparer à la fois ?
+
+Deux ou trois offres se comparent bien en une fois. Au-delà, procédez par paires ou rangez chaque offre dans un cadre commun.
+
+### Faut-il anonymiser les devis ?
+
+Sur une offre personnelle, retirez les éléments sensibles ou désactivez l'entraînement sur vos données. Sur une offre entreprise, appliquez la règle interne de l'entreprise.
+
+### L'IA peut-elle choisir le meilleur fournisseur ?
+
+Elle met les offres à plat et signale les écarts. Le choix, qui tient compte des délais, des références et de la relation, reste le vôtre.
+
+## Pour aller plus loin
+
+- [Formation IA et appels d'offres BTP](/formations/ia-appels-offre-btp)
+- [IA devis bâtiment](/ia-devis-batiment)
+- [Analyser des offres avec l'IA](/ia-analyse-offres-moe)
+- [Appliquer le CCTP aux plans d'exécution](/blog/ia-cctp-plans-execution)
+
+<BlogCtaVisio src="blog-ia-comparer-devis-offres" />
+

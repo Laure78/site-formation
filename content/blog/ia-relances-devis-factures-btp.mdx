@@ -1,0 +1,230 @@
+---
+title: "Automatiser ses relances (devis, factures, fournisseurs) avec l'IA"
+seoTitle: "Relances devis et factures avec l'IA"
+description: "Relancer devis, factures et fournisseurs sans y passer vos matinées : tableau de suivi, niveaux de ton, skill Claude. Visio découverte gratuite."
+slug: ia-relances-devis-factures-btp
+publishedAt: "2026-12-13"
+updatedAt: "2026-12-13"
+cover: /images/blog/ia-relances-devis-factures-btp.webp
+coverAlt: "Relances devis et factures BTP préparées avec l'IA"
+keywords:
+  - IA relances devis factures
+  - relance devis automatique
+  - relance fournisseur bon de livraison
+  - formation IA pour le BTP
+readingTime: "8 min"
+hideEndCta: true
+enBref: "Devis envoyés sans réponse, factures non réglées, bons de livraison jamais revenus : dans une PME du BTP, ce qui n'est pas relancé se perd. L'IA ne remplace pas le suivi, mais elle fait gagner beaucoup de temps sur deux étapes : repérer ce qui doit être relancé dans un tableau de suivi, et rédiger chaque relance au bon niveau de fermeté. L'envoi reste sous votre contrôle."
+relatedSlugs:
+  - ia-relances-sous-traitants-chantier
+  - ia-donnees-chantier-rgpd
+  - ia-courriers-mails-chantier
+faq:
+  - question: "L'IA peut-elle envoyer les relances toute seule ?"
+    answer: "Avec certaines connexions à la messagerie, elle peut préparer des brouillons. Gardez l'envoi sous votre contrôle : une relance envoyée à tort coûte plus cher que le temps gagné."
+  - question: "Faut-il un abonnement payant ?"
+    answer: "Pour rédiger des relances à partir d'un tableau, une version gratuite suffit pour commencer. Pour les skills et les connexions à la messagerie, une offre payante est nécessaire."
+  - question: "Comment éviter un ton trop insistant ?"
+    answer: "Définissez vos niveaux de relance et donnez un exemple de mail pour chaque niveau. L'IA reprendra votre style."
+  - question: "Et les données des clients ?"
+    answer: "Retirez les données personnelles et bancaires du tableau, ou utilisez une offre entreprise. Voir données de chantier et IA."
+---
+
+## Ce qui se perd sans suivi
+
+Les questionnaires remplis avant mes formations décrivent tous le même problème, sous des formes différentes :
+
+- un directeur veut relancer automatiquement ses devis trente jours après envoi ;
+- une assistante dit avoir du mal à suivre ce qui est envoyé, pas envoyé, à relancer pour la facturation ;
+- une autre assistante doit reprendre chaque commande et relancer chaque fournisseur plusieurs fois par semaine pour obtenir les bons de livraison émargés ;
+- une commerciale consulte chaque matin son tableau pour savoir quel dossier attend un devis, un rendez-vous ou une validation.
+
+Derrière ces relances, il y a du chiffre d'affaires (un devis non relancé est souvent un devis perdu), de la trésorerie (une facture non relancée) et de la conformité (un bon de livraison manquant bloque une facture fournisseur).
+
+## Un tableau de suivi simple comme point de départ
+
+L'IA ne peut relancer que ce qu'elle connaît. Le point de départ, c'est donc un tableau de suivi, même simple :
+
+| Colonne | Exemple |
+|---|---|
+| Type | Devis / Facture / Commande fournisseur |
+| Référence | D-2026-145 |
+| Destinataire | [Client] ou [Fournisseur] |
+| Montant | 12 400 € HT |
+| Date d'envoi ou d'échéance | 05/11/2026 |
+| Statut | Envoyé / Relancé 1 / Relancé 2 / Réglé |
+| Date de la dernière relance | 20/11/2026 |
+
+Si ce tableau n'existe pas, l'IA peut vous aider à le construire et à écrire les formules qui signalent automatiquement ce qui est à relancer (voir [Excel et IA pour le BTP](/blog/ia-excel-btp)).
+
+<BlogCtaVisio src="blog-ia-relances-devis-factures-btp" label="Structurer vos relances avec Claude en formation ?" />
+
+## Faire repérer ce qui doit être relancé
+
+Chaque semaine, déposez votre tableau (sans données sensibles) et demandez :
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — relance"
+  text={`Contexte : voici mon tableau de suivi des devis, factures et commandes
+au [date du jour].
+Rôle : tu es l'assistant administratif de l'entreprise.
+Action : liste les lignes à relancer selon ces règles :
+devis envoyés depuis plus de 30 jours sans réponse ;
+factures dont l'échéance est dépassée ;
+commandes livrées sans bon de livraison émargé depuis plus de 7 jours.
+Pour chaque ligne, indique le niveau de relance (1, 2 ou 3)
+d'après la colonne « Statut ».
+Format : tableau « Référence / Destinataire / Motif / Niveau ».
+Ton : factuel.`}
+/>
+
+## Faire rédiger les relances au bon niveau
+
+Une relance ne s'écrit pas de la même façon au premier et au troisième envoi. Donnez à l'IA vos règles une fois pour toutes :
+
+- **Niveau 1** : rappel cordial, on suppose un oubli.
+- **Niveau 2** : plus direct, on demande une date de réponse ou de règlement.
+- **Niveau 3** : ferme, on rappelle les conditions (échéance, pénalités prévues au contrat) et on annonce la suite.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — relance"
+  text={`Action : rédige les mails de relance pour chaque ligne du tableau
+ci-dessus, selon le niveau indiqué. Reprends la référence et le montant
+exacts. Pour un devis, propose un court échange téléphonique.
+Pour une facture, rappelle l'échéance. Pour un bon de livraison,
+demande l'envoi du bon émargé sous 48 h.
+Format : un mail par ligne, 6 lignes maximum, avec un objet.
+Ton : professionnel, adapté au niveau.`}
+/>
+
+Pour des relances de paiement qui vont jusqu'à la mise en demeure, faites valider le dernier niveau par la direction. Pour la rédaction des autres mails de chantier, voir [rédiger ses mails de chantier avec l'IA](/blog/ia-courriers-mails-chantier).
+
+## Aller plus loin : skill ou connexion à la messagerie
+
+Quand la méthode fonctionne, deux étapes permettent de gagner encore du temps :
+
+- **Un skill de relance** (dans Claude) ou un projet dédié (ChatGPT ou Claude) qui contient vos règles, vos modèles et votre signature. Vous n'avez plus qu'à déposer le tableau.
+- **Une connexion à la messagerie**, avec une offre adaptée et l'accord de votre service informatique : l'IA peut alors préparer les brouillons de relance directement dans votre boîte mail.
+
+Dans les deux cas, gardez la main : l'IA prépare, vous vérifiez et vous envoyez.
+
+## Qui relance quoi : commercial, admin ou direction ?
+
+Sans règle interne, deux personnes peuvent relancer le même client la même semaine — ou personne, parce que chacun croit que c'est à l'autre. Dans les PME du BTP que je forme en présentiel en Île-de-France, nous posons souvent ce cadre simple :
+
+| Type | Qui rédige en général | Qui valide l'envoi |
+| --- | --- | --- |
+| Devis commercial | Commercial ou chargé d'affaires | Commercial |
+| Factures clients | Administration | Direction ou admin selon montant |
+| Fournisseurs / BL | Achats ou admin | Responsable qui a commandé |
+| Litige / niveau 3 | IA prépare, humain écrit la fin | Direction |
+
+L'IA s'intègre **après** cette répartition : elle prépare les brouillons pour la bonne personne, pas à la place du circuit de validation.
+
+### Comment éviter une double relance ?
+
+Ajoutez une colonne « Prochaine action » et « Responsable relance ». Chaque lundi, le prompt de repérage ne liste que les lignes où la date de dernière relance est vide ou dépassée **et** où le statut n'est pas « Réglé » / « Accepté » / « Refusé ». Si un client a répondu au téléphone, mettez à jour le statut avant de lancer l'IA : sinon elle reproposera un mail inutile.
+
+## Cas terrain : second œuvre et bons de livraison bloquants
+
+Dans une entreprise de second œuvre (plâtrerie, isolation, une vingtaine de personnes sur l'Île-de-France), l'assistante listait chaque semaine plus de trente commandes fournisseurs sans bon émargé. Les factures fournisseurs restaient en attente ; la trésorerie « théoriquement » saine affichait pourtant des retards côté achats.
+
+Elle a commencé par un tableau minimal (référence commande, fournisseur, date livraison prévue, statut BL). Puis, chaque vendredi matin :
+
+1. export anonymisé des lignes « livré » sans BL ;
+2. liste à relancer via l'IA (niveau 1 ou 2 selon l'ancienneté) ;
+3. relecture des montants et contacts ;
+4. envoi manuel, mise à jour du statut.
+
+Le gain n'est pas « automatique » : c'est la **régularité** du rituel qui change. L'IA peut faire gagner du temps sur la rédaction des mails ; le suivi reste humain.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — relance"
+  text={`Contexte : je suis assistante dans une PME du BTP. Voici 5 lignes de mon
+tableau (fournisseur, réf commande, date livraison constatée, jours sans BL émargé).
+Règle entreprise : niveau 1 avant 10 jours, niveau 2 entre 10 et 20 jours.
+
+Rôle : assistant administratif BTP.
+
+Action : pour chaque ligne, propose l'objet et le corps d'un mail (max 8 lignes)
+en rappelant la référence commande et en demandant le BL signé sous 48 h.
+N'invente aucun montant ni aucune pénalité non mentionnée dans mes règles.
+
+Format : une section par ligne — Objet / Corps.
+
+Ton : niveau 1 = cordial ; niveau 2 = direct sans menace.`}
+/>
+
+Pour les relances **chantier** (sous-traitants, planning), voir aussi [relances sous-traitants](/blog/ia-relances-sous-traitants-chantier) : le ton et les enjeux de délai ne sont pas identiques à ceux d'un devis bureau.
+
+## Faut-il bloquer un créneau chaque semaine ?
+
+Oui, si vous voulez que les relances sortent. Trente minutes le lundi matin — tableau à jour la veille — suffisent souvent pour une PME jusqu'à une cinquantaine de lignes actives. L'IA ne remplace pas ce créneau : elle le **densifie** (moins de blanc sur la page, plus de temps pour les appels téléphoniques sur les dossiers chauds).
+
+## Garder la main sur l'envoi
+
+Avant d'envoyer une relance préparée par l'IA, vérifiez :
+
+1. **Le statut réel** : la facture n'a-t-elle pas été réglée hier ? Le client n'a-t-il pas répondu par téléphone ?
+2. **Les montants et références** : ils doivent correspondre au document d'origine.
+3. **Le ton** : une relance trop sèche peut abîmer une relation commerciale de longue date.
+4. **Le destinataire** : la bonne personne, pas un contact obsolète.
+
+## Relancer un devis sans paraître pressé
+
+Un devis oublié côté client n’est pas toujours un refus : parfois le dossier est en attente de budget, de validation MOA ou d’un autre lot. L’IA aide à **varier l’angle** — rappel cordial, proposition de créneau téléphonique, question sur un point technique du projet — sans répéter le même mail deux semaines de suite. Donnez-lui la date d’envoi initial, le montant exact et ce que vous acceptez d’offrir (visite, précision sur le phasage) ou ce que vous refusez (remise non validée).
+
+### Cas terrain : couverture et devis « saison haute »
+
+Dans une entreprise de couverture en petite couronne (effectif stable, beaucoup de demandes entre mars et juin), le dirigeant voyait des devis de plus de 45 jours sans réponse devenir des « non » implicites. L’assistante a ajouté une colonne « motif de silence présumé » (budget, intempéries, autre chantier en cours) remplie au téléphone quand le client répond. Le prompt de relance niveau 1 intègre ce motif : moins de mails génériques, plus de phrases liées au projet. Les montants et délais annoncés dans le mail restent **contrôlés** sur le devis PDF avant envoi.
+
+## Relances fournisseurs et litiges : ne pas mélanger les registres
+
+Une relance pour un bon de livraison manquant n’a pas le même enjeu qu’une mise en demeure sur une facture impayée. Créez dans votre tableau un code « type de relance » et, dans le projet IA, une instruction : « si le type est litige, ne rédige qu’un brouillon factuel sans menace juridique ». Pour les courriers plus sensibles, voir [courriers et mails de chantier](/blog/ia-courriers-mails-chantier) : l’IA structure, la direction tranche.
+
+## Boucler avec la réunion de direction (quinze minutes)
+
+Chaque semaine, exportez les lignes « niveau 2 et 3 » et demandez une synthèse en cinq puces : montant total concerné, ancienneté moyenne, trois dossiers à traiter au téléphone en priorité. Ce compte rendu interne ne part pas tel quel chez le client ; il sert à répartir les appels entre commercial et dirigeant. Une PME de menuiserie en Île-de-France a adopté ce rituel le jeudi après-midi : l’IA réduit le temps de mise en forme, mais **chaque promesse de délai ou d’échécancier** est validée à l’oral avant envoi du mail préparé.
+
+Pour verrouiller les formules du tableau de suivi, l’article [Excel et IA pour le BTP](/blog/ia-excel-btp) détaille les contrôles à faire avant d’automatiser les alertes « à relancer ».
+
+## Factures clients : relance cordiale et mention des moyens de règlement
+
+Sur les factures, le niveau 1 peut rappeler l’échéance, le numéro de facture, le montant HT et les coordonnées bancaires **telles qu’elles figurent sur la facture originale** — sans que l’IA ne reformule un RIB. Collez l’extrait de la facture ou décrivez les champs exacts dans le prompt. Si le client a un accord de paiement particulier (acompte, échéancier signé), indiquez-le : sinon la relance contredit votre propre courrier de la semaine précédente.
+
+### Cas terrain : génie civil et factures MOA en retard
+
+Une entreprise de génie civil en Île-de-France suivait une douzaine de factures MOA sur des petits ouvrages VRD. Les relances génériques irritaient un donneur d’ordre habituel. En ajoutant au tableau la colonne « contact compta MOA » et en personnalisant le mail avec le nom du marché (sans données personnelles dans le chat), l’assistante a réduit les allers-retours téléphoniques. Chaque relance niveau 2 est désormais relue par le dirigeant au-dessus de 15 000 € HT ; l’IA prépare, **le seuil de validation** appartient à l’entreprise.
+
+## Noter les réponses orales avant de relancer par mail
+
+Si un client dit « je règle vendredi », mettez à jour le statut et la colonne « prochaine action » avant de lancer le prompt hebdomadaire. Sinon vous risquez une relance le jeudi soir qui contredit la promesse orale. Un compte rendu interne de deux lignes suffit : date, interlocuteur, engagement annoncé, pièce attendue.
+
+<BlogCtaVisio src="blog-ia-relances-devis-factures-btp" label="Réservez votre visio découverte gratuite" />
+
+## FAQ
+
+### L'IA peut-elle envoyer les relances toute seule ?
+
+Avec certaines connexions à la messagerie, elle peut préparer des brouillons. Gardez l'envoi sous votre contrôle : une relance envoyée à tort coûte plus cher que le temps gagné.
+
+### Faut-il un abonnement payant ?
+
+Pour rédiger des relances à partir d'un tableau, une version gratuite suffit pour commencer. Pour les skills et les connexions à la messagerie, une offre payante est nécessaire.
+
+### Comment éviter un ton trop insistant ?
+
+Définissez vos niveaux de relance et donnez un exemple de mail pour chaque niveau. L'IA reprendra votre style.
+
+### Et les données des clients ?
+
+Retirez les données personnelles et bancaires du tableau, ou utilisez une offre entreprise. Voir [données de chantier et IA](/blog/ia-donnees-chantier-rgpd).
+
+## Pour aller plus loin
+
+- [Formation maîtriser Claude AI pour le BTP](/formations/maitriser-claude-ai-btp)
+- [Courriers et mails de chantier avec l'IA](/blog/ia-courriers-mails-chantier)
+- [Excel et IA pour le BTP](/blog/ia-excel-btp)
+
+<BlogCtaVisio src="blog-ia-relances-devis-factures-btp" />
+

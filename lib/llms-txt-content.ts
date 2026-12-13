@@ -27,7 +27,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-12';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-13';
 
 export function buildLlmsTxtContent(): string {
   const refs = formatReferencesLlmsLine();
@@ -95,8 +95,12 @@ ${parcoursGeoLine}${parcoursPagesLines}
 ## Blog (sélection)
 - [Fiabilité de l'IA dans le BTP : vérifier ChatGPT et Claude](${BASE}/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
 - [IA et données de chantier (RGPD) : quoi envoyer à ChatGPT ou Claude](${BASE}/blog/ia-donnees-chantier-rgpd)
+- [Mémoire technique avec l'IA depuis son devis](${BASE}/blog/ia-memoire-technique-devis)
+- [Financer une formation IA : Constructys ou Atlas](${BASE}/blog/financer-formation-ia-constructys)
+- [Formation IA inter ou intra BTP](${BASE}/blog/formation-ia-inter-intra-btp)
+- [IA dans le BTP : par où commencer](${BASE}/blog/ia-btp-par-ou-commencer)
+- [Comparer devis et offres avec l'IA](${BASE}/blog/ia-comparer-devis-offres)
 - [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)
-- [Financer une formation IA BTP avec Constructys](${BASE}/blog/financer-formation-ia-btp-constructys)
 - [IA maîtrise d'œuvre — usages](${BASE}/blog/ia-maitrise-oeuvre-usages)
 - [Dépouillement offres avec l'IA](${BASE}/blog/tuto-depouillement-offres-ia)
 - [Travaux modificatifs acquéreurs avec l'IA (MOE)](${BASE}/blog/ia-travaux-modificatifs-acquereurs)

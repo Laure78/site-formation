@@ -7,9 +7,9 @@ import { CtaDevis } from '@/components/CtaDevis';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
-import { ACCUEIL_MAQUETTE_ICON_STROKE } from '@/components/landing/accueil/accueil-maquette-icons';
 
 const VISIO_SRC = 'accueil-cta-final';
+const ICON_STROKE = 1.875;
 
 /** CTA final accueil — bandeau bleu électrique + visio + devis. */
 export function AccueilCtaFinalSection() {
@@ -34,7 +34,7 @@ export function AccueilCtaFinalSection() {
             />
             <div className="relative z-10 min-w-0 max-w-xl">
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
-                <CalendarDays className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
+                <CalendarDays className="h-5 w-5" strokeWidth={ICON_STROKE} aria-hidden />
               </div>
               <h2
                 id="accueil-cta-final"

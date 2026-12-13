@@ -33,7 +33,7 @@ export const LINKS = {
   /** Article — 8 usages IA terrain pour conducteur de travaux BTP */
   blogIaConducteurTravauxUsages: '/blog/comment-ia-gagne-5h-conducteurs-travaux',
   /** Article — financer une formation IA pour les pros du BTP via Constructys */
-  blogFinancerFormationIaBtpConstructys: '/blog/financer-formation-ia-btp-constructys',
+  blogFinancerFormationIaBtpConstructys: '/blog/financer-formation-ia-constructys' /* 301 alias */,
   /** Article — subrogation Constructys, trésorerie & eGestion J-15 (2026) */
   blogSubrogationConstructysFinancementIaBtp:
     '/blog/subrogation-constructys-financement-formation-ia-btp-2026',
@@ -646,6 +646,23 @@ export const LINKS = {
   blogMemoireReclamationBtpIa: '/blog/memoire-reclamation-btp-ia',
   /** Article pilier — répondre aux AO BTP avec l'IA (guide 5 étapes) */
   blogIaMemoireTechniqueAppelOffresGuide2026: '/blog/ia-memoire-technique-appel-offres-guide-2026',
+  /** Article FAQ — mémoire technique depuis le devis */
+  blogIaMemoireTechniqueDevis: '/blog/ia-memoire-technique-devis',
+  /** Article FAQ — financer formation IA Constructys / Atlas (étapes) */
+  blogFinancerFormationIaConstructys: '/blog/financer-formation-ia-constructys',
+  blogIaCctpPlansExecution: '/blog/ia-cctp-plans-execution',
+  blogIaComparerDevisOffres: '/blog/ia-comparer-devis-offres',
+  blogIaCourriersMailsChantier: '/blog/ia-courriers-mails-chantier',
+  blogIaDtuReglementation: '/blog/ia-dtu-reglementation',
+  blogIaExcelBtp: '/blog/ia-excel-btp',
+  blogIaRelancesDevisFacturesBtp: '/blog/ia-relances-devis-factures-btp',
+  blogIaRechercheBoiteMail: '/blog/ia-recherche-boite-mail',
+  blogFormationIaInterIntraBtp: '/blog/formation-ia-inter-intra-btp',
+  blogIaBtpParOuCommencer: '/blog/ia-btp-par-ou-commencer',
+  blogIaTableauDeBordEcheancesBtp: '/blog/ia-tableau-de-bord-echeances-btp',
+  blogIaRapportInterventionDoe: '/blog/ia-rapport-intervention-doe',
+  blogIaDonneesChantierRgpd: '/blog/ia-donnees-chantier-rgpd',
+  blogIaFiabiliteBtpVerifierChatgptClaude: '/blog/ia-fiabilite-btp-verifier-chatgpt-claude',
   /** @deprecated Préférer blogAnalyserCctpMethode20Min */
   blogIaAnalyseCctpMethode: '/blog/analyser-cctp-ia-methode-complete-20-minutes',
   /** @deprecated Doublon blog CCTP — 308 → `blogAnalyserCctpMethode20Min` */

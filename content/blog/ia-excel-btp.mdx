@@ -1,0 +1,222 @@
+---
+title: "Excel et IA : formules et mise en forme pour le BTP"
+seoTitle: "Excel et IA : formules et suivis BTP"
+description: "Formules, mise en forme, tableaux de suivi : comment l'IA vous aide sur Excel au bureau et sur chantier, avec vérification. Visio découverte gratuite."
+slug: ia-excel-btp
+publishedAt: "2026-12-13"
+updatedAt: "2026-12-13"
+cover: /images/blog/ia-excel-btp.webp
+coverAlt: "Tableaux Excel BTP et formules assistées par l'IA"
+keywords:
+  - IA Excel BTP
+  - ChatGPT formule Excel
+  - tableau de suivi chantier Excel
+  - formation IA pour le BTP
+readingTime: "8 min"
+hideEndCta: true
+enBref: "Dans les PME du BTP, Excel reste l'outil de suivi le plus utilisé : devis envoyés, heures d'intérimaires, commandes, factures, chantiers en cours. L'IA aide à écrire les formules, à mettre en forme un tableau existant et à construire un tableau de suivi complet en partant d'une simple description. La règle : toujours tester une formule sur quelques lignes avant de l'appliquer à tout le fichier."
+relatedSlugs:
+  - ia-donnees-chantier-rgpd
+  - ia-fiabilite-btp-verifier-chatgpt-claude
+  - ia-relances-sous-traitants-chantier
+faq:
+  - question: "L'IA peut-elle lire mon fichier Excel ?"
+    answer: "Oui, ChatGPT et Claude acceptent les fichiers Excel en pièce jointe. Retirez les données sensibles avant et vérifiez les chiffres clés dans le fichier d'origine."
+  - question: "Comment vérifier une formule proposée ?"
+    answer: "Testez-la sur trois lignes dont vous connaissez le résultat, puis sur une ligne vide et une ligne avec une donnée manquante."
+  - question: "Faut-il anonymiser le fichier ?"
+    answer: "Oui pour toute donnée personnelle ou bancaire, surtout sur une offre personnelle. Gardez uniquement les colonnes utiles à la demande."
+  - question: "Faut-il un abonnement payant ?"
+    answer: "Pour demander une formule, non. Pour déposer et analyser des fichiers régulièrement, une version payante est plus confortable."
+---
+
+## Les tableaux Excel qui prennent du temps
+
+Quand je demande aux participants quelles tâches leur prennent le plus de temps, les tableaux Excel arrivent en tête dans de nombreuses entreprises. Dans une entreprise d'étanchéité, neuf participants sur dix cochent « Tableaux Excel, suivis ». Dans une entreprise de second œuvre, les six participants citent Excel parmi les fonctionnalités qu'ils veulent découvrir.
+
+Les besoins exprimés sont très concrets :
+
+- un salarié d'une entreprise de menuiserie veut gagner du temps sur ses dossiers Excel, formules et mise en page ;
+- une assistante administrative saisit à la main le pointage des heures d'intérimaires ;
+- une commerciale consulte chaque matin un tableau pour savoir quels dossiers attendent un devis, un rendez-vous ou une relance ;
+- un commercial enregistre ses commandes dans Excel pour suivre son chiffre d'affaires.
+
+## Demander une formule à l'IA et la vérifier
+
+C'est l'usage le plus simple et le plus rentable. Décrivez votre tableau et ce que vous voulez obtenir, en français.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — Excel BTP"
+  text={`Contexte : j'ai un tableau Excel de suivi des devis.
+Colonne A : numéro de devis. Colonne B : client. Colonne C : montant HT.
+Colonne D : date d'envoi. Colonne E : statut (« envoyé », « accepté »,
+« refusé »).
+Rôle : tu es un expert Excel qui explique simplement.
+Action : donne-moi une formule pour la colonne F qui affiche
+« À relancer » si le statut est « envoyé » et que la date d'envoi
+date de plus de 30 jours, sinon rien.
+Explique la formule ligne par ligne.
+Format : la formule, puis l'explication en 3 lignes.
+Ton : pédagogique.`}
+/>
+
+Avant de l'utiliser sur tout le fichier :
+
+1. **Testez sur trois lignes** dont vous connaissez le résultat attendu.
+2. **Vérifiez les noms de colonnes** : l'IA reprend ceux que vous lui avez donnés.
+3. **Attention à la langue d'Excel** : une version française utilise SI, ET, AUJOURDHUI ; précisez-le dans votre demande si besoin, ainsi que le séparateur (point-virgule).
+
+<BlogCtaVisio src="blog-ia-excel-btp" label="Accélérer vos tableaux Excel métier en formation ?" />
+
+## Mettre en forme un tableau existant
+
+Copiez quelques lignes de votre tableau (sans données sensibles) et demandez :
+
+- une mise en forme conditionnelle (montants en retard en rouge, statuts colorés) ;
+- un tableau croisé dynamique pour totaliser par client, par mois ou par chantier ;
+- une liste déroulante pour les statuts, afin d'éviter les fautes de frappe ;
+- un nettoyage des données (doublons, espaces, dates mal saisies).
+
+L'IA vous donne les étapes dans Excel, menu par menu. Si votre version d'Excel ne correspond pas, dites-lui laquelle vous utilisez.
+
+## Construire un tableau de suivi de A à Z
+
+Quand le tableau n'existe pas encore, décrivez le besoin et laissez l'IA proposer la structure.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — Excel BTP"
+  text={`Contexte : je suis assistante administrative dans une PME du BTP.
+Je saisis à la main les heures des intérimaires chaque semaine.
+Rôle : tu es un expert Excel.
+Action : propose la structure d'un tableau de pointage des heures :
+colonnes, formats, formules de total par semaine et par intérimaire,
+et une alerte si un total dépasse [35] heures.
+Format : liste des colonnes avec leur contenu, puis les formules.
+Ton : simple.`}
+/>
+
+Certains outils d'IA peuvent même générer directement le fichier Excel prêt à télécharger. Vérifiez-le comme n'importe quel fichier reçu : formules, formats, totaux.
+
+Le même principe s'applique à un tableau de suivi des devis et des relances (voir [automatiser ses relances avec l'IA](/blog/ia-relances-devis-factures-btp)) ou à un tableau de bord des échéances de l'entreprise (voir [tableau de bord des échéances avec l'IA](/blog/ia-tableau-de-bord-echeances-btp)).
+
+## Analyser un fichier existant
+
+Vous pouvez aussi déposer un fichier Excel dans ChatGPT ou Claude et demander une analyse : totaux par client, évolution mensuelle, dossiers en retard, graphique. C'est pratique pour une synthèse rapide avant une réunion.
+
+Deux précautions :
+
+- **Vérifiez les chiffres clés** dans votre fichier d'origine : l'IA peut mal interpréter une colonne.
+- **Retirez les données sensibles** avant de déposer le fichier : salaires, données personnelles des salariés, coordonnées bancaires. Les règles sont détaillées dans [données de chantier et IA](/blog/ia-donnees-chantier-rgpd).
+
+## Quels tableaux Excel prioriser dans une PME du BTP ?
+
+Toutes les feuilles de calcul ne se prêtent pas au même gain de temps. En formation, nous commençons souvent par celles où une formule mal écrite ou une mise en forme manquante fait **perdre une demi-journée par mois** :
+
+- **Suivi des devis et relances** — lien direct avec la facturation.
+- **Pointage intérimaires ou heures chantier** — totaux hebdomadaires et alertes de dépassement.
+- **Situations de travaux simplifiées** — avancement par lot avant export vers la compta.
+- **Planning opérationnel** — dates de début, jalons, sous-traitants mobilisés (sans remplacer un vrai outil de planning si vous en avez un).
+
+Dans une PME de gros œuvre en Île-de-France (une quinzaine de salariés, pas de ERP chantier unifié), la responsable admin passait chaque vendredi deux heures à « refaire propre » le même tableau d'heures. Une formule SI/ET pour signaler les lignes incomplètes et une mise en forme conditionnelle sur les totaux **peuvent** réduire ce temps ; elle a d'abord testé sur octobre uniquement, puis étendu après contrôle des paies.
+
+### Comment nommer les colonnes pour que l'IA comprenne ?
+
+Plus vos en-têtes sont explicites, moins vous corrigez la formule proposée. Évitez « Col1 », « Data », « OK ». Préférez « Date_envoi_devis », « Statut_devis », « Montant_HT ». Si vous copiez un extrait dans le chat, **gardez la ligne d'en-tête** et indiquez la version d'Excel (Microsoft 365, français).
+
+## Situations de travaux : extraire un récap sans tout casser
+
+Les tableaux de situations mélangent souvent pourcentages, montants HT et numéros de lots. L'IA peut aider à produire une **synthèse par lot** ou un graphique simple, à condition de ne pas lui demander de « certifier » un montant pour facturation.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — Excel BTP"
+  text={`Contexte : extrait de mon tableau de situations (colonnes : Lot, Libellé,
+% d'avancement, Montant marché HT, Montant facturé cumulé).
+Version Excel française, séparateur point-virgule.
+
+Rôle : expert Excel pour le suivi de chantier BTP.
+
+Action : propose une formule ou un TCD pour afficher, par lot, l'écart entre
+le cumul théorique (marché × %) et le montant facturé. Signale en commentaire
+que je dois vérifier les chiffres dans le fichier source avant toute facture.
+
+Format : une formule ou les étapes TCD menu par menu, puis une phrase de
+prudence.
+
+Ton : pédagogique.`}
+/>
+
+Avant toute transmission au client ou au MOE, **recalculez au moins un lot à la main**. L'IA prépare le tableau ; le chargé d'affaires ou le conducteur de travaux valide.
+
+## Bureau et chantier : un fichier ou deux exports ?
+
+Sur le terrain, certains chefs d'équipe notent sur papier ou sur un outil mobile ; le bureau consolide dans Excel le soir. Deux réflexes utiles :
+
+1. **Modèle unique validé** — une seule structure de colonnes, importée chaque semaine.
+2. **Onglet « Brut chantier »** — saisie rapide, puis onglet « Synthèse » avec formules protégées.
+
+Si vous déposez un fichier pour analyse, exportez parfois **uniquement l'onglet utile** en copie anonymisée : fichiers de quinze onglets avec liens croisés fatiguent les outils et augmentent le risque d'interprétation fausse.
+
+## Former une équipe sur Excel et l'IA en présentiel ?
+
+En session inter à Paris 12e ou en intra en Île-de-France, nous enchaînons souvent un atelier « formule de relance » et un atelier « mise en forme du tableau du quotidien » sur des jeux de données anonymisés. Chaque participant repart avec **sa** feuille testée, pas avec un modèle générique copié-collé sans contrôle. Si vos enjeux concernent surtout les relances plutôt que les formules, le parcours se complète naturellement avec [automatiser ses relances](/blog/ia-relances-devis-factures-btp) ; pour la fiabilité des chiffres proposés par l'outil, gardez les réflexes de [vérification IA BTP](/blog/ia-fiabilite-btp-verifier-chatgpt-claude).
+
+## Les limites
+
+- **Les fichiers très lourds** ou avec de nombreux onglets liés sont mal analysés : travaillez sur un extrait.
+- **Les macros** sont à manipuler avec prudence : faites tester toute macro proposée sur une copie du fichier.
+- **La logique métier** (ce qui compte comme « en retard », vos règles de relance) doit venir de vous.
+
+## Protéger les formules quand plusieurs personnes modifient le fichier
+
+Dans les PME du BTP, un tableau « maison » est souvent partagé entre administration, conducteur de travaux et parfois un commercial. L’IA peut vous aider à **verrouiller la structure** : onglet synthèse protégé, liste de validation sur la colonne statut, message d’erreur personnalisé si une date est incohérente. Demandez les étapes menu par menu pour votre version d’Excel, puis testez en saisissant volontairement une ligne fausse.
+
+### Cas terrain : VRD et consolidation des bons de livraison
+
+Une entreprise de voiries en Seine-et-Marne (une dizaine de salariés) recevait chaque soir des photos de bons de livraison depuis les chefs d’équipe. L’assistante recopiait les quantités dans un classeur unique avant facturation client. En ajoutant une colonne « contrôlée » et une formule qui signale un écart supérieur à 5 % entre quantité commandée et quantité livrée, elle a d’abord validé le mois de septembre ligne par ligne avec le conducteur — puis seulement étendu la formule. L’IA avait proposé la logique ; **le seuil de 5 % et la règle « pas de facture sans contrôle »** venaient de l’entreprise.
+
+## Quand exporter en CSV ou en copie avant de questionner l’IA ?
+
+Les fichiers avec liens vers d’autres classeurs, ou quinze onglets dont la moitié est obsolète, fatiguent l’analyse et faussent parfois les totaux. Avant de déposer un fichier ou d’en coller un extrait, exportez **un onglet utile**, sans colonnes bancaires ni téléphones personnels. Indiquez dans le prompt : « voici un extrait, pas le fichier comptable complet ». Si vous travaillez sur les acomptes chantier, gardez les montants tels qu’inscrits dans votre tableau et recalculez les cumuls vous-même avant toute relance client.
+
+Pour croiser ce suivi avec les relances, la méthode décrite dans [automatiser ses relances devis et factures](/blog/ia-relances-devis-factures-btp) repose sur le même tableau : l’IA lit ce que vous avez structuré, pas ce qui est resté dans la tête du commercial.
+
+## Archiver une version figée chaque mois
+
+Un tableau vivant est pratique au quotidien ; il est dangereux en litige si personne ne sait ce qui était affiché le 15 du mois. Une fois par mois, enregistrez une copie `AAAA-MM_nom-tableau.pdf` ou une feuille « Archive » en valeurs seules (collage spécial). L’IA peut vous rappeler la procédure Excel pour figer les formules en valeurs sur une plage donnée ; vous choisissez la date d’archivage et le responsable. Ce réflexe complète les contrôles de [fiabilité des réponses IA](/blog/ia-fiabilite-btp-verifier-chatgpt-claude) dès qu’un chiffre du tableau sert à une décision commerciale ou un courrier au maître d’œuvre.
+
+## Réutiliser un modèle validé d’un chantier à l’autre
+
+Quand un tableau fonctionne sur un dossier, resistez à la tentation de le copier sans réfléchir : les colonnes « statut », « lot » ou « responsable » changent selon l’organisation. L’IA peut comparer **deux versions** de votre modèle et lister les colonnes à renommer, les formules à adapter et les validations à recréer. Vous gardez la logique métier qui a fait ses preuves ; vous évitez les #REF! au premier export.
+
+### Cas terrain : plomberie et suivi des acomptes clients
+
+Une PME de plomberie en Val-de-Marne réutilisait le même fichier « suivi devis » pour les marchés privés. Sur un chantier de copropriété, le conducteur a ajouté une colonne « visa plans » oubliée sur les devis précédents ; la formule de relance se déclenchait trop tôt. En testant le modèle sur **deux lignes fictives** avant import des vrais dossiers, l’équipe a corrigé le seuil de jours. Le gain vient du modèle partagé ; le contrôle reste local à chaque opération.
+
+<BlogCtaVisio src="blog-ia-excel-btp" label="Réservez votre visio découverte gratuite" />
+
+## FAQ
+
+### L'IA peut-elle lire mon fichier Excel ?
+
+Oui, ChatGPT et Claude acceptent les fichiers Excel en pièce jointe. Retirez les données sensibles avant et vérifiez les chiffres clés dans le fichier d'origine.
+
+### Comment vérifier une formule proposée ?
+
+Testez-la sur trois lignes dont vous connaissez le résultat, puis sur une ligne vide et une ligne avec une donnée manquante.
+
+### Faut-il anonymiser le fichier ?
+
+Oui pour toute donnée personnelle ou bancaire, surtout sur une offre personnelle. Gardez uniquement les colonnes utiles à la demande.
+
+### Faut-il un abonnement payant ?
+
+Pour demander une formule, non. Pour déposer et analyser des fichiers régulièrement, une version payante est plus confortable.
+
+## Pour aller plus loin
+
+- [Formation IA bâtiment et travaux publics — Niveau 1](/formations/ia-batiment-travaux-publics)
+- [blog/ia tableau de bord echeances btp](/blog/ia-tableau-de-bord-echeances-btp)
+- [blog/ia relances devis factures btp](/blog/ia-relances-devis-factures-btp)
+
+<BlogCtaVisio src="blog-ia-excel-btp" />
+

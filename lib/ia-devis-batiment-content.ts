@@ -198,6 +198,42 @@ export const IA_DEVIS_CHECKLIST = [
   'Version finale du devis',
 ] as const;
 
+/** Enrichissement FAQ SEO 12/2026 — études de prix vs validation humaine. */
+export const IA_DEVIS_ETUDES_PRIX_TABLE = [
+  {
+    ia: 'Structurer un descriptif de travaux en postes et sous-postes',
+    vous: 'Le prix unitaire de chaque poste',
+  },
+  {
+    ia: 'Rédiger des libellés clairs et homogènes',
+    vous: 'Votre coefficient, votre marge, vos conditions',
+  },
+  {
+    ia: 'Préparer un quantitatif à partir de dimensions que vous donnez',
+    vous: 'Le relevé sur place et la validation des métrés',
+  },
+  {
+    ia: 'Lister les postes souvent oubliés pour un type de chantier',
+    vous: 'La décision de les inclure ou non',
+  },
+  {
+    ia: 'Contrôler la cohérence d’un devis avant envoi',
+    vous: 'La responsabilité de ce que vous signez',
+  },
+] as const;
+
+export const IA_DEVIS_PROMPT_VERIFICATION = `Contexte : voici un devis de [menuiseries extérieures] que je vais envoyer.
+Rôle : tu es un relecteur rigoureux.
+Action : vérifie la cohérence du devis sans modifier les prix :
+pour chaque ligne, quantité × prix unitaire = total ? Le total HT,
+la TVA et le TTC sont-ils cohérents ? Y a-t-il des postes incohérents
+entre eux (une dépose sans repose, une pose sans fourniture) ?
+Des libellés ambigus ? Des postes souvent oubliés pour ce type
+de chantier ?
+Format : liste des anomalies avec le numéro de ligne, puis
+liste des questions à me poser.
+Ton : factuel.`;
+
 export const IA_DEVIS_ERREURS = [
   {
     titre: 'Laisser l’IA inventer les prix',
@@ -250,6 +286,18 @@ export const IA_DEVIS_FAQ = [
     q: 'Comment relier devis IA et métrés / DPGF ?',
     a: `L’IA structure des libellés et des postes ; les quantités définitives restent au métreur. Pour aller plus loin : <a href="${LINKS.formationIaMetreurEconomisteConstruction}">formation IA métreur-économiste</a> ou programme <a href="${LINKS.formationIaEtudesPrixChiffrageBtp}">études de prix et chiffrage</a>.`,
   },
+  {
+    q: 'L’IA peut-elle fixer mes prix ?',
+    a: 'Non. Elle ne connaît ni vos coûts, ni vos temps de pose, ni votre marché. Elle structure et vérifie ; le prix reste votre décision.',
+  },
+  {
+    q: 'Peut-on lui demander un quantitatif à partir d’un plan ?',
+    a: 'Elle peut aider à organiser un quantitatif à partir des dimensions que vous lui donnez. La lecture de plan et le métré restent à vérifier par vous.',
+  },
+  {
+    q: 'Comment éviter les erreurs de calcul ?',
+    a: 'Demandez-lui de signaler les incohérences sans recalculer elle-même les totaux, puis vérifiez dans votre logiciel de devis ou un tableur.',
+  },
 ] as const;
 
 /** Max 3 cartes — URLs distinctes de la fiche NIV-01 et du catalogue (CTA final). */
@@ -260,9 +308,9 @@ export const IA_DEVIS_ALLER_PLUS_LOIN = [
     desc: 'Métrés, DPGF et contrôles de bordereaux avec l’IA.',
   },
   {
-    href: LINKS.formationIaMenuisierBtp,
-    label: 'Formation IA pour les entreprises de menuiserie',
-    desc: 'Devis fenêtres, CCTP extérieur et comparatifs fournisseurs — validation métier.',
+    href: '/blog/ia-comparer-devis-offres',
+    label: 'Comparer devis et offres avec l’IA',
+    desc: 'Tableau des écarts entre devis, CCTP ou offres — avec relecture des totaux.',
   },
   {
     href: LINKS.formationAO,

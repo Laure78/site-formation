@@ -168,7 +168,7 @@ Total occurrences restantes: 212
 | `lib/blog.ts` | 1224 | '5-cas-usage-chatgpt-artisans-btp', | Remplacer (texte visible) |
 | `lib/blog.ts` | 1403 | '5-cas-usage-chatgpt-artisans-btp', | Remplacer (texte visible) |
 | `lib/blog.ts` | 1409 | slug: '5-cas-usage-chatgpt-artisans-btp', | Ne pas toucher (URL/slug/identifiant technique) |
-| `lib/blog.ts` | 1594 | relatedSlugs: ['5-cas-usage-chatgpt-artisans-btp', 'financer-formation-ia-btp-constructys'], | Ne pas toucher (URL/slug/identifiant technique) |
+| `lib/blog.ts` | 1594 | relatedSlugs: ['5-cas-usage-chatgpt-artisans-btp', 'financer-formation-ia-constructys'], | Ne pas toucher (URL/slug/identifiant technique) |
 | `lib/blog.ts` | 1650 | relatedSlugs: ['5-cas-usage-chatgpt-artisans-btp'], | Ne pas toucher (URL/slug/identifiant technique) |
 | `lib/blog.ts` | 2110 | if (s.includes('formation-ia-artisans-batiment-programme')) return 'metiers'; | Remplacer (texte visible) |
 | `lib/calendly.ts` | 7 | 'https://calendly.com/formation-ia-artisans-btp-appel-decouverte/appel_decouverte_formation'; | Ne pas toucher (URL/slug/identifiant technique) |

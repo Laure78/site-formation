@@ -362,7 +362,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     relatedSlugs: [
       'formation-ia-btp-guide-complet-2026',
-      'financer-formation-ia-btp-constructys',
+      'financer-formation-ia-constructys',
       'chatgpt-devis-btp-methode-2026',
     ],
   },
@@ -480,7 +480,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         formationHref: '/formations',
       },
     ],
-    relatedSlugs: ['chatgpt-devis-btp-methode-2026', 'financer-formation-ia-btp-constructys', 'formation-ia-btp-guide-complet-2026'],
+    relatedSlugs: ['chatgpt-devis-btp-methode-2026', 'financer-formation-ia-constructys', 'formation-ia-btp-guide-complet-2026'],
   },
 
   // Avril 2026 — Comparatif ChatGPT / Claude / Gemini pour le BTP
@@ -784,7 +784,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedSlugs: [
       'comparatif-chatgpt-claude-gemini-btp',
       'chatgpt-devis-btp-methode-2026',
-      'financer-formation-ia-btp-constructys',
+      'financer-formation-ia-constructys',
     ],
   },
 
@@ -1013,7 +1013,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         formationHref: '/formations',
       },
     ],
-    relatedSlugs: ['financer-formation-ia-btp-constructys', 'chatgpt-devis-btp-methode-2026'],
+    relatedSlugs: ['financer-formation-ia-constructys', 'chatgpt-devis-btp-methode-2026'],
   },
 
   // Article GEO #2 : ChatGPT pour devis BTP — Méthode 2026
@@ -1122,11 +1122,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedSlugs: [
       'ia-devis-batiment-chiffrage-automatise',
       'formation-ia-btp-guide-complet-2026',
-      'financer-formation-ia-btp-constructys',
+      'financer-formation-ia-constructys',
     ],
   },
 
-  // Financement Constructys — réécriture SEO 2026 (sans emojis)
+  // Financement Constructys — ABSORBÉ 301 → /blog/financer-formation-ia-constructys (MDX FAQ 12/2026)
   {
     slug: 'financer-formation-ia-btp-constructys',
     title: 'Financer une formation IA dans le BTP : guide complet Constructys (2026)',
@@ -1435,7 +1435,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     relatedSlugs: [
       'situation-travaux-ia-btp',
-      'financer-formation-ia-btp-constructys',
+      'financer-formation-ia-constructys',
       'comment-ia-gagne-5h-conducteurs-travaux',
       'formation-ia-btp-guide-complet-2026',
       'chatgpt-devis-btp-methode-2026',
@@ -1510,7 +1510,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         content: 'Formation ChatGPT pour entreprises BTP — 4h pratiques, financement possible selon éligibilité.',
       },
     ],
-    relatedSlugs: ['financer-formation-ia-btp-constructys', 'ia-devis-batiment-chiffrage-automatise'],
+    relatedSlugs: ['financer-formation-ia-constructys', 'ia-devis-batiment-chiffrage-automatise'],
   },
   {
     slug: 'ia-devis-gain-temps-pme-btp',
@@ -1626,7 +1626,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         content: 'Formation IA devis et chiffrage BTP — Module dédié dans « L\'IA au service du bâtiment ».',
       },
     ],
-    relatedSlugs: ['5-cas-usage-chatgpt-pme-batiment', 'financer-formation-ia-btp-constructys'],
+    relatedSlugs: ['5-cas-usage-chatgpt-pme-batiment', 'financer-formation-ia-constructys'],
   },
   // Cluster appels d'offres BTP
   {
@@ -1839,7 +1839,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'analyser-ccap-ia-btp',
       'analyse-dce-notebooklm-claude-btp',
       'chiffrage-cctp-bpu-appels-offres-btp',
-      'financer-formation-ia-btp-constructys',
+      'financer-formation-ia-constructys',
     ],
   },
   {

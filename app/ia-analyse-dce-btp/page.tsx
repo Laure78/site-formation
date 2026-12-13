@@ -99,6 +99,18 @@ const FAQ_ITEMS: FAQItem[] = [
     q: "Quelle formation pour analyser un DCE avec l'IA ?",
     a: `La formation IA dédiée aux appels d'offres BTP travaille sur vos vrais DCE en présentiel en Île-de-France. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
   },
+  {
+    q: 'Peut-on déposer tout le DCE d’un coup ?',
+    a: 'C’est possible, mais l’analyse est plus fiable pièce par pièce. Commencez toujours par le règlement de la consultation.',
+  },
+  {
+    q: 'L’IA peut-elle vérifier que j’ai les qualifications demandées ?',
+    a: 'Elle peut lister les qualifications et références exigées par le RC. C’est à vous de vérifier que vous les avez, et de rassembler les justificatifs.',
+  },
+  {
+    q: 'Comment éviter qu’elle oublie une pièce à fournir ?',
+    a: 'Demandez une liste des pièces avec l’article du RC pour chacune, puis cochez-la vous-même en relisant le RC.',
+  },
 ];
 
 export default function IaAnalyseDceBtpPage() {
@@ -245,6 +257,70 @@ export default function IaAnalyseDceBtpPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className={OFC_SEC.muted} aria-labelledby="dce-mh-complexe">
+          <div className="ofc-section-inner max-w-4xl">
+            <h2 id="dce-mh-complexe" className="font-display text-2xl font-bold text-slate-900">
+              DCE long ou complexe : l&apos;exemple d&apos;un monument historique
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Dans les questionnaires de positionnement sur les marchés publics, beaucoup de
+              participants visent le même objectif : analyser plus vite un DCE de monument
+              historique. Ces dossiers cumulent les difficultés.
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-600">
+              <li>
+                <strong>Des pièces nombreuses et longues</strong> : RC, CCAP, CCTP, études
+                préalables, rapports d&apos;architecte, annexes patrimoniales.
+              </li>
+              <li>
+                <strong>Des exigences spécifiques</strong> : qualifications et références sur
+                monuments historiques, compétences particulières, méthodes de restauration imposées.
+              </li>
+              <li>
+                <strong>Des contraintes de site</strong> : visites obligatoires, site occupé ou
+                ouvert au public, horaires restreints, protections.
+              </li>
+              <li>
+                <strong>Un risque d&apos;élimination</strong> : une pièce manquante ou une
+                qualification non fournie peut écarter l&apos;offre.
+              </li>
+            </ul>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              La méthode reste la même que pour tout DCE, mais pièce par pièce : RC d&apos;abord
+              (critères, pondération, pièces, visite, date limite), puis CCAP, CCTP, études et
+              annexes. Pour chaque pièce, exigez la citation de l&apos;article et « non trouvé »
+              quand l&apos;information manque. Terminez par une fiche go / no go d&apos;une page.
+            </p>
+            <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
+              {`Action : à partir de l'analyse des pièces ci-dessus, prépare une fiche
+go / no go : qualifications et références exigées (les avons-nous ?),
+visite obligatoire (date), délai d'exécution, pénalités, risques
+principaux, pièces à fournir. Pour chaque point, cite la pièce
+et l'article. Termine par les questions à poser à l'acheteur.
+Format : 1 page, tableau puis liste.`}
+            </pre>
+            <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+              Quel outil pour un DCE de plusieurs centaines de pages ?
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              ChatGPT et Claude acceptent tous deux de longs documents. Trois règles valent pour
+              les deux : <strong>découper</strong> (une pièce à la fois),{' '}
+              <strong>organiser</strong> (un projet par appel d&apos;offres),{' '}
+              <strong>vérifier</strong> chaque information importante dans la pièce d&apos;origine.
+              Une fois l&apos;analyse faite, le mémoire technique se construit à partir du RC, du
+              CCTP et de votre devis : voir{' '}
+              <Link href="/blog/ia-memoire-technique-devis" className={OFC_LINK}>
+                rédiger un mémoire technique avec l&apos;IA depuis son devis
+              </Link>
+              . Programme catalogue :{' '}
+              <Link href={LINKS.formationAO} className={OFC_LINK}>
+                formation IA appels d&apos;offres BTP
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

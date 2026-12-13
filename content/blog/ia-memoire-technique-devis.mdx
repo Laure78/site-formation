@@ -1,0 +1,217 @@
+---
+title: "Rédiger un mémoire technique avec l'IA à partir de son devis"
+seoTitle: "Mémoire technique avec l'IA depuis son devis"
+description: "Rédiger un mémoire technique avec l'IA depuis son devis : méthode RC + CCTP, trame notée, relecture humaine. Formation IA appels d'offres BTP."
+slug: ia-memoire-technique-devis
+publishedAt: "2026-12-13"
+updatedAt: "2026-12-13"
+cover: /images/blog/ia-memoire-technique-devis.webp
+coverAlt: "Mémoire technique et devis BTP préparés avec l'IA"
+keywords:
+  - mémoire technique IA
+  - rédiger un mémoire technique avec ChatGPT
+  - mémoire technique appel d'offres BTP
+  - formation IA pour le BTP
+readingTime: "8 min"
+hideEndCta: true
+enBref: "Votre devis contient déjà l'essentiel du mémoire technique (moyens, méthodes, phasage, matériaux). L'IA peut transformer ces informations en mémoire structuré, à condition de lui donner aussi le règlement de la consultation (RC) et le CCTP, pour que chaque partie réponde aux critères du marché. Le gain de temps est réel, mais la relecture reste indispensable : un mémoire générique ou des engagements irréalistes coûtent des points, voire l'offre."
+relatedSlugs:
+  - ia-donnees-chantier-rgpd
+  - ia-memoire-technique-appel-offres-guide-2026
+  - ia-fiabilite-btp-verifier-chatgpt-claude
+faq:
+  - question: "L'acheteur peut-il voir qu'un mémoire a été écrit avec l'IA ?"
+    answer: "Le vrai risque n'est pas l'IA, c'est le mémoire générique. Un mémoire précis, qui cite le chantier et répond à chaque sous-critère, se lit comme un mémoire travaillé. Vérifiez aussi que le RC n'encadre pas l'usage de l'IA."
+  - question: "Peut-on réutiliser un ancien mémoire ?"
+    answer: "Comme réserve de paragraphes, oui. Comme base copiée-collée, non : chaque mémoire doit répondre au RC du marché en cours."
+  - question: "Quelle IA pour un long DCE ?"
+    answer: "Les deux outils principaux acceptent de longs documents ; l'essentiel est de travailler pièce par pièce (RC, puis CCTP) et d'exiger la citation des articles. Voir notre guide analyser un DCE avec l'IA."
+  - question: "L'IA peut-elle chiffrer à ma place ?"
+    answer: "Non. Le mémoire s'appuie sur votre devis ; le prix reste votre décision."
+---
+
+## Pourquoi on a l'impression de tout réécrire
+
+Un métreur d'une entreprise d'étanchéité me l'a écrit dans son questionnaire avant formation : après une étude de prix qui prend du temps, il faut encore rédiger le mémoire technique, et remettre par écrit tout ce qu'on a déjà expliqué dans le devis. Sensation de refaire le travail, donc de perdre du temps.
+
+Il a raison. Le devis décrit déjà ce que vous allez faire, avec quels matériaux et dans quel ordre. Le mémoire technique, lui, doit l'expliquer à l'acheteur, dans l'ordre de ses critères de notation. C'est un travail de reformulation et de structuration : exactement ce que l'IA fait bien.
+
+## Ce que l'IA peut reprendre du devis
+
+À partir d'un devis détaillé, l'IA peut extraire et reformuler :
+
+- **Les moyens matériels** : nacelles, échafaudages, engins, outillage spécifique cités dans les postes.
+- **Les méthodes d'exécution** : dépose, préparation du support, mise en œuvre, finitions, dans l'ordre des postes.
+- **Le phasage** : enchaînement des lots ou des zones, si votre devis est découpé par phase.
+- **Les matériaux et produits** : références, systèmes, avis techniques cités.
+- **Les points de vigilance** : protections, travail en site occupé, gestion des déchets.
+
+Ce qu'elle ne peut pas inventer : vos moyens humains réels, vos références de chantiers, vos certifications, votre organisation qualité. Ces éléments, vous les lui donnez, idéalement une fois pour toutes dans un projet dédié (voir plus bas).
+
+<BlogCtaVisio src="blog-ia-memoire-technique-devis" label="Envie de travailler sur vos propres DCE et mémoires ?" />
+
+## La méthode : RC + CCTP + devis → trame du mémoire
+
+**Étape 1 — Faire sortir le cadre de réponse du RC.**
+Le règlement de la consultation dit ce que l'acheteur veut lire, et comment il note. Commencez toujours par là.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — extraire les critères du RC"
+  text={`Contexte : je réponds à un appel d'offres de travaux, lot [étanchéité].
+Rôle : tu es un expert en marchés publics de travaux.
+Action : à partir du RC joint, liste les critères de jugement,
+leur pondération, les sous-critères de la valeur technique
+et le cadre de réponse imposé s'il existe. Cite l'article du RC
+pour chaque point. Si une information n'y figure pas, écris
+« non précisé dans le RC ».
+Format : tableau.
+Ton : factuel.`}
+/>
+
+**Étape 2 — Construire la trame dans l'ordre des sous-critères.**
+Demandez une trame dont les titres reprennent exactement les sous-critères. C'est ce qui facilite la notation : l'acheteur retrouve chaque critère à sa place.
+
+**Étape 3 — Remplir chaque partie avec le devis et le CCTP.**
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — rédiger une partie du mémoire"
+  text={`Contexte : voici le devis de mon entreprise et le CCTP du lot.
+Rôle : tu rédiges un mémoire technique pour [entreprise d'étanchéité].
+Action : rédige la partie « Méthodologie d'exécution » en t'appuyant
+uniquement sur les postes du devis et les exigences du CCTP.
+Pour chaque étape, cite le poste du devis ou l'article du CCTP
+qui la justifie. N'invente aucun moyen, aucun délai, aucune référence :
+si une information manque, écris [À COMPLÉTER].
+Format : titres et paragraphes courts, 1 page maximum.
+Ton : professionnel et concret.`}
+/>
+
+**Étape 4 — Ajouter ce qui vous est propre.**
+Moyens humains, références, certifications, démarche qualité et environnementale : ces blocs viennent de vos documents d'entreprise, pas du devis.
+
+## Adapter chaque mémoire au marché
+
+C'est le piège principal de l'IA : produire vite un texte propre mais générique. Or un mémoire technique trop général fait perdre des points face à un concurrent qui répond précisément, et la jurisprudence a déjà validé le rejet d'offres dont le mémoire était jugé trop général ou ne respectait pas le cadre de réponse imposé.
+
+Trois réflexes pour l'éviter :
+
+1. **Toujours partir du RC du marché en cours**, jamais d'un ancien mémoire seul.
+2. **Citer le chantier** : adresse, contraintes du site, phasage demandé, horaires, site occupé.
+3. **Répondre à chaque sous-critère**, même brièvement, dans l'ordre demandé.
+
+Un ancien mémoire reste utile comme bibliothèque de paragraphes (présentation de l'entreprise, démarche qualité). Mais il ne doit jamais servir de base telle quelle.
+
+## Relire : engagements, moyens réels, chiffres
+
+Avant envoi, relisez avec cette liste :
+
+- **Engagements** : chaque délai, chaque effectif, chaque moyen cité est-il réaliste ? Un engagement écrit dans le mémoire peut vous être opposé pendant le chantier.
+- **Moyens** : l'IA n'a-t-elle pas ajouté un engin ou une équipe que vous n'avez pas ?
+- **Références** : les produits et avis techniques cités correspondent-ils au devis ?
+- **[À COMPLÉTER]** : tous les repères ont-ils été remplis ?
+- **Cohérence** : le mémoire et le devis disent-ils la même chose ?
+
+## Gagner encore du temps : le projet « Mémoire technique »
+
+Si vous répondez régulièrement, créez dans ChatGPT ou Claude un projet dédié contenant une fois pour toutes : présentation de l'entreprise, moyens humains et matériels, références, certifications, démarche qualité. À chaque nouvel appel d'offres, vous n'ajoutez que le RC, le CCTP et le devis. Avec Claude, vous pouvez aller plus loin en transformant la méthode ci-dessus en skill réutilisable.
+
+Attention aux documents que vous y déposez : retirez les données personnelles de vos salariés et appliquez [les règles de confidentialité adaptées](/blog/ia-donnees-chantier-rgpd).
+
+## Que faire quand le RC impose un cadre de réponse strict ?
+
+Sur les marchés publics de travaux, l’acheteur indique parfois les intitulés de chapitres, l’ordre des parties ou un nombre de pages maximum. Dans ce cas, l’IA ne doit pas « embellir » la trame : elle doit **recopier les titres du RC** et remplir chaque case sans déborder.
+
+Un chargé d’affaires d’une entreprise de gros œuvre en Île-de-France m’a raconté une offre perdue non sur le prix, mais sur la valeur technique : le mémoire était bien rédigé, mais les sous-critères n’étaient pas dans l’ordre du RC. Le jury a dû chercher chaque réponse. Depuis, son équipe fait systématiquement une **table de correspondance** « sous-critère RC → page du mémoire » avant envoi. L’IA peut la générer à partir du RC seul ; vous vérifiez les numéros de page une fois le document finalisé.
+
+### Faut-il reprendre les formulations exactes de l’acheteur ?
+
+Pas mot pour mot dans tout le mémoire, mais **oui pour les intitulés** imposés et pour les mots-clés des sous-critères. Cela facilite la lecture du correcteur et montre que vous avez lu le dossier. Pour le corps du texte, restez concrets : chantier, contraintes, moyens réels, phasage. Un paragraphe générique sur « notre démarche qualité » sans lien avec le site ne rapporte rien.
+
+## Comment éviter les incohérences entre devis et mémoire ?
+
+Le devis et le mémoire sont lus ensemble. Si le mémoire promet un phasage que le devis ne finance pas, ou cite un produit absent du bordereau, vous vous exposez à une demande de précision, voire à une mauvaise note.
+
+Avant la relecture finale, une passe dédiée « cohérence » peut faire gagner du temps. L’IA compare deux textes que vous maîtrisez déjà ; vous validez chaque alerte.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — contrôler cohérence devis et mémoire"
+  text={`Contexte : je finalise une offre de travaux. Voici mon devis
+(détail des postes) et le brouillon du mémoire technique.
+Rôle : tu es un relecteur technique en marchés publics.
+Action : signale uniquement les écarts entre devis et mémoire :
+produits cités dans le mémoire mais absents du devis, délais
+ou effectifs engagés dans le mémoire sans équivalent dans le devis,
+phasage différent. Pour chaque écart, cite le passage du mémoire
+et le poste du devis concerné, ou écris « absent du devis ».
+N'invente aucun poste. Si tout est aligné, écris « aucun écart repéré ».
+Format : tableau « Élément / Mémoire / Devis / Action suggérée ».
+Ton : factuel.`}
+/>
+
+Les actions suggérées restent à **votre** décision : ajuster le mémoire, compléter le devis, ou clarifier une option.
+
+## Mémoire et sous-traitance : qui écrit quoi ?
+
+Quand une partie du lot est sous-traitée, le mémoire doit quand même refléter **votre** organisation : coordination, interfaces, contrôles, planning d’ensemble. L’IA peut structurer ces paragraphes à partir de vos fiches sous-traitants et du CCTP, mais elle ne doit pas se substituer au sous-traitant pour décrire sa propre méthode sans accord écrit.
+
+Sur un chantier tertiaire en petite couronne, une PME d’étanchéité avait joint au mémoire une annexe « méthode » fournie par un partenaire, sans relecture. Le texte promettait des délais que l’entreprise titulaire ne pouvait pas tenir seule. Le mémoire a été corrigé à la hâte la veille du dépôt. Depuis, l’équipe fait relire chaque annexe externe comme le reste de l’offre — l’IA sert à harmoniser le ton et à vérifier que les engagements restent compatibles avec votre planning.
+
+Pour approfondir la chaîne complète RC + DCE + offre, la [formation IA et appels d’offres BTP](/formations/ia-appels-offre-btp) travaille en présentiel en Île-de-France, sur vos documents anonymisés.
+
+## Rédiger la partie « moyens humains » sans gonfler l’effectif
+
+Le RC demande souvent l’organisation de l’équipe, les qualifications et l’expérience sur des ouvrages similaires. L’IA peut structurer le paragraphe à partir de **données réelles** que vous fournissez : effectif moyen, titres d’emploi, noms de postes, chantiers de référence avec années. Interdisez dans le prompt toute invention (« n’ajoute aucun salarié ni aucune certification absente de ma liste »). Un effectif surestimé dans le mémoire peut vous être opposé si vous ne montez pas l’équipe promise.
+
+### Cas terrain : électricité et rénovation tertiaire
+
+Une PME d’électricité en Seine-Saint-Denis répondait à un lot « rénovation bureaux » avec un mémoire très détaillé sur la méthode, mais flou sur les équipes de nuit et de week-end. Le dirigeant a fourni un planning réel des salariés disponibles sur la période ; l’IA a reformulé en liant chaque phase du devis à un profil (chef d’équipe, câbleur, SSPI). Les noms ont été retirés pour l’anonymat du DCE en préparation, mais les **fonctions et horaires** correspondaient au planning interne validé. La note technique a progressé sans promesse d’effectif irréaliste.
+
+## Préparer l’oral de présentation à partir du mémoire
+
+Certains acheteurs convoquent une audition. Demandez à l’IA de transformer chaque grande partie du mémoire en **cinq bullet points parlables**, avec une anecdote chantier que vous avez fournie (anonymisée). Vous obtenez un support, pas un script mot à mot : en audition, les jurys repèrent vite le texte générique. Répétez à voix haute et recoupez avec le RC : chaque sous-critère doit avoir au moins une phrase orale.
+
+## Annexes techniques : harmoniser le ton sans fusionner les responsabilités
+
+Quand vous joignez une fiche produit, un plan d’installation ou une procédure qualité, l’IA peut harmoniser les titres et supprimer les doublons de formulation avec le corps du mémoire. Elle ne doit pas modifier les engagements du fabricant ni les délais annoncés par un sous-traitant sans son accord écrit. Faites relire chaque annexe comme le reste de l’offre, comme dans l’exemple sous-traitance décrit plus haut.
+
+Pour la phase amont RC + CCTP, le guide [mémoire technique et appels d’offres](/blog/ia-memoire-technique-appel-offres-guide-2026) complète cette chaîne ; pour vérifier les chiffres et citations, gardez [fiabilité IA BTP](/blog/ia-fiabilite-btp-verifier-chatgpt-claude).
+
+## Contrôle final : une page « engagements à risque »
+
+Avant le dépôt, demandez à l’IA de parcourir le brouillon final et de lister **uniquement** les phrases qui contiennent un délai, un effectif, un matériel spécifique ou un niveau de performance. Vous relisez cette page en priorité avec le dirigeant et le responsable d’études. Les paragraphes descriptifs passent après ; ce sont les engagements qui créent des contentieux en exécution.
+
+Gardez une copie horodatée du mémoire et du devis envoyés : si le pouvoir adjudicateur demande une précision après ouverture des plis, vous retrouvez la formulation exacte sans rouvrir le chat.
+
+<BlogCtaVisio src="blog-ia-memoire-technique-devis" label="Réservez votre visio découverte gratuite" />
+
+## FAQ
+
+### L'acheteur peut-il voir qu'un mémoire a été écrit avec l'IA ?
+
+Le vrai risque n'est pas l'IA, c'est le mémoire générique. Un mémoire précis, qui cite le chantier et répond à chaque sous-critère, se lit comme un mémoire travaillé. Vérifiez aussi que le RC n'encadre pas l'usage de l'IA.
+
+### Peut-on réutiliser un ancien mémoire ?
+
+Comme réserve de paragraphes, oui. Comme base copiée-collée, non : chaque mémoire doit répondre au RC du marché en cours.
+
+### Quelle IA pour un long DCE ?
+
+Les deux outils principaux acceptent de longs documents ; l'essentiel est de travailler pièce par pièce (RC, puis CCTP) et d'exiger la citation des articles. Voir notre guide [analyser un DCE avec l'IA](/ia-analyse-dce-btp).
+
+### L'IA peut-elle chiffrer à ma place ?
+
+Non. Le mémoire s'appuie sur votre devis ; le prix reste votre décision.
+
+## Pour aller plus loin
+
+- [Formation IA et appels d'offres BTP](/formations/ia-appels-offre-btp)
+- [Analyser un DCE avec l'IA](/ia-analyse-dce-btp)
+- [IA et données de chantier (RGPD)](/blog/ia-donnees-chantier-rgpd)
+
+## Sources
+
+- [marche-public.fr, mémoire technique trop général et rejet de l'offre](https://www.marche-public.fr/Marches-publics/Textes/Jurisprudence/TA-paris-2328772-mt.htm)
+- [marche-public.fr, mémoire technique, risques du copier-coller](https://www.marche-public.fr/contrats-publics/memoire-technique-jp-exemples-modeles-types-risques.htm)
+
+<BlogCtaVisio src="blog-ia-memoire-technique-devis" />
+

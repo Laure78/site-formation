@@ -73,7 +73,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 44 | https://www.laureolivie.fr/blog/devis-structure-le-guide-electricien | Blog | conservée | 148 | 9 | 6 | 148 |
 | 45 | https://www.laureolivie.fr/blog/doe-pv-reception-ia-btp | Blog | conservée | 154 | 8 | 8 | 154 |
 | 46 | https://www.laureolivie.fr/blog/dossier-constructys-2026-etapes | Blog | conservée | 159 | 9 | 8 | 159 |
-| 47 | https://www.laureolivie.fr/blog/financer-formation-ia-btp-constructys | Blog | conservée | 147 | 9 | 5 | 147 |
+| 47 | https://www.laureolivie.fr/blog/financer-formation-ia-constructys | Blog | conservée | 147 | 9 | 5 | 147 |
 | 48 | https://www.laureolivie.fr/blog/formation-ia-btp-guide-complet-2026 | Blog | conservée | 157 | 9 | 7 | 157 |
 | 49 | https://www.laureolivie.fr/blog/formation-ia-intra-btp-constructys-2026 | Blog | conservée | 151 | 9 | 6 | 151 |
 | 50 | https://www.laureolivie.fr/blog/formation-ia-paris-choisir | Blog | conservée | 150 | 9 | 8 | 150 |

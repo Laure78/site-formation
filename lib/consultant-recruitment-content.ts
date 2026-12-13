@@ -5,7 +5,9 @@ import type { FAQItem } from '@/lib/faq';
 import type { ConsultantExpertiseValue } from '@/lib/career-form-validation';
 import { formateurRecruitmentMailtoHref, RECRUITMENT } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
-import { PERIMETRE_FORMATIONS_COURT } from '@/lib/tarifs-sessions';
+import { modalitePositionnementCourt } from '@/lib/service-areas';
+
+const PERIMETRE_FORMATIONS_COURT = modalitePositionnementCourt();
 
 const RECRUITMENT_MAILTO = formateurRecruitmentMailtoHref();
 

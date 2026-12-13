@@ -376,6 +376,23 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/blog/ia-fiabilite-btp-verifier-chatgpt-claude': [
     'content/blog/ia-fiabilite-btp-verifier-chatgpt-claude.mdx',
   ],
+  '/blog/ia-memoire-technique-devis': ['content/blog/ia-memoire-technique-devis.mdx'],
+  '/blog/financer-formation-ia-constructys': [
+    'content/blog/financer-formation-ia-constructys.mdx',
+  ],
+  '/blog/ia-cctp-plans-execution': ['content/blog/ia-cctp-plans-execution.mdx'],
+  '/blog/ia-comparer-devis-offres': ['content/blog/ia-comparer-devis-offres.mdx'],
+  '/blog/ia-courriers-mails-chantier': ['content/blog/ia-courriers-mails-chantier.mdx'],
+  '/blog/ia-dtu-reglementation': ['content/blog/ia-dtu-reglementation.mdx'],
+  '/blog/ia-excel-btp': ['content/blog/ia-excel-btp.mdx'],
+  '/blog/ia-relances-devis-factures-btp': ['content/blog/ia-relances-devis-factures-btp.mdx'],
+  '/blog/ia-recherche-boite-mail': ['content/blog/ia-recherche-boite-mail.mdx'],
+  '/blog/formation-ia-inter-intra-btp': ['content/blog/formation-ia-inter-intra-btp.mdx'],
+  '/blog/ia-btp-par-ou-commencer': ['content/blog/ia-btp-par-ou-commencer.mdx'],
+  '/blog/ia-tableau-de-bord-echeances-btp': [
+    'content/blog/ia-tableau-de-bord-echeances-btp.mdx',
+  ],
+  '/blog/ia-rapport-intervention-doe': ['content/blog/ia-rapport-intervention-doe.mdx'],
   '/blog/ia-memoire-technique-appel-offres-guide-2026': [
     'content/blog/ia-memoire-technique-appel-offres-guide-2026.mdx',
   ],

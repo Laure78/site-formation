@@ -271,7 +271,7 @@ Toute page ci-dessous **présente une offre de formation** (H1 / Course / durée
 /blog/cours-gratuits-claude-ai-conducteur-travaux-pme-btp
 /blog/devis-btp-chatgpt-20-minutes
 /blog/doe-pv-reception-ia-btp
-/blog/financer-formation-ia-btp-constructys
+/blog/financer-formation-ia-constructys
 /blog/formation-ia-artisans-batiment-programme-objectifs-livrables
 /blog/formation-ia-btp-guide-complet-2026
 /blog/formation-ia-cctp-analyse-dce-btp

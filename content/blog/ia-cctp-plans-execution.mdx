@@ -1,0 +1,200 @@
+---
+title: "Retrouver une exigence du CCTP et l'appliquer à ses plans d'exécution"
+seoTitle: "IA : appliquer le CCTP aux plans d'exécution"
+description: "Retrouver en quelques secondes une exigence du CCTP et la reporter sur vos plans d'exécution avec l'IA. Checklist, citation d'articles, relecture."
+slug: ia-cctp-plans-execution
+publishedAt: "2026-12-13"
+updatedAt: "2026-12-13"
+cover: /images/blog/ia-cctp-plans-execution.webp
+coverAlt: "Exigences CCTP reportées sur plans d'exécution avec l'IA"
+keywords:
+  - IA CCTP plans d'exécution
+  - analyser un CCTP avec l'IA
+  - exigences CCTP
+  - formation IA pour le BTP
+readingTime: "8 min"
+hideEndCta: true
+enBref: "L'IA est très efficace pour retrouver dans un CCTP de 80 pages l'exigence qui concerne un ouvrage précis, à condition de lui demander de citer l'article exact. On peut ensuite lui faire produire une checklist « CCTP → plans d'exécution » à cocher pendant la conception ou la vérification des plans. En revanche, elle ne remplace ni le dessinateur ni le contrôle : c'est vous qui vérifiez que le plan respecte bien l'exigence."
+relatedSlugs:
+  - ia-fiabilite-btp-verifier-chatgpt-claude
+  - ia-donnees-chantier-rgpd
+  - tuto-avenant-ordre-de-service-ia
+faq:
+  - question: "L'IA peut-elle lire un plan PDF ?"
+    answer: "Elle peut en décrire le contenu et repérer des annotations, mais elle n'est pas fiable pour contrôler un plan d'exécution. Utilisez-la pour extraire les exigences du CCTP, et vérifiez le plan vous-même."
+  - question: "Comment éviter qu'elle invente un article ?"
+    answer: "Donnez-lui le CCTP, exigez la référence de chaque exigence et la mention « non trouvé » quand l'information manque. Vérifiez ensuite chaque référence dans le document."
+  - question: "Peut-on comparer deux versions de CCTP ?"
+    answer: "Oui, c'est un usage très efficace : demandez la liste des seules différences, article par article."
+  - question: "Faut-il anonymiser le CCTP avant de l'envoyer ?"
+    answer: "Pour un marché public, le risque est limité. Pour un marché privé confidentiel, retirez les éléments identifiants ou utilisez une offre entreprise."
+---
+
+## Le problème : l'exigence perdue au fond du CCTP
+
+Une dirigeante d'une entreprise de menuiserie me l'a décrit dans son questionnaire avant formation : elle aimerait que l'IA trouve les informations dans les documents comme le CCTP, et les applique aux projets, aux plans d'exécution par exemple.
+
+C'est un besoin très concret. Une exigence de performance, une dimension minimale, une finition imposée, un essai à réaliser : tout est dans le CCTP, mais dispersé entre les généralités, la description des ouvrages et les annexes. Quand on prépare ou qu'on vérifie un plan d'exécution, on risque d'en oublier une, et l'oubli se découvre au visa, ou pire, à la réception.
+
+## Demander à l'IA de citer l'article exact
+
+La règle d'or : ne jamais demander à l'IA de répondre de mémoire. Donnez-lui le CCTP et exigez la référence de chaque exigence. C'est ce qui vous permet de vérifier en quelques secondes.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — exemple 1"
+  text={`Contexte : je suis [chargé d'affaires] dans une entreprise de menuiserie.
+Voici le CCTP du lot [menuiseries intérieures].
+Rôle : tu es un assistant technique qui lit des pièces écrites de marché.
+Action : liste toutes les exigences qui concernent [les blocs-portes
+des logements] : dimensions, performances, matériaux, finitions,
+quincaillerie, essais, documents à fournir. Pour chaque exigence,
+cite l'article et la page du CCTP. Si tu ne trouves pas
+d'information sur un point, écris « non trouvé dans le CCTP ».
+N'ajoute aucune exigence qui ne figure pas dans le document.
+Format : tableau « Exigence / Article / Page / Valeur imposée ».
+Ton : factuel.`}
+/>
+
+Ce prompt fonctionne aussi bien avec ChatGPT qu'avec Claude. Pour un CCTP volumineux, travaillez ouvrage par ouvrage plutôt que de demander « toutes les exigences du lot » d'un coup.
+
+<BlogCtaVisio src="blog-ia-cctp-plans-execution" label="Former votre équipe conduite de travaux à cette méthode ?" />
+
+## Construire une checklist CCTP → plans
+
+Une fois les exigences extraites, transformez-les en outil de vérification :
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — CCTP vers plans"
+  text={`Action : à partir du tableau d'exigences ci-dessus, crée une checklist
+de vérification des plans d'exécution. Pour chaque exigence, indique
+sur quel type de plan elle doit apparaître (plan de repérage,
+détail, nomenclature, carnet de détails) et ce qu'il faut vérifier
+concrètement. Garde la référence de l'article du CCTP.
+Format : tableau avec une colonne « Vérifié ✓ » vide.`}
+/>
+
+Vous obtenez un document à cocher pendant la conception des plans, puis au moment du contrôle avant diffusion au maître d'œuvre. C'est aussi un excellent support pour un collègue qui reprend le dossier.
+
+## Ce que l'IA ne fait pas
+
+Soyons clairs sur les limites :
+
+- **Elle ne lit pas un plan comme un dessinateur.** Elle peut décrire une image ou un PDF, repérer des cotes ou des annotations, mais elle n'est pas fiable pour contrôler un plan d'exécution à votre place.
+- **Elle peut mal interpréter un article ambigu.** D'où l'intérêt de la citation : vous relisez l'article d'origine.
+- **Elle ne connaît pas les échanges hors CCTP** : comptes rendus, réponses aux questions, avenants, observations du maître d'œuvre. Si une exigence a été modifiée en cours de route, donnez-lui le document qui la modifie.
+
+Sa vraie valeur, c'est la recherche et l'organisation de l'information. Le contrôle reste humain.
+
+## Comparer deux versions d'un CCTP
+
+Autre usage très utile : quand un CCTP est mis à jour entre la consultation et le marché, ou entre deux indices, demandez à l'IA de comparer les deux versions article par article et de lister uniquement ce qui a changé. Vous savez immédiatement quels plans reprendre.
+
+## Vérifier avant de diffuser
+
+Avant d'envoyer les plans au visa :
+
+1. Reprenez la checklist et cochez chaque exigence sur le plan concerné.
+2. Pour chaque ligne, ouvrez l'article cité dans le CCTP et vérifiez la valeur.
+3. Contrôlez les pièces modificatives (avenants, comptes rendus, réponses du maître d'œuvre).
+4. Gardez la checklist dans le dossier : elle prouve ce qui a été vérifié.
+
+Pour aller plus loin sur la vérification des réponses, voir [comment vérifier une réponse de l'IA](/blog/ia-fiabilite-btp-verifier-chatgpt-claude), et pour l'analyse complète d'un dossier de consultation, notre guide [analyser un DCE avec l'IA](/ia-analyse-dce-btp).
+
+## Le CCTP renvoie à une norme : comment ne rien oublier sur le plan ?
+
+Beaucoup de CCTP citent des documents techniques sans les recopier : « conformément aux règles de l’art », « selon le document technique applicable », avis technique ou fiche fabricant imposée. Sur le plan d’exécution, l’exigence doit être **matérialisée** : cote, symbole, note, référence produit, détail de nœud.
+
+L’IA ne remplace pas le dessinateur, mais elle peut lister, pour un ouvrage donné, tout ce que le CCTP impose **en plus** du dessin type habituel de votre bureau. Vous cochez ensuite ce qui est déjà en bibliothèque CAO et ce qui demande une mise à jour.
+
+### Faut-il intégrer les réponses aux questions (RAO) ?
+
+Oui, dès qu’une RAO modifie une performance, une référence ou un planning. Le CCTP initial n’est plus la seule vérité : donnez à l’IA le **pack CCTP + RAO** (et, le cas échéant, l’avenant ou la pièce modificative) avec la même consigne de citation.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — CCTP + RAO vers exigences plans"
+  text={`Contexte : je prépare les plans d'exécution du lot […].
+Je joins le CCTP, les réponses aux questions (RAO) et,
+si présent, le dernier avenant.
+Rôle : assistant technique lecture de marché.
+Action : liste les exigences qui doivent être visibles ou
+vérifiables sur les plans (cotes, matériaux, symboles, notes,
+essais). Indique la source exacte (CCTP art. …, RAO n° …).
+Si une RAO contredit le CCTP, signale-le dans une colonne
+« À trancher » sans trancher vous-même.
+Format : tableau « Exigence / Plan concerné / Source / À trancher ».
+Ton : factuel.`}
+/>
+
+Un MOEX sur une rénovation lourde à Paris m’a décrit le scénario classique : la RAO impose une quincaillerie feu CO différente de celle du descriptif initial. Sans mise à jour de la nomenclature des blocs-portes, le visa bloque une semaine. La checklist CCTP → plans, enrichie des RAO, peut faire gagner une demi-journée de recherche — à condition de **relire** chaque article cité dans les PDF d’origine.
+
+## Qui utilise la checklist dans l’équipe ?
+
+Ce n’est pas réservé au BE. Le conducteur de travaux peut s’en servir avant commande (bon de commande aligné sur le CCTP), le responsable méthodes avant diffusion, le chargé d’affaires avant réunion de coordination. Partagez le tableau dans le dossier chantier : tout le monde lit la même liste d’exigences.
+
+En formation présentielle [conduite de travaux et suivi de chantier](/formations/ia-conduite-travaux-suivi-chantier), nous enchaînons extraction CCTP, checklist et contrôle humain sur un dossier anonymisé — uniquement en Île-de-France, en présentiel.
+
+## Comment synchroniser bureau d’études et chantier sur la même liste ?
+
+La checklist n’a d’intérêt que si elle circule. Pratique simple : un fichier partagé (ou export PDF daté) avec trois colonnes remplies par chacun — **extrait IA**, **vérifié sur CCTP par** (initiales), **reporté sur plan par** (initiales). Le conducteur de travaux n’a pas besoin de relire 80 pages : il contrôle les lignes qui concernent commandes et réserves.
+
+Sur une opération de logements en Essonne, une équipe menuiserie reprenait chaque semaine les mêmes oublis de quincaillerie feu CO sur les plans de réservations. En ajoutant une ligne systématique issue du CCTP dans la réunion de coordination, les non-conformités au visa ont nettement diminué — sans promettre un « zéro défaut », mais en rendant visible ce qui était auparavant noyé dans le texte.
+
+Quand le maître d’œuvre renvoie un visa avec observation, recoupez l’observation avec votre checklist : l’IA peut classer les remarques par ouvrage et suggérer quel article du CCTP est en jeu, **à condition** que vous jointiez le texte du visa et le CCTP. Là encore : citation, ouverture du PDF, correction du plan.
+
+En réunion de lancement, imprimez ou projetez uniquement les **dix lignes** les plus critiques de la checklist plutôt que le tableau complet : l’équipe retient les contraintes qui font échouer un visa, pas la totalité du descriptif. Vous pourrez faire gagner du temps à la lecture, jamais à la validation technique.
+
+Si un poste du CCTP reste « non trouvé » après extraction, notez-le comme **réserve à clarifier** en réunion MOE plutôt que de laisser un plan sans note : l’absence de réponse écrite se paie souvent au visa.
+
+## Exigences photo, essais et documents à fournir : les oublier sur les plans
+
+Le CCTP ne décrit pas toujours l’ouvrage sous forme de cote : parfois il impose **un essai**, un PV, une notice, un protocole de réception. Ces points n’apparaissent pas sur le plan de repérage mais bloquent la levée de réserves. Demandez à l’IA une liste séparée « exigences documentaires et essais » pour l’ouvrage visé, avec citation d’article, puis ajoutez une colonne « prévu en exécution » (oui / non / à organiser).
+
+### Cas terrain : serrurerie sur logements collectifs
+
+Une PME de serrurerie métallique en Île-de-France préparait des plans de réservations pour une série de halls d’immeuble. Le CCTP exigeait des performances feu sur des blocs de porte sans que la nomenclature CAO ne reprenne la référence imposée. Le responsable méthodes a extrait les exigences portes / quincaillerie, a fait cocher chaque ligne sur le plan de détail par le dessinateur, et a joint la checklist au dossier de visa. L’IA a accéléré la lecture ; **la référence produit validée** venait du bon de commande et de la fiche fabricant relue par le conducteur de travaux.
+
+## Préparer la réunion de lancement avec une synthèse courte
+
+Avant la première réunion de coordination, demandez une **synthèse d’une page** : dix contraintes majeures du CCTP pour votre lot, les interfaces avec deux lots voisins, les points « à clarifier » sans réponse RAO. Ne diffusez pas le CCTP entier : projetez la synthèse et gardez les articles cités sous la main pour répondre aux questions. Si le maître d’œuvre conteste un point, ouvrez le PDF à la page indiquée — pas la mémoire du chat.
+
+## Plans d’exécution et pièces modificatives en cours de chantier
+
+Quand un avenant ou un compte rendu modifie une performance, refaites une extraction ciblée sur **l’ouvrage touché** plutôt que de repartir de zéro. Donnez à l’IA le texte modificatif + le CCTP d’origine avec la consigne : « liste uniquement ce qui change pour [ouvrage] ». Mettez à jour la checklist et indiquez sur le plan la date de révision. Pour la rédaction des courriers qui accompagnent cette diffusion, voir [tutoriel avenant et ordre de service avec l’IA](/blog/tuto-avenant-ordre-de-service-ia) — le fond juridique reste validé par votre direction.
+
+## Index des plans et checklist : garder le même repère d’article
+
+Quand vous diffusez un plan revision C, vérifiez que les renvois CCTP sur le cartouche correspondent encore aux articles cités dans la checklist. L’IA peut croiser « numéro de revision plan » et « tableau d’exigences » pour signaler les lignes non mises à jour depuis la revision B — à condition que vous lui donniez les deux listes. Le dessinateur corrige ; le conducteur de travaux valide avant envoi au visa.
+
+### Cas terrain : cloisonnement et performances acoustiques
+
+Sur des bureaux en rénovation à Nanterre, une entreprise de cloisons doublait souvent les notes acoustiques sur les plans sans reprendre l’article CCTP exact. Le responsable BE a imposé une colonne « article CCTP sur plan » alimentée depuis la checklist IA, relue article par article sur le PDF. Les visas MOE ont encore conten des réserves, mais plus sur des « notes génériques » sans fondement textuel.
+
+<BlogCtaVisio src="blog-ia-cctp-plans-execution" label="Réservez votre visio découverte gratuite" />
+
+## FAQ
+
+### L'IA peut-elle lire un plan PDF ?
+
+Elle peut en décrire le contenu et repérer des annotations, mais elle n'est pas fiable pour contrôler un plan d'exécution. Utilisez-la pour extraire les exigences du CCTP, et vérifiez le plan vous-même.
+
+### Comment éviter qu'elle invente un article ?
+
+Donnez-lui le CCTP, exigez la référence de chaque exigence et la mention « non trouvé » quand l'information manque. Vérifiez ensuite chaque référence dans le document.
+
+### Peut-on comparer deux versions de CCTP ?
+
+Oui, c'est un usage très efficace : demandez la liste des seules différences, article par article.
+
+### Faut-il anonymiser le CCTP avant de l'envoyer ?
+
+Pour un marché public, le risque est limité. Pour un marché privé confidentiel, retirez les éléments identifiants ou utilisez une offre entreprise.
+
+## Pour aller plus loin
+
+- [Formation IA conduite de travaux](/formations/ia-conduite-travaux-suivi-chantier)
+- [Rédiger un CCTP avec l'IA](/ia-redaction-cctp)
+- [Analyser un DCE avec l'IA](/ia-analyse-dce-btp)
+- [Fiabilité de l'IA dans le BTP](/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
+
+<BlogCtaVisio src="blog-ia-cctp-plans-execution" />
+

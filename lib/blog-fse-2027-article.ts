@@ -31,7 +31,7 @@ export const blogArticleFse2027FormationIaBtp: BlogArticle = {
   ],
   relatedSlugs: [
     'subrogation-constructys-financement-formation-ia-btp-2026',
-    'financer-formation-ia-btp-constructys',
+    'financer-formation-ia-constructys',
     'formation-ia-intra-entreprise-btp',
   ],
   enBref: [

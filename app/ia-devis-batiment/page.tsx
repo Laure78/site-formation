@@ -18,7 +18,9 @@ import {
   IA_DEVIS_DEMO_POSTES,
   IA_DEVIS_ERREURS,
   IA_DEVIS_ETAPES,
+  IA_DEVIS_ETUDES_PRIX_TABLE,
   IA_DEVIS_FAQ,
+  IA_DEVIS_PROMPT_VERIFICATION,
   IA_DEVIS_FORMATION_FACTS,
   IA_DEVIS_FORMATION_HIGHLIGHTS,
   IA_DEVIS_FORMATION_HREF,
@@ -39,6 +41,7 @@ import {
   OFC_CARD,
   OFC_CTA_PRIMARY,
   OFC_CTA_SECONDARY,
+  OFC_LINK,
   OFC_TYPE_H2,
   OFC_EDITORIAL,
   OFC_TYPE_H3,
@@ -305,6 +308,54 @@ export default function IADevisBatimentPage() {
             </ul>
           </div>
         </div>
+      </Section>
+
+      {/* 7b. Études de prix + vérification */}
+      <Section tone="soft" aria-labelledby="ia-devis-etudes-prix">
+        <h2 id="ia-devis-etudes-prix" className={OFC_TYPE_H2}>
+          Études de prix : ce que l’IA accélère, ce qui reste à vous
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 md:text-lg">
+          Dans les questionnaires avant formation, plusieurs participants veulent gagner du temps
+          sur les devis et le chiffrage — tout en rappelant que le chiffrage doit rester entre les
+          mains de l’humain. L’IA intervient sur le quantitatif et la structure, pas sur vos prix.
+        </p>
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table className="min-w-full text-left text-sm text-slate-700">
+            <thead className="bg-[#F2F2F2] text-slate-900">
+              <tr>
+                <th className="px-4 py-3 font-semibold">L’IA accélère</th>
+                <th className="px-4 py-3 font-semibold">Ce qui reste à vous</th>
+              </tr>
+            </thead>
+            <tbody>
+              {IA_DEVIS_ETUDES_PRIX_TABLE.map((row) => (
+                <tr key={row.ia} className="border-t border-slate-200">
+                  <td className="px-4 py-3">{row.ia}</td>
+                  <td className="px-4 py-3">{row.vous}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-500">
+          L’IA ne connaît ni vos prix d’achat, ni vos temps de pose réels, ni votre marché local. Un
+          prix proposé « de mémoire » par l’IA n’a aucune valeur pour un devis.
+        </p>
+        <h3 className="mt-10 font-display text-xl font-semibold text-slate-900">
+          Vérifier un devis avant envoi
+        </h3>
+        <p className="mt-3 text-base leading-relaxed text-slate-600">
+          Faites relire le devis par l’IA avant envoi, puis recalculez vous-même les anomalies
+          signalées. Pour comparer devis fournisseurs ou offres de sous-traitants, voir{' '}
+          <a href="/blog/ia-comparer-devis-offres" className={OFC_LINK}>
+            comparer devis et offres avec l’IA
+          </a>
+          .
+        </p>
+        <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
+          {IA_DEVIS_PROMPT_VERIFICATION}
+        </pre>
       </Section>
 
       {/* 8. Formation */}

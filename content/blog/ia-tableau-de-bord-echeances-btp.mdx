@@ -1,0 +1,248 @@
+---
+title: "Tableau de bord et suivi des échéances avec l'IA"
+seoTitle: "Tableau de bord des échéances avec l'IA"
+description: "Périodes d'essai, contrôles, contrats, relances : construire avec l'IA un tableau de bord des échéances de votre entreprise du BTP, avec alertes."
+slug: ia-tableau-de-bord-echeances-btp
+publishedAt: "2026-12-13"
+updatedAt: "2026-12-13"
+cover: /images/blog/ia-tableau-de-bord-echeances-btp.webp
+coverAlt: "Tableau de bord des échéances entreprise BTP avec l'IA"
+keywords:
+  - tableau de bord échéances BTP
+  - suivi échéances entreprise bâtiment
+  - alertes contrats BTP
+  - IA Excel suivi RH
+  - formation IA pour le BTP
+readingTime: "9 min"
+hideEndCta: true
+enBref: "Dans une PME du BTP, les échéances RH, réglementaires et contractuelles sont souvent éclatées entre Excel, l'agenda et des rappels dans la tête du dirigeant. L'IA aide à centraliser la liste, à structurer un tableau de bord et à préparer des alertes — à condition que les dates et les obligations viennent de vos documents officiels, pas de la mémoire de l'outil. Laure Olivié, via OFC Création d'Entreprise, forme les équipes en présentiel en Île-de-France à construire ce type d'outil sur leurs propres dossiers."
+relatedSlugs:
+  - ia-excel-btp
+  - ia-relances-devis-factures-btp
+  - ia-donnees-chantier-rgpd
+  - charte-ia-btp
+faq:
+  - question: "Quel outil pour les alertes ?"
+    answer: "Un tableau Excel ou Google Sheets partagé couvre la plupart des besoins : colonnes Date, Objet, Responsable, Statut, et une mise en forme conditionnelle pour les lignes à échéance proche ou dépassée. Pour des volumes importants, un outil métier RH ou GED avec rappels intégrés complète le tableau. L'IA vous aide à concevoir la structure et les formules, pas à choisir à votre place un logiciel certifié."
+  - question: "L'IA connaît-elle mes obligations ?"
+    answer: "Non, pas de façon fiable. ChatGPT et Claude peuvent proposer une liste générique d'échéances typiques en entreprise, mais vos obligations précises dépendent de votre activité, de vos contrats, de vos accords et des textes applicables à votre situation. Travaillez à partir de votre registre unique, de vos conventions, de vos CCAP et des documents que votre expert-comptable ou votre conseil juridique valide."
+  - question: "Peut-on partager le tableau à l'équipe ?"
+    answer: "Oui, et c'est souvent l'objectif : un seul fichier à jour évite les oublis quand le dirigeant est sur chantier. Limitez les droits (lecture seule pour certains, modification pour les responsables de poste), retirez les données personnelles inutiles des vues partagées et précisez qui met à jour les dates quand un contrôle ou un renouvellement est fait."
+---
+
+## « Je veux un seul endroit pour toutes nos échéances »
+
+C'est la demande qu'une responsable de service nous a transmise, sans citer le nom de son entreprise : fin des périodes d'essai, renouvellements de contrats cadres, visites médicales, formations obligatoires selon votre référentiel interne, échéances d'assurances, relances clients, dates de révision des véhicules ou des engins — tout est noté « quelque part », mais rien n'est centralisé. Quand elle part en congés, personne n'a la vue d'ensemble.
+
+Dans les PME du bâtiment et des travaux publics, ce n'est pas un problème de motivation. C'est un problème de **fragmentation** : un fichier RH, un autre pour la maintenance, un agenda Outlook pour les relances commerciales, un classeur pour les attestations d'assurance. Les échéances passent, parfois avec un coût : pénalité contractuelle, rupture de convention, retard de facturation, ou simple stress inutile.
+
+L'IA ne remplace ni votre expert-comptable, ni votre service RH, ni la lecture d'un texte réglementaire. En revanche, elle peut **accélérer la construction du tableau** : lister ce que vous voulez suivre, proposer des colonnes cohérentes, générer des formules d'alerte et mettre en forme un fichier que toute l'équipe comprend. C'est le même principe que pour les tableaux chantier décrits dans notre article [Excel et IA pour le BTP](/blog/ia-excel-btp) — avec une vigilance supplémentaire sur les données personnelles.
+
+## Ce qu'un tableau de bord d'échéances doit contenir (sans inventer de délais)
+
+Avant d'ouvrir ChatGPT ou Claude, posez-vous une question simple : **qu'est-ce qui doit déclencher une action chez nous ?** Pas « ce que dit Internet en général », mais ce qui figure dans vos contrats, vos procédures et vos engagements.
+
+Voici des familles d'échéances que les entreprises du BTP suivent souvent — **sans prétendre que la liste soit exhaustive ni fixer une périodicité** : chaque ligne doit être alimentée avec **votre** date et **votre** obligation.
+
+| Famille | Exemples d'objets à tracer | Source à consulter |
+|---|---|---|
+| RH | Fin de période d'essai, fin de CDD, échéance d'entretien annuel planifié | Contrat de travail, planning RH interne |
+| Santé / prévention | Visite médicale, formations prévention selon votre plan | Convocation, registre, plan de formation |
+| Contrats | Assurance RC pro, décennale, flotte, leasing matériel | Avenants, échéanciers assureur |
+| Clients / marchés | Date limite de réponse AO, renouvellement de contrat cadre, réception | RC, CCAP, courriers MOA |
+| Sous-traitance | Fin de garantie, attestation URSSAF à jour, convention | Dossier sous-traitant |
+| Réglementaire / technique | Contrôles imposés par votre marché ou votre activité (équipements, installations) | CCTP, CCAP, notice fabricant, registre interne |
+
+**Règle absolue pour l'IA :** ne lui demandez jamais « à quelle fréquence dois-je contrôler X ? » sans joindre le document qui impose ce contrôle. Sinon, l'outil risque de compléter avec une périodicité plausible mais fausse. Formulez plutôt : « À partir de la liste ci-dessous (issues de nos documents), structure un tableau avec date d'échéance, responsable et statut. »
+
+Les réflexes de vérification sont les mêmes que pour tout document engageant : voir [Fiabilité de l'IA dans le BTP](/blog/ia-fiabilite-btp-verifier-chatgpt-claude).
+
+## Méthode en quatre temps
+
+### 1. Inventorier ce que vous suivez déjà (même mal)
+
+Listez en vrac, sur une feuille ou dans un mail : tout ce qui vous a déjà fait peur ces douze derniers mois — une attestation oubliée, une relance client en retard, une fin d'essai surprise. C'est votre matière première. L'IA sert ensuite à **classer et harmoniser**, pas à décider à votre place des obligations.
+
+### 2. Définir les colonnes du tableau
+
+Un modèle qui fonctionne en PME :
+
+- **Référence** (chantier, salarié, contrat, véhicule…)
+- **Type d'échéance** (RH, assurance, client, réglementaire…)
+- **Description courte**
+- **Date d'échéance**
+- **Alerte à J-30 / J-15 / J-7** (selon votre besoin)
+- **Responsable**
+- **Statut** (à faire, en cours, fait, N/A)
+- **Preuve / lien** (dossier, scan, mail)
+- **Commentaire**
+
+Demandez à l'IA d'adapter ces colonnes à votre liste. Si vous travaillez souvent sur Excel, enchaînez avec les prompts de [Excel et IA pour le BTP](/blog/ia-excel-btp).
+
+### 3. Construire les alertes
+
+Les alertes ne sont pas magiques : ce sont des **formules** ou des **filtres** sur la colonne date. L'IA écrit la formule ; vous testez sur trois lignes connues avant de l'étendre.
+
+### 4. Rituel de mise à jour
+
+Un tableau mort est pire qu'aucun tableau. Fixez qui met à jour quoi : le bureau le lundi matin, le conducteur de travaux pour les échéances chantier, la direction pour les assurances. Dix minutes par semaine valent mieux qu'une journée de rattrapage chaque trimestre.
+
+<BlogCtaVisio src="blog-ia-tableau-de-bord-echeances-btp" label="Vous voulez construire ce tableau avec votre équipe en formation ?" />
+
+## Prompt CRAFT : structurer la liste d'échéances
+
+Ce premier prompt part de **vos** éléments, pas d'une supposition réglementaire.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — inventaire d'échéances"
+  text={`Contexte : je suis responsable administrative dans une PME du BTP
+(étanchéité / second œuvre, 25 salariés). Voici la liste brute des
+échéances que nous suivons ou que nous voulons suivre (copiée de nos
+notes internes) :
+[coller votre liste]
+
+Rôle : tu es un assistant organisationnel rigoureux, habitué aux PME.
+
+Action : classe chaque ligne par famille (RH, contrats, clients,
+assurances, technique/réglementaire, autre). Propose pour chaque ligne
+les colonnes : Référence | Type | Description | Responsable suggéré |
+Où trouver la date officielle (contrat, assureur, etc.).
+N'invente AUCUNE date ni AUCUNE périodicité de contrôle. Si tu ne sais
+pas d'où vient l'obligation, écris « à confirmer avec document source ».
+
+Format : tableau Markdown.
+
+Ton : factuel, sans jargon juridique.`}
+/>
+
+Relisez chaque ligne « à confirmer » : c'est là que se joue la fiabilité du futur tableau.
+
+## Prompt CRAFT : formules d'alerte Excel
+
+Une fois le fichier créé avec une colonne D « Date d'échéance » et une colonne F « Statut » :
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — alertes Excel"
+  text={`Contexte : fichier Excel en français, séparateur point-virgule.
+Colonne D : date d'échéance (format date).
+Colonne F : statut (« à faire », « en cours », « fait »).
+Colonne G : vide, pour l'alerte.
+
+Rôle : expert Excel pédagogique.
+
+Action : propose une formule pour G2 qui affiche :
+- « URGENT » si la date est dépassée et statut ≠ « fait » ;
+- « À 7 jours » si l'échéance est dans les 7 jours ;
+- « À 30 jours » si l'échéance est dans les 8 à 30 jours ;
+- rien sinon.
+Explique la formule ligne par ligne.
+
+Format : formule puis explication en 4 points.
+
+Ton : simple.`}
+/>
+
+Testez avec une date passée, une date dans trois jours et une ligne déjà « faite ».
+
+## Prompt CRAFT : mail de relance préparé (contrat ou client)
+
+L'IA prépare le brouillon ; vous vérifiez les dates et les références avant envoi.
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — brouillon de relance"
+  text={`Contexte : nous devons renouveler une attestation / un contrat
+[décrire sans nom de client si besoin]. Échéance : [date exacte que
+VOUS fournissez]. Contact : [rôle du destinataire].
+
+Rôle : rédacteur professionnel BTP.
+
+Action : rédige un mail court pour demander le document à jour ou
+confirmer le renouvellement. Rappelle l'échéance et ce qui est bloqué
+si retard (sans exagérer). Ne invente aucune clause contractuelle.
+
+Format : objet + corps du mail (max 12 lignes).
+
+Ton : courtois, ferme.`}
+/>
+
+## RH, réglementaire et contractuel : trois niveaux de sensibilité
+
+**RH :** les tableaux contiennent des données personnelles. Anonymisez avant de les coller dans une IA grand public, ou saisissez uniquement des intitulés de poste et des dates. Désactivez l'entraînement du modèle sur vos conversations quand l'option existe.
+
+**Réglementaire et technique :** la date du prochain contrôle vient du **dernier rapport**, de la **notice** ou du **marché** — pas d'une réponse générique de l'IA. Si votre registre unique ou votre plan de prévention impose un suivi, recopiez la formulation et l'échéance telles qu'elles y figurent.
+
+**Contractuel :** les échéances clients (réceptions, levées de réserves, garanties) se synchronisent bien avec le suivi chantier. Beaucoup d'équipes duplicient encore des dates entre le tableau commercial et le planning travaux ; le tableau centralisé sert de **référence unique** une fois validé par la direction.
+
+Pour aller plus loin sur Claude dans des flux documentaires structurés, la formation [Maîtriser Claude AI pour le BTP](/formations/maitriser-claude-ai-btp) inclut des ateliers sur vos listes et vos modèles de tableaux.
+
+## Brancher le tableau sur votre réunion hebdo
+
+Une fois le fichier en place, utilisez-le comme **support de réunion** (dix minutes, pas une heure). Filtrez les lignes « URGENT » et « À 7 jours », traitez-les en priorité, puis parcourez les nouvelles échéances ajoutées la semaine précédente. L'IA peut vous préparer un **compte rendu de synthèse** à partir d'un export CSV anonymisé :
+
+<CopiableCodeBlock
+  title="Prompt CRAFT — synthèse hebdomadaire"
+  text={`Contexte : export CSV de notre tableau d'échéances (sans noms de
+personnes, uniquement rôles et types). Période : semaine du [date].
+
+Rôle : facilitateur de réunion d'équipe.
+
+Action : résume en 5 puces : échéances dépassées, échéances à 7 jours,
+nouvelles lignes ajoutées, lignes sans responsable, points à trancher.
+Ne rajoute aucune échéance absente du fichier.
+
+Format : puces courtes.
+
+Ton : direct.`}
+/>
+
+Ce compte rendu reste interne ; il ne remplace pas les convocations officielles ni les courriers contractuels.
+
+## Partager le tableau sans tout exposer
+
+La responsable de service qui nous a contactées voulait surtout **la visibilité** : que son adjoint et le dirigeant voient les lignes critiques sans fouiller dix fichiers.
+
+Bonnes pratiques :
+
+- **Une feuille « Synthèse »** avec les échéances des 60 prochains jours, alimentée par formules depuis l'onglet détail.
+- **Des filtres par responsable** pour les réunions de pôle.
+- **Pas de salaires ni de santé détaillée** sur un fichier partagé en lecture large ; une colonne « OK / à planifier » suffit parfois.
+- **Version PDF figée** chaque mois pour la direction si vous devez archiver.
+
+L'IA peut générer la structure de ces onglets à partir d'une description ; la gouvernance des accès reste votre choix informatique (SharePoint, Google Workspace, NAS…).
+
+<BlogCtaVisio src="blog-ia-tableau-de-bord-echeances-btp" label="Réservez votre visio découverte gratuite" />
+
+## Erreurs fréquentes
+
+1. **Demander à l'IA la liste complète des obligations légales** — vous obtiendrez un mélange de vrai et de plausible.
+2. **Oublier de mettre à jour le statut « fait »** — les alertes crient pour rien, et l'équipe finit par ignorer le fichier.
+3. **Trop de colonnes** — un tableau illisible n'est pas utilisé ; commencez avec huit colonnes maximum.
+4. **Aucun propriétaire** — si « tout le monde » est responsable, personne ne l'est.
+
+## Quand faire appel à un spécialiste plutôt qu'à l'IA
+
+L'IA structure ; elle ne **qualifie** pas une obligation nouvelle. Dès qu'une ligne concerne un changement de effectif important, une sous-traitance en cascade ou une clause pénale au CCAP, faites valider la date et l'action par votre conseil habituel (comptable, avocat, inspection assurances). Le tableau sert ensuite à **piloter** ce qu'ils ont confirmé, pas à remplacer leur avis.
+
+Pour les équipes qui utilisent déjà Claude sur des dossiers longs (plusieurs contrats cadres, flotte nombreuse), la formation [Maîtriser Claude AI pour le BTP](/formations/maitriser-claude-ai-btp) permet de comparer ChatGPT et Claude sur le même export anonymisé — chacun gère mieux certains formats de table.
+
+## FAQ
+
+### Quel outil pour les alertes ?
+
+Un tableau Excel ou Google Sheets partagé couvre la plupart des besoins : colonnes Date, Objet, Responsable, Statut, et une mise en forme conditionnelle pour les lignes à échéance proche ou dépassée. Pour des volumes importants, un outil métier RH ou GED avec rappels intégrés complète le tableau. L'IA vous aide à concevoir la structure et les formules, pas à choisir à votre place un logiciel certifié.
+
+### L'IA connaît-elle mes obligations ?
+
+Non, pas de façon fiable. ChatGPT et Claude peuvent proposer une liste générique d'échéances typiques en entreprise, mais vos obligations précises dépendent de votre activité, de vos contrats, de vos accords et des textes applicables à votre situation. Travaillez à partir de votre registre unique, de vos conventions, de vos CCAP et des documents que votre expert-comptable ou votre conseil juridique valide.
+
+### Peut-on partager le tableau à l'équipe ?
+
+Oui, et c'est souvent l'objectif : un seul fichier à jour évite les oublis quand le dirigeant est sur chantier. Limitez les droits (lecture seule pour certains, modification pour les responsables de poste), retirez les données personnelles inutiles des vues partagées et précisez qui met à jour les dates quand un contrôle ou un renouvellement est fait.
+
+## Pour aller plus loin
+
+- [Excel et IA : formules et mise en forme pour le BTP](/blog/ia-excel-btp)
+- [Formation Maîtriser Claude AI pour le BTP](/formations/maitriser-claude-ai-btp)
+- [Relances devis et factures avec l'IA](/blog/ia-relances-devis-factures-btp)
+
+<BlogCtaVisio src="blog-ia-tableau-de-bord-echeances-btp" />
