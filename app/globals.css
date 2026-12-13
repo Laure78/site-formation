@@ -790,9 +790,11 @@
 /* Accueil — hero animé & cartes sections */
 @keyframes ofc-hero-enter {
   from {
+    opacity: 0;
     transform: translateY(14px);
   }
   to {
+    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -860,7 +862,7 @@
   }
 
   .accueil-hero-content > * {
-    opacity: 1;
+    opacity: 0;
     animation: ofc-hero-enter 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   }
 
@@ -906,7 +908,7 @@
   }
 
   .accueil-hero-aside {
-    opacity: 1;
+    opacity: 0;
     animation: ofc-hero-enter 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.18s forwards;
   }
 
@@ -2273,6 +2275,21 @@
     --ofc-section-py-xl: 2.375rem;
   }
 
+  /* Accueil vitrine — plus d’air (ambiance mister-ia), hero clair */
+  .accueil-home .ofc-section {
+    --ofc-section-py: 2.5rem;
+    --ofc-section-py-md: 3.25rem;
+    --ofc-section-py-lg: 4.5rem;
+    --ofc-section-py-xl: 5.25rem;
+  }
+
+  .accueil-home .accueil-maquette__section.ofc-section--compact {
+    --ofc-section-py: 2.25rem;
+    --ofc-section-py-md: 3rem;
+    --ofc-section-py-lg: 4rem;
+    --ofc-section-py-xl: 4.75rem;
+  }
+
   .accueil-maquette #accueil-hero {
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
@@ -2282,6 +2299,25 @@
     .accueil-maquette #accueil-hero {
       padding-top: 1.5rem;
       padding-bottom: 1.5rem;
+    }
+  }
+
+  .accueil-home #accueil-hero {
+    padding-top: 2rem;
+    padding-bottom: 2.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .accueil-home #accueil-hero {
+      padding-top: 3rem;
+      padding-bottom: 3.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .accueil-home #accueil-hero {
+      padding-top: 3.75rem;
+      padding-bottom: 4rem;
     }
   }
 

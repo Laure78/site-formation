@@ -24,7 +24,10 @@ import {
 
 function Surtitre({ children }: { children: string }) {
   return (
-    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#377CF3]">
+    <p className="ofc-eyebrow text-[#8190A8]">
+      <span className="font-semibold text-[#377CF3]" aria-hidden>
+        /
+      </span>
       {children}
     </p>
   );

@@ -41,20 +41,51 @@ type AccueilMaquetteHeadingProps = {
   id: string;
   title: string;
   description?: string;
+  /** Label type mister-ia (`/ Catalogue`) — décoratif. */
+  eyebrow?: string;
+  align?: 'center' | 'start';
 };
 
-export function AccueilMaquetteHeading({ id, title, description }: AccueilMaquetteHeadingProps) {
+export function AccueilMaquetteEyebrow({ children }: { children: string }) {
+  return (
+    <p className="ofc-eyebrow mb-3 text-[#8190A8]">
+      <span className="font-semibold text-[#377CF3]" aria-hidden>
+        /
+      </span>
+      {children}
+    </p>
+  );
+}
+
+export function AccueilMaquetteHeading({
+  id,
+  title,
+  description,
+  eyebrow,
+  align = 'center',
+}: AccueilMaquetteHeadingProps) {
+  const isStart = align === 'start';
   return (
     <RevealShell
       as="header"
-      className="mx-auto max-w-2xl text-center"
+      className={isStart ? 'max-w-3xl text-left' : 'mx-auto max-w-2xl text-center'}
       distance={ACCUEIL_MOTION_REVEAL.distance}
     >
-      <h2 id={id} className={`${OFC_TYPE_H2} text-xl font-extrabold text-[#101936] md:text-2xl`}>
+      {eyebrow ? (
+        <AccueilMaquetteEyebrow>{eyebrow}</AccueilMaquetteEyebrow>
+      ) : null}
+      <h2
+        id={id}
+        className={`${OFC_TYPE_H2} font-semibold tracking-tight text-[#081A3D] ${
+          isStart
+            ? 'text-[clamp(1.625rem,1.15rem+1.4vw,2.5rem)] leading-[1.18] md:font-medium'
+            : 'text-xl font-extrabold md:text-2xl'
+        }`}
+      >
         {title}
       </h2>
       {description ? (
-        <p className="mt-2 text-base leading-relaxed text-ofc-ink-muted">
+        <p className={`mt-3 max-w-xl text-base leading-relaxed text-ofc-ink-muted ${isStart ? '' : 'mx-auto'}`}>
           {description}
         </p>
       ) : null}

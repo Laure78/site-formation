@@ -40,6 +40,8 @@ export function AccueilFormationsIaMaquetteSection() {
     >
       <AccueilMaquetteHeading
         id="accueil-formations-ia-title"
+        align="start"
+        eyebrow="Catalogue"
         title="Notre catalogue de formations IA"
         description="Des formats adaptés à vos besoins et au temps disponible de vos équipes."
       />

@@ -15,10 +15,16 @@ import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maqu
 export function AccueilPreuvesConfianceSection() {
   return (
     <AccueilMaquetteSection tone="white" aria-labelledby="accueil-preuves-title">
-      <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance} className="text-center">
+      <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance} className="max-w-3xl text-left">
+        <p className="ofc-eyebrow mb-3 text-[#8190A8]">
+          <span className="font-semibold text-[#377CF3]" aria-hidden>
+            /
+          </span>
+          Confiance
+        </p>
         <h2
           id="accueil-preuves-title"
-          className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl"
+          className="font-display text-[clamp(1.625rem,1.15rem+1.4vw,2.5rem)] font-semibold leading-[1.18] tracking-tight text-[#081A3D]"
         >
           Preuves de confiance
         </h2>

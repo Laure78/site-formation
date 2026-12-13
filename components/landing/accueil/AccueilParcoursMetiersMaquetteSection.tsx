@@ -41,9 +41,11 @@ export function AccueilParcoursMetiersMaquetteSection() {
       className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)]"
       aria-labelledby="accueil-parcours-metiers-title"
     >
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-start gap-2">
         <AccueilMaquetteHeading
           id="accueil-parcours-metiers-title"
+          align="start"
+          eyebrow="Parcours"
           title="Parcours métiers 2027"
         />
         <AccueilMaquettePill variant="violet">

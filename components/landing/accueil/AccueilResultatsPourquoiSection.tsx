@@ -10,6 +10,7 @@ import { AccueilMaquetteArrowButton } from '@/components/landing/accueil/Accueil
 import { AccueilMaquetteSection } from '@/components/landing/accueil/AccueilMaquetteSection';
 import { RevealGroupShell } from '@/components/motion/RevealShell';
 import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maquette-icons';
+import { AccueilMaquetteEyebrow } from '@/components/landing/accueil/AccueilMaquetteSection';
 import { OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
 
 /**
@@ -22,9 +23,10 @@ export function AccueilResultatsPourquoiSection() {
     <AccueilMaquetteSection tone="muted" aria-labelledby="accueil-resultats-title">
       <RevealGroupShell distance={ACCUEIL_MOTION_REVEAL.distance}>
         <div className="min-w-0">
+          <AccueilMaquetteEyebrow>Résultats</AccueilMaquetteEyebrow>
           <h2
             id="accueil-resultats-title"
-            className={`${OFC_TYPE_H2} text-xl font-extrabold text-[#081A3D] md:text-2xl`}
+            className={`${OFC_TYPE_H2} text-[clamp(1.625rem,1.15rem+1.4vw,2.5rem)] font-semibold leading-[1.18] tracking-tight text-[#081A3D]`}
           >
             Ce que vos équipes sauront produire
           </h2>

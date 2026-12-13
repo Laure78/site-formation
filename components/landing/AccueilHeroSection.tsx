@@ -11,24 +11,29 @@ import {
   ACCUEIL_BTN_PRIMARY,
   ACCUEIL_BTN_SECONDARY,
 } from '@/components/landing/accueil/accueil-maquette-buttons';
+import { AccueilHeroAnimatedMesh } from '@/components/landing/AccueilHeroAnimatedMesh';
+import { AccueilMaquetteEyebrow } from '@/components/landing/accueil/AccueilMaquetteSection';
 
 const HERO = PHOTOS.accueilHeroEquipeBtp;
 
-/** Hero accueil — composition 2 colonnes (texte + photo métier). */
+/** Hero accueil — composition 2 colonnes (texte + photo métier), fond clair. */
 export function AccueilHeroSection() {
   return (
-    <section id="accueil-hero" className="relative overflow-hidden bg-white">
+    <section
+      id="accueil-hero"
+      className="relative overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white"
+    >
+      <div className="accueil-hero-glow pointer-events-none absolute -left-24 top-8 h-64 w-64 rounded-full bg-[#377CF3]/15 blur-3xl motion-reduce:hidden" aria-hidden />
+      <AccueilHeroAnimatedMesh />
       <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 sm:px-6 lg:px-8`}>
-        <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:gap-10">
+        <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:gap-12">
           <div className="accueil-hero-content min-w-0 order-1">
-            <p className="inline-block rounded-full bg-[#EAF3FF] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#081A3D]">
-              Formations professionnelles · BTP
-            </p>
-            <h1 className="mt-3 font-display text-[clamp(1.625rem,1.15rem+1.55vw,2.5rem)] font-extrabold leading-[1.12] tracking-tight text-[#081A3D] text-balance">
+            <AccueilMaquetteEyebrow>Formations professionnelles · BTP</AccueilMaquetteEyebrow>
+            <h1 className="mt-1 font-display text-[clamp(1.75rem,1.15rem+1.85vw,2.875rem)] font-semibold leading-[1.12] tracking-tight text-[#081A3D] text-balance">
               Formations IA et parcours métiers pour les professionnels du BTP
             </h1>
-            <p className={`${OFC_TYPE_LEAD} mt-3 max-w-xl`}>{ACCUEIL_HERO_LEAD}</p>
-            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+            <p className={`${OFC_TYPE_LEAD} mt-4 max-w-xl`}>{ACCUEIL_HERO_LEAD}</p>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <Link href="#accueil-formations-ia" data-cta="voir-formations" className={ACCUEIL_BTN_PRIMARY}>
                 <Play className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
                 Voir les formations IA
@@ -62,7 +67,7 @@ export function AccueilHeroSection() {
           </div>
 
           <div className="accueil-hero-aside relative order-2 min-w-0">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F5F9FF] shadow-ofc-md ring-1 ring-[#DAE3F0]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F5F9FF] shadow-ofc-lg ring-1 ring-[#DAE3F0]">
               <Image
                 src={HERO.src}
                 alt={HERO.alt}
@@ -70,7 +75,7 @@ export function AccueilHeroSection() {
                 height={HERO.height}
                 priority
                 sizes="(max-width: 1024px) 100vw, 54vw"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-center motion-safe:scale-[1.02]"
               />
             </div>
           </div>

@@ -22,10 +22,13 @@ export function AccueilFaqSection() {
           className="min-w-0 lg:sticky lg:top-[calc(var(--site-header-height,4.5rem)+0.75rem)]"
           distance={ACCUEIL_MOTION_REVEAL.distance}
         >
-          <p className="font-display text-3xl font-extrabold tracking-tight text-[#101936] md:text-4xl" aria-hidden>
+          <p className="ofc-eyebrow text-[#8190A8]">
+            <span className="font-semibold text-[#377CF3]" aria-hidden>
+              /
+            </span>
             FAQ
           </p>
-          <span className="mt-2 block h-1 w-10 rounded-full bg-[#377CF3]" aria-hidden />
+          <span className="mt-3 block h-1 w-10 rounded-full bg-[#377CF3]" aria-hidden />
           <h2
             id="accueil-faq-heading"
             className="mt-4 font-display text-lg font-extrabold leading-snug text-[#101936] md:text-xl"

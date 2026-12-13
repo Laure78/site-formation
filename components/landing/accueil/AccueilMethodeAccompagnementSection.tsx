@@ -20,6 +20,8 @@ export function AccueilMethodeAccompagnementSection() {
     <AccueilMaquetteSection tone="muted" aria-labelledby="accueil-methode-title">
       <AccueilMaquetteHeading
         id="accueil-methode-title"
+        align="start"
+        eyebrow="Méthode"
         title="Notre méthode, en 4 étapes"
         description={ACCUEIL_METHODE_ACCOMPAGNEMENT_LEAD}
       />
@@ -45,12 +47,12 @@ export function AccueilMethodeAccompagnementSection() {
               delay={index * ACCUEIL_MOTION_REVEAL.staggerMs}
               distance={ACCUEIL_MOTION_REVEAL.distance}
             >
-              <article className="accueil-maquette-card--interactive flex h-full items-start gap-3 rounded-xl border border-ofc-border bg-white p-3.5 shadow-sm motion-reduce:transition-none lg:min-h-[5.5rem]">
+              <article className="accueil-maquette-card--interactive flex h-full items-start gap-3 rounded-xl border border-ofc-border bg-white p-4 shadow-sm motion-reduce:transition-none lg:min-h-[5.75rem]">
                 <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#377CF3] font-display text-sm font-bold text-white"
+                  className="font-display text-sm font-semibold tabular-nums tracking-tight text-[#377CF3]"
                   aria-hidden
                 >
-                  {etape.n}
+                  {String(etape.n).padStart(2, '0')}
                 </span>
                 <div className="min-w-0 pt-0.5">
                   <h3 className="font-display text-sm font-bold leading-snug text-[#101936]">{etape.titre}</h3>

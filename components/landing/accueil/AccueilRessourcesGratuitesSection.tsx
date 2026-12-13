@@ -29,6 +29,8 @@ export function AccueilRessourcesGratuitesSection() {
     >
       <AccueilMaquetteHeading
         id="accueil-ressources-title"
+        align="start"
+        eyebrow="Ressources"
         title="Nos ressources gratuites"
         description="Des contenus pratiques pour mieux comprendre et utiliser l'IA dans le BTP."
       />

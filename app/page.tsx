@@ -94,7 +94,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="accueil-maquette">
+    <div className="accueil-maquette accueil-home">
       <AccueilHeroSection />
       <AccueilEnBrefSection />
       <AccueilBandeauReassuranceSection />

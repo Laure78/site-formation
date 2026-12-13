@@ -42,9 +42,12 @@ export function AccueilBandeauReassuranceSection() {
       aria-label="Réassurance — organisme, Qualiopi, présentiel, financement, satisfaction"
     >
       <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
           {ITEMS.map(({ icon: Icon, title, detail }) => (
-            <li key={title} className="flex min-w-0 items-start gap-3">
+            <li
+              key={title}
+              className="flex min-w-0 items-start gap-3 lg:border-l lg:border-[#377CF3]/15 lg:px-5 first:lg:border-l-0 first:lg:pl-0 last:lg:pr-0"
+            >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15">
                 <Icon className="h-5 w-5" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
               </span>

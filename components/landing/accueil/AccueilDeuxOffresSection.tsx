@@ -54,6 +54,8 @@ export function AccueilDeuxOffresSection() {
     >
       <AccueilMaquetteHeading
         id="accueil-deux-offres-title"
+        align="start"
+        eyebrow="Offre"
         title="Deux façons de faire progresser vos équipes avec l'IA"
         description="Une formation courte pour démarrer vite, ou un parcours métier complet. Tout en présentiel avec l’équipe pédagogique — inter ou intra selon votre zone."
       />
@@ -63,7 +65,7 @@ export function AccueilDeuxOffresSection() {
         staggerMs={ACCUEIL_MOTION_REVEAL.staggerMs}
         distance={ACCUEIL_MOTION_REVEAL.distance}
       >
-        <article className="accueil-maquette-card--interactive flex h-full flex-col overflow-hidden rounded-xl border border-[#DAE3F0] bg-white shadow-sm">
+        <article className="accueil-maquette-card--interactive flex h-full flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-sm">
           <div className="flex flex-1 flex-col p-5 pb-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#377CF3]">
@@ -108,7 +110,7 @@ export function AccueilDeuxOffresSection() {
         </article>
 
         {parcoursVisible ? (
-          <article className="accueil-maquette-card--interactive flex h-full flex-col overflow-hidden rounded-xl border border-[#DAE3F0] bg-white shadow-sm">
+          <article className="accueil-maquette-card--interactive flex h-full flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-sm">
             <div className="flex flex-1 flex-col p-5 pb-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#EAF3FF] text-[#377CF3]">

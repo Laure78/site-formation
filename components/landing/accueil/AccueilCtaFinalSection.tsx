@@ -16,10 +16,10 @@ export function AccueilCtaFinalSection() {
   const photo = PHOTOS.accueilCtaFinalChantier;
 
   return (
-    <section className="bg-white py-8 md:py-10" aria-labelledby="accueil-cta-final">
+    <section className="bg-white py-10 md:py-14" aria-labelledby="accueil-cta-final">
       <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
         <div className="accueil-maquette-cta-final relative overflow-hidden rounded-2xl bg-[#377CF3]">
-          <div className="relative flex min-h-[12rem] items-center p-5 md:min-h-[14rem] md:p-8">
+          <div className="relative flex min-h-[13rem] items-center p-6 md:min-h-[16rem] md:p-10">
             <Image
               src={photo.src}
               alt={photo.alt}
@@ -33,12 +33,18 @@ export function AccueilCtaFinalSection() {
               aria-hidden
             />
             <div className="relative z-10 min-w-0 max-w-xl">
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
+              <p className="ofc-eyebrow mb-3 text-white/70">
+                <span className="font-semibold text-white" aria-hidden>
+                  /
+                </span>
+                Visio
+              </p>
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
                 <CalendarDays className="h-5 w-5" strokeWidth={ICON_STROKE} aria-hidden />
               </div>
               <h2
                 id="accueil-cta-final"
-                className="font-display text-xl font-extrabold leading-tight text-white md:text-2xl"
+                className="font-display text-[clamp(1.5rem,1.15rem+1.2vw,2.25rem)] font-semibold leading-tight tracking-tight text-white"
               >
                 Échangeons sur votre projet de formation
               </h2>
