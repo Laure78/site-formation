@@ -1,0 +1,50 @@
+/**
+ * Liens vers le formulaire de contact — encodage unique, ancre unique.
+ * Ne jamais y placer d’e-mail, de téléphone ni d’autre donnée personnelle.
+ */
+import { LINKS } from '@/lib/internal-links';
+
+export const CONTACT_FORM_ID = 'contact-form' as const;
+
+export type ContactDevisHrefOptions = {
+  formation?: string | null;
+  variante?: string | null;
+  metier?: string | null;
+  src?: string | null;
+  objet?: string | null;
+};
+
+function appendEncoded(parts: string[], key: string, value: string | null | undefined): void {
+  const trimmed = value?.trim();
+  if (!trimmed) return;
+  parts.push(`${encodeURIComponent(key)}=${encodeURIComponent(trimmed)}`);
+}
+
+/** Devis générique ou prérempli avec l’intitulé réel d’une formation. */
+export function contactDevisHref(opts: ContactDevisHrefOptions = {}): string {
+  const objet = opts.objet?.trim() || 'devis';
+  const parts: string[] = [`objet=${encodeURIComponent(objet)}`];
+  appendEncoded(parts, 'formation', opts.formation);
+  appendEncoded(parts, 'variante', opts.variante);
+  appendEncoded(parts, 'metier', opts.metier);
+  appendEncoded(parts, 'src', opts.src);
+  return `${LINKS.contact}?${parts.join('&')}#${CONTACT_FORM_ID}`;
+}
+
+type SearchParamsLike = {
+  get(name: string): string | null;
+};
+
+/** Conserve formation, objet, variante, métier et src déjà présents dans l’URL. */
+export function contactDevisHrefFromSearchParams(
+  searchParams: SearchParamsLike,
+  overrides: ContactDevisHrefOptions = {},
+): string {
+  return contactDevisHref({
+    objet: overrides.objet ?? searchParams.get('objet') ?? 'devis',
+    formation: overrides.formation ?? searchParams.get('formation'),
+    variante: overrides.variante ?? searchParams.get('variante'),
+    metier: overrides.metier ?? searchParams.get('metier'),
+    src: overrides.src ?? searchParams.get('src'),
+  });
+}

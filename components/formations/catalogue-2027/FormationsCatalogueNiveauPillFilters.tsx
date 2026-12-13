@@ -77,7 +77,7 @@ export function FormationsCatalogueNiveauPillFilters({ filters, onChange }: Prop
             type="button"
             onClick={() => onChange(pill.patch)}
             aria-pressed={isActive}
-            className={`flex min-h-[5.25rem] flex-col rounded-xl border px-3.5 py-3 text-left transition-[border-color,background-color,box-shadow] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
+            className={`flex min-h-11 flex-col rounded-xl border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
               isActive
                 ? 'border-[#377CF3] bg-[#F0F6FF] shadow-sm ring-1 ring-[#377CF3]/25'
                 : 'border-[#E2E8F0] bg-white hover:border-[#377CF3]/35 hover:bg-[#F8FAFF]'
@@ -94,7 +94,7 @@ export function FormationsCatalogueNiveauPillFilters({ filters, onChange }: Prop
                 {pill.count}
               </span>
             </span>
-            <span className="mt-1.5 text-xs leading-relaxed text-slate-600">{pill.description}</span>
+            <span className="mt-1.5 hidden text-xs leading-relaxed text-slate-600 lg:block">{pill.description}</span>
           </button>
         );
       })}

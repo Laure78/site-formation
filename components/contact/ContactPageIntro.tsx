@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { Calendar, Mail, MapPin, Phone } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
+import { ContactPreserveDevisLink } from '@/components/contact/ContactPreserveDevisLink';
 import {
   CONTACT_COORDINATES_INTRO,
   CONTACT_LOCATION_LABEL,
@@ -27,6 +29,9 @@ import {
  * Intro contact + coordonnées — colonne gauche au-dessus de la ligne de flottaison (desktop).
  */
 export function ContactPageIntro() {
+  const searchParams = useSearchParams();
+  const formationRecap = searchParams.get('formation')?.trim() || null;
+
   return (
     <header className="min-w-0 space-y-4" aria-labelledby="contact-hero-title">
       <Badge>Contact</Badge>
@@ -36,19 +41,23 @@ export function ContactPageIntro() {
       >
         {CONTACT_PAGE_H1}
       </h1>
+      {formationRecap ? (
+        <p className="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-sm text-slate-800">
+          <span className="font-semibold">Formation sélectionnée : </span>
+          {formationRecap}
+        </p>
+      ) : null}
       <p className={`${OFC_TYPE_LEAD} max-w-xl text-base text-ofc-ink-muted`}>{CONTACT_PAGE_SUBTITLE}</p>
       <p className="text-sm font-medium text-ofc-ink-subtle">{CONTACT_PAGE_PROOF_LINE}</p>
 
       <TrainingDeliveryInfo variant="inline" className="text-ofc-ink-muted" />
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Link
-          href="?objet=devis#contact-form"
-          onClick={() => trackContactCtaClick('devis')}
+        <ContactPreserveDevisLink
           className={`${OFC_CTA_PRIMARY} inline-flex min-h-10 items-center justify-center px-5 py-2.5 text-sm`}
         >
           Demander un devis
-        </Link>
+        </ContactPreserveDevisLink>
         <Link
           href="#contact-rdv"
           onClick={() => trackContactCtaClick('rdv')}

@@ -87,6 +87,7 @@ export async function TrainingNiv02MaquetteTemplate({
         pdfHref={pdfHref}
         programModules={modules}
         programmeHeading={content.programmeHeading}
+        ctaMode="devis-programme"
       />
 
       <section className="sr-only" aria-label="En bref">

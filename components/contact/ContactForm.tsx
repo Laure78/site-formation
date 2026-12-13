@@ -87,6 +87,7 @@ export function ContactForm({
   const formStartedAtRef = useRef<number>(0);
   const formRef = useRef<HTMLFormElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const focusedFromHashRef = useRef(false);
 
   const defaultCatalogueMessage =
     initialMessage?.trim() ||
@@ -94,6 +95,21 @@ export function ContactForm({
 
   useEffect(() => {
     formStartedAtRef.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    if (focusedFromHashRef.current) return;
+    if (typeof window === 'undefined') return;
+    if (window.location.hash !== '#contact-form') return;
+    const form = formRef.current;
+    if (!form) return;
+    focusedFromHashRef.current = true;
+    const nameField = form.querySelector<HTMLInputElement>('input[name="name"]');
+    if (nameField && !nameField.value) {
+      requestAnimationFrame(() => {
+        nameField.focus({ preventScroll: true });
+      });
+    }
   }, []);
 
   useEffect(() => {

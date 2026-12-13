@@ -38,7 +38,7 @@ export function FormationsCatalogueGridCard({ entry, upcoming = false }: Props) 
   const programmeHref = upcoming
     ? catalogueDemandeHref({ formationOuParcours: entry.title, nature: 'choix-formation' })
     : entry.href;
-  const ctaLabel = upcoming ? 'Demander le programme' : 'Voir le programme';
+  const ctaLabel = upcoming ? 'Demander le programme' : 'Voir la fiche';
   const titleId = `catalogue-grid-${entry.ref}-title`;
 
   const showDisponibilite = upcoming || disponibilite.variant !== 'available';

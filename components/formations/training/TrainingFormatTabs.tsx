@@ -6,6 +6,7 @@ import { ChevronRight, Users } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
 import { MentionTvaAsterisque } from '@/components/MentionTVA';
 import { CTA_TELECHARGER_PROGRAMME_LABEL } from '@/lib/cta-programme-label';
+import { contactDevisHref } from '@/lib/contact-href';
 import { catalogueDemandeHref, trainingDevisHref } from '@/lib/training-page-helpers';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
@@ -59,7 +60,10 @@ export function TrainingFormatTabs({
     onFormatChange?.(next);
   };
 
-  const devisInterHref = `${LINKS.contact}?objet=devis&formation=${encodeURIComponent(formationTitle)}&variante=inter-entreprises`;
+  const devisInterHref = contactDevisHref({
+    formation: formationTitle,
+    variante: 'inter-entreprises',
+  });
   const devisIntraHref = catalogueDemandeHref({
     formationOuParcours: formationTitle,
     nature: 'devis',

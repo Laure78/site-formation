@@ -1,10 +1,12 @@
 /**
- * Menu « Formations IA » — catalogue par niveau + modalités (sans fiches individuelles).
+ * Menu « Formations » — catalogue, niveaux, intra et parcours métiers.
  */
 import { buildFormationsIaNiveauHref } from '@/lib/catalogue-filter-url';
 import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
 import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
+import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
 import { LINKS } from '@/lib/internal-links';
+import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 
 const FORMATIONS_CATALOGUE_LINKS: readonly HeaderNavLink[] = [
   {
@@ -25,23 +27,28 @@ const FORMATIONS_MODALITES_LINKS: readonly HeaderNavLink[] = [
     label: 'Formations intra-entreprise',
     title: 'Former votre équipe BTP à l’IA — sur site ou en présentiel',
   },
-  {
-    href: LINKS.datesEtLieux,
-    label: 'Calendrier des sessions inter-entreprises',
-    title: 'Dates et lieux des sessions inter-entreprises IA BTP',
-  },
 ] as const;
 
-/** Desktop — deux colonnes avec séparateur implicite. */
+function formationsParcoursLinks(): readonly HeaderNavLink[] {
+  if (!isParcoursMetiers2027Visible()) return [];
+  return buildParcoursNavChildren();
+}
+
+/** Desktop — catalogue / niveaux, puis intra et parcours (ouvertures distinguées par badge). */
 export function buildFormationsIaNavMegaColumns(): readonly HeaderMegaColumn[] {
+  const parcours = formationsParcoursLinks();
   return [
     { title: 'Catalogue de formations', links: FORMATIONS_CATALOGUE_LINKS },
-    { title: 'Modalités de formation', links: FORMATIONS_MODALITES_LINKS },
+    {
+      title: 'Intra et parcours métiers',
+      links: [...FORMATIONS_MODALITES_LINKS, ...parcours],
+    },
   ];
 }
 
-/** Mobile — deux groupes accordéon (`dropdownPanelFormationsDual`). */
+/** Mobile — groupes accordéon. */
 export function buildFormationsIaMobileNavGroups(): readonly HeaderNavLink[] {
+  const parcours = formationsParcoursLinks();
   return [
     {
       href: LINKS.formations,
@@ -50,10 +57,10 @@ export function buildFormationsIaMobileNavGroups(): readonly HeaderNavLink[] {
       children: FORMATIONS_CATALOGUE_LINKS,
     },
     {
-      href: LINKS.formations,
-      label: 'Modalités de formation',
-      title: 'Intra-entreprise et inter-entreprises',
-      children: FORMATIONS_MODALITES_LINKS,
+      href: `${LINKS.formations}#plan-formation-entreprise`,
+      label: 'Intra et parcours métiers',
+      title: 'Intra-entreprise et parcours métiers',
+      children: [...FORMATIONS_MODALITES_LINKS, ...parcours],
     },
   ];
 }

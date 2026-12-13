@@ -5,7 +5,7 @@ import { CalendarDays } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CtaDevis } from '@/components/CtaDevis';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
-import { LINKS } from '@/lib/internal-links';
+import { contactDevisHref } from '@/lib/contact-href';
 import { PHOTOS } from '@/lib/photos';
 
 const VISIO_SRC = 'accueil-cta-final';
@@ -59,7 +59,7 @@ export function AccueilCtaFinalSection() {
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#377CF3] hover:bg-white/95 sm:w-auto"
                 />
                 <CtaDevis
-                  href={`${LINKS.contact}?objet=devis&src=accueil-cta-final`}
+                  href={contactDevisHref({ src: 'accueil-cta-final' })}
                   variant="secondary"
                   className="!inline-flex min-h-11 w-full !items-center !justify-center !rounded-lg !border !border-white/80 !bg-transparent px-5 py-2.5 !text-sm !font-semibold !text-white hover:!bg-white/10 sm:w-auto"
                 />

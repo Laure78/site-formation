@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/JsonLd';
-import { Breadcrumb } from '@/components/Breadcrumb';
 import { QualiopiCertificationNotice } from '@/components/QualiopiCertificationNotice';
 import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
@@ -98,14 +97,6 @@ export default function IndicateursResultatsPage() {
         <JsonLd
           id="schema-indicateurs-resultats"
           schema={getIndicateursResultatsPageJsonLd()}
-        />
-
-        <Breadcrumb
-          className="mb-6 text-sm"
-          items={[
-            { label: 'Accueil', href: LINKS.home },
-            { label: 'Indicateurs de résultats', href: LINKS.indicateursResultats },
-          ]}
         />
 
         <header>

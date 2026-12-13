@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { JsonLd } from '@/components/JsonLd';
-import { Breadcrumb } from '@/components/Breadcrumb';
 import { ContactPageIntro } from '@/components/contact/ContactPageIntro';
 import { ContactPathCards } from '@/components/contact/ContactPathCards';
 import { ContactFormSectionFromUrl } from '@/components/contact/ContactFormSectionFromUrl';
@@ -13,7 +13,6 @@ import {
 } from '@/lib/contact-page-config';
 import { getContactPageJsonLd } from '@/lib/schema-contact-page';
 import { createPageMetadata } from '@/lib/seo';
-import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 export const revalidate = 3600;
@@ -34,16 +33,10 @@ export default function ContactPage() {
       <JsonLd id="schema-contact-page" schema={getContactPageJsonLd()} />
 
       <div className="mx-auto max-w-[80rem] px-4 pb-16 pt-3 sm:px-6 lg:px-8">
-        <Breadcrumb
-          className="mb-3 text-sm"
-          items={[
-            { label: 'Accueil', href: LINKS.home },
-            { label: 'Contact', href: LINKS.contact },
-          ]}
-        />
-
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
-          <ContactPageIntro />
+          <Suspense fallback={null}>
+            <ContactPageIntro />
+          </Suspense>
 
           <div className="ofc-card min-w-0 p-4 sm:p-5 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+0.75rem)]">
             <ContactPageCalendlyAside />
@@ -65,7 +58,9 @@ export default function ContactPage() {
         </section>
 
         <div className="mt-8 space-y-8 border-t border-ofc-border pt-8 md:mt-10 md:pt-10">
-          <ContactPathCards />
+          <Suspense fallback={null}>
+            <ContactPathCards />
+          </Suspense>
 
           <nav aria-label="Liens utiles" className="border-t border-ofc-border pt-6">
             <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-8">

@@ -8,14 +8,14 @@ import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import {
-  BookOpen,
   Building2,
   Calendar,
+  LogIn,
   Menu,
+  Search,
   X,
   GraduationCap,
   Layers,
-  Users,
   Wallet,
 } from 'lucide-react';
 import { SITE } from '@/lib/site';
@@ -23,8 +23,9 @@ import { isParcoursMetiersMaquetteRoute } from '@/lib/parcours-metiers-maquette-
 import { useHeaderNavDesktopHover } from '@/hooks/useHeaderNavDesktopHover';
 import { getHeaderNav, headerNavItemHasPanel } from '@/lib/header-nav';
 import { HeaderPrimaryCta } from '@/components/nav/HeaderPrimaryCta';
-import { HeaderUtilityBar } from '@/components/nav/HeaderUtilityBar';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
+import { HeaderDevisLink } from '@/components/nav/HeaderDevisLink';
+import { LINKS } from '@/lib/internal-links';
 import {
   HeaderNavDropdown,
   HeaderNavSimpleLink,
@@ -42,11 +43,10 @@ const HeaderMobileDrawer = dynamic(
 
 const MOBILE_NAV_ICON: Record<string, LucideIcon> = {
   formations: GraduationCap,
-  parcours: BookOpen,
-  formateurs: Users,
+  sessions: Calendar,
   financement: Wallet,
   ressources: Layers,
-  organisme: Building2,
+  equipe: Building2,
 };
 
 /** Header site unique — rendu depuis `app/layout.tsx` (masqué sur /admin). */
@@ -63,7 +63,7 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const desktopHover = useHeaderNavDesktopHover(openId, setOpenId);
   const desktopHoverHandlers = desktopHover.enabled ? desktopHover : undefined;
-  const { closeSearch, isSearchOpen } = useSiteSearch();
+  const { closeSearch, isSearchOpen, openSearch } = useSiteSearch();
 
   const prepareSearchOpen = () => {
     setMobileOpen(false);
@@ -179,19 +179,65 @@ export function Header() {
     </Link>
   );
 
+  const espaceHref = `${LINKS.authConnexion}?portal=apprenant&next=${encodeURIComponent(LINKS.espaceApprenant)}`;
+  const contactActive = pathname === LINKS.contact || pathname?.startsWith(`${LINKS.contact}/`);
+  const espaceActive =
+    pathname === LINKS.espaceApprenant || pathname?.startsWith(`${LINKS.espaceApprenant}/`);
+
   const mobileMenuButton = (
-    <div className="site-header__menu-toggle flex shrink-0 items-center gap-0.5 lg:hidden">
+    <div
+      className="site-header__menu-toggle flex shrink-0 items-center gap-1 lg:hidden"
+    >
+      <HeaderDevisLink />
       <button
         ref={menuButtonRef}
         type="button"
         onClick={() => (mobileOpen ? setMobileOpen(false) : openMobileMenu())}
-        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
         aria-expanded={mobileOpen}
         aria-controls="header-mobile-drawer"
         aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
       >
         {mobileOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+        <span>{mobileOpen ? 'Fermer' : 'Menu'}</span>
       </button>
+    </div>
+  );
+
+  const desktopTools = (
+    <div className="hidden items-center gap-1 xl:gap-1.5 lg:flex">
+      <button
+        type="button"
+        onClick={(event) => {
+          prepareSearchOpen();
+          openSearch(event.currentTarget);
+        }}
+        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        aria-label="Rechercher"
+      >
+        <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+      </button>
+      <Link
+        href={LINKS.contact}
+        className={`inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
+          contactActive ? ' font-semibold text-[#377CF3]' : ''
+        }`}
+        aria-current={contactActive ? 'page' : undefined}
+      >
+        Contact
+      </Link>
+      <Link
+        href={espaceHref}
+        title="Connexion à l’espace client — plateforme de formation Laure Olivié"
+        className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
+          espaceActive ? ' font-semibold text-[#377CF3]' : ''
+        }`}
+        aria-current={espaceActive ? 'page' : undefined}
+      >
+        <LogIn className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
+        <span className="hidden xl:inline">Espace client</span>
+        <span className="xl:hidden">Compte</span>
+      </Link>
     </div>
   );
 
@@ -223,16 +269,13 @@ export function Header() {
         data-variant={parcoursMaquetteHeader ? 'parcours-maquette' : undefined}
         data-compact={compact ? 'true' : 'false'}
         data-scroll-hidden={scrollHidden ? 'true' : 'false'}
+        data-nav-overflow="false"
       >
         <div
           className={`site-header__inner mx-auto flex max-w-[80rem] min-w-0 flex-col gap-0 px-4 py-1.5 sm:px-6 lg:gap-1 lg:px-8 lg:py-2 ${
             parcoursMaquetteHeader ? 'site-header__inner--parcours-maquette' : ''
           }`}
         >
-          {!parcoursMaquetteHeader ? (
-            <HeaderUtilityBar onBeforeOpenSearch={prepareSearchOpen} />
-          ) : null}
-
           {parcoursMaquetteHeader ? (
             <div className="site-header__parcours-maquette-row flex min-h-[3.5rem] min-w-0 items-center justify-between gap-3 sm:gap-4 lg:min-h-[3.75rem]">
               {brandLink}
@@ -277,7 +320,8 @@ export function Header() {
                   {desktopNavItems}
                 </nav>
               </div>
-              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center border-l border-slate-200/80 pl-2.5 lg:flex xl:pl-3">
+              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2 border-l border-slate-200/80 pl-2.5 lg:flex xl:pl-3">
+                {desktopTools}
                 <HeaderPrimaryCta
                   origin="header-desktop"
                   leadingAdornment={
@@ -309,6 +353,7 @@ export function Header() {
             menuButtonRef.current?.focus();
           }}
           navIcons={MOBILE_NAV_ICON}
+          visibleOnLargeScreens={false}
         />
       ) : null}
     </>

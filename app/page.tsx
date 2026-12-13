@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { AccueilHeroSection } from '@/components/landing/AccueilHeroSection';
-import { AccueilEnBrefSection } from '@/components/landing/accueil/AccueilEnBrefSection';
-import { AccueilBandeauReassuranceSection } from '@/components/landing/accueil/AccueilBandeauReassuranceSection';
 import { AccueilDiagnosticIaBtpSection } from '@/components/landing/accueil/AccueilDiagnosticIaBtpSection';
 import { AccueilDeuxOffresSection } from '@/components/landing/accueil/AccueilDeuxOffresSection';
 import { AccueilFormationsIaMaquetteSection } from '@/components/landing/accueil/AccueilFormationsIaMaquetteSection';
@@ -96,18 +94,16 @@ export default function HomePage() {
   return (
     <div className="accueil-maquette accueil-home">
       <AccueilHeroSection />
-      <AccueilEnBrefSection />
-      <AccueilBandeauReassuranceSection />
       <AccueilPositionnementTerrainSection />
-      <AccueilDiagnosticIaBtpSection />
+      <AccueilResultatsPourquoiSection />
       <AccueilDeuxOffresSection />
       <AccueilFormationsIaMaquetteSection />
       <AccueilParcoursMetiersMaquetteSection />
-      <AccueilResultatsPourquoiSection />
-      <AccueilRessourcesGratuitesSection />
-      <AccueilMethodeAccompagnementSection />
       <AccueilPreuvesConfianceSection />
       <AccueilFaqSection />
+      <AccueilRessourcesGratuitesSection />
+      <AccueilDiagnosticIaBtpSection />
+      <AccueilMethodeAccompagnementSection />
       <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance}>
         <AccueilCtaFinalSection />
       </RevealShell>

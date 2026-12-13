@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { Calendar, Download } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CtaDevis } from '@/components/CtaDevis';
-import { CTA_RECEVOIR_PROGRAMME_LABEL } from '@/lib/cta-programme-label';
+import { CTA_RECEVOIR_PROGRAMME_LABEL, CTA_VOIR_PROGRAMME_PDF_LABEL } from '@/lib/cta-programme-label';
+import { contactDevisHref } from '@/lib/contact-href';
 import { cn } from '@/lib/cn';
-import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { trainingDevisHref } from '@/lib/training-page-helpers';
 
@@ -18,8 +18,8 @@ type Props = {
   programmeShortLabel?: string;
   /** Encadré format court : bouton programme seul (réf. NIV-02). */
   variant?: 'full' | 'programme-only';
-  /** Hero catalogue : visio + programme (défaut) ou programme + devis (NIV-13). */
-  ctaMode?: 'visio-programme' | 'programme-devis';
+  /** Hero catalogue : visio + programme (défaut), programme + devis, ou devis + PDF (NIV-02). */
+  ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
 };
 
 /**
@@ -46,7 +46,7 @@ export function TrainingFormationHeroActions({
     </a>
   ) : (
     <Link
-      href={`${LINKS.contact}?objet=devis&formation=${encodeURIComponent(formationTitle)}`}
+      href={contactDevisHref({ formation: formationTitle })}
       className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
     >
       <Download className="h-4 w-4 shrink-0" aria-hidden />
@@ -57,6 +57,36 @@ export function TrainingFormationHeroActions({
 
   if (variant === 'programme-only') {
     return <div className={cn('flex', className)}>{programmeButton}</div>;
+  }
+
+  if (ctaMode === 'devis-programme') {
+    const pdfButton = pdfHref ? (
+      <a
+        href={pdfHref}
+        download
+        className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
+      >
+        <Download className="h-4 w-4 shrink-0" aria-hidden />
+        {CTA_VOIR_PROGRAMME_PDF_LABEL}
+      </a>
+    ) : (
+      programmeButton
+    );
+    return (
+      <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap', className)}>
+        <CtaDevis
+          href={trainingDevisHref(formationTitle)}
+          className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 w-full items-center justify-center px-5 py-3 sm:w-auto`}
+        />
+        {pdfButton}
+        <CtaVisio
+          src={ctaSrc}
+          variant="inline"
+          className="inline-flex min-h-11 items-center justify-center px-2 py-2 text-sm"
+          leadingAdornment={<Calendar className="h-4 w-4 shrink-0" aria-hidden />}
+        />
+      </div>
+    );
   }
 
   if (ctaMode === 'programme-devis') {

@@ -8,25 +8,28 @@ import { METIERS_CATALOGUE_2027 } from '@/data/catalogue-2027/metiers';
 type Props = {
   filters: FormationsCataloguePageFilters;
   onChange: (next: Partial<FormationsCataloguePageFilters>) => void;
+  hideSearch?: boolean;
 };
 
-export function CatalogueComplementaryFilters({ filters, onChange }: Props) {
+export function CatalogueComplementaryFilters({ filters, onChange, hideSearch = false }: Props) {
   const searchId = useId();
   const [queryDraft, setQueryDraft] = useState(filters.q ?? '');
 
   useEffect(() => {
+    if (hideSearch) return;
     const trimmed = queryDraft.trim();
     if (trimmed === (filters.q ?? '')) return;
     const timeout = window.setTimeout(() => {
       onChange({ q: trimmed.length > 0 ? trimmed : undefined });
     }, 320);
     return () => window.clearTimeout(timeout);
-  }, [queryDraft, filters.q, onChange]);
+  }, [queryDraft, filters.q, onChange, hideSearch]);
 
   return (
     <div className="mt-5 space-y-4 rounded-xl border border-[#E2E8F0] bg-[#FAFBFC] p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Affiner la recherche</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {hideSearch ? null : (
         <div className="sm:col-span-2 lg:col-span-4">
           <label htmlFor={searchId} className="block text-sm font-medium text-[#101936]">
             Mot-clé
@@ -41,6 +44,7 @@ export function CatalogueComplementaryFilters({ filters, onChange }: Props) {
             autoComplete="off"
           />
         </div>
+        )}
 
         <div>
           <label htmlFor={`${searchId}-thematique`} className="block text-sm font-medium text-[#101936]">

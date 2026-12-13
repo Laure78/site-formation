@@ -30,7 +30,7 @@ const ITEMS = [
   {
     icon: Star,
     title: 'Satisfaction',
-    detail: `${formatNoteSatisfactionSur5()} / 5`,
+    detail: formatNoteSatisfactionSur5(),
   },
 ] as const;
 

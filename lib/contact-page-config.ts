@@ -2,6 +2,7 @@
  * Page `/contact` — contenu UX (source unique).
  */
 import { CONTACT, IDF_ZONE_INTERVENTION } from '@/lib/constants';
+import { contactDevisHref } from '@/lib/contact-href';
 import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
 import { LINKS } from '@/lib/internal-links';
@@ -75,7 +76,7 @@ export const CONTACT_PATH_CARDS = [
     title: 'Vous avez déjà défini votre besoin',
     text: 'Transmettez les informations essentielles pour recevoir un devis et un programme adaptés.',
     cta: 'Remplir le formulaire',
-    href: '?objet=devis#contact-form',
+    href: contactDevisHref(),
     track: 'path_devis' as const,
   },
   {

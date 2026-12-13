@@ -75,7 +75,7 @@ export function utilityOrganismeNavActive(pathname: string): boolean {
     return false;
   }
   if (pathname === LINKS.formateurs || pathname.startsWith(`${LINKS.formateurs}/`)) {
-    return false;
+    return true;
   }
   return UTILITY_ORGANISME_NAV_LINKS.some((link) => {
     const path = link.href.split('#')[0] || '/';

@@ -17,7 +17,6 @@ import { TrainingFormationHeroActions } from '@/components/formations/training/T
 import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CtaDevis } from '@/components/CtaDevis';
-import { LINKS } from '@/lib/internal-links';
 import { trainingDevisHref } from '@/lib/training-page-helpers';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import Link from 'next/link';
@@ -54,7 +53,7 @@ type Props = {
   programmeMaxBullets?: number;
   /** Bloc « En bref » visible sous le hero (GEO). */
   enBref?: string;
-  ctaMode?: 'visio-programme' | 'programme-devis';
+  ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
   /** Inséré avant le bloc programme (ex. cas métier NIV-14). */
   slotBeforeProgramme?: ReactNode;
 };
@@ -142,7 +141,16 @@ export function TrainingMaquetteMarketing({
               {heroH1}
             </h1>
             <p className="ofc-type-lead mt-4 text-balance text-[#101936]">{slice.heroLead}</p>
-            <p className="mt-3 text-base text-slate-600">{slice.heroDescription}</p>
+            {ctaMode === 'devis-programme' ? (
+              <p className="mt-3 text-sm font-semibold text-slate-800">
+                {durationKeyFact} · {tarifKeyFact}
+                <span className="mt-1 block font-medium text-slate-600">
+                  En présentiel · {effectifMin} à {effectifMax} participants
+                </span>
+              </p>
+            ) : (
+              <p className="mt-3 text-base text-slate-600">{slice.heroDescription}</p>
+            )}
             <TrainingFormationHeroActions
               formationTitle={formationTitle}
               pdfHref={pdfHref}
@@ -366,7 +374,23 @@ export function TrainingMaquetteMarketing({
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-[80rem] gap-2">
-          {ctaMode === 'programme-devis' ? (
+          {ctaMode === 'devis-programme' ? (
+            <>
+              <CtaDevis
+                href={trainingDevisHref(formationTitle)}
+                className="inline-flex min-h-11 flex-1 items-center justify-center px-3 py-2 text-sm"
+              />
+              {pdfHref ? (
+                <a
+                  href={pdfHref}
+                  download
+                  className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 flex-1 items-center justify-center px-3 py-2 text-sm`}
+                >
+                  Programme
+                </a>
+              ) : null}
+            </>
+          ) : ctaMode === 'programme-devis' ? (
             <>
               {pdfHref ? (
                 <a
@@ -378,7 +402,7 @@ export function TrainingMaquetteMarketing({
                 </a>
               ) : (
                 <Link
-                  href={`${LINKS.contact}?objet=devis&formation=${encodeURIComponent(formationTitle)}`}
+                  href={trainingDevisHref(formationTitle)}
                   className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 flex-1 items-center justify-center px-3 py-2 text-sm`}
                 >
                   Programme

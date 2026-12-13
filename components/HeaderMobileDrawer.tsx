@@ -4,12 +4,13 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { LucideIcon } from 'lucide-react';
-import { LogIn, Mail, Search, X } from 'lucide-react';
+import { LogIn, Mail, Phone, Search, X } from 'lucide-react';
 import { SITE_BRAND_LOGO_IMAGE_CLASS } from '@/lib/photos';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { HeaderPrimaryCta } from '@/components/nav/HeaderPrimaryCta';
 import { HeaderMobileNavSection } from '@/components/nav/HeaderNavDropdown';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
+import { CONTACT } from '@/lib/constants';
 import { SITE } from '@/lib/site';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
 import { LINKS } from '@/lib/internal-links';
@@ -120,36 +121,6 @@ export function HeaderMobileDrawer({
           className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-4"
           aria-label="Navigation mobile"
         >
-          <div className="mb-4 border-b border-slate-100 pb-3">
-            <button
-              type="button"
-              className={MOBILE_UTILITY_BTN}
-              onClick={(event) => {
-                onBeforeOpenSearch?.();
-                onClose();
-                openSearch(event.currentTarget);
-              }}
-            >
-              <Search className="h-[18px] w-[18px] shrink-0 text-[#377CF3]" strokeWidth={1.75} aria-hidden />
-              Rechercher
-            </button>
-            <Link
-              href={LINKS.contact}
-              onClick={onClose}
-              className={`${MOBILE_UTILITY_BTN}${contactActive ? ' font-semibold text-[#377CF3]' : ''}`}
-            >
-              <Mail className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
-              Contact
-            </Link>
-            <Link
-              href={espaceHref}
-              onClick={onClose}
-              className={`${MOBILE_UTILITY_BTN}${espaceActive ? ' font-semibold text-[#377CF3]' : ''}`}
-            >
-              <LogIn className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
-              Espace client
-            </Link>
-          </div>
           {headerNav.map((item) => {
             const Icon = navIcons[item.id];
             const itemActive = item.isActive?.(pathname) || pathname === item.href;
@@ -173,14 +144,46 @@ export function HeaderMobileDrawer({
               />
             );
           })}
-        </nav>
-        <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-4">
-          <p className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
-            <span className="font-medium text-slate-500">{SITE_FORMATION_MODALITE_ENCART}</span>
-            <Link href={LINKS.contact} onClick={onClose} className="hover:text-[#377CF3]">
+          <div className="mt-4 border-t border-slate-100 pt-3">
+            <button
+              type="button"
+              className={MOBILE_UTILITY_BTN}
+              onClick={(event) => {
+                onBeforeOpenSearch?.();
+                onClose();
+                openSearch(event.currentTarget);
+              }}
+            >
+              <Search className="h-[18px] w-[18px] shrink-0 text-[#377CF3]" strokeWidth={1.75} aria-hidden />
+              Rechercher
+            </button>
+            <a href={`tel:${CONTACT.phone}`} className={MOBILE_UTILITY_BTN} onClick={onClose}>
+              <Phone className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
+              {CONTACT.phoneDisplay}
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className={MOBILE_UTILITY_BTN} onClick={onClose}>
+              <Mail className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
+              <span className="min-w-0 break-all">{CONTACT.email}</span>
+            </a>
+            <Link
+              href={LINKS.contact}
+              onClick={onClose}
+              className={`${MOBILE_UTILITY_BTN}${contactActive ? ' font-semibold text-[#377CF3]' : ''}`}
+            >
               Contact
             </Link>
-          </p>
+            <Link
+              href={espaceHref}
+              onClick={onClose}
+              className={`${MOBILE_UTILITY_BTN}${espaceActive ? ' font-semibold text-[#377CF3]' : ''}`}
+            >
+              <LogIn className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
+              Espace client
+            </Link>
+          </div>
+        </nav>
+        <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-4">
+          <p className="mb-3 text-xs font-medium text-slate-500">{SITE_FORMATION_MODALITE_ENCART}</p>
           <div className="flex flex-col gap-3">
             <HeaderPrimaryCta
               origin="header-mobile-drawer"

@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef } from 'react';
+import { contactDevisHref } from '@/lib/contact-href';
 import { CTA_DEVIS_LABEL } from '@/lib/cta-devis-label';
 import { trackContactCtaClick } from '@/lib/ga4-analytics';
-import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 const VARIANT_CLASS: Record<'primary' | 'secondary' | 'inline', string> = {
@@ -14,14 +14,14 @@ const VARIANT_CLASS: Record<'primary' | 'secondary' | 'inline', string> = {
 };
 
 export type CtaDevisProps = Omit<ComponentPropsWithoutRef<'a'>, 'href' | 'children' | 'data-cta'> & {
-  /** URL contact (défaut `/contact`). Peut inclure `?objet=devis&formation=…`. */
+  /** URL contact (défaut devis générique + ancre formulaire). Peut inclure `formation`. */
   href?: string;
   variant?: 'primary' | 'secondary' | 'inline';
 };
 
 /** CTA devis écrit — libellé unique « Demander un devis ». */
 export function CtaDevis({
-  href = LINKS.contact,
+  href = contactDevisHref(),
   variant = 'primary',
   className = '',
   onClick,

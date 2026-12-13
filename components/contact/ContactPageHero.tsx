@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
+import { ContactPreserveDevisLink } from '@/components/contact/ContactPreserveDevisLink';
 import {
   CONTACT_PAGE_H1,
   CONTACT_PAGE_PROOF_LINE,
@@ -42,13 +43,11 @@ export function ContactPageHero({ compact = false }: Props) {
         <p className="mt-2 text-sm font-medium text-ofc-ink-subtle">{CONTACT_PAGE_PROOF_LINE}</p>
         {!compact ? (
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link
-              href="?objet=devis#contact-form"
-              onClick={() => trackContactCtaClick('devis')}
+            <ContactPreserveDevisLink
               className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 items-center justify-center px-6 py-3`}
             >
               Demander un devis
-            </Link>
+            </ContactPreserveDevisLink>
             <Link
               href="#contact-rdv"
               onClick={() => trackContactCtaClick('rdv')}

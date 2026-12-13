@@ -1,6 +1,6 @@
 /**
  * Navigation du header — source unique des rubriques et sous-menus.
- * Cinq rubriques : Formations IA · Parcours métiers · Financement · Ressources · Notre organisme.
+ * Rubriques : Formations · Sessions inter · Financement · Ressources · L’équipe.
  */
 import { catalogueFormationNavContainsPath } from '@/lib/catalogue-formations-nav';
 import {
@@ -13,9 +13,7 @@ import {
   buildOrganismeNavMegaColumns,
   utilityOrganismeNavActive,
 } from '@/lib/header-nav-organisme-links';
-import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
 import { RESSOURCES_NAV_CHILDREN } from '@/lib/header-nav-ressources';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { LINKS } from '@/lib/internal-links';
 
 export type HeaderNavLink = {
@@ -68,17 +66,10 @@ function pathMatches(pathname: string, href: string): boolean {
   return pathname === path || pathname.startsWith(`${path}/`);
 }
 
-function parcoursNavActive(pathname: string): boolean {
-  return (
-    pathname === LINKS.parcoursMetiers ||
-    pathname.startsWith(`${LINKS.formations}/parcours/`)
-  );
-}
-
 function formationsNavActive(pathname: string): boolean {
-  if (pathname === LINKS.datesEtLieux) return true;
+  if (pathname === LINKS.datesEtLieux) return false;
+  if (pathname === LINKS.parcoursMetiers) return true;
   if (pathname === LINKS.formations || pathname.startsWith(`${LINKS.formations}/`)) {
-    if (pathname.startsWith(`${LINKS.formations}/parcours/`)) return false;
     return true;
   }
   if (pathname === LINKS.formationDeveloppementWebIaSansCoder) return true;
@@ -101,6 +92,14 @@ function formateursNavActive(pathname: string): boolean {
   return (
     pathname === LINKS.formateurs || pathname.startsWith(`${LINKS.formateurs}/`)
   );
+}
+
+function equipeNavActive(pathname: string): boolean {
+  return formateursNavActive(pathname) || utilityOrganismeNavActive(pathname);
+}
+
+function sessionsInterNavActive(pathname: string): boolean {
+  return pathname === LINKS.datesEtLieux || pathname.startsWith(`${LINKS.datesEtLieux}/`);
 }
 
 function ressourcesNavActive(pathname: string): boolean {
@@ -134,7 +133,7 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
   const items: HeaderNavItem[] = [
     {
       id: 'formations',
-      label: 'Formations IA',
+      label: 'Formations',
       href: LINKS.formations,
       isActive: formationsNavActive,
       megaColumns: buildFormationsIaNavMegaColumns(),
@@ -143,25 +142,11 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       dropdownPanelFormations: true,
       dropdownPanelFormationsDual: true,
     },
-    ...(isParcoursMetiers2027Visible()
-      ? [
-          {
-            id: 'parcours',
-            label: 'Parcours métiers',
-            href: LINKS.parcoursMetiers,
-            isActive: parcoursNavActive,
-            children: buildParcoursNavChildren(),
-            hideDropdownHeading: true,
-            dropdownAlign: 'start',
-          } satisfies HeaderNavItem,
-        ]
-      : []),
     {
-      id: 'formateurs',
-      label: 'Nos formateurs',
-      href: LINKS.formateurs,
-      isActive: formateursNavActive,
-      badge: 'Équipe',
+      id: 'sessions',
+      label: 'Sessions inter',
+      href: LINKS.datesEtLieux,
+      isActive: sessionsInterNavActive,
     },
     {
       id: 'financement',
@@ -182,10 +167,10 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       dropdownAlign: 'end',
     },
     {
-      id: 'organisme',
-      label: 'Notre organisme',
-      href: LINKS.aPropos,
-      isActive: utilityOrganismeNavActive,
+      id: 'equipe',
+      label: 'L’équipe',
+      href: LINKS.formateurs,
+      isActive: equipeNavActive,
       megaColumns: buildOrganismeNavMegaColumns(),
       children: buildOrganismeMobileNavGroups(),
       hideDropdownHeading: true,

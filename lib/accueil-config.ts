@@ -37,9 +37,64 @@ const FORMATION_HREF_BY_CODE = {
 /** Format catalogue affiché sur les cartes accueil (présentiel IDF). */
 const ACCUEIL_FORMAT_FORMATION = SITE_FORMATION_MODALITE_ENCART;
 
-/** Chapô hero accueil — équipe, documents BTP, usages atelier. */
+/** Chapô hero accueil — tâche concrète, documents réels. */
 export const ACCUEIL_HERO_LEAD =
-  'Avec Laure Olivié et son équipe, formez vos collaborateurs à l’IA sur leurs propres documents BTP. En atelier, ils apprennent à analyser un DCE, à préparer un devis ou à rédiger un compte rendu de chantier à partir de notes de terrain.' as const;
+  'Vos équipes travaillent sur leurs propres devis, dossiers d’appels d’offres et comptes rendus de chantier.' as const;
+
+export const ACCUEIL_HERO_EYEBROW = 'En présentiel · Île-de-France' as const;
+
+export const ACCUEIL_HERO_H1 = 'Formations IA pour le BTP' as const;
+
+export type AccueilChoixMetierCarte = {
+  id: string;
+  task: string;
+  theme: string;
+  href: string;
+  duree: string;
+  tarifLine: string;
+};
+
+/** Trois entrées métier — un lien unique par fiche (durée et tarif catalogue). */
+export function getAccueilChoixMetierCards(): readonly AccueilChoixMetierCarte[] {
+  const specs = [
+    {
+      id: 'dce',
+      code: 'NIV-02' as const,
+      task: 'Analyser un DCE',
+      theme: 'Appels d’offres',
+      href: LINKS.formationAO,
+    },
+    {
+      id: 'chantier',
+      code: 'NIV-03' as const,
+      task: 'Suivre un chantier',
+      theme: 'Conduite de travaux',
+      href: LINKS.formationConduiteTravauxSuiviChantier,
+    },
+    {
+      id: 'debuter',
+      code: 'NIV-01' as const,
+      task: 'Débuter avec l’IA',
+      theme: 'Les bases de l’IA',
+      href: LINKS.formationIaBtpNiveau1BatimentTp,
+    },
+  ];
+
+  return specs.map((spec) => {
+    const f = getFormationByCode(spec.code);
+    const tarifHt = f?.tarifParticipantHt;
+    const tarifLine =
+      tarifHt != null ? `${formatTarifHt(tarifHt)} € HT / pers.` : 'Tarif catalogue';
+    return {
+      id: spec.id,
+      task: spec.task,
+      theme: spec.theme,
+      href: spec.href,
+      duree: f?.duree ?? '',
+      tarifLine,
+    };
+  });
+}
 
 /** Modalités géographiques — premier écran (une seule mention des quatre villes). */
 export const ACCUEIL_HERO_MODALITES_LIGNES = [
@@ -583,8 +638,8 @@ export const ACCUEIL_RESULTATS_PRODUITS_MAQUETTE = [
     id: 'dce',
     titre: 'Synthèse d’un DCE',
     phrase: 'Repérer les exigences RC, CCTP et CCAP avant chiffrage et réponse.',
-    href: LINKS.formationIaAppelsOffresBtp,
-    ariaLabel: 'Synthèse DCE — formation IA appels d’offres BTP',
+    href: LINKS.iaAnalyseDce,
+    ariaLabel: 'Synthèse DCE — analyser un DCE avec l’IA',
   },
   {
     id: 'cr',
@@ -604,8 +659,8 @@ export const ACCUEIL_RESULTATS_PRODUITS_MAQUETTE = [
     id: 'suivi',
     titre: 'Tableau de suivi des travaux',
     phrase: 'Piloter actions, réserves et avancement avec une trame réutilisable.',
-    href: LINKS.formationConduiteTravauxSuiviChantier,
-    ariaLabel: 'Suivi des travaux — formation IA conduite de travaux',
+    href: LINKS.formationConducteurTravaux,
+    ariaLabel: 'Suivi des travaux — usages IA conducteur de travaux',
   },
 ] as const;
 
@@ -739,7 +794,10 @@ export function getAccueilMaquetteFormations(): readonly AccueilMaquetteFormatio
       titre: copy.titre,
       description: copy.description,
       badge: formatLabel,
-      href: FORMATION_HREF_BY_CODE[code],
+      href:
+        code === 'NIV-01' || code === 'NIV-02' || code === 'NIV-03'
+          ? `${LINKS.formations}#${catalogueCardAnchorId(code)}`
+          : FORMATION_HREF_BY_CODE[code],
       imageSrc: copy.imageSrc,
       imageAlt: copy.imageAlt,
     });
