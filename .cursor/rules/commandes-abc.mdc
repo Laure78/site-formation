@@ -1,0 +1,19 @@
+---
+description: Raccourcis A / B / C — audit, vérification, commit+push
+alwaysApply: true
+---
+
+# Commandes raccourcis A / B / C
+
+Déclencher **uniquement** si le message est :
+- exactement `A`, `B` ou `C` (casse libre), ou
+- `A` / `B` / `C` suivi d’un espace puis un périmètre (ex. `A page contact`), ou
+- l’équivalent slash `/a`, `/b`, `/c`.
+
+Ne **pas** déclencher si la lettre est le début d’une phrase (ex. « Avant… », « Bonjour… », « Comment… »).
+
+| Cmd | Action |
+|-----|--------|
+| **A** | Audite → analyse → corrige → améliore. Agir, pas seulement lister. Lire `.cursor/commands/a.md`. |
+| **B** | « Es-tu sûr ? » — revérifier, verdict sûr/pas sûr. Lire `.cursor/commands/b.md`. |
+| **C** | Commit + push (HEREDOC, pas de force/amend non demandé). Lire `.cursor/commands/c.md`. |

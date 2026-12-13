@@ -3,8 +3,8 @@ import {
   CONSULTANT_ANNONCE_MODALITES,
   CONSULTANT_COMPETENCES_RECHERCHEES,
   CONSULTANT_PROFILS_RECHERCHES,
-  FORMATEUR_RECRUITMENT_2027_CAMPAIGN,
 } from '@/lib/consultant-recruitment-content';
+import { FORMATEUR_RECRUITMENT_2027_CAMPAIGN } from '@/lib/formateur-recruitment-campaign';
 import { DEVENEZ_CONSULTANT_INNER, DEVENEZ_CONSULTANT_PROSE } from '@/lib/devenez-consultant-layout';
 import { OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
 import { OFC_READABLE_COLUMN, ofcSectionClasses } from '@/lib/ofc-section-classes';

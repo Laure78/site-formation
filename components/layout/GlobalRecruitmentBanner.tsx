@@ -2,9 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  FORMATEUR_RECRUITMENT_2027_CAMPAIGN,
-} from '@/lib/consultant-recruitment-content';
+import { FORMATEUR_RECRUITMENT_2027_CAMPAIGN } from '@/lib/formateur-recruitment-campaign';
 import { LINKS } from '@/lib/internal-links';
 import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 

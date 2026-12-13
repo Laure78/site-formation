@@ -283,38 +283,8 @@ export const DEVENEZ_CONSULTANT_MODALITES = {
     'Pour candidater : précisez vos postes tenus dans le BTP, un usage concret de l’IA et votre département d’intervention.',
 } as const;
 
-/** Campagne recrutement formateurs catalogue 2027 — bandeau global et hub /nous-rejoindre. */
-export const FORMATEUR_RECRUITMENT_2027_CAMPAIGN = {
-  enabled: true,
-  banner: {
-    desktopMessage:
-      'Recrutement 2027 — Vous connaissez le BTP et utilisez l’IA ? Devenez formateur indépendant en Île-de-France.',
-    mobileMessage: 'Formateurs IA BTP : recrutement 2027',
-    ctaLabel: 'Découvrir les missions',
-  },
-  hero: {
-    eyebrow: 'Catalogue 2027 · Missions indépendantes rémunérées',
-    h1: 'Recrutement de formateurs IA BTP en Île-de-France',
-    intro:
-      'Dans le cadre du développement du catalogue de formations 2027, notre organisme recherche des formateurs et formatrices indépendants issus du BTP, utilisant l’IA dans leur pratique professionnelle.',
-    primaryCtaLabel: 'Déposer ma candidature',
-    secondaryCtaLabel: 'Découvrir les profils recherchés',
-  },
-  sections: {
-    missionsHeading: 'Les missions en bref',
-    profilsHeading: 'Les profils recherchés',
-    profilsHighlight: 'Au moins 2 ans d’expérience dans une entreprise du BTP sont obligatoires.',
-    competencesHeading: 'Les compétences recherchées',
-    candidatureHeading: 'Formulaire de candidature',
-  },
-  candidatureIntro:
-    'Vous êtes intéressé(e) ? Envoyez votre CV ou une présentation de votre parcours, vos disponibilités et quelques exemples d’utilisation de l’IA à :',
-  conclusion: {
-    share: 'Merci de partager cette annonce avec votre réseau !',
-    signature: 'Laure Olivié — Formation IA BTP',
-    site: 'laureolivie.fr',
-  },
-} as const;
+/** @deprecated Importer depuis `@/lib/formateur-recruitment-campaign` (module léger client). */
+export { FORMATEUR_RECRUITMENT_2027_CAMPAIGN } from '@/lib/formateur-recruitment-campaign';
 
 /** Bandeau recrutement — page d’accueil (catalogue 2027). */
 export const ACCUEIL_RECRUTEMENT = {
@@ -333,7 +303,7 @@ export const CONSULTANT_ANNONCE_MODALITES = [
   {
     term: 'Public',
     detail:
-      'dirigeants, conducteurs de travaux, chargés d’affaires, artisans et fonctions support',
+      'dirigeants, conducteurs de travaux, chargés d’affaires, maîtres d’œuvre et fonctions support',
   },
   { term: 'Modalité', detail: 'présentiel, en intra ou interentreprises' },
   { term: 'Statut', detail: 'indépendant, microentreprise ou société' },
@@ -341,7 +311,7 @@ export const CONSULTANT_ANNONCE_MODALITES = [
 ] as const;
 
 export const CONSULTANT_PROFILS_RECHERCHES =
-  'Encadrement de chantier, études et affaires, dirigeants et artisans du bâtiment, gestion et fonctions support — en activité ou retraités, avec au moins 2 ans d’expérience en entreprise du BTP.' as const;
+  'Encadrement de chantier, études et affaires, dirigeants BTP, maîtrise d’œuvre, gestion et fonctions support — en activité ou retraités, avec au moins 2 ans d’expérience en entreprise du BTP.' as const;
 
 export const CONSULTANT_COMPETENCES_RECHERCHEES = [
   'Au moins 2 ans d’expérience professionnelle dans une entreprise du BTP.',

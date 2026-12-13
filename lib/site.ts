@@ -5,10 +5,13 @@
  */
 import { CONTACT } from '@/lib/constants';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
-import { CATALOGUE_NIV_RANGE } from '@/data/formations';
-import { getCatalogueFormationsCount } from '@/lib/formations-catalogue-display';
+import {
+  CATALOGUE_PUBLIC_COUNT,
+  CATALOGUE_PUBLIC_NIV_RANGE,
+} from '@/lib/catalogue-public-meta';
 import { getHeaderNav } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
+import { modalitePositionnementCourt } from '@/lib/service-areas';
 import {
   LINKEDIN_FOLLOWERS_COUNT,
   LINKEDIN_FOLLOWERS_FOOTER_LABEL,
@@ -38,7 +41,6 @@ import {
   SCHEMA_PUBLIC_SITE_URL,
 } from '@/lib/schema-constants';
 import { SITE_CONFIG } from '@/lib/seo';
-import { PERIMETRE_FORMATIONS_COURT } from '@/lib/tarifs-sessions';
 
 export const SITE = {
   name: 'Laure Olivié',
@@ -81,10 +83,10 @@ export const SITE = {
     title: 'Connexion à la plateforme de formation IA BTP — Laure Olivié',
   },
   catalogue: {
-    count: getCatalogueFormationsCount(),
-    range: CATALOGUE_NIV_RANGE,
+    count: CATALOGUE_PUBLIC_COUNT,
+    range: CATALOGUE_PUBLIC_NIV_RANGE,
   },
-  perimeter: PERIMETRE_FORMATIONS_COURT,
+  perimeter: modalitePositionnementCourt(),
   nav: {
     header: getHeaderNav(),
     footer: {
