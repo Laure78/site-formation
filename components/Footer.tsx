@@ -40,13 +40,13 @@ const FOOTER_ACCENT = '#377CF3';
 const PHONE_ARIA_LABEL = `Appeler ${SITE.name} au ${SITE.phoneDisplay}`;
 
 const FOOTER_LINK_CLASS =
-  'inline-flex min-h-10 max-w-full items-center rounded-md py-1 text-sm font-normal text-white/80 underline-offset-[3px] transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none';
+  'inline-flex min-h-8 max-w-full items-center rounded-md py-0.5 text-sm font-normal text-white/80 underline-offset-[3px] transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none';
 
 const FOOTER_LEGAL_LINK_CLASS =
   'text-white/75 underline-offset-[3px] transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const FOOTER_CONTACT_ROW_CLASS =
-  'inline-flex min-h-10 max-w-full items-center gap-2.5 rounded-md py-1 text-sm font-medium text-white/90 underline-offset-[3px] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+  'inline-flex min-h-8 max-w-full items-center gap-2 rounded-md py-0.5 text-sm font-medium text-white/90 underline-offset-[3px] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
@@ -105,7 +105,7 @@ function FooterNavColumn({
   return (
     <nav aria-label={ariaLabel} className="min-w-0">
       <FooterColumnHeading>{heading}</FooterColumnHeading>
-      <ul className="mt-3.5 space-y-0.5">
+      <ul className="mt-3 space-y-0">
         {items.map((item) => (
           <li key={`${item.href}-${item.label}`}>
             <FooterNavLink item={item} />
@@ -166,26 +166,16 @@ export function Footer() {
   const footerFormations = getNavFooterColFormations();
 
   return (
-    <footer className="relative overflow-hidden text-white" style={{ backgroundColor: FOOTER_BG }}>
+    <footer className="relative text-white" style={{ backgroundColor: FOOTER_BG }}>
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px"
         style={{ background: `linear-gradient(90deg, transparent, ${FOOTER_ACCENT}, transparent)` }}
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute -left-24 top-0 h-64 w-64 rounded-full opacity-30 blur-3xl"
-        style={{ background: `radial-gradient(circle, ${FOOTER_ACCENT}33 0%, transparent 70%)` }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-16 bottom-24 h-48 w-48 rounded-full opacity-20 blur-3xl"
-        style={{ background: `radial-gradient(circle, ${FOOTER_ACCENT}22 0%, transparent 70%)` }}
-        aria-hidden
-      />
 
       <div className="relative mx-auto max-w-[80rem] px-4 md:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-9 py-10 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:py-12 xl:grid-cols-5 xl:gap-7">
-          <div className="min-w-0 sm:col-span-2 xl:col-span-1">
+        <div className="grid grid-cols-1 items-start gap-8 py-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-6">
+          <div className="min-w-0">
             <Link
               href={SITE.links.home}
               className="inline-block max-w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -200,7 +190,7 @@ export function Footer() {
                 quality={IMAGE_QUALITY_DEFAULT}
               />
             </Link>
-            <p className="mt-4 max-w-[17.5rem] text-sm leading-relaxed text-white/75">
+            <p className="mt-3 max-w-[17.5rem] text-sm leading-relaxed text-white/75">
               <span className="font-semibold text-white">{SITE.name}</span>
               <br />
               {SITE.footer.identityIntro}
@@ -208,53 +198,13 @@ export function Footer() {
             <p className="mt-2 max-w-[17.5rem] text-xs leading-relaxed text-white/55">
               {SITE_FORMATION_MODALITE_ENCART}
             </p>
-            <p className="mt-3 max-w-[17.5rem] text-[11px] leading-snug text-white/50">
+            <p className="mt-2 max-w-[17.5rem] text-[11px] leading-snug text-white/50">
               {ORGANISME_FORMATION_QUALIOPI}
               <br />
               Siège : {siteAdresseLigne()}
               <br />
               SIREN {siren} · {siteRcsLibelle()}
             </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <ExternalLinkAnchor
-                href={SITE.social.linkedin}
-                aria-label={LINKEDIN_PROFILE_ARIA.footer}
-                title={LINKEDIN_PROFILE_ARIA.footer}
-                className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-white/8 px-3 py-2 text-xs font-medium text-white/90 ring-1 ring-white/12 transition hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <LinkedInMark />
-                {SITE.social.linkedinFollowersFooterLabel}
-                <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
-              </ExternalLinkAnchor>
-              <FooterGoogleReviewsBadge />
-            </div>
-
-            <div className="mt-4 space-y-2">
-              <a
-                href={QUALIOPI_LEGAL.certificatPdfHref}
-                className="inline-block max-w-[11.5rem] rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                download
-                title={QUALIOPI_LEGAL.certificatPdfLabel}
-              >
-                <QualiopiBadge size="default" className="w-full max-w-[11.5rem]" />
-              </a>
-              <p className="max-w-[15rem] text-[11px] leading-snug text-white/50">
-                Certification Qualiopi — Actions de formation
-                <br />
-                Certificat n° {QUALIOPI_LEGAL.certificatNumero}
-                {' · '}
-                <a
-                  href={QUALIOPI_LEGAL.certificatPdfHref}
-                  className="text-white/70 underline-offset-[3px] hover:text-white hover:underline"
-                  download
-                  title={QUALIOPI_LEGAL.certificatPdfLabel}
-                  type="application/pdf"
-                >
-                  Voir le certificat
-                </a>
-              </p>
-            </div>
           </div>
 
           <FooterNavColumn ariaLabel="Formations" heading="Formations" items={footerFormations} />
@@ -266,13 +216,13 @@ export function Footer() {
           />
           <nav aria-label="Financement et contact" className="min-w-0">
             <FooterColumnHeading>Financement et contact</FooterColumnHeading>
-            <ul className="mt-3.5 space-y-0.5">
+            <ul className="mt-3 space-y-0">
               {NAV_FOOTER_COL_FINANCEMENT_CONTACT.map((item) => (
                 <li key={`${item.href}-${item.label}`}>
                   <FooterNavLink item={item} />
                 </li>
               ))}
-              <li className="pt-2">
+              <li className="pt-1.5">
                 <a href={`tel:${SITE.phone}`} aria-label={PHONE_ARIA_LABEL} className={FOOTER_CONTACT_ROW_CLASS}>
                   <ContactIcon>
                     <Phone size={14} strokeWidth={1.75} />
@@ -304,50 +254,85 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="border-t border-white/10 bg-black/15 py-5">
-          <div className="flex flex-col gap-4 text-xs text-white/65 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
-            <div className="min-w-0 max-w-3xl space-y-1.5 leading-relaxed">
-              <p>
-                © {year} {SITE.name} — organisme de formation certifié Qualiopi
-                {' · '}
-                SIREN&nbsp;: {siren}
-                {SITE.siret ? ` · SIRET\u00a0: ${SITE.siret}` : ''}
-                {' · '}
-                {siteRcsLibelle()}
-                {' · '}
-                NDA&nbsp;: {SITE.nda}
-              </p>
-              <p className="text-[11px] text-white/50">{QUALIOPI_LEGAL.ndaExactMention}</p>
-            </div>
-            <nav
-              aria-label="Liens légaux"
-              className="flex shrink-0 flex-wrap items-center gap-x-1 gap-y-1.5"
+        <div className="flex flex-wrap items-center gap-3 border-t border-white/10 py-4">
+          <ExternalLinkAnchor
+            href={SITE.social.linkedin}
+            aria-label={LINKEDIN_PROFILE_ARIA.footer}
+            title={LINKEDIN_PROFILE_ARIA.footer}
+            className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-white/8 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/12 transition hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <LinkedInMark />
+            {SITE.social.linkedinFollowersFooterLabel}
+            <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
+          </ExternalLinkAnchor>
+          <FooterGoogleReviewsBadge />
+          <a
+            href={QUALIOPI_LEGAL.certificatPdfHref}
+            className="inline-block max-w-[10.5rem] rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            download
+            title={QUALIOPI_LEGAL.certificatPdfLabel}
+          >
+            <QualiopiBadge size="default" className="w-full max-w-[10.5rem]" />
+          </a>
+          <p className="max-w-[16rem] text-[11px] leading-snug text-white/50">
+            Certification Qualiopi — Actions de formation · n° {QUALIOPI_LEGAL.certificatNumero}
+            {' · '}
+            <a
+              href={QUALIOPI_LEGAL.certificatPdfHref}
+              className="text-white/70 underline-offset-[3px] hover:text-white hover:underline"
+              download
+              title={QUALIOPI_LEGAL.certificatPdfLabel}
+              type="application/pdf"
             >
-              <Link href={LINKS.mentionsLegales} className={FOOTER_LEGAL_LINK_CLASS}>
-                Mentions légales
-              </Link>
-              <LegalSep />
-              <Link href={LINKS.cgv} className={FOOTER_LEGAL_LINK_CLASS}>
-                CGV
-              </Link>
-              <LegalSep />
-              <Link href={LINKS.politiqueConfidentialite} className={FOOTER_LEGAL_LINK_CLASS}>
-                Confidentialité
-              </Link>
-              <LegalSep />
-              <Link href={LINKS.accessibiliteHandicap} className={FOOTER_LEGAL_LINK_CLASS}>
-                Accessibilité
-              </Link>
-              <LegalSep />
-              <button
-                type="button"
-                onClick={() => requestCookieConsentDialog()}
-                className={FOOTER_LEGAL_LINK_CLASS}
-              >
-                Gestion des cookies
-              </button>
-            </nav>
+              Voir le certificat
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 bg-black/20">
+        <div className="mx-auto flex max-w-[80rem] flex-col gap-3 px-4 py-4 text-xs text-white/65 md:px-6 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-8">
+          <div className="min-w-0 max-w-3xl space-y-1 leading-relaxed">
+            <p>
+              © {year} {SITE.name} — organisme de formation certifié Qualiopi
+              {' · '}
+              SIREN&nbsp;: {siren}
+              {SITE.siret ? ` · SIRET\u00a0: ${SITE.siret}` : ''}
+              {' · '}
+              {siteRcsLibelle()}
+              {' · '}
+              NDA&nbsp;: {SITE.nda}
+            </p>
+            <p className="text-[11px] text-white/50">{QUALIOPI_LEGAL.ndaExactMention}</p>
           </div>
+          <nav
+            aria-label="Liens légaux"
+            className="flex shrink-0 flex-wrap items-center gap-x-1 gap-y-1.5"
+          >
+            <Link href={LINKS.mentionsLegales} className={FOOTER_LEGAL_LINK_CLASS}>
+              Mentions légales
+            </Link>
+            <LegalSep />
+            <Link href={LINKS.cgv} className={FOOTER_LEGAL_LINK_CLASS}>
+              CGV
+            </Link>
+            <LegalSep />
+            <Link href={LINKS.politiqueConfidentialite} className={FOOTER_LEGAL_LINK_CLASS}>
+              Confidentialité
+            </Link>
+            <LegalSep />
+            <Link href={LINKS.accessibiliteHandicap} className={FOOTER_LEGAL_LINK_CLASS}>
+              Accessibilité
+            </Link>
+            <LegalSep />
+            <button
+              type="button"
+              onClick={() => requestCookieConsentDialog()}
+              className={FOOTER_LEGAL_LINK_CLASS}
+            >
+              Gestion des cookies
+            </button>
+          </nav>
         </div>
       </div>
     </footer>
