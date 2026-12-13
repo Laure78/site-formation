@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
@@ -37,7 +36,10 @@ export default async function SourcesPage() {
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
             Sources et licences de la veille
           </h1>
-          <EnBref text={`Dernière mise à jour des données importées : ${formatDateFr(maj)}. Informations indicatives : seul l’avis officiel fait foi. Aucun scraping de plateforme acheteur.`} />
+          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            Dernière mise à jour des données importées : {formatDateFr(maj)}. Informations
+            indicatives : seul l’avis officiel fait foi. Aucun scraping de plateforme acheteur.
+          </p>
 
           <h2 className="mt-8 text-xl font-semibold">BOAMP (DILA)</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">

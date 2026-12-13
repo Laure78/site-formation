@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
@@ -7,7 +6,6 @@ import { aoPathBarometre, aoPathHub } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
-import { SITE } from '@/lib/site-config';
 
 export const revalidate = 43200; // 12 h ISR
 
@@ -38,9 +36,6 @@ export default function BarometrePage() {
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
             Baromètre 2026 des marchés publics BTP en Île-de-France
           </h1>
-          <EnBref
-            text={`Étude chiffrée prévue à partir des DECP (data.gouv.fr), calculée par ${SITE.marque} — OFC Création d'Entreprise. Les tableaux et graphiques seront publiés après import DECP et validation des indicateurs (médianes, couverture, effectif ≥ 30).`}
-          />
           <p className="mt-6 text-sm leading-relaxed text-slate-700">
             Cette page est volontairement en attente : aucun chiffre n’est écrit en dur. Dès que
             l’import DECP et le calcul (`lib/ao/stats.ts`) seront validés, les indicateurs

@@ -4,6 +4,7 @@ import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { ACCUEIL_LOGOS_PARTENAIRES } from '@/lib/accueil-config';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { LINKS } from '@/lib/internal-links';
+import { ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
 import { PARTNER_LOGO_BAND_CELL } from '@/lib/client-logos';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { AccueilMaquetteSection } from '@/components/landing/accueil/AccueilMaquetteSection';
@@ -60,7 +61,7 @@ export function AccueilPreuvesConfianceSection() {
 
       <RevealShell delay={ACCUEIL_MOTION_REVEAL.contentDelayMs} distance={ACCUEIL_MOTION_REVEAL.distance}>
       <p className="mt-3 text-center text-xs text-ofc-ink-muted">
-        {QUALIOPI_LEGAL.raisonSociale} — organisme certifié Qualiopi ·{' '}
+        {ORGANISME_FORMATION_QUALIOPI} ·{' '}
         <Link href={QUALIOPI_LEGAL.certificatPdfHref} className={`${OFC_LINK} font-semibold`}>
           Voir le certificat
         </Link>

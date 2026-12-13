@@ -1,11 +1,11 @@
 # Formation IA pour maîtres d'œuvre en Île-de-France — de la consultation à la réception
 
 Meta Title : Formation IA Maître d'œuvre Île-de-France | Laure Olivié  *(56 car.)*
-Meta Description : Formation IA pour maîtres d'œuvre et MOEX : avenants, OS, situations, dépouillement, réception. Présentiel en Île-de-France, Qualiopi, OPCO selon éligibilité.  *(158 car.)*
+Meta Description : Formation IA pour maîtres d'œuvre et MOE : avenants, OS, situations, dépouillement, réception. Présentiel en Île-de-France, Qualiopi, OPCO selon éligibilité.  *(158 car.)*
 URL : /formations/ia-maitrise-oeuvre (fiche existante — remplacer le contenu, garder l'URL)
-Mot-clé principal : formation IA maître d'œuvre · Secondaires : formation IA maîtrise d'œuvre, formation IA MOEX, formation Claude AI maîtrise d'œuvre
+Mot-clé principal : formation IA maître d'œuvre · Secondaires : formation IA maîtrise d'œuvre, formation IA MOE, formation Claude AI maîtrise d'œuvre
 
-**En bref** : la formation « L'IA au service des maîtres d'œuvre » apprend aux équipes de maîtrise d'œuvre (MOE, MOEX, OPC, bureaux d'études) à utiliser Claude AI ou ChatGPT sur leurs vraies tâches : lettres de commande, avenants, OS, agréments de sous-traitants, contrôle des situations, dépouillement des offres, visites de chantier et réception. Elle est dispensée par Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) en présentiel, en intra dans vos locaux en Île-de-France, en deux niveaux.
+**En bref** : la formation « L'IA au service des maîtres d'œuvre » apprend aux équipes de maîtrise d'œuvre (MOE, OPC, bureaux d'études) à utiliser Claude AI ou ChatGPT sur leurs vraies tâches : lettres de commande, avenants, OS, agréments de sous-traitants, contrôle des situations, dépouillement des offres, visites de chantier et réception. Elle est dispensée par Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) en présentiel, en intra dans vos locaux en Île-de-France, en deux niveaux.
 
 ---
 
@@ -48,7 +48,7 @@ Chaque niveau se termine par un QCM. Entre les deux sessions, chaque participant
 
 | | |
 |---|---|
-| Public | Maîtres d'œuvre, MOEX, OPC, chefs de projet, économistes, bureaux d'études, assistant(e)s d'opération |
+| Public | Maîtres d'œuvre, MOE, OPC, chefs de projet, économistes, bureaux d'études, assistant(e)s d'opération |
 | Format | Intra-entreprise, présentiel dans vos locaux en Île-de-France — par exemple 2 sessions de 4 h |
 | Pratique | 70 % pratique / 30 % théorie, sur vos propres dossiers d'affaire |
 | Outils | Claude AI (abonnement Team recommandé, non inclus) ou ChatGPT |

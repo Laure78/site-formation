@@ -205,7 +205,7 @@ function buildTrainingWhy(
     return `Vos priorités portent sur le chantier — CCTP, comptes rendus, documents de suivi (${taskLabels}). Ce parcours cible ces usages avec validation métier obligatoire.`;
   }
   if (key === 'maitrise_oeuvre') {
-    return `Votre profil MOE/MOEX oriente vers l'analyse documentaire, les CR, OS et le suivi de réception — au cœur de cette formation.`;
+    return `Votre profil MOE oriente vers l'analyse documentaire, les CR, OS et le suivi de réception — au cœur de cette formation.`;
   }
   if (key === 'claude_avance') {
     return `Votre maturité IA et votre organisation numérique permettent d'industrialiser Claude (Projects, Cowork, Skills) sur vos processus BTP.`;
@@ -382,7 +382,7 @@ export const DIAGNOSTIC_TEST_PROFILES: DiagnosticTestProfile[] = [
     expectedTraining: 'app_metier_2',
   },
   {
-    name: 'CAS 5 — MOEX',
+    name: 'CAS 5 — MOE',
     answers: {
       role: 'moe_moex_opc',
       tasks: ['chantier_cr', 'chantier_planning', 'chantier_reserves'],

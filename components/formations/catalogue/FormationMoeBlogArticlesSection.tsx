@@ -31,7 +31,7 @@ export function FormationMoeBlogArticlesSection() {
     <TrainingSection
       id="articles-moe"
       title="Articles pour la maîtrise d’œuvre"
-      description="Guides et tutoriels MOE / MOEX — méthodes terrain, prompts et relecture humaine."
+      description="Guides et tutoriels MOE — méthodes terrain, prompts et relecture humaine."
       tone="muted"
       icon={BookOpen}
     >

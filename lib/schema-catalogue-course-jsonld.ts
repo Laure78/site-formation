@@ -261,7 +261,7 @@ export const CATALOGUE_COURSE_MAITRISE_OEUVRE_NIV05: CatalogueCourseJsonLdConfig
     'CCTP',
     'DPGF',
     'DCE',
-    'MOEX',
+    'MOE',
     'compte rendu chantier',
     'ordres de service',
     'réserves',
@@ -283,7 +283,7 @@ const NIV05_TEACHES_LIVRABLES = [
 
 const NIV05_EDUCATIONAL_AUDIENCES = [
   'Maître d’œuvre',
-  'Maître d’œuvre d’exécution (MOEX)',
+  'Maître d’œuvre d’exécution (MOE)',
   'Pilote OPC',
   'Architecte',
   'Économiste de la construction',

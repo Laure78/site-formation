@@ -9,8 +9,8 @@ import { formatFinancementFaqCatalogueMoeHtml } from '@/lib/financement-opco-ete
 
 export const FAQ_MOE_NIV05: FAQItem[] = [
   {
-    q: 'Cette formation IA convient-elle à un MOEX ?',
-    a: 'Oui : les modules couvrent la phase DET (comptes rendus, ordres de service, situations, visas et courriers aux entreprises) avec le même principe qu’en conception — l’IA prépare, le MOEX valide et signe. En session, vous travaillez sur vos trames MOEX et dossiers anonymisés, en présentiel en Île-de-France.',
+    q: 'Cette formation IA convient-elle à un MOE ?',
+    a: 'Oui : les modules couvrent la phase DET (comptes rendus, ordres de service, situations, visas et courriers aux entreprises) avec le même principe qu’en conception — l’IA prépare, le MOE valide et signe. En session, vous travaillez sur vos trames MOE et dossiers anonymisés, en présentiel en Île-de-France.',
   },
   {
     q: 'L’IA peut-elle viser un plan d’exécution à ma place ?',
@@ -18,17 +18,17 @@ export const FAQ_MOE_NIV05: FAQItem[] = [
   },
   {
     q: 'Quelle différence avec la formation IA pour AMO ?',
-    a: 'La formation maîtrise d’œuvre produit et suit les livrables MOE/MOEX (CCTP, OS, CR, réserves) ; la formation AMO analyse les consultations et rend compte au maître d’ouvrage. <a href="' +
+    a: 'La formation maîtrise d’œuvre produit et suit les livrables MOE (CCTP, OS, CR, réserves) ; la formation AMO analyse les consultations et rend compte au maître d’ouvrage. <a href="' +
       LINKS.formationIaAssistanceMaitriseOuvrage +
       '">Voir la formation IA et assistance à maîtrise d’ouvrage</a> pour le côté pilotage MOA.',
   },
   {
     q: 'Faut-il choisir ChatGPT ou Claude quand on est maître d’œuvre ?',
-    a: 'Les deux conviennent ; le choix dépend de vos usages. Claude est souvent privilégié pour les Projets, les Skills et les trames répétitives par opération ; ChatGPT pour la rédaction rapide et certains connecteurs. La formation compare les deux sur vos cas MOE/MOEX et vous aide à fixer une charte d’usage avec relecture systématique.',
+    a: 'Les deux conviennent ; le choix dépend de vos usages. Claude est souvent privilégié pour les Projets, les Skills et les trames répétitives par opération ; ChatGPT pour la rédaction rapide et certains connecteurs. La formation compare les deux sur vos cas MOE et vous aide à fixer une charte d’usage avec relecture systématique.',
   },
   {
     q: 'Quelle formation IA pour un cabinet de maîtrise d’œuvre en Île-de-France ?',
-    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en inter à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE/MOEX (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié. Satisfaction organisme : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">indicateurs de résultats</a> (ensemble des actions, pas cette fiche seule).`,
+    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en inter à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié. Satisfaction organisme : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">indicateurs de résultats</a> (ensemble des actions, pas cette fiche seule).`,
   },
   {
     q: 'L’IA peut-elle contrôler une situation de travaux ?',

@@ -126,7 +126,7 @@ export function AccueilDeuxOffresSection() {
                   </p>
                   <ul className="mt-3 space-y-2 text-sm text-[#081A3D]">
                     {[
-                      'Conducteur de travaux, chargé d’affaires, maître d’œuvre / MOEX',
+                      'Conducteur de travaux, chargé d’affaires, maître d’œuvre (MOE)',
                       'Mises en situation sur vos documents de chantier',
                       'Une progression par étapes, avec une évaluation à chaque étape',
                     ].map((line) => (

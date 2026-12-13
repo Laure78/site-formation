@@ -26,7 +26,7 @@ export type CatalogueAteliersReelsConfig = {
 export const ATELIERS_REELS_NIV05: CatalogueAteliersReelsConfig = {
   title: 'Quelles tâches travaille-t-on en atelier ?',
   intro:
-    'Exercices sur dossiers anonymisés en présentiel en Île-de-France — l’IA prépare, le MOE ou le MOEX valide avant diffusion.',
+    'Exercices sur dossiers anonymisés en présentiel en Île-de-France — l’IA prépare, le MOE ou le MOE valide avant diffusion.',
   cards: [
     {
       title: 'CCTP depuis un contrat cadre ou un descriptif',
@@ -122,7 +122,7 @@ export const ATELIERS_REELS_NIV03: CatalogueAteliersReelsConfig = {
     },
   ],
   crossPromo: {
-    title: 'Vous êtes maître d’œuvre ou MOEX ?',
+    title: 'Vous êtes maître d’œuvre ou MOE ?',
     body: 'La même logique documentaire s’applique côté MOE : CCTP, DPGF, ACT et réception.',
     href: LINKS.formationIaMaitriseOeuvre,
     linkLabel: 'Formation IA maîtrise d’œuvre (7 h)',

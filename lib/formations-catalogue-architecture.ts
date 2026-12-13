@@ -331,7 +331,7 @@ function groupByTheme(offers: CatalogueOffer[]): CatalogueThemeGroup[] {
     },
     'maitrise-oeuvre': {
       title: 'Maîtrise d’œuvre',
-      description: 'MOE/MOEX — coordination, contrôle et suivi côté maîtrise d’œuvre.',
+      description: 'MOE — coordination, contrôle et suivi côté maîtrise d’œuvre.',
     },
     administratif: {
       title: 'Administratif BTP',

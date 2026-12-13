@@ -67,7 +67,7 @@ export const RESSOURCES_GUIDE_FONCTIONS: readonly RessourceGuideFonction[] = [
   },
   {
     id: 'maitrise-oeuvre',
-    label: 'Maîtrise d’œuvre (MOE / MOEX / BET)',
+    label: 'Maîtrise d’œuvre (MOE / BET)',
     description: 'Pilotage projet, pièces DCE, réserves et livraison pour les maîtres d’œuvre.',
     order: 6,
   },
@@ -360,7 +360,7 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
     promise:
       'Pilotez les missions MOE avec une méthode skills Claude — chaque livrable reste sous validation professionnelle.',
     description: '12 missions MOE classées IA, mixte ou humain — méthode skills Claude.',
-    audience: 'Maîtres d’œuvre · BET · MOEX',
+    audience: 'Maîtres d’œuvre · BET · MOE',
     fonctionId: 'maitrise-oeuvre',
     categories: ['maitrise-oeuvre'],
     categoryLabel: 'Maîtrise d’œuvre',

@@ -4,6 +4,7 @@
  */
 import { AO_TED_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
 import { pickPrincipalCpv } from '../../lib/ao/cpv';
+import { pickLocalized } from '../../lib/ao/localized';
 import {
   computeStatut,
   departementFromNuts,
@@ -13,8 +14,8 @@ import type { AoAvisNormalized, AoImportStats } from '../../lib/ao/types';
 
 type TedNotice = {
   'publication-number'?: string;
-  'notice-title'?: Record<string, string[]> | string;
-  'buyer-name'?: Record<string, string[]> | string;
+  'notice-title'?: Record<string, string | string[]> | string;
+  'buyer-name'?: Record<string, string | string[]> | string;
   'classification-cpv'?: string[];
   'publication-date'?: string;
   'deadline-date-lot'?: string[] | string;
@@ -150,11 +151,17 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     : notice['deadline-date-lot'];
   const dateLimite = deadlineRaw || null;
   const noticeType = (notice['notice-type'] || '').toLowerCase();
-  const forceAttribue = noticeType.startsWith('can-') || noticeType.includes('award');
+  /** CAN = Contract Award Notice (attribution) ; exclure des avis en cours. */
+  const forceAttribue =
+    noticeType.startsWith('can-') ||
+    noticeType.includes('award') ||
+    noticeType.includes('attribution');
   const geo = departementFromNuts(notice['place-of-performance']);
   const lien =
     notice.links?.html?.FRA ||
+    notice.links?.html?.fra ||
     notice.links?.html?.ENG ||
+    notice.links?.html?.eng ||
     `https://ted.europa.eu/fr/notice/-/detail/${idSource}`;
 
   return withDerivedFields({
@@ -178,19 +185,4 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     duree_mois: null,
     lien_officiel: lien,
   });
-}
-
-function pickLocalized(
-  value: Record<string, string[]> | string | undefined
-): string | null {
-  if (!value) return null;
-  if (typeof value === 'string') return value.trim() || null;
-  const fra = value.fra?.[0] || value.FRA?.[0];
-  if (fra) return fra.trim();
-  const eng = value.eng?.[0] || value.ENG?.[0];
-  if (eng) return eng.trim();
-  for (const arr of Object.values(value)) {
-    if (Array.isArray(arr) && arr[0]) return String(arr[0]).trim();
-  }
-  return null;
 }

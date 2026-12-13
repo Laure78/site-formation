@@ -9,8 +9,8 @@ import Link from 'next/link';
 const ITEMS = [
   {
     icon: Building2,
-    title: SITE.raisonSociale,
-    detail: `Marque ${SITE.marque}`,
+    title: SITE.marque,
+    detail: 'Organisme de formation',
   },
   {
     icon: BadgeCheck,

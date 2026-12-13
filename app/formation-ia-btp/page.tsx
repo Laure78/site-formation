@@ -321,7 +321,7 @@ export default function FormationIaBtpPillarPage() {
             <p>
               Les cabinets de{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className="font-semibold text-[var(--accent)] hover:underline">
-                maîtrise d&apos;œuvre et MOEX
+                maîtrise d&apos;œuvre et MOE
               </Link>{' '}
               et les missions{' '}
               <Link href={LINKS.formationIaAssistanceMaitriseOuvrage} className="font-semibold text-[var(--accent)] hover:underline">
@@ -582,9 +582,9 @@ export default function FormationIaBtpPillarPage() {
             — page dédiée (usages DCE, mémoires techniques, choix de programme).
           </p>
           <p>
-            Pour les équipes MOE, MOEX et OPC, la{' '}
+            Pour les équipes MOE et OPC, la{' '}
             <Link href={LINKS.formationIaMaitriseOeuvre} className="font-semibold text-[var(--accent)] hover:underline">
-              formation IA pour maîtres d&apos;œuvre (MOE, MOEX, OPC)
+              formation IA pour maîtres d&apos;œuvre (MOE, OPC)
             </Link>{' '}
             couvre CR, OS, avenants et réception ; côté maîtrise d&apos;ouvrage, la{' '}
             <Link href={LINKS.formationIaAssistanceMaitriseOuvrage} className="font-semibold text-[var(--accent)] hover:underline">
@@ -811,7 +811,7 @@ export default function FormationIaBtpPillarPage() {
             </li>
             <li>
               <Link href={LINKS.formationIaMaitriseOeuvre} className="text-slate-700 hover:underline">
-                Formation IA maîtrise d&apos;œuvre (MOE, MOEX, OPC)
+                Formation IA maîtrise d&apos;œuvre (MOE, OPC)
               </Link>
             </li>
             <li>

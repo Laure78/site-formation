@@ -19,8 +19,6 @@ import { DEPARTEMENT_PAGE_PATHS, TEMOIGNAGES_REGION_IDF } from '@/lib/departemen
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
 import { libelleGrilleDureesCatalogue } from '@/lib/catalogue-duree-copy';
-import { OFC_IDENTITE } from '@/lib/ofc-identite';
-
 /** Titre + citations région — même jeu que `TemoignagesRegion` (pas de localisation inventée). */
 const TEMOIGNAGES_REGION_BLOCK = {
   temoignagesTitle: 'Témoignages de professionnels en Île-de-France',
@@ -30,9 +28,6 @@ const TEMOIGNAGES_REGION_BLOCK = {
 /** Marque commerciale — textes promotionnels départements. */
 const MARQUE = MARQUE_COMMERCIALE;
 const GRILLE_DUREES_CATALOGUE = libelleGrilleDureesCatalogue();
-/** Entité juridique — siège, Qualiopi. */
-const ENTITE = OFC_IDENTITE.raisonSociale;
-
 function capitalizeLocatif(grammar: DeptGrammar): string {
   const loc = deptLocatif(grammar);
   return loc.charAt(0).toUpperCase() + loc.slice(1);
@@ -138,7 +133,7 @@ const CAS_USAGE_FORMATION_BTP: string[] = [
   'Tableaux de suivi reformulés à partir de vos données — sans données perso non anonymisées.',
 ];
 
-const DEPLACEMENT_DEPUIS_SIEGE = `Siège ${ENTITE} à Paris (75012) : déplacement inclus au devis pour intra IDF. Créneaux souvent calés sous 3 à 6 semaines. Paris (75012) permet des déplacements réalistes vers les principaux bassins franciliens.`;
+const DEPLACEMENT_DEPUIS_SIEGE = `Siège à Paris (75012) : déplacement inclus au devis pour intra IDF. Créneaux souvent calés sous 3 à 6 semaines. Paris (75012) permet des déplacements réalistes vers les principaux bassins franciliens.`;
 
 function ffbCasClient(deptCode: string): string {
   const idf = `Interventions FFB Île-de-France et retours terrain franciliens — exemples adaptés à votre secteur.`;
@@ -316,7 +311,7 @@ function buildDeptConfig(opts: {
     temoignages: [...TEMOIGNAGES_REGION_BLOCK.temoignages],
     financeTitle: `Financement Constructys et Qualiopi — entreprises du ${deptCode}`,
     financeBody: [
-      `Constructys : prise en charge possible selon règles en vigueur. Qualiopi (${ENTITE}) — programme, objectifs, durée, public.`,
+      `Constructys : prise en charge possible selon règles en vigueur. Qualiopi — programme, objectifs, durée, public.`,
       `Plafonds nationaux — votre OPCO ou RH confirme le montant. Devis et convention clairs avant engagement.`,
       `Guide financement sur le site : liens utiles et TVA intra/inter.`,
     ],
@@ -351,7 +346,7 @@ function faqSeineEtMarne77(): FAQItem[] {
   ]);
 }
 
-const DEPLACEMENT_DEPUIS_SIEGE_77 = `Siège ${ENTITE} à Paris (75012) : déplacement inclus au devis pour intra IDF, créneaux souvent calés sous 3 à 6 semaines. L'ouest du 77 (Marne-la-Vallée, Sénart, Melun) : logistique courante ; l'est (Provins, Coulommiers, Fontainebleau) : journée dédiée ou demi-journées à cadrer ensemble.`;
+const DEPLACEMENT_DEPUIS_SIEGE_77 = `Siège à Paris (75012) : déplacement inclus au devis pour intra IDF, créneaux souvent calés sous 3 à 6 semaines. L'ouest du 77 (Marne-la-Vallée, Sénart, Melun) : logistique courante ; l'est (Provins, Coulommiers, Fontainebleau) : journée dédiée ou demi-journées à cadrer ensemble.`;
 
 /** Seine-et-Marne (77) — contenu localisé (SEO Marne-la-Vallée, Melun, Meaux). */
 export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig = {
@@ -429,7 +424,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   temoignages: [...TEMOIGNAGES_REGION_BLOCK.temoignages],
   financeTitle: 'Financement Constructys et Qualiopi — entreprises du 77',
   financeBody: [
-    `Constructys : prise en charge possible selon règles en vigueur. Qualiopi (${ENTITE}) — programme, objectifs, durée, public.`,
+    `Constructys : prise en charge possible selon règles en vigueur. Qualiopi — programme, objectifs, durée, public.`,
     `Plafonds nationaux — votre OPCO ou RH confirme le montant. Devis et convention clairs avant engagement.`,
     `Guide financement sur le site : liens utiles et TVA intra/inter.`,
   ],

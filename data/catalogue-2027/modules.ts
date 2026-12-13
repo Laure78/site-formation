@@ -979,7 +979,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     sousDomaine: 'Maîtrise d’œuvre',
     metiers: ['conducteur-travaux', 'referent-ia', 'charge-affaires', 'maitre-oeuvre'],
     objectifPrincipal:
-      'Utiliser l’IA côté MOE/MOEX : analyse dossier, CR, ordres de service et suivi des réserves.',
+      'Utiliser l’IA côté MOE : analyse dossier, CR, ordres de service et suivi des réserves.',
     publicCible: 'Maîtres d’œuvre d’exécution, conducteurs, OPC et assistants travaux.',
     prerequis: 'NUM-01 ou niveau équivalent recommandé.',
     programme: [
@@ -1010,7 +1010,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     metiers: ['referent-ia', 'conducteur-travaux', 'charge-affaires', 'maitre-oeuvre'],
     objectifPrincipal:
       'Concevoir et configurer des assistants IA métier (instructions, sources, contrôles) pour industrialiser les tâches documentaires.',
-    publicCible: 'Profils MOE/MOEX, conducteurs, chargés d’affaires et référents IA.',
+    publicCible: 'Profils MOE, conducteurs, chargés d’affaires et référents IA.',
     prerequis: 'NUM-01 ou niveau équivalent ; maîtrise Claude ou ChatGPT recommandée (NUM-03 utile).',
     programme: [
       'Cadrer un cas d’usage et les données autorisées',
@@ -1069,7 +1069,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
       'Concevoir et tester un prototype d’agent IA sur un processus métier — relances, extraction d’actions ou suivi documentaire, avec validations humaines.',
     publicCible:
       'Maîtres d’œuvre, conducteurs de travaux, chargés d’affaires et profils métier porteurs d’un processus à automatiser.',
-    prerequis: 'Maîtrise des usages IA documentaires (niveau 2) ou positionnement équivalent ; module IA maîtrise d’œuvre conseillé pour les MOEX.',
+    prerequis: 'Maîtrise des usages IA documentaires (niveau 2) ou positionnement équivalent ; module IA maîtrise d’œuvre conseillé pour les MOE.',
     programme: [
       'Jour 1 — Identifier un processus, définir déclencheurs, sources et limites',
       'Jour 2 — Construire le prototype, tester scénarios et paramétrer la supervision',

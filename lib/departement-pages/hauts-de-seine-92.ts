@@ -34,7 +34,7 @@ export const DEPARTEMENT_HAUTS_DE_SEINE_92: DepartementPageData = {
     },
     {
       q: "La formation convient-elle à un maître d'œuvre ?",
-      a: "Oui — un parcours dédié existe pour les MOE/MOEX (DCE, CR, OS, suivi des réserves). Sur le 92, c’est souvent le public le plus demandeur d’une méthode courte sur l’écrit contractuel.",
+      a: "Oui — un parcours dédié existe pour les MOE (DCE, CR, OS, suivi des réserves). Sur le 92, c’est souvent le public le plus demandeur d’une méthode courte sur l’écrit contractuel.",
     },
     {
       q: 'Peut-on former une équipe tertiaire support (admin, com) ?',

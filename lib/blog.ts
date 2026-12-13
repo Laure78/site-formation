@@ -2088,7 +2088,7 @@ export function getCommercialLinksForArticle(slug: string): { href: string; labe
       },
       {
         href: LINKS.parcoursMaitreOeuvre,
-        label: 'Parcours maître d’œuvre (MOE / MOEX)',
+        label: 'Parcours maître d’œuvre (MOE)',
       },
       {
         href: LINKS.formationMaitriserClaudeAiBtp,

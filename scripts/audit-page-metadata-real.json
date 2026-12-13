@@ -58,15 +58,15 @@
     {
       "url": "/bework/plateforme",
       "file": "app/bework/plateforme/page.tsx",
-      "title": "BeWork — plateforme assistants MOEX",
-      "titleFinal": "BeWork — plateforme assistants MOEX | Laure Olivié",
+      "title": "BeWork — plateforme assistants MOE",
+      "titleFinal": "BeWork — plateforme assistants MOE | Laure Olivié",
       "titleLen": 50,
-      "desc": "Connexion à la plateforme BeWork sur app.laureolivie.fr : déposer vos demandes MOEX, suivre vos livrables et collaborer avec des assistants travaux augmentés par l\\'IA.",
+      "desc": "Connexion à la plateforme BeWork sur app.laureolivie.fr : déposer vos demandes MOE, suivre vos livrables et collaborer avec des assistants travaux augmentés par l\\'IA.",
       "descLen": 168,
       "problems": [
         "desc 168>160"
       ],
-      "rawDesc": "Connexion à la plateforme BeWork sur app.laureolivie.fr : déposer vos demandes MOEX, suivre vos livrables et collaborer avec des assistants travaux augmentés par l\\'IA."
+      "rawDesc": "Connexion à la plateforme BeWork sur app.laureolivie.fr : déposer vos demandes MOE, suivre vos livrables et collaborer avec des assistants travaux augmentés par l\\'IA."
     },
     {
       "url": "/blog",

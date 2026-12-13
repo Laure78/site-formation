@@ -1,0 +1,98 @@
+/**
+ * Corrige les titres TED cassés (« F ») en re-téléchargeant notice-title.
+ * Usage : npx tsx --env-file=.env.local scripts/import-ao/repair-ted-titres.ts
+ */
+import { AO_TED_API } from '../../lib/ao/constants';
+import { pickLocalized } from '../../lib/ao/localized';
+import { buildResumeCourt } from '../../lib/ao/normalize';
+import { createVeilleAoClient, recalculerStatuts } from './upsert';
+
+const PAGE = 40;
+
+async function sleep(ms: number) {
+  await new Promise((r) => setTimeout(r, ms));
+}
+
+async function fetchTedTitle(idSource: string): Promise<string | null> {
+  const body = {
+    query: `publication-number = ${idSource}`,
+    fields: ['publication-number', 'notice-title', 'buyer-name'],
+    limit: 5,
+    scope: 'ACTIVE',
+    paginationMode: 'ITERATION',
+  };
+  const res = await fetch(AO_TED_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    throw new Error(`TED HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as {
+    notices?: Array<{
+      'publication-number'?: string;
+      'notice-title'?: Record<string, string | string[]> | string;
+    }>;
+  };
+  const notice = data.notices?.[0];
+  if (!notice) return null;
+  return pickLocalized(notice['notice-title']);
+}
+
+async function main() {
+  const client = createVeilleAoClient();
+  const { data, error } = await client
+    .from('avis')
+    .select('id,source,id_source,titre,acheteur,famille,departement,date_limite,statut')
+    .eq('source', 'ted')
+    .or('titre.eq.F,titre.eq.f')
+    .limit(2000);
+
+  if (error) throw error;
+  const rows = data ?? [];
+  console.log(`Titres TED à réparer : ${rows.length}`);
+
+  let fixed = 0;
+  let failed = 0;
+
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
+    try {
+      if (i > 0 && i % 5 === 0) await sleep(1200);
+      const titre = await fetchTedTitle(row.id_source);
+      if (!titre || titre.length < 3) {
+        failed += 1;
+        console.warn(`— skip ${row.id_source} (titre vide)`);
+        continue;
+      }
+      const resume = buildResumeCourt({
+        titre,
+        acheteur: row.acheteur,
+        famille: row.famille,
+        departement: row.departement,
+        dateLimite: row.date_limite,
+        statut: row.statut,
+      });
+      const { error: upErr } = await client
+        .from('avis')
+        .update({ titre, resume, maj_le: new Date().toISOString() })
+        .eq('id', row.id);
+      if (upErr) throw upErr;
+      fixed += 1;
+      if (fixed % PAGE === 0) console.log(`… ${fixed}/${rows.length}`);
+    } catch (e) {
+      failed += 1;
+      console.warn(`— erreur ${row.id_source}:`, e instanceof Error ? e.message : e);
+      await sleep(2000);
+    }
+  }
+
+  const n = await recalculerStatuts(client);
+  console.log(`Réparés : ${fixed} · échecs : ${failed} · recalculer_statuts : ${n}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

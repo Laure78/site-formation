@@ -234,13 +234,13 @@ export function Header() {
           ) : null}
 
           {parcoursMaquetteHeader ? (
-            <div className="site-header__parcours-maquette-row flex min-h-[4.25rem] min-w-0 items-center justify-between gap-3 sm:gap-4 lg:min-h-[4.75rem]">
+            <div className="site-header__parcours-maquette-row flex min-h-[3.5rem] min-w-0 items-center justify-between gap-3 sm:gap-4 lg:min-h-[3.75rem]">
               {brandLink}
               <span
-                className="site-header__brand-divider hidden h-9 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
+                className="site-header__brand-divider hidden h-7 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
                 aria-hidden
               />
-              <div className="site-header__parcours-maquette-nav-slot site-header__nav-slot min-w-0 flex-1 lg:min-h-[2.75rem]">
+              <div className="site-header__parcours-maquette-nav-slot site-header__nav-slot min-w-0 flex-1 lg:min-h-[2.5rem]">
                 <nav
                   ref={desktopNavRef}
                   className="site-header__nav-pill site-header__nav-pill--parcours-maquette hidden min-w-0 lg:flex lg:flex-1 lg:min-w-0"
@@ -253,17 +253,17 @@ export function Header() {
               <div className="site-header__desktop-only-actions site-header__actions site-header__actions--parcours-maquette relative z-[55] hidden shrink-0 items-center lg:flex">
                 <HeaderPrimaryCta
                   src="header-parcours-maquette"
-                  leadingAdornment={<Calendar className="h-4 w-4 shrink-0" aria-hidden />}
+                  leadingAdornment={<Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden />}
                 />
               </div>
               {mobileMenuButton}
             </div>
           ) : (
-            <div className="site-header__main-row flex min-h-[3.25rem] min-w-0 items-center gap-2 sm:gap-2.5 lg:min-h-[3.5rem] lg:gap-2">
+            <div className="site-header__main-row flex min-h-[2.75rem] min-w-0 items-center gap-2 sm:gap-2.5 lg:min-h-[3rem] lg:gap-2">
               <div className="site-header__brand-group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-2.5">
                 {brandLink}
                 <span
-                  className="site-header__brand-divider hidden h-9 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
+                  className="site-header__brand-divider hidden h-7 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
                   aria-hidden
                 />
               </div>
@@ -277,12 +277,11 @@ export function Header() {
                   {desktopNavItems}
                 </nav>
               </div>
-              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center lg:flex">
+              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center border-l border-slate-200/80 pl-2.5 lg:flex xl:pl-3">
                 <HeaderPrimaryCta
                   origin="header-desktop"
-                  className="lg:px-3 lg:py-2 lg:text-xs xl:px-5 xl:py-2.5 xl:text-sm"
                   leadingAdornment={
-                    <Calendar className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden />
+                    <Calendar className="hidden h-3.5 w-3.5 shrink-0 xl:block" aria-hidden />
                   }
                 />
               </div>

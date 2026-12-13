@@ -54,7 +54,7 @@ export const PARCOURS_METIERS_MOE_AMO_ENCADRE = {
   body: 'Sessions catalogue de 4 h en présentiel en Île-de-France — validation humaine des livrables IA sur vos documents.',
   moe: {
     hrefKey: 'formationIaMaitriseOeuvre' as const,
-    label: 'Formation IA maîtrise d’œuvre (MOE, MOEX, OPC)',
+    label: 'Formation IA maîtrise d’œuvre (MOE, OPC)',
   },
   amo: {
     hrefKey: 'formationIaAssistanceMaitriseOuvrage' as const,

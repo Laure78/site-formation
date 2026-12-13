@@ -14,9 +14,9 @@ export function AccueilQualiopiSection() {
           Qualité certifiée Qualiopi
         </h2>
         <p className="mt-4 text-base leading-relaxed text-ofc-ink-muted">
-          {QUALIOPI_LEGAL.raisonSociale} est un organisme de formation professionnelle certifié
-          Qualiopi pour la catégorie d’actions indiquée sur le certificat — la marque atteste du
-          processus qualité, pas d’un agrément de l’État ni d’une garantie de financement.
+          L’organisme de formation Laure Olivié est certifié Qualiopi pour la catégorie d’actions
+          indiquée sur le certificat — la marque atteste du processus qualité, pas d’un agrément de
+          l’État ni d’une garantie de financement.
         </p>
         <dl className="mt-6 w-full max-w-md rounded-xl border border-ofc-border bg-white px-5 py-4 text-left text-sm">
           <div className="flex justify-between gap-4 border-b border-ofc-border py-2">

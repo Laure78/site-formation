@@ -6,9 +6,10 @@ import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { CtaVisio } from '@/components/CtaVisio';
 import { formatDateFr, getAvisByPublicId } from '@/lib/ao/queries';
+import { displayAvisTitre } from '@/lib/ao/localized';
 import {
   AO_CTA_SRC,
-    avisPublicId,
+  avisPublicId,
   aoPathAvis,
   aoPathFamille,
   aoPathHub,
@@ -22,11 +23,18 @@ export const revalidate = 43200; // 12 h ISR
 
 type Props = { params: Promise<{ id: string }> };
 
+function statutLabelFr(statut: string): string {
+  if (statut === 'en_cours') return 'Avis en cours';
+  if (statut === 'attribue') return 'Avis d’attribution';
+  if (statut === 'cloture') return 'Avis clôturé';
+  return statut;
+}
+
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
   const avis = await getAvisByPublicId(id);
   if (!avis) return { title: 'Avis introuvable' };
-  const title = avis.titre.slice(0, 42);
+  const title = displayAvisTitre(avis).slice(0, 42);
   const description = (
     avis.resume ||
     `Avis de marché public ${avis.famille === 'travaux' ? 'travaux' : 'architecture/ingénierie'}. ${avis.acheteur || ''}`
@@ -47,8 +55,9 @@ export default async function AvisPage({ params }: Props) {
   if (!avis) notFound();
 
   const path = aoPathAvis(avisPublicId(avis));
+  const titre = displayAvisTitre(avis);
   const jsonLd = buildAoAvisWebPageJsonLd({
-    titre: avis.titre,
+    titre,
     path,
     description: avis.resume || avis.titre,
     dateModified: avis.maj_le || avis.date_publication,
@@ -74,7 +83,7 @@ export default async function AvisPage({ params }: Props) {
               Appels d&apos;offres
             </Link>
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">{avis.titre}</h1>
+          <h1 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">{titre}</h1>
           <dl className="mt-6 space-y-2 text-sm text-slate-700">
             <div>
               <dt className="inline font-medium">Acheteur : </dt>
@@ -104,7 +113,7 @@ export default async function AvisPage({ params }: Props) {
             </div>
             <div>
               <dt className="inline font-medium">Statut : </dt>
-              <dd className="inline">{avis.statut}</dd>
+              <dd className="inline">{statutLabelFr(avis.statut)}</dd>
             </div>
             {avis.montant_ht != null ? (
               <div>

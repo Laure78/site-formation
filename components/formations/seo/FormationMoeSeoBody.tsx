@@ -125,7 +125,7 @@ export function FormationMoeSeoBody() {
                   Public
                 </th>
                 <td className="px-4 py-3">
-                  Maîtres d&apos;œuvre, MOEX, OPC, chefs de projet, économistes, bureaux d&apos;études, assistant(e)s
+                  Maîtres d&apos;œuvre, MOE, OPC, chefs de projet, économistes, bureaux d&apos;études, assistant(e)s
                   d&apos;opération
                 </td>
               </tr>

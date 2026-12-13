@@ -3,6 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { AoFamille, AoSource, AoStatut } from '@/lib/ao/constants';
 import { AO_IDF_DEPARTEMENTS } from '@/lib/ao/constants';
+import { displayAvisTitre } from '@/lib/ao/localized';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 import { avisPublicId } from '@/lib/ao/routes';
 
@@ -59,6 +60,12 @@ async function loadFallbackJson(): Promise<AoAvisRow[]> {
   }
 }
 
+function sanitizeRow(row: AoAvisRow): AoAvisRow {
+  const titre = displayAvisTitre(row);
+  if (titre === row.titre) return row;
+  return { ...row, titre };
+}
+
 async function loadAllRows(): Promise<AoAvisRow[]> {
   if (memoryCache && Date.now() - memoryCache.loadedAt < MEMORY_TTL_MS) {
     return memoryCache.rows;
@@ -73,7 +80,7 @@ async function loadAllRows(): Promise<AoAvisRow[]> {
         .order('date_limite', { ascending: true, nullsFirst: false })
         .limit(5000);
       if (!error && data) {
-        const rows = data as AoAvisRow[];
+        const rows = (data as AoAvisRow[]).map(sanitizeRow);
         memoryCache = { loadedAt: Date.now(), rows };
         return rows;
       }
@@ -82,7 +89,7 @@ async function loadAllRows(): Promise<AoAvisRow[]> {
     }
   }
 
-  const rows = await loadFallbackJson();
+  const rows = (await loadFallbackJson()).map(sanitizeRow);
   memoryCache = { loadedAt: Date.now(), rows };
   return rows;
 }

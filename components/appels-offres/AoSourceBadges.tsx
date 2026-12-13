@@ -1,20 +1,19 @@
 const BADGES = [
-  { id: 'boamp', label: 'BOAMP', flag: '🇫🇷' },
-  { id: 'ted', label: 'TED (UE)', flag: '🇪🇺' },
-  { id: 'decp', label: 'DECP', flag: '🇫🇷' },
+  { id: 'boamp', label: 'BOAMP' },
+  { id: 'ted', label: 'TED (UE)' },
+  { id: 'decp', label: 'DECP' },
 ] as const;
 
 export function AoSourceBadges() {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-2">
-      <p className="text-xs font-medium text-slate-500">Veille multi-sources :</p>
+      <p className="text-xs font-medium text-ofc-ink-subtle">Veille multi-sources</p>
       <ul className="flex flex-wrap gap-2" aria-label="Sources de la veille">
         {BADGES.map((b) => (
           <li
             key={b.id}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F2F5F9] px-3 py-1.5 text-xs font-medium text-slate-700"
+            className="inline-flex items-center rounded-full border border-ofc-border bg-white px-3 py-1 text-xs font-semibold text-ofc-ink-muted shadow-ofc-sm"
           >
-            <span aria-hidden>{b.flag}</span>
             {b.label}
           </li>
         ))}

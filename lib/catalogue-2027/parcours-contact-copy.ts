@@ -47,9 +47,9 @@ export const PARCOURS_CONTACT_COPY: Record<ParcoursId, ParcoursContactCopy> = {
       'Ex. : 3 référents IA — appels d’offres, applications métier et pilotage des usages Claude/ChatGPT en entreprise.',
   },
   'maitre-oeuvre': {
-    participantRoleDefault: 'Maître d’œuvre / MOEX',
+    participantRoleDefault: 'Maître d’œuvre / MOE',
     messagePlaceholder:
-      'Ex. : parcours MOE complet ou modules NUM-08 + Claude — 5 MOEX, intra IDF, 2027…',
+      'Ex. : parcours MOE complet ou modules NUM-08 + Claude — 5 MOE, intra IDF, 2027…',
     needExample:
       'Ex. : 5 profils MOE — initiation, maîtrise d’œuvre, Claude et assistants — présentiel Île-de-France.',
   },

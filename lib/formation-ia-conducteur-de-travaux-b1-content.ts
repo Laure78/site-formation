@@ -139,7 +139,7 @@ export const CONDUCTEUR_LANDING_MAILLAGE = [
 export function conducteurLandingEnBref(): string {
   const niv2 = libelleTarifParticipantCatalogue(SITE_TARIFS.participant4hNiveau2);
   const suffix = isParcoursMetiers2027Visible() ? ' ; parcours conducteur de travaux modulaire en option.' : '.';
-  return `${SITE.marque}, marque de ${SITE.raisonSociale} (certifié Qualiopi), décrit les usages IA pour conducteurs de travaux : comptes rendus, PPSPS, DOE et courriers chantier avec ChatGPT et Claude, en présentiel en Île-de-France. Session catalogue ${dureeCatalogueParCode('NIV-03')} à ${niv2} HT/participant${suffix}`;
+  return `${SITE.marque} (organisme certifié Qualiopi) décrit les usages IA pour conducteurs de travaux : comptes rendus, PPSPS, DOE et courriers chantier avec ChatGPT et Claude, en présentiel en Île-de-France. Session catalogue ${dureeCatalogueParCode('NIV-03')} à ${niv2} HT/participant${suffix}`;
 }
 
 export const CONDUCTEUR_LANDING_FAQ: readonly { q: string; a: string }[] = [

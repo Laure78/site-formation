@@ -1,5 +1,5 @@
 /**
- * Atlas, OPCO EP et encadrés MOEX — financement selon branche (hors Constructys seul).
+ * Atlas, OPCO EP et encadrés MOE — financement selon branche (hors Constructys seul).
  * Textes centralisés pour la page financement et les blocs courts fiches / parcours.
  */
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
@@ -32,7 +32,7 @@ export const FINANCEMENT_OPCO_EP = {
 } as const;
 
 export const FINANCEMENT_MOEX_QUEL_OPCO = {
-  titre: 'MOEX : quel OPCO contacter ?',
+  titre: 'MOE : quel OPCO contacter ?',
   texte:
     'Votre activité de maîtrise d’œuvre d’exécution ne suffit pas à déterminer votre OPCO. Vérifiez le rattachement de votre entreprise selon sa convention collective et sa branche professionnelle, auprès de votre service RH, de votre expert-comptable ou de l’OPCO concerné.',
 } as const;
@@ -41,7 +41,7 @@ export const FINANCEMENT_MOEX_QUEL_OPCO = {
 export const FINANCEMENT_PRISE_EN_CHARGE_CONDITIONS_COMMUNES =
   'La prise en charge dépend notamment de votre branche, de l’effectif de votre entreprise, du statut de la personne formée, de la formation choisie et des fonds disponibles. Elle reste soumise à l’accord du financeur. Consultez ses critères en vigueur et ses délais de dépôt avant le début de la formation. Le financement des dirigeants non salariés peut relever d’un autre fonds que celui des salariés.';
 
-/** Bloc court — fiches formation et parcours orientés MOEX / ingénierie / BE / architecture. */
+/** Bloc court — fiches formation et parcours orientés MOE / ingénierie / BE / architecture. */
 export const FINANCEMENT_OPCO_ETENDU_BLOC_COURT =
   'Selon le rattachement de votre entreprise et votre statut, une prise en charge peut être étudiée auprès de votre financeur. Consultez les modalités d’Atlas, d’OPCO EP et des autres organismes présentés sur notre page financement.';
 

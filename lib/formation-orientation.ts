@@ -250,7 +250,7 @@ function metierJustification(metier: OrientationMetier | undefined): string {
     case 'assistant-gestion':
       return 'Utile pour l’administratif, les courriers et l’organisation des pièces.';
     case 'maitrise-oeuvre':
-      return 'Proche des missions MOE/MOEX : dossiers, CR, courriers et suivi de réception.';
+      return 'Proche des missions MOE : dossiers, CR, courriers et suivi de réception.';
     default:
       return 'Correspond à votre besoin prioritaire et au catalogue présentiel Île-de-France.';
   }

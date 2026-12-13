@@ -7,7 +7,7 @@ import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 
 /** Inline — évite un module partagé Turbopack (HMR / factory manquante). */
 const BANNER = {
-  enabled: true,
+  enabled: false,
   desktopMessage:
     'Recrutement 2027 — Vous connaissez le BTP et utilisez l’IA ? Devenez formateur indépendant en Île-de-France.',
   mobileMessage: 'Formateurs IA BTP : recrutement 2027',

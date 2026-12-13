@@ -41,7 +41,7 @@ export const SKILL_CATEGORY_BY_ID: Record<string, SkillLibraryCategoryId> = {
 export const SKILL_DISPLAY_NAMES: Record<string, string> = {
   'verification-dtu-bework': 'Vérification DTU × devis',
   '3dmanager-cr-chantier': 'CR chantier — charte 3D MANAGER',
-  'promotech-cr-chantier': 'CR chantier — MOEX PROMOTECH',
+  'promotech-cr-chantier': 'CR chantier — MOE PROMOTECH',
   'promotech-suivi-observations': 'Suivi des observations',
   'promotech-courrier-moe': 'Courriers MOA / relances entreprises',
   'promotech-pv-reserves': 'PV de réception & réserves',
@@ -50,7 +50,7 @@ export const SKILL_DISPLAY_NAMES: Record<string, string> = {
   'moex-dc4-sous-traitance': 'Sous-traitance DC4',
   'moex-doe-livraison': 'Constitution DOE',
   'promotech-ordre-de-service': 'Ordre de service',
-  'promotech-analyse-dce': 'Analyse DCE — MOEX',
+  'promotech-analyse-dce': 'Analyse DCE — MOE',
   'promotech-comparatif-offres': 'Comparatif offres & RAO',
   'promotech-conformite-offre': 'Conformité offre au CCTP',
   'balas-analyser-dce-mh': 'Analyse DCE — Monument Historique',

@@ -614,7 +614,7 @@ const CATALOGUE_CLUSTER: CatalogueCluster[] = [
     catalogueAnchor: 'Retour au catalogue OFC — formations IA BTP',
     metier: {
       href: LINKS.parcoursMaitreOeuvre,
-      label: 'Parcours IA maître d’œuvre · MOEX',
+      label: 'Parcours IA maître d’œuvre · MOE',
       description: 'Initiation, MOE, Claude et assistants — modules 4 h, 7 h et 14 h.',
     },
     geo: {
@@ -781,7 +781,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
       },
       {
         href: LINKS.parcoursMaitreOeuvre,
-        label: 'Parcours IA maître d’œuvre · MOEX',
+        label: 'Parcours IA maître d’œuvre · MOE',
         description: 'NUM-01, MOE, Claude et assistants — 16 h.',
       },
       {
@@ -799,7 +799,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
       {
         href: LINKS.formationIaMaitriseOeuvre,
         label: 'Formation IA maîtrise d’œuvre',
-        description: 'Côté MOE/MOEX — CR, OS, avenants, réception.',
+        description: 'Côté MOE — CR, OS, avenants, réception.',
       },
       {
         href: LINKS.parcoursAmoBtp,
@@ -1148,7 +1148,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         },
         {
           href: LINKS.parcoursMaitreOeuvre,
-          label: 'Parcours IA maître d’œuvre · MOEX',
+          label: 'Parcours IA maître d’œuvre · MOE',
           description: 'Initiation, MOE, Claude et assistants — 4 modules.',
         },
         {
@@ -1183,7 +1183,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
       links: dedupeLinks([
         {
           href: LINKS.formationIaMaitriseOeuvre,
-          label: 'Formation IA maîtres d’œuvre et MOEX',
+          label: 'Formation IA maîtres d’œuvre et MOE',
           description: 'CR, OS, avenants, situations — validation humaine.',
         },
         {
@@ -1370,7 +1370,7 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formationIaMaitriseOeuvre,
           label: 'Formation IA maîtrise d’œuvre',
-          description: 'CR, OS et réserves côté MOE/MOEX.',
+          description: 'CR, OS et réserves côté MOE.',
         },
         {
           href: LINKS.parcoursMaitreOeuvre,

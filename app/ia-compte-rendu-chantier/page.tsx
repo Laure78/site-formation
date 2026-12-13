@@ -152,7 +152,7 @@ export default function IaCompteRenduChantierPage() {
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               Le flux type : capture terrain → structuration par lot → points non soldés → plan
               d&apos;actions → relecture → diffusion. L&apos;outil accélère ; le responsable de
-              chantier reste garant du contenu. Pour la rédaction côté MOEX (CR, OS, réserves),
+              chantier reste garant du contenu. Pour la rédaction côté MOE (CR, OS, réserves),
               l&apos;article{' '}
               <Link href={LINKS.blogIaMaitriseOeuvreUsages} className={OFC_LINK}>
                 l&apos;IA en maîtrise d&apos;œuvre
@@ -223,20 +223,20 @@ export default function IaCompteRenduChantierPage() {
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               Le CR de réunion de coordination doit être opposable : décisions, ordres de service,
               réserves, participants et diffusion aux entreprises. L&apos;IA rédige le brouillon à
-              partir de vos notes ; le MOE ou le MOEX valide chaque engagement avant envoi. La{' '}
+              partir de vos notes ; le MOE ou le MOE valide chaque engagement avant envoi. La{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 formation IA maîtrise d&apos;œuvre
               </Link>{' '}
               traite CR, OS et visas en atelier sur dossiers anonymisés.
             </p>
             <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
-              Pour le MOEX et l&apos;OPC
+              Pour le MOE et l&apos;OPC
             </h3>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              En exécution, le MOEX et l&apos;OPC consolident les comptes rendus de réunion de
+              En exécution, le MOE et l&apos;OPC consolident les comptes rendus de réunion de
               chantier, les tableaux d&apos;actions et les relances entreprise. L&apos;IA structure
               les puces et propose un plan d&apos;actions — les jalons, les responsabilités
-              contractuelles et la diffusion MOA restent validés par le MOEX ou le pilote OPC. Même
+              contractuelles et la diffusion MOA restent validés par le MOE ou le pilote OPC. Même
               méthode de prompts ; voir la{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 formation IA maîtrise d&apos;œuvre

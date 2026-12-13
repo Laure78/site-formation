@@ -82,7 +82,7 @@ export function FormationSeoFicheShell({
         ) : null}
 
         <section className="mt-12 rounded-2xl bg-[#377CF3] p-8 text-white">
-          <h2 className="font-display text-xl font-bold">Réservez votre visio découverte gratuite</h2>
+          <h2 className="font-display text-xl font-bold">Prenez RDV</h2>
           <p className="mt-3 text-white/95">{ctaEndIntro}</p>
           <div className="mt-5">
             <CtaVisio src={ctaSrcEnd} variant="primary" className="!bg-white !text-[#377CF3] hover:!bg-slate-50" />

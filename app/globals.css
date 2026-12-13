@@ -1400,7 +1400,7 @@
     }
 
     .site-header__nav-slot {
-      @apply flex min-h-[2.75rem] min-w-0 flex-1 items-center justify-start overflow-x-auto overflow-y-visible [scrollbar-width:none];
+      @apply flex min-h-[2.5rem] min-w-0 flex-1 items-center justify-start overflow-x-auto overflow-y-visible [scrollbar-width:none];
       -webkit-overflow-scrolling: touch;
       scroll-padding-inline: 0.5rem;
     }
@@ -1442,7 +1442,7 @@
   }
 
   .site-header__nav-pill > * {
-    @apply min-w-0 shrink-0 lg:flex lg:min-h-[2.625rem] lg:flex-none lg:items-stretch lg:justify-center;
+    @apply min-w-0 shrink-0 lg:flex lg:min-h-[2.375rem] lg:flex-none lg:items-stretch lg:justify-center;
   }
 
   .header-utility-divider {

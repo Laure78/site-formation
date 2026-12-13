@@ -26,7 +26,7 @@ const APPRENDRE: Record<ParcoursId, string> = {
   'referent-ia-btp':
     'Référents IA, dirigeants et profils métier chargés du déploiement : vous structurez les usages, travaillez avec Claude et ChatGPT, et pouvez aller jusqu’à un prototype d’application métier. Le parcours inclut gouvernance et plan de déploiement sur 90 jours.',
   'maitre-oeuvre':
-    'Maîtres d’œuvre, MOEX et OPC : vous enchaînez usages IA documentaires, prototype d’agent et application métier pour structurer vos missions. Les exercices portent sur des dossiers anonymisés — validation humaine sur chaque acte.',
+    'Maîtres d’œuvre, MOE et OPC : vous enchaînez usages IA documentaires, prototype d’agent et application métier pour structurer vos missions. Les exercices portent sur des dossiers anonymisés — validation humaine sur chaque acte.',
   'amo-btp':
     'AMO, MOA et chargés de mission : initiation IA, module assistance à maîtrise d’ouvrage puis analyse d’appels d’offres. L’IA accélère synthèses et structuration ; vous gardez le contrôle des engagements MOA.',
 };
@@ -43,7 +43,7 @@ const PREREQUIS: Record<ParcoursId, string> = {
   'referent-ia-btp':
     'Public : référents IA, dirigeants, profils en charge du déploiement. Prérequis catalogue : NUM-01 ou niveau équivalent pour aborder Claude et les usages avancés.',
   'maitre-oeuvre':
-    'Public : MOE, MOEX, bureaux d’études, économistes, OPC. Prérequis : outils numériques et exposition aux dossiers MOE. Trois modules (4 h + 7 h + 14 h) — parcours complet 1 080 € HT / participant, identique en intra.',
+    'Public : MOE, bureaux d’études, économistes, OPC. Prérequis : outils numériques et exposition aux dossiers MOE. Trois modules (4 h + 7 h + 14 h) — parcours complet 1 080 € HT / participant, identique en intra.',
   'amo-btp':
     'Public : AMO, MOA, pilotage opération. Prérequis : exposition aux dossiers MOA. Trois modules (4 h + 7 h + 7 h) — parcours complet 770 € HT / participant (inter).',
 };

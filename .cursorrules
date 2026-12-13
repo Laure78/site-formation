@@ -2,10 +2,10 @@
 # Site vitrine + blog — « Laure Olivié », marque commerciale d'OFC Création d'Entreprise
 # Organisme de formation IA pour le BTP — certifié Qualiopi
 # Stack : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
-# Version règles : 01/12/2026 — focus conduite de travaux (CDT) + maîtrise d'œuvre / MOEX / AMO
+# Version règles : 01/12/2026 — focus conduite de travaux (CDT) + maîtrise d'œuvre / MOE / AMO
 
 ## Objectif unique
-SEO + GEO au service d'un seul CTA visio : « Réservez votre visio découverte gratuite » → `/prendre-rdv` (Calendly), `?src=<page>` pour le suivi.
+SEO + GEO au service d'un seul CTA visio : « Prenez RDV » → `/prendre-rdv` (Calendly), `?src=<page>` pour le suivi.
 Devis écrit → `/contact`, libellé « Demander un devis » (`CtaDevis`).
 Positionnement : organisme de formation IA spécialisé BTP — PRÉSENTIEL, ÎLE-DE-FRANCE uniquement.
 
@@ -48,14 +48,14 @@ Positionnement : organisme de formation IA spécialisé BTP — PRÉSENTIEL, ÎL
 - Ne jamais publier de cumul de personnes formées (« 1 592 » supprimé définitivement).
 
 ## CTA (conversion + analytics)
-- Visio : composant `<CtaVisio src="…" />` — libellé unique « Réservez votre visio découverte gratuite », query `?src=`, GA4 `clic_visio` + param `src`.
+- Visio : composant `<CtaVisio src="…" />` — libellé unique « Prenez RDV », query `?src=`, GA4 `clic_visio` + param `src`.
 - Devis : `<CtaDevis href="…" />` — libellé unique « Demander un devis ».
 - `@deprecated` : `<CtaRdv origin="…" />` → alias de `CtaVisio`.
 - Max 3 CTA conversion visibles par page (milieu, fin, sticky mobile) — pas de libellés alternatifs sur les boutons RDV/devis.
 
 ## Audience — labels AUTORISÉS
 professionnels du BTP · PME du bâtiment et des travaux publics · dirigeants BTP · conducteurs de travaux ·
-chargés d'affaires · **maîtres d'œuvre (MOE)** · **maîtres d'œuvre d'exécution (MOEX) et OPC** ·
+chargés d'affaires · **maîtres d'œuvre (MOE)** · **OPC** ·
 **assistants à maîtrise d'ouvrage (AMO) du bâtiment / construction** · bureaux d'études · économistes de la construction ·
 assistants travaux / fonctions support.
 - « AMO » : toujours qualifier **AMO bâtiment / construction** (le sigle AMOA désigne aussi un métier informatique).
@@ -99,7 +99,7 @@ Ne citer aucun autre partenaire sans validation. Équipe : formateurs réels, no
 - Parcours **« Référent IA BTP »** : **MASQUÉ** (non publié) — ne jamais lier, ni catalogue, sitemap ni `llms.txt` ; `/formations/parcours/referent-ia-btp` reste en 301 vers `/formations`
 
 ### Cluster maîtrise d'œuvre / AMO (ne pas dupliquer)
-- MOE / MOEX / OPC → `/formations/ia-maitrise-oeuvre` (fiche, 7 h, 310 €)
+- MOE / OPC → `/formations/ia-maitrise-oeuvre` (fiche, 7 h, 310 €)
 - AMO bâtiment → `/formations/ia-assistance-maitrise-ouvrage` (fiche NIV-11)
 - **MOE usages** → `/ressources/guide-maitrise-oeuvre-ia` (pilier usages, pas de cannibalisation avec la fiche)
 - **Tâches (satellites MOE/CDT)** — une URL par intention, à créer si 404 :
@@ -120,7 +120,7 @@ Ne citer aucun autre partenaire sans validation. Équipe : formateurs réels, no
 - Bloc **« En bref »** (2–3 phrases factuelles, citables, « Laure Olivié » + « OFC Création d'Entreprise ») **visible sous le H1** — pas seulement en `sr-only`.
 - Date « Mis à jour le » / `dateModified` = date réelle du dernier changement de contenu (jamais la date du build).
 - Netlinking : max 5 liens internes/article blog ; jamais 2 liens même URL/page ; ancres descriptives.
-- Vocabulaire MOE exact : MOA, MOE, MOEX, OPC, AMO, DCE, CCTP, CCAP, DPGF, RAO, visa, OS, CR de chantier, OPR, réserves, DOE, situations de travaux — tout livrable IA **relu et validé par un humain**.
+- Vocabulaire MOE exact : MOA, MOE, OPC, AMO, DCE, CCTP, CCAP, DPGF, RAO, visa, OS, CR de chantier, OPR, réserves, DOE, situations de travaux — tout livrable IA **relu et validé par un humain**.
 - Gains formulés prudemment (« peut faire gagner », toujours avec relecture humaine). Formulation type : « L'IA prépare, le MOE / le conducteur de travaux valide. »
 - Maillage type page cluster : ≥ 3 liens (1 fiche formation + 1 satellite/tâche + 1 page locale ou organisme).
 
@@ -167,7 +167,7 @@ un effectif ou une prise en charge. En cas de doute sur un chiffre : ne pas l'é
 - Canonical sans paramètres.
 
 ## Conversion
-- CTA unique « Réservez votre visio découverte gratuite » → /prendre-rdv?src=veille-ao
+- CTA unique « Prenez RDV » → /prendre-rdv?src=veille-ao
 - Encart vers /formations/ia-appels-offre-btp et /ia-analyse-dce-btp sur chaque page.
 - Ne jamais présenter la veille comme une formation ; aucune promesse de gain d'AO.
 

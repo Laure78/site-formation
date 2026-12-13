@@ -57,7 +57,7 @@ export const IA_DEVIS_REASSURANCE =
 
 /** Bloc En bref sous H1 — citable GEO (Laure Olivié + OFC). */
 export const IA_DEVIS_EN_BREF =
-  'Structurer un devis BTP avec ChatGPT ou Claude : descriptifs, postes et variantes plus vite, prix et marges validés par vous. Laure Olivié (OFC Création d’Entreprise) forme en présentiel en Île-de-France, organisme certifié Qualiopi.' as const;
+  'Structurer un devis BTP avec ChatGPT ou Claude : descriptifs, postes et variantes plus vite, prix et marges validés par vous. Laure Olivié forme en présentiel en Île-de-France, organisme certifié Qualiopi.' as const;
 
 export const IA_DEVIS_PREUVES = [
   { label: 'Formation pratique', detail: 'Session courte, ateliers sur documents réels' },

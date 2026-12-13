@@ -30,7 +30,7 @@ export const DIAGNOSTIC_ROLES: readonly {
   { id: 'chef_chantier', label: 'Chef de chantier' },
   { id: 'assistant_travaux', label: 'Assistant(e) travaux' },
   { id: 'assistant_admin', label: 'Assistant(e) administratif(ve)' },
-  { id: 'moe_moex_opc', label: 'MOE / MOEX / OPC' },
+  { id: 'moe_moex_opc', label: 'MOE / OPC' },
   { id: 'resp_commercial', label: 'Responsable commercial' },
   { id: 'resp_admin_fin', label: 'Responsable administratif / financier' },
   { id: 'referent_ia', label: 'Référent IA / digital' },

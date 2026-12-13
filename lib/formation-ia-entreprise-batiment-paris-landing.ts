@@ -61,7 +61,7 @@ export const FORMATION_IA_ENTREPRISE_BATIMENT_PARIS_CONFIG: SeoClusterPageConfig
     'Équipes appels d\'offres',
     'Études et bureaux d\'études',
     'Travaux et encadrement chantier',
-    'Maîtrise d\'œuvre et MOEX (selon programme)',
+    'Maîtrise d\'œuvre et MOE (selon programme)',
   ],
   specialSection: {
     id: 'local',

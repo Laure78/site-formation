@@ -135,7 +135,7 @@ Hub : ${BASE}/blog
 
 
 ## Expertise
-Publics : dirigeants de PME BTP, conducteurs de travaux, chargés d'affaires, maîtres d'œuvre (MOE/MOEX/OPC), bureaux d'études, AMO, fonctions support.
+Publics : dirigeants de PME BTP, conducteurs de travaux, chargés d'affaires, maîtres d'œuvre (MOE/OPC), bureaux d'études, AMO, fonctions support.
 
 ## Références
 ${refs}

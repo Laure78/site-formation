@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
+import { CTA_RDV_ARIA_LABEL, CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { trackClicVisio } from '@/lib/ga4-analytics';
 import { ensureCalendlyPreconnect } from '@/lib/calendly-preconnect';
 import { buildPrendreRdvHref } from '@/lib/prendre-rdv-href';
@@ -13,10 +13,15 @@ import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 const CTA_VISIO_PRIMARY_CLASS =
   'inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#377CF3] px-8 py-3.5 text-base font-semibold text-white shadow-sm transition-[transform,background-color] duration-200 ease-out hover:bg-[#2f6bd4] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
-const VARIANT_CLASS: Record<'primary' | 'secondary' | 'inline', string> = {
+/** Header / chrome — compact, même libellé, sans gonfler la barre. */
+const CTA_VISIO_HEADER_CLASS =
+  'inline-flex h-9 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#377CF3] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-[background-color] duration-200 hover:bg-[#2f6bd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] xl:h-10 xl:px-4 xl:text-sm';
+
+const VARIANT_CLASS: Record<'primary' | 'secondary' | 'inline' | 'header', string> = {
   primary: CTA_VISIO_PRIMARY_CLASS,
   secondary: OFC_CTA_SECONDARY,
   inline: OFC_LINK,
+  header: CTA_VISIO_HEADER_CLASS,
 };
 
 export type CtaVisioProps = Omit<
@@ -25,7 +30,7 @@ export type CtaVisioProps = Omit<
 > & {
   /** Emplacement de suivi — query `?src=` + GA4 `clic_visio.src`. */
   src: string;
-  variant?: 'primary' | 'secondary' | 'inline';
+  variant?: 'primary' | 'secondary' | 'inline' | 'header';
   /** @deprecated Alias de `src` — conservé pour migration depuis {@link CtaRdv}. */
   origin?: string;
   /** Icône ou élément affiché avant le libellé (ex. calendrier maquette). */
@@ -78,7 +83,7 @@ export function CtaVisio({
         onFocus?.(event);
       }}
       prefetch
-      aria-label={CTA_RDV_LABEL}
+      aria-label={CTA_RDV_ARIA_LABEL}
       {...rest}
     >
       {leadingAdornment}

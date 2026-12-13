@@ -71,7 +71,7 @@ Légende **Statut meta :** ✅ conforme · ⚠️ longueur ou doublon · 🔧 co
 | `/formations` | *(catalogue via layout/SEO catalogue)* | Descriptions partagées `CATALOGUE_SEO` — risque de similarité inter-fiches | Recommandé : varier 1 angle métier par fiche (AO, chantier, MOE…) | Catalogue formation Qualiopi | ⚠️ |
 | `/formations/ia-conduite-travaux-suivi-chantier` | Fiche NIV — conduite de travaux | Pattern catalogue | Personnaliser CR / DOE / réserves | Formation conducteur de travaux | ⚠️ |
 | `/formations/ia-appels-offre-btp` | Fiche AO | Pattern catalogue | Insister DCE / mémoire / Go-No-Go | Formation appels d’offres | ⚠️ |
-| `/formations/ia-maitrise-oeuvre` | Fiche MOE | Pattern catalogue | Visa, OS, CR MOEX | Formation MOE / MOEX | ⚠️ |
+| `/formations/ia-maitrise-oeuvre` | Fiche MOE | Pattern catalogue | Visa, OS, CR MOE | Formation MOE | ⚠️ |
 | `/ia-devis-batiment` | Tâche devis IA | *(page tâche)* | Enrichir réponse « comment chiffrer avec ChatGPT » | How-to devis | P2 éditorial |
 | `/ia-analyse-dce-btp` | Tâche analyse DCE | *(page tâche)* | Lier tuto + formation AO | How-to DCE | P2 |
 | `/blog/ia-memoire-technique-appel-offres-guide-2026` | Guide mémoire technique | Article MDX | *(inchangé)* | Informationnel AO | ✅ |

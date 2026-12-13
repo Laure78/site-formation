@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
@@ -37,7 +36,7 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
   const maj = await getLastMajLe();
   const label = AO_FAMILLE_LABEL[famille];
   const path = aoPathFamille(famille);
-  const enBref = `${avis.length} appels d'offres ${label} en cours (CPV ${famille === 'travaux' ? '45' : '71'}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque} — OFC Création d'Entreprise.`;
+  const enBref = `${avis.length} appels d'offres ${label} en cours (CPV ${famille === 'travaux' ? '45' : '71'}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque}.`;
   const faq = faqVeilleAo({});
   const jsonLd = buildAoCollectionJsonLd({
     name: AO_FAMILLE_H1[famille],
@@ -66,7 +65,6 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
           <h1 className="mt-2 text-3xl font-bold text-slate-900 md:text-4xl">
             {AO_FAMILLE_H1[famille]}
           </h1>
-          <EnBref text={enBref} />
           <AoHeroImage variant={famille} />
           <div className="mt-8">
             <AoListe avis={avis} />

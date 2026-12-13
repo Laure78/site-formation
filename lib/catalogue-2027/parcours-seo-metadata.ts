@@ -70,11 +70,11 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
   'maitre-oeuvre': {
     titleSegment: 'Parcours IA maître d’œuvre 25 h',
     description:
-      'Parcours IA maître d’œuvre : initiation, MOE/MOEX et application métier BTP. 25 h en présentiel Île-de-France, 1 080 € HT par participant. Visio découverte gratuite.',
+      'Parcours IA maître d’œuvre : initiation, MOE et application métier BTP. 25 h en présentiel Île-de-France, 1 080 € HT par participant. Visio découverte gratuite.',
     keywords:
-      'parcours IA maître d’œuvre, formation IA MOEX, bureaux d’études, économistes construction, CCTP IA, MOE, présentiel Île-de-France',
+      'parcours IA maître d’œuvre, formation IA MOE, bureaux d’études, économistes construction, CCTP IA, MOE, présentiel Île-de-France',
     schemaDescription:
-      'Parcours MOE/MOEX : initiation IA, usages documentaires maîtrise d’œuvre et prototype d’application métier. 25 h, 3 modules, présentiel Île-de-France, 1 080 € HT / participant en inter.',
+      'Parcours MOE : initiation IA, usages documentaires maîtrise d’œuvre et prototype d’application métier. 25 h, 3 modules, présentiel Île-de-France, 1 080 € HT / participant en inter.',
   },
   'amo-btp': {
     titleSegment: 'Parcours IA AMO BTP · Île-de-France',
@@ -125,7 +125,7 @@ export function parcoursMetierPageH1(id: ParcoursId): string {
 export const PARCOURS_MOE_OPEN_GRAPH = {
   title: 'Parcours IA maître d’œuvre en 25 h',
   description:
-    'Initiation IA, usages MOE/MOEX et prototype d’application métier : trois modules, 25 h, 1 080 € HT / participant — présentiel Île-de-France.',
+    'Initiation IA, usages MOE et prototype d’application métier : trois modules, 25 h, 1 080 € HT / participant — présentiel Île-de-France.',
 } as const;
 
 export function parcoursMetierPageDescription(p: ParcoursComputed): string {

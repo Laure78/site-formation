@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
 import { AoListe } from '@/components/appels-offres/AoListe';
 import { AoSearchForm } from '@/components/appels-offres/AoSearchForm';
@@ -67,7 +66,6 @@ export default async function ArchivesPage({ searchParams }: { searchParams: Sea
           <h1 className="mt-2 text-3xl font-bold text-slate-900">
             Archives des appels d&apos;offres BTP
           </h1>
-          <EnBref text="AO clôturés et marchés attribués (CPV 45 et 71), d’après le BOAMP, TED et les DECP. Page non indexée. Informations indicatives : seul l’avis officiel fait foi." />
           <div className="mt-6">
             <AoSearchForm
               initialQ={q}

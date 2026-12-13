@@ -90,7 +90,7 @@ export const FORMATIONS_CATALOG_SCHEMA: FormationCatalogEntry[] = [
     description:
       "Formation niveau 2 — 7 h : IA pour maîtrise d'œuvre d'exécution — analyse DCE, CR chantier, OS, courriers et réserves. Qualiopi, Constructys.",
     teaches: teachesFromCatalogueDisplay('NIV-05'),
-    occupationalCategory: 'BTP, maîtrise d\'œuvre, MOEX',
+    occupationalCategory: 'BTP, maîtrise d\'œuvre, MOE',
   },
   {
     ref: 'NIV-06',

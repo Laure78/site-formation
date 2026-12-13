@@ -58,7 +58,7 @@ export function ReferentHandicapBlock({
             Référente handicap
           </h2>
           <p className="mt-1 text-slate-600">
-            Contact direct pour toute demande d&apos;adaptation avant ou pendant une formation OFC.
+            Contact direct pour toute demande d&apos;adaptation avant ou pendant une formation.
           </p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function ReferentHandicapBlock({
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
-            href={`mailto:${email}?subject=${encodeURIComponent('Demande accessibilité / handicap — formation OFC')}`}
+            href={`mailto:${email}?subject=${encodeURIComponent('Demande accessibilité / handicap — formation Laure Olivié')}`}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2d66d6]"
           >
             <Mail className="h-4 w-4" aria-hidden />

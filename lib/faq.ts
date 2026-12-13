@@ -1094,7 +1094,7 @@ export const FAQ_DIAGNOSTIC: FAQItem[] = [
   },
   {
     q: 'Quels métiers du BTP peuvent utiliser l\'IA ?',
-    a: 'Conducteurs de travaux, chargés d\'affaires, dirigeants, études de prix, assistants travaux, MOE/MOEX, fonctions administratives et commerciales — le diagnostic adapte les priorités à votre rôle.',
+    a: 'Conducteurs de travaux, chargés d\'affaires, dirigeants, études de prix, assistants travaux, MOE, fonctions administratives et commerciales — le diagnostic adapte les priorités à votre rôle.',
   },
   {
     q: 'Peut-on utiliser l\'IA pour analyser un CCTP ?',

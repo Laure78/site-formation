@@ -289,7 +289,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Construire une bibliothèque de prompts et modèles réutilisables pour le cabinet ou le service MOE',
     ],
     public:
-      'Maîtres d’œuvre de conception et d’exécution (MOE / MOEX), bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
+      'Maîtres d’œuvre de conception et d’exécution (MOE), bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
     casUsage: 'CCTP, DPGF, analyse DCE, CR chantier, planning court, OS, réserves, réception et GPA',
     pdfProgramme: '/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf',
     programmeVersion: 'Référence NIV-05 (intègre l’ancienne réf. NIV-12)',
@@ -359,7 +359,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Contrôler systématiquement les productions de l’IA (quantités, prix, références réglementaires) avant tout usage',
     ],
     public:
-      'Maîtres d’œuvre de conception et d’exécution (MOE / MOEX), architectes, économistes de la construction, BET, OPC et collaborateurs de cabinets de maîtrise d’œuvre',
+      'Maîtres d’œuvre de conception et d’exécution (MOE), architectes, économistes de la construction, BET, OPC et collaborateurs de cabinets de maîtrise d’œuvre',
     casUsage: 'CCTP, descriptif, notice sécurité incendie, métré, DPGF, comparatif des offres, base de prix, CR, planning, emails',
     pdfProgramme:
       '/formations/ia-maitrise-oeuvre-cctp-dpgf/programme_OFC_NIV-12_IA_MOE_CCTP_DPGF_20261104.pdf',

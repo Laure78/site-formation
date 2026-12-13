@@ -185,7 +185,7 @@ export function HeaderMobileDrawer({
             <HeaderPrimaryCta
               origin="header-mobile-drawer"
               onClick={onClose}
-              className="w-full text-center text-[0.9375rem]"
+              className="h-11 w-full max-w-none justify-center text-center text-sm"
             />
           </div>
         </div>

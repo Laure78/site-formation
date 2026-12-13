@@ -175,7 +175,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     keyFactsLevel: 'Niveau avancé',
     heroLead: seoSubtitle('NIV-05'),
     heroDescription:
-      'Maîtres d’œuvre, bureaux d’études, économistes de la construction, MOEX et OPC : CCTP, DPGF, DCE, comptes rendus, OS et réserves avec ChatGPT et Claude.',
+      'Maîtres d’œuvre, bureaux d’études, économistes de la construction, MOE et OPC : CCTP, DPGF, DCE, comptes rendus, OS et réserves avec ChatGPT et Claude.',
     benefitsTitle: 'De la conception à la réception — l’IA au service de la MOE',
     benefits: [
       { icon: Layers, titre: 'CCTP et DPGF', texte: 'Descriptifs, métrés et bordereaux à structurer et recouper à chaque consultation.' },

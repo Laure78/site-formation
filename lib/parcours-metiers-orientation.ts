@@ -54,14 +54,14 @@ const PROFILS: readonly ParcoursMetiersProfil[] = [
   },
   {
     id: 'maitrise-oeuvre',
-    titre: 'Maîtres d’œuvre, MOEX et OPC',
+    titre: 'Maîtres d’œuvre, MOE et OPC',
     besoins: [
       'Analyser CCAP, CCTP et pièces de consultation',
       'Rédiger CR, OS, avenants et courriers',
       'Configurer Claude et des assistants métier',
     ],
     formationCodes: ['NIV-01', 'NIV-05', 'NIV-04', 'NIV-09'],
-    parcoursLabel: 'Parcours IA maître d’œuvre · MOEX',
+    parcoursLabel: 'Parcours IA maître d’œuvre · MOE',
     parcoursHref: LINKS.parcoursMaitreOeuvre,
   },
   {

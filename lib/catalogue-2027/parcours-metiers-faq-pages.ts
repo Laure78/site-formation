@@ -86,12 +86,12 @@ const METIER_FAQ: Record<ParcoursId, readonly FaqItem[]> = {
   ],
   'maitre-oeuvre': [
     {
-      q: 'Ce parcours couvre-t-il la MOE et le MOEX ?',
-      a: 'Oui : usages documentaires MOE/MOEX, construction d’un agent IA et prototype d’application métier. Chaque acte engageant reste validé par le professionnel.',
+      q: 'Ce parcours couvre-t-il la MOE et le MOE ?',
+      a: 'Oui : usages documentaires MOE, construction d’un agent IA et prototype d’application métier. Chaque acte engageant reste validé par le professionnel.',
     },
     {
       q: 'Peut-on suivre uniquement la formation IA maîtrise d’œuvre ?',
-      a: 'Oui, à la carte sur la fiche dédiée, après positionnement sur vos pratiques IA et votre exposition aux dossiers MOE/MOEX.',
+      a: 'Oui, à la carte sur la fiche dédiée, après positionnement sur vos pratiques IA et votre exposition aux dossiers MOE.',
     },
   ],
   'amo-btp': [

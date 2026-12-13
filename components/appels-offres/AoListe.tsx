@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { AoAvisRow } from '@/lib/ao/queries';
 import { formatDateFr } from '@/lib/ao/queries';
+import { displayAvisTitre } from '@/lib/ao/localized';
 import { avisPublicId, aoPathAvis } from '@/lib/ao/routes';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
@@ -25,11 +26,17 @@ export function AoListe({
             <p className="text-xs font-medium uppercase tracking-wide text-[#377CF3]">
               {a.famille === 'travaux' ? 'Travaux' : 'Architecture / ingénierie'}
               {a.departement ? ` · ${a.departement}` : ''}
-              {a.statut === 'en_cours' ? ' · en cours' : ` · ${a.statut}`}
+              {a.statut === 'en_cours'
+                ? ' · en cours'
+                : a.statut === 'attribue'
+                  ? ' · attribution'
+                  : a.statut === 'cloture'
+                    ? ' · clôturé'
+                    : ` · ${a.statut}`}
             </p>
             <h3 className="mt-1 text-base font-semibold text-slate-900">
               <Link href={aoPathAvis(id)} className="hover:text-[#377CF3]">
-                {a.titre}
+                {displayAvisTitre(a)}
               </Link>
             </h3>
             {a.acheteur ? (

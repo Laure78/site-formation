@@ -8,7 +8,7 @@ import { CONTACT } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 
 const UTILITY_LINK_CLASS =
-  'inline-flex min-h-9 min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-white/90 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:px-2.5';
+  'inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-medium text-white/90 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:px-2';
 
 function utilityActive(pathname: string, href: string): boolean {
   const path = href.split('#')[0] || '/';
@@ -32,13 +32,13 @@ export function HeaderUtilityBar({ onBeforeOpenSearch }: HeaderUtilityBarProps) 
 
   return (
     <div
-      className="site-header__utility -mx-4 mb-1 flex min-h-9 min-w-0 items-center justify-between gap-2 bg-[#071B42] px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:mb-1.5 lg:px-8"
+      className="site-header__utility -mx-4 mb-1 flex min-h-8 min-w-0 items-center justify-between gap-2 bg-[#071B42] px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:mb-1 lg:px-8"
       aria-label="Informations et accès rapides"
     >
-      <p className="hidden min-w-0 truncate text-[0.6875rem] font-medium text-white/90 sm:block sm:text-xs">
+      <p className="hidden min-w-0 truncate text-[0.6875rem] font-medium tracking-wide text-white/85 sm:block sm:text-xs">
         Organisme de formation IA spécialisé BTP — Île-de-France
       </p>
-      <p className="min-w-0 truncate text-[0.65rem] font-medium leading-snug text-white/90 sm:hidden">
+      <p className="min-w-0 truncate text-[0.65rem] font-medium leading-snug text-white/85 sm:hidden">
         IA BTP · IDF
       </p>
 

@@ -14,7 +14,7 @@ export function buildParcoursNavChildren(): readonly HeaderNavLink[] {
     const metier = METIERS_CATALOGUE_2027.find((m) => m.parcoursId === parcours.id);
     const label =
       parcours.id === 'maitre-oeuvre'
-        ? 'Maître d’œuvre / MOEX'
+        ? 'Maître d’œuvre / MOE'
         : (metier?.label ?? parcours.titre);
     return {
       href: parcoursHref(parcours.id),

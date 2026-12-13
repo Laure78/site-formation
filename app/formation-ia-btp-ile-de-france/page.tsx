@@ -213,7 +213,7 @@ export default function FormationIaBtpIleDeFrancePage() {
               <Link href={LINKS.formationIaAssistanceMaitriseOuvrage} className={OFC_LINK}>
                 formation IA assistance à maîtrise d&apos;ouvrage
               </Link>{' '}
-              pour les équipes MOEX et AMO.
+              pour les équipes MOE et AMO.
             </p>
             <div className="mt-10">
               <FormationsCatalogueInteractive formations={catalogueFormations} catalogueCount={catalogueCount} />

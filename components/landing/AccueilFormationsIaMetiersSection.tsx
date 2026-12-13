@@ -26,8 +26,8 @@ const CLUSTER_BLOCKS = [
   },
   {
     href: LINKS.formationIaMaitriseOeuvre,
-    title: 'IA maîtrise d’œuvre — BET et MOEX',
-    desc: 'Bureaux d’études, économistes de la construction, MOEX et OPC : CCTP, DPGF et suivi de chantier.',
+    title: 'IA maîtrise d’œuvre — BET et MOE',
+    desc: 'Bureaux d’études, économistes de la construction, MOE et OPC : CCTP, DPGF et suivi de chantier.',
     Icon: PenLine,
   },
   {

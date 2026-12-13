@@ -18,7 +18,7 @@ export const FORMATION_IA_BTP_PILLAR_H1 =
 
 /** Bloc GEO « En bref » — 40–80 mots, citable sans le reste de la page. */
 export const FORMATION_IA_BTP_PILLAR_EN_BREF =
-  "Une formation IA pour le BTP (aussi dite formation IA bâtiment ou formation intelligence artificielle pour les travaux publics) apprend à utiliser Claude ou ChatGPT sur devis, DCE, chantier et courriers — avec relecture humaine. OFC Création d’Entreprise (marque Laure Olivié) propose un catalogue Qualiopi en présentiel Île-de-France : niveau débutant 4 h, puis modules métier 7 h selon votre priorité.";
+  "Une formation IA pour le BTP (aussi dite formation IA bâtiment ou formation intelligence artificielle pour les travaux publics) apprend à utiliser Claude ou ChatGPT sur devis, DCE, chantier et courriers — avec relecture humaine. Laure Olivié propose un catalogue Qualiopi en présentiel Île-de-France : niveau débutant 4 h, puis modules métier 7 h selon votre priorité.";
 
 export const FORMATION_IA_BTP_DEFINITION =
   'Une formation IA pour le BTP (aussi appelée formation IA bâtiment) est une session professionnelle en présentiel, certifiée Qualiopi, où les équipes du bâtiment et des travaux publics apprennent à utiliser Claude AI (outil principal) et ChatGPT (usages administratifs et comparaison) sur leurs documents réels : devis, DCE, CCTP, CCAP, comptes rendus de chantier et courriers. L’objectif est un gain de temps mesurable sur l’administratif, avec relecture humaine et validation terrain — jamais une promesse de financement garanti.';

@@ -76,7 +76,7 @@ export function AccueilParcoursMetiersMaquetteSection() {
               </h3>
               <p className="text-sm leading-relaxed text-ofc-ink-muted">
                 {featured.benefice ||
-                  'Parcours dédié aux maîtres d’œuvre, MOEX et OPC — usages IA sur CCTP, DCE, CR et suivi d’exécution, avec validation humaine.'}
+                  'Parcours dédié aux maîtres d’œuvre, MOE et OPC — usages IA sur CCTP, DCE, CR et suivi d’exécution, avec validation humaine.'}
               </p>
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#377CF3]">
                 Voir le parcours

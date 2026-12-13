@@ -286,7 +286,7 @@ const FORMATION_MOE_AMO_PEER: Partial<
   'NIV-11': [
     {
       href: LINKS.formationIaMaitriseOeuvre,
-      title: 'Formation IA maîtrise d’œuvre (MOE / MOEX)',
+      title: 'Formation IA maîtrise d’œuvre (MOE)',
       description: 'CR, OS, avenants et réception — complément côté exécution.',
     },
   ],
@@ -404,7 +404,7 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
     {
       href: LINKS.formationIaMaitriseOeuvre,
       title: 'Formation IA maîtrise d’œuvre (7 h)',
-      description: 'Fiche catalogue MOE/MOEX — CCTP, DCE, CR, réserves, Qualiopi.',
+      description: 'Fiche catalogue MOE — CCTP, DCE, CR, réserves, Qualiopi.',
     },
     {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
@@ -424,7 +424,7 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
     {
       href: LINKS.guideMaitriseOeuvreIa,
       title: 'Guide maîtrise d’œuvre × IA',
-      description: 'Usages MOE/MOEX — sans concurrencer la fiche formation.',
+      description: 'Usages MOE — sans concurrencer la fiche formation.',
     },
   ],
   'amo-btp': [

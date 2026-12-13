@@ -20,7 +20,7 @@ export const GUIDE_CDT_H1 =
 export const GUIDE_CDT_INTRO =
   'Des méthodes concrètes, des skills Claude et sept tutoriels pour gagner du temps sur les livrables récurrents — de l’analyse du DCE à la constitution du DOE, avec relecture humaine avant chaque envoi.';
 
-export const GUIDE_CDT_EN_BREF = `Le guide conducteur de travaux (OFC / ${SITE.raisonSociale}, organisme certifié Qualiopi) propose six skills métier Claude et sept tutoriels pas à pas pour préparer DCE, PPSPS, comptes rendus, constats, PV de réserves et DOE. PDF gratuit (${SKILL_IA_LEAD_MAGNET.pageCount} pages, ${SKILL_IA_LEAD_MAGNET.editionLabel}), téléchargement immédiat sans inscription. Laure Olivié, formatrice IA BTP en présentiel Île-de-France.`;
+export const GUIDE_CDT_EN_BREF = `Le guide conducteur de travaux (organisme de formation Laure Olivié, certifié Qualiopi) propose six skills métier Claude et sept tutoriels pas à pas pour préparer DCE, PPSPS, comptes rendus, constats, PV de réserves et DOE. PDF gratuit (${SKILL_IA_LEAD_MAGNET.pageCount} pages, ${SKILL_IA_LEAD_MAGNET.editionLabel}), téléchargement immédiat sans inscription. Laure Olivié, formatrice IA BTP en présentiel Île-de-France.`;
 
 export const GUIDE_CDT_HERO_PHASES = [
   'Préparation du chantier · analyse Go / No Go du DCE + trame PPSPS à adapter et faire valider',

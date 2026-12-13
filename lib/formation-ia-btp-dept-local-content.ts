@@ -227,7 +227,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
       },
       {
         q: 'La formation convient-elle à un maître d\'œuvre ?',
-        a: 'Oui — un parcours dédié existe pour les MOE/MOEX (DCE, CR, OS, suivi des réserves).',
+        a: 'Oui — un parcours dédié existe pour les MOE (DCE, CR, OS, suivi des réserves).',
       },
       {
         q: 'Peut-on former une équipe tertiaire support (admin, com) ?',

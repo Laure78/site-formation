@@ -10,7 +10,7 @@ Tableau à compléter **chaque mois** (export GSC → Performances → Requêtes
 | formation IA maîtrise d'œuvre | | | | | | |
 | IA maîtrise d'œuvre | | | | | | |
 | CCTP IA | | | | | | |
-| IA MOEX | | | | | | |
+| IA MOE | | | | | | |
 | compte rendu de chantier IA | | | | | | |
 
 ## Règle de priorisation

@@ -262,7 +262,7 @@ export default function IaRedactionCctpPage() {
         <FAQSection
           id="faq-redaction-cctp"
           title="FAQ"
-          subtitle="Rédiger un CCTP avec l’IA — réponses pour MOE et MOEX."
+          subtitle="Rédiger un CCTP avec l’IA — réponses pour MOE."
           items={FAQ_ITEMS}
         />
 

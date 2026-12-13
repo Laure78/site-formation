@@ -392,7 +392,7 @@ export default function FormationIaConducteurDeTravauxPage() {
             className="scroll-mt-24 mt-14 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
           >
             <h2 className="font-display text-xl font-bold text-slate-900">
-              Réserver votre visio découverte gratuite
+              Prenez RDV
             </h2>
             <p className="mt-3 leading-relaxed text-slate-600">
               Session intra ou inter, équipe travaux ou conducteurs isolés — devis écrit sur demande.

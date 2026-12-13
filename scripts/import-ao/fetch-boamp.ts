@@ -118,7 +118,13 @@ function mapBoampRow(row: BoampRecord): AoAvisNormalized | null {
 
   const titre = (row.objet || '').trim() || `Avis BOAMP ${idSource}`;
   const nature = (row.nature || '').toUpperCase();
-  const forceAttribue = nature.includes('ATTRIBUTION') || nature.includes('ATTRIBUE');
+  /** Avis d’attribution / résultat — ne pas les mélanger aux consultations en cours. */
+  const forceAttribue =
+    nature.includes('ATTRIBUTION') ||
+    nature.includes('ATTRIBUE') ||
+    nature.includes('RESULTAT') ||
+    nature.includes('RÉSULTAT') ||
+    nature.includes('AWARD');
   const datePublication = row.dateparution ? row.dateparution.slice(0, 10) : null;
   const dateLimite = row.datelimitereponse || null;
   const statut = computeStatut({

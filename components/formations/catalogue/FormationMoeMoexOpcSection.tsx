@@ -34,24 +34,24 @@ const MISSION_PHASE_ROWS = [
   },
 ] as const;
 
-/** H2 MOEX / OPC / phases mission — fiche NIV-05 (SEO exécution). */
+/** H2 MOE / OPC / phases mission — fiche NIV-05 (SEO exécution). */
 export function FormationMoeMoexOpcSection() {
   return (
     <>
       <TrainingSection
         id="ia-moex-det"
-        title="Une formation IA pensée pour la maîtrise d’œuvre d’exécution (MOEX)"
+        title="Une formation IA pensée pour la maîtrise d’œuvre d’exécution (MOE)"
         tone="muted"
       >
         <p className="text-base leading-relaxed text-slate-700">
-          En phase DET, le MOEX enchaîne réunions de chantier, visas de plans, ordres de service, situations mensuelles
+          En phase DET, le MOE enchaîne réunions de chantier, visas de plans, ordres de service, situations mensuelles
           et courriers aux entreprises — souvent sur plusieurs lots en parallèle. L’IA peut faire gagner du temps sur la
           mise en forme : transformer notes vocales ou bullet points en compte rendu structuré, préparer le tableau de
           suivi des visas en cours, détecter des écarts manifestes entre situation et avancement déclaré, ou poser un
           premier jet d’ordre de service à partir du CCAP et de l’historique des OS. Elle aide aussi à tracer les
           relances et à uniformiser les courriers récurrents (réserves, demandes de pièces, convocations). Sur les
           situations, l’IA peut aussi proposer une trame de contrôle avant reprise dans votre tableur de gestion. Chaque
-          sortie reste un brouillon : le MOEX recoupe les pièces sources, vérifie les montants et les délais, puis signe
+          sortie reste un brouillon : le MOE recoupe les pièces sources, vérifie les montants et les délais, puis signe
           et diffuse. La formation travaille ces gestes sur vos trames et dossiers anonymisés, avec ChatGPT et Claude —
           sans automatiser la décision technique ni le visa.
         </p>

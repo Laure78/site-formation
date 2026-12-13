@@ -191,7 +191,7 @@ const NAV_FOOTER_PARCOURS_ALL: readonly NavItem[] = [
   {
     href: LINKS.parcoursMaitreOeuvre,
     label: 'Maître d’œuvre',
-    title: 'Parcours maîtrise d’œuvre et MOEX',
+    title: 'Parcours maîtrise d’œuvre et MOE',
   },
   {
     href: LINKS.parcoursMetiers,

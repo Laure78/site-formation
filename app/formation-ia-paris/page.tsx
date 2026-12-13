@@ -265,7 +265,7 @@ export default function FormationIaParisPage() {
               décline ces usages en sessions intra ou inter — organisme certifié Qualiopi ({DUREE_NIV01}, NIV-01).
               Les équipes{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
-                maîtres d&apos;œuvre et MOEX
+                maîtres d&apos;œuvre et MOE
               </Link>{' '}
               et les profils{' '}
               <Link href={LINKS.formationIaAssistanceMaitriseOuvrage} className={OFC_LINK}>

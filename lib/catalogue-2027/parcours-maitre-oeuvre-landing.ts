@@ -18,7 +18,7 @@ import {
 export const PARCOURS_MOE_HERO_EYEBROW = 'Parcours métier — 3 modules · 25 h';
 
 export const PARCOURS_MOE_HERO_LEAD =
-  'Consolidez les bases IA, maîtrisez les usages documentaires MOE et MOEX, puis prototypage d’une application métier pour centraliser vos suivis — sans coder manuellement, avec validation humaine à chaque étape.';
+  'Consolidez les bases IA, maîtrisez les usages documentaires MOE, puis prototypage d’une application métier pour centraliser vos suivis — sans coder manuellement, avec validation humaine à chaque étape.';
 
 export const PARCOURS_MOE_JOURS_FORMATION = 4;
 
@@ -26,8 +26,8 @@ export function buildParcoursMoeEnBref(p: ParcoursComputed): string {
   const duree = libelleDureeParcoursHeures(p.dureeHeures);
   const prix = formatNumberFr(p.prixInterHt);
   return (
-    `Le parcours IA maître d’œuvre de Laure Olivié comprend trois modules (initiation, usages MOE/MOEX et application métier), pour une durée totale de ${duree} réparties sur ${PARCOURS_MOE_JOURS_FORMATION} jours. ` +
-    `Il s’adresse aux maîtres d’œuvre, MOEX, bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux. ` +
+    `Le parcours IA maître d’œuvre de Laure Olivié comprend trois modules (initiation, usages MOE et application métier), pour une durée totale de ${duree} réparties sur ${PARCOURS_MOE_JOURS_FORMATION} jours. ` +
+    `Il s’adresse aux maîtres d’œuvre, MOE, bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux. ` +
     `Les participants consolident les bases IA, exploitent l’IA sur leurs missions documentaires puis prototypent un outil métier — avec validation humaine à chaque étape. ` +
     `Le tarif inter-entreprises est de ${prix} € HT par participant (grille identique en intra). ` +
     `${PARCOURS_MODALITE_GEO} (${IDF_ZONE_INTERVENTION}) : inter-entreprises à Paris 12e ou intra dans vos locaux. ` +
@@ -224,11 +224,11 @@ export const PARCOURS_MOE_FAQ_EXTRA: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Peut-on ne suivre que la formation IA maîtrise d’œuvre ?',
-    a: 'Oui : le module est accessible à la carte sur la fiche dédiée, après positionnement sur vos pratiques IA et votre exposition aux dossiers MOE/MOEX.',
+    a: 'Oui : le module est accessible à la carte sur la fiche dédiée, après positionnement sur vos pratiques IA et votre exposition aux dossiers MOE.',
   },
   {
     q: 'Quelle différence entre ce parcours et la fiche IA maîtrise d’œuvre ?',
-    a: `La <a href="${LINKS.formationIaMaitriseOeuvre}">formation IA maîtrise d’œuvre</a> couvre les usages documentaires MOE/MOEX (7 h). Ce parcours ajoute une initiation IA et un module application métier pour centraliser vos suivis.`,
+    a: `La <a href="${LINKS.formationIaMaitriseOeuvre}">formation IA maîtrise d’œuvre</a> couvre les usages documentaires MOE (7 h). Ce parcours ajoute une initiation IA et un module application métier pour centraliser vos suivis.`,
   },
   {
     q: 'Le parcours est-il finançable par mon OPCO ?',

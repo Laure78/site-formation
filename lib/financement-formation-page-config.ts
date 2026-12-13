@@ -141,7 +141,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
 ];
 
-export const FINANCEMENT_FORMATION_EN_BREF = `${SITE.raisonSociale} (marque ${SITE.marque}) dispense des formations IA en présentiel en Île-de-France, certifiées Qualiopi (n° ${SITE.qualiopi.numero}), condition requise pour une demande de prise en charge OPCO selon éligibilité. Selon votre convention collective, votre financeur est en général ${btp.nom} (BTP), ${atlas.nom} (bureaux d’études, ingénierie, économistes) ou ${ep.nom} (architecture). Aucune prise en charge n’est garantie.`;
+export const FINANCEMENT_FORMATION_EN_BREF = `${SITE.marque} dispense des formations IA en présentiel en Île-de-France, certifiées Qualiopi (n° ${SITE.qualiopi.numero}), condition requise pour une demande de prise en charge OPCO selon éligibilité. Selon votre convention collective, votre financeur est en général ${btp.nom} (BTP), ${atlas.nom} (bureaux d’études, ingénierie, économistes) ou ${ep.nom} (architecture). Aucune prise en charge n’est garantie.`;
 
 export const FINANCEMENT_FORMATION_BLOG_FSE = LINKS.blogFse2027FormationIaBtp;
 

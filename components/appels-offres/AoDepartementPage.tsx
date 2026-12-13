@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
@@ -53,7 +52,7 @@ export async function AoDepartementPage({
   const maj = await getLastMajLe();
   const path = aoPathDepartement(famille, slug);
   const familleLabel = AO_FAMILLE_LABEL[famille];
-  const enBref = `Au ${formatDateFr(maj)}, ${stats.enCours} appels d'offres en cours et ${stats.attribues12m} marchés attribués sur 12 mois dans le ${label} (toutes familles CPV 45/71). Cette page filtre les ${familleLabel}. Sources : BOAMP, TED, DECP. ${SITE.marque} — OFC Création d'Entreprise.`;
+  const enBref = `Au ${formatDateFr(maj)}, ${stats.enCours} appels d'offres en cours et ${stats.attribues12m} marchés attribués sur 12 mois dans le ${label} (toutes familles CPV 45/71). Cette page filtre les ${familleLabel}. Sources : BOAMP, TED, DECP. ${SITE.marque}.`;
   const faq = faqVeilleAo({ departementLabel: label });
   const jsonLd = buildAoCollectionJsonLd({
     name: `AO ${familleLabel} ${label}`,
@@ -89,7 +88,6 @@ export async function AoDepartementPage({
               ? `Appels d'offres travaux BTP en ${label}`
               : `Appels d'offres maîtrise d'œuvre en ${label}`}
           </h1>
-          <EnBref text={enBref} />
           <AoHeroImage variant={famille} />
 
           <p className="mt-6 text-sm leading-relaxed text-slate-700">
@@ -133,8 +131,7 @@ export async function AoDepartementPage({
           </div>
           <FAQSection items={faq} title="Questions fréquentes" />
           <p className="mt-8 text-sm text-slate-600">
-            {SITE.marque} — OFC Création d&apos;Entreprise, organisme de formation IA pour le
-            BTP.
+            {SITE.marque}, organisme de formation IA pour le BTP.
           </p>
           <div className="mt-8">
             <CtaVisio src={AO_CTA_SRC} />

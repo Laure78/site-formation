@@ -296,7 +296,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
             Le pas-à-pas en vraies captures d&apos;écran
           </h2>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate-600 md:text-xl">
-            Laure Olivié, formatrice IA BTP chez OFC Création d&apos;Entreprise, montre comment créer un projet
+            Laure Olivié, formatrice IA BTP, montre comment créer un projet
             par consultation dans Claude et ChatGPT, déposer les pièces et lancer les prompts. Les réponses
             ci-dessous sont réelles (6 décembre 2026, DCE fictif) — chaque source est à vérifier dans la pièce.
           </p>

@@ -291,15 +291,15 @@ export const PARCOURS_CATALOGUE_2027: readonly CatalogueParcours[] = [
     id: 'maitre-oeuvre',
     slug: 'maitre-oeuvre',
     metierId: 'maitre-oeuvre',
-    titre: 'Maître d’œuvre · MOEX',
+    titre: 'Maître d’œuvre · MOE',
     benefice:
-      'Consolidez les bases IA, maîtrisez les usages documentaires MOE et MOEX, puis prototype d’application métier pour centraliser vos suivis — en présentiel Île-de-France.',
+      'Consolidez les bases IA, maîtrisez les usages documentaires MOE, puis prototype d’application métier pour centraliser vos suivis — en présentiel Île-de-France.',
     objectif:
-      'Progresser sur trois modules complémentaires : initiation IA, usages documentaires MOE/MOEX (fiche maîtrise d’œuvre) et prototype d’application métier — toujours avec validation humaine.',
+      'Progresser sur trois modules complémentaires : initiation IA, usages documentaires MOE (fiche maîtrise d’œuvre) et prototype d’application métier — toujours avec validation humaine.',
     publicCible:
-      'Maîtres d’œuvre de conception et d’exécution, MOEX, bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux.',
+      'Maîtres d’œuvre de conception et d’exécution, MOE, bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux.',
     prerequis:
-      'Utilisation courante des outils numériques ; exposition aux dossiers et processus MOE/MOEX. Le module d’initiation IA (NUM-01) ou un positionnement équivalent précède les usages documentaires.',
+      'Utilisation courante des outils numériques ; exposition aux dossiers et processus MOE. Le module d’initiation IA (NUM-01) ou un positionnement équivalent précède les usages documentaires.',
     competencesVisees: [
       'Formuler des prompts et une charte d’usage IA adaptés au cabinet MOE',
       'Analyser dossiers de consultation, structurer CCTP et DPGF, comparer les offres',

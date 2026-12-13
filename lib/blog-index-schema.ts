@@ -84,7 +84,7 @@ export function buildBlogListingJsonLd(
       ? `Articles IA BTP — ${categoryLabel}`
       : 'Blog Formation IA pour le BTP — guides, prompts & cas d’usage',
     description: categoryLabel
-      ? `${articles.length} articles « ${categoryLabel} » sur l’IA pour le BTP — Laure Olivié, OFC Création d'Entreprise, Qualiopi, présentiel Île-de-France.`
+      ? `${articles.length} articles « ${categoryLabel} » sur l’IA pour le BTP — Laure Olivié, Qualiopi, présentiel Île-de-France.`
       : `${allArticles.length} articles et guides sur l’IA dans le BTP (devis, appels d’offres, ChatGPT, Constructys).`,
     isPartOf: { '@id': `${BASE}/#website` },
     inLanguage: 'fr-FR',

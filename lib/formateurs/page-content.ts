@@ -9,7 +9,7 @@ export const FORMATEURS_PAGE_HERO = {
   titleAfter: '',
   intro: FORMATEURS_POSITIONNEMENT_INTRO,
   enBref:
-    'Laure Olivié, marque commerciale d’OFC Création d’Entreprise, réunit une équipe de formateurs certifiés Qualiopi : intelligence artificielle appliquée au BTP et experts métiers terrain. Interventions en présentiel en Île-de-France et, selon les programmes, à Lyon, Nantes, Rennes ou Bordeaux.',
+    'Laure Olivié réunit une équipe de formateurs certifiés Qualiopi : intelligence artificielle appliquée au BTP et experts métiers terrain. Interventions en présentiel en Île-de-France et, selon les programmes, à Lyon, Nantes, Rennes ou Bordeaux.',
   catalogueLinkLabel: 'Voir le catalogue de formations',
 } as const;
 

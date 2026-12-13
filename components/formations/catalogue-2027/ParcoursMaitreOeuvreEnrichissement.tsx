@@ -84,7 +84,7 @@ export function ParcoursMaitreOeuvreIntroSections() {
         </h2>
         <p className="mt-4 max-w-3xl text-slate-600">
           Ce parcours relie trois intentions complémentaires : consolider les bases IA, maîtriser les usages sur les
-          livrables MOE et MOEX via la{' '}
+          livrables MOE via la{' '}
           <Link href={LINKS.formationIaMaitriseOeuvre} className="font-semibold text-[#377CF3] underline underline-offset-2">
             formation IA maîtrise d’œuvre
           </Link>
@@ -101,7 +101,7 @@ export function ParcoursMaitreOeuvreIntroSections() {
         <p className="mt-4 max-w-3xl text-slate-600">
           Sur un DCE, un CCTP ou un compte rendu, l’IA peut structurer une première version, proposer des tableaux ou
           repérer des incohérences — à condition de formuler une demande précise et de limiter les sources aux documents
-          autorisés. Le maître d’œuvre, le MOEX ou l’OPC valide chaque livrable contractuel : l’IA ne signe pas les
+          autorisés. Le maître d’œuvre, le MOE ou l’OPC valide chaque livrable contractuel : l’IA ne signe pas les
           visas, n’engage pas la MOA et ne se substitue pas aux contrôles réglementaires.
         </p>
         <p className="mt-3 max-w-3xl text-sm text-slate-600">
@@ -286,7 +286,7 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
           <li>organisme de formation Laure Olivié, organisme certifié Qualiopi n° 520911-2 (actions de formation).</li>
           <li>Instructrice LinkedIn Learning (cours dédiés à l’IA) et Activateur France Num.</li>
           <li>Références : FFB Grand Paris, FFB Île-de-France, FFB Artisans, CSFE, CPB, Le Moniteur Formations.</li>
-          <li>Exercices sur dossiers anonymisés inspirés de missions MOE/MOEX — validation humaine systématique.</li>
+          <li>Exercices sur dossiers anonymisés inspirés de missions MOE — validation humaine systématique.</li>
         </ul>
         <p className="mt-4 text-sm">
           <Link href={LINKS.aPropos} className="font-semibold text-[#377CF3] underline">

@@ -8,6 +8,9 @@ import { sendGa4Event, getPagePath } from '@/lib/ga4-analytics';
 import { aoPathFamille, aoPathHub } from '@/lib/ao/routes';
 import { AO_IDF_DEPARTEMENTS, AO_IDF_LABELS } from '@/lib/ao/constants';
 
+const fieldClass =
+  'w-full rounded-ofc-sm border border-ofc-border-strong bg-white px-3 py-2.5 text-sm text-ofc-ink shadow-sm transition-[border-color,box-shadow] placeholder:text-ofc-ink-subtle focus:border-ofc-accent focus:outline-none focus:ring-2 focus:ring-ofc-accent/20';
+
 export function AoSearchPanel({
   initialQ = '',
   initialFamille = 'travaux',
@@ -45,86 +48,82 @@ export function AoSearchPanel({
 
   const tabClass = (active: boolean) =>
     [
-      'inline-flex items-center gap-2 rounded-t-[8px] px-4 py-2.5 text-sm font-semibold transition-colors',
+      'inline-flex flex-1 items-center justify-center gap-2 rounded-ofc-sm px-3 py-2.5 text-sm font-semibold transition-colors sm:flex-none sm:px-4',
       active
-        ? 'bg-[#377CF3] text-white'
-        : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+        ? 'bg-ofc-accent text-white shadow-ofc-accent'
+        : 'bg-white text-ofc-ink-muted ring-1 ring-inset ring-ofc-border hover:bg-ofc-accent-soft hover:text-ofc-ink',
     ].join(' ');
 
   return (
-    <div className="overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-sm">
-      <div
-        className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 px-2 pt-2"
-        role="tablist"
-        aria-label="Famille d'appels d'offres"
-      >
-        <Link
-          href={`${aoPathHub()}?famille=travaux`}
-          className={tabClass(famille === 'travaux')}
-          role="tab"
-          aria-selected={famille === 'travaux'}
+    <div className="overflow-hidden rounded-ofc-lg border border-ofc-border bg-white shadow-ofc-sm">
+      <div className="border-b border-ofc-border bg-ofc-canvas/80 px-3 py-3 sm:px-4">
+        <div
+          className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center"
+          role="tablist"
+          aria-label="Famille d'appels d'offres"
         >
-          <HardHat className="h-4 w-4" aria-hidden />
-          Travaux BTP (CPV 45)
-        </Link>
-        <Link
-          href={`${aoPathHub()}?famille=archi_inge`}
-          className={tabClass(famille === 'archi_inge')}
-          role="tab"
-          aria-selected={famille === 'archi_inge'}
-        >
-          <Ruler className="h-4 w-4" aria-hidden />
-          Architecture &amp; ingénierie (CPV 71)
-        </Link>
-        <span className="ml-auto hidden items-center gap-2 px-2 pb-2 text-xs text-slate-500 sm:flex">
-          <Link href={aoPathFamille('travaux')} className="hover:text-[#377CF3]">
-            Page travaux
+          <Link
+            href={`${aoPathHub()}?famille=travaux`}
+            className={tabClass(famille === 'travaux')}
+            role="tab"
+            aria-selected={famille === 'travaux'}
+          >
+            <HardHat className="h-4 w-4 shrink-0" aria-hidden />
+            Travaux BTP
+            <span className="hidden font-normal opacity-80 sm:inline">(CPV 45)</span>
           </Link>
-          ·
-          <Link href={aoPathFamille('archi_inge')} className="hover:text-[#377CF3]">
-            Page archi/ingé
+          <Link
+            href={`${aoPathHub()}?famille=archi_inge`}
+            className={tabClass(famille === 'archi_inge')}
+            role="tab"
+            aria-selected={famille === 'archi_inge'}
+          >
+            <Ruler className="h-4 w-4 shrink-0" aria-hidden />
+            Architecture &amp; ingénierie
+            <span className="hidden font-normal opacity-80 sm:inline">(CPV 71)</span>
           </Link>
-        </span>
+          <span className="ml-auto hidden items-center gap-2 px-1 text-xs text-ofc-ink-subtle lg:flex">
+            <Link href={aoPathFamille('travaux')} className="hover:text-ofc-accent">
+              Page travaux
+            </Link>
+            <span aria-hidden>·</span>
+            <Link href={aoPathFamille('archi_inge')} className="hover:text-ofc-accent">
+              Page archi / ingé
+            </Link>
+          </span>
+        </div>
       </div>
 
-      <form onSubmit={onSubmit} className="grid gap-3 p-4 md:grid-cols-12" role="search">
+      <form onSubmit={onSubmit} className="grid gap-3 p-4 md:grid-cols-12 md:gap-3" role="search">
         <input type="hidden" name="famille" value={famille} />
-        <label className="md:col-span-5">
-          <span className="sr-only">Mot-clé</span>
+        <label className="block md:col-span-5">
+          <span className="mb-1.5 block text-xs font-semibold text-ofc-ink-muted">Mot-clé</span>
           <span className="relative block">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ofc-ink-subtle"
               aria-hidden
             />
             <input
               name="q"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Mot-clé…"
-              className="w-full rounded-[8px] border border-slate-300 py-2.5 pl-9 pr-3 text-sm"
+              placeholder="Ex. VRD, réhabilitation, maître d'œuvre…"
+              className={`${fieldClass} pl-9`}
             />
           </span>
         </label>
-        <label className="md:col-span-2">
-          <span className="sr-only">Statut</span>
-          <select
-            name="statut"
-            defaultValue={initialStatut}
-            className="w-full rounded-[8px] border border-slate-300 px-3 py-2.5 text-sm"
-          >
-            <option value="en_cours">En cours</option>
-            <option value="cloture">Clôturés</option>
-            <option value="attribue">Attribués</option>
+        <label className="block md:col-span-2">
+          <span className="mb-1.5 block text-xs font-semibold text-ofc-ink-muted">Statut</span>
+          <select name="statut" defaultValue={initialStatut} className={fieldClass}>
+            <option value="en_cours">Avis en cours</option>
+            <option value="cloture">Avis clôturés</option>
+            <option value="attribue">Avis d&apos;attribution</option>
           </select>
         </label>
-        <label className="md:col-span-3">
-          <span className="sr-only">Département</span>
-          <select
-            name="departement"
-            defaultValue={initialDepartement}
-            className="w-full rounded-[8px] border border-slate-300 px-3 py-2.5 text-sm"
-          >
-            <option value="">Département</option>
+        <label className="block md:col-span-3">
+          <span className="mb-1.5 block text-xs font-semibold text-ofc-ink-muted">Département</span>
+          <select name="departement" defaultValue={initialDepartement} className={fieldClass}>
+            <option value="">Toute la France</option>
             {AO_IDF_DEPARTEMENTS.map((code) => (
               <option key={code} value={code}>
                 {code} — {AO_IDF_LABELS[code]}
@@ -132,10 +131,10 @@ export function AoSearchPanel({
             ))}
           </select>
         </label>
-        <div className="md:col-span-2">
+        <div className="flex items-end md:col-span-2">
           <button
             type="submit"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-[8px] bg-[#377CF3] px-4 text-sm font-semibold text-white hover:bg-[#2f6bd4]"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-ofc-sm bg-ofc-accent px-4 text-sm font-semibold text-white shadow-ofc-accent transition-colors hover:bg-ofc-accent-hover"
           >
             Rechercher
           </button>

@@ -539,7 +539,7 @@ export const FORMATION_IA_METIER_MENUISIER: FormationIaMetierBtpConfig = {
   metaTitle: 'Formation IA menuiserie ext. et agencement',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA menuiserie extérieure : devis, CCTP, offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Réservez votre visio découverte gratuite.',
+    'Formation IA menuiserie extérieure : devis, CCTP, offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Prenez RDV.',
   keywords: [
     'formation IA entreprise de menuiserie',
     'formation IA menuiserie intérieure',

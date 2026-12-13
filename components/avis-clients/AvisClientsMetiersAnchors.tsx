@@ -21,7 +21,7 @@ const METIER_ANCHORS = [
     icon: PenTool,
     title: 'Maîtrise d’œuvre',
     href: LINKS.formationIaMaitriseOeuvre,
-    description: 'CCTP, visas, situations et coordination MOEX / OPC.',
+    description: 'CCTP, visas, situations et coordination MOE / OPC.',
   },
 ] as const;
 

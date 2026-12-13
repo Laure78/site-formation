@@ -164,5 +164,5 @@ export function siteGuideShareOgAlt(guide: SiteGuideEntry): string {
 
 /** @deprecated Préférer la ligne auteur dans GuidePage. */
 export function siteGuideAuthorLine(guide: SiteGuideEntry): string {
-  return `Par ${SITE.marque} et l’équipe ${SITE.raisonSociale} · Mis à jour le ${formatSiteGuideDateFr(guide.dateModified)} · ${guide.pages} pages · ${guide.version}`;
+  return `Par ${SITE.marque} · Mis à jour le ${formatSiteGuideDateFr(guide.dateModified)} · ${guide.pages} pages · ${guide.version}`;
 }

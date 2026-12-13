@@ -178,7 +178,7 @@ const DEFAULT_FINAL_CTA = {
   title: 'Vous souhaitez former votre équipe à l’IA ?',
   description:
     'Cadrage métier, niveau et cas pratiques avant la session pour adapter le programme.',
-  primaryLabel: 'Réservez votre visio découverte gratuite',
+  primaryLabel: 'Prenez RDV',
   primaryHref: LINKS.prendreRdv,
   secondaryLabel: 'Demander un devis',
   secondaryHref: LINKS.contact,
@@ -336,7 +336,7 @@ const NIV_01: CatalogueFormationPageContent = {
     title: 'Vous souhaitez former votre équipe à l’IA ?',
     description:
       'Les besoins et cas d’usage de votre entreprise sont étudiés avant la session, pour adapter le programme à votre équipe.',
-    primaryLabel: 'Réservez votre visio découverte gratuite',
+    primaryLabel: 'Prenez RDV',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,
@@ -786,7 +786,7 @@ const NIV_05: CatalogueFormationPageContent = {
   parcoursKind: 'usages-ia-btp',
   levelBadgeLabel: 'Niveau 2 — Avancé',
   heroPublicLine:
-    'Maîtres d’œuvre de conception et d’exécution, bureaux d’études, économistes de la construction, MOEX, pilotes OPC, conducteurs de travaux MOE et assistants travaux.',
+    'Maîtres d’œuvre de conception et d’exécution, bureaux d’études, économistes de la construction, MOE, pilotes OPC, conducteurs de travaux MOE et assistants travaux.',
   programmeHeading: 'Programme — 6 modules (7 h · 420 min)',
   heroFacts: [
     `${formationDureeAfficheeParNiveau(2)} (1 journée)`,
@@ -1043,7 +1043,7 @@ const NIV_13: CatalogueFormationPageContent = {
     title: 'Prêt à automatiser une première tâche métier ?',
     description:
       'Demandez le programme ou un devis pour une session intra — Île-de-France ou métropoles sur demande (Bordeaux, Lyon, Nantes, Rennes).',
-    primaryLabel: 'Réservez votre visio découverte gratuite',
+    primaryLabel: 'Prenez RDV',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,
@@ -1121,7 +1121,7 @@ const NIV_14: CatalogueFormationPageContent = {
     title: 'Quel processus voulez-vous automatiser ?',
     description:
       'Indiquez le cas d’usage, les outils de votre équipe et le nombre de participants — réponse sous 48 h ouvrées.',
-    primaryLabel: 'Réservez votre visio découverte gratuite',
+    primaryLabel: 'Prenez RDV',
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,

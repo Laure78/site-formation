@@ -31,7 +31,7 @@ export const DOE_HERO_LABEL = 'Ressource gratuite · Tutoriel IA BTP';
 export const DOE_INTRO =
   'Téléchargez un modèle Word, un exemple par lot, une checklist Excel et un prompt ChatGPT/Claude pour structurer votre dossier des ouvrages exécutés — puis conservez le tutoriel Skill Claude pas à pas.';
 
-export const DOE_EN_BREF = `Ressource gratuite ${SITE.marque} (${SITE.raisonSociale}, Qualiopi) : modèle DOE bâtiment, checklist des pièces, exemple lot étanchéité et bardage, prompt IA et méthode skill Claude pour classer et contrôler les documents avant remise au maître d'œuvre — présentiel formation IA BTP en Île-de-France.`;
+export const DOE_EN_BREF = `Ressource gratuite ${SITE.marque} (organisme certifié Qualiopi) : modèle DOE bâtiment, checklist des pièces, exemple lot étanchéité et bardage, prompt IA et méthode skill Claude pour classer et contrôler les documents avant remise au maître d'œuvre — présentiel formation IA BTP en Île-de-France.`;
 
 /** Bandeau chiffres clés — ordre et libellés alignés sur la maquette. */
 export const DOE_KEY_STATS = [
