@@ -17,11 +17,16 @@ const CTA_VISIO_PRIMARY_CLASS =
 const CTA_VISIO_HEADER_CLASS =
   'inline-flex h-9 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#377CF3] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-[background-color] duration-200 hover:bg-[#2f6bd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] xl:h-10 xl:px-4 xl:text-sm';
 
-const VARIANT_CLASS: Record<'primary' | 'secondary' | 'inline' | 'header', string> = {
+/** Encadrés / fiches — bouton moyen, pas le primary page. */
+const CTA_VISIO_COMPACT_CLASS =
+  'inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#377CF3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color] duration-200 hover:bg-[#2f6bd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+
+const VARIANT_CLASS: Record<'primary' | 'secondary' | 'inline' | 'header' | 'compact', string> = {
   primary: CTA_VISIO_PRIMARY_CLASS,
   secondary: OFC_CTA_SECONDARY,
   inline: OFC_LINK,
   header: CTA_VISIO_HEADER_CLASS,
+  compact: CTA_VISIO_COMPACT_CLASS,
 };
 
 export type CtaVisioProps = Omit<
@@ -30,7 +35,7 @@ export type CtaVisioProps = Omit<
 > & {
   /** Emplacement de suivi — query `?src=` + GA4 `clic_visio.src`. */
   src: string;
-  variant?: 'primary' | 'secondary' | 'inline' | 'header';
+  variant?: 'primary' | 'secondary' | 'inline' | 'header' | 'compact';
   /** @deprecated Alias de `src` — conservé pour migration depuis {@link CtaRdv}. */
   origin?: string;
   /** Icône ou élément affiché avant le libellé (ex. calendrier maquette). */

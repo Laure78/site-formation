@@ -4,6 +4,7 @@ import type { AoAvisRow } from '@/lib/ao/queries';
 import { formatDateFr } from '@/lib/ao/queries';
 import { displayAvisTitre } from '@/lib/ao/localized';
 import { avisPublicId, aoPathAvis, aoPathHub } from '@/lib/ao/routes';
+import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
 
 function sourceLabel(source: string): string {
@@ -80,6 +81,7 @@ export function AoResultsTable({
         {avis.map((a) => {
           const id = avisPublicId(a);
           const titre = displayAvisTitre(a);
+          const lienOfficiel = resolveLienOfficiel(a);
           return (
             <li key={`${a.source}-${a.id_source}`} className="px-4 py-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -107,16 +109,20 @@ export function AoResultsTable({
                     {a.date_limite ? formatDateFr(a.date_limite) : '—'}
                   </span>
                 </p>
-                <div className="flex items-center gap-3 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={aoPathAvis(id)}
-                    className="inline-flex items-center gap-1 font-semibold text-ofc-accent"
+                    className="inline-flex min-h-8 items-center gap-1 rounded-[8px] bg-[#377CF3] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#2f6bd4]"
                   >
-                    Fiche
+                    Voir la fiche
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                   </Link>
-                  {a.lien_officiel ? (
-                    <AoAvisOfficielLink href={a.lien_officiel} idSource={a.id_source} />
+                  {lienOfficiel ? (
+                    <AoAvisOfficielLink
+                      href={lienOfficiel}
+                      idSource={a.id_source}
+                      variant="compact"
+                    />
                   ) : null}
                 </div>
               </div>
@@ -142,6 +148,7 @@ export function AoResultsTable({
             {avis.map((a) => {
               const id = avisPublicId(a);
               const titre = displayAvisTitre(a);
+              const lienOfficiel = resolveLienOfficiel(a);
               return (
                 <tr
                   key={`${a.source}-${a.id_source}`}
@@ -171,16 +178,20 @@ export function AoResultsTable({
                     <SourceBadge source={a.source} />
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5">
-                    <div className="flex flex-col gap-1 text-xs">
+                    <div className="flex flex-col items-start gap-1.5">
                       <Link
                         href={aoPathAvis(id)}
-                        className="inline-flex items-center gap-1 font-semibold text-ofc-accent hover:underline"
+                        className="inline-flex min-h-8 items-center gap-1 rounded-[8px] bg-[#377CF3] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#2f6bd4]"
                       >
-                        Fiche
+                        Voir la fiche
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                       </Link>
-                      {a.lien_officiel ? (
-                        <AoAvisOfficielLink href={a.lien_officiel} idSource={a.id_source} />
+                      {lienOfficiel ? (
+                        <AoAvisOfficielLink
+                          href={lienOfficiel}
+                          idSource={a.id_source}
+                          variant="compact"
+                        />
                       ) : null}
                     </div>
                   </td>

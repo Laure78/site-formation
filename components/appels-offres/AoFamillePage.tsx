@@ -1,21 +1,15 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
-import { FAQSection } from '@/components/landing/FAQSection';
-import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
-import { AoHeroImage } from '@/components/appels-offres/AoHeroImage';
-import { AoListe } from '@/components/appels-offres/AoListe';
-import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
-import { CtaVisio } from '@/components/CtaVisio';
+import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
+import { AoDepartementsGrid } from '@/components/appels-offres/AoDepartementsGrid';
+import { AoResultsTable } from '@/components/appels-offres/AoResultsTable';
+import { AoSourceBadges } from '@/components/appels-offres/AoSourceBadges';
 import { faqVeilleAo } from '@/lib/ao/faq';
 import { formatDateFr, getLastMajLe, listAvis } from '@/lib/ao/queries';
 import {
   AO_CTA_SRC,
   AO_FAMILLE_H1,
   AO_FAMILLE_LABEL,
-  AO_IDF_DEPARTEMENTS,
-  AO_IDF_LABELS,
-  AO_IDF_SLUGS,
-  aoPathDepartement,
   aoPathFamille,
   aoPathHub,
   type AoFamille,
@@ -23,7 +17,6 @@ import {
 import { buildAoCollectionJsonLd } from '@/lib/ao/schema';
 import { getFAQSchema } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
 import { SITE } from '@/lib/site-config';
 
 export async function AoFamillePage({ famille }: { famille: AoFamille }) {
@@ -36,11 +29,12 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
   const maj = await getLastMajLe();
   const label = AO_FAMILLE_LABEL[famille];
   const path = aoPathFamille(famille);
-  const enBref = `${avis.length} appels d'offres ${label} en cours (CPV ${famille === 'travaux' ? '45' : '71'}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque}.`;
+  const cpv = famille === 'travaux' ? '45' : '71';
+  const description = `${avis.length} appels d'offres ${label} en cours (CPV ${cpv}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque}.`;
   const faq = faqVeilleAo({});
   const jsonLd = buildAoCollectionJsonLd({
     name: AO_FAMILLE_H1[famille],
-    description: enBref,
+    description,
     path,
     items: avis,
     breadcrumbs: [
@@ -52,44 +46,42 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
   });
 
   return (
-    <main>
+    <main className="bg-ofc-canvas">
       <JsonLd data={jsonLd} />
       <JsonLd data={getFAQSchema(faq)} />
-      <section className={OFC_SEC.white}>
-        <div className="mx-auto max-w-3xl px-4 py-10 md:py-14">
-          <p className="text-sm text-slate-500">
+
+      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-12">
+          <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
             </Link>
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-slate-900 md:text-4xl">
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
+            CPV {cpv} · avis en cours
+          </p>
+          <h1 className="font-display mt-3 max-w-3xl text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.25rem] md:leading-tight">
             {AO_FAMILLE_H1[famille]}
           </h1>
-          <AoHeroImage variant={famille} />
-          <div className="mt-8">
-            <AoListe avis={avis} />
-          </div>
-          <h2 className="mt-10 text-xl font-semibold">Par département IDF</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {AO_IDF_DEPARTEMENTS.map((code) => (
-              <li key={code}>
-                <Link href={aoPathDepartement(famille, AO_IDF_SLUGS[code])} className={OFC_LINK}>
-                  {AO_IDF_LABELS[code]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10">
-            <AoEncartIa />
-          </div>
-          <FAQSection items={faq} title="Questions fréquentes" />
-          <div className="mt-8">
-            <CtaVisio src={AO_CTA_SRC} />
-          </div>
-          <div className="mt-8">
-            <AoSourcesMention />
-          </div>
+          <p className="mt-3 max-w-2xl text-base text-ofc-ink-muted">
+            {avis.length} avis en cours · mise à jour {formatDateFr(maj)}.
+          </p>
+          <AoSourceBadges />
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+        <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
+          <AoResultsTable avis={avis} resetHref={aoPathHub()} />
+        </div>
+
+        <AoDepartementsGrid famille={famille} />
+
+        <AoClosingSection src={AO_CTA_SRC} faq={faq} />
       </section>
     </main>
   );

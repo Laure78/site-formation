@@ -1,13 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
-import { FAQSection } from '@/components/landing/FAQSection';
 import { AoDepartementsGrid } from '@/components/appels-offres/AoDepartementsGrid';
 import { AoResultsTable } from '@/components/appels-offres/AoResultsTable';
 import { AoSearchPanel } from '@/components/appels-offres/AoSearchPanel';
 import { AoSourceBadges } from '@/components/appels-offres/AoSourceBadges';
-import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
-import { CtaVisio } from '@/components/CtaVisio';
+import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { PHOTOS } from '@/lib/photos';
 import { faqVeilleAo } from '@/lib/ao/faq';
 import {
@@ -229,32 +227,14 @@ export default async function AppelsOffresHubPage({
             initialDepartement={departement || ''}
             initialStatut={statut}
           />
-          <div className="overflow-hidden rounded-ofc-lg border border-ofc-border bg-white shadow-ofc-sm">
+          <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
             <AoResultsTable avis={proches} />
           </div>
         </div>
 
         <AoDepartementsGrid famille={famille} />
 
-        <div className="mt-12 overflow-hidden rounded-ofc-lg border border-ofc-border bg-white shadow-ofc-sm">
-          <div className="border-b border-ofc-border bg-gradient-to-br from-ofc-accent-soft to-white px-5 py-6 md:px-8 md:py-8">
-            <h2 className="font-display text-xl font-bold text-ofc-ink md:text-2xl">
-              Une question sur cette veille ?
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-ofc-ink-muted md:text-base">
-              {SITE.marque}, organisme de formation IA pour le BTP — présentiel en Île-de-France.
-            </p>
-            <div className="mt-5">
-              <CtaVisio src={AO_CTA_SRC} />
-            </div>
-          </div>
-          <div className="px-5 py-6 md:px-8 md:py-8">
-            <FAQSection items={faq} title="Questions fréquentes" className="!bg-transparent !py-0" />
-            <div className="mt-8 border-t border-ofc-border pt-5">
-              <AoSourcesMention />
-            </div>
-          </div>
-        </div>
+        <AoClosingSection src={AO_CTA_SRC} faq={faq} />
       </section>
     </main>
   );

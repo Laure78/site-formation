@@ -1,11 +1,8 @@
 import Link from 'next/link';
-import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
-import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
-import { CtaVisio } from '@/components/CtaVisio';
+import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { aoPathBarometre, aoPathHub } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
 
 export const revalidate = 43200; // 12 h ISR
 
@@ -25,33 +22,34 @@ export const metadata = buildMetadata({
  */
 export default function BarometrePage() {
   return (
-    <main>
-      <section className={OFC_SEC.white}>
-        <div className="mx-auto max-w-3xl px-4 py-10 md:py-14">
-          <p className="text-sm text-slate-500">
+    <main className="bg-ofc-canvas">
+      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-3xl px-4 py-10 md:py-12">
+          <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
             </Link>
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-slate-900">
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
+            DECP · Île-de-France
+          </p>
+          <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.25rem] md:leading-tight">
             Baromètre 2026 des marchés publics BTP en Île-de-France
           </h1>
-          <p className="mt-6 text-sm leading-relaxed text-slate-700">
-            Cette page est volontairement en attente : aucun chiffre n’est écrit en dur. Dès que
-            l’import DECP et le calcul (`lib/ao/stats.ts`) seront validés, les indicateurs
-            (médiane, quartiles, offres uniques, acheteurs) seront affichés ici avec méthode et
-            taux de couverture.
-          </p>
-          <div className="mt-10">
-            <AoEncartIa src="barometre-ao" />
-          </div>
-          <div className="mt-8">
-            <CtaVisio src="barometre-ao" />
-          </div>
-          <div className="mt-8">
-            <AoSourcesMention />
-          </div>
         </div>
+      </section>
+      <section className="mx-auto max-w-3xl px-4 py-8 md:py-10">
+        <p className="text-sm leading-relaxed text-ofc-ink-muted">
+          Cette page est volontairement en attente : aucun chiffre n’est écrit en dur. Dès que
+          l’import DECP et le calcul (`lib/ao/stats.ts`) seront validés, les indicateurs (médiane,
+          quartiles, offres uniques, acheteurs) seront affichés ici avec méthode et taux de
+          couverture.
+        </p>
+        <AoClosingSection src="barometre-ao" />
       </section>
     </main>
   );

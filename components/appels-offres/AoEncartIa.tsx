@@ -10,8 +10,8 @@ import { PHOTOS } from '@/lib/photos';
 export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
   const photo = PHOTOS.formationIaAppelsOffresBtpHero2026;
   return (
-    <aside className="overflow-hidden rounded-[8px] border border-[#377CF3]/25 bg-[#F2F2F2]">
-      <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <aside className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
+      <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
         <div className="relative min-h-[160px] md:min-h-full">
           <Image
             src={photo.src}
@@ -23,11 +23,14 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
             quality={70}
           />
         </div>
-        <div className="px-5 py-5 md:px-6">
-          <h2 className="text-lg font-semibold text-slate-900">
+        <div className="px-5 py-5 md:px-6 md:py-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ofc-accent">
+            Formation
+          </p>
+          <h2 className="font-display mt-2 text-lg font-bold text-ofc-ink md:text-xl">
             Préparer votre réponse avec l’IA
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">
+          <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted">
             Analysez un DCE et structurez un mémoire technique avec ChatGPT ou Claude — toujours avec
             validation humaine. Présentiel en Île-de-France.
           </p>
@@ -43,8 +46,8 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
               </Link>
             </li>
           </ul>
-          <div className="mt-4">
-            <CtaVisio src={src} />
+          <div className="mt-5">
+            <CtaVisio src={src} variant="compact" />
           </div>
         </div>
       </div>

@@ -2,11 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
-import { AoEncartIa } from '@/components/appels-offres/AoEncartIa';
-import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
-import { CtaVisio } from '@/components/CtaVisio';
+import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { formatDateFr, getAvisByPublicId } from '@/lib/ao/queries';
 import { displayAvisTitre } from '@/lib/ao/localized';
+import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import {
   AO_CTA_SRC,
   avisPublicId,
@@ -17,7 +16,6 @@ import {
 import { buildAoAvisWebPageJsonLd } from '@/lib/ao/schema';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
 
 export const revalidate = 43200; // 12 h ISR
 
@@ -28,6 +26,20 @@ function statutLabelFr(statut: string): string {
   if (statut === 'attribue') return 'Avis d’attribution';
   if (statut === 'cloture') return 'Avis clôturé';
   return statut;
+}
+
+function statutClass(statut: string): string {
+  if (statut === 'en_cours') return 'bg-emerald-50 text-emerald-800 ring-emerald-200/80';
+  if (statut === 'attribue') return 'bg-slate-100 text-slate-700 ring-slate-200/80';
+  if (statut === 'cloture') return 'bg-amber-50 text-amber-900 ring-amber-200/80';
+  return 'bg-slate-100 text-slate-700 ring-slate-200/80';
+}
+
+function sourceLabel(source: string): string {
+  if (source === 'boamp') return 'BOAMP';
+  if (source === 'ted') return 'TED';
+  if (source === 'decp') return 'DECP';
+  return source;
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -56,6 +68,9 @@ export default async function AvisPage({ params }: Props) {
 
   const path = aoPathAvis(avisPublicId(avis));
   const titre = displayAvisTitre(avis);
+  const familleLabel =
+    avis.famille === 'travaux' ? 'Travaux (CPV 45)' : 'Architecture / ingénierie (CPV 71)';
+  const lienOfficiel = resolveLienOfficiel(avis);
   const jsonLd = buildAoAvisWebPageJsonLd({
     titre,
     path,
@@ -69,85 +84,110 @@ export default async function AvisPage({ params }: Props) {
         name: avis.famille === 'travaux' ? 'Travaux' : 'Archi/ingénierie',
         path: aoPathFamille(avis.famille || 'travaux'),
       },
-      { name: avis.titre.slice(0, 60), path },
+      { name: titre.slice(0, 60), path },
     ],
   });
 
+  const metaRows: { label: string; value: string }[] = [
+    { label: 'Acheteur', value: avis.acheteur || '—' },
+    { label: 'Famille', value: familleLabel },
+    { label: 'CPV', value: avis.cpv_principal || '—' },
+    { label: 'Département', value: avis.departement || '—' },
+    { label: 'Publication', value: formatDateFr(avis.date_publication) },
+    { label: 'Date limite', value: formatDateFr(avis.date_limite) },
+    { label: 'Source', value: sourceLabel(avis.source) },
+  ];
+  if (avis.montant_ht != null) {
+    metaRows.push({
+      label: 'Montant HT',
+      value: `${avis.montant_ht.toLocaleString('fr-FR')} €`,
+    });
+  }
+  if (avis.titulaire) {
+    metaRows.push({ label: 'Titulaire', value: avis.titulaire });
+  }
+
   return (
-    <main>
+    <main className="bg-ofc-canvas">
       <JsonLd data={jsonLd} />
-      <section className={OFC_SEC.white}>
-        <div className="mx-auto max-w-3xl px-4 py-10 md:py-14">
-          <p className="text-sm text-slate-500">
+
+      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-3xl px-4 py-10 md:py-12">
+          <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
             </Link>
+            {' · '}
+            <Link href={aoPathFamille(avis.famille || 'travaux')} className={OFC_LINK}>
+              {avis.famille === 'travaux' ? 'Travaux' : 'Archi / ingénierie'}
+            </Link>
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">{titre}</h1>
-          <dl className="mt-6 space-y-2 text-sm text-slate-700">
-            <div>
-              <dt className="inline font-medium">Acheteur : </dt>
-              <dd className="inline">{avis.acheteur || '—'}</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium">Famille : </dt>
-              <dd className="inline">
-                {avis.famille === 'travaux' ? 'Travaux (CPV 45)' : 'Architecture / ingénierie (CPV 71)'}
-              </dd>
-            </div>
-            <div>
-              <dt className="inline font-medium">CPV : </dt>
-              <dd className="inline">{avis.cpv_principal || '—'}</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium">Département : </dt>
-              <dd className="inline">{avis.departement || '—'}</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium">Publication : </dt>
-              <dd className="inline">{formatDateFr(avis.date_publication)}</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium">Date limite : </dt>
-              <dd className="inline">{formatDateFr(avis.date_limite)}</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium">Statut : </dt>
-              <dd className="inline">{statutLabelFr(avis.statut)}</dd>
-            </div>
-            {avis.montant_ht != null ? (
-              <div>
-                <dt className="inline font-medium">Montant HT : </dt>
-                <dd className="inline">
-                  {avis.montant_ht.toLocaleString('fr-FR')} €
-                </dd>
-              </div>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${statutClass(avis.statut)}`}
+            >
+              {statutLabelFr(avis.statut)}
+            </span>
+            <span className="inline-flex rounded-full bg-ofc-canvas px-2.5 py-0.5 text-xs font-medium text-ofc-ink-muted ring-1 ring-inset ring-ofc-border">
+              {sourceLabel(avis.source)}
+            </span>
+            {avis.date_limite ? (
+              <span className="inline-flex rounded-full bg-[#EAF3FF] px-2.5 py-0.5 text-xs font-medium text-[#1D4ED8] ring-1 ring-inset ring-[#377CF3]/20">
+                Limite {formatDateFr(avis.date_limite)}
+              </span>
             ) : null}
-            {avis.titulaire ? (
-              <div>
-                <dt className="inline font-medium">Titulaire : </dt>
-                <dd className="inline">{avis.titulaire}</dd>
-              </div>
-            ) : null}
-          </dl>
-          {avis.resume ? (
-            <p className="mt-6 text-sm leading-relaxed text-slate-700">{avis.resume}</p>
+          </div>
+          <h1 className="font-display mt-4 text-2xl font-bold tracking-tight text-ofc-ink md:text-3xl md:leading-snug">
+            {titre}
+          </h1>
+          {avis.acheteur ? (
+            <p className="mt-2 text-base text-ofc-ink-muted">{avis.acheteur}</p>
           ) : null}
-          {avis.lien_officiel ? (
-            <p className="mt-6">
-              <AoAvisOfficielLink href={avis.lien_officiel} idSource={avis.id_source} />
-            </p>
+
+          {lienOfficiel ? (
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <AoAvisOfficielLink
+                href={lienOfficiel}
+                idSource={avis.id_source}
+                variant="button"
+              />
+              <p className="text-xs leading-snug text-ofc-ink-subtle sm:max-w-xs">
+                Informations indicatives : seul l’avis officiel fait foi.
+              </p>
+            </div>
           ) : null}
-          <div className="mt-10">
-            <AoEncartIa />
-          </div>
-          <div className="mt-8">
-            <CtaVisio src={AO_CTA_SRC} />
-          </div>
-          <div className="mt-8">
-            <AoSourcesMention />
-          </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 py-8 md:py-10">
+        <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
+          <dl className="grid sm:grid-cols-2">
+            {metaRows.map((row) => (
+              <div
+                key={row.label}
+                className="border-b border-ofc-border px-5 py-3.5 last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
+              >
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ofc-ink-subtle">
+                  {row.label}
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-ofc-ink">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {avis.resume ? (
+          <div className="mt-6 rounded-2xl border border-ofc-border bg-white p-5 shadow-ofc-sm md:p-6">
+            <h2 className="font-display text-lg font-bold text-ofc-ink">Résumé</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ofc-ink-muted">{avis.resume}</p>
+          </div>
+        ) : null}
+
+        <AoClosingSection src={AO_CTA_SRC} />
       </section>
     </main>
   );

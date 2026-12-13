@@ -7,13 +7,13 @@ import { pickLocalized } from '../../lib/ao/localized';
 import { buildResumeCourt } from '../../lib/ao/normalize';
 import { createVeilleAoClient, recalculerStatuts } from './upsert';
 
-const PAGE = 40;
+const PAGE = 20;
 
 async function sleep(ms: number) {
   await new Promise((r) => setTimeout(r, ms));
 }
 
-async function fetchTedTitle(idSource: string): Promise<string | null> {
+async function fetchTedTitle(idSource: string, attempt = 1): Promise<string | null> {
   const body = {
     query: `publication-number = ${idSource}`,
     fields: ['publication-number', 'notice-title', 'buyer-name'],
@@ -26,6 +26,12 @@ async function fetchTedTitle(idSource: string): Promise<string | null> {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(body),
   });
+  if (res.status === 429 && attempt <= 5) {
+    const wait = 4000 * attempt;
+    console.warn(`— 429 ${idSource}, pause ${wait} ms (essai ${attempt})`);
+    await sleep(wait);
+    return fetchTedTitle(idSource, attempt + 1);
+  }
   if (!res.ok) {
     throw new Error(`TED HTTP ${res.status}`);
   }
@@ -59,7 +65,8 @@ async function main() {
   for (let i = 0; i < rows.length; i += 1) {
     const row = rows[i];
     try {
-      if (i > 0 && i % 5 === 0) await sleep(1200);
+      // TED rate-limit : ~1 req / 1,5 s
+      if (i > 0) await sleep(1500);
       const titre = await fetchTedTitle(row.id_source);
       if (!titre || titre.length < 3) {
         failed += 1;
@@ -84,7 +91,7 @@ async function main() {
     } catch (e) {
       failed += 1;
       console.warn(`— erreur ${row.id_source}:`, e instanceof Error ? e.message : e);
-      await sleep(2000);
+      await sleep(5000);
     }
   }
 
