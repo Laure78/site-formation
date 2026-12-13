@@ -47,6 +47,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA veille_ao
   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO service_role;
 
 -- Recalcul quotidien du statut + indexable (à appeler depuis le job d’import).
+-- WHERE id IS NOT NULL : requis par le garde-fou Supabase (pas d’UPDATE sans WHERE).
 CREATE OR REPLACE FUNCTION veille_ao.recalculer_statuts()
 RETURNS integer
 LANGUAGE plpgsql
@@ -66,17 +67,25 @@ BEGIN
         AND date_publication < (CURRENT_DATE - INTERVAL '90 days') THEN 'cloture'
       ELSE 'en_cours'
     END,
-    maj_le = now();
-
-  UPDATE veille_ao.avis
-  SET
-    indexable = (
-      statut = 'en_cours'
+    indexable = COALESCE(
+      (
+        CASE
+          WHEN source = 'decp' THEN 'attribue'
+          WHEN date_limite IS NOT NULL AND date_limite < now() THEN 'cloture'
+          WHEN date_limite IS NULL
+            AND date_publication IS NOT NULL
+            AND date_publication < (CURRENT_DATE - INTERVAL '90 days') THEN 'cloture'
+          ELSE 'en_cours'
+        END
+      ) = 'en_cours'
+      AND departement IS NOT NULL
       AND departement IN ('75', '77', '78', '91', '92', '93', '94', '95')
       AND resume IS NOT NULL
-      AND length(trim(resume)) > 0
+      AND length(trim(resume)) > 0,
+      false
     ),
-    maj_le = now();
+    maj_le = now()
+  WHERE id IS NOT NULL;
 
   GET DIAGNOSTICS updated_count = ROW_COUNT;
   RETURN updated_count;

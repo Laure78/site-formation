@@ -46,9 +46,9 @@ export async function upsertAvis(
 export async function recalculerStatuts(client: SupabaseClient): Promise<number | null> {
   const { data, error } = await client.rpc('recalculer_statuts');
   if (error) {
-    // RPC peut être dans le schéma veille_ao — tentative SQL via rest non dispo
     console.warn('recalculer_statuts:', error.message);
     return null;
   }
-  return typeof data === 'number' ? data : null;
+  const n = typeof data === 'number' ? data : Number(data);
+  return Number.isFinite(n) ? n : null;
 }
