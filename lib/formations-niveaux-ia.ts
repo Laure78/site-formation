@@ -1,8 +1,10 @@
 /**
  * Niveaux pédagogiques IA BTP — libellés et descriptions uniques (menu, accueil, catalogue, cartes).
  */
-import type { FormationNiveau } from '@/data/formations';
 import { FORMATION_NIVEAU_OFFICIEL } from '@/lib/formation-niveaux-officiels';
+
+/** Aligné sur `data/formations` — type local pour le chrome client. */
+type FormationNiveau = 1 | 2 | 3;
 
 export type FormationNiveauIaDefinition = {
   niveau: FormationNiveau;

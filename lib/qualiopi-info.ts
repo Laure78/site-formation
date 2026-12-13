@@ -51,32 +51,14 @@ export { OFC_IDENTITE } from '@/lib/ofc-identite';
 
 export { QUALIOPI_CERTIFICAT_REALISATION } from '@/config/qualiopi';
 
+/** Mentions légales — module léger (chrome client). */
+export { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
+
 /** Mention courte organisme + Qualiopi — FAQ métropoles, blocs financement GEO. */
 export const QUALIOPI_MENTION = formatOrganismeQualiopiCourt();
 
 export const QUALIOPI_PROGRAMME_LAST_UPDATED = QUALIOPI_FICHE_META.updatedAt;
 export const QUALIOPI_FICHE_VERSION = QUALIOPI_FICHE_META.version;
-
-export const QUALIOPI_LEGAL = {
-  raisonSociale: OFC_IDENTITE.raisonSociale,
-  formeJuridique: OFC_IDENTITE.formeJuridique,
-  /** SIRET siège — `null` tant que non publié INSEE. */
-  siret: OFC_IDENTITE.siret,
-  siren: OFC_IDENTITE.siren,
-  rcsLibelle: OFC_IDENTITE.rcsLibelle,
-  nda: OFC_IDENTITE.nda,
-  ndaExactMention: QUALIOPI_NDA_MENTION_REGLEMENTAIRE,
-  qualiopiCategoryMention: QUALIOPI_MENTION_PERIMETRE,
-  certificatPdfLabel: QUALIOPI_CERTIFICAT_PDF_LABEL,
-  certificatNumero: SITE.qualiopi.numero,
-  /** Libellé humain (footer, pages légales). */
-  certificatValidite: 'du 16/01/2025 au 15/01/2028',
-  /** ISO 8601 — JSON-LD `validFrom` / `validUntil` (dérivé de `certificatValidite`). */
-  certificatValidFrom: '2025-01-16',
-  certificatValidUntil: '2028-01-15',
-  certificatPdfHref: '/documents/certificat-qualiopi-ofc.pdf',
-  organismeCertificateur: 'Certifopac',
-} as const;
 
 /**
  * Credential Qualiopi — Organization / EducationalOrganization / LocalBusiness.

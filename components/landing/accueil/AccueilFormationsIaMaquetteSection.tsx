@@ -19,7 +19,7 @@ import { ACCUEIL_BTN_PRIMARY, ACCUEIL_LINK_ACCENT } from '@/components/landing/a
 import { RevealGroupShell } from '@/components/motion/RevealShell';
 import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maquette-icons';
 import { LINKS } from '@/lib/internal-links';
-import { getCatalogueFormationsCount } from '@/lib/formation-catalogue-visibility';
+import { CATALOGUE_PUBLIC_COUNT } from '@/lib/catalogue-public-meta';
 
 const FORMAT_ICONS = {
   timer: Timer,
@@ -29,7 +29,7 @@ const FORMAT_ICONS = {
 /** Formations IA — bandeaux débutant / avancé / approfondi + cartes catalogue (maquette). */
 export function AccueilFormationsIaMaquetteSection() {
   const formations = getAccueilMaquetteFormations();
-  const catalogueCount = getCatalogueFormationsCount();
+  const catalogueCount = CATALOGUE_PUBLIC_COUNT;
 
   return (
     <AccueilMaquetteSection

@@ -1,5 +1,7 @@
-import { getFormationByCode } from '@/data/formations';
 import { SEO_GEO_REGION } from '@/lib/seo-geo-keywords';
+
+/** Durée NIV-04 (Claude) — littéral pour éviter d’importer `data/formations` dans le chrome client. */
+const DUREE_NIV04_CLAUDE = '7 h';
 
 /** Logo horizontal (header, footer, schema Organization) — WebP uniquement. */
 /** Alt unique — voir `SITE_LOGO_ALT` (identique header / footer). */
@@ -751,7 +753,7 @@ export const PHOTOS = {
     src: '/images/formations/carte-claude-assistants-ia-btp.webp',
     alt: 'Casque et portable — usages IA BTP devis, appels d’offres et conduite de travaux, formation Claude',
     description:
-      `Formation Maîtriser Claude pour le BTP : Projects, Skills, Cowork et connecteurs sur devis, DCE et chantier. Session ${getFormationByCode('NIV-04')!.duree}, présentiel Île-de-France, OFC Qualiopi.`,
+      `Formation Maîtriser Claude pour le BTP : Projects, Skills, Cowork et connecteurs sur devis, DCE et chantier. Session ${DUREE_NIV04_CLAUDE}, présentiel Île-de-France, OFC Qualiopi.`,
     title: 'Maîtriser Claude AI pour le BTP',
     width: 768,
     height: 512,
@@ -1103,7 +1105,7 @@ export const PHOTOS = {
     src: '/images/formations/carte-claude-assistants-ia-btp.webp',
     alt: 'Casque et portable — usages IA BTP devis, appels d’offres et conduite de travaux, formation Claude',
     description:
-      `Formation Maîtriser Claude pour le BTP : Projects, Skills, Cowork et connecteurs sur devis, DCE et chantier. Session ${getFormationByCode('NIV-04')!.duree}, présentiel Île-de-France, OFC Qualiopi.`,
+      `Formation Maîtriser Claude pour le BTP : Projects, Skills, Cowork et connecteurs sur devis, DCE et chantier. Session ${DUREE_NIV04_CLAUDE}, présentiel Île-de-France, OFC Qualiopi.`,
     title: 'Maîtriser Claude AI pour le BTP',
     width: 768,
     height: 512,

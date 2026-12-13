@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Building2, Code2, Cpu, FileText, HardHat, Landmark } from 'lucide-react';
 import { DEV_WEB_IA_FORMATION_TITRE_COURT } from '@/lib/formation-developpement-web-ia-labels';
 import { LINKS } from '@/lib/internal-links';
-import { isFormationCataloguePublished } from '@/lib/formation-catalogue-visibility';
+import { isFormationCataloguePublished } from '@/lib/formation-catalogue-publish';
 
 /** Page métier / landing rattachée à une fiche catalogue (méga-menu). */
 export type CatalogueFormationNavPage = {

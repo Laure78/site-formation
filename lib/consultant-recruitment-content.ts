@@ -283,9 +283,6 @@ export const DEVENEZ_CONSULTANT_MODALITES = {
     'Pour candidater : précisez vos postes tenus dans le BTP, un usage concret de l’IA et votre département d’intervention.',
 } as const;
 
-/** @deprecated Importer depuis `@/lib/formateur-recruitment-campaign` (module léger client). */
-export { FORMATEUR_RECRUITMENT_2027_CAMPAIGN } from '@/lib/formateur-recruitment-campaign';
-
 /** Bandeau recrutement — page d’accueil (catalogue 2027). */
 export const ACCUEIL_RECRUTEMENT = {
   eyebrow: 'RECRUTEMENT — CATALOGUE 2027',

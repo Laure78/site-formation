@@ -1,7 +1,6 @@
 /**
- * Configuration site OFC — source unique pour Header et Footer.
- * Les composants chrome (`components/Header`, `components/Footer`) n'importent
- * pas CONTACT, SCHEMA_CONTACT, LINKS ni SITE_CONFIG directement.
+ * Configuration site OFC — source unique pour Header et Footer (chrome client).
+ * Sans import `lib/nav` / `data/formations` (évite le graphe tarifs côté navigateur).
  */
 import { CONTACT } from '@/lib/constants';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
@@ -9,7 +8,6 @@ import {
   CATALOGUE_PUBLIC_COUNT,
   CATALOGUE_PUBLIC_NIV_RANGE,
 } from '@/lib/catalogue-public-meta';
-import { getHeaderNav } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
 import { modalitePositionnementCourt } from '@/lib/service-areas';
 import {
@@ -17,23 +15,8 @@ import {
   LINKEDIN_FOLLOWERS_FOOTER_LABEL,
   LINKEDIN_FOLLOWERS_LABEL,
 } from '@/lib/linkedin-profile';
-import {
-  NAV_CARRIERE,
-  getNavFooterParcours,
-  NAV_FOOTER_FORMATIONS,
-  NAV_FOOTER_ORGANISME,
-  NAV_FOOTER_RESSOURCES,
-  NAV_FORMATIONS_FOOTER,
-  NAV_IDF,
-  NAV_LEGAL_BAR,
-  NAV_LEGAL_SECONDARY,
-  NAV_LIENS_UTILES,
-  NAV_METIERS,
-  NAV_ORGANISME,
-  NAV_RESSOURCES,
-} from '@/lib/nav';
 import { PHOTOS, SITE_LOGO_ALT, SITE_LOGO_TITLE } from '@/lib/photos';
-import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
+import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import {
   SCHEMA_CONTACT,
   SCHEMA_GEO,
@@ -87,22 +70,6 @@ export const SITE = {
     range: CATALOGUE_PUBLIC_NIV_RANGE,
   },
   perimeter: modalitePositionnementCourt(),
-  nav: {
-    header: getHeaderNav(),
-    footer: {
-      formations: NAV_FOOTER_FORMATIONS,
-      parcours: getNavFooterParcours(),
-      ressources: NAV_FOOTER_RESSOURCES,
-      carriere: NAV_CARRIERE,
-      organisme: NAV_FOOTER_ORGANISME,
-      liensUtiles: NAV_LIENS_UTILES,
-      legal: NAV_LEGAL_BAR,
-      legalSecondary: NAV_LEGAL_SECONDARY,
-      /** Conservés pour exports / outils — non rendus dans le footer principal. */
-      metiers: NAV_METIERS,
-      idf: NAV_IDF,
-    },
-  },
   links: {
     home: LINKS.home,
     formations: LINKS.formations,

@@ -9,7 +9,7 @@ import { FooterGoogleReviewsBadge } from '@/components/FooterGoogleReviewsBadge'
 import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { requestCookieConsentDialog } from '@/lib/cookie-consent';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
-import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
+import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { LINKS } from '@/lib/internal-links';
 import { SITE } from '@/lib/site';
 import { ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
@@ -30,8 +30,8 @@ import {
   NAV_FOOTER_COL_FINANCEMENT_CONTACT,
   NAV_FOOTER_COL_ORGANISME,
   NAV_FOOTER_COL_RESSOURCES,
-  type NavItem,
-} from '@/lib/nav';
+  type NavFooterItem as NavItem,
+} from '@/lib/nav-footer-columns';
 
 const FOOTER_BG = '#071B42';
 const PHONE_ARIA_LABEL = `Appeler ${SITE.name} au ${SITE.phoneDisplay}`;

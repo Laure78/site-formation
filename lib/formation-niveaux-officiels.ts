@@ -1,12 +1,13 @@
 /**
  * Appellations officielles des niveaux, durées cibles et tarifs catalogue IA BTP.
  */
-import type { FormationNiveau } from '@/data/formations';
 import {
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
-} from '@/lib/tarifs-catalogue-participant';
+} from '@/lib/site-config';
+
+type FormationNiveau = 1 | 2 | 3;
 
 export const FORMATION_EFFECTIF_MIN = 6 as const;
 export const FORMATION_EFFECTIF_MAX = 12 as const;

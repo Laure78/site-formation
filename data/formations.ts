@@ -12,7 +12,7 @@ import {
   TARIF_PARTICIPANT_NIV09_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
   TARIF_PARTICIPANT_NIV13_HT,
-} from '@/lib/tarifs-catalogue-participant';
+} from '@/lib/site-config';
 import { FORMATION_HORAIRES_JOURNEE_7H } from '@/lib/formation-niveaux-officiels';
 
 /** Effectif minimum — Niveaux 1 et 3 du catalogue IA BTP. */

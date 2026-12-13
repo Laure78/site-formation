@@ -18,7 +18,7 @@ import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { AccueilParcoursMetiersAlerteTally } from '@/components/landing/accueil/AccueilParcoursMetiersAlerteTally';
-import { getCatalogueFormationsCount } from '@/lib/formation-catalogue-visibility';
+import { CATALOGUE_PUBLIC_COUNT } from '@/lib/catalogue-public-meta';
 import { libelleTarifParticipantCatalogue, TARIF_PARTICIPANT_NIV01_HT } from '@/lib/tarifs-catalogue-participant';
 
 type OffrePhoto = (typeof PHOTOS)['accueilCarteFormationsIa'];
@@ -43,7 +43,7 @@ export function AccueilDeuxOffresSection() {
   const parcoursVisible = isParcoursMetiers2027Visible();
   const photoFormations = PHOTOS.accueilCarteFormationsIa;
   const photoParcours = PHOTOS.accueilCarteParcoursMetiers;
-  const catalogueCount = getCatalogueFormationsCount();
+  const catalogueCount = CATALOGUE_PUBLIC_COUNT;
   const tarifApartir = libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT);
 
   return (

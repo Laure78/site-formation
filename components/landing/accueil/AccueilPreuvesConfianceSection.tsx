@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { ACCUEIL_LOGOS_PARTENAIRES } from '@/lib/accueil-config';
-import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
+import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { LINKS } from '@/lib/internal-links';
 import { PARTNER_LOGO_BAND_CELL } from '@/lib/client-logos';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
