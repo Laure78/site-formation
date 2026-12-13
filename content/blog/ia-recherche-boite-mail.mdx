@@ -75,7 +75,7 @@ Sur un compte `@votre-entreprise.fr`, la décision n'appartient pas seulement au
 - l'interdiction de connecter les dossiers clients sensibles ;
 - une traçabilité des outils IA utilisés.
 
-C'est cohérent avec une [charte d'usage IA](/blog/charte-ia-btp) ou un cadre interne en cours de rédaction.
+C'est cohérent avec une charte d'usage IA ou un cadre interne en cours de rédaction.
 
 ### Ne pas coller des secrets dans le chat sans filtrage
 
@@ -92,7 +92,7 @@ Demandez systématiquement : date du message, expéditeur, objet, et **extrait e
 3. **Contrôler 2 ou 3 mails source** — Pas seulement le résumé.
 4. **Archiver la preuve** — Déplacer le message dans un dossier affaire, ou lier la référence dans votre outil de suivi (sans recopier des données inutiles).
 
-Pour les équipes qui utilisent déjà Claude sur d'autres tâches documentaires, une formation dédiée comme [Maîtriser Claude AI pour le BTP](/formations/maitriser-claude-ai-btp) permet de chaîner recherche mail, analyse PDF et rédaction de courrier avec la même méthode CRAFT.
+Pour les équipes qui utilisent déjà Claude sur d'autres tâches documentaires, une formation dédiée à Claude pour le BTP permet de chaîner recherche mail, analyse PDF et rédaction de courrier avec la même méthode CRAFT.
 
 ## Prompts CRAFT pour chercher dans sa boîte mail
 
@@ -141,7 +141,7 @@ Ton : neutre, orienté chantier.`}
 
 ### Préparer une relance factuelle
 
-Après avoir identifié le bon fil, vous pouvez enchaîner avec les méthodes de [courriers et mails de chantier](/blog/ia-courriers-mails-chantier) — toujours en relisant avant envoi.
+Après avoir identifié le bon fil, vous pouvez enchaîner avec les méthodes de rédaction de courriers et mails de chantier — toujours en relisant avant envoi.
 
 <CopiableCodeBlock
   title="Prompt CRAFT — brouillon de relance après recherche"
@@ -185,7 +185,7 @@ L'IA ne répare pas des années de « RE: RE: » sans structure ; elle aide quan
 
 Lors d'une session en inter à Paris, un MOEX décrivait une recherche récurrente : « le mail où le bureau d'études a accepté la variante menuiserie ». Les mots « variante » et « menuiserie » pullulent sur l'affaire. Le bon message contenait en réalité « sans réserve sur le plan … sous réserve de la note … » — formulation contractuelle discrète.
 
-Dans ce cas, le prompt doit demander des **citations exactes** et classer en « à vérifier » toute réponse sans phrase littérale du corps du mail. Avant de transmettre au conducteur de travaux ou au MOA, le MOEX rouvre le PDF joint si le mail ne fait que renvoyer vers une pièce. L'IA peut faire gagner du temps pour **short-lister** des messages ; le visa lui-même reste une décision humaine, comme dans [confidentialité et données en maîtrise d'œuvre](/blog/ia-confidentialite-donnees-maitrise-oeuvre).
+Dans ce cas, le prompt doit demander des **citations exactes** et classer en « à vérifier » toute réponse sans phrase littérale du corps du mail. Avant de transmettre au conducteur de travaux ou au MOA, le MOEX rouvre le PDF joint si le mail ne fait que renvoyer vers une pièce. L'IA peut faire gagner du temps pour **short-lister** des messages ; le visa lui-même reste une décision humaine, avec les mêmes précautions de confidentialité qu'en maîtrise d'œuvre.
 
 <CopiableCodeBlock
   title="Prompt CRAFT — visa évoqué dans un fil"
@@ -214,7 +214,7 @@ Ton : factuel, sans conclusion juridique.`}
 
 Quand un litige se profile, documentez sans faire rédiger l'IA à votre place : utilisez-la pour **retrouver** et **structurer**, pas pour interpréter un contrat.
 
-<BlogCtaVisio src="blog-ia-recherche-boite-mail" label="Former votre équipe à Claude et à la vérification des sources ?" />
+<BlogCtaVisio src="blog-ia-recherche-boite-mail" label="Réservez votre visio découverte gratuite" />
 
 ## FAQ
 
@@ -236,10 +236,13 @@ Les possibilités dépendent des connecteurs et des réglages autorisés par vot
 
 ## Pour aller plus loin
 
-- [Maîtriser Claude AI pour le BTP](/formations/maitriser-claude-ai-btp)
-- [IA, données de chantier et RGPD](/blog/ia-donnees-chantier-rgpd)
-- [Sécurité des données avec ChatGPT dans le BTP](/blog/securite-donnees-chatgpt-btp)
+- [Courriers et mails de chantier avec l'IA](/blog/ia-courriers-mails-chantier)
+- [Relances devis et factures avec l'IA](/blog/ia-relances-devis-factures-btp)
+- [Formation IA bâtiment et travaux publics](/formations/ia-batiment-travaux-publics)
 
-**Sources connecteur Microsoft 365 (Anthropic)** : [Documentation Microsoft 365](https://claude.com/docs/connectors/microsoft/365) · [Configurer le connecteur Microsoft 365](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)
+## Sources
+
+- [Documentation Microsoft 365 (connecteur Claude)](https://claude.com/docs/connectors/microsoft/365)
+- [Configurer le connecteur Microsoft 365](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)
 
 <BlogCtaVisio src="blog-ia-recherche-boite-mail" />
