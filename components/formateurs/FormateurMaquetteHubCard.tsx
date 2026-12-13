@@ -23,7 +23,7 @@ export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }
 
   return (
     <article
-      className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:border-[#377CF3]/35 motion-safe:hover:shadow-md motion-reduce:transition-none"
       aria-labelledby={`hub-card-${formateur.id}-name`}
       data-formateur-hub-card={formateur.id}
     >
@@ -38,29 +38,32 @@ export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }
         priority={portraitPriority}
       />
 
-      <div className="flex flex-1 flex-col gap-1 px-2.5 pb-2.5 pt-2.5 sm:px-3 sm:pb-3">
+      <div className="flex flex-1 flex-col gap-1.5 px-4 pb-4 pt-3.5 sm:px-5 sm:pb-5">
         <h3
           id={`hub-card-${formateur.id}-name`}
-          className="font-display text-sm font-bold leading-snug text-[#101936] text-pretty sm:text-[0.95rem]"
+          className="font-display text-base font-bold leading-snug text-[#101936] text-pretty sm:text-[1.0625rem]"
         >
           {fullName}
         </h3>
-        <div className="space-y-0.5">
-          <p className="text-xs font-semibold leading-snug text-[#101936] text-pretty sm:text-sm">
+        <div className="space-y-1">
+          <p className="text-sm font-semibold leading-snug text-[#101936] text-pretty">
             {expertise.savoirFaire}
           </p>
-          <p className="text-xs leading-snug text-slate-600 text-pretty sm:text-[0.8125rem]">
+          <p className="text-sm leading-snug text-slate-600 text-pretty">
             {expertise.casUsage}
           </p>
         </div>
-        <p className="mt-auto pt-2">
+        <p className="mt-auto pt-3">
           <Link
             href={href}
             {...(opensHubAnchor ? { scroll: false } : {})}
-            className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[#377CF3] underline decoration-[#377CF3]/35 underline-offset-2 hover:decoration-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] sm:text-sm"
+            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#377CF3] underline decoration-[#377CF3]/35 underline-offset-2 hover:decoration-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
           >
             Voir le profil
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <ArrowUpRight
+              className="h-3.5 w-3.5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              aria-hidden
+            />
           </Link>
         </p>
       </div>

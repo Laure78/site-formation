@@ -39,7 +39,7 @@ export function FormateurProfileZonesSection({ formateur, headingId, title }: Pr
               {zone.href ? (
                 <Link
                   href={zone.href}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2 text-sm font-semibold text-[#101936] shadow-sm transition hover:border-[#377CF3]/35"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DAE3F0] bg-white px-4 py-2 text-sm font-semibold text-[#101936] shadow-sm transition hover:border-[#377CF3]/40 hover:bg-[#F5F9FF]"
                 >
                   <MapPin className="h-4 w-4 shrink-0 text-[#377CF3]" aria-hidden />
                   {zone.label}

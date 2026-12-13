@@ -44,7 +44,9 @@ export function FormateurProfileExpertiseSection({
             return (
               <li key={card.key} className={FORMATEUR_PROFILE_EXPERTISE_CARD}>
                 {Icon ? (
-                  <Icon className="h-7 w-7 text-[#377CF3]" strokeWidth={2} aria-hidden />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3FF] text-[#377CF3] ring-1 ring-[#377CF3]/15">
+                    <Icon className="h-5 w-5" strokeWidth={1.875} aria-hidden />
+                  </span>
                 ) : null}
                 <h3 className="mt-3 font-display text-lg font-bold text-[#101936]">{card.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.body}</p>

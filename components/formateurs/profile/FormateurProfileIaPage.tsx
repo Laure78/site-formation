@@ -15,6 +15,10 @@ import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/pr
 import { FormateurProfileStats } from '@/components/formateurs/profile/FormateurProfileStats';
 import { FormateurProfileTrustBanner } from '@/components/formateurs/profile/FormateurProfileTrustBanner';
 import { FormateurProfileZonesSection } from '@/components/formateurs/profile/FormateurProfileZonesSection';
+import {
+  FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY,
+  FORMATEUR_PROFILE_CLOSING_CTA_SECONDARY,
+} from '@/components/formateurs/profile/formateur-profile-section-styles';
 import type { FormateurProfile } from '@/lib/formateurs';
 import { formateurProfileIaBadge } from '@/lib/formateurs/formateur-profile-badge';
 import {
@@ -105,10 +109,10 @@ export function FormateurProfileIaPage({
               {content.outils.map((outil) => (
                 <li
                   key={outil.label}
-                  className="rounded-lg border border-slate-200/90 bg-[#F8FAFC] px-4 py-3"
+                  className="rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] px-4 py-3.5 shadow-sm"
                 >
                   <p className="font-display text-base font-bold text-[#101936]">{outil.label}</p>
-                  <p className="mt-1 text-sm text-slate-600">{outil.hint}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{outil.hint}</p>
                 </li>
               ))}
             </ul>
@@ -155,14 +159,15 @@ export function FormateurProfileIaPage({
         title={FORMATEUR_PROFILE_CLOSING_TITLE}
         body={FORMATEUR_PROFILE_CLOSING_BODY}
         primaryCta={
-          <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
-        }
-        secondaryCta={
           <CtaVisio
             src={`${content.visioSrc}-closing`}
+            className={FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY}
+          />
+        }
+        secondaryCta={
+          <CtaDevis
             variant="secondary"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-white px-6 py-2.5 text-base font-semibold text-white hover:bg-white/10"
-            title="Réservez votre visio découverte gratuite"
+            className={FORMATEUR_PROFILE_CLOSING_CTA_SECONDARY}
           />
         }
       />

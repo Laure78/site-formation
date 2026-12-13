@@ -1,23 +1,31 @@
-/** Classes partagées — modèle fiche formateur (référence Marc Delcourt). */
+/** Classes partagées — fiches formateurs (charte OFC #377CF3). */
 export const FORMATEUR_PROFILE_EXPERTISE_CARD =
-  'rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm';
+  'group rounded-2xl border border-[#DAE3F0] bg-white p-5 shadow-sm motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:border-[#377CF3]/35 motion-safe:hover:shadow-md motion-reduce:transition-none';
 
 export const FORMATEUR_PROFILE_FORMATION_CARD =
-  'flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm';
+  'flex flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm';
 
 export const FORMATEUR_PROFILE_FORMATION_IMAGE_WRAPPER =
-  'relative aspect-[16/9] w-full overflow-hidden bg-[#F2F2F2]';
+  'relative aspect-[16/9] w-full overflow-hidden bg-[#F5F9FF]';
 
 export const FORMATEUR_PROFILE_TIMELINE_ITEM =
   'relative border-l-2 border-[#377CF3]/35 pl-6 last:pb-0';
 
 export const FORMATEUR_PROFILE_TIMELINE_DOT =
-  'absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-[#377CF3]';
+  'absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-[#377CF3] ring-4 ring-[#EAF3FF]';
 
 export const FORMATEUR_PROFILE_REASSURANCE_STRIP =
-  'border-y border-slate-200/90 bg-[#F2F2F2]';
+  'border-y border-[#377CF3]/10 bg-[#EAF3FF]';
 
-export const FORMATEUR_PROFILE_ACCENT_CTA = 'bg-[#101936] py-10 md:py-12';
+export const FORMATEUR_PROFILE_ACCENT_CTA =
+  'bg-white py-8 md:py-10';
 
 export const FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME =
-  'relative aspect-[7/9] w-full overflow-hidden rounded-2xl border-4 border-white bg-[#F2F2F2] shadow-xl shadow-slate-300/35';
+  'relative aspect-[7/9] w-full overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-sm ring-1 ring-[#377CF3]/10';
+
+/** Boutons CTA final (bandeau bleu) — partagés toutes fiches. */
+export const FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY =
+  'inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-[#377CF3] hover:bg-white/95 sm:w-auto md:text-base';
+
+export const FORMATEUR_PROFILE_CLOSING_CTA_SECONDARY =
+  '!inline-flex min-h-11 w-full !items-center !justify-center !rounded-lg !border !border-white/80 !bg-transparent px-6 py-2.5 !text-sm !font-semibold !text-white hover:!bg-white/10 sm:w-auto md:!text-base';

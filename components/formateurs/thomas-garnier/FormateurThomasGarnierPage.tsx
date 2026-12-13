@@ -1,14 +1,17 @@
-import Link from 'next/link';
 import { BriefcaseBusiness, Calculator, FileSearch, FileText, type LucideIcon } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
+import { FormateurProfileAudienceSection } from '@/components/formateurs/profile/FormateurProfileAudienceSection';
 import { FormateurProfileExpertiseSection } from '@/components/formateurs/profile/FormateurProfileExpertiseSection';
 import { FormateurProfileHeroSection } from '@/components/formateurs/profile/FormateurProfileHeroSection';
 import { FormateurProfileModuleFormationsSection } from '@/components/formateurs/profile/FormateurProfileModuleFormationsSection';
 import { FormateurProfileClosingCtaSection } from '@/components/formateurs/profile/FormateurProfileClosingCtaSection';
+import { FormateurProfileMaillageSection } from '@/components/formateurs/profile/FormateurProfileMaillageSection';
 import { FormateurProfileOtherTrainersSection } from '@/components/formateurs/profile/FormateurProfileOtherTrainersSection';
+import { FormateurProfileSectionHeading } from '@/components/formateurs/profile/FormateurProfileSectionHeading';
 import { FormateurProfileStats } from '@/components/formateurs/profile/FormateurProfileStats';
 import { FormateurProfileTrustBanner } from '@/components/formateurs/profile/FormateurProfileTrustBanner';
+import { FormateurProfileZonesSection } from '@/components/formateurs/profile/FormateurProfileZonesSection';
 import { formateurProfileMetierBadge } from '@/lib/formateurs/formateur-profile-badge';
 import {
   FORMATEUR_PROFILE_CLOSING_BODY,
@@ -16,6 +19,8 @@ import {
   FORMATEUR_PROFILE_EXPERIENCE_TITLE,
 } from '@/lib/formateurs/formateur-profile-experience-copy';
 import {
+  FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY,
+  FORMATEUR_PROFILE_CLOSING_CTA_SECONDARY,
   FORMATEUR_PROFILE_TIMELINE_DOT,
   FORMATEUR_PROFILE_TIMELINE_ITEM,
 } from '@/components/formateurs/profile/formateur-profile-section-styles';
@@ -38,11 +43,11 @@ import {
   THOMAS_PUBLIC_CIBLE,
 } from '@/lib/formateurs/thomas-garnier/thomas-garnier-content';
 import { getThomasGarnierPageJsonLd } from '@/lib/formateurs/thomas-garnier/thomas-garnier-schema';
-import { LINKS } from '@/lib/internal-links';
-import { OFC_LINK, OFC_TYPE_BODY, OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
+import { OFC_TYPE_BODY } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { SITE_CONFIG } from '@/lib/seo';
 import { MODALITE_POSITIONNEMENT } from '@/lib/tarifs-sessions';
+import Link from 'next/link';
 
 const EXPERTISE_ICONS: Record<(typeof THOMAS_EXPERTISE_CARDS)[number]['key'], LucideIcon> = {
   devis: Calculator,
@@ -103,9 +108,9 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         aria-labelledby="thomas-problematiques-heading"
       >
         <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-          <h2 id="thomas-problematiques-heading" className={OFC_TYPE_H2}>
+          <FormateurProfileSectionHeading id="thomas-problematiques-heading">
             Des formations conçues pour répondre aux enjeux des PME du BTP
-          </h2>
+          </FormateurProfileSectionHeading>
           <ul className="mt-6 list-disc space-y-2 pl-5 text-base text-slate-700">
             {THOMAS_PROBLEMATIQUES.map((item) => (
               <li key={item}>{item}</li>
@@ -134,9 +139,9 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         aria-labelledby="thomas-parcours-heading"
       >
         <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-          <h2 id="thomas-parcours-heading" className={OFC_TYPE_H2}>
+          <FormateurProfileSectionHeading id="thomas-parcours-heading">
             {FORMATEUR_PROFILE_EXPERIENCE_TITLE}
-          </h2>
+          </FormateurProfileSectionHeading>
           <ol className="relative mt-8 space-y-8 border-slate-200 pl-0">
             {formateur.experiences?.map((step, index) => {
               const isChargeAffaires = index === 0 && step.periode === '12 ans';
@@ -170,7 +175,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
           </ol>
           {formateur.formationsProfessionnelles &&
           formateur.formationsProfessionnelles.length > 0 ? (
-            <div className="mt-8 rounded-lg border border-slate-200 bg-white px-4 py-3">
+            <div className="mt-8 rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] px-4 py-3.5 shadow-sm">
               <p className="text-sm font-semibold text-[#101936]">Formations professionnelles</p>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
                 {formateur.formationsProfessionnelles.map((label) => (
@@ -184,34 +189,12 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
 
       <section
         className={ofcSectionClasses({ tone: 'white', size: 'compact' })}
-        aria-labelledby="thomas-public-heading"
+        aria-labelledby="thomas-maillage-formations-heading"
       >
         <div className={`${OFC_SECTION_INNER} max-w-6xl`}>
-          <h2 id="thomas-public-heading" className={OFC_TYPE_H2}>
-            À qui s&apos;adressent les formations de Thomas Garnier ?
-          </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {THOMAS_PUBLIC_CIBLE.map((item) => (
-              <li
-                key={item}
-                className="rounded-lg border border-slate-200/90 bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#101936]"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-base text-slate-600">{MODALITE_POSITIONNEMENT}</p>
-        </div>
-      </section>
-
-      <section
-        className={ofcSectionClasses({ tone: 'muted', size: 'compact' })}
-        aria-labelledby="thomas-maillage-heading"
-      >
-        <div className={`${OFC_SECTION_INNER} max-w-6xl`}>
-          <h2 id="thomas-maillage-heading" className={OFC_TYPE_H2}>
+          <FormateurProfileSectionHeading id="thomas-maillage-formations-heading">
             Développez les compétences commerciales de votre équipe
-          </h2>
+          </FormateurProfileSectionHeading>
           <p className={`${OFC_TYPE_BODY} mt-3 max-w-3xl text-ofc-ink-muted`}>
             Les modules de Thomas Garnier complètent le catalogue IA animé par l&apos;équipe Laure
             Olivié — formations distinctes, même organisme Qualiopi.
@@ -221,7 +204,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
               <li key={card.href}>
                 <Link
                   href={card.href}
-                  className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors hover:border-[#377CF3]/40"
+                  className="flex h-full flex-col rounded-2xl border border-[#DAE3F0] bg-white p-5 shadow-sm motion-safe:transition-[border-color,box-shadow] motion-safe:hover:border-[#377CF3]/40 motion-safe:hover:shadow-md"
                 >
                   <span className="font-display text-base font-bold text-[#101936]">
                     {card.label}
@@ -231,22 +214,24 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
               </li>
             ))}
           </ul>
-          <div className="mt-10">
-            <h3 className="font-display text-lg font-bold text-[#101936]">Guides et ressources</h3>
-            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-              {THOMAS_GUIDES_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={`${OFC_LINK} text-sm font-semibold`}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
+      <FormateurProfileZonesSection
+        formateur={formateur}
+        headingId="thomas-zones-heading"
+        title="Zones d’intervention"
+      />
+
       <FormateurProfileTrustBanner />
+
+      <FormateurProfileAudienceSection
+        headingId="thomas-public-heading"
+        title="À qui s'adressent les formations de Thomas Garnier ?"
+        audience={THOMAS_PUBLIC_CIBLE}
+        modaliteLine={`Formations ${MODALITE_POSITIONNEMENT.toLowerCase()}, inter ou intra — prise en charge OPCO selon éligibilité.`}
+        tone="muted"
+      />
 
       <FAQSectionServer
         id="thomas-faq"
@@ -261,16 +246,23 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         title={FORMATEUR_PROFILE_CLOSING_TITLE}
         body={FORMATEUR_PROFILE_CLOSING_BODY}
         primaryCta={
-          <CtaDevis className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-base font-semibold text-[#377CF3] hover:bg-slate-50" />
-        }
-        secondaryCta={
           <CtaVisio
             src="formateur-thomas-garnier-fin"
-            variant="secondary"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-white px-6 py-2.5 text-base font-semibold text-white hover:bg-white/10"
-            title="Réservez votre visio découverte gratuite"
+            className={FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY}
           />
         }
+        secondaryCta={
+          <CtaDevis
+            variant="secondary"
+            className={FORMATEUR_PROFILE_CLOSING_CTA_SECONDARY}
+          />
+        }
+      />
+
+      <FormateurProfileMaillageSection
+        title="Pour aller plus loin"
+        links={THOMAS_GUIDES_LINKS}
+        tone="muted"
       />
 
       <FormateurProfileOtherTrainersSection currentFormateurId={formateur.id} />

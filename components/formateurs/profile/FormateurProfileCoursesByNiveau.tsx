@@ -83,7 +83,7 @@ export function FormateurProfileCoursesByNiveau({
             return (
               <li
                 key={niveau}
-                className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm"
+                className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm"
               >
                 <div className={`px-4 py-3 ${NIVEAU_HEADER_CLASS[niveau]}`}>
                   <p className="font-display text-base font-bold">{formationNiveauOfficielLabel(niveau)}</p>

@@ -145,6 +145,7 @@ const THOMAS_GARNIER: FormateurProfile = {
     'Modules marchés publics et analyse de DCE',
   ],
   portrait: photoPortrait(PHOTOS.formateurThomasGarnier),
+  zonesIntervention: ['idf'],
   status: 'confirmed',
   publie: true,
 };
@@ -177,6 +178,7 @@ const MARC_DELCOURT: FormateurProfile = {
     'Modules gestion financière et pilotage PME',
   ],
   portrait: photoPortrait(PHOTOS.formateurMarcDelcourt),
+  zonesIntervention: ['idf'],
   status: 'confirmed',
   publie: true,
 };

@@ -1,4 +1,4 @@
-import { OFC_TYPE_H2 } from '@/lib/ofc-interaction-classes';
+import { FormateurProfileSectionHeading } from '@/components/formateurs/profile/FormateurProfileSectionHeading';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 
 type Props = {
@@ -22,15 +22,18 @@ export function FormateurProfileAudienceSection({
       aria-labelledby={headingId}
     >
       <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-        <h2 id={headingId} className={OFC_TYPE_H2}>
-          {title}
-        </h2>
-        <ul className="mt-6 list-disc space-y-2 pl-5 text-base text-slate-700">
+        <FormateurProfileSectionHeading id={headingId}>{title}</FormateurProfileSectionHeading>
+        <ul className="mt-6 flex flex-wrap gap-2.5">
           {audience.map((item) => (
-            <li key={item}>{item}</li>
+            <li
+              key={item}
+              className="rounded-full border border-[#DAE3F0] bg-white px-3.5 py-1.5 text-sm font-medium text-[#101936] shadow-sm"
+            >
+              {item}
+            </li>
           ))}
         </ul>
-        <p className="mt-6 text-base text-slate-600">{modaliteLine}</p>
+        <p className="mt-6 text-base leading-relaxed text-slate-600">{modaliteLine}</p>
       </div>
     </section>
   );

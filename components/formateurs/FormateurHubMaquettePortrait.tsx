@@ -32,13 +32,13 @@ export function FormateurHubMaquettePortrait({
   const coverPortrait = formateurHubMaquetteUsesCoverPortrait(formateurId);
 
   return (
-    <div className={cn(FORMATEUR_MAQUETTE_HUB_PHOTO_BAND, className)}>
+    <div className={cn(FORMATEUR_MAQUETTE_HUB_PHOTO_BAND, 'px-3 py-4 sm:px-4 sm:py-5', className)}>
       {portrait.kind === 'photo' ? (
         <div className={FORMATEUR_MAQUETTE_HUB_PORTRAIT_FRAME}>
           <div
             className={cn(
-              'relative h-full w-full',
-              coverPortrait && 'absolute inset-0 scale-[1.32] motion-reduce:scale-100',
+              'relative h-full w-full overflow-hidden',
+              coverPortrait && 'scale-[1.08] motion-reduce:scale-100',
             )}
           >
             <Image
@@ -64,7 +64,7 @@ export function FormateurHubMaquettePortrait({
           portrait={portrait}
           shape="portrait"
           priority={priority}
-          className={`!h-auto !w-full !max-w-[min(44%,6.75rem)] ring-1 ring-slate-200/80 ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS}`}
+          className={`!h-auto !w-full !max-w-[min(48%,8.5rem)] ring-1 ring-[#DAE3F0] ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS}`}
         />
       )}
     </div>

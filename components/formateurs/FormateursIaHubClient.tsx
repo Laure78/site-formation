@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { FormateurMaquetteHubCard } from '@/components/formateurs/FormateurMaquetteHubCard';
 import type { FormateurProfile } from '@/lib/formateurs';
 import type { HubFormationFilterOption } from '@/lib/formateurs/hub-formation-filter-options';
@@ -53,14 +54,14 @@ function HubSelect({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <label htmlFor={id} className="sr-only">
+      <label htmlFor={id} className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
         {label}
       </label>
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="formateurs-hub-select w-full min-h-11 appearance-none rounded-lg border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm font-medium text-[#101936] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        className="formateurs-hub-select w-full min-h-11 appearance-none rounded-xl border border-[#DAE3F0] bg-white px-3.5 py-2.5 pr-10 text-sm font-medium text-[#101936] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
       >
         <option value="all">{placeholder}</option>
         {children}
@@ -98,107 +99,119 @@ export function FormateursIaHubClient({ formateurs, formationOptions }: Props) {
   }, []);
 
   const empty = visibleIds.size === 0;
+  const visibleCount = visibleIds.size;
 
   return (
     <div className="min-w-0">
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4">
-        <HubSelect
-          id="formateurs-filtre-domaine"
-          label="Spécialité"
-          placeholder="Spécialité"
-          value={domaineId}
-          onChange={(v) => setDomaineId(v as FormateursFiltreId)}
-        >
-          {DOMAIN_OPTIONS.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.label}
-            </option>
-          ))}
-        </HubSelect>
-
-        <HubSelect
-          id="formateurs-filtre-niveau"
-          label="Niveau"
-          placeholder="Niveau"
-          value={filtres.niveau === 'all' ? 'all' : String(filtres.niveau)}
-          onChange={(v) =>
-            setFiltres((prev) => ({
-              ...prev,
-              niveau: v === 'all' ? 'all' : (Number(v) as FormateurIaHubFiltreNiveau),
-            }))
-          }
-        >
-          {NIVEAU_OPTIONS.map((opt) => (
-            <option key={String(opt.id)} value={String(opt.id)}>
-              {opt.label}
-            </option>
-          ))}
-        </HubSelect>
-
-        <HubSelect
-          id="formateurs-filtre-zone"
-          label="Zone d’intervention"
-          placeholder="Zone d’intervention"
-          value={filtres.zone}
-          onChange={(v) =>
-            setFiltres((prev) => ({ ...prev, zone: v as FormateurIaHubFiltreZone }))
-          }
-        >
-          {ZONE_OPTIONS.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.label}
-            </option>
-          ))}
-        </HubSelect>
-      </div>
-
-      <details className="mt-4 rounded-lg border border-slate-200/90 bg-[#F8FAFC] px-4 py-3">
-        <summary className="cursor-pointer list-none text-sm font-semibold text-[#101936] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] [&::-webkit-details-marker]:hidden">
-          {D.moreFiltersLabel}
-        </summary>
-        <div className="mt-4 max-w-md">
-          <label
-            htmlFor="formateurs-filtre-formation"
-            className="text-sm font-semibold text-[#101936]"
+      <div className="mt-8 rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-4">
+          <HubSelect
+            id="formateurs-filtre-domaine"
+            label="Spécialité"
+            placeholder="Toutes les spécialités"
+            value={domaineId}
+            onChange={(v) => setDomaineId(v as FormateursFiltreId)}
           >
-            {D.formationFilterLabel}
-          </label>
-          <select
-            id="formateurs-filtre-formation"
-            value={filtres.formation}
-            onChange={(e) =>
-              setFiltres((prev) => ({
-                ...prev,
-                formation: e.target.value as FormateurIaHubFiltreFormation,
-              }))
-            }
-            className="formateurs-hub-select mt-2 w-full min-h-11 appearance-none rounded-lg border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm font-medium text-[#101936] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
-          >
-            <option value="all">Toutes les formations</option>
-            {formationOptions.map((opt) => (
+            {DOMAIN_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
                 {opt.label}
               </option>
             ))}
-          </select>
-        </div>
-      </details>
+          </HubSelect>
 
-      {hasActiveFilter ? (
-        <div className="mt-4">
-          <button
-            type="button"
-            onClick={reset}
-            className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#101936] hover:border-[#377CF3]/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+          <HubSelect
+            id="formateurs-filtre-niveau"
+            label="Niveau"
+            placeholder="Tous les niveaux"
+            value={filtres.niveau === 'all' ? 'all' : String(filtres.niveau)}
+            onChange={(v) =>
+              setFiltres((prev) => ({
+                ...prev,
+                niveau: v === 'all' ? 'all' : (Number(v) as FormateurIaHubFiltreNiveau),
+              }))
+            }
           >
-            {D.resetLabel}
-          </button>
+            {NIVEAU_OPTIONS.map((opt) => (
+              <option key={String(opt.id)} value={String(opt.id)}>
+                {opt.label}
+              </option>
+            ))}
+          </HubSelect>
+
+          <HubSelect
+            id="formateurs-filtre-zone"
+            label="Zone d’intervention"
+            placeholder="Toutes les zones"
+            value={filtres.zone}
+            onChange={(v) =>
+              setFiltres((prev) => ({ ...prev, zone: v as FormateurIaHubFiltreZone }))
+            }
+          >
+            {ZONE_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
+          </HubSelect>
         </div>
-      ) : null}
+
+        <details className="group mt-4 rounded-xl border border-[#DAE3F0]/90 bg-[#F8FAFC] px-4 py-3">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[#101936] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] [&::-webkit-details-marker]:hidden">
+            <span>{D.moreFiltersLabel}</span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-slate-500 motion-safe:transition-transform motion-safe:group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <div className="mt-4 max-w-lg">
+            <label
+              htmlFor="formateurs-filtre-formation"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500"
+            >
+              {D.formationFilterLabel}
+            </label>
+            <select
+              id="formateurs-filtre-formation"
+              value={filtres.formation}
+              onChange={(e) =>
+                setFiltres((prev) => ({
+                  ...prev,
+                  formation: e.target.value as FormateurIaHubFiltreFormation,
+                }))
+              }
+              className="formateurs-hub-select w-full min-h-11 appearance-none rounded-xl border border-[#DAE3F0] bg-white px-3.5 py-2.5 pr-10 text-sm font-medium text-[#101936] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            >
+              <option value="all">Toutes les formations</option>
+              {formationOptions.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </details>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-slate-600" aria-live="polite">
+            {empty
+              ? D.emptyMessage
+              : `${visibleCount} formateur${visibleCount > 1 ? 's' : ''} affiché${visibleCount > 1 ? 's' : ''}`}
+          </p>
+          {hasActiveFilter ? (
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex min-h-10 items-center rounded-lg border border-[#DAE3F0] bg-white px-4 py-2 text-sm font-semibold text-[#101936] hover:border-[#377CF3]/40 hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            >
+              {D.resetLabel}
+            </button>
+          ) : null}
+        </div>
+      </div>
 
       {empty ? (
         <p
-          className="mt-8 rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-base text-slate-700"
+          className="mt-8 rounded-2xl border border-[#DAE3F0] bg-white px-4 py-8 text-center text-base text-slate-700 shadow-sm"
           role="status"
         >
           {D.emptyMessage}{' '}
@@ -213,7 +226,7 @@ export function FormateursIaHubClient({ formateurs, formationOptions }: Props) {
       ) : null}
 
       <ul
-        className="mt-6 grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
+        className="mt-8 grid list-none grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         aria-live="polite"
       >
         {formateurs.map((f, index) => (

@@ -6,6 +6,7 @@ import {
   FormateursHeroSection,
   FormateursNavyCtaSection,
   FormateursRecrutementBandSection,
+  FormateursTrustStripSection,
 } from '@/components/formateurs/FormateursLandingSections';
 import { JsonLd } from '@/components/JsonLd';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -96,6 +97,7 @@ export default async function FormateursPage() {
       />
 
       <FormateursHeroSection />
+      <FormateursTrustStripSection />
       <FormateursDirectorySection formateurs={formateurs} />
       <FormateursNavyCtaSection />
       <FormateursRecrutementBandSection />

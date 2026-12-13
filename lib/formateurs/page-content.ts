@@ -23,7 +23,7 @@ export const FORMATEURS_DIRECTORY_SECTION = {
 
 export const FORMATEURS_NAVY_CTA = {
   heading: 'Quelle formation pour votre équipe ?',
-  buttonLabel: 'Prendre rendez-vous',
+  /** Libellé via `<CtaVisio />` (CTA_RDV_LABEL). */
   visioSrc: 'formateurs-bandeau-rdv',
   catalogueLinkLabel: 'Parcourir les programmes',
 } as const;

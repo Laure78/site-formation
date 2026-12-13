@@ -82,7 +82,7 @@ export function FormateurProfileExperienceSection({
         {draftNotice ? <p className="mt-4 text-sm text-slate-600">{draftNotice}</p> : null}
 
         {hasFormationsPro ? (
-          <div className="mt-8 rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-3">
+          <div className="mt-8 rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] px-4 py-3.5 shadow-sm">
             <p className="text-sm font-semibold text-[#101936]">Formation professionnelle</p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
               {formateur.formationsProfessionnelles!.map((label) => (

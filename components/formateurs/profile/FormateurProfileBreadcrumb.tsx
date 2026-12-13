@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { LINKS } from '@/lib/internal-links';
-import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 type Props = {
   currentName: string;
@@ -8,21 +7,31 @@ type Props = {
 
 export function FormateurProfileBreadcrumb({ currentName }: Props) {
   return (
-    <nav aria-label="Fil d’Ariane" className="text-sm text-ofc-ink-muted">
-      <ol className="flex flex-wrap items-center gap-1.5">
+    <nav aria-label="Fil d’Ariane" className="text-sm text-slate-600">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <li>
-          <Link href={LINKS.home} className={OFC_LINK}>
+          <Link
+            href={LINKS.home}
+            className="underline decoration-slate-300 underline-offset-2 hover:text-[#377CF3]"
+          >
             Accueil
           </Link>
         </li>
-        <li aria-hidden>·</li>
+        <li className="text-slate-400" aria-hidden>
+          /
+        </li>
         <li>
-          <Link href={LINKS.formateurs} className={OFC_LINK}>
+          <Link
+            href={LINKS.formateurs}
+            className="underline decoration-slate-300 underline-offset-2 hover:text-[#377CF3]"
+          >
             Formateurs
           </Link>
         </li>
-        <li aria-hidden>·</li>
-        <li className="font-medium text-ofc-ink">{currentName}</li>
+        <li className="text-slate-400" aria-hidden>
+          /
+        </li>
+        <li className="font-medium text-[#101936]">{currentName}</li>
       </ol>
     </nav>
   );

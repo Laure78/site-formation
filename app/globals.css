@@ -2548,44 +2548,33 @@
     }
   }
 
-  /* Hub /formateurs — hero épuré, cartes statiques, filtre catalogue */
+  /* Hub /formateurs — hero aligné hubs ressources / accueil */
   .formateurs-hub-hero {
-    padding-top: 0.75rem;
-    padding-bottom: 1.25rem;
-  }
-
-  @media (min-width: 768px) {
-    .formateurs-hub-hero {
-      padding-top: 1rem;
-      padding-bottom: 1.5rem;
-    }
-  }
-
-  .formateurs-hub-hero__inner {
-    @apply px-5 sm:px-0;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .formateurs-hub-hero__title {
-    margin-top: 0.5rem;
     font-size: 1.75rem;
     line-height: 1.2;
   }
 
   @media (min-width: 768px) {
     .formateurs-hub-hero__title {
-      font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.5rem);
+      font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.625rem);
       line-height: 1.15;
     }
   }
 
   .formateurs-hub-hero__lead {
-    margin-top: 0.75rem;
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
-  .formateurs-hub-hero__actions {
-    margin-top: 1.25rem;
+  @media (min-width: 768px) {
+    .formateurs-hub-hero__lead {
+      font-size: 1.0625rem;
+    }
   }
 
   /* Hub /etudes-de-cas — hero compact sous le fil d'Ariane */
@@ -2777,19 +2766,15 @@
   }
 
   .formateurs-hub-profiles-section {
-    padding-top: 1rem;
-    padding-bottom: 2.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
   }
 
   @media (min-width: 768px) {
     .formateurs-hub-profiles-section {
-      padding-top: 1.25rem;
-      padding-bottom: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 3.75rem;
     }
-  }
-
-  .formateurs-hub-profiles-section__inner {
-    @apply px-5 sm:px-0;
   }
 
   .formateurs-hub-select {
@@ -2822,17 +2807,13 @@
   }
 
   .formateurs-hub-maquette-photo-band {
-    aspect-ratio: 2 / 1;
-    max-height: 7rem;
+    aspect-ratio: 4 / 3;
+    max-height: 13.5rem;
   }
 
-  .formateurs-maquette-hero-image {
-    max-height: min(44vw, 16rem);
-  }
-
-  @media (min-width: 1024px) {
-    .formateurs-maquette-hero-image {
-      max-height: 19rem;
+  @media (min-width: 640px) {
+    .formateurs-hub-maquette-photo-band {
+      max-height: 14.5rem;
     }
   }
 

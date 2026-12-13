@@ -8,6 +8,8 @@ type Props = {
   formateur: FormateurProfile;
 };
 
+const ICON_STROKE = 1.875;
+
 export function FormateurProfileStats({ formateur }: Props) {
   const stats = getFormateurProfileComputedStats(formateur);
 
@@ -18,23 +20,22 @@ export function FormateurProfileStats({ formateur }: Props) {
   ] as const;
 
   return (
-    <div className={FORMATEUR_PROFILE_REASSURANCE_STRIP}>
-      <div className={`${OFC_SECTION_INNER} py-5 sm:py-6`}>
-        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-0">
-          {items.map(({ Icon, label }, index) => {
-            const isLast = index === items.length - 1;
-            return (
-              <li
-                key={label}
-                className={`flex items-center justify-center gap-3 px-3 py-1 text-center ${
-                  !isLast ? 'sm:border-r sm:border-slate-200/90' : ''
-                }`}
-              >
-                <Icon className="h-6 w-6 shrink-0 text-[#377CF3]" strokeWidth={2} aria-hidden />
-                <span className="text-sm font-semibold text-[#101936] sm:text-[15px]">{label}</span>
-              </li>
-            );
-          })}
+    <div
+      className={FORMATEUR_PROFILE_REASSURANCE_STRIP}
+      aria-label="Indicateurs profil formateur"
+    >
+      <div className={`${OFC_SECTION_INNER} max-w-6xl px-4 py-4 sm:px-6 md:py-5 lg:px-8`}>
+        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+          {items.map(({ Icon, label }) => (
+            <li key={label} className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15">
+                <Icon className="h-5 w-5" strokeWidth={ICON_STROKE} aria-hidden />
+              </span>
+              <span className="font-display text-sm font-bold text-[#101936] md:text-[0.9375rem]">
+                {label}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
