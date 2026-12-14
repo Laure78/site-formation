@@ -23,6 +23,8 @@ type Props = {
   h1: string;
   tagline: string;
   introParagraphs: readonly string[];
+  /** Contenu sous la présentation (ex. bouton LinkedIn Laure). */
+  afterPresentation?: ReactNode;
   conversion?: 'organisme' | 'custom';
   visioSrc?: string;
   primaryCta?: { href: string; label: string };
@@ -38,6 +40,7 @@ export function FormateurProfileHeroSection({
   h1,
   tagline,
   introParagraphs,
+  afterPresentation,
   conversion = 'organisme',
   visioSrc = 'formateur-profil-hero',
   primaryCta,
@@ -80,6 +83,7 @@ export function FormateurProfileHeroSection({
                 {paragraph}
               </p>
             ))}
+            {afterPresentation ? <div className="mt-5">{afterPresentation}</div> : null}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {conversion === 'custom' && primaryCta ? (
                 <>

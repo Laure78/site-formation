@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { FormateurLaureOlivieExtras } from '@/components/formateurs/laure-olivie/FormateurLaureOlivieExtras';
 import { FormateurProfileIaPage } from '@/components/formateurs/profile/FormateurProfileIaPage';
+import { LinkedInButton } from '@/components/LinkedInButton';
 import type { FormateurProfile } from '@/lib/formateurs';
 import {
   LAURE_EXPERTISE_CARDS,
@@ -38,6 +39,7 @@ export function FormateurLaureOliviePage({ formateur }: Props) {
       expertiseIcons={EXPERTISE_ICONS}
       getPageJsonLd={getLaureOliviePageJsonLd}
       mailage={LAURE_MAILLAGE}
+      afterPresentation={<LinkedInButton variant="button" />}
       extraSections={<FormateurLaureOlivieExtras />}
     />
   );

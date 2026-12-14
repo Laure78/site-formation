@@ -5,7 +5,19 @@ import {
   LAURE_OLIVIE_PATH,
 } from '@/lib/formateurs/laure-olivie/laure-olivie-content';
 import type { FormateurProfile } from '@/lib/formateurs/types';
-import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
+import {
+  SCHEMA_LINKEDIN_PROFILE_URL,
+  SCHEMA_PUBLIC_SITE_URL,
+} from '@/lib/schema-constants';
+
+/** sameAs Person page formateur — LinkedIn sans doublon. */
+function personSameAsWithLinkedIn(existing?: readonly string[]): string[] {
+  const list = [...(existing ?? [])];
+  if (!list.includes(SCHEMA_LINKEDIN_PROFILE_URL)) {
+    list.push(SCHEMA_LINKEDIN_PROFILE_URL);
+  }
+  return list;
+}
 
 const KNOWS_ABOUT = [
   'intelligence artificielle BTP',
@@ -45,6 +57,7 @@ export function getLaureOliviePageJsonLd(
     description: formateur.parcours,
     url: pageUrl,
     ...(image ? { image } : {}),
+    sameAs: personSameAsWithLinkedIn(),
     knowsAbout: [...KNOWS_ABOUT],
     worksFor: { '@id': orgId },
     hasOccupation: {

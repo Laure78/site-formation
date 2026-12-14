@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Calendar, Mail, MapPin, Phone } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { ContactPreserveDevisLink } from '@/components/contact/ContactPreserveDevisLink';
+import { LinkedInButton } from '@/components/LinkedInButton';
 import {
   CONTACT_COORDINATES_INTRO,
   CONTACT_LOCATION_LABEL,
@@ -104,6 +105,9 @@ export function ContactPageIntro() {
             <span>{CONTACT_LOCATION_LABEL}</span>
           </li>
         </ul>
+        <div className="mt-4">
+          <LinkedInButton variant="button" className="w-full sm:w-auto" />
+        </div>
         <p className="mt-3 text-xs text-ofc-ink-subtle">
           {CONTACT_RECLAMATION_LINE}{' '}
           <Link href={LINKS.reclamations} className="font-medium text-[#377CF3] underline">

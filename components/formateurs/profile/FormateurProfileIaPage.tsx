@@ -42,6 +42,8 @@ type Props = {
   getPageJsonLd: FormateurIaPageSchemaFn;
   mailage: readonly { href: string; label: string }[];
   extraSections?: ReactNode;
+  /** Sous la présentation du hero (ex. LinkedIn Laure). */
+  afterPresentation?: ReactNode;
 };
 
 export function FormateurProfileIaPage({
@@ -51,6 +53,7 @@ export function FormateurProfileIaPage({
   getPageJsonLd,
   mailage,
   extraSections,
+  afterPresentation,
 }: Props) {
   const base = SITE_CONFIG.url.replace(/\/$/, '');
   const fullName = `${formateur.prenom} ${formateur.nom}`;
@@ -72,6 +75,7 @@ export function FormateurProfileIaPage({
         h1={fullName}
         tagline={content.tagline || formateur.intitule}
         introParagraphs={content.introParagraphs}
+        afterPresentation={afterPresentation}
         visioSrc={content.visioSrc}
       />
 

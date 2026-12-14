@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { FooterGoogleReviewsBadge } from '@/components/FooterGoogleReviewsBadge';
+import { LinkedInButton } from '@/components/LinkedInButton';
 import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { requestCookieConsentDialog } from '@/lib/cookie-consent';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
@@ -249,6 +250,9 @@ export function Footer() {
                   </ContactIcon>
                   {SITE.footer.locationLine}
                 </span>
+              </li>
+              <li className="pt-1.5">
+                <LinkedInButton variant="icon" />
               </li>
             </ul>
           </nav>
