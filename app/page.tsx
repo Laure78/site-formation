@@ -1,18 +1,9 @@
 import type { Metadata } from 'next';
-import { AccueilHeroSection } from '@/components/landing/AccueilHeroSection';
-import { AccueilDiagnosticIaBtpSection } from '@/components/landing/accueil/AccueilDiagnosticIaBtpSection';
-import { AccueilDeuxOffresSection } from '@/components/landing/accueil/AccueilDeuxOffresSection';
-import { AccueilFormationsIaMaquetteSection } from '@/components/landing/accueil/AccueilFormationsIaMaquetteSection';
-import { AccueilParcoursMetiersMaquetteSection } from '@/components/landing/accueil/AccueilParcoursMetiersMaquetteSection';
-import { AccueilPositionnementTerrainSection } from '@/components/landing/accueil/AccueilPositionnementTerrainSection';
-import { AccueilResultatsPourquoiSection } from '@/components/landing/accueil/AccueilResultatsPourquoiSection';
-import { AccueilRessourcesGratuitesSection } from '@/components/landing/accueil/AccueilRessourcesGratuitesSection';
-import { AccueilMethodeAccompagnementSection } from '@/components/landing/accueil/AccueilMethodeAccompagnementSection';
-import { AccueilPreuvesConfianceSection } from '@/components/landing/accueil/AccueilPreuvesConfianceSection';
-import { AccueilFaqSection } from '@/components/landing/accueil/AccueilFaqSection';
-import { AccueilCtaFinalSection } from '@/components/landing/accueil/AccueilCtaFinalSection';
-import { RevealShell } from '@/components/motion/RevealShell';
-import { ACCUEIL_MOTION_REVEAL } from '@/components/landing/accueil/accueil-maquette-icons';
+import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/AccueilHeroSection';
+import {
+  AccueilExemple, AccueilTerrain, AccueilFormats, AccueilQuestions, AccueilContact,
+} from '@/components/landing/accueil/AccueilVente';
+import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
 import { buildHomeFAQPageJsonLd } from '@/lib/faq';
 import { JsonLd } from '@/components/JsonLd';
@@ -92,21 +83,14 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="accueil-maquette accueil-home">
+    <div className={styles.page}>
       <AccueilHeroSection />
-      <AccueilPositionnementTerrainSection />
-      <AccueilResultatsPourquoiSection />
-      <AccueilDeuxOffresSection />
-      <AccueilFormationsIaMaquetteSection />
-      <AccueilParcoursMetiersMaquetteSection />
-      <AccueilPreuvesConfianceSection />
-      <AccueilFaqSection />
-      <AccueilRessourcesGratuitesSection />
-      <AccueilDiagnosticIaBtpSection />
-      <AccueilMethodeAccompagnementSection />
-      <RevealShell distance={ACCUEIL_MOTION_REVEAL.distance}>
-        <AccueilCtaFinalSection />
-      </RevealShell>
+      <AccueilChoixSection />
+      <AccueilExemple />
+      <AccueilTerrain />
+      <AccueilFormats />
+      <AccueilQuestions />
+      <AccueilContact />
 
       <JsonLd id="schema-home-unified-graph" schema={buildHomeUnifiedGraphJsonLd()} />
       <JsonLd id="faq-schema-home" schema={HOME_FAQ_PAGE_JSON_LD} />

@@ -53,7 +53,7 @@ export function AccueilPositionnementTerrainSection() {
         aria-labelledby="accueil-experience-terrain-title"
       >
         <RevealGroupShell
-          className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12"
+          className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_10.5rem] lg:items-start lg:gap-10"
           staggerMs={ACCUEIL_MOTION_REVEAL.staggerMs}
           distance={ACCUEIL_MOTION_REVEAL.distance}
         >
@@ -82,23 +82,24 @@ export function AccueilPositionnementTerrainSection() {
             </p>
           </div>
 
-          <figure className="relative order-1 mx-auto w-full max-w-sm lg:order-2 lg:mx-0 lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#F2F2F2] ring-1 ring-[#DAE3F0]">
+          <figure className="relative order-1 mx-auto w-[8.5rem] sm:w-[9.5rem] lg:order-2 lg:mx-0 lg:w-[10.5rem]">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-[#F2F2F2] ring-1 ring-[#DAE3F0]">
               <Image
                 src={laure.photo.src}
                 alt={laure.photo.alt}
                 fill
                 className="object-cover"
-                style={{ objectPosition: laure.photo.objectPosition ?? '50% 12%' }}
-                sizes="(max-width: 1024px) 80vw, 420px"
+                style={{ objectPosition: laure.photo.objectPosition ?? '50% 18%' }}
+                sizes="168px"
+                quality={85}
                 priority={false}
               />
             </div>
-            <figcaption className="mt-3 flex items-baseline gap-3">
-              <span className="font-display text-4xl font-extrabold tabular-nums text-[#377CF3] md:text-5xl">
+            <figcaption className="mt-3 flex items-baseline gap-2">
+              <span className="font-display text-3xl font-extrabold tabular-nums text-[#377CF3]">
                 {formatAnneesExperienceBTPCourt().replace(/\s*ans$/, '')}
               </span>
-              <span className="text-sm font-semibold leading-snug text-[#081A3D] md:text-base">
+              <span className="text-xs font-semibold leading-snug text-[#081A3D]">
                 années d&apos;expérience
                 <br />
                 dans le BTP
@@ -144,7 +145,7 @@ export function AccueilPositionnementTerrainSection() {
               key={f.id}
               className="flex h-full flex-col overflow-hidden rounded-xl border border-[#DAE3F0] bg-white shadow-sm"
             >
-              <div className="relative aspect-[7/9] bg-[#F2F2F2]">
+              <div className="relative aspect-[4/5] bg-[#F2F2F2]">
                 <Image
                   src={f.photo.src}
                   alt={f.photo.alt}

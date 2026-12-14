@@ -26,8 +26,8 @@ export const FORMATEUR_MAQUETTE_HUB_PORTRAIT_IMAGE =
 /** Cadrage vertical par défaut — buste, yeux dans le tiers supérieur. */
 export const FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION = '50% 16%' as const;
 
-/** Médaillon PNG — hub en cover 7:9 (même rendu rectangulaire que les portraits JPG). */
-export const FORMATEUR_MAQUETTE_HUB_COVER_PORTRAIT_IDS = ['manuel-gomez'] as const;
+/** Portraits encore au format médaillon — cover 7:9 pour aligner le cadre. */
+export const FORMATEUR_MAQUETTE_HUB_COVER_PORTRAIT_IDS = [] as const;
 
 export function formateurHubMaquetteUsesCoverPortrait(formateurId: string): boolean {
   return (FORMATEUR_MAQUETTE_HUB_COVER_PORTRAIT_IDS as readonly string[]).includes(

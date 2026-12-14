@@ -2,7 +2,7 @@
  * Données page d'accueil — source unique, valeurs issues du code existant (jamais inventées).
  */
 import { getFormationByCode, isFormationSurDevis, libellePrixSessionHt } from '@/data/formations';
-import { isFormationCataloguePublished } from '@/lib/formation-catalogue-visibility';
+import { isFormationCataloguePublished, isFormationCatalogueRetired } from '@/lib/formation-catalogue-visibility';
 import { catalogueNiveauLabel } from '@/lib/formations-catalogue-display';
 import { formatNoteSatisfactionSur5 } from '@/lib/data/indicateurs-resultats';
 import { LINKS } from '@/lib/internal-links';
@@ -39,7 +39,7 @@ const ACCUEIL_FORMAT_FORMATION = SITE_FORMATION_MODALITE_ENCART;
 
 /** Chapô hero accueil — tâche concrète, documents réels. */
 export const ACCUEIL_HERO_LEAD =
-  'Vos équipes travaillent sur leurs propres devis, dossiers d’appels d’offres et comptes rendus de chantier.' as const;
+  'À partir de leurs propres dossiers, vos équipes apprennent à analyser un DCE, à préparer un devis et à rédiger un compte rendu de chantier.' as const;
 
 export const ACCUEIL_HERO_EYEBROW = 'En présentiel · Île-de-France' as const;
 
@@ -80,7 +80,10 @@ export function getAccueilChoixMetierCards(): readonly AccueilChoixMetierCarte[]
     },
   ];
 
-  return specs.map((spec) => {
+  const visibles = specs.filter(({ code }) =>
+    isFormationCataloguePublished(code) && !isFormationCatalogueRetired(code) && getFormationByCode(code),
+  );
+  return visibles.map((spec) => {
     const f = getFormationByCode(spec.code);
     const tarifHt = f?.tarifParticipantHt;
     const tarifLine =

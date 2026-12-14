@@ -347,7 +347,7 @@ export const PHOTOS = {
     alt: 'Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     width: 682,
     height: 1024,
-    objectPosition: '50% 12%',
+    objectPosition: '50% 18%',
   },
   /** Portraits intervenants catalogue — page /formateurs (visuels fournis, usage interne OFC). */
   formateurThomasGarnier: {
@@ -365,12 +365,11 @@ export const PHOTOS = {
     objectPosition: '50% 18%',
   },
   formateurManuelGomez: {
-    src: '/images/formateurs/manuel-gomez.png',
+    src: '/images/formateurs/manuel-gomez.jpg',
     alt: 'Manuel Gomez, formateur en intelligence artificielle appliquée au BTP',
-    width: 286,
-    height: 272,
-    /** Hub maquette : cover dans le cadre 7:9 (fichier source en médaillon). */
-    objectPosition: '50% 14%',
+    width: 796,
+    height: 1024,
+    objectPosition: '50% 16%',
   },
   formateurChristopheDelgery: {
     src: '/images/formateurs/christophe-delgery.jpg',
@@ -1260,8 +1259,8 @@ export const PHOTOS = {
   accueilHeroEquipeBtp: {
     src: '/images/accueil/01-hero-equipe-btp.webp',
     alt: 'Équipe BTP en formation IA — collaboration autour d’un ordinateur portable',
-    width: 538,
-    height: 239,
+    width: 1280,
+    height: 720,
   },
 
   /** Accueil maquette — session présentiel salle BTP. */
@@ -1276,16 +1275,16 @@ export const PHOTOS = {
   accueilCarteFormationsIa: {
     src: '/images/accueil/02-formation-ia-ordinateur-plans.webp',
     alt: 'Ordinateur portable, casque et plans — formation IA BTP',
-    width: 196,
-    height: 195,
+    width: 1152,
+    height: 864,
   },
 
   /** Accueil maquette — carte « Parcours métiers » (chantier et grue). */
   accueilCarteParcoursMetiers: {
     src: '/images/accueil/03-parcours-metiers-chantier.webp',
     alt: 'Chantier BTP avec grue — parcours métiers et IA',
-    width: 174,
-    height: 180,
+    width: 1152,
+    height: 864,
   },
 
   /** Accueil maquette — bandeau CTA final (chantier). */

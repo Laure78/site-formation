@@ -27,7 +27,6 @@ import { getLaureOlivieSchemaPersonDescription } from '@/lib/laure-olivie-profil
 import { LINKS } from '@/lib/internal-links';
 import {
   isParcoursMetierPublished,
-  isParcoursMetiers2027Visible,
 } from '@/lib/parcours-metiers-2027-visibility';
 import {
   formatOrganismeQualiopiCourt,
@@ -104,43 +103,23 @@ export const FAQ_IA_BTP_METIERS_CHANTIER_SEO: readonly FAQItem[] = [
   },
 ];
 
-/**
- * FAQ page d'accueil — 6 questions visibles (public, AI Act, prérequis, déroulé, OPCO, intra, lieu).
- * Source unique accordion + JSON-LD FAQPage (`buildHomeFAQPageJsonLd`).
- */
-
-const FAQ_HOME_PARCOURS_MAILLAGE = isParcoursMetiers2027Visible()
-  ? ` et les <a href="${LINKS.parcoursMetiers}">parcours métiers</a>`
-  : '';
-
+/** Source commune à l’accordéon et aux données structurées de l’accueil. */
 export const FAQ_ITEMS_HOME: readonly FAQItem[] = [
   {
-    q: 'À qui s’adressent les formations IA pour le BTP ?',
-    a: `Dirigeants de PME du bâtiment et des travaux publics, conducteurs de travaux, chargés d’affaires, assistants travaux et fonctions support — sans prérequis technique pour le niveau 1. Voir la page <a href="${LINKS.formationIaDirigeantPmeBtp}">formation IA pour les PME du BTP</a>, le <a href="${LINKS.formations}">catalogue</a>${FAQ_HOME_PARCOURS_MAILLAGE}.`,
+    q: 'Quel niveau choisir pour mon équipe ?',
+    a: 'Le niveau débutant convient pour une première utilisation de ChatGPT ou Claude. Le niveau avancé porte sur une tâche métier. Le niveau approfondi permet de construire et de tester un outil. Vérifiez les prérequis sur chaque fiche du <a href="' + LINKS.formations + '">catalogue</a>.',
   },
   {
-    q: 'IA et AI Act : quelles obligations pour une PME du BTP ?',
-    a: `Depuis le 2 février 2025, l&apos;article 4 du règlement européen sur l&apos;intelligence artificielle impose aux fournisseurs et aux déployeurs de systèmes d&apos;IA de prendre des mesures adaptées pour favoriser la maîtrise de l&apos;IA par les personnes qui les utilisent pour leur compte. Cette obligation concerne également une PME du BTP qui utilise des outils comme ChatGPT ou Claude dans son activité professionnelle. ${ORGANISME_FORMATION_QUALIOPI} dispense les formations sous la marque ${MARQUE_COMMERCIALE}.<br /><br />Concrètement, une entreprise du BTP doit tenir compte des compétences de ses collaborateurs, de leurs missions et des risques liés aux outils utilisés. Elle peut les sensibiliser à la confidentialité des documents, à la vérification des résultats générés et aux limites de l&apos;IA.<br /><br />L&apos;article 4 n&apos;impose pas une formation certifiante, un nombre d&apos;heures minimum ni un certificat individuel obligatoire. Une formation pratique peut contribuer à une démarche de maîtrise de l&apos;IA, mais ne garantit pas à elle seule la conformité.<br /><br />Selon les usages, d&apos;autres obligations peuvent s&apos;appliquer, notamment le RGPD et certaines dispositions de transparence de l&apos;AI Act. Tous les usages de ChatGPT ne constituent pas des systèmes à haut risque au sens du règlement.<br /><br />Références : règlement (UE) 2024/1689, article 4 ; règlement modificatif (UE) 2026/1744 ; texte consolidé EUR-Lex. <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-4" rel="noopener nofollow" target="_blank">AI Act Service Desk — article 4</a> · <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02024R1689-20260727" rel="noopener nofollow" target="_blank">EUR-Lex — texte consolidé</a><br /><br />En savoir plus : <a href="${LINKS.formationIaHub}">formation IA pour le BTP</a> · <a href="${LINKS.formations}">catalogue des formations IA BTP</a>.`,
+    q: 'Peut-on travailler sur nos propres documents ?',
+    a: 'Oui. Choisissez un exemple que votre entreprise autorise à utiliser en formation. Retirez les données sensibles et les noms des clients. Si le dossier est confidentiel, nous pouvons utiliser un cas fictif.',
   },
   {
-    q: 'Faut-il des compétences techniques en IA ?',
-    a: `Non pour le niveau 1 : la formation est conçue pour des professionnels du BTP sans prérequis technique. On travaille sur vos documents réels (devis, CR, emails), avec relecture humaine. Les autres programmes précisent leurs prérequis sur chaque fiche du <a href="${LINKS.formations}">catalogue</a>.`,
+    q: 'Comment vérifie-t-on ce que produit l’IA ?',
+    a: 'Votre équipe retrouve chaque information dans la pièce d’origine. Pour un appel d’offres, elle contrôle par exemple les délais dans le règlement de consultation. Toute information absente reste à confirmer avant diffusion.',
   },
   {
-    q: 'Comment se déroulent les formations ?',
-    a: `${MODALITE_FORMATIONS_PRESENTIEL} Sessions courtes (4 h à 14 h) avec exercices guidés sur des cas BTP, anonymisés si besoin. Un échange préalable permet de cadrer métier, niveau et format — <a href="${LINKS.prendreRdv}">visio découverte gratuite</a> ou <a href="${LINKS.contact}">contact</a>.`,
-  },
-  {
-    q: 'Les formations sont-elles éligibles à une prise en charge OPCO ?',
-    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Voir <a href="${LINKS.financement}">financement Constructys — formation IA BTP</a>. La certification Qualiopi ne garantit pas le financement.`,
-  },
-  {
-    q: 'Proposez-vous des formations sur mesure ?',
-    a: `Oui — intra-entreprise en présentiel en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes. Programme adapté à vos métiers et documents. Voir <a href="${LINKS.formationIaIntraEntrepriseBtp}">formation IA intra-entreprise BTP</a> ou <a href="${LINKS.contact}">demander un devis</a>.`,
-  },
-  {
-    q: 'Où se déroulent les formations ?',
-    a: `${MODALITE_FORMATIONS_STANDARD} Zones détaillées : <a href="${LINKS.formationIleDeFrance}">Île-de-France</a>, <a href="${LINKS.formationIaBtpBordeaux}">Bordeaux</a>, <a href="${LINKS.formationIaBtpLyon}">Lyon</a>, <a href="${LINKS.formationIaBtpNantes}">Nantes</a>, <a href="${LINKS.formationIaBtpRennes}">Rennes</a>.`,
+    q: 'Une prise en charge par notre OPCO est-elle possible ?',
+    a: `${FINANCEMENT_FORMULATION_COURTE} La décision revient à votre OPCO. <a href="${LINKS.financement}">Consulter les modalités de financement</a>.`,
   },
 ];
 

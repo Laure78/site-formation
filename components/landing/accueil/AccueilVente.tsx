@@ -1,0 +1,174 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { CtaDevis } from '@/components/CtaDevis';
+import { CtaVisio } from '@/components/CtaVisio';
+import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
+import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlerteTally';
+import { ACCUEIL_LOGOS_PARTENAIRES, getAccueilChoixMetierCards } from '@/lib/accueil-config';
+import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
+import { contactDevisHref } from '@/lib/contact-href';
+import {
+  formatNoteSatisfactionAffichageComplet,
+  formatPeriodeReferenceAffichage,
+} from '@/lib/data/indicateurs-resultats';
+import { FAQ_ITEMS_HOME } from '@/lib/faq';
+import { LINKS } from '@/lib/internal-links';
+import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
+import { POSITIONNEMENT_TERRAIN_LAURE } from '@/lib/positionnement-experience-btp';
+import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
+import styles from './AccueilVente.module.css';
+
+export function AccueilExemple() {
+  const chantier = getAccueilChoixMetierCards().find((carte) => carte.id === 'chantier');
+  return (
+    <section className={styles.tint} id="accueil-benefices-terrain" aria-labelledby="accueil-resultats-title">
+      <div className={styles.inner}>
+        <p className={styles.kicker}>Exercice de formation · Exemple fictif</p>
+        <h2 id="accueil-resultats-title">Des notes de chantier au relevé de décisions</h2>
+        <div className={styles.demo} id="accueil-methode-title">
+          <div>
+            <h3>Notes de réunion</h3>
+            <blockquote>
+              « Bâtiment B. Le menuisier envoie le plan de pose jeudi avant midi.
+              La date de livraison des portes reste à confirmer. »
+            </blockquote>
+          </div>
+          <div className={styles.sheet}>
+            <h3>Suivi des actions · Bâtiment B</h3>
+            <table aria-label="Relevé de décisions du bâtiment B, exemple fictif">
+              <thead>
+                <tr><th scope="col">Action</th><th scope="col">Qui ?</th><th scope="col">Quand ?</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Envoyer le plan de pose</th><td>Menuisier</td><td>Jeudi avant midi</td></tr>
+                <tr><th scope="row">Confirmer la date de livraison des portes</th><td>À préciser</td><td>À confirmer</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={styles.check}>
+          <strong>Le point à vérifier</strong> — Jeudi midi concerne le plan de pose. La date de livraison
+          des portes reste à confirmer. Le conducteur de travaux relit le document avant diffusion.
+        </p>
+        {chantier && <Link className={styles.textLink} href={chantier.href}>Voir la formation IA et conduite de travaux</Link>}
+      </div>
+    </section>
+  );
+}
+
+export function AccueilTerrain() {
+  const laure = POSITIONNEMENT_TERRAIN_LAURE;
+  return (
+    <section className={styles.inner} id="accueil-experience-terrain" aria-labelledby="accueil-experience-terrain-title">
+      <div className={styles.bio} id="accueil-equipe-btp">
+        <Image src={laure.photo.src} width={laure.photo.width} height={laure.photo.height}
+          alt={laure.photo.alt} sizes="(min-width: 700px) 155px, 85px" />
+        <div>
+          <p className={styles.kicker}>{laure.signatureName} · Fondatrice et formatrice</p>
+          <h2 id="accueil-experience-terrain-title">« {laure.h2} »</h2>
+          <p>
+            J’ai dirigé ALIA BTP dans les Yvelines. Avec mon équipe, je forme les PME du bâtiment et
+            des travaux publics à utiliser ChatGPT et Claude sur les documents qu’elles préparent au quotidien.
+          </p>
+          <div className={styles.links}>
+            <Link href={laure.ctaHref}>Mon parcours</Link>
+            <Link href={LINKS.formateurs}>Découvrir les formateurs</Link>
+          </div>
+        </div>
+      </div>
+      <div className={styles.proof}>
+        <div>
+          <h3 id="accueil-preuves-title">Satisfaction à chaud</h3>
+          <Link className={styles.textLink} href={LINKS.indicateursResultats}>
+            {formatNoteSatisfactionAffichageComplet()}
+          </Link>
+          <p>{formatPeriodeReferenceAffichage()}</p>
+          <div className={styles.links}>
+            <Link href={LINKS.avisClients}>Lire les avis clients</Link>
+            <Link href={QUALIOPI_LEGAL.certificatPdfHref}>Certificat Qualiopi (PDF)</Link>
+          </div>
+        </div>
+        <ul className={styles.logos} aria-label="Références et partenaires">
+          {ACCUEIL_LOGOS_PARTENAIRES.map((logo) => (
+            <li key={logo.id}>
+              <a href={logo.href}>
+                <Image src={logo.src} width={logo.width} height={logo.height}
+                  sizes="100px" alt={logo.alt} loading="lazy" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function AccueilFormats() {
+  return (
+    <section className={styles.tint} id="accueil-formats" aria-labelledby="titre-formats">
+      <div className={styles.inner}>
+        <h2 id="titre-formats">Quel format convient à votre entreprise ?</h2>
+        <div className={styles.formats}>
+          <div>
+            <h3>Former mon équipe dans nos locaux</h3>
+            <p>En intra, nous adaptons les exercices à vos métiers et à vos dossiers. Nous intervenons
+              en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes.</p>
+            <div className={styles.actions}>
+              <CtaDevis href={contactDevisHref({ src: 'accueil-intra' })} className={styles.mainBtn} />
+              <Link className={styles.textLink} href={LINKS.formationIaIntraEntrepriseBtp}>Les modalités de l’intra</Link>
+            </div>
+          </div>
+          <div>
+            <h3>Inscrire un collaborateur en session inter</h3>
+            <p>Votre collaborateur rejoint un groupe en présentiel en Île-de-France.
+              Les sessions inter sont organisées exclusivement avec nos partenaires FFB Artisans et FFB Métiers du bois.</p>
+            <div className={styles.actions}>
+              <Link className={styles.outline} href={LINKS.datesEtLieux}>Voir les dates des sessions inter</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AccueilQuestions() {
+  return (
+    <section className={styles.inner} id="accueil-faq" aria-labelledby="accueil-faq-heading">
+      <h2 id="accueil-faq-heading">Avant de choisir votre formation</h2>
+      <div className={styles.questions}><AccueilFaqMaquetteList items={FAQ_ITEMS_HOME} /></div>
+    </section>
+  );
+}
+
+export function AccueilContact() {
+  return (
+    <section className={styles.inner} aria-labelledby="accueil-cta-final">
+      <div className={styles.close}>
+        <div>
+          <h2 id="accueil-cta-final">Quel document prend le plus de temps à votre équipe ?</h2>
+          <p>Indiquez-nous le métier concerné, le nombre de participants, la ville et la tâche à travailler.</p>
+          <p>Exemple de demande — « Je souhaite former six conducteurs de travaux à la rédaction de comptes rendus de chantier, dans nos locaux à Versailles. »</p>
+        </div>
+        <div className={styles.closeActions}>
+          <CtaDevis href={contactDevisHref({ src: 'accueil-cta-final' })} className={styles.whiteBtn} />
+          <span>Vous préférez en discuter ?</span>
+          <CtaVisio src="accueil-cta-final" variant="inline" className={styles.rdv} />
+        </div>
+      </div>
+      <aside className={styles.extra} aria-label="Autres accès">
+        {isParcoursMetiers2027Visible() && (
+          <div className={styles.links} id="accueil-parcours-metiers">
+            <Link href={LINKS.parcoursMetiers}>{libelleDisponibiliteParcoursMetier()}</Link>
+            <AccueilParcoursMetiersAlerteTally className={styles.alert} />
+          </div>
+        )}
+        <div className={styles.links} id="accueil-ressources">
+          <Link href={LINKS.ressources}>Guides et ressources</Link>
+          <Link id="accueil-diagnostic-ia" href={LINKS.diagnostic}>Diagnostic IA gratuit</Link>
+          <Link href={LINKS.appelsOffres}>Veille appels d’offres</Link>
+        </div>
+      </aside>
+    </section>
+  );
+}
