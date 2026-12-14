@@ -43,7 +43,6 @@ const HeaderMobileDrawer = dynamic(
 
 const MOBILE_NAV_ICON: Record<string, LucideIcon> = {
   formations: GraduationCap,
-  sessions: Calendar,
   financement: Wallet,
   ressources: Layers,
   equipe: Building2,
@@ -193,10 +192,10 @@ export function Header() {
         ref={menuButtonRef}
         type="button"
         onClick={() => (mobileOpen ? setMobileOpen(false) : openMobileMenu())}
-        className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[8px] border px-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
+        className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
           mobileOpen
             ? 'border-[#081A3D] bg-[#081A3D] text-white'
-            : 'border-[#DAE3F0] bg-white text-[#081A3D] hover:border-[#377CF3]/40 hover:bg-[#F5F9FF]'
+            : 'border-[#DAE3F0] bg-white text-[#081A3D] shadow-[0_1px_2px_rgba(8,26,61,0.04)] hover:border-[#377CF3]/35 hover:bg-[#F5F9FF]'
         }`}
         aria-expanded={mobileOpen}
         aria-controls="header-mobile-drawer"
@@ -216,17 +215,17 @@ export function Header() {
           prepareSearchOpen();
           openSearch(event.currentTarget);
         }}
-        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl text-[#081A3D]/80 transition-colors hover:bg-white hover:text-[#081A3D] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full text-[#081A3D]/75 transition-colors hover:bg-[#EFF6FF] hover:text-[#081A3D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
         aria-label="Rechercher"
       >
         <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden />
       </button>
       <Link
         href={LINKS.contact}
-        className={`inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
+        className={`inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
           contactActive
-            ? ' bg-white font-semibold text-[#155EDD] shadow-sm'
-            : ' text-[#081A3D]/80 hover:bg-white hover:text-[#081A3D] hover:shadow-sm'
+            ? ' bg-[#EFF6FF] font-semibold text-[#155EDD]'
+            : ' text-[#081A3D]/75 hover:bg-[#EFF6FF] hover:text-[#081A3D]'
         }`}
         aria-current={contactActive ? 'page' : undefined}
       >
@@ -235,10 +234,10 @@ export function Header() {
       <Link
         href={espaceHref}
         title="Connexion à l’espace client — plateforme de formation Laure Olivié"
-        className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
+        className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
           espaceActive
-            ? ' bg-white font-semibold text-[#155EDD] shadow-sm'
-            : ' text-[#081A3D]/80 hover:bg-white hover:text-[#081A3D] hover:shadow-sm'
+            ? ' bg-[#EFF6FF] font-semibold text-[#155EDD]'
+            : ' text-[#081A3D]/75 hover:bg-[#EFF6FF] hover:text-[#081A3D]'
         }`}
         aria-current={espaceActive ? 'page' : undefined}
       >

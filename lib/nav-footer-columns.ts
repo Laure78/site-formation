@@ -83,11 +83,6 @@ const NAV_FOOTER_COL_FORMATIONS_HUBS: readonly NavFooterItem[] = [
     title: 'Formation IA intra-entreprise — sur site',
   },
   {
-    href: LINKS.datesEtLieux,
-    label: 'Sessions inter-entreprises',
-    title: 'Calendrier des sessions inter-entreprises',
-  },
-  {
     href: LINKS.parcoursMetiers,
     label: 'Parcours métiers',
     title: 'Parcours métiers IA BTP',

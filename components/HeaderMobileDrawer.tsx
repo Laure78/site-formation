@@ -123,7 +123,6 @@ export function HeaderMobileDrawer({
         >
           {headerNav.map((item) => {
             const Icon = navIcons[item.id];
-            const itemActive = item.isActive?.(pathname) || pathname === item.href;
             return (
               <HeaderMobileNavSection
                 key={item.id}
@@ -134,11 +133,9 @@ export function HeaderMobileDrawer({
                 onNavigate={onClose}
                 icon={
                   Icon ? (
-                    <Icon
-                      size={18}
-                      strokeWidth={1.75}
-                      className={itemActive ? 'text-[#377CF3]' : 'text-slate-400'}
-                    />
+                    <span className="header-mobile-section__icon" aria-hidden>
+                      <Icon size={18} strokeWidth={1.75} />
+                    </span>
                   ) : undefined
                 }
               />

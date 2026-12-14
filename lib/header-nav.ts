@@ -1,6 +1,6 @@
 /**
  * Navigation du header — source unique des rubriques et sous-menus.
- * Rubriques : Formations · Sessions inter · Financement · Ressources · L’équipe.
+ * Rubriques : Formations · Financement · Ressources · L’équipe.
  */
 import { catalogueFormationNavContainsPath } from '@/lib/catalogue-formations-nav';
 import {
@@ -98,10 +98,6 @@ function equipeNavActive(pathname: string): boolean {
   return formateursNavActive(pathname) || utilityOrganismeNavActive(pathname);
 }
 
-function sessionsInterNavActive(pathname: string): boolean {
-  return pathname === LINKS.datesEtLieux || pathname.startsWith(`${LINKS.datesEtLieux}/`);
-}
-
 function ressourcesNavActive(pathname: string): boolean {
   return (
     pathname === LINKS.ressources ||
@@ -141,12 +137,6 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       hideDropdownHeading: true,
       dropdownPanelFormations: true,
       dropdownPanelFormationsDual: true,
-    },
-    {
-      id: 'sessions',
-      label: 'Sessions inter',
-      href: LINKS.datesEtLieux,
-      isActive: sessionsInterNavActive,
     },
     {
       id: 'financement',
