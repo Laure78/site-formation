@@ -4,6 +4,11 @@ import { JsonLd } from '@/components/JsonLd';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { formatDateFr, getAvisByPublicId } from '@/lib/ao/queries';
+import {
+  aoSourceLabel,
+  aoStatutBadgeClass,
+  aoStatutLabelLong,
+} from '@/lib/ao/display';
 import { displayAvisTitre } from '@/lib/ao/localized';
 import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import {
@@ -20,27 +25,6 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 export const revalidate = 43200; // 12 h ISR
 
 type Props = { params: Promise<{ id: string }> };
-
-function statutLabelFr(statut: string): string {
-  if (statut === 'en_cours') return 'Avis en cours';
-  if (statut === 'attribue') return 'Avis d’attribution';
-  if (statut === 'cloture') return 'Avis clôturé';
-  return statut;
-}
-
-function statutClass(statut: string): string {
-  if (statut === 'en_cours') return 'bg-emerald-50 text-emerald-800 ring-emerald-200/80';
-  if (statut === 'attribue') return 'bg-slate-100 text-slate-700 ring-slate-200/80';
-  if (statut === 'cloture') return 'bg-amber-50 text-amber-900 ring-amber-200/80';
-  return 'bg-slate-100 text-slate-700 ring-slate-200/80';
-}
-
-function sourceLabel(source: string): string {
-  if (source === 'boamp') return 'BOAMP';
-  if (source === 'ted') return 'TED';
-  if (source === 'decp') return 'DECP';
-  return source;
-}
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
@@ -93,9 +77,14 @@ export default async function AvisPage({ params }: Props) {
     { label: 'Famille', value: familleLabel },
     { label: 'CPV', value: avis.cpv_principal || '—' },
     { label: 'Département', value: avis.departement || '—' },
-    { label: 'Publication', value: formatDateFr(avis.date_publication) },
-    { label: 'Date limite', value: formatDateFr(avis.date_limite) },
-    { label: 'Source', value: sourceLabel(avis.source) },
+    {
+      label: avis.statut === 'attribue' ? 'Notification' : 'Publication',
+      value: formatDateFr(avis.date_publication),
+    },
+    ...(avis.statut === 'attribue'
+      ? []
+      : [{ label: 'Date limite', value: formatDateFr(avis.date_limite) }]),
+    { label: 'Source', value: aoSourceLabel(avis.source) },
   ];
   if (avis.montant_ht != null) {
     metaRows.push({
@@ -128,12 +117,12 @@ export default async function AvisPage({ params }: Props) {
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${statutClass(avis.statut)}`}
+              className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${aoStatutBadgeClass(avis.statut)}`}
             >
-              {statutLabelFr(avis.statut)}
+              {aoStatutLabelLong(avis.statut)}
             </span>
             <span className="inline-flex rounded-full bg-ofc-canvas px-2.5 py-0.5 text-xs font-medium text-ofc-ink-muted ring-1 ring-inset ring-ofc-border">
-              {sourceLabel(avis.source)}
+              {aoSourceLabel(avis.source)}
             </span>
             {avis.date_limite ? (
               <span className="inline-flex rounded-full bg-[#EAF3FF] px-2.5 py-0.5 text-xs font-medium text-[#1D4ED8] ring-1 ring-inset ring-[#377CF3]/20">

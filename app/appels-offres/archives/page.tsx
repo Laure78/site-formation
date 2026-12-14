@@ -2,13 +2,11 @@ import Link from 'next/link';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { AoListe } from '@/components/appels-offres/AoListe';
 import { AoSearchForm } from '@/components/appels-offres/AoSearchForm';
-import { listAvis } from '@/lib/ao/queries';
+import { listAvis, parseAoFamille, parseAoStatut } from '@/lib/ao/queries';
 import {
   AO_CTA_SRC,
   aoPathArchives,
   aoPathHub,
-  type AoFamille,
-  type AoStatut,
 } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -35,13 +33,13 @@ export const metadata = buildMetadata({
 export default async function ArchivesPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const q = first(sp.q);
-  const familleRaw = first(sp.famille) as AoFamille | '';
-  const famille =
-    familleRaw === 'travaux' || familleRaw === 'archi_inge' ? familleRaw : null;
+  const famille = parseAoFamille(first(sp.famille), null);
   const departement = first(sp.departement) || null;
-  const statutRaw = first(sp.statut) as AoStatut | '';
-  const statut: AoStatut =
-    statutRaw === 'cloture' || statutRaw === 'attribue' ? statutRaw : 'attribue';
+  const statutRaw = first(sp.statut);
+  const statut =
+    statutRaw === 'cloture' || statutRaw === 'attribue'
+      ? parseAoStatut(statutRaw, 'attribue')
+      : 'attribue';
 
   const avis = await listAvis({
     q: q || undefined,

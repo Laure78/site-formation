@@ -177,13 +177,16 @@ async function main() {
   console.log(`\nÉcrit : ${outFile}`);
 
   if (upsert) {
-    const { createVeilleAoClient, upsertAvis, recalculerStatuts } = await import('./upsert');
+    const { createVeilleAoClient, upsertAvis, recalculerEtRepareStatuts } = await import(
+      './upsert'
+    );
     const client = createVeilleAoClient();
     console.log('\n→ Upsert Supabase veille_ao.avis…');
     const result = await upsertAvis(client, all);
     console.log(`  upserted≈${result.upserted}`);
     if (result.errors.length) console.warn('  errors:', result.errors);
-    await recalculerStatuts(client);
+    const { sql, repaired } = await recalculerEtRepareStatuts(client);
+    console.log(`  recalcul SQL=${sql ?? '—'} · réparation JS=${repaired}`);
   } else {
     console.log('\n(Dry-run) Pour écrire en base : relancer avec --upsert après migration 079.');
   }

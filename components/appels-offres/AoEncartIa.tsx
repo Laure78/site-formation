@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -8,41 +9,51 @@ import { PHOTOS } from '@/lib/photos';
 
 /** Encart conversion — formation AO + analyse DCE + CTA visio unique. */
 export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
-  const photo = PHOTOS.formationIaAppelsOffresBtpHero2026;
+  const photo = PHOTOS.formationIaAppelsOffresDceBureau2026;
+
   return (
     <aside className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
-      <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-        <div className="relative min-h-[160px] md:min-h-full">
+      <div className="grid gap-0 md:grid-cols-[minmax(240px,0.95fr)_minmax(0,1.35fr)]">
+        {/* Visuel : cadrage sur les écrans DCE / IA (côté droit de la photo) */}
+        <div className="relative aspect-[16/10] self-stretch bg-ofc-canvas md:aspect-auto md:min-h-[260px]">
           <Image
             src={photo.src}
             alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            className="h-full max-h-56 w-full object-cover md:absolute md:inset-0 md:max-h-none"
-            sizes="(max-width: 768px) 100vw, 280px"
-            quality={70}
+            fill
+            className="object-cover object-[78%_40%] md:object-[68%_38%]"
+            sizes="(max-width: 768px) 100vw, 380px"
+            quality={78}
           />
         </div>
-        <div className="px-5 py-5 md:px-6 md:py-6">
+
+        <div className="flex flex-col justify-center px-5 py-5 md:px-7 md:py-7">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ofc-accent">
             Formation
           </p>
-          <h2 className="font-display mt-2 text-lg font-bold text-ofc-ink md:text-xl">
+          <h2 className="font-display mt-2 text-lg font-bold tracking-tight text-ofc-ink md:text-xl">
             Préparer votre réponse avec l’IA
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted">
+          <p className="mt-2 max-w-prose text-sm leading-relaxed text-ofc-ink-muted">
             Analysez un DCE et structurez un mémoire technique avec ChatGPT ou Claude — toujours avec
             validation humaine. Présentiel en Île-de-France.
           </p>
-          <ul className="mt-3 space-y-1.5 text-sm">
+          <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <Link href={LINKS.formationAO} className={OFC_LINK}>
+              <Link
+                href={LINKS.formationAO}
+                className={`${OFC_LINK} inline-flex items-center gap-1`}
+              >
                 Formation IA appels d’offres BTP
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
               </Link>
             </li>
             <li>
-              <Link href={LINKS.iaAnalyseDce} className={OFC_LINK}>
+              <Link
+                href={LINKS.iaAnalyseDce}
+                className={`${OFC_LINK} inline-flex items-center gap-1`}
+              >
                 Analyser un DCE avec l’IA
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
               </Link>
             </li>
           </ul>

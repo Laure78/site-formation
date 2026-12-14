@@ -86,7 +86,9 @@ async function main() {
     return;
   }
 
-  const { createVeilleAoClient, upsertAvis, recalculerStatuts } = await import('./upsert');
+  const { createVeilleAoClient, upsertAvis, recalculerEtRepareStatuts } = await import(
+    './upsert'
+  );
   const client = createVeilleAoClient();
   const result = await upsertAvis(client, all);
   console.log(`Upsert ≈ ${result.upserted}`);
@@ -94,8 +96,8 @@ async function main() {
     console.error(result.errors);
     process.exit(1);
   }
-  await recalculerStatuts(client);
-  console.log('OK');
+  const { sql, repaired } = await recalculerEtRepareStatuts(client);
+  console.log(`OK (recalcul SQL=${sql ?? '—'} · réparation JS=${repaired})`);
 }
 
 main().catch((err) => {

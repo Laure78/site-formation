@@ -67,6 +67,52 @@ export function computeStatut(input: {
   return 'en_cours';
 }
 
+/**
+ * Signaux d’attribution (DECP, statut déjà attribué, titulaire, résumé d’import).
+ * Sert à réparer les lignes BOAMP/TED dont `recalculer_statuts` avait écrasé le statut.
+ */
+export function isAttributionSignal(row: {
+  source: string;
+  statut?: AoStatut | string | null;
+  titulaire?: string | null;
+  resume?: string | null;
+}): boolean {
+  if (row.source === 'decp') return true;
+  if (row.statut === 'attribue') return true;
+  if (row.titulaire && String(row.titulaire).trim()) return true;
+  const resume = (row.resume || '').toLowerCase();
+  return resume.includes('marché attribué') || resume.includes('marche attribue');
+}
+
+/** Recalcule statut + indexable à la lecture (défense contre données périmées). */
+export function refreshAvisDerived<
+  T extends {
+    source: string;
+    statut: AoStatut;
+    date_limite: string | null;
+    date_publication: string | null;
+    departement: string | null;
+    resume: string | null;
+    titulaire?: string | null;
+    indexable: boolean;
+  },
+>(row: T, now?: Date): T {
+  const statut = computeStatut({
+    source: row.source,
+    dateLimite: row.date_limite,
+    datePublication: row.date_publication,
+    forceAttribue: isAttributionSignal(row),
+    now,
+  });
+  const indexable = computeIndexable({
+    statut,
+    departement: row.departement,
+    resume: row.resume,
+  });
+  if (statut === row.statut && indexable === row.indexable) return row;
+  return { ...row, statut, indexable };
+}
+
 export function computeIndexable(avis: {
   statut: AoStatut;
   departement: string | null;

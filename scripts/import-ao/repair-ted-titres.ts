@@ -5,7 +5,7 @@
 import { AO_TED_API } from '../../lib/ao/constants';
 import { pickLocalized } from '../../lib/ao/localized';
 import { buildResumeCourt } from '../../lib/ao/normalize';
-import { createVeilleAoClient, recalculerStatuts } from './upsert';
+import { createVeilleAoClient, recalculerEtRepareStatuts } from './upsert';
 
 const PAGE = 20;
 
@@ -95,8 +95,10 @@ async function main() {
     }
   }
 
-  const n = await recalculerStatuts(client);
-  console.log(`Réparés : ${fixed} · échecs : ${failed} · recalculer_statuts : ${n}`);
+  const { sql, repaired } = await recalculerEtRepareStatuts(client);
+  console.log(
+    `Réparés : ${fixed} · échecs : ${failed} · recalcul SQL=${sql ?? '—'} · réparation JS=${repaired}`
+  );
 }
 
 main().catch((e) => {

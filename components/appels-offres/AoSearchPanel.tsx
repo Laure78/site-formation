@@ -27,21 +27,40 @@ export function AoSearchPanel({
   const [q, setQ] = useState(initialQ);
   const famille = initialFamille === 'archi_inge' ? 'archi_inge' : 'travaux';
 
+  function buildHubQuery(next: {
+    famille?: string;
+    q?: string;
+    departement?: string;
+    statut?: string;
+  }): string {
+    const params = new URLSearchParams();
+    const fam = (next.famille || famille).trim();
+    const query = (next.q ?? q).trim();
+    const departement = (next.departement ?? initialDepartement).trim();
+    const statut = (next.statut ?? initialStatut).trim();
+    if (fam) params.set('famille', fam);
+    if (query) params.set('q', query);
+    if (departement) params.set('departement', departement);
+    if (statut && statut !== 'en_cours') params.set('statut', statut);
+    const qs = params.toString();
+    return qs ? `${aoPathHub()}?${qs}` : aoPathHub();
+  }
+
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
     const query = String(fd.get('q') || '').trim();
     const fam = String(fd.get('famille') || famille).trim();
     const departement = String(fd.get('departement') || '').trim();
     const statut = String(fd.get('statut') || '').trim();
-    if (query) params.set('q', query);
-    if (fam) params.set('famille', fam);
-    if (departement) params.set('departement', departement);
-    if (statut && statut !== 'en_cours') params.set('statut', statut);
     if (query) {
       sendGa4Event('recherche_ao', { q: query, page_path: getPagePath() });
     }
+    const params = new URLSearchParams();
+    if (fam) params.set('famille', fam);
+    if (query) params.set('q', query);
+    if (departement) params.set('departement', departement);
+    if (statut && statut !== 'en_cours') params.set('statut', statut);
     const qs = params.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname);
   }
@@ -63,7 +82,7 @@ export function AoSearchPanel({
           aria-label="Famille d'appels d'offres"
         >
           <Link
-            href={`${aoPathHub()}?famille=travaux`}
+            href={buildHubQuery({ famille: 'travaux' })}
             className={tabClass(famille === 'travaux')}
             role="tab"
             aria-selected={famille === 'travaux'}
@@ -73,7 +92,7 @@ export function AoSearchPanel({
             <span className="hidden font-normal opacity-80 sm:inline">(CPV 45)</span>
           </Link>
           <Link
-            href={`${aoPathHub()}?famille=archi_inge`}
+            href={buildHubQuery({ famille: 'archi_inge' })}
             className={tabClass(famille === 'archi_inge')}
             role="tab"
             aria-selected={famille === 'archi_inge'}

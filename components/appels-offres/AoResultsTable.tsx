@@ -2,38 +2,24 @@ import Link from 'next/link';
 import { ArrowUpRight, FileSearch, RotateCcw } from 'lucide-react';
 import type { AoAvisRow } from '@/lib/ao/queries';
 import { formatDateFr } from '@/lib/ao/queries';
+import {
+  aoDateColumnLabel,
+  aoDateForList,
+  aoSourceLabel,
+  aoStatutBadgeClass,
+  aoStatutLabel,
+} from '@/lib/ao/display';
 import { displayAvisTitre } from '@/lib/ao/localized';
 import { avisPublicId, aoPathAvis, aoPathHub } from '@/lib/ao/routes';
 import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
 
-function sourceLabel(source: string): string {
-  if (source === 'boamp') return 'BOAMP';
-  if (source === 'ted') return 'TED';
-  if (source === 'decp') return 'DECP';
-  return source;
-}
-
-function statutLabel(statut: string): string {
-  if (statut === 'en_cours') return 'En cours';
-  if (statut === 'attribue') return 'Attribution';
-  if (statut === 'cloture') return 'Clôturé';
-  return statut;
-}
-
-function statutClass(statut: string): string {
-  if (statut === 'en_cours') return 'bg-emerald-50 text-emerald-800 ring-emerald-200/80';
-  if (statut === 'attribue') return 'bg-slate-100 text-slate-700 ring-slate-200/80';
-  if (statut === 'cloture') return 'bg-amber-50 text-amber-900 ring-amber-200/80';
-  return 'bg-slate-100 text-slate-700 ring-slate-200/80';
-}
-
 function StatutBadge({ statut }: { statut: string }) {
   return (
     <span
-      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${statutClass(statut)}`}
+      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${aoStatutBadgeClass(statut)}`}
     >
-      {statutLabel(statut)}
+      {aoStatutLabel(statut)}
     </span>
   );
 }
@@ -41,7 +27,7 @@ function StatutBadge({ statut }: { statut: string }) {
 function SourceBadge({ source }: { source: string }) {
   return (
     <span className="inline-flex rounded-full bg-ofc-canvas px-2 py-0.5 text-xs font-medium text-ofc-ink-muted ring-1 ring-inset ring-ofc-border">
-      {sourceLabel(source)}
+      {aoSourceLabel(source)}
     </span>
   );
 }
@@ -53,6 +39,9 @@ export function AoResultsTable({
   avis: AoAvisRow[];
   resetHref?: string;
 }) {
+  const dominantStatut = avis[0]?.statut;
+  const dateLabel = aoDateColumnLabel(dominantStatut);
+
   if (avis.length === 0) {
     return (
       <div className="flex flex-col items-center px-4 py-16 text-center">
@@ -82,6 +71,7 @@ export function AoResultsTable({
           const id = avisPublicId(a);
           const titre = displayAvisTitre(a);
           const lienOfficiel = resolveLienOfficiel(a);
+          const dateValue = aoDateForList(a);
           return (
             <li key={`${a.source}-${a.id_source}`} className="px-4 py-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -104,9 +94,9 @@ export function AoResultsTable({
               ) : null}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-ofc-ink-muted">
-                  Limite :{' '}
+                  {a.statut === 'attribue' ? 'Notification : ' : 'Limite : '}
                   <span className="font-medium text-ofc-ink">
-                    {a.date_limite ? formatDateFr(a.date_limite) : '—'}
+                    {dateValue ? formatDateFr(dateValue) : '—'}
                   </span>
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -139,7 +129,7 @@ export function AoResultsTable({
               <th className="px-4 py-3.5 font-semibold">Objet du marché</th>
               <th className="px-3 py-3.5 font-semibold">Statut</th>
               <th className="px-3 py-3.5 font-semibold">Dép.</th>
-              <th className="px-3 py-3.5 font-semibold">Date limite</th>
+              <th className="px-3 py-3.5 font-semibold">{dateLabel}</th>
               <th className="px-3 py-3.5 font-semibold">Source</th>
               <th className="px-3 py-3.5 font-semibold">Action</th>
             </tr>
@@ -149,6 +139,7 @@ export function AoResultsTable({
               const id = avisPublicId(a);
               const titre = displayAvisTitre(a);
               const lienOfficiel = resolveLienOfficiel(a);
+              const dateValue = aoDateForList(a);
               return (
                 <tr
                   key={`${a.source}-${a.id_source}`}
@@ -172,7 +163,7 @@ export function AoResultsTable({
                     {a.departement || '—'}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5 text-ofc-ink-muted">
-                    {a.date_limite ? formatDateFr(a.date_limite) : '—'}
+                    {dateValue ? formatDateFr(dateValue) : '—'}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5">
                     <SourceBadge source={a.source} />

@@ -2,24 +2,11 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { AoAvisRow } from '@/lib/ao/queries';
 import { formatDateFr } from '@/lib/ao/queries';
+import { aoStatutBadgeClass, aoStatutLabel } from '@/lib/ao/display';
 import { displayAvisTitre } from '@/lib/ao/localized';
 import { avisPublicId, aoPathAvis } from '@/lib/ao/routes';
 import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
-
-function statutLabel(statut: string): string {
-  if (statut === 'en_cours') return 'En cours';
-  if (statut === 'attribue') return 'Attribution';
-  if (statut === 'cloture') return 'Clôturé';
-  return statut;
-}
-
-function statutClass(statut: string): string {
-  if (statut === 'en_cours') return 'bg-emerald-50 text-emerald-800 ring-emerald-200/80';
-  if (statut === 'attribue') return 'bg-slate-100 text-slate-700 ring-slate-200/80';
-  if (statut === 'cloture') return 'bg-amber-50 text-amber-900 ring-amber-200/80';
-  return 'bg-slate-100 text-slate-700 ring-slate-200/80';
-}
 
 export function AoListe({
   avis,
@@ -41,9 +28,9 @@ export function AoListe({
           <li key={`${a.source}-${a.id_source}`} className="px-4 py-4 md:px-5">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${statutClass(a.statut)}`}
+                className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${aoStatutBadgeClass(a.statut)}`}
               >
-                {statutLabel(a.statut)}
+                {aoStatutLabel(a.statut)}
               </span>
               <span className="text-xs font-medium text-ofc-ink-subtle">
                 {a.famille === 'travaux' ? 'Travaux' : 'Architecture / ingénierie'}

@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { AoFamille, AoSource, AoStatut } from '@/lib/ao/constants';
 import { AO_IDF_DEPARTEMENTS } from '@/lib/ao/constants';
 import { displayAvisTitre } from '@/lib/ao/localized';
+import { refreshAvisDerived } from '@/lib/ao/normalize';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 import { avisPublicId } from '@/lib/ao/routes';
 
@@ -19,6 +20,7 @@ export type AoListFilters = {
   statut?: AoStatut | null;
   indexableOnly?: boolean;
   limit?: number;
+  /** Tri par date limite croissante (avis en cours). Ignoré pour attributions / clôtures. */
   orderByLimite?: boolean;
 };
 
@@ -26,6 +28,10 @@ type VeilleClient = ReturnType<typeof createClient>;
 
 let memoryCache: { loadedAt: number; rows: AoAvisRow[] } | null = null;
 const MEMORY_TTL_MS = 5 * 60 * 1000;
+/** Marge avant filtre statut dérivé (attributions / échéances périmées). */
+const QUERY_OVERFETCH = 3;
+const DEFAULT_LIMIT = 40;
+const FALLBACK_SCAN_LIMIT = 8000;
 
 function createVeilleClient(): VeilleClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -61,36 +67,43 @@ async function loadFallbackJson(): Promise<AoAvisRow[]> {
 }
 
 function sanitizeRow(row: AoAvisRow): AoAvisRow {
-  const titre = displayAvisTitre(row);
-  if (titre === row.titre) return row;
-  return { ...row, titre };
+  const refreshed = refreshAvisDerived(row);
+  const titre = displayAvisTitre(refreshed);
+  if (titre === refreshed.titre) return refreshed;
+  return { ...refreshed, titre };
 }
 
-async function loadAllRows(): Promise<AoAvisRow[]> {
-  if (memoryCache && Date.now() - memoryCache.loadedAt < MEMORY_TTL_MS) {
-    return memoryCache.rows;
+function sortAvis(rows: AoAvisRow[], filters: AoListFilters): AoAvisRow[] {
+  const statut = filters.statut;
+  if (statut === 'attribue') {
+    return [...rows].sort((a, b) => {
+      const ta = a.date_publication ? Date.parse(a.date_publication) : 0;
+      const tb = b.date_publication ? Date.parse(b.date_publication) : 0;
+      return tb - ta;
+    });
   }
-
-  const client = createVeilleClient();
-  if (client) {
-    try {
-      const { data, error } = await client
-        .from('avis')
-        .select('*')
-        .order('date_limite', { ascending: true, nullsFirst: false })
-        .limit(5000);
-      if (!error && data) {
-        const rows = (data as AoAvisRow[]).map(sanitizeRow);
-        memoryCache = { loadedAt: Date.now(), rows };
-        return rows;
-      }
-    } catch {
-      // fallback JSON
-    }
+  if (statut === 'cloture') {
+    return [...rows].sort((a, b) => {
+      const ta = a.date_limite
+        ? Date.parse(a.date_limite)
+        : a.date_publication
+          ? Date.parse(a.date_publication)
+          : 0;
+      const tb = b.date_limite
+        ? Date.parse(b.date_limite)
+        : b.date_publication
+          ? Date.parse(b.date_publication)
+          : 0;
+      return tb - ta;
+    });
   }
-
-  const rows = (await loadFallbackJson()).map(sanitizeRow);
-  memoryCache = { loadedAt: Date.now(), rows };
+  if (filters.orderByLimite || statut === 'en_cours' || !statut) {
+    return [...rows].sort((a, b) => {
+      const ta = a.date_limite ? Date.parse(a.date_limite) : Number.POSITIVE_INFINITY;
+      const tb = b.date_limite ? Date.parse(b.date_limite) : Number.POSITIVE_INFINITY;
+      return ta - tb;
+    });
+  }
   return rows;
 }
 
@@ -107,23 +120,150 @@ function matchesFilters(row: AoAvisRow, filters: AoListFilters): boolean {
   return true;
 }
 
-export async function listAvis(filters: AoListFilters = {}): Promise<AoAvisRow[]> {
-  const rows = await loadAllRows();
-  let out = rows.filter((r) => matchesFilters(r, filters));
-  if (filters.orderByLimite) {
-    out = [...out].sort((a, b) => {
-      const ta = a.date_limite ? Date.parse(a.date_limite) : Number.POSITIVE_INFINITY;
-      const tb = b.date_limite ? Date.parse(b.date_limite) : Number.POSITIVE_INFINITY;
-      return ta - tb;
-    });
+async function loadAllRows(): Promise<AoAvisRow[]> {
+  if (memoryCache && Date.now() - memoryCache.loadedAt < MEMORY_TTL_MS) {
+    return memoryCache.rows;
   }
-  if (filters.limit != null) out = out.slice(0, filters.limit);
+
+  const client = createVeilleClient();
+  if (client) {
+    try {
+      // Pas de tri unique : les attributions ont souvent date_limite NULL.
+      // On charge un plafond large puis on dérive les statuts à la lecture.
+      const { data, error } = await client
+        .from('avis')
+        .select('*')
+        .order('date_publication', { ascending: false, nullsFirst: false })
+        .limit(FALLBACK_SCAN_LIMIT);
+      if (!error && data) {
+        const rows = (data as AoAvisRow[]).map(sanitizeRow);
+        memoryCache = { loadedAt: Date.now(), rows };
+        return rows;
+      }
+    } catch {
+      // fallback JSON
+    }
+  }
+
+  const rows = (await loadFallbackJson()).map(sanitizeRow);
+  memoryCache = { loadedAt: Date.now(), rows };
+  return rows;
+}
+
+/**
+ * Requête filtrée côté Supabase (évite d’exclure les attributions sans date_limite).
+ * Retombe sur le cache mémoire / JSON si la requête échoue.
+ */
+async function queryAvisFromSupabase(
+  filters: AoListFilters
+): Promise<AoAvisRow[] | null> {
+  const client = createVeilleClient();
+  if (!client) return null;
+
+  const limit = filters.limit ?? DEFAULT_LIMIT;
+  const fetchLimit = Math.min(
+    FALLBACK_SCAN_LIMIT,
+    Math.max(limit * QUERY_OVERFETCH, limit + 20)
+  );
+  const nowIso = new Date().toISOString();
+  /** Timestamps ISO : guillemets obligatoires pour PostgREST (sinon les `:` cassent le filtre). */
+  const nowLit = `"${nowIso}"`;
+
+  try {
+    let query = client.from('avis').select('*');
+
+    if (filters.famille) query = query.eq('famille', filters.famille);
+    if (filters.departement) query = query.eq('departement', filters.departement);
+    if (filters.indexableOnly) query = query.eq('indexable', true);
+    if (filters.q?.trim()) {
+      const term = filters.q.trim().replace(/[%_,]/g, ' ');
+      query = query.or(
+        `titre.ilike.%${term}%,acheteur.ilike.%${term}%,resume.ilike.%${term}%`
+      );
+    }
+
+    if (filters.statut === 'attribue') {
+      // Couvre DECP + attributions BOAMP/TED (statut, titulaire, résumé d’import).
+      query = query
+        .or(
+          [
+            'statut.eq.attribue',
+            'source.eq.decp',
+            'titulaire.not.is.null',
+            'resume.ilike.%marché attribué%',
+            'resume.ilike.%Marché attribué%',
+          ].join(',')
+        )
+        .order('date_publication', { ascending: false, nullsFirst: false });
+    } else if (filters.statut === 'cloture') {
+      query = query
+        .or(`statut.eq.cloture,date_limite.lt.${nowLit}`)
+        .neq('source', 'decp')
+        .order('date_limite', { ascending: false, nullsFirst: false });
+    } else if (filters.statut === 'en_cours') {
+      query = query
+        .neq('source', 'decp')
+        .not('statut', 'eq', 'attribue')
+        .is('titulaire', null)
+        .or(`date_limite.gte.${nowLit},date_limite.is.null`)
+        .order('date_limite', { ascending: true, nullsFirst: false });
+    } else if (filters.orderByLimite) {
+      query = query.order('date_limite', { ascending: true, nullsFirst: false });
+    } else {
+      query = query.order('date_publication', { ascending: false, nullsFirst: false });
+    }
+
+    const { data, error } = await query.limit(fetchLimit);
+    if (error || !data) return null;
+
+    return (data as AoAvisRow[]).map(sanitizeRow);
+  } catch {
+    return null;
+  }
+}
+
+export async function listAvis(filters: AoListFilters = {}): Promise<AoAvisRow[]> {
+  const limit = filters.limit;
+
+  const fromDb = await queryAvisFromSupabase(filters);
+  let out = fromDb ?? (await loadAllRows());
+  out = out.filter((r) => matchesFilters(r, filters));
+  out = sortAvis(out, filters);
+  if (limit != null) out = out.slice(0, limit);
   return out;
 }
 
 export async function getAvisByPublicId(id: string): Promise<AoAvisRow | null> {
-  const rows = await loadAllRows();
   const decoded = decodeURIComponent(id);
+  const client = createVeilleClient();
+
+  if (client) {
+    try {
+      const byUuid = await client.from('avis').select('*').eq('id', decoded).maybeSingle();
+      if (!byUuid.error && byUuid.data) {
+        return sanitizeRow(byUuid.data as AoAvisRow);
+      }
+
+      const sep = decoded.indexOf('--');
+      if (sep > 0) {
+        const source = decoded.slice(0, sep) as AoSource;
+        const id_source = decodeURIComponent(decoded.slice(sep + 2));
+        const bySource = await client
+          .from('avis')
+          .select('*')
+          .eq('source', source)
+          .eq('id_source', id_source)
+          .maybeSingle();
+        if (!bySource.error && bySource.data) {
+          return sanitizeRow(bySource.data as AoAvisRow);
+        }
+      }
+    } catch {
+      // fallback mémoire
+    }
+  }
+
+  const rows = await loadAllRows();
   const byUuid = rows.find((r) => r.id === decoded);
   if (byUuid) return byUuid;
   const found = rows.find((r) => avisPublicId(r) === id || avisPublicId(r) === decoded);
@@ -142,6 +282,22 @@ export async function countAvis(filters: AoListFilters = {}): Promise<number> {
 }
 
 export async function getLastMajLe(): Promise<string | null> {
+  const client = createVeilleClient();
+  if (client) {
+    try {
+      const { data, error } = await client
+        .from('avis')
+        .select('maj_le,date_publication')
+        .order('maj_le', { ascending: false, nullsFirst: false })
+        .limit(1);
+      if (!error && data?.[0]) {
+        const row = data[0] as { maj_le?: string | null; date_publication?: string | null };
+        return row.maj_le || row.date_publication || null;
+      }
+    } catch {
+      // fallback
+    }
+  }
   const rows = await loadAllRows();
   let max: string | null = null;
   for (const r of rows) {
@@ -157,13 +313,12 @@ export async function statsDepartement(departement: string): Promise<{
   acheteurs: { nom: string; count: number }[];
   montantTotalHt: number | null;
 }> {
-  const rows = await loadAllRows();
-  const deptRows = rows.filter((r) => r.departement === departement);
-  const enCours = deptRows.filter((r) => r.statut === 'en_cours').length;
+  const rows = (await loadAllRows()).filter((r) => r.departement === departement);
+  const enCours = rows.filter((r) => r.statut === 'en_cours').length;
   const since = new Date();
   since.setFullYear(since.getFullYear() - 1);
   const sinceStr = since.toISOString().slice(0, 10);
-  const attribues = deptRows.filter(
+  const attribues = rows.filter(
     (r) =>
       r.statut === 'attribue' &&
       r.date_publication &&
@@ -219,4 +374,21 @@ export function formatDateFr(iso: string | null | undefined): string {
     month: 'long',
     year: 'numeric',
   });
+}
+
+/** Parse un statut AO depuis une query string (défaut fourni). */
+export function parseAoStatut(
+  raw: string | null | undefined,
+  fallback: AoStatut = 'en_cours'
+): AoStatut {
+  if (raw === 'cloture' || raw === 'attribue' || raw === 'en_cours') return raw;
+  return fallback;
+}
+
+export function parseAoFamille(
+  raw: string | null | undefined,
+  fallback: AoFamille | null = 'travaux'
+): AoFamille | null {
+  if (raw === 'travaux' || raw === 'archi_inge') return raw;
+  return fallback;
 }

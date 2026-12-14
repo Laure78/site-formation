@@ -2,6 +2,7 @@
  * Upsert vers veille_ao.avis (schéma dédié) via service role.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { refreshAvisDerived } from '../../lib/ao/normalize';
 import type { AoAvisNormalized } from '../../lib/ao/types';
 
 export function createVeilleAoClient(): SupabaseClient {
@@ -51,4 +52,77 @@ export async function recalculerStatuts(client: SupabaseClient): Promise<number 
   }
   const n = typeof data === 'number' ? data : Number(data);
   return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Recalcule statut/indexable en JS (source de vérité alignée sur `refreshAvisDerived`).
+ * À appeler après `recalculer_statuts()` tant que la migration 081 n’est pas appliquée :
+ * l’ancienne fonction SQL écrase les attributions BOAMP/TED.
+ */
+export async function repairStatutsFromSignals(
+  client: SupabaseClient,
+  opts?: { limit?: number }
+): Promise<{ scanned: number; updated: number; errors: string[] }> {
+  const { data, error } = await client
+    .from('avis')
+    .select('*')
+    .limit(opts?.limit ?? 8000);
+  if (error) {
+    return { scanned: 0, updated: 0, errors: [error.message] };
+  }
+  const rows = data || [];
+  const errors: string[] = [];
+  let updated = 0;
+  const batchSize = 50;
+
+  const pending: { id: string; statut: string; indexable: boolean }[] = [];
+  for (const row of rows) {
+    const id = (row as { id?: string }).id;
+    if (!id) continue;
+    const refreshed = refreshAvisDerived(
+      row as Parameters<typeof refreshAvisDerived>[0]
+    );
+    if (
+      refreshed.statut !== (row as { statut: string }).statut ||
+      refreshed.indexable !== (row as { indexable: boolean }).indexable
+    ) {
+      pending.push({
+        id,
+        statut: refreshed.statut,
+        indexable: refreshed.indexable,
+      });
+    }
+  }
+
+  for (let i = 0; i < pending.length; i += batchSize) {
+    const batch = pending.slice(i, i + batchSize);
+    await Promise.all(
+      batch.map(async (u) => {
+        const { error: upErr } = await client
+          .from('avis')
+          .update({
+            statut: u.statut,
+            indexable: u.indexable,
+            maj_le: new Date().toISOString(),
+          })
+          .eq('id', u.id);
+        if (upErr) errors.push(`${u.id}: ${upErr.message}`);
+        else updated += 1;
+      })
+    );
+  }
+
+  return { scanned: rows.length, updated, errors };
+}
+
+/** SQL recalcul + filet JS (préserve attributions même sans migration 081). */
+export async function recalculerEtRepareStatuts(
+  client: SupabaseClient
+): Promise<{ sql: number | null; repaired: number }> {
+  const sql = await recalculerStatuts(client);
+  const { updated, errors } = await repairStatutsFromSignals(client);
+  if (errors.length) {
+    console.warn('repairStatutsFromSignals:', errors.slice(0, 5).join(' · '));
+  }
+  return { sql, repaired: updated };
 }

@@ -528,6 +528,14 @@ export const PHOTOS = {
     height: 682,
   },
 
+  /** Encart veille AO — analyse DCE + assistant IA (mémoire technique), bureau face chantier. */
+  formationIaAppelsOffresDceBureau2026: {
+    src: '/images/formations/ia-appels-offres-btp.webp',
+    alt: 'Bureau BTP : DCE à l’écran et assistant IA pour préparer la réponse AO',
+    width: 1024,
+    height: 576,
+  },
+
   /** Veille /appels-offres — hub (bureau + plans + veille marchés, UI FR). */
   veilleAoHubHero2026: {
     src: '/images/appels-offres/veille-ao-hub-hero-v2.webp',

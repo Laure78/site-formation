@@ -30,7 +30,7 @@ export function AoSearchForm({
     if (query) params.set('q', query);
     if (famille) params.set('famille', famille);
     if (departement) params.set('departement', departement);
-    if (statut && statut !== 'en_cours') params.set('statut', statut);
+    if (statut === 'cloture' || statut === 'attribue') params.set('statut', statut);
     if (query) {
       sendGa4Event('recherche_ao', { q: query, page_path: getPagePath() });
     }
@@ -73,9 +73,8 @@ export function AoSearchForm({
           defaultValue={initialStatut}
           className="mt-1 w-full rounded-[8px] border border-slate-300 px-3 py-2 text-sm"
         >
-          <option value="en_cours">En cours</option>
-          <option value="cloture">Clôturés</option>
           <option value="attribue">Attribués</option>
+          <option value="cloture">Clôturés</option>
         </select>
       </label>
       <label className="md:col-span-2">

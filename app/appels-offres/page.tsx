@@ -12,13 +12,14 @@ import {
   formatDateFr,
   hubSnapshot,
   listAvis,
+  parseAoFamille,
+  parseAoStatut,
 } from '@/lib/ao/queries';
 import {
   AO_CTA_SRC,
   aoPathBarometre,
   aoPathHub,
   aoPathSources,
-  type AoFamille,
 } from '@/lib/ao';
 import { buildAoCollectionJsonLd } from '@/lib/ao/schema';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
@@ -76,15 +77,9 @@ export default async function AppelsOffresHubPage({
 }) {
   const sp = await searchParams;
   const q = first(sp.q);
-  const familleRaw = first(sp.famille) as AoFamille | '';
-  const famille: AoFamille =
-    familleRaw === 'archi_inge' ? 'archi_inge' : 'travaux';
+  const famille = parseAoFamille(first(sp.famille), 'travaux') ?? 'travaux';
   const departement = first(sp.departement) || null;
-  const statutRaw = first(sp.statut);
-  const statut =
-    statutRaw === 'cloture' || statutRaw === 'attribue' || statutRaw === 'en_cours'
-      ? statutRaw
-      : 'en_cours';
+  const statut = parseAoStatut(first(sp.statut), 'en_cours');
   const hasQueryParams = Boolean(
     first(sp.q) || first(sp.famille) || first(sp.departement) || first(sp.statut)
   );
@@ -95,7 +90,7 @@ export default async function AppelsOffresHubPage({
     famille,
     departement,
     statut,
-    orderByLimite: true,
+    orderByLimite: statut === 'en_cours',
     limit: 20,
   });
 
@@ -204,8 +199,11 @@ export default async function AppelsOffresHubPage({
               Consulter les avis {statutLabel}
             </h2>
             <p className="mt-1 text-sm text-ofc-ink-muted">
-              {proches.length} résultat{proches.length > 1 ? 's' : ''} affiché
-              {proches.length > 1 ? 's' : ''}
+              {proches.length === 0
+                ? 'Aucun résultat'
+                : proches.length === 1
+                  ? '1 résultat affiché'
+                  : `${proches.length} résultats affichés`}
               {departement ? ` · dép. ${departement}` : ' · France / IDF'}
               {q ? ` · « ${q} »` : ''}
             </p>
