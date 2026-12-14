@@ -9,7 +9,7 @@ import { LINKS } from '@/lib/internal-links';
 import { trackContactCtaClick } from '@/lib/ga4-analytics';
 
 const CLASS_NAME =
-  'inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#155EDD] px-3 text-sm font-semibold text-white hover:bg-[#124db8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155EDD] lg:hidden';
+  'inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#377CF3] px-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2D66D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:hidden';
 
 function HeaderDevisLinkInner() {
   const pathname = usePathname() ?? '';

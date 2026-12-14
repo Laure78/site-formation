@@ -3,6 +3,8 @@
  * Sans import `data/formations` / tarifs.
  */
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
+import { DEV_WEB_IA_FORMATION_TITRE_COURT } from '@/lib/formation-developpement-web-ia-labels';
+import { isFormationCataloguePublished } from '@/lib/formation-catalogue-publish';
 import { LINKS } from '@/lib/internal-links';
 import {
   filterLinksWhenParcoursMetiersHidden,
@@ -14,8 +16,62 @@ export type NavFooterItem = {
   title?: string;
 };
 
-/** Footer maquette 2026 — colonne Formations. */
-const NAV_FOOTER_COL_FORMATIONS_ALL: readonly NavFooterItem[] = [
+/** Fiches catalogue publiées — ordre aligné hub `/formations` (sans icônes). */
+const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
+  {
+    href: LINKS.formationIaBtpNiveau1BatimentTp,
+    label: "Les bases de l'IA",
+    title: "Formation IA BTP niveau 1 — bases ChatGPT et Claude",
+  },
+  {
+    href: LINKS.formationAO,
+    label: "IA et appels d'offres",
+    title: "Formation IA appels d'offres BTP",
+  },
+  {
+    href: LINKS.formationConduiteTravauxSuiviChantier,
+    label: 'IA et conduite de travaux',
+    title: 'Formation IA conduite de travaux et suivi de chantier',
+  },
+  {
+    href: LINKS.formationMaitriserClaudeAiBtp,
+    label: 'Maîtriser Claude AI',
+    title: 'Formation Claude AI pour le BTP',
+  },
+  {
+    href: LINKS.formationIaMaitriseOeuvre,
+    label: "IA et maîtrise d'œuvre",
+    title: "Formation IA maîtrise d'œuvre — CCTP, DPGF, chantier",
+  },
+  {
+    href: LINKS.formationIaAssistanceMaitriseOuvrage,
+    label: "IA et assistance à maîtrise d'ouvrage",
+    title: "Formation IA AMO bâtiment / construction",
+  },
+  {
+    href: LINKS.formationAssistantsIaPersonnalisesBtp,
+    label: 'Créer ses assistants IA BTP',
+    title: 'Formation assistants IA personnalisés BTP',
+  },
+  {
+    href: LINKS.formationDeveloppementWebIaSansCoder,
+    label: DEV_WEB_IA_FORMATION_TITRE_COURT,
+    title: 'Formation applications métier BTP avec l’IA',
+  },
+  {
+    href: LINKS.formationAgentsIaAutonomesBtp,
+    label: 'Construire ses agents IA pour le BTP',
+    title: 'Formation agents IA autonomes BTP (Make)',
+  },
+  {
+    href: LINKS.formationAutomatiserTachesIaBtp,
+    label: 'Automatiser ses tâches avec l’IA dans le BTP',
+    title: 'Formation automatisation IA dans le BTP',
+  },
+];
+
+/** Footer maquette 2026 — colonne Formations (catalogue + accès). */
+const NAV_FOOTER_COL_FORMATIONS_HUBS: readonly NavFooterItem[] = [
   {
     href: LINKS.formations,
     label: 'Catalogue des formations IA',
@@ -38,8 +94,17 @@ const NAV_FOOTER_COL_FORMATIONS_ALL: readonly NavFooterItem[] = [
   },
 ];
 
-export function getNavFooterColFormations(): readonly NavFooterItem[] {
-  return filterLinksWhenParcoursMetiersHidden(NAV_FOOTER_COL_FORMATIONS_ALL);
+export function getNavFooterColFormations(at: Date = new Date()): readonly NavFooterItem[] {
+  const catalogue = NAV_FOOTER_COL_FORMATIONS_CATALOGUE.filter((item) => {
+    if (item.href === LINKS.formationConduiteTravauxSuiviChantier) {
+      return isFormationCataloguePublished('NIV-03', at);
+    }
+    return true;
+  });
+  return filterLinksWhenParcoursMetiersHidden([
+    ...catalogue,
+    ...NAV_FOOTER_COL_FORMATIONS_HUBS,
+  ]);
 }
 
 /** Footer maquette 2026 — colonne Ressources (alignée menu header). */

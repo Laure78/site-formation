@@ -1387,8 +1387,22 @@
   }
 
   .site-header__nav-pill {
-    @apply hidden min-w-0 items-stretch justify-start gap-0 overflow-visible [scrollbar-width:none];
-    @apply lg:flex lg:w-max lg:max-w-none lg:shrink-0 lg:flex-nowrap lg:gap-0 lg:px-0 lg:py-0 xl:gap-px;
+    @apply hidden min-w-0 items-stretch justify-start overflow-visible [scrollbar-width:none];
+    @apply lg:flex lg:w-max lg:max-w-none lg:shrink-0 lg:flex-nowrap;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(218, 227, 240, 0.9);
+    background: rgba(245, 249, 255, 0.92);
+  }
+
+  .site-header__tools-pill {
+    @apply hidden items-center lg:flex;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(218, 227, 240, 0.9);
+    background: #f8fafc;
   }
 
   /* Desktop : logo à gauche · menu sur la même ligne · CTA à droite (scroll horizontal si besoin). */
@@ -1456,7 +1470,9 @@
   }
 
   .site-header[data-compact='true'] .site-header__nav-pill {
-    @apply py-0.5 shadow-[0_1px_2px_rgba(15,23,42,0.05)];
+    border-color: rgba(226, 232, 240, 0.85);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
 
   /* Page /parcours-metiers — header blanc une ligne (maquette 2027) */
@@ -1475,7 +1491,12 @@
   }
 
   .site-header[data-variant='parcours-maquette'] .site-header__nav-pill--parcours-maquette {
-    @apply justify-center gap-0.5 border-0 bg-transparent px-0 py-0 shadow-none backdrop-blur-none;
+    justify-content: center;
+    gap: 0.125rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
   }
 
   .site-header[data-variant='parcours-maquette'] .site-header__nav-pill--parcours-maquette > * {
@@ -1483,24 +1504,19 @@
   }
 
   .site-header[data-variant='parcours-maquette'] .header-nav-trigger--idle {
-    @apply text-[#071A42]/85 hover:bg-[#F2F7FF] hover:text-[#071A42];
+    @apply text-[#071A42]/85 hover:bg-[#F2F7FF] hover:text-[#071A42] hover:shadow-none;
   }
 
   .site-header[data-variant='parcours-maquette'] .header-nav-trigger--active {
-    @apply relative font-semibold text-[#071A42];
+    @apply relative bg-transparent font-semibold text-[#071A42] shadow-none;
   }
 
-  .site-header[data-variant='parcours-maquette'] .header-nav-trigger--active .header-nav-trigger__link {
-    @apply relative;
-  }
-
-  .site-header[data-variant='parcours-maquette'] .header-nav-trigger--active .header-nav-trigger__link::after {
-    content: '';
-    @apply absolute -bottom-0.5 left-2 right-2 h-0.5 rounded-full bg-[#086BFF] xl:left-3 xl:right-3;
+  .site-header[data-variant='parcours-maquette'] .header-nav-trigger--active::after {
+    @apply bottom-0.5 bg-[#086BFF];
   }
 
   .site-header[data-variant='parcours-maquette'] .header-nav-trigger--open {
-    @apply bg-[#F2F7FF] text-[#086BFF] shadow-none;
+    @apply bg-[#F2F7FF] text-[#086BFF] shadow-none ring-0;
   }
 
   .site-header[data-variant='parcours-maquette'] .site-header__actions--parcours-maquette {
@@ -1554,31 +1570,50 @@
   /* ——— Navigation header — triggers, dropdowns, mobile ——— */
   .header-nav-trigger {
     /* Tailles en px : indépendantes de l’échelle html (évite que la nav déborde sur le CTA après hausse typo globale). */
-    @apply inline-flex min-h-11 w-auto items-stretch rounded-xl text-[13px] font-medium transition-all duration-150 motion-reduce:transition-none lg:min-h-[2.5rem] lg:text-[13px] xl:min-h-[2.625rem] xl:text-[14px] 2xl:text-[15px];
+    @apply relative inline-flex min-h-11 w-auto items-stretch rounded-xl text-[13px] font-medium transition-colors duration-150 motion-reduce:transition-none lg:min-h-[2.375rem] lg:text-[13px] xl:min-h-[2.5rem] xl:text-[14px];
   }
 
   .header-nav-trigger--idle {
-    @apply text-[#071B42]/90 hover:bg-[#F2F7FF] hover:text-[#071B42];
+    @apply text-[#081A3D]/88 hover:bg-white hover:text-[#081A3D] hover:shadow-sm;
   }
 
   .header-nav-trigger--active {
-    @apply font-semibold text-[#071B42];
+    @apply bg-white font-semibold text-[#081A3D] shadow-sm;
+  }
+
+  .header-nav-trigger--active::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: #377cf3;
   }
 
   .header-nav-trigger--open {
-    @apply bg-[#F2F7FF] font-medium text-[#071B42] shadow-[inset_0_0_0_1px_rgba(7,27,66,0.1)];
+    @apply bg-white font-semibold text-[#155EDD] shadow-sm;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.05),
+      0 0 0 1px rgba(55, 124, 243, 0.22);
+  }
+
+  .header-nav-trigger--open::after {
+    content: none;
   }
 
   .header-nav-trigger__link {
-    @apply inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-l-xl py-2 pl-2.5 pr-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:gap-1 lg:py-1.5 lg:pl-1.5 xl:gap-1.5 xl:py-2 xl:pl-2.5 2xl:pl-3;
+    @apply inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-l-xl py-2 pl-2.5 pr-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:gap-1 lg:py-1.5 lg:pl-2 xl:gap-1.5 xl:py-2 xl:pl-2.5;
   }
 
   .header-nav-trigger--simple .header-nav-trigger__link {
-    @apply rounded-xl px-2 lg:px-1.5 xl:px-2.5 2xl:px-3;
+    @apply rounded-xl px-2.5 lg:px-2 xl:px-3;
   }
 
   .header-nav-trigger__toggle {
-    @apply inline-flex items-center rounded-r-xl py-2 pr-2 pl-px text-current/70 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current lg:py-1.5 lg:pr-1.5 xl:py-2 xl:pr-2;
+    @apply inline-flex items-center rounded-r-xl py-2 pr-2 pl-px text-current/65 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current lg:py-1.5 lg:pr-2 xl:py-2;
   }
 
   .header-nav-trigger__badge {
@@ -1605,7 +1640,7 @@
   }
 
   .header-nav-dropdown-menu {
-    @apply max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain rounded-xl border border-slate-200/90 bg-white py-2 shadow-[0_20px_50px_-16px_rgba(15,23,42,0.22)];
+    @apply max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#DAE3F0] bg-white py-2.5 shadow-[0_24px_56px_-20px_rgba(8,26,61,0.28)];
   }
 
   .header-nav-dropdown-menu--compact {

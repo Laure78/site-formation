@@ -186,41 +186,47 @@ export function Header() {
 
   const mobileMenuButton = (
     <div
-      className="site-header__menu-toggle flex shrink-0 items-center gap-1 lg:hidden"
+      className="site-header__menu-toggle flex shrink-0 items-center gap-2 lg:hidden"
     >
       <HeaderDevisLink />
       <button
         ref={menuButtonRef}
         type="button"
         onClick={() => (mobileOpen ? setMobileOpen(false) : openMobileMenu())}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[8px] border px-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
+          mobileOpen
+            ? 'border-[#081A3D] bg-[#081A3D] text-white'
+            : 'border-[#DAE3F0] bg-white text-[#081A3D] hover:border-[#377CF3]/40 hover:bg-[#F5F9FF]'
+        }`}
         aria-expanded={mobileOpen}
         aria-controls="header-mobile-drawer"
         aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
       >
-        {mobileOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+        {mobileOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
         <span>{mobileOpen ? 'Fermer' : 'Menu'}</span>
       </button>
     </div>
   );
 
   const desktopTools = (
-    <div className="hidden items-center gap-1 xl:gap-1.5 lg:flex">
+    <div className="site-header__tools-pill">
       <button
         type="button"
         onClick={(event) => {
           prepareSearchOpen();
           openSearch(event.currentTarget);
         }}
-        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl text-[#081A3D]/80 transition-colors hover:bg-white hover:text-[#081A3D] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
         aria-label="Rechercher"
       >
         <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden />
       </button>
       <Link
         href={LINKS.contact}
-        className={`inline-flex min-h-10 items-center rounded-lg px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
-          contactActive ? ' font-semibold text-[#377CF3]' : ''
+        className={`inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
+          contactActive
+            ? ' bg-white font-semibold text-[#155EDD] shadow-sm'
+            : ' text-[#081A3D]/80 hover:bg-white hover:text-[#081A3D] hover:shadow-sm'
         }`}
         aria-current={contactActive ? 'page' : undefined}
       >
@@ -229,8 +235,10 @@ export function Header() {
       <Link
         href={espaceHref}
         title="Connexion à l’espace client — plateforme de formation Laure Olivié"
-        className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
-          espaceActive ? ' font-semibold text-[#377CF3]' : ''
+        className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
+          espaceActive
+            ? ' bg-white font-semibold text-[#155EDD] shadow-sm'
+            : ' text-[#081A3D]/80 hover:bg-white hover:text-[#081A3D] hover:shadow-sm'
         }`}
         aria-current={espaceActive ? 'page' : undefined}
       >
@@ -279,10 +287,6 @@ export function Header() {
           {parcoursMaquetteHeader ? (
             <div className="site-header__parcours-maquette-row flex min-h-[3.5rem] min-w-0 items-center justify-between gap-3 sm:gap-4 lg:min-h-[3.75rem]">
               {brandLink}
-              <span
-                className="site-header__brand-divider hidden h-7 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
-                aria-hidden
-              />
               <div className="site-header__parcours-maquette-nav-slot site-header__nav-slot min-w-0 flex-1 lg:min-h-[2.5rem]">
                 <nav
                   ref={desktopNavRef}
@@ -305,10 +309,6 @@ export function Header() {
             <div className="site-header__main-row flex min-h-[2.75rem] min-w-0 items-center gap-2 sm:gap-2.5 lg:min-h-[3rem] lg:gap-2">
               <div className="site-header__brand-group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-2.5">
                 {brandLink}
-                <span
-                  className="site-header__brand-divider hidden h-7 w-px shrink-0 self-center bg-[#071B42]/35 lg:block"
-                  aria-hidden
-                />
               </div>
               <div className="site-header__nav-slot relative min-w-0 flex-1">
                 <nav
@@ -320,7 +320,7 @@ export function Header() {
                   {desktopNavItems}
                 </nav>
               </div>
-              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2 border-l border-slate-200/80 pl-2.5 lg:flex xl:pl-3">
+              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2.5 lg:flex">
                 {desktopTools}
                 <HeaderPrimaryCta
                   origin="header-desktop"
