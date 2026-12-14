@@ -1174,9 +1174,9 @@ export const PHOTOS = {
   },
   formationNiv10DevWebIaPratique2026: {
     src: '/images/formation-developpement-web-ia-sans-coder/04-formation-pratique.webp',
-    alt: 'Formation pratique 14 h sur 2 jours, 6 à 12 participants, 70 % pratique — outil métier BTP',
+    alt: 'Formation pratique 14 h sur 2 jours, 5 à 12 participants, 70 % pratique — outil métier BTP',
     description:
-      'Visuel formation pratique outil métier BTP avec l’IA : 14 h sur 2 jours (7 h par journée), groupe de 6 à 12 participants, environ 70 % de pratique, financement OPCO possible selon éligibilité. Chaque stagiaire avance sur son projet. OFC Qualiopi / Laure Olivié.',
+      'Visuel formation pratique outil métier BTP avec l’IA : 14 h sur 2 jours (7 h par journée), groupe de 5 à 12 participants, environ 70 % de pratique, financement OPCO possible selon éligibilité. Chaque stagiaire avance sur son projet. OFC Qualiopi / Laure Olivié.',
     title: 'Petit groupe, maximum de pratique',
     width: 819,
     height: 1024,
@@ -1257,7 +1257,7 @@ export const PHOTOS = {
     src: '/images/formation-assistants-ia-personnalises-btp.webp',
     alt: 'Formation assistants IA BTP : prompts, modèles et workflows devis et chantier',
     description:
-      `Formation créer ses assistants IA BTP : ChatGPT et Claude, skills et méthode, premier assistant visé en session, présentiel ${SEO_GEO_REGION}, 4 h OFC Qualiopi.`,
+      `Formation créer ses assistants IA BTP : ChatGPT et Claude, skills et méthode, premier assistant visé en session, présentiel ${SEO_GEO_REGION}, 7 h OFC Qualiopi.`,
     title: 'Assistants IA personnalisés BTP — prompts, modèles et workflows',
     width: 1024,
     height: 768,

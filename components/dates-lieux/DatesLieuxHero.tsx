@@ -5,7 +5,7 @@ import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classe
 
 const TRUST = [
   { Icon: MapPin, label: 'Présentiel en Île-de-France' },
-  { Icon: Users, label: 'Petits groupes de 6 à 12' },
+  { Icon: Users, label: 'Petits groupes de 5 à 12' },
   { Icon: Award, label: 'Organisme certifié Qualiopi' },
 ] as const;
 

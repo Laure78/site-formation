@@ -138,7 +138,7 @@ export function getFormationIaPmeBtpFaq(): FAQItem[] {
     },
     {
       q: 'Peut-on former plusieurs collaborateurs d’une même entreprise ?',
-      a: `Oui, en <a href="${LINKS.formationIaIntraEntrepriseBtp}">intra-entreprise</a> (dans vos locaux ou un lieu convenu) ou en inter lorsque les dates du catalogue conviennent. Effectifs typiques : 6 à 12 participants selon la session — voir les fiches Qualiopi ou <a href="${LINKS.contact}">nous écrire</a> pour cadrer un groupe.`,
+      a: `Oui, en <a href="${LINKS.formationIaIntraEntrepriseBtp}">intra-entreprise</a> (dans vos locaux ou un lieu convenu) ou en inter lorsque les dates du catalogue conviennent. Effectifs typiques : 5 à 12 participants selon la session (8 à 12 pour NIV-01) — voir les fiches Qualiopi ou <a href="${LINKS.contact}">nous écrire</a> pour cadrer un groupe.`,
     },
     {
       q: 'Où se déroulrent les formations ?',

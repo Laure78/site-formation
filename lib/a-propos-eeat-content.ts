@@ -57,7 +57,7 @@ export const A_PROPOS_MISSION = {
   ],
 } as const;
 
-export const A_PROPOS_CERTIFICATIONS_INTRO = `Transparence totale sur l’organisme et les labels : organisme de formation Laure Olivié est une société par actions simplifiée (SAS) immatriculée au RCS de Paris, déclarée auprès de la DREETS et certifiée Qualiopi. Les formations respectent le référentiel national qualité ; les participants reçoivent attestation, évaluation à chaud et supports réutilisables. Laure Olivié maintient une veille active auprès des éditeurs d'IA (OpenAI, Anthropic, Google, Mistral) pour intégrer les évolutions sans déstabiliser les équipes.`;
+export const A_PROPOS_CERTIFICATIONS_INTRO = `Transparence totale sur l’organisme et les labels : organisme de formation Laure Olivié est une société par actions simplifiée unipersonnelle (SASU) immatriculée au RCS de Paris, déclarée auprès de la DREETS et certifiée Qualiopi. Les formations respectent le référentiel national qualité ; les participants reçoivent attestation, évaluation à chaud et supports réutilisables. Laure Olivié maintient une veille active auprès des éditeurs d'IA (OpenAI, Anthropic, Google, Mistral) pour intégrer les évolutions sans déstabiliser les équipes.`;
 
 export const A_PROPOS_CONTACT_INTRO = `Pour un premier échange, réservez un créneau Calendly (visio 30 min, sans engagement) ou écrivez à l’organisme. Réponse sous 48 h ouvrées avec une proposition adaptée : session inter catalogue, intra sur site, ou parcours sur mesure pour votre métier (conducteur de travaux, dirigeant de TPE/PME, bureau d'études). Les dossiers Constructys peuvent être montés en amont si votre entreprise est éligible.`;
 

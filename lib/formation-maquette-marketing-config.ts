@@ -134,8 +134,8 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     finalCtaDescription:
       'Des outils, des méthodes et des cas concrets pour industrialiser le suivi documentaire de vos chantiers.',
     ctaSrcPrefix: 'fiche-suivi-chantier',
-    programmeTitleDefault: 'Le programme de la formation (4 h)',
-    programmeFootnote4h: 'Durée totale : 4 h (accueil, modules et bilan inclus)',
+    programmeTitleDefault: 'Le programme de la formation (7 h)',
+    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
     pedagogyLabels: ['Cas pratiques', 'Documents métier', 'Modèles réutilisables', 'Méthodes applicables', 'Gain de temps'],
   },
   'NIV-04': {
@@ -158,8 +158,8 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     finalCtaDescription:
       'Projets, skills et connecteurs : une méthode pour déployer Claude sur vos dossiers métier.',
     ctaSrcPrefix: 'formation-niv04-claude',
-    programmeTitleDefault: 'Le programme de la formation (4 h)',
-    programmeFootnote4h: 'Durée totale : 4 h (accueil, modules et bilan inclus)',
+    programmeTitleDefault: 'Le programme de la formation (7 h)',
+    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-05': {
@@ -191,7 +191,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     keyFactsLevel: 'Niveau avancé',
     heroLead: 'Créez vos propres assistants IA pour les tâches quotidiennes de votre entreprise du BTP.',
     heroDescription:
-      'ChatGPT et Claude : Projets, skills et modèles entreprise — demi-journée pratique pour concevoir, tester et préparer le déploiement d’assistants adaptés à vos documents.',
+      'ChatGPT et Claude : Projets, skills et modèles entreprise — une journée pratique pour concevoir, tester et préparer le déploiement d’assistants adaptés à vos documents.',
     benefitsTitle: 'Trois livrables concrets à l’issue de la session',
     benefits: [
       { icon: Laptop, titre: 'Un assistant métier personnalisé', texte: 'Configuré et testé sur un cas réel, avec protocole de relecture avant tout envoi.' },
@@ -201,13 +201,13 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     ],
     formatTitle: 'Un format court, concret et ancré dans le BTP',
     formatDescription:
-      '4 modules × 60 min de formation effective — 70 % de pratique sur vos documents (anonymisés si besoin).',
+      '6 modules pour 7 heures de formation effective — 70 % de pratique sur vos documents (anonymisés si besoin).',
     finalCtaTitle: 'Construisons votre assistant sur mesure',
     finalCtaDescription:
       'Session en présentiel en Île-de-France — prise en charge OPCO possible selon éligibilité, 5 à 12 participants.',
     ctaSrcPrefix: 'formation-niv09-assistants',
-    programmeTitleDefault: 'Programme détaillé — 4 modules (4 × 60 min)',
-    programmeFootnote4h: 'Durée totale : 4 h (accueil, 4 modules et bilan inclus)',
+    programmeTitleDefault: 'Programme détaillé — 6 modules (7 h)',
+    programmeFootnote4h: 'Durée totale : 7 h (accueil, 6 modules et clôture inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-10': {
@@ -352,8 +352,8 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     finalCtaDescription:
       'Assistants Consultations et Pilotage — une méthode réutilisable sur vos opérations.',
     ctaSrcPrefix: 'formation-niv11-amo',
-    programmeTitleDefault: 'Le programme de la formation (4 h)',
-    programmeFootnote4h: 'Durée totale : 4 h (accueil, modules et bilan inclus)',
+    programmeTitleDefault: 'Le programme de la formation (7 h)',
+    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
 };

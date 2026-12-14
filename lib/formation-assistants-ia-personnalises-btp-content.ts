@@ -17,7 +17,7 @@ export const ASSISTANTS_IA_HERO_FACTS = [
   '7 heures — 1 journée',
   'Présentiel',
   SITE_INTER_LIEU_PREFIX,
-  `Jusqu'à ${NIV_09.effectifMax} participants`,
+  EFFECTIF_NIV09,
   'Environ 70 % de pratique',
   'ChatGPT Plus ou Claude Pro (ou compte entreprise) — un des deux suffit',
 ] as const;
@@ -100,7 +100,7 @@ export const ASSISTANTS_IA_MODULES = [
       'Règle d’or : un skill = une mission précise (relance, structure de CR, contrôle avant envoi…).',
       'Importer ou personnaliser un skill depuis la bibliothèque BTP fournie ; critères de qualité.',
       'Enchaînement prompt → skill → contrôle humain sur un lot court de tâches.',
-      'Selon le temps et les besoins du groupe : mise au point sur un deuxième cas parmi les six familles (devis, CR, e-mails, AO, administratif chantier, communication) — pas l’ensemble la même demi-journée.',
+      'Selon le temps et les besoins du groupe : mise au point sur un deuxième cas parmi les six familles (devis, CR, e-mails, AO, administratif chantier, communication) — pas l’ensemble le même jour.',
     ],
     atelier: 'Livrable : au moins un skill opérationnel ou un brouillon validé pour finalisation en autonomie supervisée.',
   },
@@ -210,7 +210,7 @@ export const ASSISTANTS_IA_ATELIERS: readonly AssistantsIaAtelier[] = [
 ] as const;
 
 export const ASSISTANTS_IA_ATELIERS_NOTE =
-  'La demi-journée permet d’approfondir un ou deux cas parmi ces familles selon un questionnaire envoyé avant la session. Les six ne sont pas traités intégralement le même jour : le module 3 cible la priorité du groupe.' as const;
+  'La journée permet d’approfondir un ou deux cas parmi ces familles selon un questionnaire envoyé avant la session. Les six ne sont pas traités intégralement le même jour : le module 3 cible la priorité du groupe.' as const;
 
 export const ASSISTANTS_IA_LIVRABLES = [
   'Un assistant métier testé sur un cas réel (avec grille de contrôle).',
@@ -247,7 +247,7 @@ export const ASSISTANTS_IA_PREREQUIS_ITEMS = [
 export const ASSISTANTS_IA_MODALITES = [
   `Présentiel — ${SITE_INTER_LIEU_PREFIX} · Intra : locaux de l'entreprise en Île-de-France`,
   `Effectif : ${EFFECTIF_NIV09}`,
-  'Horaires : créneau demi-journée 4 h (matin ou après-midi selon convocation — 9h00–13h00 ou 13h30–17h30)',
+  'Horaires : 7 h — 1 jour (9h00 – 12h30 / 13h30 – 17h00)',
   'Inscription via laureolivie.fr/contact jusqu\'à 7 jours avant la session, sous réserve de places',
   'Prise en charge possible par l\'OPCO compétent, notamment Constructys, selon les conditions d\'éligibilité applicables',
 ] as const;

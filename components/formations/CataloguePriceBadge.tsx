@@ -17,7 +17,7 @@ type Props = {
   duree?: string;
   /** Libellé tarif custom (parcours catalogue). */
   labelOverride?: string;
-  /** Effectif à afficher sous le tarif (ex. « 6 à 12 participants »). */
+  /** Effectif à afficher sous le tarif (ex. « 5 à 12 participants »). */
   effectifOverride?: string;
   /** @deprecated Ignoré — tarifs issus de la formation. */
   prixHT?: number;

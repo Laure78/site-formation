@@ -13,9 +13,9 @@ import {
 
 export const OFC_IDENTITE = {
   raisonSociale: SITE.raisonSociale,
-  /** Forme inscrite au RCS (Kbis 03/11/2026) — unipersonnel possible sans changer la dénomination « SAS ». */
-  formeJuridique: 'SAS',
-  formeJuridiqueLongue: 'Société par actions simplifiée (SAS)',
+  /** Forme unipersonnelle affichée sur le site (mentions légales / CGV) — alignée `.cursorrules`. */
+  formeJuridique: 'SASU',
+  formeJuridiqueLongue: 'Société par actions simplifiée unipersonnelle (SASU)',
   siren: siteSirenDisplay(),
   sirenDigits: siteSirenDigits(),
   siret: siteSiretSiegeFormatted(),

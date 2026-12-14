@@ -18,6 +18,7 @@ import {
   DEV_WEB_IA_PARCOURS_14H_SECTION,
 } from '@/lib/formation-developpement-web-ia-content';
 import {
+  ASSISTANTS_IA_LIVRABLES,
   ASSISTANTS_IA_PEDAGOGIE,
   ASSISTANTS_IA_PREREQUIS_ITEMS,
   ASSISTANTS_IA_PROPOSITION_VALEUR,
@@ -741,7 +742,24 @@ const NIV_10: CatalogueFormationPageContent = {
   pedagogicalNote:
     'L’IA génère une première version. Vous validez le périmètre, les tests et la responsabilité du projet.',
   painPointsTitle: 'Pourquoi vos idées d’outils BTP restent au stade de projet ?',
-  painPoints: [],
+  painPoints: [
+    {
+      title: 'Périmètre flou',
+      texte: 'Cadrez un besoin métier réaliste avant de lancer une première version.',
+    },
+    {
+      title: 'Dépendance Excel',
+      texte: 'Centralisez suivi chantier, devis ou planning dans un outil dédié.',
+    },
+    {
+      title: 'Sans coder',
+      texte: 'Pilotez l’IA étape par étape pour obtenir une V1 testable.',
+    },
+    {
+      title: 'Feuille de route',
+      texte: 'Repartez avec une méthode pour poursuivre le projet après la session.',
+    },
+  ],
   outcomes: [...getFormationByCode('NIV-10')!.objectifs],
   outcomesDescription:
     'Objectifs pédagogiques observables — le déroulé détaillé figure dans la section programme (14 h).',
@@ -795,8 +813,25 @@ const NIV_13: CatalogueFormationPageContent = {
   quickFactsLevel: formationNiveauOfficielLabel(3),
   pedagogicalNote:
     'L’agent exécute le scénario que vous configurez — vous validez chaque envoi ou engagement vers clients et partenaires.',
-  painPointsTitle: '',
-  painPoints: [],
+  painPointsTitle: 'Quelles tâches voulez-vous confier à un agent IA ?',
+  painPoints: [
+    {
+      title: 'Relances devis',
+      texte: 'Repérer les dossiers à relancer et préparer un brouillon avant envoi.',
+    },
+    {
+      title: 'CR de chantier',
+      texte: 'Extraire actions, dates et responsables à partir d’un compte rendu.',
+    },
+    {
+      title: 'Demandes d’intervention',
+      texte: 'Qualifier une demande et proposer une affectation sous contrôle humain.',
+    },
+    {
+      title: 'Supervision',
+      texte: 'Tester cinq situations et mesurer temps et coût avant déploiement.',
+    },
+  ],
   objectivesTitle: 'Après la formation, vous saurez',
   outcomes: [...getFormationByCode('NIV-13')!.objectifs],
   outcomesDescription:
@@ -868,8 +903,25 @@ const NIV_14: CatalogueFormationPageContent = {
   quickFactsLevel: formationNiveauOfficielLabel(3),
   pedagogicalNote:
     'L’IA et Make préparent les contenus et enchaînent les étapes — vous validez chaque envoi ou mise à jour.',
-  painPointsTitle: '',
-  painPoints: [],
+  painPointsTitle: 'Quelle tâche répétitive voulez-vous automatiser ?',
+  painPoints: [
+    {
+      title: 'Relances',
+      texte: 'Enchaîner statut devis, brouillon et validation avant envoi.',
+    },
+    {
+      title: 'Suivi chantier',
+      texte: 'Relier CR, tableau d’actions et alertes sans perdre la relecture.',
+    },
+    {
+      title: 'Make + IA',
+      texte: 'Intégrer une étape IA dans un scénario reliant au moins deux outils.',
+    },
+    {
+      title: 'Fiabilité',
+      texte: 'Tester cinq situations et documenter la reprise en cas d’erreur.',
+    },
+  ],
   objectivesTitle: 'Après la formation, vous saurez',
   outcomes: [...getFormationByCode('NIV-14')!.objectifs],
   outcomesDescription:
@@ -933,12 +985,30 @@ const NIV_09: CatalogueFormationPageContent = {
   locationLabel: SITE_FORMATION_LOCATION_LABEL,
   quickFactsLevel: formationNiveauOfficielLabel(2),
   pedagogicalNote: 'L’IA prépare et structure. Le professionnel contrôle et valide avant tout envoi.',
-  painPointsTitle: '',
-  painPoints: [],
+  painPointsTitle: 'Vous voulez industrialiser ChatGPT et Claude dans l’équipe ?',
+  painPoints: [
+    {
+      title: 'Assistants métier',
+      texte: 'Configurer un assistant sur vos devis, CR ou courriers, avec protocole de relecture.',
+    },
+    {
+      title: 'Skills réutilisables',
+      texte: 'Créer ou adapter un skill pour une tâche récurrente et documenter son usage.',
+    },
+    {
+      title: 'Confidentialité',
+      texte: 'Anonymiser les pièces et cadrer ce qui peut être confié à l’IA en entreprise.',
+    },
+    {
+      title: 'Déploiement',
+      texte: 'Prioriser les usages et préparer un plan d’action réaliste sur 30 jours.',
+    },
+  ],
   outcomes: [...getFormationByCode('NIV-09')!.objectifs],
   outcomesDescription:
     'À l’issue de la journée, vous savez concevoir, tester et préparer le déploiement d’assistants IA sur ChatGPT et Claude — sans développer d’application.',
-  deliverables: [],
+  deliverables: [...ASSISTANTS_IA_LIVRABLES],
+  deliverablesTitle: 'Ce que vous repartez avec',
   publicPrerequisites: [
     {
       title: 'Prérequis',
