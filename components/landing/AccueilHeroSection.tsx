@@ -9,6 +9,7 @@ import {
   ACCUEIL_HERO_H1,
   ACCUEIL_HERO_LEAD,
   getAccueilChoixMetierCards,
+  getAccueilMoeFeatured,
 } from '@/lib/accueil-config';
 import { formatAnneesExperienceBTPCourt } from '@/lib/data/indicateurs-resultats';
 import { PHOTOS } from '@/lib/photos';
@@ -59,6 +60,7 @@ export function AccueilHeroSection() {
 
 export function AccueilChoixSection() {
   const choix = getAccueilChoixMetierCards();
+  const moe = getAccueilMoeFeatured();
   return (
     <section id="accueil-formations-ia" className={styles.inner} aria-labelledby="accueil-formations-ia-title">
       <div id="formations-parcours" className={styles.heading}>
@@ -67,6 +69,26 @@ export function AccueilChoixSection() {
           Tout le catalogue <ArrowRight size={17} aria-hidden />
         </Link>
       </div>
+      {moe ? (
+        <Link
+          href={moe.href}
+          className={styles.featured}
+          aria-labelledby="accueil-moe-featured-title"
+        >
+          <div>
+            <p className={styles.kicker}>{moe.eyebrow}</p>
+            <h3 id="accueil-moe-featured-title">{moe.title}</h3>
+            <p>{moe.lead}</p>
+          </div>
+          <span className={styles.featuredFoot}>
+            <span>{[moe.duree, moe.tarifLine].filter(Boolean).join(' · ')}</span>
+            <span className={styles.featuredCta}>
+              {moe.ctaLabel}
+              <ArrowRight aria-hidden size={18} />
+            </span>
+          </span>
+        </Link>
+      ) : null}
       {choix.length > 0 && (
         <ul className={styles.cards} id="accueil-choix-metier">
           {choix.map((carte) => (

@@ -57,6 +57,37 @@ export type AccueilChoixMetierCarte = {
   tarifLine: string;
 };
 
+export type AccueilMoeFeatured = {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  href: string;
+  duree: string;
+  tarifLine: string;
+  ctaLabel: string;
+};
+
+/** Mise en avant accueil — formation IA maîtrise d’œuvre (NIV-05). */
+export function getAccueilMoeFeatured(): AccueilMoeFeatured | null {
+  if (!isFormationCataloguePublished('NIV-05') || isFormationCatalogueRetired('NIV-05')) {
+    return null;
+  }
+  const f = getFormationByCode('NIV-05');
+  if (!f) return null;
+  const tarifHt = f.tarifParticipantHt;
+  return {
+    eyebrow: 'Maîtrise d’œuvre · Formation avancée',
+    title: 'IA et maîtrise d’œuvre',
+    lead:
+      'CCTP, DPGF, analyse DCE, comptes rendus, ordres de service et réserves — ChatGPT et Claude pour les MOE, OPC et bureaux d’études.',
+    href: LINKS.formationIaMaitriseOeuvre,
+    duree: f.duree,
+    tarifLine:
+      tarifHt != null ? `${formatTarifHt(tarifHt)} € HT / pers.` : 'Tarif catalogue',
+    ctaLabel: 'Voir la formation maîtrise d’œuvre',
+  };
+}
+
 /** Trois entrées métier — un lien unique par fiche (durée et tarif catalogue). */
 export function getAccueilChoixMetierCards(): readonly AccueilChoixMetierCarte[] {
   const specs = [
