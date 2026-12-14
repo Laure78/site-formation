@@ -79,6 +79,7 @@ Hub : https://www.laureolivie.fr/blog
   - [ChatGPT BTP : 7 leviers de productivité](https://www.laureolivie.fr/blog/chatgpt-btp-7-leviers-productivite-2026)
 - IA par métier → https://www.laureolivie.fr/blog/categorie/ia-par-metier
   - [IA maîtrise d'œuvre — usages](https://www.laureolivie.fr/blog/ia-maitrise-oeuvre-usages)
+  - [Formation IA maîtrise d'œuvre : la méthode un skill par cas d'usage](https://www.laureolivie.fr/blog/former-maitrise-oeuvre-ia-skills)
   - [Skill Claude maîtrise d'œuvre](https://www.laureolivie.fr/blog/tuto-skill-claude-maitrise-oeuvre)
   - [Visa documents d'exécution](https://www.laureolivie.fr/blog/ia-visa-documents-execution)
   - [OPR et levée des réserves](https://www.laureolivie.fr/blog/ia-opr-levee-reserves)

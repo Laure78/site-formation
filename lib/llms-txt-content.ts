@@ -125,6 +125,7 @@ Hub : ${BASE}/blog
   - [ChatGPT BTP : 7 leviers de productivité](${BASE}/blog/chatgpt-btp-7-leviers-productivite-2026)
 - IA par métier → ${BASE}/blog/categorie/ia-par-metier
   - [IA maîtrise d'œuvre — usages](${BASE}/blog/ia-maitrise-oeuvre-usages)
+  - [Formation IA maîtrise d'œuvre : la méthode un skill par cas d'usage](${BASE}/blog/former-maitrise-oeuvre-ia-skills)
   - [Skill Claude maîtrise d'œuvre](${BASE}/blog/tuto-skill-claude-maitrise-oeuvre)
   - [Visa documents d'exécution](${BASE}/blog/ia-visa-documents-execution)
   - [OPR et levée des réserves](${BASE}/blog/ia-opr-levee-reserves)

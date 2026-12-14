@@ -721,6 +721,8 @@ export const LINKS = {
   blogTutoControleSituationTravauxIa: '/blog/tuto-controle-situation-travaux-ia',
   /** Article — usages IA en maîtrise d'œuvre BTP */
   blogIaMaitriseOeuvreUsages: '/blog/ia-maitrise-oeuvre-usages',
+  /** Article — méthode un skill par cas d'usage (formation IA MOE) */
+  blogFormerMaitriseOeuvreIaSkills: '/blog/former-maitrise-oeuvre-ia-skills',
   /** Article dédié — Claude × maîtrise d'œuvre (12 usages, page custom) */
   blogClaudeIaMaitriseOeuvre: '/blog/claude-ia-maitrise-oeuvre',
   blogIaVisaDocumentsExecution: '/blog/ia-visa-documents-execution',
