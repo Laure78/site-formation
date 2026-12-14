@@ -15,13 +15,16 @@ import {
 } from '@/lib/formation-developpement-web-ia-content';
 import { catalogueCardAnchorId } from '@/lib/formations-catalogue-page-config';
 import {
+  ALT_LOGO_CPB,
   ALT_LOGO_CSFE,
+  ALT_LOGO_ESTP,
   ALT_LOGO_FFB_OFFICIEL,
   ALT_LOGO_MONITEUR_FORMATIONS,
   CLIENT_LOGOS_MARQUEE,
   LOGO_MONITEUR_FORMATIONS,
   PARTNER_WEBSITES,
 } from '@/lib/client-logos';
+import { CPB_NOM_COMPLET, CPB_NOM_COURT } from '@/lib/cpb';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
 
 const FORMATION_HREF_BY_CODE = {
@@ -315,6 +318,29 @@ const ACCUEIL_LOGO_LE_MONITEUR = {
   linkTitle: 'Site officiel Le Moniteur Formations',
 } as const;
 
+const ACCUEIL_LOGO_ESTP = {
+  id: 'estp-accueil',
+  name: 'ESTP',
+  alt: ALT_LOGO_ESTP,
+  src: '/images/partenaires/logo-estp-formation-btp.png',
+  width: 435,
+  height: 103,
+  href: PARTNER_WEBSITES.estp,
+  linkTitle: 'Site officiel ESTP — estp.fr',
+} as const;
+
+const ACCUEIL_LOGO_CPB = {
+  id: 'cpb-accueil',
+  name: CPB_NOM_COMPLET,
+  alt: ALT_LOGO_CPB,
+  src: '/images/partenaires/logo-ffb-grand-paris-formation-idf.webp',
+  width: 400,
+  height: 120,
+  href: PARTNER_WEBSITES.cpb,
+  linkTitle: `Découvrir la ${CPB_NOM_COURT} — FFB`,
+  caption: CPB_NOM_COURT,
+} as const;
+
 /** Logos partenaires autorisés sur l'accueil (max 6). */
 export const ACCUEIL_LOGOS_PARTENAIRES = [
   CLIENT_LOGOS_MARQUEE.find((l) => l.id === 'ffb-grand-paris-idf')!,
@@ -328,7 +354,9 @@ export const ACCUEIL_LOGOS_PARTENAIRES = [
     href: PARTNER_WEBSITES.ffbIdf,
     linkTitle: 'Site officiel FFB Île-de-France',
   },
+  ACCUEIL_LOGO_CPB,
   CLIENT_LOGOS_MARQUEE.find((l) => l.id === 'csfe')!,
+  ACCUEIL_LOGO_ESTP,
   ...(showLeMoniteur ? [ACCUEIL_LOGO_LE_MONITEUR] : []),
 ];
 

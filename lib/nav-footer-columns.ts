@@ -70,7 +70,14 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
   },
 ];
 
-/** Footer maquette 2026 — colonne Formations (catalogue + accès). */
+/** Pilier SEO — en tête de la colonne Formations. */
+const NAV_FOOTER_COL_FORMATIONATIONS_PILLAR: NavFooterItem = {
+  href: LINKS.formationIaBtp,
+  label: 'Formations IA BTP',
+  title: 'Formation IA BTP — présentiel Île-de-France',
+};
+
+/** Footer maquette 2026 — colonne Formations (accès hubs). */
 const NAV_FOOTER_COL_FORMATIONS_HUBS: readonly NavFooterItem[] = [
   {
     href: LINKS.formations,
@@ -97,6 +104,7 @@ export function getNavFooterColFormations(at: Date = new Date()): readonly NavFo
     return true;
   });
   return filterLinksWhenParcoursMetiersHidden([
+    NAV_FOOTER_COL_FORMATIONS_PILLAR,
     ...catalogue,
     ...NAV_FOOTER_COL_FORMATIONS_HUBS,
   ]);

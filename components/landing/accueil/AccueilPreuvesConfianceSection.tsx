@@ -46,7 +46,7 @@ export function AccueilPreuvesConfianceSection() {
               key={logo.id}
               href={logo.href}
               title={logo.linkTitle ?? `Site officiel ${logo.name}`}
-              className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+              className="group flex flex-col items-center gap-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             >
               <div
                 className={`${PARTNER_LOGO_BAND_CELL.className} grayscale opacity-75 transition group-hover:grayscale-0 group-hover:opacity-100`}
@@ -61,6 +61,11 @@ export function AccueilPreuvesConfianceSection() {
                   quality={70}
                 />
               </div>
+              {'caption' in logo && logo.caption ? (
+                <span className="text-[0.65rem] font-medium tracking-wide text-ofc-ink-muted">
+                  {logo.caption}
+                </span>
+              ) : null}
             </ExternalLinkAnchor>
         ))}
       </RevealGroupShell>
