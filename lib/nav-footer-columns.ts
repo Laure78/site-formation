@@ -71,7 +71,7 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
 ];
 
 /** Pilier SEO — en tête de la colonne Formations. */
-const NAV_FOOTER_COL_FORMATIONATIONS_PILLAR: NavFooterItem = {
+const NAV_FOOTER_COL_FORMATIONS_PILLAR: NavFooterItem = {
   href: LINKS.formationIaBtp,
   label: 'Formations IA BTP',
   title: 'Formation IA BTP — présentiel Île-de-France',
