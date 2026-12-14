@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { AoDepartementsGrid } from '@/components/appels-offres/AoDepartementsGrid';
+import { AoPagination } from '@/components/appels-offres/AoPagination';
 import { AoResultsTable } from '@/components/appels-offres/AoResultsTable';
 import { AoSearchPanel } from '@/components/appels-offres/AoSearchPanel';
 import { AoSourceBadges } from '@/components/appels-offres/AoSourceBadges';
@@ -9,14 +10,17 @@ import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { PHOTOS } from '@/lib/photos';
 import { faqVeilleAo } from '@/lib/ao/faq';
 import {
+  AO_LIST_PAGE_SIZE,
   formatDateFr,
   hubSnapshot,
-  listAvis,
+  listAvisPaginated,
   parseAoFamille,
+  parseAoPage,
   parseAoStatut,
 } from '@/lib/ao/queries';
 import {
   AO_CTA_SRC,
+  aoHubListHref,
   aoPathBarometre,
   aoPathHub,
   aoPathSources,
@@ -49,7 +53,11 @@ const AO_HUB_H1 =
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const hasFilters = Boolean(
-    first(sp.q) || first(sp.famille) || first(sp.departement) || first(sp.statut)
+    first(sp.q) ||
+      first(sp.famille) ||
+      first(sp.departement) ||
+      first(sp.statut) ||
+      first(sp.page)
   );
   return buildMetadata({
     title: AO_HUB_TITLE,
@@ -77,22 +85,41 @@ export default async function AppelsOffresHubPage({
 }) {
   const sp = await searchParams;
   const q = first(sp.q);
-  const famille = parseAoFamille(first(sp.famille), 'travaux') ?? 'travaux';
-  const departement = first(sp.departement) || null;
-  const statut = parseAoStatut(first(sp.statut), 'en_cours');
+  const familleParam = first(sp.famille);
+  const departementParam = first(sp.departement);
+  const statutParam = first(sp.statut);
+  const pageParam = first(sp.page);
+
+  const famille = parseAoFamille(familleParam, 'travaux') ?? 'travaux';
+  const departement = departementParam || null;
+  const statut = parseAoStatut(statutParam, 'en_cours');
+  const pageRequested = parseAoPage(pageParam);
+
   const hasQueryParams = Boolean(
-    first(sp.q) || first(sp.famille) || first(sp.departement) || first(sp.statut)
+    q || familleParam || departementParam || statutParam || pageParam
   );
 
   const snap = await hubSnapshot();
-  const proches = await listAvis({
+  const { items: proches, total, page, pageCount } = await listAvisPaginated({
     q: q || undefined,
     famille,
     departement,
     statut,
     orderByLimite: statut === 'en_cours',
-    limit: 20,
+    page: pageRequested,
+    pageSize: AO_LIST_PAGE_SIZE,
   });
+
+  const listQuery = {
+    q: q || undefined,
+    famille: familleParam || undefined,
+    departement,
+    statut: statutParam || undefined,
+  };
+  const prevHref =
+    page > 1 ? aoHubListHref({ ...listQuery, page: page - 1 }) : null;
+  const nextHref =
+    page < pageCount ? aoHubListHref({ ...listQuery, page: page + 1 }) : null;
 
   const enBref = `Veille gratuite des marchés publics de travaux (CPV 45) et d’architecture-ingénierie (CPV 71), alimentée par le BOAMP, TED et les DECP. ${snap.enCours} avis en cours au ${formatDateFr(snap.maj)}, dont ${snap.idfEnCours} en Île-de-France. Mise à jour deux fois par jour. ${SITE.marque}.`;
 
@@ -199,11 +226,9 @@ export default async function AppelsOffresHubPage({
               Consulter les avis {statutLabel}
             </h2>
             <p className="mt-1 text-sm text-ofc-ink-muted">
-              {proches.length === 0
+              {total === 0
                 ? 'Aucun résultat'
-                : proches.length === 1
-                  ? '1 résultat affiché'
-                  : `${proches.length} résultats affichés`}
+                : `Page ${page} sur ${pageCount} · ${total} avis`}
               {departement ? ` · dép. ${departement}` : ' · France / IDF'}
               {q ? ` · « ${q} »` : ''}
             </p>
@@ -227,6 +252,13 @@ export default async function AppelsOffresHubPage({
           />
           <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
             <AoResultsTable avis={proches} />
+            <AoPagination
+              page={page}
+              pageCount={pageCount}
+              total={total}
+              prevHref={prevHref}
+              nextHref={nextHref}
+            />
           </div>
         </div>
 

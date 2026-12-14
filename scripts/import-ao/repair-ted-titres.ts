@@ -3,6 +3,10 @@
  * Usage : npx tsx --env-file=.env.local scripts/import-ao/repair-ted-titres.ts
  */
 import { AO_TED_API } from '../../lib/ao/constants';
+import {
+  decodeHtmlEntities,
+  decodeHtmlEntitiesOrNull,
+} from '../../lib/ao/decode-html-entities';
 import { pickLocalized } from '../../lib/ao/localized';
 import { buildResumeCourt } from '../../lib/ao/normalize';
 import { createVeilleAoClient, recalculerEtRepareStatuts } from './upsert';
@@ -67,23 +71,32 @@ async function main() {
     try {
       // TED rate-limit : ~1 req / 1,5 s
       if (i > 0) await sleep(1500);
-      const titre = await fetchTedTitle(row.id_source);
-      if (!titre || titre.length < 3) {
+      const titreRaw = await fetchTedTitle(row.id_source);
+      if (!titreRaw || titreRaw.length < 3) {
         failed += 1;
         console.warn(`— skip ${row.id_source} (titre vide)`);
         continue;
       }
-      const resume = buildResumeCourt({
-        titre,
-        acheteur: row.acheteur,
-        famille: row.famille,
-        departement: row.departement,
-        dateLimite: row.date_limite,
-        statut: row.statut,
-      });
+      const titre = decodeHtmlEntities(titreRaw);
+      const acheteur = decodeHtmlEntitiesOrNull(row.acheteur);
+      const resume = decodeHtmlEntities(
+        buildResumeCourt({
+          titre,
+          acheteur,
+          famille: row.famille,
+          departement: row.departement,
+          dateLimite: row.date_limite,
+          statut: row.statut,
+        })
+      );
       const { error: upErr } = await client
         .from('avis')
-        .update({ titre, resume, maj_le: new Date().toISOString() })
+        .update({
+          titre,
+          acheteur,
+          resume,
+          maj_le: new Date().toISOString(),
+        })
         .eq('id', row.id);
       if (upErr) throw upErr;
       fixed += 1;

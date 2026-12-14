@@ -3,6 +3,10 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { AoFamille, AoSource, AoStatut } from '@/lib/ao/constants';
 import { AO_IDF_DEPARTEMENTS } from '@/lib/ao/constants';
+import {
+  decodeHtmlEntities,
+  decodeHtmlEntitiesOrNull,
+} from '@/lib/ao/decode-html-entities';
 import { displayAvisTitre } from '@/lib/ao/localized';
 import { refreshAvisDerived } from '@/lib/ao/normalize';
 import type { AoAvisNormalized } from '@/lib/ao/types';
@@ -20,8 +24,21 @@ export type AoListFilters = {
   statut?: AoStatut | null;
   indexableOnly?: boolean;
   limit?: number;
+  /** Décalage pour pagination (appliqué après filtre + tri). */
+  offset?: number;
   /** Tri par date limite croissante (avis en cours). Ignoré pour attributions / clôtures. */
   orderByLimite?: boolean;
+};
+
+/** Taille de page hub /appels-offres. */
+export const AO_LIST_PAGE_SIZE = 20;
+
+export type AoListPage = {
+  items: AoAvisRow[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
 };
 
 type VeilleClient = ReturnType<typeof createClient>;
@@ -68,9 +85,24 @@ async function loadFallbackJson(): Promise<AoAvisRow[]> {
 
 function sanitizeRow(row: AoAvisRow): AoAvisRow {
   const refreshed = refreshAvisDerived(row);
-  const titre = displayAvisTitre(refreshed);
-  if (titre === refreshed.titre) return refreshed;
-  return { ...refreshed, titre };
+  // Avis déjà en base : décoder à la lecture (texte React, jamais dangerouslySetInnerHTML).
+  const titreDecoded = decodeHtmlEntities(refreshed.titre);
+  const acheteur = decodeHtmlEntitiesOrNull(refreshed.acheteur);
+  const resume = decodeHtmlEntitiesOrNull(refreshed.resume);
+  const titre = displayAvisTitre({
+    ...refreshed,
+    titre: titreDecoded,
+    acheteur,
+    resume,
+  });
+  if (
+    titre === refreshed.titre &&
+    acheteur === refreshed.acheteur &&
+    resume === refreshed.resume
+  ) {
+    return refreshed;
+  }
+  return { ...refreshed, titre, acheteur, resume };
 }
 
 function sortAvis(rows: AoAvisRow[], filters: AoListFilters): AoAvisRow[] {
@@ -224,13 +256,46 @@ async function queryAvisFromSupabase(
 
 export async function listAvis(filters: AoListFilters = {}): Promise<AoAvisRow[]> {
   const limit = filters.limit;
+  const offset = Math.max(0, filters.offset ?? 0);
 
-  const fromDb = await queryAvisFromSupabase(filters);
-  let out = fromDb ?? (await loadAllRows());
+  // Hors 1ʳᵉ page / dénombrement : corpus complet (cache), pas le plafond overfetch page 1.
+  const needsFullCorpus = limit == null || offset > 0;
+  let out: AoAvisRow[];
+  if (needsFullCorpus) {
+    out = await loadAllRows();
+  } else {
+    const fromDb = await queryAvisFromSupabase(filters);
+    out = fromDb ?? (await loadAllRows());
+  }
   out = out.filter((r) => matchesFilters(r, filters));
   out = sortAvis(out, filters);
-  if (limit != null) out = out.slice(0, limit);
+  if (limit != null) out = out.slice(offset, offset + limit);
   return out;
+}
+
+/**
+ * Liste paginée (date limite croissante si `orderByLimite` / statut en_cours).
+ * Une seule passe sur le corpus filtré pour total + tranche.
+ */
+export async function listAvisPaginated(
+  filters: Omit<AoListFilters, 'limit' | 'offset'> & {
+    page?: number;
+    pageSize?: number;
+  } = {}
+): Promise<AoListPage> {
+  const pageSize = Math.max(1, filters.pageSize ?? AO_LIST_PAGE_SIZE);
+  const all = await listAvis({ ...filters, limit: undefined, offset: undefined });
+  const total = all.length;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize) || 1);
+  const page = Math.min(Math.max(1, Math.floor(filters.page ?? 1)), pageCount);
+  const start = (page - 1) * pageSize;
+  return {
+    items: all.slice(start, start + pageSize),
+    total,
+    page,
+    pageSize,
+    pageCount: total === 0 ? 1 : pageCount,
+  };
 }
 
 export async function getAvisByPublicId(id: string): Promise<AoAvisRow | null> {
@@ -383,6 +448,13 @@ export function parseAoStatut(
 ): AoStatut {
   if (raw === 'cloture' || raw === 'attribue' || raw === 'en_cours') return raw;
   return fallback;
+}
+
+/** Numéro de page (≥ 1) depuis `?page=`. */
+export function parseAoPage(raw: string | null | undefined): number {
+  const n = Number.parseInt(String(raw || ''), 10);
+  if (!Number.isFinite(n) || n < 1) return 1;
+  return Math.floor(n);
 }
 
 export function parseAoFamille(

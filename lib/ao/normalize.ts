@@ -4,7 +4,19 @@ import {
   type AoFamille,
   type AoStatut,
 } from '@/lib/ao/constants';
+import {
+  decodeHtmlEntities,
+  decodeHtmlEntitiesOrNull,
+} from '@/lib/ao/decode-html-entities';
 import type { AoAvisNormalized } from '@/lib/ao/types';
+
+export {
+  departementFromNuts,
+  departementFromPostalCode,
+  resolveTedGeo,
+  flattenPostalFields,
+  NUTS2021_TO_DEPT,
+} from '@/lib/ao/geo-fr';
 
 const IDF_SET = new Set<string>(AO_IDF_DEPARTEMENTS);
 
@@ -137,71 +149,28 @@ export function primaryDepartement(
   return idf ?? cleaned[0];
 }
 
-/** NUTS FR → département (NUTS3) ou région (NUTS1/2). */
-export function departementFromNuts(codes: string[] | null | undefined): {
-  departement: string | null;
-  region: string | null;
-} {
-  if (!codes?.length) return { departement: null, region: null };
-  for (const raw of codes) {
-    const code = String(raw).toUpperCase();
-    const nuts3 = NUTS3_TO_DEPT[code];
-    if (nuts3) return { departement: nuts3, region: regionForDept(nuts3) };
-  }
-  for (const raw of codes) {
-    const code = String(raw).toUpperCase();
-    if (code === 'FR' || code === 'FRA') continue;
-    if (code.startsWith('FR') || code.startsWith('FRE')) {
-      return { departement: null, region: nutsRegionLabel(code) };
-    }
-  }
-  return { departement: null, region: null };
-}
-
-function regionForDept(dept: string): string | null {
-  if (IDF_SET.has(dept)) return 'Île-de-France';
-  return null;
-}
-
-function nutsRegionLabel(code: string): string | null {
-  if (code.startsWith('FRE1') || code === 'FR1' || code === 'FR10') {
-    return 'Île-de-France';
-  }
-  return null;
-}
-
-/** NUTS 2021 / variantes courantes TED pour l'IDF. */
-const NUTS3_TO_DEPT: Record<string, string> = {
-  FR101: '75',
-  FR102: '77',
-  FR103: '78',
-  FR104: '91',
-  FR105: '92',
-  FR106: '93',
-  FR107: '94',
-  FR108: '95',
-  // Anciennes / variantes
-  FR100: '75',
-};
-
 export function withDerivedFields(
   partial: Omit<AoAvisNormalized, 'famille' | 'indexable' | 'resume'> & {
     resume?: string | null;
     famille?: AoFamille | null;
   }
 ): AoAvisNormalized {
+  // BOAMP/TED encodent souvent les apostrophes (&amp;#039; / &#039;) dans objet / acheteur.
+  const titre = decodeHtmlEntities(partial.titre);
+  const acheteur = decodeHtmlEntitiesOrNull(partial.acheteur);
   const famille =
     partial.famille ?? familleFromCpv(partial.cpv_principal);
-  const resume =
+  const resume = decodeHtmlEntities(
     partial.resume ??
-    buildResumeCourt({
-      titre: partial.titre,
-      acheteur: partial.acheteur,
-      famille,
-      departement: partial.departement,
-      dateLimite: partial.date_limite,
-      statut: partial.statut,
-    });
+      buildResumeCourt({
+        titre,
+        acheteur,
+        famille,
+        departement: partial.departement,
+        dateLimite: partial.date_limite,
+        statut: partial.statut,
+      })
+  );
   const indexable = computeIndexable({
     statut: partial.statut,
     departement: partial.departement,
@@ -209,6 +178,8 @@ export function withDerivedFields(
   });
   return {
     ...partial,
+    titre,
+    acheteur,
     famille,
     resume,
     indexable,

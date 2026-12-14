@@ -7,7 +7,8 @@ import { pickPrincipalCpv } from '../../lib/ao/cpv';
 import { pickLocalized } from '../../lib/ao/localized';
 import {
   computeStatut,
-  departementFromNuts,
+  flattenPostalFields,
+  resolveTedGeo,
   withDerivedFields,
 } from '../../lib/ao/normalize';
 import type { AoAvisNormalized, AoImportStats } from '../../lib/ao/types';
@@ -21,6 +22,10 @@ type TedNotice = {
   'deadline-date-lot'?: string[] | string;
   'notice-type'?: string;
   'place-of-performance'?: string[];
+  'place-of-performance-post-code-lot'?: string[];
+  'place-of-performance-post-code-part'?: string[];
+  'place-of-performance-post-code-proc'?: string[];
+  'buyer-post-code'?: string | string[];
   links?: { html?: Record<string, string> };
 };
 
@@ -84,6 +89,10 @@ export async function fetchTedSince(
         'deadline-date-lot',
         'notice-type',
         'place-of-performance',
+        'place-of-performance-post-code-lot',
+        'place-of-performance-post-code-part',
+        'place-of-performance-post-code-proc',
+        'buyer-post-code',
       ],
       limit: PAGE_LIMIT,
       paginationMode: 'ITERATION',
@@ -156,7 +165,16 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     noticeType.startsWith('can-') ||
     noticeType.includes('award') ||
     noticeType.includes('attribution');
-  const geo = departementFromNuts(notice['place-of-performance']);
+  const postalCodes = flattenPostalFields(
+    notice['place-of-performance-post-code-lot'],
+    notice['place-of-performance-post-code-part'],
+    notice['place-of-performance-post-code-proc'],
+    notice['buyer-post-code']
+  );
+  const geo = resolveTedGeo({
+    nutsCodes: notice['place-of-performance'],
+    postalCodes,
+  });
   const lien =
     notice.links?.html?.FRA ||
     notice.links?.html?.fra ||

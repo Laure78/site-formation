@@ -95,6 +95,26 @@ export function aoPathHub(): string {
   return AO_BASE;
 }
 
+/** Lien hub avec filtres + pagination (`page` omis si ≤ 1). Canonical SEO = `aoPathHub()` seul. */
+export function aoHubListHref(opts: {
+  q?: string;
+  famille?: string;
+  departement?: string | null;
+  statut?: string;
+  page?: number;
+}): string {
+  const params = new URLSearchParams();
+  if (opts.q?.trim()) params.set('q', opts.q.trim());
+  if (opts.famille?.trim()) params.set('famille', opts.famille.trim());
+  if (opts.departement?.trim()) params.set('departement', opts.departement.trim());
+  if (opts.statut?.trim() && opts.statut !== 'en_cours') {
+    params.set('statut', opts.statut.trim());
+  }
+  if (opts.page != null && opts.page > 1) params.set('page', String(opts.page));
+  const qs = params.toString();
+  return qs ? `${AO_BASE}?${qs}` : AO_BASE;
+}
+
 export function aoPathFamille(famille: AoFamille): string {
   return `${AO_BASE}/${AO_FAMILLE_SLUG[famille]}`;
 }
