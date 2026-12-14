@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/louis-ndam` (source : CV Louis N., déc. 2026).
+ * Contenu éditorial — fiche `/formateurs/louis-n` (source : CV Louis N., déc. 2026).
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
@@ -9,7 +9,7 @@ import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { LOUIS_NDAM_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { LINKS } from '@/lib/internal-links';
 
-export const LOUIS_NDAM_SLUG = 'louis-ndam' as const;
+export const LOUIS_NDAM_SLUG = 'louis-n' as const;
 export const LOUIS_NDAM_PATH = `/formateurs/${LOUIS_NDAM_SLUG}` as const;
 
 export const LOUIS_NDAM_FORMATIONS_SECTION_ID = 'louis-formations' as const;

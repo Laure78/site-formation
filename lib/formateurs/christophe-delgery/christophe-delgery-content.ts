@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/christophe-delgery`.
+ * Contenu éditorial — fiche `/formateurs/christophe-d`.
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
@@ -9,7 +9,7 @@ import { formateurNiveauResumeLabel } from '@/lib/formateurs/formateur-niveau-re
 import { CHRISTOPHE_DELGERY_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { LINKS } from '@/lib/internal-links';
 
-export const CHRISTOPHE_DELGERY_SLUG = 'christophe-delgery' as const;
+export const CHRISTOPHE_DELGERY_SLUG = 'christophe-d' as const;
 export const CHRISTOPHE_DELGERY_PATH = `/formateurs/${CHRISTOPHE_DELGERY_SLUG}` as const;
 
 export const CHRISTOPHE_FORMATIONS_SECTION_ID = 'christophe-formations' as const;

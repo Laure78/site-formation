@@ -530,7 +530,7 @@ function buildRegistry(): Map<string, RegistryEntry> {
     const f = getHubFormateurProfileBySlug(slug);
     if (f) {
       const description =
-        slug === 'christophe-delgery'
+        slug === 'christophe-d'
           ? 'Christophe D., formateur IA BTP (OFC) : appels d’offres, conformité et logistique chantier. ChatGPT et Claude en présentiel IDF, organisme Qualiopi.'
           : clampMetaDescription(
               `${f.prenom} ${f.nom}, formateur IA BTP chez Laure Olivié : ${f.intitule}. ChatGPT et Claude en présentiel Île-de-France, organisme Qualiopi.`,

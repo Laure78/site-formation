@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/marc-delcourt` (vérifié, sans invention).
+ * Contenu éditorial — fiche `/formateurs/marc-d` (vérifié, sans invention).
  */
 import type { FAQItem } from '@/lib/faq';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
@@ -12,7 +12,7 @@ import { PHOTOS } from '@/lib/photos';
 import { MARC_DELCOURT_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import type { FormateurProfileModuleCardContent } from '@/lib/formateurs/profile-module-card-content';
 
-export const MARC_DELCOURT_SLUG = 'marc-delcourt' as const;
+export const MARC_DELCOURT_SLUG = 'marc-d' as const;
 
 export const MARC_DELCOURT_PATH = `/formateurs/${MARC_DELCOURT_SLUG}` as const;
 

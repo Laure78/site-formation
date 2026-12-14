@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/manuel-gomez` (publiable sans le parcours détaillé non validé).
+ * Contenu éditorial — fiche `/formateurs/manuel-g` (publiable sans le parcours détaillé non validé).
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
@@ -16,7 +16,7 @@ import {
 } from '@/lib/tarifs-catalogue-participant';
 import { MANUEL_GOMEZ_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 
-export const MANUEL_GOMEZ_SLUG = 'manuel-gomez' as const;
+export const MANUEL_GOMEZ_SLUG = 'manuel-g' as const;
 export const MANUEL_GOMEZ_PATH = `/formateurs/${MANUEL_GOMEZ_SLUG}` as const;
 
 export const MANUEL_GOMEZ_METADATA = MANUEL_GOMEZ_PROFILE_SEO;

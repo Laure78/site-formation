@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/thomas-garnier` (vérifié, sans invention).
+ * Contenu éditorial — fiche `/formateurs/thomas-g` (vérifié, sans invention).
  */
 import type { FAQItem } from '@/lib/faq';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
@@ -9,7 +9,7 @@ import { PHOTOS } from '@/lib/photos';
 import { THOMAS_GARNIER_PROFILE_SEO } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import type { FormateurProfileModuleCardContent } from '@/lib/formateurs/profile-module-card-content';
 
-export const THOMAS_GARNIER_SLUG = 'thomas-garnier' as const;
+export const THOMAS_GARNIER_SLUG = 'thomas-g' as const;
 
 export const THOMAS_GARNIER_PATH = `/formateurs/${THOMAS_GARNIER_SLUG}` as const;
 

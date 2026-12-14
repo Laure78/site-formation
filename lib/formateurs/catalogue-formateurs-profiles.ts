@@ -36,7 +36,7 @@ function photoPortrait(
 
 const MANUEL_GOMEZ: FormateurProfile = {
   id: 'manuel-gomez',
-  slug: 'manuel-gomez',
+  slug: 'manuel-g',
   prenom: 'Manuel',
   nom: 'G.',
   intitule: 'Formateur en intelligence artificielle appliquée au BTP',
@@ -63,7 +63,7 @@ const MANUEL_GOMEZ: FormateurProfile = {
 
 const LOUIS_NDAM: FormateurProfile = {
   id: 'louis-ndam',
-  slug: 'louis-ndam',
+  slug: 'louis-n',
   prenom: 'Louis',
   nom: 'N.',
   intitule: 'Formateur en intelligence artificielle et management de projet',
@@ -119,7 +119,7 @@ const LOUIS_NDAM: FormateurProfile = {
 
 const THOMAS_GARNIER: FormateurProfile = {
   id: 'thomas-garnier',
-  slug: 'thomas-garnier',
+  slug: 'thomas-g',
   prenom: 'Thomas',
   nom: 'G.',
   intitule: 'Ancien chargé d’affaires BTP',
@@ -152,7 +152,7 @@ const THOMAS_GARNIER: FormateurProfile = {
 
 const MARC_DELCOURT: FormateurProfile = {
   id: 'marc-delcourt',
-  slug: 'marc-delcourt',
+  slug: 'marc-d',
   prenom: 'Marc',
   nom: 'D.',
   intitule: 'Ancien dirigeant d’entreprise de travaux publics',
@@ -185,7 +185,7 @@ const MARC_DELCOURT: FormateurProfile = {
 
 const CHRISTOPHE_DELGERY: FormateurProfile = {
   id: 'christophe-delgery',
-  slug: 'christophe-delgery',
+  slug: 'christophe-d',
   prenom: 'Christophe',
   nom: 'D.',
   intitule: 'Ingénieur BTP — logistique, conformité et intelligence artificielle',

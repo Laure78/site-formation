@@ -56,9 +56,9 @@ export const LINKS = {
   formateurs: '/formateurs',
   /** Fiche formateur — Laure Olivié */
   formateurLaureOlivie: '/formateurs/laure-olivie',
-  formateurManuelGomez: '/formateurs/manuel-gomez',
-  formateurChristopheDelgery: '/formateurs/christophe-delgery',
-  formateurLouisNdam: '/formateurs/louis-ndam',
+  formateurManuelGomez: '/formateurs/manuel-g',
+  formateurChristopheDelgery: '/formateurs/christophe-d',
+  formateurLouisNdam: '/formateurs/louis-n',
   /** Page preuve sociale — avis Google des clients BTP formés */
   avisClients: '/avis-clients',
   partenaires: '/partenaires',
