@@ -187,6 +187,9 @@ async function main() {
     if (result.errors.length) console.warn('  errors:', result.errors);
     const { sql, repaired } = await recalculerEtRepareStatuts(client);
     console.log(`  recalcul SQL=${sql ?? '—'} · réparation JS=${repaired}`);
+    const { revalidateAvisCache } = await import('./revalidate-avis-cache');
+    const rev = await revalidateAvisCache();
+    console.log(`  revalidateTag(avis): ${rev.ok ? 'OK' : 'échec'} — ${rev.detail}`);
   } else {
     console.log('\n(Dry-run) Pour écrire en base : relancer avec --upsert après migration 079.');
   }

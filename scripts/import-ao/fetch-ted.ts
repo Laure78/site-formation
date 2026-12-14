@@ -11,6 +11,7 @@ import {
   resolveTedGeo,
   withDerivedFields,
 } from '../../lib/ao/normalize';
+import { procedureTypeLabelFr } from '../../lib/ao/procedure-labels';
 import type { AoAvisNormalized, AoImportStats } from '../../lib/ao/types';
 
 type TedNotice = {
@@ -21,10 +22,18 @@ type TedNotice = {
   'publication-date'?: string;
   'deadline-date-lot'?: string[] | string;
   'notice-type'?: string;
+  'procedure-type'?: string | string[];
+  'identifier-lot'?: string[];
+  'estimated-value-glo'?: number | number[];
+  'estimated-value-proc'?: number | number[];
+  'estimated-value-lot'?: number[];
   'place-of-performance'?: string[];
   'place-of-performance-post-code-lot'?: string[];
   'place-of-performance-post-code-part'?: string[];
   'place-of-performance-post-code-proc'?: string[];
+  'place-of-performance-city-lot'?: string[];
+  'place-of-performance-city-part'?: string[];
+  'place-of-performance-city-proc'?: string[];
   'buyer-post-code'?: string | string[];
   links?: { html?: Record<string, string> };
 };
@@ -92,7 +101,15 @@ export async function fetchTedSince(
         'place-of-performance-post-code-lot',
         'place-of-performance-post-code-part',
         'place-of-performance-post-code-proc',
+        'place-of-performance-city-lot',
+        'place-of-performance-city-part',
+        'place-of-performance-city-proc',
         'buyer-post-code',
+        'procedure-type',
+        'identifier-lot',
+        'estimated-value-glo',
+        'estimated-value-proc',
+        'estimated-value-lot',
       ],
       limit: PAGE_LIMIT,
       paginationMode: 'ITERATION',
@@ -175,6 +192,20 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     nutsCodes: notice['place-of-performance'],
     postalCodes,
   });
+  const cities = flattenPostalFields(
+    notice['place-of-performance-city-lot'],
+    notice['place-of-performance-city-part'],
+    notice['place-of-performance-city-proc']
+  );
+  const lots = notice['identifier-lot'];
+  const nombreLots =
+    Array.isArray(lots) && lots.length > 0
+      ? new Set(lots.map((l) => String(l).trim()).filter(Boolean)).size
+      : null;
+  const montantRaw =
+    firstNumber(notice['estimated-value-glo']) ??
+    firstNumber(notice['estimated-value-proc']) ??
+    firstNumber(notice['estimated-value-lot']);
   const lien =
     notice.links?.html?.FRA ||
     notice.links?.html?.fra ||
@@ -199,8 +230,18 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
       forceAttribue,
     }),
     titulaire: null,
-    montant_ht: null,
+    montant_ht: montantRaw,
     duree_mois: null,
+    type_procedure: procedureTypeLabelFr(notice['procedure-type']),
+    nombre_lots: nombreLots && nombreLots > 0 ? nombreLots : null,
+    lieu_execution: cities[0] || null,
     lien_officiel: lien,
   });
+}
+
+function firstNumber(raw: number | number[] | null | undefined): number | null {
+  const v = Array.isArray(raw) ? raw[0] : raw;
+  if (v == null) return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : null;
 }

@@ -8,6 +8,7 @@ import {
   decodeHtmlEntities,
   decodeHtmlEntitiesOrNull,
 } from '@/lib/ao/decode-html-entities';
+import { formatDateFr } from '@/lib/ao/display';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 
 export {
@@ -40,8 +41,7 @@ export function buildResumeCourt(input: {
   if (input.acheteur) parts.push(`Acheteur : ${truncate(input.acheteur, 80)}.`);
   if (input.departement) parts.push(`Département ${input.departement}.`);
   if (input.dateLimite) {
-    const d = input.dateLimite.slice(0, 10);
-    parts.push(`Date limite de réponse : ${d}.`);
+    parts.push(`Date limite de réponse : ${formatDateFr(input.dateLimite)}.`);
   } else if (input.statut === 'attribue') {
     parts.push('Marché attribué (données essentielles).');
   }

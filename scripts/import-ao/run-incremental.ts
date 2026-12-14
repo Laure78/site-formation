@@ -98,6 +98,10 @@ async function main() {
   }
   const { sql, repaired } = await recalculerEtRepareStatuts(client);
   console.log(`OK (recalcul SQL=${sql ?? '—'} · réparation JS=${repaired})`);
+
+  const { revalidateAvisCache } = await import('./revalidate-avis-cache');
+  const rev = await revalidateAvisCache();
+  console.log(`revalidateTag(avis): ${rev.ok ? 'OK' : 'échec'} — ${rev.detail}`);
 }
 
 main().catch((err) => {

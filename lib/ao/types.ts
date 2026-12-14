@@ -17,6 +17,12 @@ export type AoAvisNormalized = {
   titulaire: string | null;
   montant_ht: number | null;
   duree_mois: number | null;
+  /** Type de procédure (libellé FR) — absent / null si non fourni par la source. */
+  type_procedure?: string | null;
+  /** Nombre de lots — absent / null si non fourni. */
+  nombre_lots?: number | null;
+  /** Lieu d'exécution textuel (ville / libellé) — absent / null si non fourni. */
+  lieu_execution?: string | null;
   lien_officiel: string | null;
   indexable: boolean;
 };

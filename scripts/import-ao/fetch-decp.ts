@@ -167,6 +167,9 @@ function mapDecpRow(
     }),
     montant_ht: Number.isFinite(montant) ? montant : null,
     duree_mois: Number.isFinite(duree as number) ? (duree as number) : null,
+    type_procedure: null,
+    nombre_lots: null,
+    lieu_execution: null,
     lien_officiel: 'https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-consolidees-format-tabulaire',
   });
 }

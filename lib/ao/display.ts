@@ -1,5 +1,45 @@
 import type { AoStatut } from '@/lib/ao/constants';
 
+/** Date ISO → français long (« 21 décembre 2026 »). */
+export function formatDateFr(iso: string | null | undefined): string {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
+  return d.toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
+/** Remplace les dates ISO dans un texte (résumé) par le format français. */
+export function formatResumeDatesFr(resume: string): string {
+  return resume.replace(
+    /\b(\d{4}-\d{2}-\d{2})(?:[T\s][0-9:.+-]+Z?)?\b/g,
+    (raw, day: string) => {
+      const formatted = formatDateFr(day);
+      return formatted === '—' ? raw : formatted;
+    }
+  );
+}
+
+/** Badge urgence avant date limite (jours calendaires restants). */
+export function aoUrgenceLimite(
+  dateLimite: string | null | undefined,
+  now: Date = new Date()
+): 'j3' | 'j7' | null {
+  if (!dateLimite) return null;
+  const lim = new Date(dateLimite);
+  if (Number.isNaN(lim.getTime())) return null;
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const end = new Date(lim.getFullYear(), lim.getMonth(), lim.getDate());
+  const days = Math.round((end.getTime() - start.getTime()) / 86_400_000);
+  if (days < 0) return null;
+  if (days <= 3) return 'j3';
+  if (days <= 7) return 'j7';
+  return null;
+}
+
 export function aoStatutLabel(statut: string): string {
   if (statut === 'en_cours') return 'En cours';
   if (statut === 'attribue') return 'Attribution';

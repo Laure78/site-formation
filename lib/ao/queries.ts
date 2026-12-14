@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -11,6 +12,11 @@ import { displayAvisTitre } from '@/lib/ao/localized';
 import { refreshAvisDerived } from '@/lib/ao/normalize';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 import { avisPublicId } from '@/lib/ao/routes';
+
+/** Tag Next.js Data Cache — invalidé en fin d’import via revalidateTag('avis'). */
+export const AO_AVIS_CACHE_TAG = 'avis';
+/** TTL cache corpus / hub (1 h), aligné sur la demande perf. */
+export const AO_AVIS_CACHE_REVALIDATE = 3600;
 
 export type AoAvisRow = AoAvisNormalized & {
   id?: string;
@@ -152,11 +158,8 @@ function matchesFilters(row: AoAvisRow, filters: AoListFilters): boolean {
   return true;
 }
 
-async function loadAllRows(): Promise<AoAvisRow[]> {
-  if (memoryCache && Date.now() - memoryCache.loadedAt < MEMORY_TTL_MS) {
-    return memoryCache.rows;
-  }
-
+/** Charge le corpus sans cache Next (Supabase / JSON fallback). */
+async function loadAvisCorpusUncached(): Promise<AoAvisRow[]> {
   const client = createVeilleClient();
   if (client) {
     try {
@@ -168,18 +171,36 @@ async function loadAllRows(): Promise<AoAvisRow[]> {
         .order('date_publication', { ascending: false, nullsFirst: false })
         .limit(FALLBACK_SCAN_LIMIT);
       if (!error && data) {
-        const rows = (data as AoAvisRow[]).map(sanitizeRow);
-        memoryCache = { loadedAt: Date.now(), rows };
-        return rows;
+        return (data as AoAvisRow[]).map(sanitizeRow);
       }
     } catch {
       // fallback JSON
     }
   }
+  return (await loadFallbackJson()).map(sanitizeRow);
+}
 
-  const rows = (await loadFallbackJson()).map(sanitizeRow);
-  memoryCache = { loadedAt: Date.now(), rows };
-  return rows;
+/** Corpus avis — Data Cache Next (tag `avis`, 1 h). */
+export const getCachedAvisCorpus = unstable_cache(
+  async (): Promise<AoAvisRow[]> => loadAvisCorpusUncached(),
+  ['ao-avis-corpus'],
+  { revalidate: AO_AVIS_CACHE_REVALIDATE, tags: [AO_AVIS_CACHE_TAG] }
+);
+
+async function loadAllRows(): Promise<AoAvisRow[]> {
+  if (memoryCache && Date.now() - memoryCache.loadedAt < MEMORY_TTL_MS) {
+    return memoryCache.rows;
+  }
+  // Préférer le Data Cache Next ; repli mémoire pour la durée de la requête.
+  try {
+    const rows = await getCachedAvisCorpus();
+    memoryCache = { loadedAt: Date.now(), rows };
+    return rows;
+  } catch {
+    const rows = await loadAvisCorpusUncached();
+    memoryCache = { loadedAt: Date.now(), rows };
+    return rows;
+  }
 }
 
 /**
@@ -411,35 +432,76 @@ export async function statsDepartement(departement: string): Promise<{
   };
 }
 
-export async function hubSnapshot(): Promise<{
+export type AoHubSnapshot = {
   enCours: number;
   travaux: number;
   archi: number;
   idfEnCours: number;
   maj: string | null;
-}> {
-  const rows = await loadAllRows();
+};
+
+function computeHubSnapshotFromRows(rows: AoAvisRow[]): AoHubSnapshot {
   const enCours = rows.filter((r) => r.statut === 'en_cours');
   const idf = new Set(AO_IDF_DEPARTEMENTS as readonly string[]);
+  let maj: string | null = null;
+  for (const r of rows) {
+    const m = r.maj_le || r.date_publication;
+    if (m && (!maj || m > maj)) maj = m;
+  }
   return {
     enCours: enCours.length,
     travaux: enCours.filter((r) => r.famille === 'travaux').length,
     archi: enCours.filter((r) => r.famille === 'archi_inge').length,
     idfEnCours: enCours.filter((r) => r.departement && idf.has(r.departement)).length,
-    maj: await getLastMajLe(),
+    maj,
   };
 }
 
-export function formatDateFr(iso: string | null | undefined): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
-  return d.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+export async function hubSnapshot(): Promise<AoHubSnapshot> {
+  return computeHubSnapshotFromRows(await loadAllRows());
 }
+
+export type AoHubDefaultBundle = {
+  snap: AoHubSnapshot;
+  list: AoListPage;
+};
+
+/**
+ * Bundle hub par défaut (compteurs + 1ʳᵉ page travaux en cours) — une seule
+ * lecture corpus mise en cache (tag `avis`).
+ */
+export const getCachedHubDefaultBundle = unstable_cache(
+  async (): Promise<AoHubDefaultBundle> => {
+    const rows = await loadAvisCorpusUncached();
+    const snap = computeHubSnapshotFromRows(rows);
+    const filters: AoListFilters = {
+      famille: 'travaux',
+      statut: 'en_cours',
+      orderByLimite: true,
+    };
+    const filtered = sortAvis(
+      rows.filter((r) => matchesFilters(r, filters)),
+      filters
+    );
+    const pageSize = AO_LIST_PAGE_SIZE;
+    const total = filtered.length;
+    const pageCount = Math.max(1, Math.ceil(total / pageSize) || 1);
+    return {
+      snap,
+      list: {
+        items: filtered.slice(0, pageSize),
+        total,
+        page: 1,
+        pageSize,
+        pageCount: total === 0 ? 1 : pageCount,
+      },
+    };
+  },
+  ['ao-hub-default-bundle'],
+  { revalidate: AO_AVIS_CACHE_REVALIDATE, tags: [AO_AVIS_CACHE_TAG] }
+);
+
+export { formatDateFr } from '@/lib/ao/display';
 
 /** Parse un statut AO depuis une query string (défaut fourni). */
 export function parseAoStatut(

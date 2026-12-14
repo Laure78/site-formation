@@ -156,6 +156,9 @@ function mapBoampRow(row: BoampRecord): AoAvisNormalized | null {
     titulaire: titulairesListeAffichable(row.titulaire),
     montant_ht: null,
     duree_mois: null,
+    type_procedure: null,
+    nombre_lots: null,
+    lieu_execution: null,
     lien_officiel:
       row.url_avis ||
       `https://www.boamp.fr/pages/avis/?q=idweb:${idSource.replace(/_/g, '-')}`,

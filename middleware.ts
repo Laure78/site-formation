@@ -36,6 +36,17 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!needsSupabaseSession(pathname)) {
+    // Hub AO : query string → rewrite vers page dynamique (garde l’URL publique).
+    // Sans params, /appels-offres reste ISR (pas de searchParams dans page.tsx).
+    if (
+      (pathname === '/appels-offres' || pathname === '/appels-offres/') &&
+      [...request.nextUrl.searchParams.keys()].length > 0
+    ) {
+      const rewriteUrl = request.nextUrl.clone();
+      rewriteUrl.pathname = '/appels-offres/filtre';
+      return withPathnameHeader(request, NextResponse.rewrite(rewriteUrl));
+    }
+
     const response = nextWithPathname(request);
     if (
       pathname === '/formations' &&

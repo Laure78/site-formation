@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { HardHat, Ruler, Search } from 'lucide-react';
 import { sendGa4Event, getPagePath } from '@/lib/ga4-analytics';
@@ -23,7 +23,6 @@ export function AoSearchPanel({
   initialStatut?: string;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
   const [q, setQ] = useState(initialQ);
   const famille = initialFamille === 'archi_inge' ? 'archi_inge' : 'travaux';
 
@@ -62,7 +61,8 @@ export function AoSearchPanel({
     if (departement) params.set('departement', departement);
     if (statut && statut !== 'en_cours') params.set('statut', statut);
     const qs = params.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
+    // Toujours le hub public (rewrite middleware si query) — pas /filtre.
+    router.push(qs ? `${aoPathHub()}?${qs}` : aoPathHub());
   }
 
   const tabClass = (active: boolean) =>

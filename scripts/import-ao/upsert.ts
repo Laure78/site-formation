@@ -31,10 +31,23 @@ export async function upsertAvis(
       ...r,
       maj_le: now,
     }));
-    const { error, count } = await client.from('avis').upsert(batch, {
+    let { error, count } = await client.from('avis').upsert(batch, {
       onConflict: 'source,id_source',
       count: 'exact',
     });
+    // Migration 082 absente : retenter sans les colonnes optionnelles.
+    if (
+      error &&
+      /type_procedure|nombre_lots|lieu_execution/i.test(error.message)
+    ) {
+      const stripped = batch.map(
+        ({ type_procedure: _tp, nombre_lots: _nl, lieu_execution: _le, ...rest }) => rest
+      );
+      ({ error, count } = await client.from('avis').upsert(stripped, {
+        onConflict: 'source,id_source',
+        count: 'exact',
+      }));
+    }
     if (error) {
       errors.push(error.message);
     } else {

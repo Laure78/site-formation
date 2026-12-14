@@ -50,6 +50,10 @@ export function buildAoCollectionJsonLd(opts: {
   };
 }
 
+/**
+ * JSON-LD fiche avis : BreadcrumbList (requis) + WebPage (type schema.org standard).
+ * Pas de type inventé (pas de « Tender » / « CallForTenders » hors vocabulaire).
+ */
 export function buildAoAvisWebPageJsonLd(opts: {
   titre: string;
   path: string;
@@ -58,6 +62,17 @@ export function buildAoAvisWebPageJsonLd(opts: {
   breadcrumbs: { name: string; path: string }[];
 }) {
   const pageUrl = `${BASE}${opts.path}`;
+  const breadcrumb = {
+    '@type': 'BreadcrumbList' as const,
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: opts.breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem' as const,
+      position: i + 1,
+      name: b.name,
+      item: `${BASE}${b.path}`,
+    })),
+  };
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -68,17 +83,11 @@ export function buildAoAvisWebPageJsonLd(opts: {
         description: opts.description,
         url: pageUrl,
         dateModified: opts.dateModified || undefined,
+        isPartOf: { '@id': `${BASE}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         publisher: ORG_REF,
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: opts.breadcrumbs.map((b, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: b.name,
-          item: `${BASE}${b.path}`,
-        })),
-      },
+      breadcrumb,
     ],
   };
 }

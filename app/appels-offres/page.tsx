@@ -1,64 +1,22 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { JsonLd } from '@/components/JsonLd';
-import { AoDepartementsGrid } from '@/components/appels-offres/AoDepartementsGrid';
-import { AoPagination } from '@/components/appels-offres/AoPagination';
-import { AoResultsTable } from '@/components/appels-offres/AoResultsTable';
-import { AoSearchPanel } from '@/components/appels-offres/AoSearchPanel';
-import { AoSourceBadges } from '@/components/appels-offres/AoSourceBadges';
-import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
+import { AoHubView, AO_HUB_H1 } from '@/components/appels-offres/AoHubView';
 import { PHOTOS } from '@/lib/photos';
-import { faqVeilleAo } from '@/lib/ao/faq';
-import {
-  AO_LIST_PAGE_SIZE,
-  formatDateFr,
-  hubSnapshot,
-  listAvisPaginated,
-  parseAoFamille,
-  parseAoPage,
-  parseAoStatut,
-} from '@/lib/ao/queries';
-import {
-  AO_CTA_SRC,
-  aoHubListHref,
-  aoPathBarometre,
-  aoPathHub,
-  aoPathSources,
-} from '@/lib/ao';
-import { buildAoCollectionJsonLd } from '@/lib/ao/schema';
-import { buildMetadata, getFAQSchema } from '@/lib/seo';
-import { OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { SITE } from '@/lib/site-config';
+import { getCachedHubDefaultBundle } from '@/lib/ao/queries';
+import { aoPathHub } from '@/lib/ao';
+import { buildMetadata } from '@/lib/seo';
 
-export const revalidate = 43200; // 12 h ISR
+/**
+ * Hub AO par défaut — ISR (pas de searchParams → pas de DYNAMIC).
+ * Les vues filtrées (?q=, ?page=, …) sont réécrites vers /appels-offres/filtre.
+ */
+export const revalidate = 3600;
 
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-function first(v: string | string[] | undefined): string {
-  if (Array.isArray(v)) return v[0] || '';
-  return v || '';
-}
-
-/** Title SERP (≤ 60 car. avec suffixe) — intention veille, distinct de la formation NIV-02. */
 const AO_HUB_TITLE =
   "Appels d'offres BTP et MOE en Île-de-France | Laure Olivié" as const;
 
 const AO_HUB_DESCRIPTION =
   "Trouvez les appels d'offres publics du BTP et de la maîtrise d'œuvre en Île-de-France. Consultez les marchés et préparez vos réponses avec l'IA." as const;
 
-/** H1 SEO — mot-clé + zone IDF (maquette visuelle sans « en cours »). */
-const AO_HUB_H1 =
-  "Appels d'offres BTP et maîtrise d'œuvre en Île-de-France" as const;
-
-export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
-  const sp = await searchParams;
-  const hasFilters = Boolean(
-    first(sp.q) ||
-      first(sp.famille) ||
-      first(sp.departement) ||
-      first(sp.statut) ||
-      first(sp.page)
-  );
+export async function generateMetadata() {
   return buildMetadata({
     title: AO_HUB_TITLE,
     titleAbsolute: AO_HUB_TITLE,
@@ -68,7 +26,6 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     openGraphType: 'website',
     openGraphTitle: AO_HUB_TITLE,
     openGraphDescription: AO_HUB_DESCRIPTION,
-    robots: hasFilters ? { index: false, follow: true } : undefined,
     image: {
       url: PHOTOS.veilleAoEquipePlans2026.src,
       width: PHOTOS.veilleAoEquipePlans2026.width,
@@ -78,194 +35,28 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   });
 }
 
-export default async function AppelsOffresHubPage({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
-  const sp = await searchParams;
-  const q = first(sp.q);
-  const familleParam = first(sp.famille);
-  const departementParam = first(sp.departement);
-  const statutParam = first(sp.statut);
-  const pageParam = first(sp.page);
-
-  const famille = parseAoFamille(familleParam, 'travaux') ?? 'travaux';
-  const departement = departementParam || null;
-  const statut = parseAoStatut(statutParam, 'en_cours');
-  const pageRequested = parseAoPage(pageParam);
-
-  const hasQueryParams = Boolean(
-    q || familleParam || departementParam || statutParam || pageParam
-  );
-
-  const snap = await hubSnapshot();
-  const { items: proches, total, page, pageCount } = await listAvisPaginated({
-    q: q || undefined,
-    famille,
-    departement,
-    statut,
-    orderByLimite: statut === 'en_cours',
-    page: pageRequested,
-    pageSize: AO_LIST_PAGE_SIZE,
-  });
-
-  const listQuery = {
-    q: q || undefined,
-    famille: familleParam || undefined,
-    departement,
-    statut: statutParam || undefined,
-  };
-  const prevHref =
-    page > 1 ? aoHubListHref({ ...listQuery, page: page - 1 }) : null;
-  const nextHref =
-    page < pageCount ? aoHubListHref({ ...listQuery, page: page + 1 }) : null;
-
-  const enBref = `Veille gratuite des marchés publics de travaux (CPV 45) et d’architecture-ingénierie (CPV 71), alimentée par le BOAMP, TED et les DECP. ${snap.enCours} avis en cours au ${formatDateFr(snap.maj)}, dont ${snap.idfEnCours} en Île-de-France. Mise à jour deux fois par jour. ${SITE.marque}.`;
-
-  const faq = faqVeilleAo({ majLabel: 'deux fois par jour' });
-  const jsonLd = buildAoCollectionJsonLd({
-    name: AO_HUB_H1,
-    description: enBref,
-    path: aoPathHub(),
-    items: proches,
-    breadcrumbs: [
-      { name: 'Accueil', path: '/' },
-      { name: 'Ressources', path: '/ressources' },
-      { name: "Appels d'offres BTP", path: aoPathHub() },
-    ],
-  });
-
-  const heroPhoto = PHOTOS.veilleAoEquipePlans2026;
-  const statutLabel =
-    statut === 'attribue'
-      ? "d'attribution"
-      : statut === 'cloture'
-        ? 'clôturés'
-        : 'en cours';
+export default async function AppelsOffresHubPage() {
+  const { snap, list } = await getCachedHubDefaultBundle();
 
   return (
-    <main className="bg-ofc-canvas">
-      <JsonLd data={jsonLd} />
-      <JsonLd data={getFAQSchema(faq)} />
-
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.09),transparent_55%),linear-gradient(180deg,#ffffff_0%,#f7f9fc_100%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-12 md:py-14">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
-              Veille marchés publics
-            </p>
-            <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.35rem] md:leading-[1.15]">
-              {AO_HUB_H1}
-            </h1>
-            <p className="mt-3 max-w-xl text-base text-ofc-ink-muted md:text-lg">
-              Identifiez les marchés publics adaptés à votre entreprise.
-            </p>
-            <AoSourceBadges />
-            {hasQueryParams ? (
-              <p className="mt-3 text-xs text-ofc-ink-subtle">
-                Vue filtrée (non indexée).{' '}
-                <Link href={aoPathHub()} className={OFC_LINK}>
-                  Revenir au hub
-                </Link>
-              </p>
-            ) : null}
-          </div>
-          <figure className="relative mx-auto w-full max-w-lg md:max-w-none">
-            <div className="absolute -inset-3 rounded-ofc-card bg-ofc-accent/10 blur-2xl" aria-hidden />
-            <div className="relative overflow-hidden rounded-ofc-lg shadow-ofc-lg ring-1 ring-ofc-border">
-              <Image
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                width={heroPhoto.width}
-                height={heroPhoto.height}
-                className="h-auto w-full object-cover"
-                sizes="(max-width: 768px) 100vw, 440px"
-                priority
-                quality={75}
-              />
-            </div>
-          </figure>
-        </div>
-
-        {/* Indicateurs sous le hero */}
-        <div className="relative border-t border-ofc-border bg-white/80 backdrop-blur-sm">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px sm:grid-cols-4">
-            {[
-              { label: 'Avis en cours', value: String(snap.enCours) },
-              { label: 'Dont Île-de-France', value: String(snap.idfEnCours) },
-              { label: 'Travaux (CPV 45)', value: String(snap.travaux) },
-              {
-                label: 'Dernière mise à jour',
-                value: snap.maj ? formatDateFr(snap.maj) : '—',
-              },
-            ].map((item) => (
-              <div key={item.label} className="px-4 py-4 sm:px-5 sm:py-5">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ofc-ink-subtle">
-                  {item.label}
-                </dt>
-                <dd className="mt-1 font-display text-lg font-bold tabular-nums text-ofc-ink sm:text-xl">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Recherche + résultats */}
-      <section className="mx-auto max-w-6xl px-4 py-8 md:py-12">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-xl font-bold text-ofc-ink md:text-2xl">
-              Consulter les avis {statutLabel}
-            </h2>
-            <p className="mt-1 text-sm text-ofc-ink-muted">
-              {total === 0
-                ? 'Aucun résultat'
-                : `Page ${page} sur ${pageCount} · ${total} avis`}
-              {departement ? ` · dép. ${departement}` : ' · France / IDF'}
-              {q ? ` · « ${q} »` : ''}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ofc-ink-subtle">
-            <Link href={aoPathSources()} className={OFC_LINK}>
-              Sources et licences
-            </Link>
-            <Link href={aoPathBarometre()} className={OFC_LINK}>
-              Baromètre IDF
-            </Link>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <AoSearchPanel
-            initialQ={q}
-            initialFamille={famille}
-            initialDepartement={departement || ''}
-            initialStatut={statut}
-          />
-          <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
-            <AoResultsTable avis={proches} />
-            <AoPagination
-              page={page}
-              pageCount={pageCount}
-              total={total}
-              prevHref={prevHref}
-              nextHref={nextHref}
-            />
-          </div>
-        </div>
-
-        <AoDepartementsGrid famille={famille} />
-
-        <AoClosingSection src={AO_CTA_SRC} faq={faq} />
-      </section>
-    </main>
+    <AoHubView
+      snap={snap}
+      list={list}
+      famille="travaux"
+      departement={null}
+      statut="en_cours"
+      q=""
+      hasQueryParams={false}
+      prevHref={null}
+      nextHref={
+        list.pageCount > 1
+          ? `${aoPathHub()}?famille=travaux&page=2`
+          : null
+      }
+      initialDepartement=""
+    />
   );
 }
+
+// Réexport pour tests / imports éventuels
+export { AO_HUB_H1 };

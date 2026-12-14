@@ -8,7 +8,8 @@ import {
 
 export const AO_BASE = '/appels-offres';
 export const AO_CTA_SRC = 'veille-ao';
-export const AO_REVALIDATE_SECONDS = 12 * 60 * 60; // ISR 12 h
+/** ISR hub AO par défaut (1 h) — pages département / fiche peuvent rester plus longues. */
+export const AO_REVALIDATE_SECONDS = 3600;
 
 export type AoFamilleSlug = 'travaux' | 'architecture-ingenierie';
 
