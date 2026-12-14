@@ -69,10 +69,10 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
         enBrefId="marc-en-bref"
         enBrefText={MARC_DELCOURT_EN_BREF}
         badge={formateurProfileMetierBadge()}
-        h1="Marc Delcourt"
+        h1="Marc D."
         tagline="Pilotez vos marges. Maîtrisez votre trésorerie."
         introParagraphs={[
-          "Ancien dirigeant d'entreprise de travaux publics, Marc Delcourt accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
+          "Ancien dirigeant d'entreprise de travaux publics, Marc D. accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
           "Son approche s'appuie sur 15 ans d'expérience à la direction d'une entreprise de travaux publics et sur les réalités économiques des entreprises du secteur.",
         ]}
         visioSrc="formateur-marc-delcourt-hero"
@@ -91,7 +91,7 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
       <FormateurProfileModuleFormationsSection
         sectionId={MARC_FORMATIONS_SECTION_ID}
         headingId="marc-formations-heading"
-        title="Les formations en gestion BTP de Marc Delcourt"
+        title="Les formations en gestion BTP de Marc D."
         tone="muted"
         moduleLinks={moduleLinks}
         cardContentByCode={MARC_MODULE_FORMATION_CARDS}
@@ -103,7 +103,7 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
         formateur={formateur}
         tone="white"
         narrativeParagraphs={[
-          "Ancien dirigeant d'entreprise de travaux publics, Marc Delcourt accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
+          "Ancien dirigeant d'entreprise de travaux publics, Marc D. accompagne les professionnels du BTP dans la compréhension de leurs coûts, la construction de leurs prix de vente et le pilotage de leur trésorerie.",
           "Son approche s'appuie sur 15 ans d'expérience à la direction d'une entreprise de travaux publics et sur les réalités économiques des entreprises du secteur.",
         ]}
       />
@@ -118,7 +118,7 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
 
       <FormateurProfileAudienceSection
         headingId="marc-public-heading"
-        title="À qui s'adressent les formations de Marc Delcourt ?"
+        title="À qui s'adressent les formations de Marc D. ?"
         audience={MARC_PUBLIC_CIBLE}
         modaliteLine={`Formations ${MODALITE_POSITIONNEMENT.toLowerCase()}, inter ou intra — prise en charge OPCO selon éligibilité.`}
         tone="muted"
@@ -126,7 +126,7 @@ export function FormateurMarcDelcourtPage({ formateur }: Props) {
 
       <FAQSectionServer
         id="marc-faq"
-        title="Questions fréquentes sur Marc Delcourt et ses formations BTP"
+        title="Questions fréquentes sur Marc D. et ses formations BTP"
         items={getMarcDelcourtFaqItems()}
         layout="wide"
         className={ofcSectionClasses({ tone: 'white', size: 'compact' })}

@@ -275,8 +275,8 @@ export function TrainingMaquetteMarketing({
                     <div className="flex items-center gap-2">
                       <FileText className="h-5 w-5 shrink-0 text-[#377CF3]" aria-hidden />
                       <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#377CF3]">
-                        MODULE {card.numero}
-                        {card.dureeLabel ? ` — ${card.dureeLabel}` : ''}
+                        {card.label ? `${card.label}${card.dureeLabel ? ' — ' : ''}` : ''}
+                        {card.dureeLabel || (!card.label ? `Séquence ${card.numero}` : '')}
                       </p>
                     </div>
                     <h3
@@ -288,11 +288,30 @@ export function TrainingMaquetteMarketing({
                     {card.competence ? (
                       <p className="mt-2 text-sm font-medium text-[#1D4ED8]">{card.competence}</p>
                     ) : null}
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600">
-                      {card.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
+                    {card.sections && card.sections.length > 0 ? (
+                      <div className="mt-3 space-y-3">
+                        {card.sections.map((section) => (
+                          <div key={`${card.numero}-${section.title}`}>
+                            {section.title ? (
+                              <p className="text-sm font-semibold text-[#101936]">{section.title}</p>
+                            ) : null}
+                            {section.points.length > 0 ? (
+                              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600">
+                                {section.points.map((point) => (
+                                  <li key={point}>{point}</li>
+                                ))}
+                              </ul>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    ) : card.points.length > 0 ? (
+                      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600">
+                        {card.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    ) : null}
                     {card.practice ? (
                       <p className="mt-3 rounded-lg border border-slate-100 bg-[#F8FAFC] p-3 text-sm text-slate-600">
                         <span className="font-medium text-[#101936]">Mise en pratique : </span>

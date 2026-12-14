@@ -22,13 +22,13 @@ export const MANUEL_GOMEZ_PATH = `/formateurs/${MANUEL_GOMEZ_SLUG}` as const;
 export const MANUEL_GOMEZ_METADATA = MANUEL_GOMEZ_PROFILE_SEO;
 
 export const MANUEL_GOMEZ_EN_BREF =
-  'Manuel Gomez est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.';
+  'Manuel G. est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.';
 
 export const MANUEL_FORMATIONS_SECTION_ID = 'manuel-formations' as const;
 
 /** Parcours publié — formulation validée côté organisme (sans détail chronologique). */
 export const MANUEL_PARCOURS_VALIDE_COURT =
-  'Dirigeant d’entreprise de travaux publics et ancien conducteur de travaux chez Eiffage, Manuel Gomez met son expérience terrain au service des formations IA appliquées au BTP.';
+  'Dirigeant d’entreprise de travaux publics et ancien conducteur de travaux chez Eiffage, Manuel G. met son expérience terrain au service des formations IA appliquées au BTP.';
 
 export const MANUEL_INTERVENTION_CARDS = [
   {
@@ -114,17 +114,17 @@ export function manuelFormationsNiveauResume(niveau: FormationNiveau): string {
 }
 
 export const MANUEL_FORMATIONS_INTRO =
-  'Manuel Gomez peut animer les dix formations en intelligence artificielle appliquée au BTP du catalogue publié, du niveau débutant au niveau approfondi, selon les dates et lieux.';
+  'Manuel G. peut animer les dix formations en intelligence artificielle appliquée au BTP du catalogue publié, du niveau débutant au niveau approfondi, selon les dates et lieux.';
 
 export function getManuelGomezFaqItems(): readonly FAQItem[] {
   return [
     {
-      q: 'Qui est Manuel Gomez ?',
+      q: 'Qui est Manuel G. ?',
       a: `${MANUEL_PARCOURS_VALIDE_COURT} Il intervient auprès des dirigeants et collaborateurs des PME du BTP en Île-de-France.`,
     },
     {
-      q: 'Quelles formations dispense Manuel Gomez ?',
-      a: 'Manuel Gomez peut animer les dix formations IA BTP du catalogue publié par OFC : niveau 1 (initiation), niveau 2 (perfectionnement métier), niveau 3 (applications métier, agents IA et automatisation), selon planning et zone.',
+      q: 'Quelles formations dispense Manuel G. ?',
+      a: 'Manuel G. peut animer les dix formations IA BTP du catalogue publié par OFC : niveau 1 (initiation), niveau 2 (perfectionnement métier), niveau 3 (applications métier, agents IA et automatisation), selon planning et zone.',
     },
     {
       q: 'Peut-il former les conducteurs de travaux ?',
@@ -164,13 +164,13 @@ export const MANUEL_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   enBrefId: 'manuel-en-bref',
   enBrefHero: MANUEL_GOMEZ_EN_BREF,
   quiEstHeadingId: 'manuel-qui-est',
-  quiEstTitle: 'Qui est Manuel Gomez ?',
+  quiEstTitle: 'Qui est Manuel G. ?',
   quiEstBody: `${MANUEL_PARCOURS_VALIDE_COURT} Il anime pour l’organisme de formation Laure Olivié les formations IA BTP du catalogue publié, niveaux 1 à 3, auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics — en présentiel selon les zones et disponibilités.`,
   badge: 'Formateur IA — bâtiment et travaux publics',
-  h1: 'Manuel Gomez — Formateur en intelligence artificielle pour le BTP',
+  h1: 'Manuel G. — Formateur en intelligence artificielle pour le BTP',
   tagline: 'Du terrain à l’intelligence artificielle : des formations conçues pour les réalités du BTP.',
   introParagraphs: [
-    'Manuel Gomez intervient auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics pour les accompagner dans l’utilisation concrète de l’intelligence artificielle.',
+    'Manuel G. intervient auprès des dirigeants et collaborateurs des PME du bâtiment et des travaux publics pour les accompagner dans l’utilisation concrète de l’intelligence artificielle.',
     'Il peut animer les dix formations IA BTP du catalogue publié, du niveau débutant au niveau approfondi, en présentiel en Île-de-France, Lyon, Nantes, Rennes ou Bordeaux.',
     'Son objectif : permettre aux professionnels du BTP d’intégrer l’intelligence artificielle dans leurs méthodes de travail quotidiennes.',
   ],
@@ -187,23 +187,23 @@ export const MANUEL_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
     'Domaines d’intervention pédagogique — formations catalogue IA BTP, sans engagement sur des références clients individuelles.',
   expertiseCards: MANUEL_INTERVENTION_CARDS,
   parcoursHeadingId: 'manuel-parcours-heading',
-  parcoursTitle: 'Le parcours professionnel de Manuel Gomez',
+  parcoursTitle: 'Le parcours professionnel de Manuel G.',
   parcoursBody: MANUEL_PARCOURS_VALIDE_COURT,
   outilsHeadingId: 'manuel-outils-heading',
   outilsTitle: 'Des outils IA au service des professionnels du BTP',
   outils: MANUEL_OUTILS_IA,
   formationsSectionId: MANUEL_FORMATIONS_SECTION_ID,
   formationsHeadingId: 'manuel-formations-heading',
-  formationsTitle: 'Les formations IA BTP dispensées par Manuel Gomez',
+  formationsTitle: 'Les formations IA BTP dispensées par Manuel G.',
   formationsIntro: MANUEL_FORMATIONS_INTRO,
   pedagogieHeadingId: 'manuel-pedagogie-heading',
   pedagogieTitle: 'Des formations centrées sur les situations professionnelles du BTP',
   pedagogieItems: MANUEL_PEDAGOGIE,
   publicHeadingId: 'manuel-public-heading',
-  publicTitle: 'À qui s’adressent les formations de Manuel Gomez ?',
+  publicTitle: 'À qui s’adressent les formations de Manuel G. ?',
   publicItems: MANUEL_PUBLIC_CIBLE,
   zonesHeadingId: 'manuel-zones-heading',
-  zonesTitle: 'Les zones d’intervention de Manuel Gomez',
+  zonesTitle: 'Les zones d’intervention de Manuel G.',
   closingHeadingId: 'manuel-closing-cta',
   getFaqItems: getManuelGomezFaqItems,
 };

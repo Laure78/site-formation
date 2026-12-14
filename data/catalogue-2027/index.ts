@@ -32,8 +32,8 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   modalite: SITE_FORMATION_MODALITE_DETAIL,
   interLieu: SITE_INTER_LIEU,
   intraLieu: 'Intra dans les locaux de l’entreprise',
-  effectifHabituel: '6 à 12 participants',
-  effectifNum04: '6 à 12 participants (NUM-04)',
+  effectifHabituel: '5 à 12 participants (8 à 12 pour NIV-01)',
+  effectifNum04: '5 à 12 participants (NUM-04)',
   effectifIntraMin: 'Intra à partir de 4 participants',
   delaiMinimum: 'Délai minimum annoncé : 15 jours',
   positionnement: 'Positionnement et évaluation des acquis',
@@ -43,6 +43,6 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   modalitesPaiement: SITE_PAYMENT_COPY.acompteSolde,
   subrogation: SITE_PAYMENT_COPY.subrogationOpco,
   intraTarif:
-    'Intra-entreprise : même grille tarifaire qu’en inter (HT / participant), 6 à 12 participants en général',
+    'Intra-entreprise : même grille tarifaire qu’en inter (HT / participant), 5 à 12 participants en général (8 à 12 pour NIV-01)',
   pasCpf: 'Ces formations ne sont pas éligibles au CPF.',
 } as const;

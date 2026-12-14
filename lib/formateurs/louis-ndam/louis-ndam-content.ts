@@ -1,5 +1,5 @@
 /**
- * Contenu éditorial — fiche `/formateurs/louis-ndam` (source : CV Louis Ndam, déc. 2026).
+ * Contenu éditorial — fiche `/formateurs/louis-ndam` (source : CV Louis N., déc. 2026).
  */
 import type { FormationNiveau } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';
@@ -20,7 +20,7 @@ export const LOUIS_NDAM_METADATA = LOUIS_NDAM_PROFILE_SEO;
 export const LOUIS_BIOGRAPHIE =
   'Formateur en intelligence artificielle et en management de projet auprès des entreprises et des collectivités. Il accompagne les équipes dans la prise en main de l’IA générative, par des ateliers pratiques construits sur leurs cas réels : gagner du temps, fiabiliser leurs productions et protéger leurs données. Formateur du CNFPT, il met au service des organisations plus de 10 ans d’expérience du pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP), de la maîtrise des risques et du reporting de performance. Ses interventions s’adaptent à chaque secteur et à chaque niveau de maturité.';
 
-export const LOUIS_NDAM_EN_BREF = `Louis Ndam est formateur en intelligence artificielle et en management de projet pour l’organisme de formation Laure Olivié, certifié Qualiopi. Formateur du CNFPT, il transpose plus de dix ans de pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP) en ateliers IA sur cas réels. Il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue en présentiel selon les zones et disponibilités.`;
+export const LOUIS_NDAM_EN_BREF = `Louis N. est formateur en intelligence artificielle et en management de projet pour l’organisme de formation Laure Olivié, certifié Qualiopi. Formateur du CNFPT, il transpose plus de dix ans de pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP) en ateliers IA sur cas réels. Il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue en présentiel selon les zones et disponibilités.`;
 
 /** Synthèse carte hub /formateurs — ne pas dépasser ~4 lignes. */
 export const LOUIS_PARCOURS_COURT =
@@ -30,7 +30,7 @@ export const LOUIS_HERO_LEAD =
   'IA générative et management de projet : des ateliers sur vos cas réels, pour gagner du temps sans compromettre la fiabilité ni les données.';
 
 export const LOUIS_FORMATIONS_INTRO =
-  'Louis Ndam peut intervenir sur les sept formations IA BTP de niveaux 1 et 2 du catalogue publié : initiation, appels d’offres, conduite de travaux, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage et assistants IA. Les ateliers s’appuient sur des documents métier et la méthode CRAFT, avec vérification des productions avant tout usage.';
+  'Louis N. peut intervenir sur les sept formations IA BTP de niveaux 1 et 2 du catalogue publié : initiation, appels d’offres, conduite de travaux, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage et assistants IA. Les ateliers s’appuient sur des documents métier et la méthode CRAFT, avec vérification des productions avant tout usage.';
 
 export const LOUIS_OUTILS_IA = [
   { label: 'ChatGPT', hint: 'Synthèses, structuration de demandes et production documentaire — méthode CRAFT.' },
@@ -100,7 +100,7 @@ export const LOUIS_EXPERTISE_CARDS = [
 export function getLouisNdamFaqItems(): readonly FAQItem[] {
   return [
     {
-      q: 'Quel est le parcours de Louis Ndam ?',
+      q: 'Quel est le parcours de Louis N. ?',
       a: 'Formateur en intelligence artificielle et en management de projet auprès des entreprises et des collectivités, il est formateur du CNFPT et cumule plus de dix ans de pilotage de projets complexes (Grand Paris Express, énergie, industrie, BTP), avec une expertise en maîtrise des risques et en reporting de performance.',
     },
     {
@@ -133,13 +133,13 @@ export const LOUIS_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   enBrefId: 'louis-en-bref',
   enBrefHero: LOUIS_NDAM_EN_BREF,
   quiEstHeadingId: 'louis-qui-est',
-  quiEstTitle: 'Qui est Louis Ndam ?',
+  quiEstTitle: 'Qui est Louis N. ?',
   quiEstBody: LOUIS_BIOGRAPHIE,
   badge: 'Formateur IA et management de projet',
-  h1: 'Louis Ndam — Formateur IA et management de projet',
+  h1: 'Louis N. — Formateur IA et management de projet',
   tagline: LOUIS_HERO_LEAD,
   introParagraphs: [
-    'Louis Ndam forme les équipes des entreprises et des collectivités à l’IA générative et au management de projet, avec des ateliers construits sur leurs cas réels.',
+    'Louis N. forme les équipes des entreprises et des collectivités à l’IA générative et au management de projet, avec des ateliers construits sur leurs cas réels.',
     'Pour l’organisme de formation Laure Olivié, il peut animer les formations IA BTP de niveaux 1 et 2 du catalogue publié, en présentiel selon les zones et disponibilités.',
   ],
   visioSrc: 'formateur-louis-ndam-hero',
@@ -157,7 +157,7 @@ export const LOUIS_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   outils: LOUIS_OUTILS_IA,
   formationsSectionId: LOUIS_NDAM_FORMATIONS_SECTION_ID,
   formationsHeadingId: 'louis-formations-heading',
-  formationsTitle: 'Les formations IA BTP dispensées par Louis Ndam',
+  formationsTitle: 'Les formations IA BTP dispensées par Louis N.',
   formationsIntro: LOUIS_FORMATIONS_INTRO,
   pedagogieHeadingId: 'louis-pedagogie-heading',
   pedagogieTitle: 'Approche pédagogique',
@@ -166,7 +166,7 @@ export const LOUIS_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   publicTitle: 'Publics accompagnés',
   publicItems: LOUIS_PUBLIC_CIBLE,
   zonesHeadingId: 'louis-zones-heading',
-  zonesTitle: 'Les zones d’intervention de Louis Ndam',
+  zonesTitle: 'Les zones d’intervention de Louis N.',
   closingHeadingId: 'louis-closing-cta',
   getFaqItems: getLouisNdamFaqItems,
 };

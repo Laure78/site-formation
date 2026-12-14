@@ -9,6 +9,10 @@ import { QUALIOPI_INDICATEUR1_LABELS } from '@/lib/qualiopi-indicateur1-labels';
 import { QuestionnairePositionnementLien } from '@/components/formation/QuestionnairePositionnementLien';
 import { QuestionnaireSatisfactionLien } from '@/components/formation/QuestionnaireSatisfactionLien';
 import { AvisGoogleLien } from '@/components/formation/AvisGoogleLien';
+import {
+  financementFichePourRef,
+  REGLEMENT_FICHE_CATALOGUE,
+} from '@/lib/financement-copy';
 
 export type { InfosPratiquesFormation } from '@/lib/infos-pratiques-types';
 
@@ -139,6 +143,14 @@ export function InfosPratiques({
 
         <DlItem term={labels.tarif}>
           <p>{tarif}</p>
+          <p className="mt-2 text-slate-700">
+            <span className="font-medium text-slate-900">Financement — </span>
+            {financementFichePourRef(programmeRef)}.
+          </p>
+          <p className="mt-2 text-slate-700">
+            <span className="font-medium text-slate-900">Règlement — </span>
+            {REGLEMENT_FICHE_CATALOGUE}.
+          </p>
         </DlItem>
 
         <DlItem term={labels.contact}>
@@ -210,6 +222,10 @@ export function InfosPratiques({
         , le{' '}
         <Link href={LINKS.reglementInterieur} className="font-medium text-[#377CF3] hover:underline">
           règlement intérieur
+        </Link>
+        , nos{' '}
+        <Link href={LINKS.indicateursResultats} className="font-medium text-[#377CF3] hover:underline">
+          indicateurs de résultats
         </Link>{' '}
         et notre{' '}
         <Link href={LINKS.reclamations} className="font-medium text-[#377CF3] hover:underline">

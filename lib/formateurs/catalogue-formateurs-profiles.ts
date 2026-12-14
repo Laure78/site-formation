@@ -38,10 +38,10 @@ const MANUEL_GOMEZ: FormateurProfile = {
   id: 'manuel-gomez',
   slug: 'manuel-gomez',
   prenom: 'Manuel',
-  nom: 'Gomez',
+  nom: 'G.',
   intitule: 'Formateur en intelligence artificielle appliquée au BTP',
   parcours:
-    'Dirigeant d’entreprise de travaux publics et ancien conducteur de travaux chez Eiffage, Manuel Gomez met son expérience terrain au service des formations IA du catalogue OFC, du niveau débutant au niveau approfondi.',
+    'Dirigeant d’entreprise de travaux publics et ancien conducteur de travaux chez Eiffage, Manuel G. met son expérience terrain au service des formations IA du catalogue OFC, du niveau débutant au niveau approfondi.',
   specialites: [
     'IA appliquée au BTP',
     'Appels d’offres',
@@ -65,7 +65,7 @@ const LOUIS_NDAM: FormateurProfile = {
   id: 'louis-ndam',
   slug: 'louis-ndam',
   prenom: 'Louis',
-  nom: 'Ndam',
+  nom: 'N.',
   intitule: 'Formateur en intelligence artificielle et management de projet',
   parcours: LOUIS_PARCOURS_COURT,
   specialites: [
@@ -121,7 +121,7 @@ const THOMAS_GARNIER: FormateurProfile = {
   id: 'thomas-garnier',
   slug: 'thomas-garnier',
   prenom: 'Thomas',
-  nom: 'Garnier',
+  nom: 'G.',
   intitule: 'Ancien chargé d’affaires BTP',
   parcours:
     'Issu de la gestion d’affaires, Thomas intervient sur la préparation des offres et la structuration des réponses commerciales. Il privilégie des exercices fondés sur les devis et les dossiers de consultation.',
@@ -154,7 +154,7 @@ const MARC_DELCOURT: FormateurProfile = {
   id: 'marc-delcourt',
   slug: 'marc-delcourt',
   prenom: 'Marc',
-  nom: 'Delcourt',
+  nom: 'D.',
   intitule: 'Ancien dirigeant d’entreprise de travaux publics',
   parcours:
     'Issu de la direction d’entreprise, Marc intervient sur les décisions de gestion quotidiennes. Il propose une approche concrète du calcul des prix et de l’anticipation des besoins de trésorerie.',
@@ -187,7 +187,7 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
   id: 'christophe-delgery',
   slug: 'christophe-delgery',
   prenom: 'Christophe',
-  nom: 'Delgery',
+  nom: 'D.',
   intitule: 'Ingénieur BTP — logistique, conformité et intelligence artificielle',
   parcours:
     'Ingénieur (Centrale Méditerranée) et titulaire d’un master supply chain et systèmes d’information, il aide les professionnels du BTP à intégrer l’intelligence artificielle de façon concrète et fiable sur le terrain. Coach certifié (RNCP), formé à l’automatisation et à l’IA (Académie Millenium / Theyo), créateur de contenus assistés par IA et concepteur de sites web via l’IA, il partage des méthodes pragmatiques et vérifiables pour gagner en efficacité sur les dossiers BTP (appels d’offres, conformité, CCTP, suivi de chantier).',

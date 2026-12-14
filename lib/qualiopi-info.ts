@@ -26,14 +26,11 @@ import {
 } from '@/lib/formations-catalogue-display';
 import { getFormationByCode } from '@/data/formations';
 import {
-  DELAI_ACCES_NIV02,
-  DELAI_ACCES_NIV03,
-  DELAI_ACCES_NIV04,
-  DELAI_ACCES_NIV05,
   EVALUATION_NIV02,
   EVALUATION_NIV03,
   EVALUATION_NIV04,
   EVALUATION_NIV05,
+  MODALITES_ACCES_CATALOGUE,
   MODALITES_ACCES_NIV02,
   MODALITES_ACCES_NIV04,
   MODALITES_ACCES_NIV05,
@@ -42,9 +39,11 @@ import {
   PREREQUIS_NIV03,
   PREREQUIS_NIV04,
   PREREQUIS_NIV05,
+  prerequisPourRef,
 } from '@/lib/infos-pratiques-catalogue';
 import type { FormationCode } from '@/data/formations';
 import { withQuestionnairePositionnementMention } from '@/lib/questionnaire-positionnement';
+import { isProgrammeOfcRef, requireProgrammeOfc } from '@/lib/programmes-ofc';
 
 /** Identité juridique OFC — réexport (définition : `lib/ofc-identite.ts`). */
 export { OFC_IDENTITE } from '@/lib/ofc-identite';
@@ -123,6 +122,9 @@ export type InfosQualiopiProps = {
 };
 
 function prerequisPourCatalogue(entry: FormationCatalogueEntry): string[] {
+  if (isProgrammeOfcRef(entry.ref)) {
+    return [prerequisPourRef(entry.ref as FormationCode)];
+  }
   if (entry.ref === 'NIV-02') {
     return [PREREQUIS_NIV02];
   }
@@ -139,6 +141,17 @@ function prerequisPourCatalogue(entry: FormationCatalogueEntry): string[] {
     'Aucune compétence technique en IA requise.',
     `Ordinateur portable et connexion internet. Niveau 1 : un compte gratuit Claude AI ou ChatGPT suffit.`,
   ];
+}
+
+function evaluationPourCatalogue(code: FormationCode): readonly string[] {
+  if (isProgrammeOfcRef(code)) {
+    return requireProgrammeOfc(code).evaluation;
+  }
+  if (code === 'NIV-02') return EVALUATION_NIV02;
+  if (code === 'NIV-03') return EVALUATION_NIV03;
+  if (code === 'NIV-04') return EVALUATION_NIV04;
+  if (code === 'NIV-05') return EVALUATION_NIV05;
+  return QUALIOPI_EVALUATION_STANDARD;
 }
 
 function tarifsPourCatalogue(entry: FormationCatalogueEntry): { inter: string; intra: string } {
@@ -190,33 +203,19 @@ export function getInfosQualiopiForCatalogue(ref: string): InfosQualiopiProps {
     modalitesAcces: withQuestionnairePositionnementMention(
       isNiv02
         ? MODALITES_ACCES_NIV02
-        : isNiv04
-          ? MODALITES_ACCES_NIV04
-          : isNiv05
-            ? MODALITES_ACCES_NIV05
-            : QUALIOPI_MODALITES_ACCES_EXACT
+        : isNiv03
+          ? MODALITES_ACCES_CATALOGUE
+          : isNiv04
+            ? MODALITES_ACCES_NIV04
+            : isNiv05
+              ? MODALITES_ACCES_NIV05
+              : QUALIOPI_MODALITES_ACCES_EXACT
     ),
-    delaiAcces: isNiv02
-      ? DELAI_ACCES_NIV02
-      : isNiv03
-        ? DELAI_ACCES_NIV03
-        : isNiv04
-          ? DELAI_ACCES_NIV04
-          : isNiv05
-            ? DELAI_ACCES_NIV05
-            : QUALIOPI_DELAI_ACCES_EXACT,
+    delaiAcces: QUALIOPI_DELAI_ACCES_EXACT,
     tarifInter: tarifs.inter,
     tarifIntra: tarifs.intra,
     methodes: QUALIOPI_METHODES_STANDARD,
-    evaluation: isNiv02
-      ? [...EVALUATION_NIV02]
-      : isNiv03
-        ? [...EVALUATION_NIV03]
-        : isNiv04
-          ? [...EVALUATION_NIV04]
-          : isNiv05
-            ? [...EVALUATION_NIV05]
-            : QUALIOPI_EVALUATION_STANDARD,
+    evaluation: [...evaluationPourCatalogue(code)],
     handicap: QUALIOPI_HANDICAP_STANDARD,
     lastUpdated: formation.programmeUpdatedAt,
     version: formation.programmeVersion,

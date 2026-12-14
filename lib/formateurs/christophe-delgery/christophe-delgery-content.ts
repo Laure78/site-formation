@@ -17,16 +17,16 @@ export const CHRISTOPHE_FORMATIONS_SECTION_ID = 'christophe-formations' as const
 export const CHRISTOPHE_DELGERY_METADATA = CHRISTOPHE_DELGERY_PROFILE_SEO;
 
 export const CHRISTOPHE_DELGERY_EN_BREF =
-  'Christophe Delgery est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ingénieur Centrale Méditerranée, ancien manager logistique chez Vinci Construction et Bouygues Bâtiment, il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel selon les zones et disponibilités.';
+  'Christophe D. est formateur en intelligence artificielle appliquée au BTP pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ingénieur Centrale Méditerranée, ancien manager logistique chez Vinci Construction et Bouygues Bâtiment, il peut animer l’ensemble des formations IA du catalogue publié (niveaux 1 à 3), en présentiel selon les zones et disponibilités.';
 
 export const CHRISTOPHE_HERO_LEAD =
   'De la conformité des dossiers à l’automatisation métier : des méthodes vérifiables pour intégrer ChatGPT et Claude dans le quotidien BTP.';
 
 export const CHRISTOPHE_PARCOURS_HERO =
-  'Ingénieur (Centrale Méditerranée) et titulaire d’un master supply chain et systèmes d’information, Christophe Delgery aide les professionnels du BTP à intégrer l’intelligence artificielle de façon concrète et fiable. Coach certifié (RNCP), formé à l’automatisation et à l’IA, il partage des méthodes pragmatiques sur les appels d’offres, la conformité, les CCTP et le suivi de chantier — avec relecture humaine à chaque étape sensible.';
+  'Ingénieur (Centrale Méditerranée) et titulaire d’un master supply chain et systèmes d’information, Christophe D. aide les professionnels du BTP à intégrer l’intelligence artificielle de façon concrète et fiable. Coach certifié (RNCP), formé à l’automatisation et à l’IA, il partage des méthodes pragmatiques sur les appels d’offres, la conformité, les CCTP et le suivi de chantier — avec relecture humaine à chaque étape sensible.';
 
 export const CHRISTOPHE_FORMATIONS_INTRO =
-  'Christophe Delgery peut intervenir sur les dix formations en intelligence artificielle appliquée au BTP du catalogue publié, du niveau débutant au niveau approfondi (applications métier, agents IA et automatisation), selon les dates, les lieux et les disponibilités.';
+  'Christophe D. peut intervenir sur les dix formations en intelligence artificielle appliquée au BTP du catalogue publié, du niveau débutant au niveau approfondi (applications métier, agents IA et automatisation), selon les dates, les lieux et les disponibilités.';
 
 export const CHRISTOPHE_OUTILS_IA = [
   { label: 'ChatGPT', hint: 'Analyse documentaire, prompts structurés (méthode CRAFT) et production assistée.' },
@@ -101,7 +101,7 @@ export function christopheFormationsNiveauResume(niveau: FormationNiveau): strin
 export function getChristopheDelgeryFaqItems(): readonly FAQItem[] {
   return [
     {
-      q: 'Qui est Christophe Delgery ?',
+      q: 'Qui est Christophe D. ?',
       a: 'Ingénieur diplômé de Centrale Méditerranée, il a managé la logistique chez Vinci Construction et Bouygues Bâtiment, été référent appels d’offres chez Logisur et travaille sur conformité fournisseurs et automatisation. Il forme aujourd’hui les équipes BTP à l’usage fiable de l’IA.',
     },
     {
@@ -134,13 +134,13 @@ export const CHRISTOPHE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   enBrefId: 'christophe-en-bref',
   enBrefHero: CHRISTOPHE_DELGERY_EN_BREF,
   quiEstHeadingId: 'christophe-qui-est',
-  quiEstTitle: 'Qui est Christophe Delgery ?',
+  quiEstTitle: 'Qui est Christophe D. ?',
   quiEstBody: CHRISTOPHE_PARCOURS_HERO,
   badge: 'Formateur IA — bâtiment et travaux publics',
-  h1: 'Christophe Delgery — Formateur en intelligence artificielle pour le BTP',
+  h1: 'Christophe D. — Formateur en intelligence artificielle pour le BTP',
   tagline: CHRISTOPHE_HERO_LEAD,
   introParagraphs: [
-    'Christophe Delgery accompagne les équipes BTP pour intégrer ChatGPT et Claude dans les dossiers réels : appels d’offres, conformité, CCTP et suivi de chantier.',
+    'Christophe D. accompagne les équipes BTP pour intégrer ChatGPT et Claude dans les dossiers réels : appels d’offres, conformité, CCTP et suivi de chantier.',
     'Il peut animer les dix formations IA du catalogue publié, du niveau débutant au niveau approfondi, en présentiel selon les zones et disponibilités.',
   ],
   visioSrc: 'formateur-christophe-delgery-hero',
@@ -161,7 +161,7 @@ export const CHRISTOPHE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   outils: CHRISTOPHE_OUTILS_IA,
   formationsSectionId: CHRISTOPHE_FORMATIONS_SECTION_ID,
   formationsHeadingId: 'christophe-formations-heading',
-  formationsTitle: 'Les formations IA BTP dispensées par Christophe Delgery',
+  formationsTitle: 'Les formations IA BTP dispensées par Christophe D.',
   formationsIntro: CHRISTOPHE_FORMATIONS_INTRO,
   pedagogieHeadingId: 'christophe-pedagogie-heading',
   pedagogieTitle: 'Approche pédagogique',
@@ -170,7 +170,7 @@ export const CHRISTOPHE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   publicTitle: 'Publics accompagnés',
   publicItems: CHRISTOPHE_PUBLIC_CIBLE,
   zonesHeadingId: 'christophe-zones-heading',
-  zonesTitle: 'Les zones d’intervention de Christophe Delgery',
+  zonesTitle: 'Les zones d’intervention de Christophe D.',
   closingHeadingId: 'christophe-closing-cta',
   getFaqItems: getChristopheDelgeryFaqItems,
 };

@@ -2,6 +2,12 @@ import Link from 'next/link';
 import { createPageMetadata } from '@/lib/seo';
 import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
+import { QUALIOPI_DELAI_ACCES_EXACT, QUALIOPI_MODALITES_ACCES_EXACT } from '@/config/qualiopi';
+import {
+  FINANCEMENT_FICHE_CONSTRUCTYS,
+  FINANCEMENT_SANS_SUBROGATION,
+  REGLEMENT_FICHE_CATALOGUE,
+} from '@/lib/financement-copy';
 import { LINKS } from '@/lib/internal-links';
 import { EXTERNAL_AUTHORITY_LINKS } from '@/lib/seo-links';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
@@ -46,11 +52,23 @@ export default function QualiopiPage() {
                 {QUALIOPI_LEGAL.raisonSociale} ({QUALIOPI_LEGAL.formeJuridique}) est un organisme de
                 formation professionnelle. La marque Qualiopi atteste de la conformité du process
                 qualité pour la catégorie d’actions indiquée ci-dessous — elle ne constitue pas un
-                agrément de l’État. Les formations IA pour le BTP d’OFC sont dispensées en présentiel
-                en Île-de-France. Un financement OPCO est possible selon éligibilité.
+                agrément de l’État. Les formations IA pour le BTP d’OFC sont dispensées en présentiel en
+                Île-de-France. {FINANCEMENT_FICHE_CONSTRUCTYS}, {FINANCEMENT_SANS_SUBROGATION}.
               </p>
 
               <dl className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white text-sm">
+                <div className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+                  <dt className="font-semibold text-slate-900">Délais d&apos;accès</dt>
+                  <dd>{QUALIOPI_DELAI_ACCES_EXACT}</dd>
+                </div>
+                <div className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+                  <dt className="font-semibold text-slate-900">Modalités d&apos;accès</dt>
+                  <dd>{QUALIOPI_MODALITES_ACCES_EXACT}</dd>
+                </div>
+                <div className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+                  <dt className="font-semibold text-slate-900">Règlement</dt>
+                  <dd>{REGLEMENT_FICHE_CATALOGUE}</dd>
+                </div>
                 <div className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
                   <dt className="font-semibold text-slate-900">Certificateur</dt>
                   <dd>{QUALIOPI_LEGAL.organismeCertificateur}</dd>

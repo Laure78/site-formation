@@ -16,7 +16,7 @@ export const THOMAS_GARNIER_PATH = `/formateurs/${THOMAS_GARNIER_SLUG}` as const
 export const THOMAS_GARNIER_METADATA = THOMAS_GARNIER_PROFILE_SEO;
 
 export const THOMAS_GARNIER_EN_BREF =
-  'Thomas Garnier est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien chargé d’affaires BTP (12 ans), il forme les dirigeants, chargés d’affaires et équipes commerciales des PME du bâtiment sur le devis, le chiffrage et les réponses aux appels d’offres — présentiel en Île-de-France, deux modules catalogue ouverture 2027.';
+  'Thomas G. est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien chargé d’affaires BTP (12 ans), il forme les dirigeants, chargés d’affaires et équipes commerciales des PME du bâtiment sur le devis, le chiffrage et les réponses aux appels d’offres — présentiel en Île-de-France, deux modules catalogue ouverture 2027.';
 
 export const THOMAS_FORMATIONS_SECTION_ID = 'thomas-formations' as const;
 
@@ -165,11 +165,11 @@ export const THOMAS_MODULE_FORMATION_CARDS: Record<
 export function getThomasGarnierFaqItems(): readonly FAQItem[] {
   return [
     {
-      q: 'Qui est Thomas Garnier ?',
-      a: 'Thomas Garnier est un formateur spécialisé dans les devis, le chiffrage et les réponses aux appels d’offres dans le BTP. Il dispose de 12 ans d’expérience en tant que chargé d’affaires dans des entreprises du bâtiment.',
+      q: 'Qui est Thomas G. ?',
+      a: 'Thomas G. est un formateur spécialisé dans les devis, le chiffrage et les réponses aux appels d’offres dans le BTP. Il dispose de 12 ans d’expérience en tant que chargé d’affaires dans des entreprises du bâtiment.',
     },
     {
-      q: 'Quelles formations propose Thomas Garnier ?',
+      q: 'Quelles formations propose Thomas G. ?',
       a: 'Deux modules du catalogue parcours 2027 sont prévus : Construire des devis clairs et rentables (COM-01) et Rédiger un mémoire technique adapté aux critères du marché (COM-04). Ouverture prévue en 2027.',
     },
     {

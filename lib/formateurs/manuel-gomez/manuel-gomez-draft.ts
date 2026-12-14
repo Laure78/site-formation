@@ -1,6 +1,6 @@
 /**
  * Données brouillon — NE PAS importer dans les composants publics.
- * Justificatifs à valider (identité Manuel Gomez) avant publication du détail chronologique.
+ * Justificatifs à valider (identité Manuel G.) avant publication du détail chronologique.
  * Base documentaire initiale au nom de Mashoud Djebaili — ne pas attribuer sans validation.
  */
 export const MANUEL_GOMEZ_PARCOURS_DRAFT = [

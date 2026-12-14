@@ -51,13 +51,6 @@ export type FormationMaquetteMarketingSlice = {
   pedagogyLabels?: readonly string[];
 };
 
-const NIV02_PROGRAMME_LABELS = [
-  'Comprendre le dossier de consultation',
-  'Analyser et croiser les informations',
-  'Préparer le chiffrage',
-  'Construire un mémoire technique',
-] as const;
-
 const DEFAULT_PEDAGOGY = [
   'Cas pratiques BTP',
   'Documents métier',
@@ -117,9 +110,8 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     finalCtaTitle: 'Développez vos réponses aux appels d’offres avec l’IA',
     finalCtaDescription: 'Gagnez en efficacité, en qualité et en compétitivité sur vos marchés.',
     ctaSrcPrefix: 'formation-niv02-ao',
-    programmeFixedLabels: NIV02_PROGRAMME_LABELS,
-    programmeTitleDefault: 'Le programme de la formation (4 h)',
-    programmeFootnote4h: 'Durée totale : 4 h (accueil, modules 1 à 4 et bilan inclus)',
+    programmeTitleDefault: 'Le programme de la formation (7 h)',
+    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-03': {
@@ -212,7 +204,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       '4 modules × 60 min de formation effective — 70 % de pratique sur vos documents (anonymisés si besoin).',
     finalCtaTitle: 'Construisons votre assistant sur mesure',
     finalCtaDescription:
-      'Session en présentiel en Île-de-France — prise en charge OPCO possible selon éligibilité, 6 à 12 participants.',
+      'Session en présentiel en Île-de-France — prise en charge OPCO possible selon éligibilité, 5 à 12 participants.',
     ctaSrcPrefix: 'formation-niv09-assistants',
     programmeTitleDefault: 'Programme détaillé — 4 modules (4 × 60 min)',
     programmeFootnote4h: 'Durée totale : 4 h (accueil, 4 modules et bilan inclus)',

@@ -44,10 +44,16 @@ export function formateurHubCardExpertise(formateur: FormateurProfile): Formateu
   };
 }
 
-/** Libellé liste — prénom NOM + description (plaquette / bandeau équipe). */
+/**
+ * Libellé liste — prénom + nom affiché + description (plaquette / bandeau équipe).
+ * Affichage public : Laure Olivié en toutes lettres ; autres formateurs = initiale du nom (ex. Manuel G.).
+ */
 export function formateurHubCardListLabel(formateur: FormateurProfile): string {
   const { savoirFaire, casUsage } = formateurHubCardExpertise(formateur);
-  const nom = formateur.nom.toLocaleUpperCase('fr-FR');
+  const nom =
+    formateur.id === 'laure-olivie'
+      ? formateur.nom.toLocaleUpperCase('fr-FR')
+      : formateur.nom;
   return `${formateur.prenom} ${nom} — ${savoirFaire}${casUsage ? ` — ${casUsage}` : ''}`;
 }
 

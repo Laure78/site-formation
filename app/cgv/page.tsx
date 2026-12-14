@@ -170,11 +170,12 @@ export default function CGVPage() {
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
               <strong>Inter-entreprises</strong> : sessions en présentiel en Île-de-France, pour un groupe de 5 à 12
-              participants.
+              participants (8 à 12 participants pour la formation de niveau débutant (NIV-01)).
             </li>
             <li>
               <strong>Intra-entreprise</strong> : en présentiel dans les locaux du Client en Île-de-France, et sur demande
-              à Bordeaux, Lyon, Nantes et Rennes, pour un groupe de 5 à 12 participants.
+              à Bordeaux, Lyon, Nantes et Rennes, pour un groupe de 5 à 12 participants (8 à 12 participants pour la
+              formation de niveau débutant (NIV-01)).
             </li>
             <li>
               <strong>Sur mesure</strong> : contenu adapté aux besoins du Client, défini dans la proposition commerciale.
@@ -354,9 +355,10 @@ export default function CGVPage() {
             Article 9 — Délais d&apos;accès et déroulement
           </h2>
           <p className="mt-4">
-            Le délai moyen d&apos;entrée en formation est de 4 à 6 semaines en intra-entreprise et d&apos;environ 10
-            jours ouvrés en inter-entreprises sans financement tiers, selon les places disponibles. Avec un financement
-            OPCO, ce délai dépend de l&apos;accord du financeur.
+            Le délai moyen d&apos;entrée en formation est de 4 à 6 semaines en intra-entreprise ; en inter-entreprises,
+            inscription jusqu&apos;à 15 jours calendaires avant la session, sous réserve des places disponibles. Avec un
+            financement OPCO, ce délai dépend de l&apos;accord du financeur. Convocation adressée au moins 7 jours avant
+            la session.
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>

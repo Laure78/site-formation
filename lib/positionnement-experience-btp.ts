@@ -64,7 +64,7 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
   {
     id: 'manuel-gomez',
     prenom: 'Manuel',
-    nom: 'Gomez',
+    nom: 'G.',
     expertise: 'Conduite de travaux et travaux publics',
     bullets: [
       'Dirigeant d’une entreprise de travaux publics.',
@@ -76,7 +76,7 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
   {
     id: 'christophe-delgery',
     prenom: 'Christophe',
-    nom: 'Delgery',
+    nom: 'D.',
     expertise: 'Ingénierie et logistique de chantier',
     bullets: [
       'Ingénieur diplômé de Centrale Méditerranée.',
@@ -88,7 +88,7 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
   {
     id: 'louis-ndam',
     prenom: 'Louis',
-    nom: 'Ndam',
+    nom: 'N.',
     expertise: 'Pilotage de projets et maîtrise des risques',
     bullets: [
       'Plus de 10 ans d’expérience dans le pilotage de projets complexes.',

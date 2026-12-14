@@ -4,6 +4,7 @@
  */
 
 import { formatPrixHt, getFormationByCode, isFormationSurDevis, libelleEffectifFormation, type FormationCode } from '@/data/formations';
+import { programmeContenuLinesFromOfc } from '@/lib/programmes-ofc';
 import {
   QUALIOPI_DELAI_ACCES_EXACT,
   QUALIOPI_MODALITES_ACCES_EXACT,
@@ -38,46 +39,11 @@ export const INFOS_PRATIQUES_HANDICAP_ENCART =
 
 /** Grandes parties du programme — titres modules (fiches catalogue). */
 export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[]> = {
-  'NIV-01': [
-    'MODULE 1 — Comprendre l’IA : littératie, outils et bonnes pratiques (60 min)',
-    'MODULE 2 — Devis et chiffrage (60 min)',
-    'MODULE 3 — Documents de chantier (60 min)',
-    'MODULE 4 — Communication professionnelle (60 min)',
-  ],
-  'NIV-02': [
-    'Accueil, cadrage et positionnement (15 min)',
-    'Module 1 — Comprendre le dossier de consultation (45 min)',
-    'Module 2 — Analyser et croiser les informations (55 min)',
-    'Module 3 — Préparer le chiffrage (45 min)',
-    'Module 4 — Construire un mémoire technique (70 min)',
-    'Module 5 — Atelier fil rouge : répondre à une consultation de bout en bout (175 min)',
-    'Clôture — Bilan, plan d’action et évaluation (15 min)',
-  ],
-  'NIV-03': [
-    'Accueil, cadrage et positionnement (15 min)',
-    'Module 1 — Installation et démarrage de chantier (55 min)',
-    'Module 2 — Sécurité de chantier (35 min)',
-    'Module 3 — Gestion de chantier au quotidien (1 h 30)',
-    'Module 4 — Administratif jusqu’à la réception (55 min)',
-    'Module 5 — Atelier fil rouge : industrialiser le suivi chantier (2 h 40)',
-    'Clôture — Bilan, plan d’action et évaluation (10 min)',
-  ],
-  'NIV-04': [
-    'Accueil, cadrage et positionnement (15 min)',
-    "Module 1 — Projets et skills : structurer Claude pour l'entreprise (1 h 40)",
-    'Module 2 — Cowork : déléguer la production documentaire (1 h 35)',
-    'Module 3 — Connecteurs : relier Claude à ses outils (1 h 30)',
-    'Module 4 — Claude Code : automatiser ses tâches (1 h 45)',
-    'Clôture — Bilan, plan d’action et évaluation (10 min)',
-  ],
-  'NIV-05': [
-    'Module 1 — IA et maîtrise d’œuvre (30 min)',
-    'Module 2 — CCTP et DPGF (55 min)',
-    'Module 3 — Analyse DCE et comparaison des offres (45 min)',
-    'Module 4 — Comptes rendus et plannings de chantier (50 min)',
-    'Module 5 — Ordres de service, réserves et réception (60 min)',
-    'Module 6 — Atelier fil rouge MOE : de la consultation à la réception (3 h)',
-  ],
+  'NIV-01': programmeContenuLinesFromOfc('NIV-01'),
+  'NIV-02': programmeContenuLinesFromOfc('NIV-02'),
+  'NIV-03': programmeContenuLinesFromOfc('NIV-03'),
+  'NIV-04': programmeContenuLinesFromOfc('NIV-04'),
+  'NIV-05': programmeContenuLinesFromOfc('NIV-05'),
   'NIV-12': [
     'Séquence 1 — Cadrage, confidentialité et prise en main (15 min)',
     'Séquence 2 — Un projet IA par client ou par opération (25 min)',
@@ -88,13 +54,7 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
     'Séquence 7 — Emails récurrents (30 min)',
     'Clôture — Bilan, plan d’action et évaluation (15 min)',
   ],
-  'NIV-11': [
-    'Module 1 — Confidentialité des données, risques de l’IA et charte de bonnes pratiques (45 min)',
-    'Module 2 — ChatGPT ou Claude : choisir et prendre en main son outil (30 min)',
-    'Module 3 — Analyse des consultations : MOE, entreprises, contrôleur technique, CSPS (1 h 25)',
-    'Module 4 — Piloter les intervenants : l’AMO chef d’orchestre (1 h 10)',
-    'Clôture — Bilan, plan d’action et évaluation (10 min)',
-  ],
+  'NIV-11': programmeContenuLinesFromOfc('NIV-11'),
   'NIV-06': [
     'Module 1 — Identifier un problème métier à digitaliser (45 min)',
     'Module 2 — Transformer le problème en cahier des charges (1 h)',
@@ -121,80 +81,57 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
     'Module 6 — Fiabiliser et sécuriser (1 h)',
     'Module 7 — Déployer et maintenir (30 min)',
   ],
-  'NIV-09': [
-    'Module 1 — Panorama outils, cadre d’usage et confidentialité (60 min de formation effective)',
-    'Module 2 — Concevoir un assistant aligné sur votre entreprise (60 min de formation effective)',
-    'Module 3 — Skills et automatisation d’une tâche métier (70 min de formation effective)',
-    'Module 4 — Atelier famille métier au choix (1 h 30 de formation effective)',
-    'Module 5 — Second assistant ou skill complémentaire (1 h 20 de formation effective)',
-    'Module 6 — Déploiement, évaluation des acquis et plan d’action (60 min de formation effective)',
-  ],
-  'NIV-13': [
-    'Jour 1 — Module 1 — Choisir le processus (1 h 30)',
-    'Jour 1 — Module 2 — Rédiger la fiche de mission (1 h 30)',
-    'Jour 1 — Module 3 — Construire le prototype (2 h)',
-    'Jour 1 — Module 4 — Encadrer les actions de l’agent (2 h)',
-    'Jour 2 — Module 5 — Tester cinq situations (1 h 30)',
-    'Jour 2 — Module 6 — Corriger et rejouer (1 h 30)',
-    'Jour 2 — Module 7 — Organiser la supervision (2 h)',
-    'Jour 2 — Module 8 — Mesurer et présenter le prototype (2 h)',
-  ],
-  'NIV-14': [
-    'Jour 1 — Module 1 — Choisir une tâche répétitive (1 h 30)',
-    'Jour 1 — Module 2 — Préparer les données et les accès (1 h 30)',
-    'Jour 1 — Module 3 — Relier deux outils avec Make (2 h)',
-    'Jour 1 — Module 4 — Ajouter une étape IA et une validation (2 h)',
-    'Jour 2 — Module 5 — Monter son scénario BTP (2 h 30)',
-    'Jour 2 — Module 6 — Tester cinq situations (2 h)',
-    'Jour 2 — Module 7 — Documenter et transmettre (1 h 30)',
-    'Jour 2 — Module 8 — Évaluer et préparer le pilote (1 h)',
-  ],
-  'NIV-10': [
-    'Jour 1 — Accueil, cadrage et positionnement (15 min)',
-    'Jour 1 — Module 1 — Cadrer et préparer son projet (1 h 15)',
-    'Jour 1 — Module 2 — Structurer son projet et guider l’IA (1 h 30)',
-    'Jour 1 — Module 3 — Construire une première version (2 h 15)',
-    'Jour 1 — Module 4 — Tester, corriger et pérenniser (1 h 30)',
-    'Jour 1 — Clôture — Bilan, plan d’action et évaluation (15 min)',
-    'Jour 2 — Étape 1 — Diagnostiquer et prioriser les améliorations (1 h)',
-    'Jour 2 — Étape 2 — Améliorer et enrichir le module (1 h 45)',
-    'Jour 2 — Étape 3 — Relier plusieurs modules (1 h 45)',
-    'Jour 2 — Étape 4 — Préparer validations, exports et accès (1 h 30)',
-    'Jour 2 — Étape 5 — Tester, préparer le déploiement et bilan (1 h)',
-  ],
+  'NIV-09': programmeContenuLinesFromOfc('NIV-09'),
+  'NIV-13': programmeContenuLinesFromOfc('NIV-13'),
+  'NIV-14': programmeContenuLinesFromOfc('NIV-14'),
+  'NIV-10': programmeContenuLinesFromOfc('NIV-10'),
 };
 
-/** Délai d’accès — libellé unique fiches catalogue (10 parcours publiés). */
-export const DELAI_ACCES_CATALOGUE_15_JOURS =
-  "Inscription jusqu'à 15 jours calendaires avant le démarrage, sous réserve des places disponibles.";
+/** Délai d’accès — libellé unique fiches catalogue, CGV et page Qualiopi. */
+export const DELAI_ACCES_CATALOGUE_15_JOURS = QUALIOPI_DELAI_ACCES_EXACT;
 
 const PREREQUIS_NIV01 =
-  'Savoir utiliser un ordinateur et un smartphone. Bonne maîtrise du français écrit et oral. La formation de niveau débutant ne nécessite aucune pratique préalable de l’IA ni abonnement payant : les versions gratuites suffisent. Un compte payant (Claude Pro, ChatGPT Plus) est seulement recommandé pour aller plus loin ensuite — non inclus dans le tarif.';
+  'Savoir utiliser un ordinateur et un smartphone. Bonne maîtrise du français écrit et oral. Aucune pratique préalable de l\'IA ni abonnement payant : les versions gratuites suffisent. Un compte payant (Claude Pro, ChatGPT Plus) est seulement recommandé pour la suite — non inclus dans le tarif.';
 
 export const PREREQUIS_NIV13 =
-  'Public : dirigeants, conducteurs de travaux, chargés d’affaires et fonctions support des PME du BTP. Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils : Make pour relier les outils ; Claude Code ou Codex selon le prototype — accès et licences vérifiés avant la session, non inclus dans le tarif.';
+  'Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils : Make ; Claude Code ou Codex selon le prototype — accès et licences vérifiés avant la session, non inclus dans le tarif.';
 
 export const PREREQUIS_NIV14 =
-  'Public : dirigeants, conducteurs de travaux, chargés d’affaires et fonctions support des PME du BTP. Savoir utiliser ChatGPT ou Claude et identifier clairement une tâche répétitive à automatiser. Apporter un ordinateur, une description de processus et des exemples anonymisés ou fictifs si les outils d’entreprise ne sont pas accessibles. Outils : compte Make actif (modules utilisés en session) — accès vérifiés avant la session, non inclus dans le tarif.';
+  'Savoir utiliser ChatGPT ou Claude et identifier clairement une tâche répétitive à automatiser. Apporter un ordinateur, une description de processus et des exemples anonymisés ou fictifs. Outils : compte Make actif — accès vérifiés avant la session, non inclus dans le tarif.';
 
-const MODALITES_ACCES_NIV01 =
-  `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : analyse du besoin → acceptation du devis → signature de la convention de formation → demande de prise en charge OPCO → convocation. Un questionnaire de positionnement est adressé à chaque participant avant la session.`;
+export const EVALUATION_NIV13 = [
+  'Évaluation en amont : questionnaire d\'analyse du besoin et de positionnement.',
+  'Évaluation des acquis à travers le projet réalisé par le participant (cadrage, prototype, tests et corrections) ; présentation de la production en fin de formation.',
+  'Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d\'émargement ; certificat de réalisation.',
+] as const;
+
+export const EVALUATION_NIV14 = [
+  'Évaluation en amont : questionnaire d\'analyse du besoin et de positionnement.',
+  'Évaluation des acquis à travers le projet réalisé par le participant (cadrage, scénario, tests et corrections) ; présentation de la production en fin de formation.',
+  'Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d\'émargement ; certificat de réalisation.',
+] as const;
+
+
+/** Parcours d’inscription commun — toutes les fiches catalogue (dont NIV-03). */
+export const MODALITES_ACCES_CATALOGUE =
+  `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : analyse du besoin → devis → convention de formation → demande de prise en charge OPCO → convocation. Un questionnaire de positionnement est adressé à chaque participant avant la session.`;
+
+const MODALITES_ACCES_NIV01 = MODALITES_ACCES_CATALOGUE;
 
 const DELAI_ACCES_NIV01 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const MODALITE_PEDAGOGIQUE_NIV02 =
-  'Action de formation — intra-entreprise — 100 % présentiel — 75 % pratique / 25 % théorie';
+  'Action de formation — intra ou inter-entreprises — présentiel — 75 % pratique / 25 % théorie';
 
 export const PREREQUIS_NIV02 =
-  "Formation de niveau 2 : bases d'une IA générative acquises, ou avoir suivi la session « Les bases de l’IA pour les professionnels du BTP » (niveau 1). Connaître le fonctionnement général d'un appel d'offres. Abonnement professionnel à l'outil utilisé pendant la session (Claude AI Pro avec Cowork installé selon le programme) — non inclus dans le tarif. En intra-entreprise : dossier fil rouge sélectionné avec l'entreprise (DCE représentatif, ancien devis, trame de mémoire technique si disponible), documents anonymisés.";
+  'Bases d\'une IA générative acquises, ou avoir suivi « Les bases de l\'IA pour les professionnels du BTP » (niveau 1). Connaître le fonctionnement général d\'un appel d\'offres. Abonnement professionnel à l\'outil utilisé (Claude Pro avec Cowork installé) — non inclus dans le tarif. En intra : dossier fil rouge sélectionné avec l\'entreprise (DCE représentatif, ancien devis, trame de mémoire technique), documents anonymisés.';
 
-export const MODALITES_ACCES_NIV02 =
-  `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : entretien d'analyse du besoin et vérification des prérequis → devis et programme personnalisé → convention de formation signée → demande de prise en charge OPCO → convocation des participants. Un questionnaire de positionnement est adressé à chaque participant avant la session.`;
+export const MODALITES_ACCES_NIV02 = MODALITES_ACCES_CATALOGUE;
 
 export const DELAI_ACCES_NIV02 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const PREREQUIS_NIV03 =
-  "Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le Niveau 1 ou pratiquer déjà un outil d'IA générative. Compte Claude Pro recommandé.";
+  'Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d\'IA générative. Compte Claude Pro recommandé (non inclus dans le tarif).';
 
 export const MODALITE_PEDAGOGIQUE_NIV03 =
   'Action de formation — Présentiel — 70 % pratique / 30 % théorie';
@@ -202,23 +139,19 @@ export const MODALITE_PEDAGOGIQUE_NIV03 =
 export const DELAI_ACCES_NIV03 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const PREREQUIS_NIV04 =
-  "Formation de niveau avancé : utilisation régulière de Claude déjà acquise. Abonnement Claude Pro actif (environ 18 € HT / mois, à la charge de l'entreprise) avec l'option « Exécution de code » activée. Chaque participant apporte ses propres pièces de chantier (CCTP, CCAP, modèles, dossiers).";
+  'Utilisation régulière de Claude déjà acquise. Abonnement Claude Pro actif (à la charge de l\'entreprise, non inclus dans le tarif) avec l\'option « Exécution de code » activée. Chaque participant apporte ses propres pièces de chantier (CCTP, CCAP, modèles, dossiers), anonymisées.';
 
 export const MODALITE_PEDAGOGIQUE_NIV04 =
   'Action de formation au sens de l\'art. L6313-1 du Code du travail — 100 % présentiel — intra ou inter — 70 % pratique / 30 % théorie';
 
-export const MODALITES_ACCES_NIV04 =
-  `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : entretien d'analyse du besoin et vérification des prérequis → devis et programme personnalisé → convention de formation signée → demande de prise en charge OPCO → convocation des participants. Un recueil des attentes est adressé à chaque participant avant la session.`;
+export const MODALITES_ACCES_NIV04 = MODALITES_ACCES_CATALOGUE;
 
 export const DELAI_ACCES_NIV04 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const EVALUATION_NIV04 = [
-  'Évaluation en amont : vérification des prérequis, recueil des attentes et auto-positionnement en début de session.',
-  'Évaluation des acquis : livrables (Projet chantier, skills testés + journal, dossier Cowork avec jalons, matrice connecteurs) — critères : instructions claires, sorties contrôlées sur sources, validation humaine tracée, alternative documentée si fonction indisponible.',
-  'Remédiation : reprise de la configuration Projet / skill lorsque le critère n’est pas atteint.',
-  'Auto-positionnement de sortie sur les objectifs opérationnels.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30 — distincte de l’évaluation des acquis.',
-  'Feuille d\'émargement signée par demi-journée ; attestation individuelle de fin de formation et certificat de réalisation.',
+  'Évaluation en amont : vérification des prérequis, recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.',
+  'Évaluation des acquis : livrables (Projet chantier, skills testés + journal, dossier Cowork avec jalons, matrice connecteurs) — critères : instructions claires, sorties contrôlées sur sources, validation humaine tracée, alternative documentée si une fonction est indisponible. Remédiation : reprise de la configuration Projet / skill.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 /** Évaluations parcours applications métier — distinctes de NIV-04 (Claude). */
@@ -278,21 +211,22 @@ export const DELAI_ACCES_NIV06 = DELAI_ACCES_NIV04;
 export const PREREQUIS_MATERIEL_ABONNEMENT_CHATGPT_OU_CLAUDE =
   "Prérequis matériel : disposer d'un ordinateur portable avec connexion Internet et d'un abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise.";
 
-export const PREREQUIS_NIV05 = `${PREREQUIS_MATERIEL_ABONNEMENT_CHATGPT_OU_CLAUDE} Aisance avec les outils numériques courants — aucun prérequis IA. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels.`;
+export const PREREQUIS_NIV05 =
+  'Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l\'entreprise. Aisance avec les outils numériques courants — aucun prérequis IA. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels, anonymisés.';
 
 export const PREREQUIS_NIV11 =
-  "Aisance avec les outils numériques courants — aucun prérequis IA. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — un des deux suffit ; non inclus, à la charge de l'entreprise. Si Microsoft 365 est utilisé : connecteurs (Outlook, SharePoint / OneDrive, Teams) validés par l'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d'opération réels, anonymisés si besoin.";
+  'Aisance avec les outils numériques courants — aucun prérequis IA. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l\'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l\'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d\'opération réels, anonymisés si besoin.';
 
 /** Prérequis NIV-09 — assistants IA (lien initiation via URL interne). */
-export const PREREQUIS_NIV09 = `${PREREQUIS_MATERIEL_ABONNEMENT_CHATGPT_OU_CLAUDE} Savoir utiliser un ordinateur et naviguer sur internet. Utilisation courante de l’IA (ChatGPT ou Claude).`;
+export const PREREQUIS_NIV09 =
+  'Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l\'entreprise. Savoir utiliser un ordinateur et naviguer sur internet. Utilisation courante de l\'IA (ChatGPT ou Claude).';
 
 export const DELAI_ACCES_NIV09 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const MODALITE_PEDAGOGIQUE_NIV09 =
   `Action de formation — Présentiel — ${SITE_INTER_LIEU_PREFIX}, intra : locaux de l’entreprise en Île-de-France. Groupe de ${libelleEffectifFormation(getFormationByCode('NIV-09')!)}. 70 % de pratique / 30 % de théorie sur les cas réels des participants.`;
 
-export const MODALITES_ACCES_NIV09 =
-  `Inscription sur demande via ${CONTACT.email} ou laureolivie.fr/contact : analyse du besoin, convention de formation, convocation. Questionnaire de recueil des attentes adressé avant la session pour adapter les ateliers.`;
+export const MODALITES_ACCES_NIV09 = MODALITES_ACCES_CATALOGUE;
 
 const METHODES_NIV09 = [
   'Avant la session : questionnaire de recueil des attentes pour adapter les ateliers pratiques.',
@@ -301,14 +235,13 @@ const METHODES_NIV09 = [
 ] as const;
 
 const EVALUATION_NIV09 = [
-  'Positionnement initial en début de session',
-  'Validation des acquis sur les livrables produits en atelier',
-  'Questionnaire de satisfaction à chaud',
-  'Feuille d’émargement et attestation individuelle de fin de formation',
+  'Questionnaire de recueil des attentes et de positionnement adressé avant la session ; positionnement initial en début de session.',
+  'Validation des acquis sur les livrables produits en atelier (assistant, skills testés, grille d\'auto-évaluation).',
+  'Questionnaire de satisfaction à chaud. Feuille d\'émargement ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
 export const PREREQUIS_NIV10 =
-  'Aucun prérequis en programmation. Une première utilisation de ChatGPT ou Claude est recommandée. Savoir utiliser un ordinateur et naviguer sur Internet ; adresse email ; pouvoir installer des applications ; abonnement actif à ChatGPT ou Claude AI — non inclus dans le prix de la formation. Accès vérifiés avant la session.';
+  'Aucun prérequis en programmation. Une première utilisation de ChatGPT ou Claude est recommandée. Savoir utiliser un ordinateur et naviguer sur internet ; adresse email ; pouvoir installer des applications ; abonnement actif à ChatGPT ou Claude — non inclus dans le tarif. Accès vérifiés avant la session.';
 
 export const DELAI_ACCES_NIV10 = DELAI_ACCES_NIV09;
 
@@ -321,22 +254,18 @@ export const METHODES_NIV10 = [
   'Moyens techniques : ordinateur par participant, connexion internet, abonnement actif à ChatGPT ou Claude AI, à la charge du participant.',
 ] as const;
 
-export const MODALITES_ACCES_NIV10 =
-  `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : questionnaire d’analyse du besoin et de positionnement → devis ou inscription inter → convention de formation → demande de prise en charge OPCO selon éligibilité → convocation.`;
+export const MODALITES_ACCES_NIV10 = MODALITES_ACCES_CATALOGUE;
 
 const EVALUATION_NIV10 = [
-  'Évaluation en amont : questionnaire d’analyse du besoin et de positionnement.',
-  'Évaluation des acquis : à travers le projet réalisé par le participant (cadrage, première version, tests et corrections).',
-  'En fin de formation : présentation de la production, évaluation des acquis, questionnaire de satisfaction.',
-  'Enquête à froid à 3 mois.',
-  'Feuille d’émargement ; certificat de réalisation.',
+  'Évaluation en amont : questionnaire d\'analyse du besoin et de positionnement.',
+  'Évaluation des acquis à travers le projet réalisé par le participant (cadrage, première version, tests et corrections) ; présentation de la production en fin de formation.',
+  'Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d\'émargement ; certificat de réalisation.',
 ] as const;
 
 export const MODALITE_PEDAGOGIQUE_NIV05 =
   'Action de formation au sens de l\'art. L6313-1 du Code du travail — 100 % présentiel — alternance théorie courte / ateliers pratiques sur cas réels MOE — 70 % pratique / 30 % théorie';
 
-export const MODALITES_ACCES_NIV05 =
-  `Inscription sur demande auprès d'OFC (${CONTACT.email} — ${CONTACT.phoneDisplay}) : entretien d'analyse du besoin et vérification des prérequis → devis et programme personnalisé → convention de formation signée → demande de prise en charge OPCO → convocation des participants. Un recueil des attentes est adressé à chaque participant avant la session.`;
+export const MODALITES_ACCES_NIV05 = MODALITES_ACCES_CATALOGUE;
 
 export const DELAI_ACCES_NIV05 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
@@ -358,48 +287,33 @@ export const MODALITE_PEDAGOGIQUE_NIV11 =
   'Action de formation au sens de l\'art. L6313-1 du Code du travail — intra-entreprise — 100 % présentiel — ateliers sur les consultations et opérations des participants — 70 % pratique / 30 % théorie';
 
 export const EVALUATION_NIV11 = [
-  'Évaluation en amont : questionnaire de positionnement et recueil des attentes.',
-  'Auto-positionnement en début et en fin de session sur les objectifs.',
-  'Évaluation des acquis sur les livrables produits (grille et rapport d’analyse des offres, CR de pilotage, assistant IA) — critères : références exactes et sourcées, distinction observation / hypothèse, aucune validation réglementaire ou contractuelle confiée à l’IA.',
-  'Remédiation : retour aux pièces d’origine lorsque les références sont inexactes.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30.',
-  'Feuille d\'émargement signée ; attestation individuelle de fin de formation et certificat de réalisation.',
+  'Évaluation en amont : questionnaire de positionnement et recueil des attentes ; auto-positionnement en début et en fin de session.',
+  'Évaluation des acquis sur les livrables produits (grille et rapport d\'analyse des offres, CR de pilotage, assistant IA) — critères : références exactes et sourcées, distinction observation / hypothèse, aucune validation réglementaire ou contractuelle confiée à l\'IA. Remédiation : retour aux pièces d\'origine.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 export const EVALUATION_NIV05 = [
-  'Évaluation en amont : vérification des prérequis et recueil des attentes pour ajuster les dossiers apportés (anonymisés).',
-  'Auto-positionnement en début et en fin de session sur les objectifs opérationnels.',
-  'Évaluation des acquis : livrables (fiche DCE sourcée, CR MOE contrôlé, OS/courrier vérifié, tableau de réserves) — critères : références exactes, distinction observation / hypothèse / constat, aucune conformité réglementaire déclarée par l’IA.',
-  'Remédiation : reprise du contrôle sur pièces d’origine lorsque les références sont inexactes.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30 — distincte de l’évaluation des acquis.',
-  'Feuille d\'émargement signée par demi-journée ; attestation individuelle de fin de formation et certificat de réalisation.',
+  'Évaluation en amont : vérification des prérequis et recueil des attentes ; auto-positionnement en début et en fin de session sur les objectifs opérationnels.',
+  'Évaluation des acquis : livrables (fiche DCE sourcée, CR MOE contrôlé, OS / courrier vérifié, tableau de réserves) — critères : références exactes, distinction observation / hypothèse / constat, aucune conformité réglementaire déclarée par l\'IA. Remédiation : reprise du contrôle sur pièces d\'origine.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 export const EVALUATION_NIV03 = [
-  'Recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.',
-  'Évaluation des acquis : livrables par module (synthèse démarrage, CR + tableau d’actions, ordre du jour / écarts, documents de réception contrôlés) — critères : extractions sourcées, actions traçables, aucune décision inventée.',
-  'Remédiation : re-test du skill ou reprise du CR lorsque le critère n’est pas atteint.',
-  'Satisfaction : questionnaire à chaud — distinct de l’évaluation des acquis.',
-  'Attestation de fin de formation individuelle et certificat de réalisation.',
+  'Questionnaire de positionnement avant la session ; recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.',
+  'Évaluation des acquis : livrables par module (synthèse démarrage, CR + tableau d\'actions, ordre du jour / écarts, documents de réception contrôlés) — critères : extractions sourcées, actions traçables, aucune décision inventée. Remédiation : re-test du skill ou reprise du CR si le critère n\'est pas atteint.',
+  'Satisfaction : questionnaire à chaud, distinct de l\'évaluation des acquis. Feuille d\'émargement ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
 export const EVALUATION_NIV02 = [
-  'Évaluation en amont : vérification des prérequis et questionnaire de positionnement adressé avant la session.',
-  'Auto-positionnement en début et en fin de session sur les objectifs opérationnels.',
-  'Évaluation des acquis : livrables du fil rouge (tableau d’exigences sourcé, tableau d’écarts CCTP–DPGF, plan de mémoire + grille d’audit, checklist chiffrage) — critères : références exactes, distinction faits / hypothèses, échantillon contrôlé dans les pièces d’origine.',
-  'Remédiation : reprise de l’extraction ou de l’audit sur un sous-jeu de pièces lorsque les références sont inexactes.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30 — distincte de l’évaluation des acquis.',
-  'Feuille d\'émargement signée par demi-journée ; attestation individuelle de fin de formation et certificat de réalisation.',
+  'Évaluation en amont : vérification des prérequis et questionnaire de positionnement adressé avant la session ; auto-positionnement en début et en fin de session.',
+  'Évaluation des acquis : livrables du fil rouge (tableau d\'exigences sourcé, tableau d\'écarts CCTP–DPGF, plan de mémoire + grille d\'audit, checklist chiffrage) — critères : références exactes, distinction faits / hypothèses, échantillon contrôlé dans les pièces d\'origine. Remédiation sur un sous-jeu de pièces si les références sont inexactes.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 const EVALUATION_NIV01 = [
-  'Positionnement initial : questionnaire adressé avant la session pour ajuster les cas (devis, CR, emails anonymisés).',
-  'Auto-positionnement en début et en fin de session sur chaque objectif opérationnel.',
-  'Évaluation des acquis (distincte de la satisfaction) : chaque module produit un livrable (fiche méthode, trame de devis, CR + tableau d’actions, message + grille) contrôlé selon des critères — exactitude, distinction faits / hypothèses, checklist de validation humaine.',
-  'Remédiation : reprise guidée du cycle Cadrer → sources → produire → corriger lorsque le livrable est incomplet.',
-  'Mise en situation finale courte : produire et contrôler un livrable sur un cas apporté ou pédagogique.',
-  'Satisfaction : questionnaire à chaud en fin de session ; questionnaire à froid à 3 mois — sans seuil réglementaire de réussite inventé.',
-  'Feuille d’émargement signée par demi-journée ; attestation de fin de formation et certificat de réalisation.',
+  'Positionnement initial : questionnaire adressé avant la session pour ajuster les cas (devis, CR, emails anonymisés) ; auto-positionnement en début et en fin de session sur chaque objectif.',
+  'Évaluation des acquis (distincte de la satisfaction) : chaque module produit un livrable contrôlé selon des critères — exactitude, distinction faits / hypothèses, checklist de validation humaine. Remédiation guidée si le livrable est incomplet ; mise en situation finale courte.',
+  'Satisfaction à chaud en fin de session, questionnaire à froid à 3 mois. Feuille d\'émargement signée ; attestation de fin de formation et certificat de réalisation.',
 ] as const;
 
 function stripLabelPrefix(text: string, prefix: RegExp): string {
@@ -441,7 +355,7 @@ function libelleDureeInfosPratiques(f: NonNullable<ReturnType<typeof getFormatio
   return label;
 }
 
-function prerequisPourRef(ref: FormationCode): string {
+export function prerequisPourRef(ref: FormationCode): string {
   if (ref === 'NIV-01') return PREREQUIS_NIV01;
   if (ref === 'NIV-02') return PREREQUIS_NIV02;
   if (ref === 'NIV-03') return PREREQUIS_NIV03;
@@ -509,7 +423,7 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
           ? MODALITES_ACCES_NIV05
           : code === 'NIV-13' || code === 'NIV-14'
             ? MODALITES_ACCES_NIV10
-          : code === 'NIV-01'
+          : code === 'NIV-01' || code === 'NIV-03'
           ? MODALITES_ACCES_NIV01
           : code === 'NIV-02'
             ? MODALITES_ACCES_NIV02
@@ -571,8 +485,10 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
         ? [...EVALUATION_NIV11]
         : code === 'NIV-01'
         ? [...EVALUATION_NIV01]
-        : code === 'NIV-13' || code === 'NIV-14'
-        ? [...EVALUATION_NIV10]
+        : code === 'NIV-13'
+        ? [...EVALUATION_NIV13]
+        : code === 'NIV-14'
+        ? [...EVALUATION_NIV14]
         : code === 'NIV-02'
           ? [...EVALUATION_NIV02]
           : code === 'NIV-03'

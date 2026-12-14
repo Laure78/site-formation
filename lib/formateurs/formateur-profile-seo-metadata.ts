@@ -2,7 +2,7 @@
  * Meta title & description des fiches `/formateurs/[slug]` — modèle §9 brief refonte.
  *
  * Title : `[Prénom Nom] | Formateur IA BTP – [Spécialité]` (Formatrice pour Laure ;
- * variante « et » pour Manuel Gomez, comme l’exemple du brief).
+ * variante « et » pour Manuel G., comme l’exemple du brief).
  *
  * Description : « Découvrez [Prénom Nom], [formateur|formatrice] IA spécialisé(e) dans [expertise].
  * Formations pour les PME du BTP en [zones]. »
@@ -28,33 +28,33 @@ export const LAURE_OLIVIE_PROFILE_SEO = {
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MANUEL_GOMEZ_PROFILE_SEO = {
-  title: 'Manuel Gomez | Formateur IA BTP et travaux publics',
+  title: 'Manuel G. | Formateur IA BTP et travaux publics',
   description:
-    `Découvrez Manuel Gomez, formateur IA spécialisé dans les travaux publics et les appels d’offres. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
+    `Découvrez Manuel G., formateur IA spécialisé dans les travaux publics et les appels d’offres. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const LOUIS_NDAM_PROFILE_SEO = {
-  title: 'Louis Ndam | Formateur IA BTP – pilotage de projet',
+  title: 'Louis N. | Formateur IA BTP – pilotage de projet',
   description:
-    `Découvrez Louis Ndam, formateur IA spécialisé dans le pilotage de projet et le reporting. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
+    `Découvrez Louis N., formateur IA spécialisé dans le pilotage de projet et le reporting. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const CHRISTOPHE_DELGERY_PROFILE_SEO = {
-  title: 'Christophe Delgery | Formateur IA BTP – appels d’offres',
+  title: 'Christophe D. | Formateur IA BTP – appels d’offres',
   description:
-    `Découvrez Christophe Delgery, formateur IA spécialisé dans les appels d’offres et la conformité. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
+    `Découvrez Christophe D., formateur IA spécialisé dans les appels d’offres et la conformité. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MARC_DELCOURT_PROFILE_SEO = {
-  title: 'Marc Delcourt | Formateur BTP – gestion de PME',
+  title: 'Marc D. | Formateur BTP – gestion de PME',
   description:
-    `Découvrez Marc Delcourt, formateur spécialisé dans le prix de revient et la trésorerie des PME. Formations pour les PME du BTP en ${ZONE_IDF_META}.`,
+    `Découvrez Marc D., formateur spécialisé dans le prix de revient et la trésorerie des PME. Formations pour les PME du BTP en ${ZONE_IDF_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const THOMAS_GARNIER_PROFILE_SEO = {
-  title: 'Thomas Garnier | Formateur BTP – devis et appels d’offres',
+  title: 'Thomas G. | Formateur BTP – devis et appels d’offres',
   description:
-    `Découvrez Thomas Garnier, formateur spécialisé dans le devis et les appels d’offres BTP. Formations pour les PME du bâtiment en ${ZONE_IDF_META}.`,
+    `Découvrez Thomas G., formateur spécialisé dans le devis et les appels d’offres BTP. Formations pour les PME du bâtiment en ${ZONE_IDF_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const FORMATEUR_PROFILE_SEO_BY_ID: Readonly<

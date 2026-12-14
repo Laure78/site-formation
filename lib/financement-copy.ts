@@ -71,3 +71,25 @@ export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_COURT = FINANCEMENT_CONSTRUCTYS_PL
  */
 export const FINANCEMENT_FAQ_PARTIELLE_CORPS =
   `Oui : ${FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE} ${FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI}`;
+
+/** Fiches catalogue — OPCO Constructys (hors MOE / AMO). */
+export const FINANCEMENT_FICHE_CONSTRUCTYS =
+  'Prise en charge OPCO/Constructys selon éligibilité';
+
+/** Fiches NIV-05 et NIV-11 — OPCO Atlas (bureaux d’études, ingénierie, maîtrise d’œuvre). */
+export const FINANCEMENT_FICHE_ATLAS =
+  "Prise en charge OPCO (notamment Atlas pour les bureaux d'études, l'ingénierie et la maîtrise d'œuvre) selon éligibilité";
+
+/** Sans subrogation — à ajouter sur toutes les fiches. */
+export const FINANCEMENT_SANS_SUBROGATION =
+  "sans subrogation : l'entreprise règle OFC puis se fait rembourser par son OPCO";
+
+/** Règlement — aligné CGV article 6. */
+export const REGLEMENT_FICHE_CATALOGUE =
+  '100 % du prix au plus tard 10 jours avant la formation, à réception de la facture (virement, chèque ou carte bancaire)';
+
+export function financementFichePourRef(ref: string): string {
+  const base =
+    ref === 'NIV-05' || ref === 'NIV-11' ? FINANCEMENT_FICHE_ATLAS : FINANCEMENT_FICHE_CONSTRUCTYS;
+  return `${base}, ${FINANCEMENT_SANS_SUBROGATION}`;
+}

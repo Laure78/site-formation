@@ -31,10 +31,13 @@ import { LINKS } from '@/lib/internal-links';
 import { QUALIOPI_INDICATEUR1_LABELS } from '@/lib/qualiopi-indicateur1-labels';
 import { FormationPartenairesMention } from '@/components/formations/FormationPartenairesMention';
 import { MentionTVA, MentionTvaAsterisque } from '@/components/MentionTVA';
-import { MentionFinancement } from '@/components/MentionFinancement';
 import { QuestionnairePositionnementLien } from '@/components/formation/QuestionnairePositionnementLien';
 import { QuestionnaireSatisfactionLien } from '@/components/formation/QuestionnaireSatisfactionLien';
 import { AvisGoogleLien } from '@/components/formation/AvisGoogleLien';
+import {
+  financementFichePourRef,
+  REGLEMENT_FICHE_CATALOGUE,
+} from '@/lib/financement-copy';
 
 function asList(items: string | readonly string[]): readonly string[] {
   return typeof items === 'string' ? [items] : items;
@@ -150,8 +153,13 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
               <MentionTvaAsterisque />
             </p>
             <MentionTVA className="mt-3" />
-            <p className="mt-2 text-slate-600">
-              <MentionFinancement variant="court" />.
+            <p className="mt-2 text-slate-700">
+              <strong>Financement — </strong>
+              {financementFichePourRef(validated.programmeRef)}.
+            </p>
+            <p className="mt-2 text-slate-700">
+              <strong>Règlement — </strong>
+              {REGLEMENT_FICHE_CATALOGUE}.
             </p>
           </QualiopiItem>
 
@@ -245,6 +253,11 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
             ).
           </p>
           <IndicateursResultatsLink className="mt-3 text-left" />
+          <p className="mt-3 text-sm text-slate-600">
+            <Link href={LINKS.reclamations} className="font-medium text-[#377CF3] hover:underline">
+              Procédure de réclamation
+            </Link>
+          </p>
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-500">

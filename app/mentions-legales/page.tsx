@@ -46,7 +46,7 @@ export default function MentionsLegalesPage() {
             Site présenté sous la marque commerciale {MARQUE_COMMERCIALE}.
           </p>
           <ul className="mt-4 space-y-2">
-            <li>Forme juridique : {OFC_IDENTITE.formeJuridiqueLongue}</li>
+            <li>Forme juridique : Société par actions simplifiée unipersonnelle (SASU)</li>
             <li>Siège social : {QUALIOPI_CONTACTS.adresse}</li>
             <li>SIREN : {siteSirenDisplay()}</li>
             {OFC_IDENTITE.siret ? <li>SIRET : {OFC_IDENTITE.siret}</li> : null}

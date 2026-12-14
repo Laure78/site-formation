@@ -19,7 +19,7 @@ export const MARC_DELCOURT_PATH = `/formateurs/${MARC_DELCOURT_SLUG}` as const;
 export const MARC_DELCOURT_METADATA = MARC_DELCOURT_PROFILE_SEO;
 
 export const MARC_DELCOURT_EN_BREF =
-  'Marc Delcourt est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel en Île-de-France.';
+  'Marc D. est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel en Île-de-France.';
 
 export const MARC_FORMATIONS_SECTION_ID = 'marc-formations' as const;
 
@@ -92,14 +92,14 @@ export const MARC_MAILLAGE = filterLinksWhenParcoursMetiersHidden(MARC_MAILLAGE_
 export function getMarcDelcourtFaqItems(): readonly FAQItem[] {
   return [
     {
-      q: 'Qui est Marc Delcourt ?',
-      a: 'Marc Delcourt est un formateur spécialisé dans la direction et la gestion des PME du BTP. Ancien dirigeant d’une entreprise de travaux publics pendant 15 ans, il intervient notamment sur les problématiques de prix de revient, de marges et de trésorerie.',
+      q: 'Qui est Marc D. ?',
+      a: 'Marc D. est un formateur spécialisé dans la direction et la gestion des PME du BTP. Ancien dirigeant d’une entreprise de travaux publics pendant 15 ans, il intervient notamment sur les problématiques de prix de revient, de marges et de trésorerie.',
     },
     {
-      q: 'Quelles formations propose Marc Delcourt ?',
+      q: 'Quelles formations propose Marc D. ?',
       a: isParcoursMetiers2027Visible()
         ? 'Deux formations sont prévues à l’ouverture 2027 : calculer ses prix de revient et fixer ses prix de vente (module DIR-01), ainsi qu’organiser sa trésorerie et anticiper ses besoins (module DIR-03).'
-        : 'Marc Delcourt intervient sur les thématiques de gestion des PME du BTP : prix de revient, marges et trésorerie. Consultez le catalogue des formations ou échangez en visio pour cadrer votre besoin.',
+        : 'Marc D. intervient sur les thématiques de gestion des PME du BTP : prix de revient, marges et trésorerie. Consultez le catalogue des formations ou échangez en visio pour cadrer votre besoin.',
     },
     {
       q: 'Pourquoi se former au calcul des prix de revient dans le BTP ?',

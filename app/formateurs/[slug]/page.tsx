@@ -155,7 +155,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: MARC_DELCOURT_PATH,
         appendAuthorSuffix: false,
         keywords: [
-          'Marc Delcourt formateur BTP',
+          'Marc D. formateur BTP',
           'formation gestion PME BTP',
           'prix de revient BTP',
           'trésorerie PME bâtiment',
@@ -202,7 +202,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: MANUEL_GOMEZ_PATH,
         appendAuthorSuffix: false,
         keywords: [
-          'Manuel Gomez formateur IA BTP',
+          'Manuel G. formateur IA BTP',
           'Formateur intelligence artificielle BTP',
           'Formateur IA travaux publics',
           'Formation Claude AI BTP',
@@ -248,7 +248,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: LOUIS_NDAM_PATH,
         appendAuthorSuffix: false,
         keywords: [
-          'Louis Ndam formateur IA BTP',
+          'Louis N. formateur IA BTP',
           'Formateur intelligence artificielle BTP',
           'Formation IA reporting chantier',
           'CNFPT formation IA',
@@ -283,7 +283,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: CHRISTOPHE_DELGERY_PATH,
         appendAuthorSuffix: false,
         keywords: [
-          'Christophe Delgery formateur IA BTP',
+          'Christophe D. formateur IA BTP',
           'Formation IA appels d’offres',
           'Formation IA conformité BTP',
           'Formation agents IA BTP',
@@ -338,7 +338,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           'Formation appels d’offres bâtiment',
           'Formation analyse DCE BTP',
           'Formation commerciale PME BTP',
-          'Thomas Garnier',
+          'Thomas G.',
           'organisme de formation Laure Olivié',
         ],
       }),

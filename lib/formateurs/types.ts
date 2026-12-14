@@ -57,6 +57,10 @@ export type FormateurProfile = {
   id: FormateurId;
   slug: string;
   prenom: string;
+  /**
+   * Nom affiché publiquement.
+   * Laure Olivié : nom complet. Autres formateurs : initiale suivie d’un point (ex. « G. »).
+   */
   nom: string;
   intitule: string;
   parcours: string;

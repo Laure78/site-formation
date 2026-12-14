@@ -304,7 +304,7 @@ export const FAQ_FORMATIONS: FAQItem[] = [
   },
   {
     q: 'Qu\'apporte la formation Maîtriser Claude AI pour le BTP (niveau 2) ?',
-    a: `Cette formation cible les profils qui maîtrisent déjà Claude Pro : structurer l&apos;usage en entreprise (Projets, bibliothèque de Skills), installer des skills métier (appels d&apos;offres RC/DCE, chantier CCTP/CR/réserves, juridique marché de travaux — l&apos;IA n&apos;est pas un avocat), déléguer la production documentaire via Cowork, connecter Gmail/Drive/agenda en sécurisant les données, et automatiser avec Claude Code. Session de 7 h (1 journée), 6 à 12 participants, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}. Fiche : <a href="${LINKS.formationMaitriserClaudeAiBtp}">Maîtriser Claude AI pour le BTP — Chat, Cowork &amp; Code</a>.`,
+    a: `Cette formation cible les profils qui maîtrisent déjà Claude Pro : structurer l&apos;usage en entreprise (Projets, bibliothèque de Skills), installer des skills métier (appels d&apos;offres RC/DCE, chantier CCTP/CR/réserves, juridique marché de travaux — l&apos;IA n&apos;est pas un avocat), déléguer la production documentaire via Cowork, connecter Gmail/Drive/agenda en sécurisant les données, et automatiser avec Claude Code. Session de 7 h (1 journée), ${libelleEffectifFormation(getFormationByCode('NIV-04')!)}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}. Fiche : <a href="${LINKS.formationMaitriserClaudeAiBtp}">Maîtriser Claude AI pour le BTP — Chat, Cowork &amp; Code</a>.`,
   },
   {
     q: 'Les formations IA pour les pros du BTP peuvent-elles être financées par Constructys ou mon OPCO ?',
@@ -881,7 +881,7 @@ export const FAQ_BATIMENT: FAQItem[] = [
   },
   {
     q: 'Quelle différence entre intra et interentreprises ?',
-    a: `Session convoquée, intra ou inter : ${libelleTarifParticipantCatalogue(getFormationByCode('NIV-01')!.tarifParticipantHt!)} — ${SESSION_DUREE_LIBELLE}, ${libelleEffectifFormation(getFormationByCode('NIV-01')!)} (minimum 6 pour une session convoquée par un réseau). En intra : dans vos locaux, programme adaptable à l’équipe. En inter : dates selon calendrier, session maintenue sous réserve d’un nombre minimum d’inscrits.`,
+    a: `Session convoquée, intra ou inter : ${libelleTarifParticipantCatalogue(getFormationByCode('NIV-01')!.tarifParticipantHt!)} — ${SESSION_DUREE_LIBELLE}, ${libelleEffectifFormation(getFormationByCode('NIV-01')!)} (session maintenue à partir de 8 participants). En intra : dans vos locaux, programme adaptable à l’équipe. En inter : dates selon calendrier, session maintenue sous réserve d’un nombre minimum d’inscrits.`,
   },
   {
     q: 'L’IA peut-elle garantir la conformité d’un devis ou d’un DOE ?',
@@ -906,7 +906,7 @@ export const FAQ_FORMATION_IA_TRAVAUX_PUBLICS_LANDING: FAQItem[] = [
   },
   {
     q: "Quelle est la durée de la formation IA travaux publics ?",
-    a: `Le catalogue propose une session de ${SESSION_DUREE_LIBELLE} (niveau débutant, NIV-01), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (6 à ${EFFECTIF_GROUPE_MAX} participants). Le programme condense consultations / DCE, documents de chantier, situations et bases d'industrialisation — détail sur la fiche NIV-01 en bas de page.`,
+    a: `Le catalogue propose une session de ${SESSION_DUREE_LIBELLE} (niveau débutant, NIV-01), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (${libelleEffectifFormation(getFormationByCode('NIV-01')!)}). Le programme condense consultations / DCE, documents de chantier, situations et bases d'industrialisation — détail sur la fiche NIV-01 en bas de page.`,
   },
 ];
 

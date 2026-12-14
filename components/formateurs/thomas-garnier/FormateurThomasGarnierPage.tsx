@@ -83,10 +83,10 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
         enBrefId="thomas-en-bref"
         enBrefText={THOMAS_GARNIER_EN_BREF}
         badge={formateurProfileMetierBadge()}
-        h1="Thomas Garnier"
+        h1="Thomas G."
         tagline="Chiffrez juste. Structurez vos offres. Démarquez-vous."
         introParagraphs={[
-          "Fort de 12 ans d'expérience en tant que chargé d'affaires dans le bâtiment, Thomas Garnier accompagne les professionnels du BTP dans la construction de leurs devis, l'analyse des dossiers de consultation et la préparation de leurs réponses commerciales.",
+          "Fort de 12 ans d'expérience en tant que chargé d'affaires dans le bâtiment, Thomas G. accompagne les professionnels du BTP dans la construction de leurs devis, l'analyse des dossiers de consultation et la préparation de leurs réponses commerciales.",
           "Son approche s'appuie sur les réalités du métier : maîtrise des coûts, compréhension des exigences clients et structuration des offres techniques.",
         ]}
         visioSrc="formateur-thomas-garnier-hero"
@@ -117,7 +117,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
             ))}
           </ul>
           <p className={`${OFC_TYPE_BODY} mt-6 text-ofc-ink-muted`}>
-            Les formations de Thomas Garnier visent à structurer les méthodes de travail et à
+            Les formations de Thomas G. visent à structurer les méthodes de travail et à
             renforcer la qualité des réponses commerciales des entreprises du BTP.
           </p>
         </div>
@@ -126,7 +126,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
       <FormateurProfileModuleFormationsSection
         sectionId={THOMAS_FORMATIONS_SECTION_ID}
         headingId="thomas-formations-heading"
-        title="Les formations de Thomas Garnier pour les PME du BTP"
+        title="Les formations de Thomas G. pour les PME du BTP"
         tone="white"
         moduleLinks={moduleLinks}
         cardContentByCode={THOMAS_MODULE_FORMATION_CARDS}
@@ -196,7 +196,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
             Développez les compétences commerciales de votre équipe
           </FormateurProfileSectionHeading>
           <p className={`${OFC_TYPE_BODY} mt-3 max-w-3xl text-ofc-ink-muted`}>
-            Les modules de Thomas Garnier complètent le catalogue IA animé par l&apos;équipe Laure
+            Les modules de Thomas G. complètent le catalogue IA animé par l&apos;équipe Laure
             Olivié — formations distinctes, même organisme Qualiopi.
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -227,7 +227,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
 
       <FormateurProfileAudienceSection
         headingId="thomas-public-heading"
-        title="À qui s'adressent les formations de Thomas Garnier ?"
+        title="À qui s'adressent les formations de Thomas G. ?"
         audience={THOMAS_PUBLIC_CIBLE}
         modaliteLine={`Formations ${MODALITE_POSITIONNEMENT.toLowerCase()}, inter ou intra — prise en charge OPCO selon éligibilité.`}
         tone="muted"
@@ -235,7 +235,7 @@ export function FormateurThomasGarnierPage({ formateur }: Props) {
 
       <FAQSectionServer
         id="thomas-faq"
-        title="Questions fréquentes sur Thomas Garnier et ses formations BTP"
+        title="Questions fréquentes sur Thomas G. et ses formations BTP"
         items={getThomasGarnierFaqItems()}
         layout="wide"
         className={ofcSectionClasses({ tone: 'white', size: 'compact' })}

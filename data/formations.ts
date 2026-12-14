@@ -15,10 +15,12 @@ import {
 } from '@/lib/site-config';
 import { FORMATION_HORAIRES_JOURNEE_7H } from '@/lib/formation-niveaux-officiels';
 
-/** Effectif minimum — Niveaux 1 et 3 du catalogue IA BTP. */
+/** Effectif minimum — catalogue hors NIV-01 (débutant = 8). */
 export const CATALOGUE_EFFECTIF_MIN = 5 as const;
 /** Effectif minimum — Niveau 2 (sessions avancées 7 h). */
 export const CATALOGUE_EFFECTIF_MIN_NIVEAU_2 = 5 as const;
+/** Effectif minimum — NIV-01 (niveau débutant). */
+export const CATALOGUE_EFFECTIF_MIN_NIV01 = 8 as const;
 export const CATALOGUE_EFFECTIF_MAX = 12 as const;
 
 export type FormationNiveau = 1 | 2 | 3;
@@ -84,7 +86,7 @@ export const FORMATIONS: readonly Formation[] = [
   {
     code: 'NIV-01',
     slug: 'ia-batiment-travaux-publics',
-    titre: 'Les bases de l’IA pour les professionnels du BTP',
+    titre: 'Les bases de l\'IA pour les professionnels du BTP',
     promesse:
       'Comprendre l’IA générative et l’utiliser sur vos documents BTP : devis, emails, comptes rendus et DOE.',
     casUsageCourts: ['Rédiger un devis ou une désignation', 'Préparer un compte rendu', 'Structurer un DOE ou PV'],
@@ -93,25 +95,25 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-01',
     duree: '4 h',
     horaires: '9h00 – 13h00',
-    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    effectifMin: CATALOGUE_EFFECTIF_MIN_NIV01,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV01_HT,
     accroche:
       'Fondamentaux ChatGPT et IA générative pour TPE, PME du bâtiment et fonctions support — devis, DOE et communication sur vos documents réels.',
     objectifs: [
-      'Expliquer le fonctionnement, les limites et le cadre d’usage de l’IA générative (littératie IA — art. 4 du règlement européen sur l’IA, RGPD)',
+      'Expliquer le fonctionnement, les limites et le cadre d\'usage de l\'IA générative (littératie IA — art. 4 du règlement UE 2024/1689, RGPD)',
       'Formuler une demande précise à ChatGPT ou Claude avec la méthode CRAFT (Contexte – Rôle – Action – Format – Ton)',
-      'Préparer et structurer une première version de devis ou de désignation d’ouvrage, soumise au contrôle du professionnel',
+      'Préparer et structurer une première version de devis ou de désignation d\'ouvrage, soumise au contrôle du professionnel',
       'Rédiger un compte rendu, une trame de DOE ou de PV à partir de notes, avec relecture humaine',
-      'Créer des emails et contenus professionnels, et anonymiser ses documents avant tout usage de l’IA',
+      'Créer des emails et contenus professionnels, et anonymiser ses documents avant tout usage de l\'IA',
     ],
     public:
-      'Dirigeants BTP (gros œuvre, second œuvre, étanchéité, bardage, couverture, électricité, plomberie, peinture, VRD, TP), chargés d’affaires, conducteurs de travaux, techniciens bureau d’études, assistant(e)s administratives et fonctions support',
+      'Dirigeants BTP (gros œuvre, second œuvre, étanchéité, bardage, couverture, électricité, plomberie, peinture, VRD, TP), chargés d\'affaires, conducteurs de travaux, techniciens bureau d\'études, assistant(e)s administratives et fonctions support',
     casUsage: 'Devis, DOE, PV, CR, communication digitale',
     pdfProgramme: '/programmes/Programme_NIV-01_Bases_IA_BTP_4h.pdf',
     programmeVersion: 'Référence NIV-01',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-batiment-travaux-publics.webp',
   },
   {
@@ -131,30 +133,31 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau 3 · Approfondi',
     duree: '14 h',
     horaires: '2 jours — 9h00 – 12h30 / 13h30 – 17h00',
-    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV13_HT,
     accroche:
       'En deux jours en présentiel, concevoir et tester un prototype d’agent IA sur un processus de votre PME — Make pour relier les outils, Claude Code ou Codex selon le prototype, avec validation humaine avant tout envoi.',
     objectifs: [
-      'Choisir un processus répétitif et déterminer son niveau d’autonomie',
-      'Définir la mission de l’agent, ses sources, ses outils et ses limites',
+      'Choisir un processus répétitif et déterminer son niveau d\'autonomie',
+      'Définir la mission de l\'agent, ses sources, ses outils et ses limites',
       'Construire un prototype relié à des outils de test et produire une sortie exploitable',
       'Tester les cas ambigus, déclencher une validation et suivre les erreurs et les coûts',
+      'Mesurer le temps gagné et le coût d\'exécution, et définir le périmètre d\'un pilote',
     ],
     public:
-      'Dirigeants, conducteurs de travaux, chargés d’affaires et fonctions support des PME du bâtiment et des travaux publics',
+      'Dirigeants, conducteurs de travaux, chargés d\'affaires et fonctions support des PME du bâtiment et des travaux publics',
     casUsage: 'Agents IA — relances devis, actions CR, demandes d’intervention',
     pdfProgramme: '/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf',
     programmeVersion: 'Référence NIV-13',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formations/carte-agents-ia-autonomes-btp.webp',
   },
   {
     code: 'NIV-02',
     slug: 'ia-appels-offre-btp',
-    titre: 'IA et appels d’offres BTP',
+    titre: 'IA et appels d\'offres BTP',
     promesse:
       'Construire une méthode guidée pour analyser un DCE, préparer le chiffrage et structurer un mémoire technique avec l’IA.',
     casUsageCourts: [
@@ -168,14 +171,14 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-02',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV02_HT,
     accroche:
       'Atelier pratique sur un dossier fil rouge : analyser un DCE, préparer le chiffrage et structurer un mémoire technique avec l’IA.',
     objectifs: [
-      'Organiser les pièces d’un DCE (RC, CCTP, CCAP, DPGF, BPU) avant analyse assistée par l’IA',
+      'Organiser les pièces d\'un DCE (RC, CCTP, CCAP, DPGF, BPU) avant analyse assistée par l\'IA',
       'Extraire les exigences importantes avec citation des pièces sources',
       'Comparer le RC, le CCTP, le CCAP et la DPGF pour repérer écarts, manques et questions à la MOE',
       'Créer une checklist des points à vérifier avant le chiffrage et la comparer à un ancien devis — validation métier obligatoire',
@@ -183,11 +186,11 @@ export const FORMATIONS: readonly Formation[] = [
       'Réutiliser une méthode de travail (trames, prompts, contrôles humains) sur les prochains dossiers',
     ],
     public:
-      'Dirigeants de PME du BTP, responsables d’affaires, chargés d’études, conducteurs de travaux, responsables appels d’offres et entreprises répondant déjà à des consultations',
+      'Dirigeants de PME du BTP, responsables d\'affaires, chargés d\'études, conducteurs de travaux, responsables appels d\'offres et entreprises répondant déjà à des consultations',
     casUsage: 'DCE, checklist de chiffrage, mémoire technique',
     pdfProgramme: '/programmes/Programme_NIV-02_IA_Appels_offres_BTP_7h.pdf',
     programmeVersion: 'Référence NIV-02',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-appels-offres-btp.webp',
   },
   {
@@ -203,7 +206,7 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-07',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV03_HT,
@@ -211,10 +214,10 @@ export const FORMATIONS: readonly Formation[] = [
       'Démarrage, sécurité, comptes rendus et réception avec les skills Claude — de l’analyse du CCTP à la réception des travaux.',
     objectifs: [
       'Utiliser, adapter et créer des skills Claude à partir de la bibliothèque BTP mise à disposition',
-      'Préparer le démarrage d’un chantier : analyse du CCTP et de la DPGF, DICT, ordre de service, planning',
-      'Produire les documents de sécurité (PPSPS, DUERP de chantier, SOGED) en vue d’une validation QSE',
-      'Piloter le chantier au quotidien : compte rendu, tableau d’actions, suivi d’avancement, sous-traitants, métré',
-      'Gérer l’administratif jusqu’à la réception : situations, PV de réserves, DOE et courriers',
+      'Préparer le démarrage d\'un chantier : analyse du CCTP et de la DPGF, DICT, ordre de service, planning',
+      'Produire les documents de sécurité (PPSPS, DUERP de chantier, SOGED) en vue d\'une validation QSE',
+      'Piloter le chantier au quotidien : compte rendu, tableau d\'actions, suivi d\'avancement, sous-traitants, métré',
+      'Gérer l\'administratif jusqu\'à la réception : situations, PV de réserves, DOE et courriers',
     ],
     public:
       'Conducteurs de travaux, chefs de chantier, responsables travaux, assistant(e)s travaux',
@@ -222,7 +225,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Analyse CCTP & DPGF, PPSPS, CR, sous-traitants (DC4), PV de réserves, DOE, bibliothèque de skills',
     pdfProgramme: '/programmes/Programme_NIV-03_IA_Conduite_de_travaux_7h.pdf',
     programmeVersion: 'Référence NIV-03',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-conduite-travaux-btp.webp',
   },
   {
@@ -238,19 +241,19 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'NUM-03',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV04_HT,
     accroche:
       'Industrialisez Claude dans votre entreprise BTP : Projets, Skills métier, Cowork et connecteurs — sur vos documents réels.',
     objectifs: [
-      "Structurer l'usage de Claude dans l'entreprise avec les Projets et une bibliothèque de skills réutilisables",
+      'Structurer l\'usage de Claude dans l\'entreprise avec les Projets et une bibliothèque de skills réutilisables',
       'Déléguer la production documentaire à Cowork (CR, mémoires, dossiers) en autonomie supervisée',
       'Connecter Claude à ses outils (messagerie, drive, agenda) via les connecteurs, en sécurisant les données',
       'Automatiser des tâches répétitives et générer des documents en lot avec Claude Code',
       'Fiabiliser, sécuriser et réutiliser ses skills, connecteurs et automatisations',
-      "Distinguer ce qui peut être délégué à l'IA de ce qui doit rester en validation humaine (prix, engagements, données sensibles, marchés publics)",
+      'Distinguer ce qui peut être délégué à l\'IA de ce qui doit rester en validation humaine (prix, engagements, données sensibles, marchés publics)',
     ],
     public:
       "Référents IA, dirigeants, responsables digitaux, chargés d'affaires et conducteurs de travaux souhaitant industrialiser l'usage de Claude dans l'entreprise",
@@ -258,13 +261,13 @@ export const FORMATIONS: readonly Formation[] = [
       'Projets Claude, bibliothèque de skills BTP, Cowork, connecteurs messagerie/drive/agenda, Claude Code — fil rouge PME BTP',
     pdfProgramme: '/programmes/Programme_NIV-04_Maitriser_Claude_AI_BTP_7h.pdf',
     programmeVersion: 'Référence NIV-04',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formations/carte-claude-assistants-ia-btp.webp',
   },
   {
     code: 'NIV-05',
     slug: 'ia-maitrise-oeuvre',
-    titre: 'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF et suivi de chantier',
+    titre: 'IA et maîtrise d\'œuvre BTP : CCTP, DPGF et suivi de chantier',
     promesse:
       'Conception et exécution MOE : CCTP, DPGF, analyse DCE, comptes rendus, ordres de service, réserves et réception avec l’IA.',
     casUsageCourts: ['Préparer CCTP et DPGF', 'Analyser un DCE et comparer les offres', 'CR, OS, réserves et réception'],
@@ -274,7 +277,7 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau 2 — Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV05_HT,
@@ -289,17 +292,17 @@ export const FORMATIONS: readonly Formation[] = [
       'Construire une bibliothèque de prompts et modèles réutilisables pour le cabinet ou le service MOE',
     ],
     public:
-      'Maîtres d’œuvre de conception et d’exécution (MOE), bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
+      'Maîtres d\'œuvre de conception et d\'exécution (MOE), bureaux d\'études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
     casUsage: 'CCTP, DPGF, analyse DCE, CR chantier, planning court, OS, réserves, réception et GPA',
     pdfProgramme: '/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf',
     programmeVersion: 'Référence NIV-05 (intègre l’ancienne réf. NIV-12)',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
   {
     code: 'NIV-11',
     slug: 'ia-assistance-maitrise-ouvrage',
-    titre: 'IA et assistance à maîtrise d’ouvrage',
+    titre: 'IA et assistance à maîtrise d\'ouvrage',
     promesse:
       'Analyser les consultations et piloter les intervenants côté AMO : rapport d’analyse des offres, avis CT et CSPS, CR de pilotage.',
     casUsageCourts: ['Analyser les offres d’une consultation', 'Contrôler les livrables MOE', 'Rendre compte au maître d’ouvrage'],
@@ -309,26 +312,26 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau 2',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV02_HT,
     accroche:
       'Charte IA, analyse des consultations, rapport d’analyse des offres et pilotage des intervenants — ChatGPT et Claude côté assistance à maîtrise d’ouvrage.',
     objectifs: [
-      'Identifier les risques de l’IA générative et appliquer les règles de confidentialité aux données des consultations et des opérations',
+      'Identifier les risques de l\'IA générative et appliquer les règles de confidentialité aux données des consultations et des opérations',
       'Appliquer une charte de bonnes pratiques IA dans son usage quotidien',
-      'Choisir entre ChatGPT et Claude selon l’usage et utiliser leurs fonctionnalités utiles à l’AMO (Projets, Skills, connecteurs)',
-      'Analyser une consultation et préparer un rapport d’analyse des offres sourcé (MOE, entreprises, contrôleur technique, CSPS)',
-      'Structurer le suivi des intervenants et le reporting au maître d’ouvrage',
+      'Choisir entre ChatGPT et Claude selon l\'usage et utiliser leurs fonctionnalités utiles à l\'AMO (Projets, Skills, connecteurs)',
+      'Analyser une consultation et préparer un rapport d\'analyse des offres sourcé (MOE, entreprises, contrôleur technique, CSPS)',
+      'Structurer le suivi des intervenants et le reporting au maître d\'ouvrage',
       'Créer et fiabiliser un assistant IA (ChatGPT ou Claude) pour une tâche récurrente de son poste',
     ],
     public:
-      'Ingénieurs, chefs de projet et chargés d’opération en assistance à maîtrise d’ouvrage, conduite d’opération, programmation et maîtrise d’ouvrage déléguée',
+      'Ingénieurs, chefs de projet et chargés d\'opération en assistance à maîtrise d\'ouvrage, conduite d\'opération, programmation et maîtrise d\'ouvrage déléguée',
     casUsage: 'Analyse des consultations, rapport d’analyse des offres, revue des livrables MOE, avis CT et CSPS, CR de pilotage',
     pdfProgramme: '/programmes/Programme_NIV-11_IA_Assistance_maitrise_ouvrage_7h.pdf',
     programmeVersion: 'Référence NIV-11',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
   {
@@ -504,7 +507,7 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
-    effectifMin: CATALOGUE_EFFECTIF_MIN_NIVEAU_2,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV09_HT,
@@ -512,23 +515,23 @@ export const FORMATIONS: readonly Formation[] = [
       'ChatGPT et Claude : fonctionnalités clés et assistants métier — journée pratique pour concevoir et tester des assistants adaptés à vos documents.',
     objectifs: [
       'Utiliser les fonctionnalités clés de ChatGPT et de Claude (projets, skills, connecteurs)',
-      'Concevoir un assistant IA personnalisé et des skills réutilisables pour son entreprise (un premier assistant opérationnel visé en session, poursuite selon votre plan d’action)',
+      'Concevoir un assistant IA personnalisé et des skills réutilisables pour son entreprise',
       'Alimenter ses assistants avec ses modèles (devis, CR, courriers, conditions générales)',
       'Déployer ses assistants en équipe avec confidentialité et vérification humaine',
       'Appliquer ses assistants à une tâche réelle du quotidien',
     ],
     public:
-      'Professionnels du BTP : dirigeants, conducteurs de travaux, chefs d’équipe, chargés d’affaires, assistant(e)s administratifs et travaux, conjoints collaborateurs, fonctions support',
+      'Professionnels du BTP : dirigeants, conducteurs de travaux, chefs d\'équipe, chargés d\'affaires, assistant(e)s administratifs et travaux, conjoints collaborateurs, fonctions support',
     casUsage: 'Assistants devis, CR chantier, courriers, appels d’offres, administratif, communication',
     pdfProgramme: '/programmes/Programme_NIV-09_Assistants_IA_entreprise_batiment_7h.pdf',
     programmeVersion: 'Référence NIV-09',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-sensibilisation-assistants-ia-btp.png',
   },
   {
     code: 'NIV-10',
     slug: 'developpement-web-ia-sans-coder',
-    titre: 'Créer des applications métier BTP avec l’IA',
+    titre: 'Créer des applications métier BTP avec l\'IA',
     promesse:
       'Concevoir, construire et tester une première application métier BTP — sans coder — sur un périmètre défini.',
     casUsageCourts: [
@@ -542,32 +545,32 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau Approfondi',
     duree: '14 h',
     horaires: '2 jours — 9h00 – 12h30 / 13h30 – 17h00',
-    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV10_14H_HT,
     accroche:
       'Concevoir, construire et tester une première application métier BTP avec l’IA — sans compétence en programmation.',
     objectifs: [
-      'Analyser un besoin métier et fixer un périmètre réaliste pour une première version d’application',
+      'Analyser un besoin métier et fixer un périmètre réaliste pour une première version d\'application',
       'Organiser le projet : parcours utilisateur, écrans, données et priorités fonctionnelles',
-      'Formuler des consignes structurées et exploitables par l’IA, étape par étape',
+      'Formuler des consignes structurées et exploitables par l\'IA, étape par étape',
       'Obtenir une première version testable sans écrire le code soi-même',
       'Appliquer une démarche de test, de correction et de sauvegarde sur son projet',
       'Définir une feuille de route pour poursuivre le projet après la formation',
     ],
     public:
-      'Dirigeants de TPE et PME du BTP, conducteurs de travaux et chargés d’affaires, assistant(e)s travaux et fonctions support, indépendants du second œuvre',
+      'Dirigeants de TPE et PME du BTP, conducteurs de travaux et chargés d\'affaires, assistant(e)s travaux et fonctions support, indépendants du second œuvre',
     casUsage: 'Outil métier BTP — première version assistée par IA',
     pdfProgramme: '/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf',
     programmeVersion: 'Référence NIV-10',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formations/carte-applications-metier-btp-ia.webp',
   },
   {
     code: 'NIV-14',
     slug: 'automatiser-ses-taches-ia-btp',
-    titre: 'Automatiser ses tâches avec l’IA dans le BTP',
+    titre: 'Automatiser ses tâches avec l\'IA dans le BTP',
     promesse:
       'Construire un scénario Make testé sur un processus répétitif BTP — relances de devis, suivi d’actions chantier ou demandes d’intervention.',
     casUsageCourts: [
@@ -581,26 +584,26 @@ export const FORMATIONS: readonly Formation[] = [
     niveauLabel: 'Niveau 3 · Approfondi',
     duree: '14 h',
     horaires: '2 jours — 9h00 – 12h30 / 13h30 – 17h00',
-    effectifMin: CATALOGUE_EFFECTIF_MIN,
+    effectifMin: 5,
     effectifMax: CATALOGUE_EFFECTIF_MAX,
     prixHT: 0,
     tarifParticipantHt: TARIF_PARTICIPANT_NIV10_14H_HT,
     accroche:
       'Apportez une tâche que votre équipe répète : en deux jours, reliez vos outils avec Make, ajoutez une étape IA et testez une automatisation — validation humaine avant tout envoi.',
     objectifs: [
-      'Choisir une tâche répétitive BTP automatisables sans risque juridique ni contractuel',
+      'Choisir une tâche répétitive BTP automatisable sans risque juridique ni contractuel',
       'Cartographier le processus, les données et les points de contrôle humain',
       'Configurer un scénario Make reliant messagerie, formulaire ou tableur',
       'Ajouter une étape IA pour extraire ou préparer des contenus, avec relecture obligatoire',
       'Tester cinq situations (cas standard, doublon, donnée manquante, sortie IA invalide, connecteur indisponible)',
-      'Documenter le scénario pour qu’une équipe puisse le reprendre (fiche d’une page, grille de tests)',
+      'Documenter le scénario pour qu\'une équipe puisse le reprendre (fiche d\'une page, grille de tests)',
     ],
     public:
-      'Dirigeants et chargés d’affaires, conducteurs de travaux, assistants administratifs et fonctions support des PME du bâtiment et des travaux publics',
+      'Dirigeants et chargés d\'affaires, conducteurs de travaux, assistants administratifs et fonctions support des PME du bâtiment et des travaux publics',
     casUsage: 'Automatisation Make — devis, actions chantier, demandes d’intervention',
     pdfProgramme: '/programmes/Programme_NIV-14_Automatiser_taches_IA_BTP_14h.pdf',
     programmeVersion: 'Référence NIV-14',
-    programmeUpdatedAt: '08/12/2026',
+    programmeUpdatedAt: '14/12/2026',
     image: '/images/formations/carte-automatisation-ia-btp.webp',
   },
 ] as const;
@@ -681,7 +684,7 @@ export function libelleEffectifFormation(
 
 /** Effectifs catalogue — une ligne pour pages départements, livret, FAQ. */
 export function libelleEffectifCatalogueGrille(): string {
-  return `${CATALOGUE_EFFECTIF_MIN} à ${CATALOGUE_EFFECTIF_MAX} participants (Niveaux 1 et 3), ${CATALOGUE_EFFECTIF_MIN_NIVEAU_2} à ${CATALOGUE_EFFECTIF_MAX} (Niveau 2)`;
+  return `${CATALOGUE_EFFECTIF_MIN_NIV01} à ${CATALOGUE_EFFECTIF_MAX} participants (NIV-01), ${CATALOGUE_EFFECTIF_MIN} à ${CATALOGUE_EFFECTIF_MAX} (autres formations)`;
 }
 
 /** Durées catalogue — livret et pages institutionnelles. */

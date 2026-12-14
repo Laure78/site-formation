@@ -45,11 +45,10 @@ export const QUALIOPI_FORMATIONS_DISPENSEES =
   'formations dispensées par un organisme certifié Qualiopi';
 
 export const QUALIOPI_DELAI_ACCES_EXACT =
-  "Délai d'accès : entrée en formation sous 2 à 4 semaines après signature de la convention. En cas de prise en charge OPCO (Constructys), prévoir un délai minimum de 15 jours entre la demande de financement et le début de la formation.";
+  "Délai moyen d'entrée en formation : 4 à 6 semaines en intra ; en inter, inscription jusqu'à 15 jours calendaires avant la session, sous réserve des places disponibles (avec financement OPCO, le délai dépend de l'accord du financeur). Convocation adressée au moins 7 jours avant la session.";
 
 export const QUALIOPI_MODALITES_ACCES_EXACT =
-  "Modalités d'accès : inscription par e-mail ou via Calendly (visio découverte), suivie d'un échange préalable pour analyser le besoin, puis signature de la convention de formation. " +
-  'Formation dispensée en présentiel uniquement, en Île-de-France : intra (dans vos locaux) ou inter du client.';
+  "Modalités d'accès : inscription sur demande auprès d'OFC (analyse du besoin → devis → convention de formation → demande de prise en charge OPCO → convocation). Formation dispensée en présentiel uniquement, en Île-de-France : intra-entreprise (dans vos locaux) ou inter-entreprises.";
 
 /** Aligné sur `CONTACT` (`lib/constants.ts`) — pas d’import pour éviter cycle config ↔ constants. */
 export const QUALIOPI_ACCESSIBILITE_EXACT =

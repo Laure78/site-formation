@@ -19,14 +19,14 @@ export function FinancementTarifsSection() {
           <h3 className="font-semibold text-[#081943]">Les bases de l&apos;IA (4 h)</h3>
           <p className="mt-2 text-2xl font-bold text-[#377CF3]">{FINANCEMENT_TARIFS_BLOC.bases}</p>
           <p className="mt-2 text-sm text-ofc-ink-muted">
-            {FINANCEMENT_TARIFS_BLOC.duree} · 6 à 12 participants
+            {FINANCEMENT_TARIFS_BLOC.duree} · 8 à 12 participants
           </p>
         </article>
         <article className={`${FC_CARD} text-center sm:text-left`}>
           <h3 className="font-semibold text-[#081943]">Sessions métier (4 h)</h3>
           <p className="mt-2 text-2xl font-bold text-[#377CF3]">{FINANCEMENT_TARIFS_BLOC.metier}</p>
           <p className="mt-2 text-sm text-ofc-ink-muted">
-            {FINANCEMENT_TARIFS_BLOC.duree} · 6 à 12 participants
+            {FINANCEMENT_TARIFS_BLOC.duree} · 5 à 12 participants
           </p>
         </article>
       </div>

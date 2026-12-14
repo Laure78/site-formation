@@ -1,0 +1,1690 @@
+[
+  {
+    "reference": "NIV-01",
+    "fichier_pdf": "/programmes/Programme_NIV-01_Bases_IA_BTP_4h.pdf",
+    "niveau": "NIVEAU 1 · DÉBUTANT",
+    "titre": "Les bases de l'IA pour les professionnels du BTP",
+    "sous_titre": "Devis, emails, comptes rendus, DOE et PV avec ChatGPT et Claude",
+    "duree_heures": 4,
+    "horaires": "Demi-journée matin — 9h00 – 13h00 (4 h, accueil et bilan inclus)",
+    "tarif": "150 € HT / participant",
+    "effectif": "8 à 12 participants (session maintenue à partir de 8)",
+    "pratique": "70 % pratique / 30 % théorie",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Dirigeants BTP (gros œuvre, second œuvre, étanchéité, bardage, couverture, électricité, plomberie, peinture, VRD, TP), chargés d'affaires, conducteurs de travaux, techniciens bureau d'études, assistant(e)s administratives et fonctions support",
+    "prerequis": "Savoir utiliser un ordinateur et un smartphone. Bonne maîtrise du français écrit et oral. Aucune pratique préalable de l'IA ni abonnement payant : les versions gratuites suffisent. Un compte payant (Claude Pro, ChatGPT Plus) est seulement recommandé pour la suite — non inclus dans le tarif.",
+    "objectifs": [
+      "Expliquer le fonctionnement, les limites et le cadre d'usage de l'IA générative (littératie IA — art. 4 du règlement UE 2024/1689, RGPD)",
+      "Formuler une demande précise à ChatGPT ou Claude avec la méthode CRAFT (Contexte – Rôle – Action – Format – Ton)",
+      "Préparer et structurer une première version de devis ou de désignation d'ouvrage, soumise au contrôle du professionnel",
+      "Rédiger un compte rendu, une trame de DOE ou de PV à partir de notes, avec relecture humaine",
+      "Créer des emails et contenus professionnels, et anonymiser ses documents avant tout usage de l'IA"
+    ],
+    "modules": [
+      {
+        "libelle": "MODULE 1",
+        "titre": "Comprendre l'IA : littératie, outils et bonnes pratiques",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Panorama des outils",
+            "points": [
+              "ChatGPT et Claude : fonctionnement, versions gratuites et payantes",
+              "Ce que l'IA fait bien dans une entreprise du BTP… et ce qu'elle ne fait pas"
+            ]
+          },
+          {
+            "titre": "Méthode de prompt CRAFT",
+            "points": [
+              "Contexte, Rôle, Action, Format, Ton",
+              "Exercices guidés sur des cas métier apportés par les participants"
+            ]
+          },
+          {
+            "titre": "Littératie IA et conformité",
+            "points": [
+              "Obligation de maîtrise de l'IA (art. 4 du règlement UE 2024/1689)",
+              "Erreurs fréquentes, réponses inventées et relecture systématique"
+            ]
+          },
+          {
+            "titre": "Confidentialité des données",
+            "points": [
+              "RGPD, anonymisation des documents, paramètres de confidentialité",
+              "Repères pour une charte d'usage de l'IA dans l'entreprise"
+            ]
+          }
+        ],
+        "livrable": "Fiche mémo CRAFT + checklist d'anonymisation + repères de charte d'usage IA"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "Devis et chiffrage",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Structurer une désignation d'ouvrage",
+            "points": [
+              "Descriptif clair par lot, unités et prestations",
+              "Reformuler un devis existant pour le rendre plus lisible"
+            ]
+          },
+          {
+            "titre": "Préparer des variantes",
+            "points": [
+              "Options, plus-values et moins-values",
+              "Présentation commerciale du devis au client"
+            ]
+          },
+          {
+            "titre": "Contrôler avant envoi",
+            "points": [
+              "Checklist de contrôle du devis",
+              "Prix, quantités, métrés et références DTU : vérification par le professionnel — l'IA ne chiffre pas"
+            ]
+          }
+        ],
+        "livrable": "Trame de devis + checklist de contrôle avant envoi"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Documents de chantier",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Compte rendu de chantier",
+            "points": [
+              "À partir de notes ou d'une dictée : présents, décisions, actions qui / quoi / quand",
+              "Reprise des points non soldés"
+            ]
+          },
+          {
+            "titre": "DOE et PV de réception",
+            "points": [
+              "Trame de DOE et liste des pièces à réunir",
+              "Trame de PV de réception"
+            ]
+          },
+          {
+            "titre": "Réserves et suivi",
+            "points": [
+              "Tableau de suivi de levée des réserves",
+              "Emails de suivi et de relance des entreprises"
+            ]
+          }
+        ],
+        "livrable": "Trames de CR, DOE, PV et suivi des réserves"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Communication professionnelle et bilan",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Emails et relances",
+            "points": [
+              "Emails commerciaux, relances clients et fournisseurs",
+              "Adapter le ton au destinataire (client, MOE, fournisseur)"
+            ]
+          },
+          {
+            "titre": "Valoriser ses chantiers",
+            "points": [
+              "Fiche de présentation d'une réalisation",
+              "Contenus pour les réseaux sociaux et calendrier éditorial simple"
+            ]
+          },
+          {
+            "titre": "Bilan de session (15 min)",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Bibliothèque de prompts BTP + plan d'action individuel"
+      }
+    ],
+    "evaluation": [
+      "Positionnement initial : questionnaire adressé avant la session pour ajuster les cas (devis, CR, emails anonymisés) ; auto-positionnement en début et en fin de session sur chaque objectif.",
+      "Évaluation des acquis (distincte de la satisfaction) : chaque module produit un livrable contrôlé selon des critères — exactitude, distinction faits / hypothèses, checklist de validation humaine. Remédiation guidée si le livrable est incomplet ; mise en situation finale courte.",
+      "Satisfaction à chaud en fin de session, questionnaire à froid à 3 mois. Feuille d'émargement signée ; attestation de fin de formation et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-02",
+    "fichier_pdf": "/programmes/Programme_NIV-02_IA_Appels_offres_BTP_7h.pdf",
+    "niveau": "NIVEAU 2 · AVANCÉ",
+    "titre": "IA et appels d'offres BTP",
+    "sous_titre": "Analyser un DCE, préparer le chiffrage et structurer un mémoire technique",
+    "duree_heures": 7,
+    "horaires": "7 h — 1 jour : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "310 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "75 % pratique / 25 % théorie",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Dirigeants de PME du BTP, responsables d'affaires, chargés d'études, conducteurs de travaux, responsables appels d'offres et entreprises répondant déjà à des consultations",
+    "prerequis": "Bases d'une IA générative acquises, ou avoir suivi « Les bases de l'IA pour les professionnels du BTP » (niveau 1). Connaître le fonctionnement général d'un appel d'offres. Abonnement professionnel à l'outil utilisé (Claude Pro avec Cowork installé) — non inclus dans le tarif. En intra : dossier fil rouge sélectionné avec l'entreprise (DCE représentatif, ancien devis, trame de mémoire technique), documents anonymisés.",
+    "objectifs": [
+      "Organiser les pièces d'un DCE (RC, CCTP, CCAP, DPGF, BPU) avant analyse assistée par l'IA",
+      "Extraire les exigences importantes avec citation des pièces sources",
+      "Comparer le RC, le CCTP, le CCAP et la DPGF pour repérer écarts, manques et questions à la MOE",
+      "Créer une checklist des points à vérifier avant le chiffrage et la comparer à un ancien devis — validation métier obligatoire",
+      "Structurer un plan de mémoire technique selon les critères et pondérations du RC, et rédiger une section de façon guidée",
+      "Réutiliser une méthode de travail (trames, prompts, contrôles humains) sur les prochains dossiers"
+    ],
+    "modules": [
+      {
+        "libelle": "ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement de la session",
+            "points": [
+              "Émargement, objectifs et déroulé de la journée",
+              "Recueil des attentes et auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné par chaque participant"
+      },
+      {
+        "libelle": "MODULE 1",
+        "titre": "Comprendre le dossier de consultation",
+        "duree": "45 min",
+        "sous_sections": [
+          {
+            "titre": "Les pièces du DCE",
+            "points": [
+              "Rôle du RC, du CCAP, du CCTP, de la DPGF et du BPU",
+              "Organisation des fichiers dans un Projet Claude (ou conversation dédiée ChatGPT)"
+            ]
+          },
+          {
+            "titre": "Méthode d'analyse",
+            "points": [
+              "Cycle Cadrer → sources anonymisées → analyser → produire → contrôler dans les PDF",
+              "Méthode de prompt avec citations des pièces sources",
+              "Limites de l'analyse automatisée — alternative si Projet indisponible"
+            ]
+          }
+        ],
+        "livrable": "DCE organisé dans un Projet + prompt d'analyse avec citation des sources"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "Analyser et croiser les informations",
+        "duree": "55 min",
+        "sous_sections": [
+          {
+            "titre": "Extraire",
+            "points": [
+              "Extraction des exigences avec références (Claude / Artifacts)",
+              "Identification des délais, pénalités et documents attendus"
+            ]
+          },
+          {
+            "titre": "Croiser et vérifier",
+            "points": [
+              "Comparaison CCTP / DPGF : contradictions, informations manquantes",
+              "Liste de points à vérifier et retour aux documents sources (échantillon contrôlé)"
+            ]
+          }
+        ],
+        "livrable": "Tableau d'exigences sourcé + tableau d'écarts CCTP – DPGF"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Préparer le chiffrage",
+        "duree": "45 min",
+        "sous_sections": [
+          {
+            "titre": "Checklist de chiffrage",
+            "points": [
+              "Checklist des prestations, unités et quantités à partir des pièces",
+              "Comparaison avec un ancien devis (analyse tabulaire ChatGPT si accessible)"
+            ]
+          },
+          {
+            "titre": "Questions et contrôles",
+            "points": [
+              "Identification des écarts apparents et questions à la maîtrise d'œuvre",
+              "L'IA ne calcule pas le prix définitif — quantités, métrés, déboursés, marges et prix sont contrôlés par l'entreprise"
+            ]
+          }
+        ],
+        "livrable": "Checklist chiffrage + liste de questions à la MOE"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Construire un mémoire technique",
+        "duree": "70 min",
+        "sous_sections": [
+          {
+            "titre": "Plan du mémoire",
+            "points": [
+              "Lecture des critères et pondérations du RC",
+              "Création du plan (Canvas ChatGPT ou Artifacts Claude)"
+            ]
+          },
+          {
+            "titre": "Rédaction guidée",
+            "points": [
+              "Sélection des preuves réelles de l'entreprise",
+              "Rédaction guidée d'une section + grille d'audit avant dépôt",
+              "Contrôle des affirmations et engagements — décision finale humaine"
+            ]
+          }
+        ],
+        "livrable": "Plan de mémoire technique + une section rédigée + grille d'audit"
+      },
+      {
+        "libelle": "MODULE 5",
+        "titre": "Atelier fil rouge : répondre à une consultation de bout en bout",
+        "duree": "175 min",
+        "sous_sections": [
+          {
+            "titre": "Enchaîner la méthode sur le dossier fil rouge",
+            "points": [
+              "Organisation des pièces, extraction sourcée des exigences, tableau d'écarts",
+              "Checklist de chiffrage et questions à la MOE",
+              "Plan de mémoire et rédaction d'une section, auditée avant dépôt"
+            ]
+          },
+          {
+            "titre": "Contrôle et réutilisation",
+            "points": [
+              "Échantillon contrôlé dans les pièces d'origine ; distinction faits / hypothèses",
+              "Trames et prompts réutilisables pour les prochains dossiers"
+            ]
+          }
+        ],
+        "livrable": "Dossier fil rouge complet : exigences sourcées, écarts, checklist chiffrage, plan de mémoire + grille d'audit"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : vérification des prérequis et questionnaire de positionnement adressé avant la session ; auto-positionnement en début et en fin de session.",
+      "Évaluation des acquis : livrables du fil rouge (tableau d'exigences sourcé, tableau d'écarts CCTP–DPGF, plan de mémoire + grille d'audit, checklist chiffrage) — critères : références exactes, distinction faits / hypothèses, échantillon contrôlé dans les pièces d'origine. Remédiation sur un sous-jeu de pièces si les références sont inexactes.",
+      "Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-03",
+    "fichier_pdf": "/programmes/Programme_NIV-03_IA_Conduite_de_travaux_7h.pdf",
+    "niveau": "NIVEAU 2 · AVANCÉ",
+    "titre": "IA et conduite de travaux",
+    "sous_titre": "CCTP, sécurité, comptes rendus, tableaux d'actions et réception avec ChatGPT et Claude",
+    "duree_heures": 7,
+    "horaires": "7 h — 1 jour : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "310 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % théorie",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Conducteurs de travaux, chefs de chantier, responsables travaux, assistant(e)s travaux",
+    "prerequis": "Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. Compte Claude Pro recommandé (non inclus dans le tarif).",
+    "objectifs": [
+      "Utiliser, adapter et créer des skills Claude à partir de la bibliothèque BTP mise à disposition",
+      "Préparer le démarrage d'un chantier : analyse du CCTP et de la DPGF, DICT, ordre de service, planning",
+      "Produire les documents de sécurité (PPSPS, DUERP de chantier, SOGED) en vue d'une validation QSE",
+      "Piloter le chantier au quotidien : compte rendu, tableau d'actions, suivi d'avancement, sous-traitants, métré",
+      "Gérer l'administratif jusqu'à la réception : situations, PV de réserves, DOE et courriers"
+    ],
+    "modules": [
+      {
+        "libelle": "ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement de la session",
+            "points": [
+              "Émargement, objectifs et déroulé de la journée",
+              "Recueil des attentes et auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné par chaque participant"
+      },
+      {
+        "libelle": "MODULE 1",
+        "titre": "Installation et démarrage de chantier",
+        "duree": "55 min",
+        "sous_sections": [
+          {
+            "titre": "Bibliothèque de skills",
+            "points": [
+              "Activer l'option « Exécution de code » et accéder à la bibliothèque BTP",
+              "Utiliser un skill, l'adapter à sa charte, en créer un nouveau"
+            ]
+          },
+          {
+            "titre": "Analyse CCTP, DPGF et DTU",
+            "points": [
+              "Ouvrages, contraintes, points d'arrêt et DTU applicables",
+              "Vérification de 5 points dans les PDF d'origine"
+            ]
+          },
+          {
+            "titre": "Lancer le chantier",
+            "points": [
+              "Plan d'installation, DICT, fiches techniques et agréments matériaux",
+              "OS de démarrage, constat d'état des lieux, trame de planning prévisionnel"
+            ]
+          }
+        ],
+        "livrable": "Synthèse de démarrage de chantier sourcée + skill adapté à la charte de l'entreprise"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "Sécurité de chantier",
+        "duree": "35 min",
+        "sous_sections": [
+          {
+            "titre": "PPSPS",
+            "points": [
+              "Structure réglementaire complète adaptée au corps d'état et au chantier"
+            ]
+          },
+          {
+            "titre": "Évaluation des risques et déchets",
+            "points": [
+              "DUERP de chantier, fiches de prévention et consignes",
+              "SOGED : organisation, tri et traçabilité des déchets"
+            ]
+          },
+          {
+            "titre": "Contrôle",
+            "points": [
+              "Relecture et validation par le responsable sécurité avant signature — l'IA ne garantit pas la conformité"
+            ]
+          }
+        ],
+        "livrable": "Trame de PPSPS et de fiche de prévention, à valider par le responsable sécurité"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Gestion de chantier au quotidien",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Réunions et comptes rendus",
+            "points": [
+              "CR par corps d'état, observations numérotées, points non soldés (levé / en cours / en attente)",
+              "Génération à partir de notes ou d'une dictée transcrite"
+            ]
+          },
+          {
+            "titre": "Suivi et pilotage",
+            "points": [
+              "Tableau d'actions : décision, action, responsable, échéance",
+              "Avancement déclaré comparé au planning, ordre du jour de réunion, journal de chantier"
+            ]
+          },
+          {
+            "titre": "Approvisionnements, sous-traitants et coûts",
+            "points": [
+              "Bons de commande, comparatif fournisseurs, DC4 et dossier d'agrément",
+              "Métré et devis de travaux supplémentaires — montants validés par le professionnel"
+            ]
+          }
+        ],
+        "livrable": "CR de chantier + tableau d'actions + ordre du jour / écarts de planning"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Administratif jusqu'à la réception",
+        "duree": "55 min",
+        "sous_sections": [
+          {
+            "titre": "Situations de travaux",
+            "points": [
+              "Situations d'avancement mensuelles et états d'acompte"
+            ]
+          },
+          {
+            "titre": "Réception et réserves",
+            "points": [
+              "PV de réception, liste des réserves par lot",
+              "Suivi et constats de levée des réserves"
+            ]
+          },
+          {
+            "titre": "DOE et courriers",
+            "points": [
+              "Constitution du DOE, relances et courriers de clôture",
+              "Brouillons de mise en demeure ou de réclamation, à faire valider"
+            ]
+          }
+        ],
+        "livrable": "Documents de réception contrôlés (PV, liste de réserves, courrier de clôture)"
+      },
+      {
+        "libelle": "MODULE 5",
+        "titre": "Atelier fil rouge : industrialiser le suivi chantier",
+        "duree": "160 min",
+        "sous_sections": [
+          {
+            "titre": "Approfondissement sur le chantier fil rouge",
+            "points": [
+              "Enchaîner CCTP → PPSPS → CR → tableau d'actions → situation sur un même dossier",
+              "Personnaliser 2 skills supplémentaires et les documenter pour l'équipe"
+            ]
+          },
+          {
+            "titre": "Mise en situation",
+            "points": [
+              "Simuler un point hebdomadaire : ordre du jour, décisions et relances ST",
+              "Grille de contrôle humain avant envoi (prix, engagements, données personnelles)"
+            ]
+          }
+        ],
+        "livrable": "Dossier chantier fil rouge + 2 skills documentés + grille de contrôle avant envoi"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "10 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
+      }
+    ],
+    "evaluation": [
+      "Questionnaire de positionnement avant la session ; recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.",
+      "Évaluation des acquis : livrables par module (synthèse démarrage, CR + tableau d'actions, ordre du jour / écarts, documents de réception contrôlés) — critères : extractions sourcées, actions traçables, aucune décision inventée. Remédiation : re-test du skill ou reprise du CR si le critère n'est pas atteint.",
+      "Satisfaction : questionnaire à chaud, distinct de l'évaluation des acquis. Feuille d'émargement ; attestation individuelle de fin de formation et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-04",
+    "fichier_pdf": "/programmes/Programme_NIV-04_Maitriser_Claude_AI_BTP_7h.pdf",
+    "niveau": "NIVEAU 2 · AVANCÉ",
+    "titre": "Maîtriser Claude AI pour le BTP",
+    "sous_titre": "Projets, skills, Cowork, connecteurs et Claude Code pour industrialiser vos usages documentaires",
+    "duree_heures": 7,
+    "horaires": "7 h — 1 jour : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "310 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % théorie",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Référents IA, dirigeants, responsables digitaux, chargés d'affaires et conducteurs de travaux souhaitant industrialiser l'usage de Claude dans l'entreprise",
+    "prerequis": "Utilisation régulière de Claude déjà acquise. Abonnement Claude Pro actif (à la charge de l'entreprise, non inclus dans le tarif) avec l'option « Exécution de code » activée. Chaque participant apporte ses propres pièces de chantier (CCTP, CCAP, modèles, dossiers), anonymisées.",
+    "objectifs": [
+      "Structurer l'usage de Claude dans l'entreprise avec les Projets et une bibliothèque de skills réutilisables",
+      "Déléguer la production documentaire à Cowork (CR, mémoires, dossiers) en autonomie supervisée",
+      "Connecter Claude à ses outils (messagerie, drive, agenda) via les connecteurs, en sécurisant les données",
+      "Automatiser des tâches répétitives et générer des documents en lot avec Claude Code",
+      "Fiabiliser, sécuriser et réutiliser ses skills, connecteurs et automatisations",
+      "Distinguer ce qui peut être délégué à l'IA de ce qui doit rester en validation humaine (prix, engagements, données sensibles, marchés publics)"
+    ],
+    "modules": [
+      {
+        "libelle": "ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement de la session",
+            "points": [
+              "Émargement, objectifs et déroulé de la journée",
+              "Recueil des attentes et auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné par chaque participant"
+      },
+      {
+        "libelle": "MODULE 1",
+        "titre": "Projets et skills : structurer Claude pour l'entreprise",
+        "duree": "55 min",
+        "sous_sections": [
+          {
+            "titre": "Projets Claude",
+            "points": [
+              "Un Projet par affaire, chantier ou client : instructions permanentes et base de connaissances",
+              "Centraliser CCTP, CCAP, chartes et modèles anonymisés"
+            ]
+          },
+          {
+            "titre": "Bibliothèque de skills BTP",
+            "points": [
+              "Créer, téléverser et organiser ses skills (lecture du SKILL.md avant activation)",
+              "Cycle : cadrer la procédure → sources → tester → corriger → documenter"
+            ]
+          },
+          {
+            "titre": "Alternative",
+            "points": [
+              "Si l'option « Exécution de code » est indisponible : prompt-procédure versionné"
+            ]
+          }
+        ],
+        "livrable": "Projet chantier configuré + skill testé avec journal de tests"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "Cowork : déléguer la production documentaire",
+        "duree": "50 min",
+        "sous_sections": [
+          {
+            "titre": "Tâche supervisée",
+            "points": [
+              "Lancer une production documentaire en autonomie supervisée avec jalons de validation",
+              "Alternative : enchaînement de prompts dans le Projet avec points de contrôle"
+            ]
+          },
+          {
+            "titre": "Livrable complet",
+            "points": [
+              "CR, mémoire ou dossier produit à partir de pièces anonymisées",
+              "Enchaîner skills, Artifacts et exports bureautiques"
+            ]
+          },
+          {
+            "titre": "Contrôle humain",
+            "points": [
+              "Arrêt obligatoire avant diffusion : relecture et validation tracées"
+            ]
+          }
+        ],
+        "livrable": "Dossier de chantier produit de bout en bout + journal de validation des jalons"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Connecteurs : relier Claude à ses outils",
+        "duree": "45 min",
+        "sous_sections": [
+          {
+            "titre": "Démonstration et cas d'usage",
+            "points": [
+              "Connecteur drive / messagerie / agenda selon les accès du compte",
+              "Récupérer un DCE pédagogique, classer des mails, alimenter un suivi de chantier"
+            ]
+          },
+          {
+            "titre": "Sécuriser les données",
+            "points": [
+              "Cartographie des droits d'accès et des données autorisées / interdites",
+              "Marchés publics : confidentialité des DCE, offres et données clients"
+            ]
+          },
+          {
+            "titre": "Alternative",
+            "points": [
+              "Sans connecteur : téléchargement manuel des pièces vers le Projet"
+            ]
+          }
+        ],
+        "livrable": "Matrice des connecteurs : accès, données autorisées et interdites"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Claude Code : automatiser ses tâches",
+        "duree": "65 min",
+        "sous_sections": [
+          {
+            "titre": "Automatiser",
+            "points": [
+              "Automatiser des tâches répétitives et générer des documents en lot",
+              "Créer un petit outil métier guidé (génération de pièces de chantier)"
+            ]
+          },
+          {
+            "titre": "Fiabiliser",
+            "points": [
+              "Tester, corriger et sécuriser ses automatisations",
+              "Sauvegarder et réutiliser scripts et prompts d'un chantier à l'autre"
+            ]
+          }
+        ],
+        "livrable": "Première automatisation testée + scripts et prompts sauvegardés"
+      },
+      {
+        "libelle": "MODULE 5",
+        "titre": "Atelier intégrateur : environnement Claude opérationnel",
+        "duree": "180 min",
+        "sous_sections": [
+          {
+            "titre": "Cas PME fil rouge",
+            "points": [
+              "Enchaîner Projet → skill → Cowork → connecteur → petite automatisation sur un lot documentaire réel (anonymisé)",
+              "Tests de robustesse : cas ambigu, pièce manquante, relance sur plusieurs fichiers"
+            ]
+          },
+          {
+            "titre": "Gouvernance et déploiement",
+            "points": [
+              "Documenter règles de gouvernance et matrice de confidentialité pour l'entreprise",
+              "Feuille de route 90 jours : qui déploie quoi, dans quel ordre, avec quels contrôles"
+            ]
+          }
+        ],
+        "livrable": "Règles de gouvernance + matrice de confidentialité + feuille de route 90 jours"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "10 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : vérification des prérequis, recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.",
+      "Évaluation des acquis : livrables (Projet chantier, skills testés + journal, dossier Cowork avec jalons, matrice connecteurs) — critères : instructions claires, sorties contrôlées sur sources, validation humaine tracée, alternative documentée si une fonction est indisponible. Remédiation : reprise de la configuration Projet / skill.",
+      "Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-05",
+    "fichier_pdf": "/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf",
+    "niveau": "NIVEAU 2 · AVANCÉ",
+    "titre": "IA et maîtrise d'œuvre BTP : CCTP, DPGF et suivi de chantier",
+    "sous_titre": "Conception et exécution MOE — bureaux d'études et économistes de la construction",
+    "duree_heures": 7,
+    "horaires": "7 h — 1 jour : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "310 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % théorie",
+    "financement": "OPCO (notamment Atlas pour les bureaux d'études, l'ingénierie et la maîtrise d'œuvre) selon éligibilité, sans subrogation",
+    "public": "Maîtres d'œuvre de conception et d'exécution (MOE), bureaux d'études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux",
+    "prerequis": "Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise. Aisance avec les outils numériques courants — aucun prérequis IA. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels, anonymisés.",
+    "objectifs": [
+      "Intégrer ChatGPT et Claude dans les missions quotidiennes MOE en respectant la confidentialité des dossiers",
+      "Structurer des CCTP et des trames de DPGF, avec contrôle des quantités et références par le professionnel",
+      "Analyser un DCE et comparer les offres des entreprises avec renvoi aux pièces sources",
+      "Rédiger des comptes rendus de chantier et des plannings courts à partir de notes ou dictées",
+      "Préparer ordres de service, listes de réserves et documents de réception dans le respect du contrat",
+      "Construire une bibliothèque de prompts et modèles réutilisables pour le cabinet ou le service MOE"
+    ],
+    "modules": [
+      {
+        "libelle": "MODULE 1",
+        "titre": "IA et maîtrise d'œuvre",
+        "duree": "30 min",
+        "sous_sections": [
+          {
+            "titre": "Usages et cadre",
+            "points": [
+              "Applications de ChatGPT et Claude en maîtrise d'œuvre",
+              "Organisation et analyse des documents techniques",
+              "Confidentialité et protection des données"
+            ]
+          }
+        ],
+        "livrable": "Règles de confidentialité du cabinet appliquées aux dossiers apportés"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "CCTP et DPGF",
+        "duree": "55 min",
+        "sous_sections": [
+          {
+            "titre": "Rédaction technique",
+            "points": [
+              "Structurer un CCTP à partir des informations d'un projet",
+              "Préparer des descriptifs techniques par lot",
+              "Assister la préparation des métrés et DPGF — quantités et références contrôlées par le professionnel"
+            ]
+          }
+        ],
+        "livrable": "Extrait de CCTP structuré + trame de DPGF"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Analyse DCE et comparaison des offres",
+        "duree": "45 min",
+        "sous_sections": [
+          {
+            "titre": "Analyse sourcée",
+            "points": [
+              "Analyser CCTP, CCAP et autres pièces disponibles",
+              "Identifier les exigences techniques et contractuelles",
+              "Repérer les points de vigilance"
+            ]
+          }
+        ],
+        "livrable": "Fiche DCE sourcée + tableau comparatif des offres"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Comptes rendus et plannings de chantier",
+        "duree": "50 min",
+        "sous_sections": [
+          {
+            "titre": "Comptes rendus MOE",
+            "points": [
+              "Générer un compte rendu à partir de notes ou d'une dictée",
+              "Organiser les observations par corps d'état",
+              "Identifier les décisions et actions à réaliser"
+            ]
+          }
+        ],
+        "livrable": "CR MOE contrôlé + tableau des actions"
+      },
+      {
+        "libelle": "MODULE 5",
+        "titre": "Ordres de service, réserves et réception",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Documents contractuels",
+            "points": [
+              "Préparer un projet d'ordre de service à partir d'un modèle",
+              "Rédiger les courriers de chantier",
+              "Structurer les observations et listes de réserves"
+            ]
+          }
+        ],
+        "livrable": "Projet d'OS / courrier vérifié + tableau de réserves"
+      },
+      {
+        "libelle": "MODULE 6",
+        "titre": "Atelier fil rouge MOE : de la consultation à la réception",
+        "duree": "180 min",
+        "sous_sections": [
+          {
+            "titre": "Enchaînement guidé",
+            "points": [
+              "Synthèse DCE, extrait CCTP, comparatif offres, CR, OS et réserves sur la même opération"
+            ]
+          },
+          {
+            "titre": "Contrôle croisé",
+            "points": [
+              "Atelier en binôme : chaque duo produit un livrable, contrôlé par l'autre binôme",
+              "Consolidation de la bibliothèque de prompts et modèles du cabinet"
+            ]
+          }
+        ],
+        "livrable": "Bibliothèque de prompts et modèles MOE du cabinet"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : vérification des prérequis et recueil des attentes ; auto-positionnement en début et en fin de session sur les objectifs opérationnels.",
+      "Évaluation des acquis : livrables (fiche DCE sourcée, CR MOE contrôlé, OS / courrier vérifié, tableau de réserves) — critères : références exactes, distinction observation / hypothèse / constat, aucune conformité réglementaire déclarée par l'IA. Remédiation : reprise du contrôle sur pièces d'origine.",
+      "Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-11",
+    "fichier_pdf": "/programmes/Programme_NIV-11_IA_Assistance_maitrise_ouvrage_7h.pdf",
+    "niveau": "NIVEAU 2 · AVANCÉ",
+    "titre": "IA et assistance à maîtrise d'ouvrage",
+    "sous_titre": "Analyser les consultations et piloter les intervenants côté AMO",
+    "duree_heures": 7,
+    "horaires": "7 h — 1 jour : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "310 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % théorie",
+    "financement": "OPCO (notamment Atlas pour les bureaux d'études, l'ingénierie et la maîtrise d'œuvre) selon éligibilité, sans subrogation",
+    "public": "Ingénieurs, chefs de projet et chargés d'opération en assistance à maîtrise d'ouvrage, conduite d'opération, programmation et maîtrise d'ouvrage déléguée",
+    "prerequis": "Aisance avec les outils numériques courants — aucun prérequis IA. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d'opération réels, anonymisés si besoin.",
+    "objectifs": [
+      "Identifier les risques de l'IA générative et appliquer les règles de confidentialité aux données des consultations et des opérations",
+      "Appliquer une charte de bonnes pratiques IA dans son usage quotidien",
+      "Choisir entre ChatGPT et Claude selon l'usage et utiliser leurs fonctionnalités utiles à l'AMO (Projets, Skills, connecteurs)",
+      "Analyser une consultation et préparer un rapport d'analyse des offres sourcé (MOE, entreprises, contrôleur technique, CSPS)",
+      "Structurer le suivi des intervenants et le reporting au maître d'ouvrage",
+      "Créer et fiabiliser un assistant IA (ChatGPT ou Claude) pour une tâche récurrente de son poste"
+    ],
+    "modules": [
+      {
+        "libelle": "MODULE 1",
+        "titre": "Confidentialité, risques de l'IA et charte de bonnes pratiques",
+        "duree": "45 min",
+        "sous_sections": [
+          {
+            "titre": "Les risques de l'IA générative",
+            "points": [
+              "Hallucinations, références inventées, erreurs de calcul et de lecture de tableaux",
+              "Responsabilité : l'IA ne valide ni une offre, ni une conformité, ni une décision du maître d'ouvrage"
+            ]
+          },
+          {
+            "titre": "Confidentialité des données d'opération",
+            "points": [
+              "Offres des candidats, prix, données du maître d'ouvrage : secret des affaires et confidentialité des consultations",
+              "Données personnelles (RGPD) : anonymiser avant de confier un document"
+            ]
+          },
+          {
+            "titre": "Cadre réglementaire et charte",
+            "points": [
+              "AI Act : obligation de maîtrise de l'IA (art. 4 du règlement UE 2024/1689)",
+              "Charte IA : usages autorisés, données interdites, vérification, traçabilité"
+            ]
+          }
+        ],
+        "livrable": "Charte IA de l'équipe AMO : usages autorisés, données interdites, contrôles"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "ChatGPT ou Claude : choisir et prendre en main son outil",
+        "duree": "30 min",
+        "sous_sections": [
+          {
+            "titre": "Choisir son outil",
+            "points": [
+              "Forces de chacun pour l'AMO : documents longs, rigueur d'analyse, rédaction, recherche",
+              "Projets, GPTs personnalisés, Skills, connecteurs Microsoft 365 (Outlook, SharePoint / OneDrive, Teams)"
+            ]
+          },
+          {
+            "titre": "Bien formuler ses demandes",
+            "points": [
+              "Méthode CRAFT : Contexte – Rôle – Action – Format – Ton ; exiger les sources (pièce, article, page)",
+              "Assistant ou Skill : quelle différence ?"
+            ]
+          }
+        ],
+        "livrable": "Fiche de choix d'outil + modèle de demande CRAFT sourcée"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Analyse des consultations : MOE, entreprises, CT, CSPS",
+        "duree": "85 min",
+        "sous_sections": [
+          {
+            "titre": "Préparer la consultation",
+            "points": [
+              "Relecture croisée programme / RC / CCTP / CCAP / DPGF : incohérences et manques",
+              "Cohérence des missions demandées (MOE, contrôle technique, coordination SPS)"
+            ]
+          },
+          {
+            "titre": "Analyser les offres",
+            "points": [
+              "Grille d'analyse à partir des critères et sous-critères du règlement de consultation",
+              "Synthèse comparative des mémoires techniques ; analyse des offres de prix et offres anormalement basses"
+            ]
+          },
+          {
+            "titre": "Rédiger et contrôler",
+            "points": [
+              "Pré-rédaction du rapport d'analyse des offres, notes justifiées et sourcées",
+              "Test croisé ChatGPT / Claude sur la même offre",
+              "L'IA prépare, l'AMO note et propose : aucun classement retenu sans vérification sur les pièces"
+            ]
+          }
+        ],
+        "livrable": "Grille et brouillon de rapport d'analyse des offres sourcés"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Piloter les intervenants : l'AMO chef d'orchestre",
+        "duree": "70 min",
+        "sous_sections": [
+          {
+            "titre": "Contrôler la maîtrise d'œuvre",
+            "points": [
+              "Revue des livrables MOE par phase : complétude, cohérence avec le programme et l'enveloppe"
+            ]
+          },
+          {
+            "titre": "Suivre contrôleur technique et CSPS",
+            "points": [
+              "Synthèse des avis du contrôleur technique et des observations du coordonnateur SPS"
+            ]
+          },
+          {
+            "titre": "Rendre compte au maître d'ouvrage",
+            "points": [
+              "CR de comité de pilotage, tableau de bord délais / coûts / risques, note d'alerte",
+              "Partage en équipe des assistants, règles de mise à jour et traçabilité des versions"
+            ]
+          }
+        ],
+        "livrable": "CR de comité de pilotage + tableau de bord délais / coûts / risques"
+      },
+      {
+        "libelle": "MODULE 5",
+        "titre": "Atelier fil rouge AMO : consultation et pilotage",
+        "duree": "180 min",
+        "sous_sections": [
+          {
+            "titre": "Consultation fil rouge (anonymisée)",
+            "points": [
+              "Enchaîner relecture croisée des pièces, grille d'analyse des offres et brouillon de rapport",
+              "Construire ou enrichir les assistants « Consultations » et « Pilotage » avec Skills dédiés"
+            ]
+          },
+          {
+            "titre": "Pilotage",
+            "points": [
+              "Rédiger un CR de pilotage et une note d'alerte MOA à partir de données partielles",
+              "Grille de partage en équipe : droits, mises à jour, traçabilité des versions"
+            ]
+          }
+        ],
+        "livrable": "Assistants « Consultations » et « Pilotage » + note d'alerte MOA"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "10 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : questionnaire de positionnement et recueil des attentes ; auto-positionnement en début et en fin de session.",
+      "Évaluation des acquis sur les livrables produits (grille et rapport d'analyse des offres, CR de pilotage, assistant IA) — critères : références exactes et sourcées, distinction observation / hypothèse, aucune validation réglementaire ou contractuelle confiée à l'IA. Remédiation : retour aux pièces d'origine.",
+      "Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d'émargement signée ; attestation individuelle et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-09",
+    "fichier_pdf": "/programmes/Programme_NIV-09_Assistants_IA_entreprise_batiment_7h.pdf",
+    "niveau": "NIVEAU 2 · AVANCÉ",
+    "titre": "Créer ses assistants IA pour son entreprise du bâtiment",
+    "sous_titre": "Projets, assistants, skills et connecteurs avec ChatGPT et Claude",
+    "duree_heures": 7,
+    "horaires": "7 h — 1 jour : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "310 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % théorie",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Professionnels du BTP : dirigeants, conducteurs de travaux, chefs d'équipe, chargés d'affaires, assistant(e)s administratifs et travaux, conjoints collaborateurs, fonctions support",
+    "prerequis": "Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise. Savoir utiliser un ordinateur et naviguer sur internet. Utilisation courante de l'IA (ChatGPT ou Claude).",
+    "objectifs": [
+      "Utiliser les fonctionnalités clés de ChatGPT et de Claude (projets, skills, connecteurs)",
+      "Concevoir un assistant IA personnalisé et des skills réutilisables pour son entreprise",
+      "Alimenter ses assistants avec ses modèles (devis, CR, courriers, conditions générales)",
+      "Déployer ses assistants en équipe avec confidentialité et vérification humaine",
+      "Appliquer ses assistants à une tâche réelle du quotidien"
+    ],
+    "modules": [
+      {
+        "libelle": "MODULE 1",
+        "titre": "Panorama outils, cadre d'usage et confidentialité",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Les briques des outils",
+            "points": [
+              "Projets, assistants / GPT, skills et connecteurs : ce que chaque brique permet sur ChatGPT et Claude",
+              "Choisir l'outil selon la tâche (document long, réactivité, intégration messagerie / drive)"
+            ]
+          },
+          {
+            "titre": "Cadre d'usage",
+            "points": [
+              "Données sensibles, anonymisation et périmètre des pièces déposées — rappel RGPD",
+              "Démonstration guidée : créer un projet, y déposer un modèle anonymisé, premier test"
+            ]
+          }
+        ],
+        "livrable": "Fiche « avant d'envoyer un document à l'IA » + premier test sur un extrait anonymisé"
+      },
+      {
+        "libelle": "MODULE 2",
+        "titre": "Concevoir un assistant aligné sur votre entreprise",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Cahier des charges de l'assistant",
+            "points": [
+              "Définir rôle, ton, interdits et livrables attendus (vocabulaire BTP, charte)",
+              "Intégrer des modèles : devis types, trames de CR, courriers — versioning et mises à jour"
+            ]
+          },
+          {
+            "titre": "Construction",
+            "points": [
+              "Méthode en trois passes : brouillon → correction des consignes → test sur cas réel",
+              "Construction collaborative d'un premier assistant sur le cas prioritaire du groupe"
+            ]
+          }
+        ],
+        "livrable": "Assistant prêt à être testé sur un document réel (hors données confidentielles non autorisées)"
+      },
+      {
+        "libelle": "MODULE 3",
+        "titre": "Skills et automatisation d'une tâche métier",
+        "duree": "70 min",
+        "sous_sections": [
+          {
+            "titre": "Concevoir un skill",
+            "points": [
+              "Règle d'or : un skill = une mission précise (relance, structure de CR, contrôle avant envoi…)",
+              "Importer ou personnaliser un skill depuis la bibliothèque BTP fournie ; critères de qualité"
+            ]
+          },
+          {
+            "titre": "Enchaîner et contrôler",
+            "points": [
+              "Enchaînement prompt → skill → contrôle humain sur un lot court de tâches",
+              "Mise au point sur un deuxième cas selon le temps et les besoins du groupe"
+            ]
+          }
+        ],
+        "livrable": "Au moins un skill opérationnel ou un brouillon validé pour finalisation"
+      },
+      {
+        "libelle": "MODULE 4",
+        "titre": "Atelier famille métier au choix",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Atelier",
+            "points": [
+              "Choisir une famille parmi devis, CR chantier, e-mails, AO, administratif chantier, communication",
+              "Construire ou adapter un skill sur vos modèles anonymisés",
+              "Tests sur cas réel avec grille de contrôle avant envoi"
+            ]
+          }
+        ],
+        "livrable": "Skill opérationnel testé sur la famille métier choisie"
+      },
+      {
+        "libelle": "MODULE 5",
+        "titre": "Second assistant ou skill complémentaire",
+        "duree": "80 min",
+        "sous_sections": [
+          {
+            "titre": "Approfondir",
+            "points": [
+              "Approfondir une deuxième tâche récurrente de l'entreprise",
+              "Harmoniser consignes, ton et interdits entre assistants",
+              "Documenter usage, limites et mises à jour pour l'équipe"
+            ]
+          }
+        ],
+        "livrable": "Deuxième skill ou assistant documenté"
+      },
+      {
+        "libelle": "MODULE 6",
+        "titre": "Déploiement, évaluation des acquis et plan d'action",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Déployer en équipe",
+            "points": [
+              "Partage en équipe : droits, référent, fréquence des mises à jour",
+              "Grille d'auto-évaluation sur les livrables produits en session"
+            ]
+          },
+          {
+            "titre": "Plan d'action 30 jours",
+            "points": [
+              "Quels assistants ou skills généraliser, dans quel ordre, avec quels contrôles",
+              "Objectif : méthode, qualité et traçabilité — pas de promesse d'assistants « clé en main »"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + tableau de suivi des prochaines étapes"
+      }
+    ],
+    "evaluation": [
+      "Questionnaire de recueil des attentes et de positionnement adressé avant la session ; positionnement initial en début de session.",
+      "Validation des acquis sur les livrables produits en atelier (assistant, skills testés, grille d'auto-évaluation).",
+      "Questionnaire de satisfaction à chaud. Feuille d'émargement ; attestation individuelle de fin de formation et certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-10",
+    "fichier_pdf": "/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf",
+    "niveau": "NIVEAU 3 · APPROFONDI",
+    "titre": "Créer des applications métier BTP avec l'IA",
+    "sous_titre": "Concevoir, construire et tester son outil métier sur mesure — sans coder",
+    "duree_heures": 14,
+    "horaires": "14 h — 2 jours : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "620 € HT / participant (prix de lancement)",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % apports méthodologiques",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Dirigeants de TPE et PME du BTP, conducteurs de travaux et chargés d'affaires, assistant(e)s travaux et fonctions support, indépendants du second œuvre",
+    "prerequis": "Aucun prérequis en programmation. Une première utilisation de ChatGPT ou Claude est recommandée. Savoir utiliser un ordinateur et naviguer sur internet ; adresse email ; pouvoir installer des applications ; abonnement actif à ChatGPT ou Claude — non inclus dans le tarif. Accès vérifiés avant la session.",
+    "objectifs": [
+      "Analyser un besoin métier et fixer un périmètre réaliste pour une première version d'application",
+      "Organiser le projet : parcours utilisateur, écrans, données et priorités fonctionnelles",
+      "Formuler des consignes structurées et exploitables par l'IA, étape par étape",
+      "Obtenir une première version testable sans écrire le code soi-même",
+      "Appliquer une démarche de test, de correction et de sauvegarde sur son projet",
+      "Définir une feuille de route pour poursuivre le projet après la formation"
+    ],
+    "modules": [
+      {
+        "libelle": "JOUR 1",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement",
+            "points": [
+              "Émargement, objectifs et déroulé ; auto-positionnement d'entrée",
+              "Idées de projet : suivi de chantier, planning d'interventions, suivi des devis, tableau de bord, espace client"
+            ]
+          }
+        ],
+        "livrable": "Idée de projet retenue + auto-positionnement d'entrée"
+      },
+      {
+        "libelle": "J1 · M1",
+        "titre": "Cadrer et préparer son projet",
+        "duree": "75 min",
+        "sous_sections": [
+          {
+            "titre": "Cadrage",
+            "points": [
+              "Utilisateurs, besoin métier, fonctions prioritaires — périmètre de la première version",
+              "Outils installés, comptes et accès vérifiés — quel outil pour quelle tâche"
+            ]
+          }
+        ],
+        "livrable": "Fiche de cadrage : utilisateurs, besoin, périmètre de la V1"
+      },
+      {
+        "libelle": "J1 · M2",
+        "titre": "Structurer son projet et guider l'IA",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Structurer",
+            "points": [
+              "Parcours utilisateur et écrans principaux — fonctionnalités et données nécessaires à la V1",
+              "Découper le travail en étapes — consignes structurées : contexte, objectif, contraintes, résultat attendu"
+            ]
+          }
+        ],
+        "livrable": "Parcours utilisateur + liste de consignes structurées"
+      },
+      {
+        "libelle": "J1 · M3",
+        "titre": "Construire une première version",
+        "duree": "135 min",
+        "sous_sections": [
+          {
+            "titre": "Construction guidée",
+            "points": [
+              "Organisation du projet et ordre de construction des blocs",
+              "Première version générée par l'IA — navigation, formulaires simples, affichage des données utiles",
+              "Repérer les écarts et les corriger sur son propre projet"
+            ]
+          }
+        ],
+        "livrable": "Première version de l'application"
+      },
+      {
+        "libelle": "J1 · M4",
+        "titre": "Tester, corriger et pérenniser",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Tester et sauvegarder",
+            "points": [
+              "Scénario de test sur les fonctions principales — demandes de correction précises à l'IA",
+              "Sauvegarde du projet et précautions sur les données personnelles",
+              "Feuille de route personnelle et prochaines étapes"
+            ]
+          }
+        ],
+        "livrable": "Scénario de test + projet sauvegardé"
+      },
+      {
+        "libelle": "J1 · BILAN",
+        "titre": "Bilan du jour 1",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan",
+            "points": [
+              "Présentation de sa première version au groupe",
+              "Point d'étape : auto-positionnement et plan d'action pour le jour 2"
+            ]
+          }
+        ],
+        "livrable": "Première version présentée au groupe"
+      },
+      {
+        "libelle": "J2 · E1",
+        "titre": "Diagnostiquer et prioriser les améliorations",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Diagnostic",
+            "points": [
+              "Reprendre la version créée lors du jour 1 et tester les principales fonctionnalités",
+              "Identifier erreurs et fonctionnalités manquantes (ex. relevé d'heures : validation, filtre par chantier, export mensuel, droits utilisateurs)",
+              "Distinguer les corrections prioritaires des évolutions secondaires"
+            ]
+          }
+        ],
+        "livrable": "Liste priorisée des corrections et évolutions"
+      },
+      {
+        "libelle": "J2 · E2",
+        "titre": "Améliorer et enrichir le module",
+        "duree": "105 min",
+        "sous_sections": [
+          {
+            "titre": "Améliorations",
+            "points": [
+              "Corriger les dysfonctionnements et améliorer l'interface",
+              "Ajouter des contrôles, enrichir les données, préserver les informations déjà enregistrées",
+              "Améliorer l'usage mobile"
+            ]
+          }
+        ],
+        "livrable": "Module amélioré et contrôlé"
+      },
+      {
+        "libelle": "J2 · E3",
+        "titre": "Relier plusieurs modules",
+        "duree": "105 min",
+        "sous_sections": [
+          {
+            "titre": "Enchaînement métier",
+            "points": [
+              "Transformer un devis accepté en chantier ; rattacher heures et dépenses au chantier",
+              "Faire remonter les informations dans le tableau de bord",
+              "Client → Devis → Chantier → Heures → Dépenses → Tableau de bord"
+            ]
+          }
+        ],
+        "livrable": "Modules reliés et tableau de bord alimenté"
+      },
+      {
+        "libelle": "J2 · E4",
+        "titre": "Préparer validations, exports et accès",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Sécuriser l'usage",
+            "points": [
+              "Circuits brouillon / soumis / validé ; profils utilisateurs et droits d'accès",
+              "Données sensibles ; exports Excel / CSV / PDF selon le projet",
+              "Informations destinées au bureau ou au gestionnaire de paie"
+            ]
+          }
+        ],
+        "livrable": "Circuit de validation + exports paramétrés"
+      },
+      {
+        "libelle": "J2 · E5",
+        "titre": "Tester, préparer le déploiement et bilan",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Déploiement",
+            "points": [
+              "Tester les parcours principaux sur ordinateur et téléphone ; contrôler liens et formulaires",
+              "Documenter les anomalies restantes et organiser les sauvegardes",
+              "Définir les prochaines évolutions ; auto-positionnement de sortie et satisfaction"
+            ]
+          }
+        ],
+        "livrable": "Fiche de déploiement + feuille de route personnelle"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : questionnaire d'analyse du besoin et de positionnement.",
+      "Évaluation des acquis à travers le projet réalisé par le participant (cadrage, première version, tests et corrections) ; présentation de la production en fin de formation.",
+      "Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d'émargement ; certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-13",
+    "fichier_pdf": "/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf",
+    "niveau": "NIVEAU 3 · APPROFONDI",
+    "titre": "Construire ses agents IA pour le BTP",
+    "sous_titre": "Prototype d'agent IA sur un processus BTP, avec validation humaine",
+    "duree_heures": 14,
+    "horaires": "14 h — 2 jours : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "620 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % apports méthodologiques",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Dirigeants, conducteurs de travaux, chargés d'affaires et fonctions support des PME du bâtiment et des travaux publics",
+    "prerequis": "Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils : Make ; Claude Code ou Codex selon le prototype — accès et licences vérifiés avant la session, non inclus dans le tarif.",
+    "objectifs": [
+      "Choisir un processus répétitif et déterminer son niveau d'autonomie",
+      "Définir la mission de l'agent, ses sources, ses outils et ses limites",
+      "Construire un prototype relié à des outils de test et produire une sortie exploitable",
+      "Tester les cas ambigus, déclencher une validation et suivre les erreurs et les coûts",
+      "Mesurer le temps gagné et le coût d'exécution, et définir le périmètre d'un pilote"
+    ],
+    "modules": [
+      {
+        "libelle": "J1 · M1",
+        "titre": "Choisir le processus",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Cadrage",
+            "points": [
+              "Comparer assistant, automatisation et agent",
+              "Relever le temps de traitement actuel",
+              "Choisir un résultat mesurable sur un processus répétitif"
+            ]
+          }
+        ],
+        "livrable": "Processus retenu + temps de traitement actuel relevé"
+      },
+      {
+        "libelle": "J1 · M2",
+        "titre": "Rédiger la fiche de mission",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Mission de l'agent",
+            "points": [
+              "Définir le déclencheur, les sources et les actions permises",
+              "Lister les cas à transmettre à l'équipe",
+              "Fixer le format de sortie attendu"
+            ]
+          }
+        ],
+        "livrable": "Fiche de mission et de validation"
+      },
+      {
+        "libelle": "J1 · M3",
+        "titre": "Construire le prototype",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Construction",
+            "points": [
+              "Relier les outils avec Make dans un environnement de test",
+              "Configurer les règles de décision",
+              "Utiliser Claude Code ou Codex selon le besoin du prototype"
+            ]
+          }
+        ],
+        "livrable": "Prototype relié aux outils de test"
+      },
+      {
+        "libelle": "J1 · M4",
+        "titre": "Encadrer les actions de l'agent",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Garde-fous",
+            "points": [
+              "Limiter les accès et définir les données autorisées",
+              "Placer les brouillons en attente de validation",
+              "Bloquer les engagements contractuels non validés"
+            ]
+          }
+        ],
+        "livrable": "Premier prototype avec points de contrôle humains"
+      },
+      {
+        "libelle": "J2 · M5",
+        "titre": "Tester cinq situations",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Tests",
+            "points": [
+              "Cas standard, donnée manquante, doublon",
+              "Consigne ambiguë et outil indisponible",
+              "Vérifier alertes et validations prévues"
+            ]
+          }
+        ],
+        "livrable": "Grille de tests complétée"
+      },
+      {
+        "libelle": "J2 · M6",
+        "titre": "Corriger et rejouer",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Corrections",
+            "points": [
+              "Ajuster consignes et règles Make",
+              "Vérifier la source de chaque information utile",
+              "Confirmer le blocage des actions non validées"
+            ]
+          }
+        ],
+        "livrable": "Prototype corrigé + tests rejoués"
+      },
+      {
+        "libelle": "J2 · M7",
+        "titre": "Organiser la supervision",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Supervision",
+            "points": [
+              "Configurer un journal et une alerte",
+              "Désigner le responsable de la revue",
+              "Définir comment suspendre l'agent"
+            ]
+          }
+        ],
+        "livrable": "Plan de supervision"
+      },
+      {
+        "libelle": "J2 · M8",
+        "titre": "Mesurer et présenter le prototype",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Mesure et pilote",
+            "points": [
+              "Comparer le temps de traitement avant et après (relecture comprise)",
+              "Estimer le coût d'exécution",
+              "Définir le périmètre du pilote en entreprise"
+            ]
+          }
+        ],
+        "livrable": "Synthèse gains temps / coût et périmètre pilote"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : questionnaire d'analyse du besoin et de positionnement.",
+      "Évaluation des acquis à travers le projet réalisé par le participant (cadrage, prototype, tests et corrections) ; présentation de la production en fin de formation.",
+      "Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d'émargement ; certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  },
+  {
+    "reference": "NIV-14",
+    "fichier_pdf": "/programmes/Programme_NIV-14_Automatiser_taches_IA_BTP_14h.pdf",
+    "niveau": "NIVEAU 3 · APPROFONDI",
+    "titre": "Automatiser ses tâches avec l'IA dans le BTP",
+    "sous_titre": "Construire un scénario Make testé sur un processus répétitif BTP",
+    "duree_heures": 14,
+    "horaires": "14 h — 2 jours : 9h00 – 12h30 / 13h30 – 17h00",
+    "tarif": "620 € HT / participant",
+    "effectif": "5 à 12 participants",
+    "pratique": "70 % pratique / 30 % apports méthodologiques",
+    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "public": "Dirigeants et chargés d'affaires, conducteurs de travaux, assistants administratifs et fonctions support des PME du bâtiment et des travaux publics",
+    "prerequis": "Savoir utiliser ChatGPT ou Claude et identifier clairement une tâche répétitive à automatiser. Apporter un ordinateur, une description de processus et des exemples anonymisés ou fictifs. Outils : compte Make actif — accès vérifiés avant la session, non inclus dans le tarif.",
+    "objectifs": [
+      "Choisir une tâche répétitive BTP automatisable sans risque juridique ni contractuel",
+      "Cartographier le processus, les données et les points de contrôle humain",
+      "Configurer un scénario Make reliant messagerie, formulaire ou tableur",
+      "Ajouter une étape IA pour extraire ou préparer des contenus, avec relecture obligatoire",
+      "Tester cinq situations (cas standard, doublon, donnée manquante, sortie IA invalide, connecteur indisponible)",
+      "Documenter le scénario pour qu'une équipe puisse le reprendre (fiche d'une page, grille de tests)"
+    ],
+    "modules": [
+      {
+        "libelle": "J1 · M1",
+        "titre": "Choisir une tâche répétitive",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Cadrage",
+            "points": [
+              "Choisir une tâche selon sa fréquence, le temps qu'elle prend et la clarté de ses étapes",
+              "Cartographier le processus et le contrôle humain attendu",
+              "Identifier les risques juridiques ou contractuels à exclure"
+            ]
+          }
+        ],
+        "livrable": "Cartographie du processus + points de contrôle humain"
+      },
+      {
+        "libelle": "J1 · M2",
+        "titre": "Préparer les données et les accès",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Données et accès",
+            "points": [
+              "Repérer les champs utiles et les sources de vérité",
+              "Anonymiser les exemples et jeux de tests",
+              "Paramétrer les connexions Make sur des comptes ou espaces de test"
+            ]
+          }
+        ],
+        "livrable": "Jeu de tests anonymisé + connexions Make de test"
+      },
+      {
+        "libelle": "J1 · M3",
+        "titre": "Relier deux outils avec Make",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Premier scénario",
+            "points": [
+              "Construire un scénario guidé étape par étape",
+              "Exemple : une demande reçue via formulaire crée une ligne dans un tableau",
+              "Journaliser les exécutions pour le débogage"
+            ]
+          }
+        ],
+        "livrable": "Premier flux opérationnel entre deux outils"
+      },
+      {
+        "libelle": "J1 · M4",
+        "titre": "Ajouter une étape IA et une validation",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Étape IA contrôlée",
+            "points": [
+              "Extraire des champs ou générer un brouillon avec l'IA",
+              "Contrôler les données manquantes ou incohérentes",
+              "Bloquer l'envoi tant que le responsable n'a pas validé"
+            ]
+          }
+        ],
+        "livrable": "Scénario avec étape IA et point de validation"
+      },
+      {
+        "libelle": "J2 · M5",
+        "titre": "Monter son scénario BTP",
+        "duree": "150 min",
+        "sous_sections": [
+          {
+            "titre": "Cas choisi",
+            "points": [
+              "Réaliser le cas choisi : relances de devis, actions de CR ou demandes d'intervention",
+              "Ajuster le périmètre pour rester conforme au cahier des charges interne",
+              "Prévoir le point de validation humain avant toute action externe"
+            ]
+          }
+        ],
+        "livrable": "Scénario BTP complet en environnement de test"
+      },
+      {
+        "libelle": "J2 · M6",
+        "titre": "Tester cinq situations",
+        "duree": "120 min",
+        "sous_sections": [
+          {
+            "titre": "Tests et reprise",
+            "points": [
+              "Cas standard, doublon, donnée manquante, sortie IA invalide, connecteur indisponible",
+              "Configurer une alerte et une procédure de reprise"
+            ]
+          }
+        ],
+        "livrable": "Grille de tests complétée"
+      },
+      {
+        "libelle": "J2 · M7",
+        "titre": "Documenter et transmettre",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Documentation",
+            "points": [
+              "Décrire déclencheur, accès, validation, responsable et reprise",
+              "Rédiger une fiche d'une page lisible par l'équipe",
+              "Définir qui maintient le scénario après la formation"
+            ]
+          }
+        ],
+        "livrable": "Fiche de fonctionnement"
+      },
+      {
+        "libelle": "J2 · M8",
+        "titre": "Évaluer et préparer le pilote",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Pilote",
+            "points": [
+              "Présenter le scénario testé en atelier",
+              "Comparer le temps de traitement avant et après, relecture comprise",
+              "Définir les conditions de mise en service et de montée en charge"
+            ]
+          }
+        ],
+        "livrable": "Conditions de mise en service + mesure avant / après"
+      }
+    ],
+    "evaluation": [
+      "Évaluation en amont : questionnaire d'analyse du besoin et de positionnement.",
+      "Évaluation des acquis à travers le projet réalisé par le participant (cadrage, scénario, tests et corrections) ; présentation de la production en fin de formation.",
+      "Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d'émargement ; certificat de réalisation."
+    ],
+    "mise_a_jour": "14/12/2026"
+  }
+]

@@ -1,7 +1,7 @@
 /**
  * Parsing durées et livrables — modules programme catalogue (affichage + audit).
  */
-import type { CatalogueProgramModule } from '@/lib/catalogue-formation-page-content';
+import type { CatalogueProgramModule, CatalogueProgramModuleSection } from '@/lib/catalogue-formation-page-content';
 
 const LIVRABLE_POINT = /^Livrable\s*:\s*(.+)$/iu;
 
@@ -12,7 +12,7 @@ export function parseDurationFromModuleTitle(title: string): string | null {
   return emDash ? emDash[1].trim() : null;
 }
 
-/** Convertit « 45 min », « 1 h 10 », « 60 min » en minutes (null si non parseable). */
+/** Convertit « 45 min », « 1 h 10 », « 60 min », « 90 min » en minutes (null si non parseable). */
 export function parseDurationToMinutes(raw: string): number | null {
   const s = raw.trim().toLowerCase();
   const hMin = s.match(/^(\d+)\s*h(?:\s*(\d+))?/);
@@ -60,10 +60,13 @@ export function splitModulePoints(points: readonly string[]): {
 
 export type ProgrammeModuleCard = {
   numero: string;
+  /** Eyebrow (MODULE 1, ACCUEIL…) — peut être vide. */
+  label: string;
   titre: string;
   dureeRaw: string;
   dureeLabel: string;
   points: string[];
+  sections?: CatalogueProgramModuleSection[];
   competence?: string;
   practice?: string;
   livrable?: string;
@@ -74,50 +77,63 @@ export function isTeachingModuleTitle(title: string): boolean {
 }
 
 export function getTeachingModules(modules: readonly CatalogueProgramModule[]): CatalogueProgramModule[] {
-  const teaching = modules.filter((m) => isTeachingModuleTitle(m.title));
+  const teaching = modules.filter((m) => isTeachingModuleTitle(m.title) || isTeachingModuleTitle(m.label ?? ''));
   return teaching.length > 0 ? teaching : [...modules];
 }
 
+/**
+ * Cartes programme — tous les modules fournis (accueil / clôture inclus).
+ * Titre = titre réel ; durée depuis `duration` ou le titre.
+ */
 export function buildProgrammeModuleCards(
   modules: readonly CatalogueProgramModule[],
   fixedLabels?: readonly string[],
   maxPointsPerModule?: number,
 ): ProgrammeModuleCard[] {
-  const teaching = getTeachingModules(modules);
-  const count = fixedLabels?.length ?? teaching.length;
+  const source = modules.length > 0 ? modules : [];
+  const count = fixedLabels?.length ? Math.max(fixedLabels.length, source.length) : source.length;
 
   return Array.from({ length: count }, (_, index) => {
-    const mod = teaching[index];
-    const dureeRaw = mod ? (parseDurationFromModuleTitle(mod.title) ?? '') : '';
+    const mod = source[index];
+    const dureeRaw = mod
+      ? (mod.duration?.trim() || parseDurationFromModuleTitle(mod.title) || '')
+      : '';
     const { body, livrable: livrableFromPoints } = mod
       ? splitModulePoints(mod.points)
       : { body: [] as string[] };
     const titre =
       fixedLabels?.[index] ?? (mod ? stripModuleHeading(mod.title) : `Module ${index + 1}`);
+    const pointsFromSections =
+      mod?.sections?.flatMap((s) => (s.title ? [s.title, ...s.points] : [...s.points])) ?? null;
+    const rawPoints = pointsFromSections ?? body;
     const points =
       mod && maxPointsPerModule != null && maxPointsPerModule > 0
-        ? body.slice(0, maxPointsPerModule)
-        : mod
-          ? body
-          : [];
+        ? rawPoints.slice(0, maxPointsPerModule)
+        : rawPoints;
+    const label =
+      mod?.label?.trim() ||
+      (isTeachingModuleTitle(mod?.title ?? '') ? `MODULE ${String(index + 1).padStart(2, '0')}` : '');
+
     return {
       numero: String(index + 1).padStart(2, '0'),
+      label,
       titre,
       dureeRaw,
       dureeLabel: formatDurationMinutesLabel(dureeRaw),
       points,
+      sections: mod?.sections && !maxPointsPerModule ? [...mod.sections] : undefined,
       competence: mod?.competence,
       practice: mod?.practice,
       livrable: mod?.deliverable ?? livrableFromPoints,
     };
-  });
+  }).filter((card) => card.titre.trim().length > 0);
 }
 
-/** Somme des durées déclarées dans les titres de modules (minutes). */
+/** Somme des durées déclarées dans les modules (minutes). */
 export function sumProgrammeModulesMinutes(modules: readonly CatalogueProgramModule[]): number {
   let total = 0;
   for (const mod of modules) {
-    const raw = parseDurationFromModuleTitle(mod.title);
+    const raw = mod.duration?.trim() || parseDurationFromModuleTitle(mod.title);
     if (!raw) continue;
     const min = parseDurationToMinutes(raw);
     if (min != null) total += min;

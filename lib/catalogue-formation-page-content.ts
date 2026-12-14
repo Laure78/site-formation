@@ -15,18 +15,15 @@ import {
 import {
   DEV_WEB_IA_LIVRABLES,
   DEV_WEB_IA_EFFECTIF_LABEL,
-  DEV_WEB_IA_OBJECTIFS,
   DEV_WEB_IA_PARCOURS_14H_SECTION,
 } from '@/lib/formation-developpement-web-ia-content';
-import { getDevWebIaCatalogueProgramModules14h } from '@/lib/dev-web-ia-programme-catalogue';
 import {
-  ASSISTANTS_IA_MODULES,
-  ASSISTANTS_IA_OBJECTIFS,
   ASSISTANTS_IA_PEDAGOGIE,
   ASSISTANTS_IA_PREREQUIS_ITEMS,
   ASSISTANTS_IA_PROPOSITION_VALEUR,
 } from '@/lib/formation-assistants-ia-personnalises-btp-content';
 import { mapProgrammeBlocsToCatalogueModules } from '@/lib/catalogue-programme-bloc-mapper';
+import { programmeModulesFromOfc, requireProgrammeOfc } from '@/lib/programmes-ofc';
 import {
   SITE_FORMATION_LOCATION_LABEL,
   SITE_FORMATION_MODALITE_ENCART,
@@ -39,22 +36,14 @@ import {
   formationDureeAfficheeParNiveau,
   formationNiveauOfficielLabel,
 } from '@/lib/formation-niveaux-officiels';
-import { NIV03_PEDAGOGICAL_METHODS, NIV03_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv03';
-import { NIV04_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv04';
-import { NIV05_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv05';
-import { NIV11_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv11';
+import { NIV03_PEDAGOGICAL_METHODS } from '@/lib/catalogue-formation-programmes-niv03';
 import { NIV12_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv12';
-import {
-  AGENTS_IA_AUTONOMES_OUTCOMES,
-  AGENTS_IA_DELIVERABLES,
-} from '@/lib/formation-agents-ia-autonomes-btp-content';
+import { AGENTS_IA_DELIVERABLES } from '@/lib/formation-agents-ia-autonomes-btp-content';
 import {
   AUTOMATISER_TACHES_IA_DELIVERABLES,
-  AUTOMATISER_TACHES_IA_OUTCOMES,
   AUTOMATISER_TACHES_RESULTAT_HERO,
-  NIV14_PROGRAMME_MODULES,
 } from '@/lib/formation-automatiser-ses-taches-ia-btp-content';
-import { NIV13_PEDAGOGICAL_METHODS, NIV13_PROGRAMME_BLOCS } from '@/lib/catalogue-formation-programmes-niv13';
+import { NIV13_PEDAGOGICAL_METHODS } from '@/lib/catalogue-formation-programmes-niv13';
 import { MENTIONS_TVA_REGIMES_COURT } from '@/lib/tarifs-sessions';
 import type { CatalogueAteliersReelsConfig } from '@/lib/catalogue-formation-ateliers-reels';
 import { ATELIERS_REELS_NIV03, ATELIERS_REELS_NIV05 } from '@/lib/catalogue-formation-ateliers-reels';
@@ -73,9 +62,20 @@ export type CataloguePrerequisiteBlock = {
   items: readonly string[];
 };
 
+export type CatalogueProgramModuleSection = {
+  title: string;
+  points: readonly string[];
+};
+
 export type CatalogueProgramModule = {
   title: string;
   points: readonly string[];
+  /** Libellé programme (MODULE 1, ACCUEIL, J1 · M1…). */
+  label?: string;
+  /** Durée brute (ex. « 60 min ») — prioritaire sur le parsing du titre. */
+  duration?: string;
+  /** Sous-sections (titre + points) — affichage structuré. */
+  sections?: readonly CatalogueProgramModuleSection[];
   /** Mise en pratique métier (encadré sous la liste). */
   practice?: string;
   /** Compétence travaillée — affichée en tête du module si renseignée. */
@@ -210,13 +210,7 @@ const NIV_01: CatalogueFormationPageContent = {
     { title: 'Documents de chantier', texte: 'Préparer DOE, PV et suivis de réserves.' },
     { title: 'Emails', texte: 'Rédiger et reformuler vos communications professionnelles.' },
   ],
-  outcomes: [
-    'Expliquer le fonctionnement, les limites et le cadre d’usage de l’IA générative (littératie IA — art. 4 du règlement européen sur l’IA, RGPD)',
-    'Formuler une demande précise à ChatGPT ou Claude avec la méthode CRAFT (Contexte – Rôle – Action – Format – Ton)',
-    'Préparer et structurer une première version de devis ou de désignation d’ouvrage, soumise au contrôle du professionnel',
-    'Rédiger un compte rendu, une trame de DOE ou de PV à partir de notes, avec relecture humaine',
-    'Créer des emails et contenus professionnels, et anonymiser ses documents avant tout usage de l’IA',
-  ],
+  outcomes: [...getFormationByCode('NIV-01')!.objectifs],
   outcomesDescription:
     'Structurer devis, CR et emails avec l’IA — le professionnel valide prix, métrés et conformité.',
   pedagogicalNote: 'L’IA prépare et structure. Le professionnel contrôle et valide.',
@@ -237,72 +231,15 @@ const NIV_01: CatalogueFormationPageContent = {
     'Checklist de validation humaine',
     'Certificat de réalisation',
   ],
-  programIntro: '4 h (9h–13h) · 70 % pratique · ChatGPT et Claude.',
-  programModules: [
+  publicPrerequisites: [
     {
-      title: 'MODULE 1 — Comprendre l’IA : littératie, outils et bonnes pratiques (60 min)',
-      points: [
-        'Panorama des outils',
-        'ChatGPT et Claude : fonctionnement, versions gratuites et payantes',
-        'Ce que l’IA fait bien dans une entreprise du BTP… et ce qu’elle ne fait pas',
-        'Méthode de prompt CRAFT',
-        'Contexte, Rôle, Action, Format, Ton',
-        'Exercices guidés sur des cas métier apportés par les participants',
-        'Littératie IA et conformité',
-        'Obligation de maîtrise de l’IA (art. 4 du règlement UE 2024/1689)',
-        'Erreurs fréquentes, réponses inventées et relecture systématique',
-        'Confidentialité des données',
-        'RGPD, anonymisation des documents, paramètres de confidentialité',
-        'Repères pour une charte d’usage de l’IA dans l’entreprise',
-        'Livrable : Fiche mémo CRAFT + checklist d’anonymisation + repères de charte d’usage IA',
-      ],
-    },
-    {
-      title: 'MODULE 2 — Devis et chiffrage (60 min)',
-      points: [
-        'Structurer une désignation d’ouvrage',
-        'Descriptif clair par lot, unités et prestations',
-        'Reformuler un devis existant pour le rendre plus lisible',
-        'Préparer des variantes',
-        'Options, plus-values et moins-values',
-        'Présentation commerciale du devis au client',
-        'Contrôler avant envoi',
-        'Checklist de contrôle du devis',
-        'Prix, quantités, métrés et références DTU : vérification par le professionnel — l’IA ne chiffre pas',
-        'Livrable : Trame de devis + checklist de contrôle avant envoi',
-      ],
-    },
-    {
-      title: 'MODULE 3 — Documents de chantier (60 min)',
-      points: [
-        'Compte rendu de chantier',
-        'À partir de notes ou d’une dictée : présents, décisions, actions qui / quoi / quand',
-        'Reprise des points non soldés',
-        'DOE et PV de réception',
-        'Trame de DOE et liste des pièces à réunir',
-        'Trame de PV de réception',
-        'Réserves et suivi',
-        'Tableau de suivi de levée des réserves',
-        'Emails de suivi et de relance des entreprises',
-        'Livrable : Trames de CR, DOE, PV et suivi des réserves',
-      ],
-    },
-    {
-      title: 'MODULE 4 — Communication professionnelle et bilan (60 min)',
-      points: [
-        'Emails et relances',
-        'Emails commerciaux, relances clients et fournisseurs',
-        'Adapter le ton au destinataire (client, MOE, fournisseur)',
-        'Valoriser ses chantiers',
-        'Fiche de présentation d’une réalisation',
-        'Contenus pour les réseaux sociaux et calendrier éditorial simple',
-        'Bilan de session (15 min)',
-        'Auto-positionnement de sortie et plan d’action individuel',
-        'Questionnaire de satisfaction et remise des attestations',
-        'Livrable : Bibliothèque de prompts BTP + plan d’action individuel',
-      ],
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-01').prerequis],
     },
   ],
+  programIntro: '4 h (9h–13h) · 70 % pratique · ChatGPT et Claude.',
+  programmeHeading: 'Le programme de la formation (4 h)',
+  programModules: programmeModulesFromOfc('NIV-01'),
   workflow: [
     'Cadrer l’objectif et le format.',
     'Fournir des sources anonymisées.',
@@ -382,14 +319,7 @@ const NIV_02: CatalogueFormationPageContent = {
       texte: 'Le plan est difficile à aligner sur les critères et pondérations du RC.',
     },
   ],
-  outcomes: [
-    'Organiser les pièces d’un DCE avant analyse',
-    'Extraire les exigences importantes avec leurs sources',
-    'Comparer le RC, le CCTP, le CCAP et la DPGF',
-    'Créer une checklist des points à vérifier avant le chiffrage',
-    'Structurer un mémoire technique selon les critères du RC',
-    'Réutiliser une méthode de travail sur les prochains dossiers',
-  ],
+  outcomes: [...getFormationByCode('NIV-02')!.objectifs],
   outcomesDescription:
     'Méthode pour analyser un DCE, préparer le chiffrage et structurer un mémoire — contrôle humain avant dépôt.',
   practicalCase: {
@@ -432,105 +362,15 @@ const NIV_02: CatalogueFormationPageContent = {
   ],
   publicPrerequisites: [
     {
-      title: 'Prérequis pédagogiques',
-      items: [
-        'Connaître le fonctionnement général d’un appel d’offres',
-        'Avoir les bases d’une IA générative (ou le niveau 1)',
-      ],
-    },
-    {
-      title: 'Prérequis techniques',
-      items: [
-        'Ordinateur et accès aux outils utilisés',
-        'Abonnement professionnel à l’outil de session',
-        'Documents du fil rouge, anonymisés',
-      ],
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-02').prerequis],
     },
   ],
   intraExtraBullets: ['Dossier fil rouge de l’entreprise'],
   interExtraBullets: ['Dossier pédagogique commun'],
   programIntro: '7 h · 70 % pratique · fil rouge appels d’offres.',
-  programModules: [
-    {
-      title: 'Accueil, cadrage et positionnement — 15 min',
-      points: [
-        'Vérification des prérequis',
-        'Présentation du dossier fil rouge',
-        'Objectifs et règles de confidentialité',
-      ],
-    },
-    {
-      title: 'Module 1 — Comprendre le dossier de consultation — 45 min',
-      competence: 'Organiser les pièces et cadrer l’analyse du DCE',
-      points: [
-        'Rôle du RC, du CCAP, du CCTP, de la DPGF et du BPU',
-        'Organisation des fichiers dans un Projet Claude (ou conversation dédiée ChatGPT)',
-        'Cycle Cadrer → sources anonymisées → analyser → produire → contrôler dans les PDF',
-        'Méthode de prompt avec citations des pièces sources',
-        'Limites de l’analyse automatisée — alternative si Projet indisponible',
-      ],
-      practice:
-        'Exercice pratique : classer le fil rouge et rédiger une consigne avec obligation de citation des pièces sources.',
-    },
-    {
-      title: 'Module 2 — Analyser et croiser les informations — 55 min',
-      competence: 'Extraire et croiser les exigences avec références',
-      points: [
-        'Extraction des exigences avec références (Claude / Artifacts)',
-        'Identification des délais, pénalités et documents attendus',
-        'Comparaison CCTP / DPGF : contradictions, informations manquantes',
-        'Liste de points à vérifier et retour aux documents sources (échantillon contrôlé)',
-      ],
-      practice:
-        'Exercice pratique : tableau d’écarts CCTP/DPGF — critère : références exactes, faits vs hypothèses.',
-    },
-    {
-      title: 'Module 3 — Préparer le chiffrage — 45 min',
-      competence: 'Préparer une checklist de chiffrage contrôlée',
-      points: [
-        'Checklist des prestations, unités et quantités à partir des pièces',
-        'Comparaison avec un ancien devis (analyse tabulaire ChatGPT si accessible)',
-        'Identification des écarts apparents et questions à la maîtrise d’œuvre',
-        'L’IA ne calcule pas le prix définitif — quantités, métrés, déboursés, marges et prix sont contrôlés par l’entreprise',
-      ],
-      practice:
-        'Exercice pratique : checklist chiffrage — critère : échantillon recalculé manuellement par le professionnel.',
-    },
-    {
-      title: 'Module 4 — Construire un mémoire technique — 70 min',
-      competence: 'Structurer un mémoire aligné sur les critères du RC',
-      points: [
-        'Lecture des critères et pondérations du RC',
-        'Création du plan (Canvas ChatGPT ou Artifacts Claude)',
-        'Sélection des preuves réelles de l’entreprise',
-        'Rédaction guidée d’une section + grille d’audit avant dépôt',
-        'Contrôle des affirmations et engagements — décision finale humaine',
-      ],
-      practice:
-        'Exercice pratique : plan de mémoire + brouillon d’une section avec grille d’audit avant dépôt.',
-    },
-    {
-      title: 'Module 5 — Atelier fil rouge : répondre à une consultation de bout en bout — 175 min',
-      competence: 'Enchaîner toute la méthode sur un même dossier anonymisé',
-      points: [
-        'Du classement du DCE au tableau d’exigences sourcé et au tableau d’écarts CCTP/DPGF',
-        'Liste de questions à adresser à la maîtrise d’œuvre',
-        'Rédaction et audit croisé de deux sections du mémoire technique en binôme',
-        'Checklist avant dépôt et bibliothèque de prompts réutilisable pour les prochains dossiers',
-      ],
-      practice:
-        'Livrable : dossier de réponse fil rouge contrôlé + bibliothèque de prompts AO.',
-    },
-    {
-      title: 'Clôture — Bilan, plan d’action et évaluation — 15 min',
-      points: [
-        'Checklist finale avant dépôt',
-        'Plan d’action individuel',
-        'Évaluation des acquis (livrables) distincte du questionnaire de satisfaction',
-        'Ressources remises',
-      ],
-    },
-  ],
+  programmeHeading: 'Le programme de la formation (7 h)',
+  programModules: programmeModulesFromOfc('NIV-02'),
   programLinks: [
     {
       prefix: 'Avant la session, vous pouvez télécharger le',
@@ -602,12 +442,7 @@ const NIV_03: CatalogueFormationPageContent = {
       texte: 'Situations, PV de réserves, DOE et courriers de clôture — avec relecture humaine.',
     },
   ],
-  outcomes: [
-    'Utiliser et adapter les skills Claude de la bibliothèque BTP OFC (activer, personnaliser, créer un skill)',
-    'Préparer et démarrer un chantier avec l’IA : CCTP, DPGF, DICT, OS, planning',
-    'Sécuriser le chantier (PPSPS, DUERP, SOGED) et piloter le quotidien (CR, suivi, ST, métré, budget)',
-    'Gérer l’administratif jusqu’à la réception : situations, réserves, DOE, litiges',
-  ],
+  outcomes: [...getFormationByCode('NIV-03')!.objectifs],
   outcomesDescription:
     'Formation IA appliquée à la conduite de travaux : industrialiser l’analyse CCTP/DPGF, la sécurité chantier, les comptes rendus et le DOE avec des skills Claude — validation humaine avant tout envoi.',
   practicalCase: {
@@ -632,25 +467,16 @@ const NIV_03: CatalogueFormationPageContent = {
   ],
   publicPrerequisites: [
     {
-      title: 'Prérequis pédagogiques',
-      items: [
-        'Savoir utiliser un ordinateur et rédiger en français',
-        'Niveau 1 ou pratique déjà d’une IA générative',
-      ],
-    },
-    {
-      title: 'Prérequis techniques',
-      items: [
-        'Ordinateur portable, connexion internet, compte Claude Pro recommandé',
-        'Documents de chantier anonymisés (CCTP, CR, modèles ST…)',
-      ],
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-03').prerequis],
     },
   ],
   intraExtraBullets: ['Suivi visio J+30 inclus'],
   programIntro:
     '7 h · 70 % pratique sur vos documents chantier (installation, suivi, gestion). Réception : module TRA-05 du parcours Conducteur de travaux.',
   programmeMethodsBullets: [...NIV03_PEDAGOGICAL_METHODS],
-  programModules: mapProgrammeBlocsToCatalogueModules(NIV03_PROGRAMME_BLOCS),
+  programmeHeading: 'Le programme de la formation (7 h)',
+  programModules: programmeModulesFromOfc('NIV-03'),
   programLinks: [
     {
       prefix: 'Pour les bases IA, voir la',
@@ -724,13 +550,7 @@ const NIV_04: CatalogueFormationPageContent = {
       texte: 'Scripts et lots documentaires difficiles à fiabiliser et réutiliser.',
     },
   ],
-  outcomes: [
-    'Structurer l’usage de Claude avec Projets et une bibliothèque de skills BTP',
-    'Déléguer la production documentaire à Cowork en autonomie supervisée',
-    'Connecter Claude à la messagerie, au drive et à l’agenda en sécurisant les données',
-    'Automatiser des tâches répétitives avec Claude Code',
-    'Fiabiliser skills, connecteurs et automatisations avec validation humaine',
-  ],
+  outcomes: [...getFormationByCode('NIV-04')!.objectifs],
   outcomesDescription:
     'Industrialiser Projets, skills, Cowork et connecteurs Claude sur vos cas BTP — relecture humaine systématique.',
   deliverables: [
@@ -743,23 +563,14 @@ const NIV_04: CatalogueFormationPageContent = {
   ],
   publicPrerequisites: [
     {
-      title: 'Prérequis pédagogiques',
-      items: [
-        'Utilisation régulière de Claude déjà acquise',
-        'Niveau 1 ou équivalent sur les bases IA BTP',
-      ],
-    },
-    {
-      title: 'Prérequis techniques',
-      items: [
-        'Abonnement Claude Pro actif avec « Exécution de code »',
-        'Pièces de chantier anonymisées (CCTP, modèles, dossiers)',
-      ],
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-04').prerequis],
     },
   ],
   programIntro:
     '7 h (1 journée) · Projets, Cowork, connecteurs, Claude Code et atelier intégrateur · 70 % pratique. Pour aller plus loin côté maîtrise d’œuvre, voir le tutoriel skill Claude MOE dans les liens ci-dessous.',
-  programModules: mapProgrammeBlocsToCatalogueModules(NIV04_PROGRAMME_BLOCS),
+  programmeHeading: 'Le programme de la formation (7 h)',
+  programModules: programmeModulesFromOfc('NIV-04'),
   pdfHref: LINKS.pdfProgrammeMaitriserClaudeBtpNiv04,
   programLinks: [
     {
@@ -787,7 +598,7 @@ const NIV_05: CatalogueFormationPageContent = {
   levelBadgeLabel: 'Niveau 2 — Avancé',
   heroPublicLine:
     'Maîtres d’œuvre de conception et d’exécution, bureaux d’études, économistes de la construction, MOE, pilotes OPC, conducteurs de travaux MOE et assistants travaux.',
-  programmeHeading: 'Programme — 6 modules (7 h · 420 min)',
+  programmeHeading: 'Le programme de la formation (7 h)',
   heroFacts: [
     `${formationDureeAfficheeParNiveau(2)} (1 journée)`,
     '70 % de pratique',
@@ -820,13 +631,7 @@ const NIV_05: CatalogueFormationPageContent = {
       texte: 'Actes contractuels, listes de réserves et suivi GPA à tenir à jour sans perte de temps.',
     },
   ],
-  outcomes: [
-    'Construire des prompts et un cadre d’usage IA adaptés aux missions MOE',
-    'Préparer des CCTP, descriptifs et trames de DPGF avec contrôles professionnels',
-    'Analyser un DCE, comparer les offres et produire une synthèse sourcée',
-    'Rédiger des comptes rendus et des plannings courts à partir de notes ou dictées',
-    'Préparer ordres de service, tableaux de réserves et pièces de réception',
-  ],
+  outcomes: [...getFormationByCode('NIV-05')!.objectifs],
   outcomesDescription:
     'CCTP, DPGF, DCE, CR, OS et réserves — ChatGPT et Claude, de la conception au suivi de chantier.',
   practicalCase: {
@@ -850,15 +655,8 @@ const NIV_05: CatalogueFormationPageContent = {
   ],
   publicPrerequisites: [
     {
-      title: 'Prérequis pédagogiques',
-      items: ['Aisance avec les outils numériques — aucun prérequis IA'],
-    },
-    {
-      title: 'Prérequis techniques',
-      items: [
-        'Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur chaque poste — non inclus',
-        'CCTP types, DCE, DPGF, CR, OS et listes de réserves réels (anonymisés)',
-      ],
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-05').prerequis],
     },
   ],
   iaLimits: [
@@ -870,13 +668,18 @@ const NIV_05: CatalogueFormationPageContent = {
   ateliersReels: ATELIERS_REELS_NIV05,
   programIntro:
     '7 h · 70 % pratique · 6 modules · ateliers sur vos dossiers MOE (anonymisés si besoin).',
-  programModules: mapProgrammeBlocsToCatalogueModules(NIV05_PROGRAMME_BLOCS),
+  programModules: programmeModulesFromOfc('NIV-05'),
   pdfHref: LINKS.pdfProgrammeIaMaitriseOeuvre,
   programLinks: [
     {
       prefix: 'À lire :',
       href: LINKS.blogClaudeIaMaitriseOeuvre,
       label: "12 usages de Claude en maîtrise d'œuvre",
+    },
+    {
+      prefix: 'Pour aller plus loin —',
+      href: LINKS.blogFormerMaitriseOeuvreIaSkills,
+      label: "la méthode un skill par cas d'usage",
     },
     {
       prefix: 'Pour le pilotage chantier côté entreprise, voir la',
@@ -939,7 +742,7 @@ const NIV_10: CatalogueFormationPageContent = {
     'L’IA génère une première version. Vous validez le périmètre, les tests et la responsabilité du projet.',
   painPointsTitle: 'Pourquoi vos idées d’outils BTP restent au stade de projet ?',
   painPoints: [],
-  outcomes: DEV_WEB_IA_OBJECTIFS,
+  outcomes: [...getFormationByCode('NIV-10')!.objectifs],
   outcomesDescription:
     'Objectifs pédagogiques observables — le déroulé détaillé figure dans la section programme (14 h).',
   deliverablesIntro:
@@ -956,8 +759,15 @@ const NIV_10: CatalogueFormationPageContent = {
   ],
   interExtraBullets: [`Session inter — 14 heures — 2 jours, ${DEV_WEB_IA_EFFECTIF_LABEL}`],
   intraExtraBullets: ['Session intra en présentiel dans vos locaux en Île-de-France'],
+  publicPrerequisites: [
+    {
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-10').prerequis],
+    },
+  ],
   programIntro: `${DEV_WEB_IA_PARCOURS_14H_SECTION.intro} · 70 % pratique.`,
-  programModules: getDevWebIaCatalogueProgramModules14h(),
+  programmeHeading: 'Le programme de la formation (14 h)',
+  programModules: programmeModulesFromOfc('NIV-10'),
   pdfHref: LINKS.pdfProgrammeDeveloppementWebIaSansCoder14h,
   instructorTitle: 'Qui conçoit et encadre la formation ?',
   instructorBody:
@@ -988,7 +798,7 @@ const NIV_13: CatalogueFormationPageContent = {
   painPointsTitle: '',
   painPoints: [],
   objectivesTitle: 'Après la formation, vous saurez',
-  outcomes: [...AGENTS_IA_AUTONOMES_OUTCOMES],
+  outcomes: [...getFormationByCode('NIV-13')!.objectifs],
   outcomesDescription:
     'Concevoir un prototype d’agent sur un processus réel, avec fiche de mission, grille de tests et plan de supervision.',
   deliverables: [...AGENTS_IA_DELIVERABLES],
@@ -996,25 +806,15 @@ const NIV_13: CatalogueFormationPageContent = {
   publicPrerequisites: [
     {
       title: 'Prérequis',
-      items: [
-        'Utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple',
-        'Apporter un ordinateur, un processus décrit et des exemples anonymisés ou fictifs',
-        'Compte Make et accès Claude Code ou Codex selon le prototype — non inclus dans le tarif, vérifiés avant la session',
-      ],
+      items: [requireProgrammeOfc('NIV-13').prerequis],
     },
   ],
   programIntro:
     '14 h sur 2 jours (dont 10 h de pratique) · Make pour relier les outils · Claude Code ou Codex selon le prototype · un cas au choix parmi devis, CR ou demandes d’intervention.',
   pdfHref: LINKS.pdfProgrammeAgentsIaBtpNiv13,
   programmeMethodsBullets: [...NIV13_PEDAGOGICAL_METHODS],
-  programModules: NIV13_PROGRAMME_BLOCS.map((m) => ({
-    title: m.title,
-    points: [...m.points],
-    practice: m.practice,
-    competence: m.competence,
-    deliverable: m.deliverable,
-  })),
-  programmeHeading: 'Programme détaillé — 8 modules · 14 h sur 2 jours',
+  programModules: programmeModulesFromOfc('NIV-13'),
+  programmeHeading: 'Le programme de la formation (14 h)',
   workflow: [
     'Choisir le processus et rédiger la fiche de mission.',
     'Construire le prototype dans un environnement de test.',
@@ -1071,7 +871,7 @@ const NIV_14: CatalogueFormationPageContent = {
   painPointsTitle: '',
   painPoints: [],
   objectivesTitle: 'Après la formation, vous saurez',
-  outcomes: [...AUTOMATISER_TACHES_IA_OUTCOMES],
+  outcomes: [...getFormationByCode('NIV-14')!.objectifs],
   outcomesDescription:
     'Relier vos outils, intégrer une étape IA et fiabiliser un scénario sur un cas métier BTP.',
   deliverables: [...AUTOMATISER_TACHES_IA_DELIVERABLES],
@@ -1080,24 +880,13 @@ const NIV_14: CatalogueFormationPageContent = {
   publicPrerequisites: [
     {
       title: 'Prérequis',
-      items: [
-        'Savoir utiliser un ordinateur, une messagerie et un tableur',
-        'Pratique de ChatGPT ou Claude, ou avoir suivi le niveau 1 IA BTP',
-        'Compte Make actif (offre compatible modules utilisés) — non inclus dans le tarif',
-        'Données d’exemple ou documents anonymisés pour l’atelier',
-      ],
+      items: [requireProgrammeOfc('NIV-14').prerequis],
     },
   ],
   programIntro:
     '14 h sur 2 jours · 8 modules · Make — relances de devis, suivi des actions de chantier ou traitement des demandes d’intervention.',
-  programModules: NIV14_PROGRAMME_MODULES.map((m) => ({
-    title: m.title,
-    points: [...m.points],
-    practice: m.practice,
-    competence: m.competence,
-    deliverable: m.deliverable,
-  })),
-  programmeHeading: 'Programme détaillé — 14 h sur 2 jours',
+  programModules: programmeModulesFromOfc('NIV-14'),
+  programmeHeading: 'Le programme de la formation (14 h)',
   pdfHref: LINKS.pdfProgrammeAutomatiserTachesIaBtp,
   iaLimits: [
     { iaAide: 'Enchaîner des étapes entre outils sur un déclencheur', validation: 'Périmètre, données et autorisations' },
@@ -1146,18 +935,20 @@ const NIV_09: CatalogueFormationPageContent = {
   pedagogicalNote: 'L’IA prépare et structure. Le professionnel contrôle et valide avant tout envoi.',
   painPointsTitle: '',
   painPoints: [],
-  outcomes: [...ASSISTANTS_IA_OBJECTIFS],
+  outcomes: [...getFormationByCode('NIV-09')!.objectifs],
   outcomesDescription:
     'À l’issue de la journée, vous savez concevoir, tester et préparer le déploiement d’assistants IA sur ChatGPT et Claude — sans développer d’application.',
   deliverables: [],
-  publicPrerequisites: [{ title: 'Prérequis techniques et pédagogiques', items: ASSISTANTS_IA_PREREQUIS_ITEMS }],
+  publicPrerequisites: [
+    {
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-09').prerequis],
+    },
+  ],
   programIntro: ASSISTANTS_IA_PROPOSITION_VALEUR,
   programmeMethodsBullets: [...ASSISTANTS_IA_PEDAGOGIE],
-  programModules: ASSISTANTS_IA_MODULES.map((m) => ({
-    title: `${m.heading.replace(/^Module \d+ — /, '')} (${m.duree})`,
-    points: [...m.points],
-    practice: m.atelier,
-  })),
+  programmeHeading: 'Le programme de la formation (7 h)',
+  programModules: programmeModulesFromOfc('NIV-09'),
   pdfHref: LINKS.pdfProgrammeAssistantsIaPersonnalisesBtp,
   interExtraBullets: [
     'Inter-entreprises : sessions collectives en Île-de-France',
@@ -1237,13 +1028,7 @@ const NIV_11: CatalogueFormationPageContent = {
       texte: 'CR de comité de pilotage, tableau de bord et notes d’alerte à produire vite.',
     },
   ],
-  outcomes: [
-    'Appliquer les règles de confidentialité et une charte de bonnes pratiques avant tout usage de l’IA en AMO',
-    'Choisir entre ChatGPT et Claude selon la tâche et structurer ses demandes avec la méthode CRAFT',
-    'Analyser une consultation (MOE, entreprises, contrôleur technique, CSPS) et préparer une grille et un rapport d’analyse des offres',
-    'Piloter les intervenants : revue des livrables MOE, suivi du contrôleur technique et du CSPS, CR de pilotage et note d’alerte MOA',
-    'Construire des assistants « Consultations » et « Pilotage » réutilisables, avec validation humaine systématique',
-  ],
+  outcomes: [...getFormationByCode('NIV-11')!.objectifs],
   outcomesDescription:
     'Consultations, analyse des offres et pilotage des intervenants pour l’AMO — ChatGPT et Claude, validation humaine.',
   practicalCase: {
@@ -1268,16 +1053,8 @@ const NIV_11: CatalogueFormationPageContent = {
   ],
   publicPrerequisites: [
     {
-      title: 'Prérequis pédagogiques',
-      items: ['Aisance avec les outils numériques — aucun prérequis IA'],
-    },
-    {
-      title: 'Prérequis techniques',
-      items: [
-        'Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur chaque poste — non inclus',
-        'Connecteurs Microsoft 365 validés par l’administrateur informatique, si utilisés',
-        'Consultations et dossiers d’opération réels (anonymisés)',
-      ],
+      title: 'Prérequis',
+      items: [requireProgrammeOfc('NIV-11').prerequis],
     },
   ],
   iaLimits: [
@@ -1296,7 +1073,7 @@ const NIV_11: CatalogueFormationPageContent = {
   hideHeroEnBref: true,
   programmeHeading: 'Le programme de la formation (7 h)',
   programIntro: '7 h · 70 % pratique · ateliers sur vos consultations et opérations (anonymisées si besoin).',
-  programModules: mapProgrammeBlocsToCatalogueModules(NIV11_PROGRAMME_BLOCS),
+  programModules: programmeModulesFromOfc('NIV-11'),
   pdfHref: LINKS.pdfProgrammeIaAssistanceMaitriseOuvrage,
   programLinks: [
     {
