@@ -426,7 +426,7 @@ export function HeaderNavDropdown({
   return (
     <div
       ref={zoneRef}
-      className="relative flex w-full min-w-0 shrink-0 items-stretch justify-center lg:w-auto lg:max-w-none lg:flex-none"
+      className="relative flex w-full min-w-0 shrink-0 items-center justify-center lg:w-auto lg:max-w-none lg:flex-none"
       data-header-nav-zone={item.id}
       onPointerEnter={() => desktopHover?.onZoneEnter(item.id)}
       onPointerLeave={() => desktopHover?.onZoneLeave(item.id)}
@@ -463,10 +463,10 @@ export function HeaderNavDropdown({
           }}
         >
           <ChevronDown
-            size={17}
-            strokeWidth={2.25}
-            className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
-              open ? 'rotate-180' : ''
+            size={14}
+            strokeWidth={2}
+            className={`shrink-0 opacity-60 transition-transform duration-150 motion-reduce:transition-none ${
+              open ? 'rotate-180 opacity-100' : ''
             }`}
             aria-hidden
           />
@@ -478,13 +478,13 @@ export function HeaderNavDropdown({
           data-header-dropdown=""
           className="header-nav-dropdown-panel fixed z-[60]"
           style={{
-            top: `${panelFixedStyle.top}px`,
+            top: `${panelFixedStyle.top + 6}px`,
             left: `${panelFixedStyle.left}px`,
             width: `${panelFixedStyle.width}px`,
           }}
         >
           <div
-            className="pointer-events-none absolute inset-x-0 -top-1 h-2"
+            className="pointer-events-none absolute inset-x-0 -top-2 h-3"
             aria-hidden
           />
           <div
@@ -591,7 +591,7 @@ function HeaderMobileFormationsDualGroups({
         const isOpen = openGroup === groupKey;
         const panelId = `header-mobile-formations-group-${groupKey.replace(/\s+/g, '-')}`;
         return (
-          <li key={groupKey} className="rounded-xl border border-slate-100 bg-slate-50/50">
+          <li key={groupKey} className="rounded-[12px] border border-[#E2E8F0] bg-[#F8FAFC]">
             <button
               type="button"
               className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2.5 text-left"
@@ -600,24 +600,24 @@ function HeaderMobileFormationsDualGroups({
               onClick={() => setOpenGroup(isOpen ? null : groupKey)}
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-slate-900">{group.label}</span>
+                <span className="block text-sm font-semibold text-[#0F172A]">{group.label}</span>
                 {group.description ? (
-                  <span className="mt-0.5 block text-xs font-normal text-slate-500">
+                  <span className="mt-0.5 block text-xs font-normal text-[#64748B]">
                     {group.description}
                   </span>
                 ) : null}
               </span>
               <ChevronDown
-                size={18}
-                strokeWidth={2.25}
-                className={`shrink-0 text-slate-400 transition-transform duration-200 motion-reduce:transition-none ${
+                size={16}
+                strokeWidth={2}
+                className={`shrink-0 text-[#94A3B8] transition-transform duration-150 motion-reduce:transition-none ${
                   isOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden
               />
             </button>
             {isOpen && group.children?.length ? (
-              <ul id={panelId} className="border-t border-slate-100 px-1 pb-2 pt-1">
+              <ul id={panelId} className="border-t border-[#E2E8F0] px-1 pb-2 pt-1">
                 <HeaderMobileNavLinks
                   links={group.children}
                   pathname={pathname}
@@ -672,7 +672,7 @@ export function HeaderMobileNavSection({
               aria-current={itemActive ? 'page' : undefined}
               onClick={onNavigate}
               className={`header-mobile-section__link min-w-0 flex-1 ${
-                itemActive ? 'font-semibold text-[#2563EB]' : 'font-medium text-slate-900'
+                itemActive ? 'font-semibold text-[#377CF3]' : 'font-medium text-[#0F172A]'
               }`}
             >
               {icon}
@@ -686,12 +686,12 @@ export function HeaderMobileNavSection({
               aria-controls={panelId}
               aria-haspopup="true"
               aria-label={`Ouvrir le menu ${item.label}`}
-              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl text-slate-600"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             >
               <ChevronDown
-                size={18}
-                strokeWidth={2.25}
-                className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+                size={16}
+                strokeWidth={2}
+                className={`shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
                   expanded ? 'rotate-180' : ''
                 }`}
                 aria-hidden
@@ -704,7 +704,7 @@ export function HeaderMobileNavSection({
             aria-current={itemActive ? 'page' : undefined}
             onClick={onNavigate}
             className={`header-mobile-section__link ${
-              itemActive ? 'font-semibold text-[#2563EB]' : 'font-medium text-slate-900'
+              itemActive ? 'font-semibold text-[#377CF3]' : 'font-medium text-[#0F172A]'
             }`}
           >
             {icon}

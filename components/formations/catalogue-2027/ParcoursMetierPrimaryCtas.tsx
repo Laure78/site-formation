@@ -73,7 +73,7 @@ function ProgrammeCta({
   );
 }
 
-/** Deux CTA canoniques — « Recevoir le programme » puis « Demander un devis ». */
+/** Deux CTA canoniques — « Télécharger le programme » puis « Demander un devis ». */
 export function ParcoursMetierPrimaryCtas({ variant = 'hero', className }: Props) {
   const { parcours, openContactForm } = useParcoursModuleSelection();
   const btn = BTN_CLASS[variant];

@@ -300,14 +300,6 @@ export const DEV_WEB_IA_OBJECTIFS = [
 /** Modules programme NIV-10 — source programmes-ofc-2026-10-17.json */
 export const DEV_WEB_IA_PROGRAM_MODULES = [
   {
-    title: 'Accueil, cadrage et positionnement — 15 min',
-    points: [
-      'Émargement, présentation des objectifs et du déroulé',
-      'Recueil des attentes et auto-positionnement d’entrée sur les objectifs visés',
-      'Présentation des idées de projet : suivi de chantier, planning d’interventions, suivi des devis, tableau de bord, espace client',
-    ],
-  },
-  {
     title: 'Module 1 — Cadrer et préparer son projet — 1 h 15',
     points: [
       'Utilisateurs, besoin métier, fonctions prioritaires — périmètre de la première version',
@@ -335,14 +327,6 @@ export const DEV_WEB_IA_PROGRAM_MODULES = [
       'Scénario de test sur les fonctions principales — demandes de correction précises à l’IA',
       'Sauvegarde du projet et précautions sur les données personnelles',
       'Feuille de route personnelle et prochaines étapes',
-    ],
-  },
-  {
-    title: 'Bilan, plan d’action et évaluation — 15 min',
-    points: [
-      'Présentation de sa première version au groupe',
-      'Auto-positionnement de sortie et plan d’action individuel à 30 jours',
-      'Questionnaire de satisfaction et remise des attestations',
     ],
   },
 ] as const;

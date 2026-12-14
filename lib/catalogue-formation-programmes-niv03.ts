@@ -3,17 +3,6 @@ import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/P
 /** Programme NIV-03 — source programmes-ofc-2026-10-17.json */
 export const NIV03_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
-    heading: 'ACCUEIL — Accueil, cadrage et positionnement',
-    meta: '15 min',
-    objectifs: [
-      'Ouverture de session',
-      'Émargement, présentation des objectifs et du déroulé',
-      'Recueil des attentes et auto-positionnement d’entrée sur les objectifs visés',
-      'Présentation du chantier fil rouge : un chantier de bâtiment, du CCTP à la réception',
-    ],
-    livrable: 'Attentes recueillies et fil rouge de la session posé',
-  },
-  {
     heading: 'MODULE 1 — Installation et démarrage de chantier',
     meta: '55 min',
     objectifs: [
@@ -85,18 +74,6 @@ export const NIV03_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
       'Grille de contrôle humain avant envoi (prix, engagements, données personnelles)',
     ],
     livrable: 'Méthode chantier complète testée + 2 skills personnalisés documentés',
-  },
-  {
-    heading: 'CLÔTURE — Bilan, plan d’action et évaluation',
-    meta: '10 min',
-    objectifs: [
-      'Clôture de session',
-      'Prise de rendez-vous du point de suivi en visio à J+30',
-      'Auto-positionnement de sortie et mesure de la progression sur les objectifs',
-      'Plan d’action individuel : 3 actions concrètes à mettre en place à 30 jours',
-      'Questionnaire de satisfaction à chaud et remise des attestations',
-    ],
-    livrable: 'Plan d’action individuel à 30 jours + attestation individuelle de fin de formation',
   },
 ];
 

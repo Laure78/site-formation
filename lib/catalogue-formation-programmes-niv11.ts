@@ -80,15 +80,4 @@ export const NIV11_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
     ],
     livrable: 'Assistants AMO opérationnels + trame de rapport d’analyse des offres testée',
   },
-  {
-    heading: 'CLÔTURE — Bilan, plan d’action et évaluation',
-    meta: '10 min',
-    objectifs: [
-      'Clôture de session',
-      'Auto-positionnement de sortie et mesure de la progression',
-      'Plan d’action individuel : 3 actions concrètes à 30 jours',
-      'Questionnaire de satisfaction à chaud et remise des attestations',
-    ],
-    livrable: 'Plan d’action individuel à 30 jours + attestation individuelle de fin de formation',
-  },
 ];

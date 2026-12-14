@@ -52,7 +52,6 @@ export const PROGRAMME_CONTENU_CATALOGUE: Record<FormationCode, readonly string[
     'Séquence 5 — CR de chantier et rapport quotidien (35 min)',
     'Séquence 6 — Planning de chantier court (30 min)',
     'Séquence 7 — Emails récurrents (30 min)',
-    'Clôture — Bilan, plan d’action et évaluation (15 min)',
   ],
   'NIV-11': programmeContenuLinesFromOfc('NIV-11'),
   'NIV-06': [

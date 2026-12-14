@@ -53,6 +53,9 @@ export function FormateurHubMaquettePortrait({
               style={{
                 objectPosition:
                   portrait.objectPosition ?? FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION,
+                ...(portrait.objectScale != null && portrait.objectScale !== 1
+                  ? { transform: `scale(${portrait.objectScale})` }
+                  : {}),
               }}
               sizes="(max-width: 768px) 45vw, (max-width: 1200px) 30vw, 280px"
               priority={priority}

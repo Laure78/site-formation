@@ -3,7 +3,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { PHOTOS } from '@/lib/photos';
 import { FormationsCatalogueMaquetteHero } from '@/components/formations/catalogue-2027/FormationsCatalogueMaquetteHero';
-import { FormationsCatalogueFormatsBar } from '@/components/formations/catalogue-2027/FormationsCatalogueFormatsBar';
 import { FormationsIaDisponibles } from '@/components/formations/catalogue-2027/FormationsIaDisponibles';
 import { FormationsCatalogueMenuiserieBanner } from '@/components/formations/catalogue-2027/FormationsCatalogueMenuiserieBanner';
 import { FormationsCatalogueMethodePedagogique } from '@/components/formations/catalogue-2027/FormationsCatalogueMethodePedagogique';
@@ -66,7 +65,6 @@ export default function FormationsPage() {
       <FormationsCatalogueMaquetteHero />
 
       <div className="mx-auto max-w-[80rem] space-y-12 px-4 pb-10 pt-8 sm:px-6 md:space-y-14 lg:px-8 lg:pb-12">
-        <FormationsCatalogueFormatsBar />
         <p className="text-center text-sm text-slate-600">
           <Link href={LINKS.datesEtLieux} className="font-semibold text-[#377CF3] hover:underline">
             Dates et lieux des sessions inter

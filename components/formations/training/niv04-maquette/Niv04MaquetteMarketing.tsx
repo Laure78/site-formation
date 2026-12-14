@@ -84,7 +84,7 @@ export function Niv04MaquetteMarketing({
       className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
     >
       <Download className="h-4 w-4 shrink-0" aria-hidden />
-      Recevoir le programme
+      Télécharger le programme
     </a>
   ) : (
     <Link
@@ -92,7 +92,7 @@ export function Niv04MaquetteMarketing({
       className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
     >
       <Download className="h-4 w-4 shrink-0" aria-hidden />
-      Recevoir le programme
+      Télécharger le programme
     </Link>
   );
 

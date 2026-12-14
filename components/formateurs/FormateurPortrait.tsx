@@ -66,11 +66,12 @@ export function FormateurPortraitView({
           width={portrait.width}
           height={portrait.height}
           className={isPortraitShape ? FORMATEUR_SHOWCASE_PORTRAIT_IMAGE : 'h-full w-full object-cover'}
-          style={
-            portrait.objectPosition
-              ? { objectPosition: portrait.objectPosition }
-              : undefined
-          }
+          style={{
+            ...(portrait.objectPosition ? { objectPosition: portrait.objectPosition } : {}),
+            ...(portrait.objectScale != null && portrait.objectScale !== 1
+              ? { transform: `scale(${portrait.objectScale})` }
+              : {}),
+          }}
           sizes={
             isSquareShape
               ? '88px'

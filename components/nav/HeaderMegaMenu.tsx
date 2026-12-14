@@ -45,7 +45,7 @@ export function HeaderMegaMenu({
       onPointerLeave={onPointerZoneLeave}
     >
       <div className="header-mega-menu__panel mx-auto max-h-[min(70vh,36rem)] max-w-[80rem] overflow-y-auto overscroll-contain px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.35)]">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_16px_40px_-20px_rgba(15,23,42,0.28)]">
           <div className="flex flex-col lg:flex-row">
             <div className="grid min-w-0 flex-1 gap-8 p-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10 lg:p-8">
               {columns.map((column) => (
@@ -55,12 +55,12 @@ export function HeaderMegaMenu({
                       href={column.href}
                       title={column.title}
                       onClick={onNavigate}
-                      className="font-display text-sm font-bold tracking-tight text-slate-900 transition-colors hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                      className="font-display text-sm font-bold tracking-tight text-[#0F172A] transition-colors hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
                     >
                       {column.title}
                     </Link>
                   ) : (
-                    <p className="font-display text-sm font-bold tracking-tight text-slate-900">
+                    <p className="font-display text-sm font-bold tracking-tight text-[#0F172A]">
                       {column.title}
                     </p>
                   )}
@@ -73,10 +73,10 @@ export function HeaderMegaMenu({
                             href={link.href}
                             title={link.title}
                             onClick={onNavigate}
-                            className={`header-mega-menu__link group block rounded-xl px-3 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
+                            className={`header-mega-menu__link group block rounded-[12px] px-3 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
                               active
-                                ? 'bg-[#EFF6FF] text-[#2563EB]'
-                                : 'text-slate-800 hover:bg-slate-50'
+                                ? 'bg-[#EFF6FF] text-[#377CF3]'
+                                : 'text-[#0F172A] hover:bg-[#F1F5F9]'
                             }`}
                           >
                             <span className="flex items-start justify-between gap-2">
@@ -102,8 +102,8 @@ export function HeaderMegaMenu({
             </div>
 
             {quickLinks.length > 0 ? (
-              <aside className="w-full shrink-0 border-t border-slate-100 bg-[#F8FAFC] p-6 lg:w-64 lg:border-l lg:border-t-0 lg:p-8">
-                <p className="font-display text-sm font-bold tracking-tight text-slate-900">
+              <aside className="w-full shrink-0 border-t border-[#E2E8F0] bg-[#F8FAFC] p-6 lg:w-64 lg:border-l lg:border-t-0 lg:p-8">
+                <p className="font-display text-sm font-bold tracking-tight text-[#0F172A]">
                   Accès rapides
                 </p>
                 <ul className="mt-4 space-y-1">
@@ -113,7 +113,7 @@ export function HeaderMegaMenu({
                         href={link.href}
                         title={link.title}
                         onClick={onNavigate}
-                        className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-white hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                        className="flex items-center justify-between gap-2 rounded-[12px] px-3 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-white hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
                       >
                         <span>{link.label}</span>
                         <span aria-hidden className="text-base leading-none text-slate-400">

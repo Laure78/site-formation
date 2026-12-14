@@ -23,7 +23,7 @@ type Props = {
 };
 
 /**
- * CTA hero catalogue — « Prendre RDV » + « Recevoir le programme » (réf. NIV-02).
+ * CTA hero catalogue — « Prendre RDV » + « Télécharger le programme » (réf. NIV-02).
  */
 export function TrainingFormationHeroActions({
   formationTitle,

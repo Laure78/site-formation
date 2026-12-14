@@ -22,6 +22,7 @@ function photoPortrait(
     width: number;
     height: number;
     objectPosition?: string;
+    objectScale?: number;
   },
 ): FormateurPortrait {
   return {
@@ -31,6 +32,7 @@ function photoPortrait(
     width: photo.width,
     height: photo.height,
     objectPosition: photo.objectPosition,
+    objectScale: photo.objectScale,
   };
 }
 

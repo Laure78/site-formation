@@ -25,6 +25,8 @@ export type FormateurPortrait =
       height: number;
       /** Cadrage `object-position` (portraits visage / épaules). */
       objectPosition?: string;
+      /** Échelle visuelle dans le cadre (&lt; 1 = tête plus petite, ex. portrait trop serré). */
+      objectScale?: number;
     }
   | {
       kind: 'initials';

@@ -5,7 +5,7 @@ export const PARCOURS_CONTACT_HEADINGS: Record<
   { title: string; lead: string }
 > = {
   programme: {
-    title: 'Recevoir le programme',
+    title: 'Télécharger le programme',
     lead:
       'Précisez le parcours ou les modules : nous vous envoyons le programme détaillé par email après étude de votre demande (pas d’envoi automatique sans validation).',
   },

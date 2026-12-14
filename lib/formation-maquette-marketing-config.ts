@@ -88,7 +88,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     ctaSrcPrefix: 'formation-niv01-bases',
     programmeTitleDefault: 'Le programme de la formation (4 h)',
     programmeFootnote4h:
-      'Durée totale : 4 h (accueil, 4 modules et bilan inclus)',
+      'Durée totale : 4 h (4 modules inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-02': {
@@ -111,7 +111,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     finalCtaDescription: 'Gagnez en efficacité, en qualité et en compétitivité sur vos marchés.',
     ctaSrcPrefix: 'formation-niv02-ao',
     programmeTitleDefault: 'Le programme de la formation (7 h)',
-    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
+    programmeFootnote4h: 'Durée totale : 7 h (modules inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-03': {
@@ -135,7 +135,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Des outils, des méthodes et des cas concrets pour industrialiser le suivi documentaire de vos chantiers.',
     ctaSrcPrefix: 'fiche-suivi-chantier',
     programmeTitleDefault: 'Le programme de la formation (7 h)',
-    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
+    programmeFootnote4h: 'Durée totale : 7 h (modules inclus)',
     pedagogyLabels: ['Cas pratiques', 'Documents métier', 'Modèles réutilisables', 'Méthodes applicables', 'Gain de temps'],
   },
   'NIV-04': {
@@ -159,7 +159,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Projets, skills et connecteurs : une méthode pour déployer Claude sur vos dossiers métier.',
     ctaSrcPrefix: 'formation-niv04-claude',
     programmeTitleDefault: 'Le programme de la formation (7 h)',
-    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
+    programmeFootnote4h: 'Durée totale : 7 h (modules inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-05': {
@@ -207,7 +207,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Session en présentiel en Île-de-France — prise en charge OPCO possible selon éligibilité, 5 à 12 participants.',
     ctaSrcPrefix: 'formation-niv09-assistants',
     programmeTitleDefault: 'Programme détaillé — 6 modules (7 h)',
-    programmeFootnote4h: 'Durée totale : 7 h (accueil, 6 modules et clôture inclus)',
+    programmeFootnote4h: 'Durée totale : 7 h (6 modules inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-10': {
@@ -231,7 +231,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Réservez une visio découverte pour cadrer votre besoin avant la session.',
     ctaSrcPrefix: 'formation-niv10-dev-web',
     programmeTitleDefault: 'Programme — 14 heures (2 jours · 2 × 7 h)',
-    programmeFootnote14h: 'Durée totale : 14 h sur 2 jours (accueil, ateliers et bilan inclus)',
+    programmeFootnote14h: 'Durée totale : 14 h sur 2 jours (ateliers inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
   'NIV-14': {
@@ -353,7 +353,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Assistants Consultations et Pilotage — une méthode réutilisable sur vos opérations.',
     ctaSrcPrefix: 'formation-niv11-amo',
     programmeTitleDefault: 'Le programme de la formation (7 h)',
-    programmeFootnote4h: 'Durée totale : 7 h (accueil, modules et clôture inclus)',
+    programmeFootnote4h: 'Durée totale : 7 h (modules inclus)',
     pedagogyLabels: [...DEFAULT_PEDAGOGY],
   },
 };

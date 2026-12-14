@@ -104,10 +104,48 @@ export function formatDureeHeuresLabel(dureeHeures: number): string {
   return `${dureeHeures} h`;
 }
 
-/** Libellé « Contenu de la formation » — une ligne par module (accueil / clôture inclus). */
+/** Module d’ouverture de session (émargement / positionnement) — non affiché sur les fiches. */
+export function isAccueilProgrammeOfcModule(
+  m: Pick<ProgrammeOfcModule, 'libelle' | 'titre'>,
+): boolean {
+  const lib = m.libelle.trim();
+  const titre = m.titre.trim();
+  if (/^ACCUEIL$/i.test(lib)) return true;
+  if (/^accueil\b/i.test(titre)) return true;
+  if (/ACCUEIL\s*[—–-]/i.test(lib) || /ACCUEIL\s*[—–-]/i.test(titre)) return true;
+  return false;
+}
+
+/** Module de clôture / bilan de session — non affiché sur les fiches. */
+export function isClotureProgrammeOfcModule(
+  m: Pick<ProgrammeOfcModule, 'libelle' | 'titre'>,
+): boolean {
+  const lib = m.libelle.trim();
+  const titre = m.titre.trim();
+  if (/^CL[OÔ]TURE$/i.test(lib)) return true;
+  if (
+    /\bBILAN\b/i.test(lib) &&
+    !/^MODULE/i.test(lib) &&
+    !/^J\d\s*·\s*E/i.test(lib) &&
+    !/^J\d\s*·\s*M/i.test(lib)
+  ) {
+    return true;
+  }
+  if (/^Bilan,\s*plan d['’]action/i.test(titre)) return true;
+  if (/^Bilan du jour\b/i.test(titre)) return true;
+  if (/CL[OÔ]TURE\s*[—–-]/i.test(lib) || /CL[OÔ]TURE\s*[—–-]/i.test(titre)) return true;
+  return false;
+}
+
+function modulesAffiches(ref: string): readonly ProgrammeOfcModule[] {
+  return requireProgrammeOfc(ref).modules.filter(
+    (m) => !isAccueilProgrammeOfcModule(m) && !isClotureProgrammeOfcModule(m),
+  );
+}
+
+/** Libellé « Contenu de la formation » — une ligne par module (sans accueil ni clôture). */
 export function programmeContenuLinesFromOfc(ref: string): readonly string[] {
-  const p = requireProgrammeOfc(ref);
-  return p.modules.map((m) => {
+  return modulesAffiches(ref).map((m) => {
     const prefix = /^MODULE\s+\d+/i.test(m.libelle)
       ? m.libelle.replace(/^MODULE\s+/i, 'Module ')
       : m.libelle;
@@ -119,10 +157,9 @@ export function programmeContenuLinesFromOfc(ref: string): readonly string[] {
   });
 }
 
-/** Modules fiche catalogue — titres réels, sous-sections, livrable, durée. */
+/** Modules fiche catalogue — titres réels, sous-sections, livrable, durée (sans accueil ni clôture). */
 export function programmeModulesFromOfc(ref: string): ProgrammeModuleDisplay[] {
-  const p = requireProgrammeOfc(ref);
-  return p.modules.map((m) => {
+  return modulesAffiches(ref).map((m) => {
     const sections = (m.sous_sections ?? [])
       .filter((s) => s.titre?.trim() || (s.points?.length ?? 0) > 0)
       .map((s) => ({
@@ -149,8 +186,7 @@ export function programmeModulesFromOfc(ref: string): ProgrammeModuleDisplay[] {
 }
 
 export function sumModulesMinutesOfc(ref: string): number {
-  const p = requireProgrammeOfc(ref);
-  return p.modules.reduce((sum, m) => {
+  return modulesAffiches(ref).reduce((sum, m) => {
     const min = parseDurationToMinutes(m.duree);
     return sum + (min ?? 0);
   }, 0);

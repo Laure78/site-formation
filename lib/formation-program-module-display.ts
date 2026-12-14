@@ -76,13 +76,55 @@ export function isTeachingModuleTitle(title: string): boolean {
   return /^MODULE\s+\d/i.test(title) || /^Module\s+\d/i.test(title);
 }
 
+/** Ouverture de session (émargement / positionnement) — exclu des cartes programme. */
+export function isAccueilProgrammeModule(
+  mod: Pick<CatalogueProgramModule, 'title' | 'label'>,
+): boolean {
+  const label = (mod.label ?? '').trim();
+  const title = stripModuleHeading(mod.title);
+  if (/^ACCUEIL$/i.test(label)) return true;
+  if (/^accueil\b/i.test(title)) return true;
+  if (/ACCUEIL\s*[—–-]/i.test(label) || /ACCUEIL\s*[—–-]/i.test(mod.title)) return true;
+  return false;
+}
+
+/** Clôture / bilan de session — exclu des cartes programme. */
+export function isClotureProgrammeModule(
+  mod: Pick<CatalogueProgramModule, 'title' | 'label'>,
+): boolean {
+  const label = (mod.label ?? '').trim();
+  const title = stripModuleHeading(mod.title);
+  if (/^CL[OÔ]TURE$/i.test(label)) return true;
+  if (
+    /\bBILAN\b/i.test(label) &&
+    !/^MODULE/i.test(label) &&
+    !/^J\d\s*·\s*E/i.test(label) &&
+    !/^J\d\s*·\s*M/i.test(label)
+  ) {
+    return true;
+  }
+  if (/^Bilan,\s*plan d['’]action/i.test(title)) return true;
+  if (/^Bilan du jour\b/i.test(title)) return true;
+  if (/CL[OÔ]TURE\s*[—–-]/i.test(label) || /CL[OÔ]TURE\s*[—–-]/i.test(mod.title)) return true;
+  return false;
+}
+
+function isMetaSessionProgrammeModule(
+  mod: Pick<CatalogueProgramModule, 'title' | 'label'>,
+): boolean {
+  return isAccueilProgrammeModule(mod) || isClotureProgrammeModule(mod);
+}
+
 export function getTeachingModules(modules: readonly CatalogueProgramModule[]): CatalogueProgramModule[] {
-  const teaching = modules.filter((m) => isTeachingModuleTitle(m.title) || isTeachingModuleTitle(m.label ?? ''));
-  return teaching.length > 0 ? teaching : [...modules];
+  const withoutMeta = modules.filter((m) => !isMetaSessionProgrammeModule(m));
+  const teaching = withoutMeta.filter(
+    (m) => isTeachingModuleTitle(m.title) || isTeachingModuleTitle(m.label ?? ''),
+  );
+  return teaching.length > 0 ? teaching : [...withoutMeta];
 }
 
 /**
- * Cartes programme — tous les modules fournis (accueil / clôture inclus).
+ * Cartes programme — modules fournis sans accueil ni clôture.
  * Titre = titre réel ; durée depuis `duration` ou le titre.
  */
 export function buildProgrammeModuleCards(
@@ -90,7 +132,7 @@ export function buildProgrammeModuleCards(
   fixedLabels?: readonly string[],
   maxPointsPerModule?: number,
 ): ProgrammeModuleCard[] {
-  const source = modules.length > 0 ? modules : [];
+  const source = (modules.length > 0 ? modules : []).filter((m) => !isMetaSessionProgrammeModule(m));
   const count = fixedLabels?.length ? Math.max(fixedLabels.length, source.length) : source.length;
 
   return Array.from({ length: count }, (_, index) => {

@@ -74,14 +74,4 @@ export const NIV12_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
     ],
     livrable: 'Bibliothèque de réponses aux emails récurrents',
   },
-  {
-    heading: 'CLÔTURE — Bilan, plan d’action et évaluation',
-    meta: '15 min',
-    objectifs: [
-      'Auto-positionnement de sortie et évaluation des acquis',
-      'Plan d’action individuel : 3 actions concrètes à 30 jours',
-      'Questionnaire de satisfaction à chaud et remise des attestations',
-    ],
-    livrable: 'Plan d’action individuel à 30 jours + attestation individuelle de fin de formation',
-  },
 ];

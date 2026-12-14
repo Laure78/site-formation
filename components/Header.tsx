@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Building2,
   Calendar,
-  LogIn,
   Menu,
   Search,
   X,
@@ -24,7 +23,6 @@ import { useHeaderNavDesktopHover } from '@/hooks/useHeaderNavDesktopHover';
 import { getHeaderNav, headerNavItemHasPanel } from '@/lib/header-nav';
 import { HeaderPrimaryCta } from '@/components/nav/HeaderPrimaryCta';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
-import { HeaderDevisLink } from '@/components/nav/HeaderDevisLink';
 import { LINKS } from '@/lib/internal-links';
 import {
   HeaderNavDropdown,
@@ -183,50 +181,49 @@ export function Header() {
   const espaceActive =
     pathname === LINKS.espaceApprenant || pathname?.startsWith(`${LINKS.espaceApprenant}/`);
 
+  const calendarIcon = <Calendar className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />;
+
   const mobileMenuButton = (
-    <div
-      className="site-header__menu-toggle flex shrink-0 items-center gap-2 lg:hidden"
-    >
-      <HeaderDevisLink />
+    <div className="site-header__menu-toggle flex shrink-0 items-center gap-2 lg:hidden">
+      <HeaderPrimaryCta
+        src="header-mobile-bar"
+        leadingAdornment={calendarIcon}
+        className="site-header__rdv-compact h-11 min-h-11 px-3 text-sm sm:px-3.5"
+      />
       <button
         ref={menuButtonRef}
         type="button"
         onClick={() => (mobileOpen ? setMobileOpen(false) : openMobileMenu())}
-        className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
+        className={`inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-[10px] border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
           mobileOpen
-            ? 'border-[#081A3D] bg-[#081A3D] text-white'
-            : 'border-[#DAE3F0] bg-white text-[#081A3D] shadow-[0_1px_2px_rgba(8,26,61,0.04)] hover:border-[#377CF3]/35 hover:bg-[#F5F9FF]'
+            ? 'border-[#0F172A] bg-[#0F172A] text-white'
+            : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#377CF3]/40 hover:bg-[#F1F5F9]'
         }`}
         aria-expanded={mobileOpen}
         aria-controls="header-mobile-drawer"
         aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
       >
-        {mobileOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
-        <span>{mobileOpen ? 'Fermer' : 'Menu'}</span>
+        {mobileOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
       </button>
     </div>
   );
 
   const desktopTools = (
-    <div className="site-header__tools-pill">
+    <div className="site-header__tools flex items-center gap-0.5 xl:gap-1">
       <button
         type="button"
         onClick={(event) => {
           prepareSearchOpen();
           openSearch(event.currentTarget);
         }}
-        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full text-[#081A3D]/75 transition-colors hover:bg-[#EFF6FF] hover:text-[#081A3D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+        className="site-header__tool-btn"
         aria-label="Rechercher"
       >
         <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden />
       </button>
       <Link
         href={LINKS.contact}
-        className={`inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
-          contactActive
-            ? ' bg-[#EFF6FF] font-semibold text-[#155EDD]'
-            : ' text-[#081A3D]/75 hover:bg-[#EFF6FF] hover:text-[#081A3D]'
-        }`}
+        className={`site-header__tool-link${contactActive ? ' site-header__tool-link--active' : ''}`}
         aria-current={contactActive ? 'page' : undefined}
       >
         Contact
@@ -234,14 +231,9 @@ export function Header() {
       <Link
         href={espaceHref}
         title="Connexion à l’espace client — plateforme de formation Laure Olivié"
-        className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]${
-          espaceActive
-            ? ' bg-[#EFF6FF] font-semibold text-[#155EDD]'
-            : ' text-[#081A3D]/75 hover:bg-[#EFF6FF] hover:text-[#081A3D]'
-        }`}
+        className={`site-header__tool-link${espaceActive ? ' site-header__tool-link--active' : ''}`}
         aria-current={espaceActive ? 'page' : undefined}
       >
-        <LogIn className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
         <span className="hidden xl:inline">Espace client</span>
         <span className="xl:hidden">Compte</span>
       </Link>
@@ -279,58 +271,36 @@ export function Header() {
         data-nav-overflow="false"
       >
         <div
-          className={`site-header__inner mx-auto flex max-w-[80rem] min-w-0 flex-col gap-0 px-4 py-1.5 sm:px-6 lg:gap-1 lg:px-8 lg:py-2 ${
+          className={`site-header__inner mx-auto flex max-w-[80rem] min-w-0 px-4 sm:px-6 lg:px-8 ${
             parcoursMaquetteHeader ? 'site-header__inner--parcours-maquette' : ''
           }`}
         >
-          {parcoursMaquetteHeader ? (
-            <div className="site-header__parcours-maquette-row flex min-h-[3.5rem] min-w-0 items-center justify-between gap-3 sm:gap-4 lg:min-h-[3.75rem]">
+          <div className="site-header__main-row flex min-h-[4.5rem] w-full min-w-0 items-center gap-3 sm:gap-4 lg:min-h-[4.75rem] lg:gap-5">
+            <div className="site-header__brand-group flex min-w-0 shrink-0 items-center">
               {brandLink}
-              <div className="site-header__parcours-maquette-nav-slot site-header__nav-slot min-w-0 flex-1 lg:min-h-[2.5rem]">
-                <nav
-                  ref={desktopNavRef}
-                  className="site-header__nav-pill site-header__nav-pill--parcours-maquette hidden min-w-0 lg:flex lg:flex-1 lg:min-w-0"
-                  aria-label="Navigation principale"
-                  data-header-nav-pill=""
-                >
-                  {desktopNavItems}
-                </nav>
-              </div>
-              <div className="site-header__desktop-only-actions site-header__actions site-header__actions--parcours-maquette relative z-[55] hidden shrink-0 items-center lg:flex">
-                <HeaderPrimaryCta
-                  src="header-parcours-maquette"
-                  leadingAdornment={<Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden />}
-                />
-              </div>
-              {mobileMenuButton}
             </div>
-          ) : (
-            <div className="site-header__main-row flex min-h-[2.75rem] min-w-0 items-center gap-2 sm:gap-2.5 lg:min-h-[3rem] lg:gap-2">
-              <div className="site-header__brand-group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-2.5">
-                {brandLink}
-              </div>
-              <div className="site-header__nav-slot relative min-w-0 flex-1">
-                <nav
-                  ref={desktopNavRef}
-                  className="site-header__nav-pill hidden min-w-0 lg:flex"
-                  aria-label="Navigation principale"
-                  data-header-nav-pill=""
-                >
-                  {desktopNavItems}
-                </nav>
-              </div>
-              <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2.5 lg:flex">
-                {desktopTools}
-                <HeaderPrimaryCta
-                  origin="header-desktop"
-                  leadingAdornment={
-                    <Calendar className="hidden h-3.5 w-3.5 shrink-0 xl:block" aria-hidden />
-                  }
-                />
-              </div>
-              {mobileMenuButton}
+
+            <div className="site-header__nav-slot relative hidden min-w-0 flex-1 items-center justify-center lg:flex">
+              <nav
+                ref={desktopNavRef}
+                className="site-header__nav hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1"
+                aria-label="Navigation principale"
+                data-header-nav-pill=""
+              >
+                {desktopNavItems}
+              </nav>
             </div>
-          )}
+
+            <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-3 lg:flex xl:gap-3.5">
+              {desktopTools}
+              <HeaderPrimaryCta
+                origin="header-desktop"
+                leadingAdornment={calendarIcon}
+              />
+            </div>
+
+            {mobileMenuButton}
+          </div>
         </div>
       </header>
 

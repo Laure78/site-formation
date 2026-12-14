@@ -28,7 +28,7 @@ type HeaderMobileDrawerProps = {
 };
 
 const MOBILE_UTILITY_BTN =
-  'flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+  'flex min-h-11 w-full items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-left text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
 /** Menu mobile — chunk séparé, chargé à la première ouverture. */
 export function HeaderMobileDrawer({
@@ -94,7 +94,7 @@ export function HeaderMobileDrawer({
         aria-modal="true"
         aria-label="Menu de navigation"
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-4">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#E2E8F0] px-4">
           <Link href={SITE.links.home} onClick={onClose} className="flex min-w-0 items-center">
             <Image
               src={SITE.logo.src}
@@ -111,7 +111,7 @@ export function HeaderMobileDrawer({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            className="flex h-11 min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[#0F172A] hover:bg-[#F1F5F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             aria-label="Fermer"
           >
             <X size={22} strokeWidth={1.75} />
@@ -141,7 +141,7 @@ export function HeaderMobileDrawer({
               />
             );
           })}
-          <div className="mt-4 border-t border-slate-100 pt-3">
+          <div className="mt-4 border-t border-[#E2E8F0] pt-3">
             <button
               type="button"
               className={MOBILE_UTILITY_BTN}
@@ -155,11 +155,11 @@ export function HeaderMobileDrawer({
               Rechercher
             </button>
             <a href={`tel:${CONTACT.phone}`} className={MOBILE_UTILITY_BTN} onClick={onClose}>
-              <Phone className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
+              <Phone className="h-[18px] w-[18px] shrink-0 text-[#94A3B8]" strokeWidth={1.75} aria-hidden />
               {CONTACT.phoneDisplay}
             </a>
             <a href={`mailto:${CONTACT.email}`} className={MOBILE_UTILITY_BTN} onClick={onClose}>
-              <Mail className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
+              <Mail className="h-[18px] w-[18px] shrink-0 text-[#94A3B8]" strokeWidth={1.75} aria-hidden />
               <span className="min-w-0 break-all">{CONTACT.email}</span>
             </a>
             <Link
@@ -174,13 +174,13 @@ export function HeaderMobileDrawer({
               onClick={onClose}
               className={`${MOBILE_UTILITY_BTN}${espaceActive ? ' font-semibold text-[#377CF3]' : ''}`}
             >
-              <LogIn className="h-[18px] w-[18px] shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden />
+              <LogIn className="h-[18px] w-[18px] shrink-0 text-[#94A3B8]" strokeWidth={1.75} aria-hidden />
               Espace client
             </Link>
           </div>
         </nav>
-        <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-4">
-          <p className="mb-3 text-xs font-medium text-slate-500">{SITE_FORMATION_MODALITE_ENCART}</p>
+        <div className="shrink-0 border-t border-[#E2E8F0] bg-white px-4 py-4">
+          <p className="mb-3 text-xs font-medium text-[#64748B]">{SITE_FORMATION_MODALITE_ENCART}</p>
           <div className="flex flex-col gap-3">
             <HeaderPrimaryCta
               origin="header-mobile-drawer"

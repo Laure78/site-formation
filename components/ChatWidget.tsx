@@ -41,7 +41,7 @@ interface Message {
 
 const CTAS = [
   { label: CTA_RDV_LABEL, href: CHAT_WIDGET_RDV, intent: 'rdv' as const },
-  { label: 'Recevoir le programme', intent: 'programme' as const },
+  { label: 'Télécharger le programme', intent: 'programme' as const },
   { label: 'Être recontacté', intent: 'recontact' as const },
 ];
 

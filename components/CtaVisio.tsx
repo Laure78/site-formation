@@ -13,9 +13,9 @@ import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 const CTA_VISIO_PRIMARY_CLASS =
   'inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#377CF3] px-8 py-3.5 text-base font-semibold text-white shadow-sm transition-[transform,background-color] duration-200 ease-out hover:bg-[#2f6bd4] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
-/** Header / chrome — compact, même libellé, sans gonfler la barre. */
+/** Header / chrome — CTA principal, min 44px, radius 8px (charte OFC). */
 const CTA_VISIO_HEADER_CLASS =
-  'inline-flex h-9 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#377CF3] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-[background-color] duration-200 hover:bg-[#2f6bd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] xl:h-10 xl:px-4 xl:text-sm';
+  'inline-flex h-11 min-h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 ease-out hover:bg-[#2D66D6] hover:shadow-[0_8px_20px_-10px_rgba(55,124,243,0.55)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] motion-reduce:transition-colors motion-reduce:active:scale-100';
 
 /** Encadrés / fiches — bouton moyen, pas le primary page. */
 const CTA_VISIO_COMPACT_CLASS =

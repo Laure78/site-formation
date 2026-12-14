@@ -35,9 +35,20 @@ export function isParcoursMetierSlugPublished(slug: string): boolean {
   return isParcoursMetierPublished(parcours.id);
 }
 
+function parcoursMetiersPathFromHref(href: string): string {
+  return href.replace(/\/$/, '').split('#')[0] || '/';
+}
+
+/** Lien hub `/parcours-metiers` ou fiche `/formations/parcours/[slug]`. */
+export function isParcoursMetiersRelatedHref(href: string): boolean {
+  const path = parcoursMetiersPathFromHref(href);
+  if (path === LINKS.parcoursMetiers) return true;
+  return path.startsWith(`${LINKS.formations}/parcours/`);
+}
+
 /** Hub `/parcours-metiers` et fiches parcours publiées uniquement. */
 export function isParcoursMetiersPublicHref(href: string): boolean {
-  const path = href.replace(/\/$/, '').split('#')[0] || '/';
+  const path = parcoursMetiersPathFromHref(href);
   if (path === LINKS.parcoursMetiers) return isParcoursMetiers2027Visible();
   const prefix = `${LINKS.formations}/parcours/`;
   if (!path.startsWith(prefix)) return false;
@@ -46,9 +57,15 @@ export function isParcoursMetiersPublicHref(href: string): boolean {
   return isParcoursMetierSlugPublished(slug);
 }
 
-/** Filtre les cartes / liens internes quand le parcours ou le hub est masqué. */
+/**
+ * Conserve les liens hors parcours métiers.
+ * Retire hub / fiches parcours non publiés (publication progressive).
+ */
 export function filterLinksWhenParcoursMetiersHidden<T extends { href: string }>(
   links: readonly T[],
 ): T[] {
-  return links.filter((l) => isParcoursMetiersPublicHref(l.href));
+  return links.filter((l) => {
+    if (!isParcoursMetiersRelatedHref(l.href)) return true;
+    return isParcoursMetiersPublicHref(l.href);
+  });
 }

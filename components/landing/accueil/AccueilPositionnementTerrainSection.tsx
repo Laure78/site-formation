@@ -151,7 +151,14 @@ export function AccueilPositionnementTerrainSection() {
                   alt={f.photo.alt}
                   fill
                   className="object-cover"
-                  style={{ objectPosition: f.photo.objectPosition ?? '50% 15%' }}
+                  style={{
+                    objectPosition: f.photo.objectPosition ?? '50% 15%',
+                    ...('objectScale' in f.photo &&
+                    typeof f.photo.objectScale === 'number' &&
+                    f.photo.objectScale !== 1
+                      ? { transform: `scale(${f.photo.objectScale})` }
+                      : {}),
+                  }}
                   sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 240px"
                 />
               </div>

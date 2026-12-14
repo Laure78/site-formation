@@ -369,7 +369,9 @@ export const PHOTOS = {
     alt: 'Manuel G., formateur en intelligence artificielle appliquée au BTP',
     width: 796,
     height: 1024,
-    objectPosition: '50% 16%',
+    /** Portrait source très serré — recadrage + réduction dans le cadre. */
+    objectPosition: '50% 38%',
+    objectScale: 0.78,
   },
   formateurChristopheDelgery: {
     src: '/images/formateurs/christophe-delgery.jpg',
