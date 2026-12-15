@@ -163,6 +163,7 @@ export function Header() {
       href={SITE.links.home}
       className="site-header__brand flex min-w-0 shrink-0 items-center"
     >
+      {/* Affiché ~144–208 px — éviter srcset 2048 px. */}
       <Image
         src={SITE.logo.src}
         alt={SITE.logo.alt}
@@ -171,7 +172,6 @@ export function Header() {
         height={SITE.logo.height}
         className={SITE_BRAND_LOGO_IMAGE_CLASS}
         quality={IMAGE_QUALITY_DEFAULT}
-        {/* Affiché ~144–208 px — éviter srcset 2048 px. */}
         sizes="208px"
         priority
       />
