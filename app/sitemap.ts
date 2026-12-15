@@ -98,8 +98,10 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     '/ressources/guide-claude-btp-ofc',
     '/ressources/guide-claude-btp',
     '/ressources/guide-chatgpt-btp',
+    LINKS.guideIaBtp,
     '/guides/guide-claude-btp-conducteur-de-travaux.pdf',
     '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+    LINKS.pdfGuideIaBtp,
     '/ressources/guide-dirigeant-btp-ofc',
     '/ressources/guide-chef-de-chantier-ofc',
     '/ressources/guide-rh-btp-ia-ofc',
@@ -124,13 +126,25 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     LINKS.blogGuideSkillIaConducteurTravaux,
   ];
 
-  const guidePagePaths = new Set<string>([GUIDES.claude.path, GUIDES.chatgpt.path]);
+  const guidePagePaths = new Set<string>([
+    GUIDES.claude.path,
+    GUIDES.chatgpt.path,
+    LINKS.guideIaBtp,
+  ]);
 
   return paths.map((path) => {
     const entry: MetadataRoute.Sitemap[number] = {
       url: `${baseUrl}${path}`,
       lastModified: resolveSitemapLastModified(path),
     };
+    if (path === LINKS.guideIaBtp || path === LINKS.pdfGuideIaBtp) {
+      return {
+        ...entry,
+        lastModified: new Date('2026-12-15T12:00:00.000Z'),
+        changeFrequency: GUIDE_SITEMAP_CHANGE_FREQUENCY,
+        priority: 0.8,
+      };
+    }
     if (guidePagePaths.has(path)) {
       return {
         ...entry,

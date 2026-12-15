@@ -20,6 +20,11 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
     title: 'Guides PDF gratuits — conducteur de travaux, MOE, dirigeant…',
   },
   {
+    href: LINKS.guideIaBtp,
+    label: 'Guide IA BTP (gratuit)',
+    title: 'Guide IA BTP gratuit — 9 cas pratiques et 31 prompts ChatGPT et Claude',
+  },
+  {
     href: `${LINKS.ressources}#bibliotheque-ressources`,
     label: 'Tutoriels et Skills IA',
     title: 'Tutoriels, skills Claude et ChatGPT pour le BTP',

@@ -28,7 +28,10 @@ function getDropdownPanelWidthPx(
 ): number {
   const usable = vw - VIEWPORT_MARGIN_PX * 2;
   if (opts.formationsGridQuad) return Math.min(usable, 1024);
-  /* Méga 2 colonnes (Formations dual ou L’équipe) — assez large pour libellés sur une ligne */
+  if (opts.formationsPanel && opts.hasMega && opts.formationsGridDual) {
+    return Math.min(usable, 704);
+  }
+  /* L’équipe (méga 2 col. hors panneau Formations) — libellés sur une ligne */
   if (opts.hasMega && opts.formationsGridDual) return Math.min(usable, 640);
   if (opts.formationsPanel && opts.hasMega) return Math.min(usable, 896);
   if (opts.formationsPanel) return Math.min(usable, 448);

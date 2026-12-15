@@ -19,6 +19,7 @@ import { buildFormationsPageUnifiedGraphJsonLd } from '@/lib/schema-formations-p
 import Link from 'next/link';
 import { LINKS } from '@/lib/internal-links';
 import { FormationsCatalogueMobileBarDeferred } from '@/components/formations/catalogue-2027/FormationsCatalogueMobileBarDeferred';
+import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
 
 const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
 
@@ -93,6 +94,8 @@ export default function FormationsPage() {
         </div>
 
         <FormationsContact2027Deferred formationHint={null} />
+
+        <GuideIaBtpEncart variant="guide-ia-btp-gratuit" />
       </div>
 
       <FormationsCatalogueBottomCta />

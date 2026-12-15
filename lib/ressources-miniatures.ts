@@ -58,6 +58,15 @@ export const RESSOURCES_MINIATURES = {
     objectFit: 'contain',
     objectPosition: 'center',
   },
+  /** Hub `#guides-pdf` — guide IA BTP transversal (couverture PDF). */
+  guideIaBtp: {
+    src: '/guides/guide-ia-btp-couverture.webp',
+    alt: "Couverture du guide L'intelligence artificielle dans le BTP — 31 prompts ChatGPT et Claude",
+    width: 600,
+    height: 849,
+    objectFit: 'contain',
+    objectPosition: 'center',
+  },
   skillsClaudeBtp: {
     src: `${BASE}/miniature-skills-claude-btp.jpg`,
     alt: 'Tuto offert Skills Claude BTP — créer ses assistants métier, PDF gratuit formation IA bâtiment',

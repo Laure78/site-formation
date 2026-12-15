@@ -59,6 +59,7 @@ const RESSOURCES_TITLES: Record<string, string> = {
   '/ressources/guide-claude-btp-ofc': 'Guide Claude BTP — Projets, Skills, MCP',
   '/ressources/guide-claude-btp': 'Le guide Claude BTP',
   '/ressources/guide-chatgpt-btp': 'Le guide ChatGPT BTP',
+  '/ressources/guide-ia-btp': 'Guide IA BTP',
   '/ressources/guide-dirigeant-btp-ofc': 'Guide du dirigeant BTP — 6 leviers IA',
   '/ressources/guide-chef-de-chantier-ofc': 'Guide du chef de chantier — 6 skills Claude',
   '/ressources/guide-rh-btp-ia-ofc': 'Guide RH du BTP × IA — 18 cas d’usage',

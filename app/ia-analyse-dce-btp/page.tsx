@@ -12,6 +12,7 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { RelatedLinks } from '@/components/RelatedLinks';
+import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { SITE_CONFIG } from '@/lib/seo';
 
@@ -425,6 +426,10 @@ Format : 1 page, tableau puis liste.`}
           subtitle="Analyser un DCE avec l'IA — réponses concrètes pour le BTP."
           items={FAQ_ITEMS}
         />
+
+        <div className="ofc-section-inner max-w-4xl pb-4">
+          <GuideIaBtpEncart variant="guide-pratique" />
+        </div>
 
         <RelatedLinks
           path={PATH}

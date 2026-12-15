@@ -6,6 +6,7 @@ import { FAQSection } from '@/components/landing/FAQSection';
 import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { RelatedLinks } from '@/components/RelatedLinks';
+import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { InlinePublicPhoneLink } from '@/components/PublicPhoneCta';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
@@ -877,6 +878,10 @@ export default function FormationIaBtpPillarPage() {
       </article>
 
       <RenvoiFicheCatalogue programmeRef="NIV-01" contexte="pour les professionnels du BTP" />
+
+      <div className="mx-auto max-w-3xl px-4 pb-4">
+        <GuideIaBtpEncart variant="31-prompts" />
+      </div>
 
       <RelatedLinks
         path={PATH}

@@ -103,6 +103,11 @@ export const NAV_FOOTER_COL_RESSOURCES: readonly NavFooterItem[] = [
     title: 'Guides PDF IA BTP',
   },
   {
+    href: LINKS.guideIaBtp,
+    label: 'Guide IA BTP (gratuit)',
+    title: 'Guide IA BTP — 27 pages, 31 prompts ChatGPT et Claude',
+  },
+  {
     href: `${LINKS.ressources}#bibliotheque-ressources`,
     label: 'Tutoriels et Skills IA',
     title: 'Tutoriels et skills pour le BTP',

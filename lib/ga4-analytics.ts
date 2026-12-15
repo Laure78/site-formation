@@ -8,6 +8,7 @@
  * - `rdv_click` (paramètres : src, metier, page_path) — alias conversion C1 / GTM
  * - `cta_rdv_click` (paramètres : origin, page_path) — conservé pour rétrocompat GTM
  * - `download_guide` (paramètres : guide_type, file_name, page_path)
+ * - `download_guide_ia_btp` (paramètres : position = haut | bas, page_path)
  * - `blog_read_complete` (paramètres : article_slug, page_path)
  * - `eventbrite_click` (paramètres : origin, page_path, event_slug) — clic billetterie ≠ inscription confirmée
  * - `generate_lead` (paramètres : origin, page_path, src, metier, ai_source?) — CTA RDV / arrivée /prendre-rdv
@@ -151,6 +152,19 @@ export function trackFileDownload(params: {
     file_name: params.file_name,
     guide: params.guide,
     page_path: params.page_path ?? getPagePath(),
+  });
+}
+
+/** Téléchargement PDF — guide IA BTP (`/ressources/guide-ia-btp`). */
+export function trackDownloadGuideIaBtp(position: 'haut' | 'bas', pagePath?: string): void {
+  sendGa4Event('download_guide_ia_btp', {
+    position,
+    page_path: pagePath ?? getPagePath(),
+  });
+  trackDownloadGuide({
+    guide_type: 'guide',
+    file_name: 'guide-ia-btp-laure-olivie.pdf',
+    page_path: pagePath,
   });
 }
 

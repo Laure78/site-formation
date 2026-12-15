@@ -539,6 +539,12 @@ export type SiteGuideEntry = {
 };
 
 /**
+ * Guide IA BTP transversal (9 cas, 31 prompts) — page `/ressources/guide-ia-btp`.
+ * Constantes détaillées : `lib/guide-ia-btp.ts`.
+ */
+export { GUIDE_IA_BTP } from '@/lib/guide-ia-btp';
+
+/**
  * Guides gratuits conducteur de travaux — source unique (pages `/ressources/guide-*-btp`).
  * Chemins PDF : `public/guides/` · visuels OG : `public/images/guides/`.
  */

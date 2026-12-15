@@ -542,6 +542,10 @@ export const LINKS = {
   guideChatgptBtpConducteur: '/ressources/guide-chatgpt-btp',
   /** PDF — Le guide ChatGPT BTP conducteur de travaux (V9) */
   pdfGuideChatgptBtpConducteur: '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+  /** Guide IA BTP — 9 cas / 31 prompts (décembre 2026) */
+  guideIaBtp: '/ressources/guide-ia-btp',
+  /** PDF — Guide L'intelligence artificielle dans le BTP */
+  pdfGuideIaBtp: '/guides/guide-ia-btp-laure-olivie.pdf',
   /** Lead magnet — Guide du dirigeant BTP OFC (6 leviers + 24 prompts) */
   guideDirigeantBtpOfc: '/ressources/guide-dirigeant-btp-ofc',
   /** PDF gratuit — Guide du dirigeant BTP OFC (~20 p.) */

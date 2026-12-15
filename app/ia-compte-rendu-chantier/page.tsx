@@ -12,6 +12,7 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { RelatedLinks } from '@/components/RelatedLinks';
+import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
 
 export const revalidate = 3600;
 
@@ -455,6 +456,10 @@ export default function IaCompteRenduChantierPage() {
           subtitle="Comptes rendus de chantier et IA — validation métier obligatoire."
           items={FAQ_ITEMS}
         />
+
+        <div className="ofc-section-inner max-w-4xl pb-4">
+          <GuideIaBtpEncart variant="guide-ia-btp-gratuit" />
+        </div>
 
         <RelatedLinks
           path={PATH}

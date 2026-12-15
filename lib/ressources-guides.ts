@@ -142,6 +142,7 @@ export function getRessourcesGuidesByFonction(): readonly RessourceGuidesByFonct
  * Les 3 premiers = première ligne desktop + ressources à la une.
  */
 export const GUIDE_LIBRARY_DISPLAY_ORDER = [
+  LINKS.guideIaBtp,
   LINKS.guideChatgptBtpConducteur,
   LINKS.guideClaudeBtpConducteur,
   LINKS.guideConducteurTravauxIaBtp,
@@ -178,9 +179,9 @@ export function getGuidesLibraryEntries(): readonly RessourceGuideEntry[] {
 
 /** Identifiants stables (`guideIdFromHref`) — bloc « Ressources à la une » (`#guides-pdf`). */
 export const RESSOURCES_GUIDES_FEATURED_IDS = [
+  'guide-ia-btp',
   'guide-chatgpt-btp',
   'guide-claude-btp',
-  'guide-conducteur-de-travaux',
 ] as const;
 
 export function filterGuidesByCategory(
@@ -193,6 +194,24 @@ export function filterGuidesByCategory(
 
 /** Guides / fichiers lead magnets — source unique (hero, section page, menu header). */
 export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
+  {
+    href: LINKS.guideIaBtp,
+    pdfHref: LINKS.pdfGuideIaBtp,
+    title: 'Guide IA BTP',
+    promise:
+      '9 cas pratiques et 31 consignes ChatGPT et Claude pour préparer DCE, CR, mémoire technique, PPSPS et DOE.',
+    description:
+      'Guide gratuit de 27 pages : 9 cas pratiques BTP et 31 prompts ChatGPT et Claude prêts à copier — édition décembre 2026.',
+    audience: 'Dirigeants · Conducteurs de travaux · Assistants travaux · Maîtrise d’œuvre',
+    fonctionId: 'transversal',
+    categories: ['toute-equipe', 'conduite-travaux', 'appels-offres'],
+    categoryLabel: 'Toute l’équipe',
+    highlights: ['Gratuit · PDF', '27 pages', '31 prompts'],
+    fileKind: 'pdf',
+    downloadLabel: 'Télécharger le PDF',
+    primaryActionLabel: 'Lire le guide',
+    thumbnail: RESSOURCES_MINIATURES.guideIaBtp,
+  },
   {
     href: LINKS.charteIaBtp,
     pdfHref: LINKS.modeleCharteIaEntrepriseBtpDoc,

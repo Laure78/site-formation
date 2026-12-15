@@ -32,6 +32,8 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 - Devis : https://www.laureolivie.fr/contact
 
 ## Pages clés
+- [Guide IA BTP gratuit](https://www.laureolivie.fr/ressources/guide-ia-btp) : guide de 27 pages, 9 cas pratiques, 31 prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
+- [Guide IA BTP (PDF)](https://www.laureolivie.fr/guides/guide-ia-btp-laure-olivie.pdf)
 - [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France
 
 ## Financement

@@ -141,6 +141,18 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/guides/guide-ia-btp-laure-olivie.pdf',
+        headers: [
+          {
+            key: 'Link',
+            value:
+              '<https://www.laureolivie.fr/ressources/guide-ia-btp>; rel="canonical"',
+          },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'index, follow' },
+        ],
+      },
+      {
         source: '/invitation/:path*',
         headers: [
           { key: 'Referrer-Policy', value: 'no-referrer' },

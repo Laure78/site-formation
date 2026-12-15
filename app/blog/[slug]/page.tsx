@@ -558,6 +558,15 @@ export default async function BlogArticlePage({ params }: Props) {
           <ul className="mt-4 flex flex-wrap gap-4">
             <li>
               <Link
+                href={LINKS.guideIaBtp}
+                className={OFC_LINK}
+                title="Guide IA BTP gratuit — 31 prompts ChatGPT et Claude"
+              >
+                Guide IA BTP gratuit
+              </Link>
+            </li>
+            <li>
+              <Link
                 href={LINKS.chatgptArtisans}
                 className={OFC_LINK}
                 title="ChatGPT pour entreprises du BTP"

@@ -338,11 +338,19 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'app/ressources/guide-chatgpt-btp/page.tsx',
     'public/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
   ],
+  '/ressources/guide-ia-btp': [
+    'app/ressources/guide-ia-btp/page.tsx',
+    'lib/guide-ia-btp.ts',
+    'public/guides/guide-ia-btp-laure-olivie.pdf',
+  ],
   '/guides/guide-claude-btp-conducteur-de-travaux.pdf': [
     'public/guides/guide-claude-btp-conducteur-de-travaux.pdf',
   ],
   '/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf': [
     'public/guides/guide-chatgpt-btp-conducteur-de-travaux.pdf',
+  ],
+  '/guides/guide-ia-btp-laure-olivie.pdf': [
+    'public/guides/guide-ia-btp-laure-olivie.pdf',
   ],
   '/ressources/charte-ia-btp': [
     'app/ressources/charte-ia-btp/page.tsx',

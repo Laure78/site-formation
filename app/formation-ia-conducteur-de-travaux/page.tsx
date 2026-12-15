@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { EnBref } from '@/app/components/EnBref';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
+import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { FormateurIntervenantBlock } from '@/components/formateurs/FormateurIntervenantBlock';
 import { FormationPartenairesMention } from '@/components/formations/FormationPartenairesMention';
@@ -385,6 +386,7 @@ export default function FormationIaConducteurDeTravauxPage() {
                 </li>
               ))}
             </ul>
+            <GuideIaBtpEncart variant="31-prompts" className="mt-6" />
           </section>
 
           <section
