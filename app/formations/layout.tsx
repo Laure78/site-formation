@@ -1,13 +1,10 @@
-import { Poppins } from 'next/font/google';
-
 export const revalidate = 3600;
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
+/**
+ * Layout catalogue / fiches `/formations/*`.
+ * Typographie = Inter + Outfit du layout racine (pas de Poppins supplémentaire :
+ * 4 graisses ~50 Ko bloquaient LCP/FCP sur mobile).
+ */
 export default function FormationsLayout({ children }: { children: React.ReactNode }) {
-  return <div className={poppins.className}>{children}</div>;
+  return children;
 }

@@ -171,6 +171,8 @@ export function Header() {
         height={SITE.logo.height}
         className={SITE_BRAND_LOGO_IMAGE_CLASS}
         quality={IMAGE_QUALITY_DEFAULT}
+        {/* Affiché ~144–208 px — éviter srcset 2048 px. */}
+        sizes="208px"
         priority
       />
     </Link>

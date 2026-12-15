@@ -104,6 +104,7 @@ export function HeaderMobileDrawer({
               height={SITE.logo.height}
               className={`${SITE_BRAND_LOGO_IMAGE_CLASS} max-h-9 max-w-[10rem]`}
               quality={IMAGE_QUALITY_DEFAULT}
+              sizes="160px"
               loading="lazy"
             />
           </Link>

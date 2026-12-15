@@ -10,7 +10,7 @@ import { FormationsCatalogueModalitesBar } from '@/components/formations/catalog
 import { FormationsCatalogueEntrepriseCompact } from '@/components/formations/catalogue-2027/FormationsCatalogueEntrepriseCompact';
 import { FormationsCatalogueFormateursTeaser } from '@/components/formations/catalogue-2027/FormationsCatalogueFormateursTeaser';
 import { FormationsCatalogueFinancementEncadre } from '@/components/formations/catalogue-2027/FormationsCatalogueFinancementEncadre';
-import { FormationsContact2027 } from '@/components/formations/catalogue-2027/FormationsContact2027';
+import { FormationsContact2027Deferred } from '@/components/formations/catalogue-2027/FormationsContact2027Deferred';
 import { FormationsCatalogueConversionRdv } from '@/components/formations/catalogue-2027/FormationsCatalogueConversionRdv';
 import { FormationsCatalogueFaqSection } from '@/components/formations/catalogue-2027/FormationsCatalogueFaqSection';
 import { FormationsCatalogueTerrainBar } from '@/components/formations/catalogue-2027/FormationsCatalogueTerrainBar';
@@ -92,7 +92,7 @@ export default function FormationsPage() {
           </div>
         </div>
 
-        <FormationsContact2027 formationHint={null} />
+        <FormationsContact2027Deferred formationHint={null} />
       </div>
 
       <FormationsCatalogueBottomCta />
