@@ -13,6 +13,10 @@ import {
   isParcoursMetiers2027Visible,
 } from '@/lib/parcours-metiers-2027-visibility';
 import { LINKS } from '@/lib/internal-links';
+import {
+  casClientPath,
+  getCasClientsForFormationCode,
+} from '@/lib/cas-clients';
 
 export type PageMaillageBlock = {
   id: string;
@@ -325,6 +329,21 @@ export function buildFormationPageMaillageBlocks(
       title: 'Ressources pour passer à la pratique',
       subtitle: 'Guides, tutos PDF et skills gratuits avant ou après la session.',
       links: ressources,
+    });
+  }
+
+  const casClients = getCasClientsForFormationCode(ref);
+  if (casClients.length > 0) {
+    blocks.push({
+      id: 'cas-clients',
+      title: casClients.length === 1 ? 'Voir le cas client' : 'Voir les cas clients',
+      subtitle:
+        'Retours anonymisés de sessions en présentiel — même métier, documents réels.',
+      links: casClients.map((f) => ({
+        href: casClientPath(f.slug),
+        title: f.hub.metier,
+        description: f.hub.besoinPrincipal,
+      })),
     });
   }
 

@@ -27,7 +27,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-13';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-15';
 /** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
@@ -76,6 +76,9 @@ ${siteTarifsLlmsGrilleLigne()}
 ${parcoursGeoLine}${parcoursPagesLines}
 - Visio découverte gratuite : ${BASE}/prendre-rdv
 - Devis : ${BASE}/contact
+
+## Pages clés
+- [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas réels (maçonnerie, MOE, MOEX, étanchéité, menuiserie, appels d'offres MH), formations en présentiel en Île-de-France
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : ${BASE}/financement-formation

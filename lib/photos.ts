@@ -178,6 +178,24 @@ export const PHOTOS = {
     height: 682,
   },
 
+  /** Hub `/etudes-de-cas` — carte formation IA BTP (session présentiel) */
+  etudesCasHubFormationIaBtp2026: {
+    src: '/images/etudes-cas-formation-ia-btp-salle.webp',
+    alt: 'Session formation IA BTP en présentiel — pros du bâtiment sur ordinateurs',
+    title: 'Étude de cas formation IA BTP — sessions FFB et filière étanchéité',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/etudes-de-cas` — carte compte rendu vocal de chantier */
+  etudesCasHubCompteRenduVocal2026: {
+    src: '/images/etudes-cas-compte-rendu-vocal-chantier.webp',
+    alt: 'Conducteur de travaux dicte un compte rendu vocal sur chantier — formation IA BTP',
+    title: 'Étude de cas — compte rendu de chantier avec l\'IA',
+    width: 1152,
+    height: 864,
+  },
+
   // Bannière LinkedIn Learning - Recrutement
   bannerRecrutement: {
     src: '/images/linkedin-learning-recrutement-btp.png',

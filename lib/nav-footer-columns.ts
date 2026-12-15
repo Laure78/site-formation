@@ -157,6 +157,11 @@ export const NAV_FOOTER_COL_ORGANISME: readonly NavFooterItem[] = [
     title: 'Interventions et ateliers IA BTP',
   },
   {
+    href: LINKS.casClients,
+    label: 'Cas clients',
+    title: 'Cas clients formation IA BTP — 9 fiches anonymisées',
+  },
+  {
     href: LINKS.avisClients,
     label: 'Avis clients',
     title: 'Témoignages clients BTP',

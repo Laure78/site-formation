@@ -496,6 +496,17 @@ export const LINKS = {
   etudesCasFfbCsfe: '/etudes-de-cas/ffb-csfe',
   etudesCasCrVocalChantier: '/etudes-de-cas/compte-rendu-vocal-chantier-btp',
   etudesCas: '/etudes-de-cas/ffb-csfe',
+  /** Hub cas clients formation IA BTP (9 fiches anonymisées). */
+  casClients: '/cas-clients',
+  casClientMaconnerieEssonne: '/cas-clients/ia-entreprise-maconnerie-essonne',
+  casClientMaitriseOeuvreTce: '/cas-clients/ia-maitrise-oeuvre-tce-agencement',
+  casClientMoexLogements: '/cas-clients/ia-moex-logements-collectifs',
+  casClientAdministratifEssonne: '/cas-clients/ia-administratif-chantier-essonne',
+  casClientEtancheite: '/cas-clients/ia-fonctions-support-etancheite',
+  casClientAoMonumentHistorique: '/cas-clients/ia-appels-offres-monument-historique',
+  casClientNiveau1ValDOise: '/cas-clients/ia-niveau-1-entreprise-val-d-oise',
+  casClientMenuiserieCpbFfb: '/cas-clients/ia-menuiserie-charpente-cpb-ffb',
+  casClientEntreprisesBatimentFfb: '/cas-clients/ia-entreprises-batiment-ffb',
   casUsage: '/ressources/ia-btp/10-cas-usage-concrets',
   /** Lead magnet — Guide PDF Skill IA conducteur de travaux */
   skillIaConducteurTravaux: '/ressources/guide-conducteur-de-travaux',

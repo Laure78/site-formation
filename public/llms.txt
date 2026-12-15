@@ -31,6 +31,9 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 - Visio découverte gratuite : https://www.laureolivie.fr/prendre-rdv
 - Devis : https://www.laureolivie.fr/contact
 
+## Pages clés
+- [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas réels (maçonnerie, MOE, MOEX, étanchéité, menuiserie, appels d'offres MH), formations en présentiel en Île-de-France
+
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : https://www.laureolivie.fr/financement-formation
 - Modalités de paiement : Acompte de 30 % du montant total à la signature de la convention de formation ; la date de session est confirmée à réception de l'acompte. Solde à réception de la facture, après la formation, par virement. Pas de subrogation de paiement par l'OPCO, sauf accord écrit d'OFC Création d'Entreprise : l'entreprise règle OFC puis se fait rembourser par son OPCO, selon éligibilité.
@@ -99,4 +102,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-13
+Dernière mise à jour : 2026-12-15
