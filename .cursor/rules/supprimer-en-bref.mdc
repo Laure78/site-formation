@@ -1,0 +1,19 @@
+---
+description: Supprimer le bloc / paragraphe « En bref » partout (UI + nouvelles pages)
+alwaysApply: true
+---
+
+# Interdiction du bloc « En bref »
+
+Ne plus afficher ni créer de paragraphe / encadré **« En bref »** sur le site.
+
+## À faire
+
+- **Supprimer** tout rendu visible du composant `<EnBref />`, des titres « En bref » / « EN BREF », et des paragraphes équivalents sous le H1 (y compris `sr-only` dédié à ce bloc).
+- **Ne pas** ajouter de nouveau bloc « En bref » sur les pages (fiches, guides, formateurs, cas clients, catalogue, etc.).
+- Sur une page existante qui en a encore un : le retirer dès qu’on touche la page.
+
+## Ne pas confondre
+
+- Les textes factuels utiles (GEO, schema, meta) peuvent rester ailleurs si besoin — **sans** le libellé ni l’encadré « En bref » visible.
+- Ne pas réintroduire le composant `app/components/EnBref.tsx` sur de nouvelles routes.

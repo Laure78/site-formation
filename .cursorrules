@@ -117,7 +117,7 @@ Ne citer aucun autre partenaire sans validation. Équipe : formateurs réels, no
 - Meta description 140–160 car., phrase complète (jamais d'ellipse), mot-clé en tête + CTA, rédigée à la main.
 - alt descriptif ≤ 125 car., 1 mot-clé max ; logo = alt identique partout.
 - Canonical auto-référencé ; sitemap `lastmod` réel. Aucune page orpheline. ≥ 3 liens internes contextuels/page (fiche + page sœur + guide/article).
-- Bloc **« En bref »** (2–3 phrases factuelles, citables, « Laure Olivié » + « OFC Création d'Entreprise ») **visible sous le H1** — pas seulement en `sr-only`.
+- **INTERDIT** : bloc / paragraphe « En bref » (composant `<EnBref />` ou équivalent) — ne plus l’afficher ni en créer ; le supprimer partout dès qu’on touche une page (voir `.cursor/rules/supprimer-en-bref.mdc`).
 - Date « Mis à jour le » / `dateModified` = date réelle du dernier changement de contenu (jamais la date du build).
 - Netlinking : max 5 liens internes/article blog ; jamais 2 liens même URL/page ; ancres descriptives.
 - Vocabulaire MOE exact : MOA, MOE, OPC, AMO, DCE, CCTP, CCAP, DPGF, RAO, visa, OS, CR de chantier, OPR, réserves, DOE, situations de travaux — tout livrable IA **relu et validé par un humain**.
