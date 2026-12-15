@@ -28,7 +28,8 @@ function getDropdownPanelWidthPx(
 ): number {
   const usable = vw - VIEWPORT_MARGIN_PX * 2;
   if (opts.formationsGridQuad) return Math.min(usable, 1024);
-  if (opts.formationsPanel && opts.hasMega && opts.formationsGridDual) return Math.min(usable, 704);
+  /* Méga 2 colonnes (Formations dual ou L’équipe) — assez large pour libellés sur une ligne */
+  if (opts.hasMega && opts.formationsGridDual) return Math.min(usable, 640);
   if (opts.formationsPanel && opts.hasMega) return Math.min(usable, 896);
   if (opts.formationsPanel) return Math.min(usable, 448);
   return Math.min(usable, 352);
@@ -119,6 +120,7 @@ function HeaderNavFormationsByLevel({
           <ul className={isStack ? 'mt-1 space-y-0' : 'header-nav-dropdown-formations-links'}>
             {column.links.map((link) => {
               const active = headerNavLinkIsActive(link.href, pathname);
+              const hasMeta = Boolean(link.description || link.badge);
               return (
                 <li key={`${link.href}-${link.label}`}>
                   <Link
@@ -133,19 +135,40 @@ function HeaderNavFormationsByLevel({
                               : 'header-mobile-submenu-link--idle'
                           }`
                         : `header-nav-dropdown-link header-nav-dropdown-link--formation ${
-                            active ? 'header-nav-dropdown-link--active' : ''
-                          }`
+                            hasMeta ? 'header-nav-dropdown-link--with-meta' : ''
+                          } ${active ? 'header-nav-dropdown-link--active' : ''}`
                     }
                   >
-                    <span
-                      className={
-                        isStack
-                          ? 'header-mobile-submenu-link__label'
-                          : 'header-nav-dropdown-link__label'
-                      }
-                    >
-                      {link.label}
+                    <span className="min-w-0 flex-1">
+                      <span
+                        className={
+                          isStack
+                            ? 'header-mobile-submenu-link__label'
+                            : 'header-nav-dropdown-link__label'
+                        }
+                      >
+                        {link.label}
+                      </span>
+                      {link.description && !isStack ? (
+                        <span className="header-nav-dropdown-link__desc">{link.description}</span>
+                      ) : null}
+                      {link.description && isStack ? (
+                        <span className="mt-0.5 block text-xs font-normal text-slate-500">
+                          {link.description}
+                        </span>
+                      ) : null}
                     </span>
+                    {link.badge ? (
+                      <span
+                        className={
+                          isStack
+                            ? 'header-mobile-submenu-link__badge'
+                            : 'header-nav-dropdown-link__badge'
+                        }
+                      >
+                        {link.badge}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               );
@@ -492,7 +515,7 @@ export function HeaderNavDropdown({
               hideHeading ? 'header-nav-dropdown-menu--compact py-2' : ''
             } ${formationsPanel ? 'header-nav-dropdown-menu--formations' : ''} ${
               formationsPanel && hasMega ? 'header-nav-dropdown-menu--formations-mega' : ''
-            } max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain`}
+            } ${formationsGridDual ? 'header-nav-dropdown-menu--dual' : ''} max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain`}
             aria-labelledby={buttonId}
           >
             {hideHeading ? null : (

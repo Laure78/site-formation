@@ -9,18 +9,19 @@ const ORGANISME_EXPERTISE_LINKS: readonly HeaderNavLink[] = [
     href: LINKS.formateurs,
     label: 'Nos formateurs',
     title: 'Équipe de formateurs IA BTP — profils et programmes',
-    description: 'Laure Olivié et intervenants métier, en présentiel.',
-    badge: 'Équipe',
+    description: 'Laure Olivié et intervenants métier BTP',
   },
   {
     href: LINKS.aPropos,
     label: 'Présentation de l’organisme',
     title: 'Laure Olivié — formatrice et organisme IA BTP',
+    description: 'OFC Création d’Entreprise, Qualiopi',
   },
   {
     href: LINKS.retoursFormations,
     label: 'Retours de formation',
     title: 'Interventions, ateliers et références IA BTP',
+    description: 'Ateliers, conférences et références',
   },
 ] as const;
 
@@ -29,16 +30,19 @@ const ORGANISME_QUALITE_LINKS: readonly HeaderNavLink[] = [
     href: LINKS.avisClients,
     label: 'Avis clients',
     title: 'Avis et témoignages — formations IA BTP',
+    description: 'Témoignages de professionnels du BTP',
   },
   {
     href: LINKS.indicateursResultats,
     label: 'Indicateurs de résultats',
     title: 'Indicateurs Qualiopi et satisfaction',
+    description: 'Satisfaction et résultats Qualiopi',
   },
   {
     href: LINKS.qualiopi,
     label: 'Certification Qualiopi',
     title: 'Certification Qualiopi — organisme de formation Laure Olivié',
+    description: 'Certificat n° 520911-2 · Certifopac',
   },
 ] as const;
 

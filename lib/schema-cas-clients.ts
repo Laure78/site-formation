@@ -40,7 +40,7 @@ export function buildCasClientsHubJsonLd(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': `${canonical}#collection`,
-    name: CAS_CLIENTS_HUB.h1,
+    name: CAS_CLIENTS_HUB.schemaName,
     description: CAS_CLIENTS_HUB.metaDescription,
     url: canonical,
     inLanguage: 'fr-FR',

@@ -267,7 +267,10 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/cas-clients': [
     'app/cas-clients/page.tsx',
     'components/cas-clients/CasClientsHubContent.tsx',
+    'components/cas-clients/CasClientsFilterGrid.tsx',
+    'components/cas-clients/CasClientHubCard.tsx',
     'lib/cas-clients.ts',
+    'lib/cas-clients-hub-presentation.ts',
     'lib/etudes-de-cas-hub.ts',
   ],
   '/etudes-de-cas/ffb-csfe': ['app/etudes-de-cas/ffb-csfe/page.tsx'],

@@ -1,7 +1,7 @@
 /**
- * Cas clients — hub `/cas-clients` + 9 fiches.
+ * Cas clients — hub `/cas-clients` + 9 fiches anonymisées (5 structurés résultats + 4 interventions / fédérations).
  * Structure d’analyse : Profil & Contexte · Problématique · Solution IA déployée · Résultats opérationnels.
- * Aucun nom d’entreprise cliente.
+ * Aucun nom d’entreprise cliente. Gains chiffrés → `showGainsDisclaimer` + `<DisclaimerGains />`.
  */
 import { formatContentUpdatedLabel } from '@/lib/content-updated-at';
 import { LINKS } from '@/lib/internal-links';
@@ -81,8 +81,16 @@ export function casClientPath(slug: string): string {
 export const CAS_CLIENTS_HUB = {
   metaTitle: 'Cas clients formation IA BTP | Laure Olivié',
   metaDescription:
-    "Maçonnerie, maîtrise d'œuvre, étanchéité, menuiserie : découvrez comment des entreprises du BTP d'Île-de-France se forment à l'IA avec Laure Olivié.",
-  h1: "Cas clients : comment les entreprises du BTP d'Île-de-France se forment à l'IA",
+    "Neuf cas clients BTP anonymisés : maîtrise d'œuvre, étanchéité, patrimoine, gros œuvre, FFB et CPB. Profil, problématique, solution IA et résultats.",
+  /** Eyebrow au-dessus du H1 (maquette). */
+  eyebrow: 'Cas clients',
+  h1: 'Des besoins métier réels. Des applications IA concrètes.',
+  /** Portion du H1 mise en avant (bleu OFC). */
+  h1Accent: 'Des applications IA concrètes.',
+  /** Nom CollectionPage JSON-LD (intention SEO, distinct du H1 marketing). */
+  schemaName: 'Cas clients formation IA BTP — entreprises d’Île-de-France',
+  lead:
+    "Découvrez comment les entreprises du BTP et de la maîtrise d'œuvre intègrent l'IA dans leur quotidien professionnel.",
   enBref:
     "Laure Olivié et l'équipe d'OFC Création d'Entreprise, organisme de formation certifié Qualiopi, forment les PME du BTP à ChatGPT et Claude, en présentiel en Île-de-France. Chaque cas anonymisé détaille le profil, la problématique, la solution IA déployée et les résultats opérationnels observés.",
   pointsCommuns: [
@@ -91,84 +99,17 @@ export const CAS_CLIENTS_HUB = {
     'Une méthode de prompt unique : CRAFT (Contexte – Rôle – Action – Format – Ton).',
     'Un livrable par module : prompts, gabarits ou assistant IA réutilisables dès le lendemain.',
   ] as const,
+  filtersTitle: 'Identifiez les usages adaptés à votre métier',
+  filtersTitleAccent: 'votre métier',
+  pedagogyTitle: 'Une pédagogie ancrée dans vos métiers',
+  pedagogyTitleAccent: 'vos métiers',
+  finalCtaTitle: "Et si l'IA répondait aussi à vos besoins métier ?",
+  finalCtaTitleAccent: 'vos besoins métier ?',
   ctaSrc: 'cas-clients-hub',
   dateModified: CAS_CLIENTS_DATE_MODIFIED,
 } as const;
 
 export const CAS_CLIENTS: readonly CasClientFiche[] = [
-  {
-    slug: 'ia-entreprise-maconnerie-essonne',
-    metaTitle: 'Cas client : IA en maçonnerie (91) | Laure Olivié',
-    metaDescription:
-      "Gros œuvre et maçonnerie (91) : parcours IA sur mesure, projets Claude métiers et guide de rédaction. Formation intra présentiel, Qualiopi.",
-    h1: 'Gros œuvre, maçonnerie et ravalement : harmoniser les écrits et accélérer les études de prix avec l’IA',
-    enBref:
-      "Une entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés dans l'Essonne (91) a suivi un parcours de formation sur mesure avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Deux sessions ont permis de créer des projets Claude métiers et un guide de rédaction interne pour harmoniser les écrits et accélérer l'analyse des dossiers de consultation.",
-    sections: [
-      {
-        title: 'Profil & Contexte',
-        paragraphs: [
-          "Entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés située dans l'Essonne (91).",
-        ],
-      },
-      {
-        title: 'Problématique',
-        bullets: [
-          'Disparités de style et de rigueur juridique dans les écrits transmis aux clients et maîtrises d’ouvrage.',
-          'Temps d’étude de prix trop long pour analyser les pièces écrites et comparer les variantes techniques.',
-        ],
-      },
-      {
-        title: 'Solution IA déployée',
-        bullets: [
-          'Parcours de formation sur mesure de 2 sessions avec création de projets Claude métiers (Devis, Chantier, Administratif, Direction).',
-          'Établissement d’un guide de rédaction interne avec consignes et formules types.',
-        ],
-      },
-      {
-        title: 'Résultats opérationnels',
-        bullets: [
-          '→ Harmonisation complète du ton des courriers et réponses aux réclamations clients.',
-          '→ Temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 % par les chargés d’affaires.',
-          '→ Pré-remplissage accéléré des documents administratifs de chantier (PPSPS, DOE, fiches qualité).',
-        ],
-      },
-    ],
-    livrables: [
-      'Projets Claude métiers : **Devis**, **Chantier**, **Administratif**, **Direction**.',
-      'Guide de rédaction interne avec consignes et formules types.',
-      'Trames pour PPSPS, DOE et fiches qualité.',
-    ],
-    faq: [
-      {
-        question: 'Faut-il un abonnement payant pour créer des assistants IA ?',
-        answer:
-          "Pour partager des projets et assistants entre collègues, une offre d'équipe (Claude Team, par exemple) est recommandée. Le Niveau 1 se suit avec les versions gratuites.",
-      },
-      {
-        question: 'Peut-on former toute une équipe de chantier et de bureau ensemble ?',
-        answer:
-          "Oui. Le programme mélange les profils, puis chacun s'appuie sur le projet Claude adapté à son poste.",
-      },
-      {
-        question: 'La formation est-elle finançable ?',
-        answer:
-          "Prise en charge OPCO selon éligibilité (Constructys pour les entreprises du BTP), sans subrogation : l'entreprise règle puis se fait rembourser.",
-      },
-    ],
-    formationsLiees: [
-      { href: LINKS.formationMaitriserClaudeAiBtp, label: 'Maîtriser Claude AI pour le BTP' },
-      { href: LINKS.formationIaBtpNiveau1BatimentTp, label: "Les bases de l'IA" },
-    ],
-    ctaSrc: 'cas-maconnerie-91',
-    dateModified: CAS_CLIENTS_DATE_MODIFIED,
-    showGainsDisclaimer: true,
-    hub: {
-      metier: 'Gros œuvre / maçonnerie / ravalement (91)',
-      besoinPrincipal: 'Écrits, études de prix, administratif',
-      format: 'Intra, 2 sessions',
-    },
-  },
   {
     slug: 'ia-maitrise-oeuvre-tce-agencement',
     metaTitle: "Cas client : IA et maîtrise d'œuvre TCE | Laure Olivié",
@@ -312,62 +253,6 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       metier: 'MOEX logements collectifs (92)',
       besoinPrincipal: 'DCE, CR, OS, réserves VEFA',
       format: 'Intra, 4 h',
-    },
-  },
-  {
-    slug: 'ia-administratif-chantier-essonne',
-    metaTitle: 'Cas client : IA et administratif BTP (91) | Laure Olivié',
-    metaDescription:
-      "7 collaborateurs d'une entreprise BTP de l'Essonne formés à l'IA : devis, CR, PV de réception, prompts par métier et assistant IA d'entreprise.",
-    h1: "IA et administratif de chantier : 7 collaborateurs d'une entreprise de l'Essonne passent à la pratique",
-    enBref:
-      "En juin 2026, une entreprise du BTP de l'Essonne (91) a suivi 8 heures de formation intra en deux demi-journées avec Laure Olivié. Direction, conducteur de travaux, chef de chantier, bureau d'études et géomètre ont travaillé sur leurs documents réels, avec un travail intersession entre les deux dates.",
-    sections: [
-      {
-        title: 'Le client et son besoin',
-        paragraphs: [
-          "Un groupe de 7 profils très différents, du terrain à la direction. L'enjeu : un socle commun, puis des usages propres à chaque métier.",
-        ],
-      },
-      {
-        title: 'Le programme construit',
-        bullets: [
-          '**Session 1** — fondamentaux et méthode de prompt ; administratif de chantier (devis depuis un descriptif, relance d\'impayé, planning de phases, CR depuis des notes, PV de réception, levée de réserves, courrier de DGD) ; atelier en binômes.',
-          '**Intersession** — chaque participant teste 2 prompts sur son poste et partage ses retours.',
-          '**Session 2** — prompts avancés par profil (point hebdo chantier, OS sous-traitant, analyse de CCTP, note de comparaison de variantes, tableau de bord de direction) ; création d\'un **assistant IA de l\'entreprise** ; plan d\'action à 30 jours.',
-        ],
-      },
-    ],
-    livrables: [
-      "3 documents réels réécrits par participant (CR, courrier client, PV de réception) · top 5 des prompts de l'entreprise · guide de 10 prompts par profil · un assistant IA configuré avec les modèles de l'entreprise · plan d'action individuel.",
-    ],
-    faq: [
-      {
-        question: "Pourquoi deux demi-journées plutôt qu'une journée ?",
-        answer: "L'intersession permet de tester sur le terrain et de revenir avec de vraies questions.",
-      },
-      {
-        question: "Le géomètre ou le bureau d'études y trouvent-ils leur compte ?",
-        answer: 'Oui, la session 2 consacre un temps dédié à chaque profil.',
-      },
-      {
-        question: 'Combien de participants ?',
-        answer: 'De 5 à 12 par session.',
-      },
-    ],
-    formationsLiees: [
-      {
-        href: LINKS.formationConduiteTravauxSuiviChantier,
-        label: 'IA et conduite de travaux',
-      },
-      { href: LINKS.iaCompteRenduChantier, label: "CR de chantier avec l'IA" },
-    ],
-    ctaSrc: 'cas-administratif-91',
-    dateModified: CAS_CLIENTS_DATE_MODIFIED,
-    hub: {
-      metier: 'Entreprise BTP (91)',
-      besoinPrincipal: 'Administratif de chantier',
-      format: 'Intra, 2 × 4 h',
     },
   },
   {
@@ -515,29 +400,192 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     },
   },
   {
+    slug: 'ia-entreprise-maconnerie-essonne',
+    metaTitle: 'Cas client : IA en maçonnerie (91) | Laure Olivié',
+    metaDescription:
+      "Gros œuvre et maçonnerie (91) : parcours IA sur mesure, projets Claude métiers et guide de rédaction. Formation intra présentiel, Qualiopi.",
+    h1: 'Gros œuvre, maçonnerie générale et ravalement : harmoniser les écrits et accélérer les études de prix avec l’IA',
+    enBref:
+      "Une entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés dans l'Essonne (91) a suivi un parcours de formation sur mesure avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Deux sessions ont permis de créer des projets Claude métiers et un guide de rédaction interne pour harmoniser les écrits et accélérer l'analyse des dossiers de consultation.",
+    sections: [
+      {
+        title: 'Profil & Contexte',
+        paragraphs: [
+          "Entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés située dans l'Essonne (91).",
+        ],
+      },
+      {
+        title: 'Problématique',
+        bullets: [
+          'Disparités de style et de rigueur juridique dans les écrits transmis aux clients et maîtrises d’ouvrage.',
+          'Temps d’étude de prix trop long pour analyser les pièces écrites et comparer les variantes techniques.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Parcours de formation sur mesure de 2 sessions avec création de projets Claude métiers (Devis, Chantier, Administratif, Direction).',
+          'Établissement d’un guide de rédaction interne avec consignes et formules types.',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Harmonisation complète du ton des courriers et réponses aux réclamations clients.',
+          '→ Temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 % par les chargés d’affaires.',
+          '→ Pré-remplissage accéléré des documents administratifs de chantier (PPSPS, DOE, fiches qualité).',
+        ],
+      },
+    ],
+    livrables: [
+      'Projets Claude métiers : **Devis**, **Chantier**, **Administratif**, **Direction**.',
+      'Guide de rédaction interne avec consignes et formules types.',
+      'Trames pour PPSPS, DOE et fiches qualité.',
+    ],
+    faq: [
+      {
+        question: 'Faut-il un abonnement payant pour créer des assistants IA ?',
+        answer:
+          "Pour partager des projets et assistants entre collègues, une offre d'équipe (Claude Team, par exemple) est recommandée. Le Niveau 1 se suit avec les versions gratuites.",
+      },
+      {
+        question: 'Peut-on former toute une équipe de chantier et de bureau ensemble ?',
+        answer:
+          "Oui. Le programme mélange les profils, puis chacun s'appuie sur le projet Claude adapté à son poste.",
+      },
+      {
+        question: 'La formation est-elle finançable ?',
+        answer:
+          "Prise en charge OPCO selon éligibilité (Constructys pour les entreprises du BTP), sans subrogation : l'entreprise règle puis se fait rembourser.",
+      },
+    ],
+    formationsLiees: [
+      { href: LINKS.formationMaitriserClaudeAiBtp, label: 'Maîtriser Claude AI pour le BTP' },
+      { href: LINKS.formationIaBtpNiveau1BatimentTp, label: "Les bases de l'IA" },
+    ],
+    ctaSrc: 'cas-maconnerie-91',
+    dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    showGainsDisclaimer: true,
+    hub: {
+      metier: 'Gros œuvre / maçonnerie / ravalement (91)',
+      besoinPrincipal: 'Écrits, études de prix, administratif',
+      format: 'Intra, 2 sessions',
+    },
+  },,
+{
+    slug: 'ia-administratif-chantier-essonne',
+    metaTitle: 'Cas client : IA et administratif BTP (91) | Laure Olivié',
+    metaDescription:
+      "7 collaborateurs d'une entreprise BTP de l'Essonne formés à l'IA : devis, CR, PV de réception, prompts par métier et assistant IA d'entreprise.",
+    h1: "IA et administratif de chantier : 7 collaborateurs d'une entreprise de l'Essonne passent à la pratique",
+    enBref:
+      "En juin 2026, une entreprise du BTP de l'Essonne (91) a suivi 8 heures de formation intra en deux demi-journées avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Direction, conducteur de travaux, chef de chantier, bureau d'études et géomètre ont travaillé sur leurs documents réels, avec un travail intersession entre les deux dates.",
+    sections: [
+      {
+        title: 'Profil & Contexte',
+        paragraphs: [
+          "Entreprise du BTP en Essonne (91) : 7 collaborateurs aux profils très différents, du terrain à la direction, formés en présentiel en intra.",
+        ],
+      },
+      {
+        title: 'Problématique',
+        bullets: [
+          'Besoin d’un socle commun d’usage de l’IA, puis d’usages propres à chaque métier (direction, chantier, études).',
+          'Documents administratifs de chantier chronophages : devis, CR, PV de réception, levée de réserves, courriers.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Formation intra en 2 × 4 h avec intersession : fondamentaux, méthode de prompt CRAFT, ateliers sur documents réels.',
+          'Session 2 : prompts avancés par profil, création d’un assistant IA de l’entreprise et plan d’action à 30 jours.',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ 3 documents réels réécrits par participant (CR, courrier client, PV de réception).',
+          '→ Top 5 des prompts de l’entreprise et guide de 10 prompts par profil.',
+          '→ Assistant IA configuré avec les modèles de l’entreprise, prêt à être réutilisé en poste.',
+        ],
+      },
+    ],
+    livrables: [
+      '3 documents réels réécrits par participant (CR, courrier client, PV de réception).',
+      "Top 5 des prompts de l'entreprise · guide de 10 prompts par profil.",
+      "Un assistant IA configuré avec les modèles de l'entreprise · plan d'action individuel.",
+    ],
+    faq: [
+      {
+        question: "Pourquoi deux demi-journées plutôt qu'une journée ?",
+        answer: "L'intersession permet de tester sur le terrain et de revenir avec de vraies questions.",
+      },
+      {
+        question: "Le géomètre ou le bureau d'études y trouvent-ils leur compte ?",
+        answer: 'Oui, la session 2 consacre un temps dédié à chaque profil.',
+      },
+      {
+        question: 'Combien de participants ?',
+        answer: 'De 5 à 12 par session.',
+      },
+    ],
+    formationsLiees: [
+      {
+        href: LINKS.formationConduiteTravauxSuiviChantier,
+        label: 'IA et conduite de travaux',
+      },
+      { href: LINKS.iaCompteRenduChantier, label: "CR de chantier avec l'IA" },
+    ],
+    ctaSrc: 'cas-administratif-91',
+    dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    hub: {
+      metier: 'Entreprise BTP — administratif (91)',
+      besoinPrincipal: 'Administratif de chantier multi-profils',
+      format: 'Intra, 2 × 4 h',
+    },
+  },
+  {
     slug: 'ia-niveau-1-entreprise-val-d-oise',
     metaTitle: "Cas client : bases de l'IA BTP (95) | Laure Olivié",
     metaDescription:
       "Directeur, responsables de pôle, métreur, assistantes et commerciaux d'une entreprise du Val-d'Oise formés aux bases de l'IA. 4 h en présentiel, Qualiopi.",
     h1: "Bases de l'IA : une entreprise du BTP du Val-d'Oise embarque tous ses services",
     enBref:
-      "En décembre 2026, une entreprise du BTP du Val-d'Oise (95), équipée d'une licence ChatGPT entreprise, a organisé une session intra de 4 h avec Laure Olivié pour poser un socle commun : direction, pôles travaux, études et services, métreur, assistantes et commerciaux.",
+      "En décembre 2026, une entreprise du BTP du Val-d'Oise (95), équipée d'une licence ChatGPT entreprise, a organisé une session intra de 4 h avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) pour poser un socle commun : direction, pôles travaux, études et services, métreur, assistantes et commerciaux.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "L'outil était déjà déployé ; il manquait la méthode. Objectif : que chaque service sache quoi demander à l'IA, comment vérifier la réponse et ce qu'il ne faut pas lui confier.",
+          "Entreprise du BTP du Val-d'Oise (95), déjà équipée d'une licence ChatGPT entreprise, formant une dizaine de profils (direction, travaux, études, support, commercial).",
         ],
       },
       {
-        title: 'Le programme construit',
-        paragraphs: [
-          "Niveau 1 « Les bases de l'IA » : fonctionnement et limites, confidentialité, méthode CRAFT, cas d'usage par service (emails, synthèses, devis, comptes rendus), plan d'action individuel.",
+        title: 'Problématique',
+        bullets: [
+          "L'outil était déjà déployé ; il manquait la méthode commune.",
+          "Chaque service devait savoir quoi demander à l'IA, comment vérifier la réponse et ce qu'il ne faut pas lui confier.",
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          "Session Niveau 1 « Les bases de l'IA » en 4 h : fonctionnement et limites, confidentialité, méthode CRAFT.",
+          "Cas d'usage par service (emails, synthèses, devis, comptes rendus) et plan d'action individuel.",
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Premiers prompts métier rédigés par service, réutilisables dès le lendemain.',
+          '→ Repères partagés de vérification et de confidentialité.',
+          "→ Plan d'action individuel et attestation de fin de formation pour chaque participant.",
         ],
       },
     ],
     livrables: [
-      "Premiers prompts métier par service · repères de vérification et de confidentialité · plan d'action individuel · attestation de fin de formation.",
+      'Premiers prompts métier par service.',
+      'Repères de vérification et de confidentialité.',
+      "Plan d'action individuel · attestation de fin de formation.",
     ],
     faq: [
       {
@@ -564,8 +612,8 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ctaSrc: 'cas-niveau1-95',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
     hub: {
-      metier: 'Entreprise BTP (95)',
-      besoinPrincipal: "Bases de l'IA, 10 profils",
+      metier: "Entreprise BTP — bases IA (95)",
+      besoinPrincipal: "Bases de l'IA, tous services",
       format: 'Intra, 4 h',
     },
   },
@@ -573,29 +621,44 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-menuiserie-charpente-cpb-ffb',
     metaTitle: 'Cas client : IA menuiserie, CPB · FFB | Laure Olivié',
     metaDescription:
-      'Avec la Chambre des Professionnels du Bois (FFB), des entreprises de menuiserie et charpente se forment à l\'IA : devis DTU, DOE, PV, communication. Paris.',
+      "Avec la Chambre des Professionnels du Bois (FFB), des entreprises de menuiserie et charpente se forment à l'IA : devis DTU, DOE, PV, communication. Paris.",
     h1: "Métiers du bois : la Chambre des Professionnels du Bois (FFB) forme ses adhérents à l'IA",
     enBref:
-      "En septembre 2026, la CPB · FFB a organisé deux sessions inter-entreprises de 4 h à Paris 17e avec Laure Olivié. Dirigeants d'entreprises de menuiserie, charpente, agencement et parquets, chargés d'affaires et fonctions support ont appliqué l'IA à leurs devis, documents de chantier et communication.",
+      "En septembre 2026, la CPB · FFB a organisé deux sessions inter-entreprises de 4 h à Paris avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Dirigeants d'entreprises de menuiserie, charpente, agencement et parquets, chargés d'affaires et fonctions support ont appliqué l'IA à leurs devis, documents de chantier et communication.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          'Une chambre syndicale qui veut donner à ses adhérents un premier niveau opérationnel, centré sur les métiers du bois.',
+          'Chambre des Professionnels du Bois (CPB · FFB) : sessions inter pour adhérents menuiserie, charpente, agencement et parquets, en présentiel à Paris.',
         ],
       },
       {
-        title: 'Le programme construit',
-        numbered: [
-          '**Fondamentaux** — outils, structure d\'un prompt, RGPD, cas propres aux entreprises du bois (dont la traduction de consignes pour les compagnons non francophones).',
-          '**Devis et chiffrage** — description technique depuis une ligne de bordereau, références DTU à vérifier, checklist des postes oubliés, lecture d\'un CCTP avant chiffrage.',
-          '**Documents de chantier** — DOE, PV de réception, levée de réserves, CR depuis une note vocale, offres d\'emploi.',
-          "**Communication** — publications avant/après, calendrier éditorial d'un mois.",
+        title: 'Problématique',
+        bullets: [
+          'Donner aux adhérents un premier niveau opérationnel d’IA, centré sur les métiers du bois.',
+          'Accélérer devis (références DTU), documents de chantier (DOE, PV) et communication avant/après.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Deux sessions inter de 4 h : fondamentaux, RGPD, devis et chiffrage, documents de chantier, communication.',
+          'Ateliers sur documents métier (bordereaux, CCTP, notes vocales) avec relecture humaine des références DTU.',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Kits de prompts devis, gestion de chantier et communication prêts à réutiliser.',
+          '→ Trames DOE, PV de réception et CR adaptées aux entreprises du bois.',
+          '→ Calendrier éditorial type pour la visibilité avant/après chantier.',
         ],
       },
     ],
     livrables: [
-      'Fiche-mémo de méthode · kits de prompts devis, gestion de chantier et communication · trames DOE, PV de réception et CR · calendrier éditorial type.',
+      'Fiche-mémo de méthode · kits de prompts devis, gestion de chantier et communication.',
+      'Trames DOE, PV de réception et CR.',
+      'Calendrier éditorial type.',
     ],
     faq: [
       {
@@ -631,26 +694,41 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       "Sessions inter FFB en Île-de-France : chefs d'entreprise, chefs de chantier et assistantes formés à l'IA pour devis, DOE, planning et réseaux sociaux.",
     h1: "Entreprises du bâtiment : des sessions inter avec la FFB pour démarrer avec l'IA",
     enBref:
-      "Avec la FFB, Laure Olivié anime en Île-de-France des sessions inter-entreprises de 4 h pour les entreprises du bâtiment de tous corps d'état. Chefs d'entreprise, chefs de chantier, conducteurs de travaux et assistantes y travaillent sur leurs propres devis et documents.",
+      "Avec la FFB, Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) anime en Île-de-France des sessions inter-entreprises de 4 h pour les entreprises du bâtiment de tous corps d'état. Chefs d'entreprise, chefs de chantier, conducteurs de travaux et assistantes y travaillent sur leurs propres devis et documents.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "Des TPE et PME du bâtiment qui n'ont pas la taille pour une session intra, mais qui ont les mêmes besoins : gagner du temps sur l'administratif et le commercial.",
+          "Sessions inter organisées avec la FFB en Île-de-France : TPE et PME du bâtiment de tous corps d'état (chefs d'entreprise, chefs de chantier, conducteurs de travaux, assistantes).",
         ],
       },
       {
-        title: 'Le programme construit',
-        numbered: [
-          '**Fondamentaux** — outils, méthode de prompt, vérification d\'une réponse, RGPD.',
-          '**Devis et chiffrage** — devis par postes, grille tarifaire (déboursé + frais + marge), postes sous-évalués.',
-          '**Gestion de chantier** — rapport de fin de chantier, sommaire de DOE, planning et replanification après un aléa.',
-          '**Visibilité** — idées de contenus, calendrier éditorial, plan d\'action à 30 jours.',
+        title: 'Problématique',
+        bullets: [
+          "Des entreprises qui n'ont pas la taille pour une session intra, mais les mêmes besoins d'efficacité administrative et commerciale.",
+          'Gagner du temps sur les devis, le DOE, le planning et la visibilité sans surpromettre de gains chiffrés.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Session inter de 4 h : fondamentaux, méthode de prompt, devis et chiffrage, gestion de chantier, visibilité.',
+          'Travail sur les documents apportés par les participants, avec vérification humaine systématique.',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Kits de prompts BTP (devis, chantier, réseaux sociaux) remis en fin de session.',
+          '→ Trame de grille tarifaire (déboursé + frais + marge) pour structurer le chiffrage.',
+          "→ Plan d'action individuel à 30 jours pour ancrer les premiers usages.",
         ],
       },
     ],
     livrables: [
-      'Kits de prompts BTP, devis et chiffrage, gestion de chantier, réseaux sociaux · trame de grille tarifaire · plan d\'action individuel.',
+      'Kits de prompts BTP, devis et chiffrage, gestion de chantier, réseaux sociaux.',
+      'Trame de grille tarifaire.',
+      "Plan d'action individuel.",
     ],
     faq: [
       {
@@ -680,11 +758,12 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       format: 'Inter, 4 h',
     },
   },
+
 ] as const;
 
 const FICHES_BY_SLUG = new Map(CAS_CLIENTS.map((f) => [f.slug, f]));
 
-/** Ordre hub : les 5 cas structurés (secteur + résultats), puis les autres fiches. */
+/** Ordre hub : 5 cas structurés (résultats) puis 4 interventions / fédérations. */
 const CAS_CLIENTS_HUB_ORDER: readonly string[] = [
   'ia-maitrise-oeuvre-tce-agencement',
   'ia-moex-logements-collectifs',
