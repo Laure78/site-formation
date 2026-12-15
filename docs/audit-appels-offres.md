@@ -176,7 +176,7 @@ Page **stub** (`noindex`) : aucun chiffre, référence un `lib/ao/stats.ts` **in
 - [ ] Lint AO à 0 warning — **à corriger en Phase 2 (A10)**  
 - [ ] Build — reporté après correctifs critiques  
 
-**Décision** : les critères bloquants d’audit sont remplis ; on enchaîne Phase 2 avec correctifs code (A10 inclus).
+**Décision** : les critères bloquants d’audit sont remplis ; Phases 2–6 implémentées en code (voir `docs/recette-appels-offres.md`).
 
 ---
 

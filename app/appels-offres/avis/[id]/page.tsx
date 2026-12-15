@@ -20,7 +20,9 @@ import {
   truncateAtWord,
 } from '@/lib/ao/avis-metadata';
 import { formatCpvDisplay } from '@/lib/ao/cpv-labels';
+import { formatDateLimiteParis, formatDelaiRestant } from '@/lib/ao/delai-restant';
 import { displayAvisTitre } from '@/lib/ao/localized';
+import { metiersEstimésForAvis } from '@/lib/ao/metiers';
 import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import {
   avisPublicId,
@@ -34,7 +36,20 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 export const revalidate = 43200; // 12 h ISR
 
+const NA = 'Information non disponible dans la source';
+
 type Props = { params: Promise<{ id: string }> };
+
+function Field({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div className="border-b border-ofc-border px-5 py-3.5 last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0">
+      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ofc-ink-subtle">
+        {label}
+      </dt>
+      <dd className="mt-1 text-sm font-medium text-ofc-ink">{value}</dd>
+    </div>
+  );
+}
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
@@ -52,7 +67,6 @@ export async function generateMetadata({ params }: Props) {
     departement: avis.departement,
     dateLimite: avis.date_limite,
   });
-  // buildMetadata retronque via buildTitle (budget 60) — on impose le title avis (≤ 65).
   const meta = buildMetadata({
     title: htmlTitle,
     description,
@@ -81,10 +95,16 @@ export default async function AvisPage({ params }: Props) {
   const path = aoPathAvis(avisPublicId(avis));
   const titre = displayAvisTitre(avis);
   const familleLabel =
-    avis.famille === 'travaux' ? 'Travaux (CPV 45)' : 'Architecture / ingénierie (CPV 71)';
+    avis.famille === 'travaux'
+      ? 'Travaux (CPV 45)'
+      : avis.famille === 'archi_inge'
+        ? 'Architecture / ingénierie (CPV 71)'
+        : NA;
   const lienOfficiel = resolveLienOfficiel(avis);
   const cpvDisplay = formatCpvDisplay(avis.cpv_principal);
   const resumeAffiche = avis.resume ? formatResumeDatesFr(avis.resume) : null;
+  const delai = formatDelaiRestant(avis.date_limite);
+  const metiers = metiersEstimésForAvis(avis);
   const metaDescription = buildAoAvisMetaDescription({
     titre,
     famille: avis.famille,
@@ -109,59 +129,11 @@ export default async function AvisPage({ params }: Props) {
     ],
   });
 
-  const metaRows: { label: string; value: ReactNode }[] = [
-    { label: 'Acheteur', value: avis.acheteur || '—' },
-    { label: 'Famille', value: familleLabel },
-    { label: 'CPV', value: cpvDisplay || '—' },
-    { label: 'Département', value: avis.departement || '—' },
-    {
-      label: avis.statut === 'attribue' ? 'Notification' : 'Publication',
-      value: formatDateFr(avis.date_publication),
-    },
-  ];
-
-  if (avis.statut !== 'attribue' && avis.date_limite) {
-    metaRows.push({
-      label: 'Date limite',
-      value: (
-        <span className="inline-flex flex-wrap items-center gap-2">
-          {formatDateFr(avis.date_limite)}
-          <AoUrgenceBadge dateLimite={avis.date_limite} />
-        </span>
-      ),
-    });
-  }
-
-  metaRows.push({ label: 'Source', value: aoSourceLabel(avis.source) });
-
-  // Champs optionnels : uniquement s’ils existent en source (pas de N/C).
-  if (avis.type_procedure) {
-    metaRows.push({ label: 'Type de procédure', value: avis.type_procedure });
-  }
-  if (avis.nombre_lots != null && avis.nombre_lots > 0) {
-    metaRows.push({
-      label: 'Nombre de lots',
-      value: String(avis.nombre_lots),
-    });
-  }
-  if (avis.montant_ht != null) {
-    metaRows.push({
-      label: 'Montant estimé',
-      value: `${avis.montant_ht.toLocaleString('fr-FR')} € HT`,
-    });
-  }
-  if (avis.lieu_execution) {
-    metaRows.push({ label: "Lieu d'exécution", value: avis.lieu_execution });
-  }
-  if (avis.titulaire) {
-    metaRows.push({ label: 'Titulaire', value: avis.titulaire });
-  }
-
   return (
-    <main className="bg-[#F2F2F2]">
+    <main className="bg-ofc-canvas">
       <JsonLd data={jsonLd} />
 
-      <section className="relative overflow-hidden border-b border-[#F2F2F2] bg-white">
+      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
           aria-hidden
@@ -182,11 +154,11 @@ export default async function AvisPage({ params }: Props) {
             >
               {aoStatutLabelLong(avis.statut)}
             </span>
-            <span className="inline-flex rounded-full bg-[#F2F2F2] px-2.5 py-0.5 text-xs font-medium text-ofc-ink-muted ring-1 ring-inset ring-[#377CF3]/25">
+            <span className="inline-flex rounded-full bg-ofc-canvas px-2.5 py-0.5 text-xs font-medium text-ofc-ink-muted ring-1 ring-inset ring-ofc-border">
               {aoSourceLabel(avis.source)}
             </span>
             {avis.date_limite ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F2F2] px-2.5 py-0.5 text-xs font-medium text-[#377CF3] ring-1 ring-inset ring-[#377CF3]/25">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-ofc-canvas px-2.5 py-0.5 text-xs font-medium text-ofc-accent ring-1 ring-inset ring-ofc-accent/25">
                 Limite {formatDateFr(avis.date_limite)}
                 <AoUrgenceBadge dateLimite={avis.date_limite} />
               </span>
@@ -198,49 +170,161 @@ export default async function AvisPage({ params }: Props) {
           {avis.acheteur ? (
             <p className="mt-2 text-base text-ofc-ink-muted">{avis.acheteur}</p>
           ) : null}
+        </div>
+      </section>
 
-          {lienOfficiel ? (
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
+      <section className="mx-auto max-w-3xl space-y-6 px-4 py-8 md:py-10">
+        <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-sm">
+          <h2 className="border-b border-ofc-border px-5 py-3 font-display text-lg font-bold text-ofc-ink">
+            Synthèse
+          </h2>
+          <dl className="grid sm:grid-cols-2">
+            <Field label="Intitulé" value={titre} />
+            <Field label="Acheteur" value={avis.acheteur || NA} />
+            <Field label="Statut" value={aoStatutLabelLong(avis.statut)} />
+            <Field label="Référence source" value={avis.id_source} />
+            <Field
+              label="Lieu d’exécution (département)"
+              value={avis.departement || NA}
+            />
+            {avis.departement_acheteur ? (
+              <Field
+                label="Département siège acheteur"
+                value={avis.departement_acheteur}
+              />
+            ) : null}
+            <Field label="Famille CPV" value={familleLabel} />
+            <Field label="Source" value={aoSourceLabel(avis.source)} />
+            <Field
+              label="Catégorie métier estimée"
+              value={
+                metiers.length
+                  ? metiers.map((m) => m.label).join(' · ')
+                  : 'Non déterminée (indicatif uniquement)'
+              }
+            />
+          </dl>
+          {metiers.length > 0 ? (
+            <p className="border-t border-ofc-border px-5 py-3 text-xs text-ofc-ink-subtle">
+              Les catégories métiers sont estimées par OFC (CPV + mots-clés) et ne constituent pas
+              une classification officielle de l’acheteur.
+            </p>
+          ) : null}
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-sm">
+          <h2 className="border-b border-ofc-border px-5 py-3 font-display text-lg font-bold text-ofc-ink">
+            Calendrier
+          </h2>
+          <dl className="grid sm:grid-cols-2">
+            <Field
+              label={avis.statut === 'attribue' ? 'Notification' : 'Publication'}
+              value={avis.date_publication ? formatDateFr(avis.date_publication) : NA}
+            />
+            <Field
+              label="Date et heure limites (Paris)"
+              value={
+                avis.statut === 'attribue'
+                  ? 'Non applicable (marché attribué)'
+                  : formatDateLimiteParis(avis.date_limite)
+              }
+            />
+            {avis.statut !== 'attribue' ? (
+              <Field label="Délai restant" value={delai || NA} />
+            ) : null}
+            <Field
+              label="Dernière synchronisation"
+              value={avis.maj_le ? formatDateFr(avis.maj_le) : NA}
+            />
+          </dl>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-sm">
+          <h2 className="border-b border-ofc-border px-5 py-3 font-display text-lg font-bold text-ofc-ink">
+            Informations techniques et financières
+          </h2>
+          <dl className="grid sm:grid-cols-2">
+            <Field label="Codes CPV" value={cpvDisplay || NA} />
+            <Field label="Nature de la procédure" value={avis.type_procedure || NA} />
+            <Field
+              label="Nombre de lots"
+              value={
+                avis.nombre_lots != null && avis.nombre_lots > 0
+                  ? String(avis.nombre_lots)
+                  : NA
+              }
+            />
+            <Field
+              label={
+                avis.statut === 'attribue'
+                  ? 'Montant déclaré (attribution)'
+                  : 'Montant estimé'
+              }
+              value={
+                avis.montant_ht != null
+                  ? `${avis.montant_ht.toLocaleString('fr-FR')} € HT`
+                  : NA
+              }
+            />
+            <Field
+              label="Durée"
+              value={
+                avis.duree_mois != null ? `${avis.duree_mois} mois` : NA
+              }
+            />
+            <Field label="Lieu d’exécution (libellé)" value={avis.lieu_execution || NA} />
+            {avis.titulaire ? (
+              <Field label="Titulaire (personne morale)" value={avis.titulaire} />
+            ) : null}
+          </dl>
+          {resumeAffiche ? (
+            <div className="border-t border-ofc-border px-5 py-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-ofc-ink-subtle">
+                Description courte
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted">{resumeAffiche}</p>
+            </div>
+          ) : (
+            <p className="border-t border-ofc-border px-5 py-4 text-sm text-ofc-ink-muted">
+              Description : {NA}
+            </p>
+          )}
+          <p className="border-t border-ofc-border px-5 py-3 text-xs text-ofc-ink-subtle">
+            Critères d’attribution, conditions de participation et visite obligatoire : consulter
+            l’avis officiel — ces éléments ne sont pas inventés ici.
+          </p>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white p-5 shadow-sm">
+          <h2 className="font-display text-lg font-bold text-ofc-ink">Actions</h2>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            {lienOfficiel ? (
               <AoAvisOfficielLink
                 href={lienOfficiel}
                 idSource={avis.id_source}
                 variant="button"
               />
-              <p className="text-xs leading-snug text-ofc-ink-subtle sm:max-w-xs">
-                Informations indicatives : seul l’avis officiel fait foi.
+            ) : (
+              <p className="text-sm text-ofc-ink-muted">
+                Lien officiel : {NA}
               </p>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-3xl px-4 py-8 md:py-10">
-        <div className="overflow-hidden rounded-2xl border border-[#F2F2F2] bg-white shadow-sm">
-          <dl className="grid sm:grid-cols-2">
-            {metaRows.map((row) => (
-              <div
-                key={row.label}
-                className="border-b border-[#F2F2F2] px-5 py-3.5 last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
-              >
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ofc-ink-subtle">
-                  {row.label}
-                </dt>
-                <dd className="mt-1 text-sm font-medium text-ofc-ink">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {resumeAffiche ? (
-          <div className="mt-6 rounded-2xl border border-[#F2F2F2] bg-white p-5 shadow-sm md:p-6">
-            <h2 className="font-display text-lg font-bold text-ofc-ink">Résumé</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ofc-ink-muted">{resumeAffiche}</p>
+            )}
+            <Link
+              href={path}
+              className="inline-flex items-center justify-center rounded-ofc-sm border border-ofc-border px-4 py-2.5 text-sm font-medium text-ofc-ink hover:bg-ofc-accent-soft"
+            >
+              Partager / copier l’URL de cette fiche
+            </Link>
           </div>
-        ) : null}
+          <p className="mt-3 text-xs text-ofc-ink-subtle">
+            Informations indicatives : seul l’avis officiel et le profil acheteur font foi avant
+            toute réponse.
+          </p>
+        </div>
 
         <AoAvisFormationCta />
 
-        <div className="mt-8 border-t border-[#F2F2F2] pt-5">
+        <div className="border-t border-ofc-border pt-5">
           <AoSourcesMention />
         </div>
       </section>

@@ -79,6 +79,8 @@
     "import:ao:7j": "npx tsx --env-file=.env.local scripts/import-ao/run-7jours.ts",
     "import:ao": "npx tsx --env-file=.env.local scripts/import-ao/run-incremental.ts",
     "import:ao:repair-ted-titres": "npx tsx --env-file=.env.local scripts/import-ao/repair-ted-titres.ts",
+    "test:ao": "node --import tsx scripts/assert-ao-text-search.ts",
+    "test:ao:smoke": "node scripts/playwright-ao-smoke.mjs",
     "db:verify:extranet": "node scripts/verify-extranet-supabase.mjs",
     "setup:career-supabase": "node scripts/setup-career-supabase.mjs",
     "test:lms-automation": "npm run test:satisfaction-j1 && npm run test:invitation-secure && npm run check:training-satisfaction",

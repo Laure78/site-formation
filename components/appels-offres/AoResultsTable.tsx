@@ -65,8 +65,8 @@ export function AoResultsTable({
 
   return (
     <>
-      {/* Mobile : cartes */}
-      <ul className="divide-y divide-ofc-border md:hidden">
+      {/* Mobile / tablette : cartes (évite overflow horizontal du tableau à 768px) */}
+      <ul className="divide-y divide-ofc-border lg:hidden">
         {avis.map((a) => {
           const id = avisPublicId(a);
           const titre = displayAvisTitre(a);
@@ -121,9 +121,9 @@ export function AoResultsTable({
         })}
       </ul>
 
-      {/* Desktop : tableau */}
-      <div className="hidden overflow-x-auto md:block">
-        <table className="min-w-full text-left text-sm">
+      {/* Desktop large : tableau compact */}
+      <div className="hidden max-w-full overflow-x-auto lg:block">
+        <table className="w-full min-w-[640px] max-w-full table-fixed text-left text-sm">
           <thead>
             <tr className="border-b border-ofc-border bg-ofc-accent-soft/70 text-ofc-ink">
               <th className="px-4 py-3.5 font-semibold">Objet du marché</th>
@@ -145,10 +145,10 @@ export function AoResultsTable({
                   key={`${a.source}-${a.id_source}`}
                   className="bg-white transition-colors hover:bg-ofc-accent-soft/40"
                 >
-                  <td className="max-w-md px-4 py-3.5">
+                  <td className="px-4 py-3.5">
                     <Link
                       href={aoPathAvis(id)}
-                      className="font-medium text-ofc-ink hover:text-ofc-accent"
+                      className="line-clamp-2 font-medium text-ofc-ink hover:text-ofc-accent"
                     >
                       {titre}
                     </Link>

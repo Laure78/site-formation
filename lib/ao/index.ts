@@ -8,3 +8,7 @@ export * from '@/lib/ao/normalize';
 export * from '@/lib/ao/display';
 export * from '@/lib/ao/routes';
 export * from '@/lib/ao/lien-officiel';
+export * from '@/lib/ao/text-search';
+export * from '@/lib/ao/nature-avis';
+export * from '@/lib/ao/metiers';
+export * from '@/lib/ao/delai-restant';
