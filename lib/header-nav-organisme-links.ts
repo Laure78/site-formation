@@ -9,19 +9,16 @@ const ORGANISME_EXPERTISE_LINKS: readonly HeaderNavLink[] = [
     href: LINKS.formateurs,
     label: 'Nos formateurs',
     title: 'Équipe de formateurs IA BTP — profils et programmes',
-    description: 'Laure Olivié et intervenants métier BTP',
   },
   {
     href: LINKS.aPropos,
     label: 'Présentation de l’organisme',
     title: 'Laure Olivié — formatrice et organisme IA BTP',
-    description: 'OFC Création d’Entreprise, Qualiopi',
   },
   {
     href: LINKS.retoursFormations,
     label: 'Retours de formation',
     title: 'Interventions, ateliers et références IA BTP',
-    description: 'Ateliers, conférences et références',
   },
 ] as const;
 
@@ -30,19 +27,16 @@ const ORGANISME_QUALITE_LINKS: readonly HeaderNavLink[] = [
     href: LINKS.avisClients,
     label: 'Avis clients',
     title: 'Avis et témoignages — formations IA BTP',
-    description: 'Témoignages de professionnels du BTP',
   },
   {
     href: LINKS.indicateursResultats,
     label: 'Indicateurs de résultats',
     title: 'Indicateurs Qualiopi et satisfaction',
-    description: 'Satisfaction et résultats Qualiopi',
   },
   {
     href: LINKS.qualiopi,
     label: 'Certification Qualiopi',
     title: 'Certification Qualiopi — organisme de formation Laure Olivié',
-    description: 'Certificat n° 520911-2 · Certifopac',
   },
 ] as const;
 
@@ -53,19 +47,9 @@ export function buildOrganismeNavMegaColumns(): readonly HeaderMegaColumn[] {
   ];
 }
 
+/** Mobile — liste plate (même modèle que le desktop sans titres de colonnes). */
 export function buildOrganismeMobileNavGroups(): readonly HeaderNavLink[] {
-  return [
-    {
-      href: LINKS.aPropos,
-      label: 'Notre expertise',
-      children: ORGANISME_EXPERTISE_LINKS,
-    },
-    {
-      href: LINKS.aPropos,
-      label: 'Qualité et références',
-      children: ORGANISME_QUALITE_LINKS,
-    },
-  ];
+  return [...ORGANISME_EXPERTISE_LINKS, ...ORGANISME_QUALITE_LINKS];
 }
 
 /** @deprecated Utiliser les builders — conservé pour active state et exports ponctuels. */

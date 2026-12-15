@@ -1619,11 +1619,36 @@
   }
 
   .header-nav-dropdown-menu--compact {
-    @apply rounded-[14px] py-2 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.22)];
+    @apply rounded-[16px] px-1 py-2.5 shadow-[0_18px_44px_-18px_rgba(15,23,42,0.26)];
   }
 
+  /* Modèle unifié : libellés seuls, hover/actif soignés (Financement, Ressources, L’équipe) */
   .header-nav-dropdown-menu--compact .header-nav-dropdown-link {
-    @apply py-3;
+    @apply mx-1 min-h-0 items-center gap-2 rounded-[10px] py-2.5 pl-3.5 pr-3 text-[0.9375rem] font-medium leading-snug text-[#0F172A]/88;
+  }
+
+  .header-nav-dropdown-menu--compact .header-nav-dropdown-link:hover {
+    @apply bg-[#F5F9FF] text-[#081A3D];
+  }
+
+  .header-nav-dropdown-menu--compact .header-nav-dropdown-link--active {
+    @apply bg-[#EFF6FF] font-semibold text-[#155EDD];
+  }
+
+  .header-nav-dropdown-menu--compact .header-nav-dropdown-link::before {
+    @apply left-1.5 h-[1.125rem] w-[3px];
+  }
+
+  .header-nav-dropdown-menu--compact .header-nav-dropdown-link__label {
+    @apply font-medium leading-snug;
+  }
+
+  .header-nav-dropdown-menu--compact .header-nav-dropdown-link--featured {
+    @apply border-0 bg-[#EFF6FF] font-semibold text-[#155EDD];
+  }
+
+  .header-nav-dropdown-menu--compact .header-nav-dropdown-link--featured:hover {
+    @apply bg-[#DBEAFE]/70 text-[#155EDD];
   }
 
   .header-nav-dropdown-menu--formations .header-nav-dropdown-link {
@@ -1666,27 +1691,15 @@
     padding: 0.15rem 0.35rem 0.2rem;
   }
 
-  .header-nav-dropdown-menu--dual .header-nav-dropdown-formations-col__head {
-    @apply mb-2 px-0.5;
-  }
-
-  .header-nav-dropdown-menu--dual .header-nav-dropdown-formations-level {
-    @apply px-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#64748B];
-  }
-
   .header-nav-dropdown-menu--dual .header-nav-dropdown-formations-links {
     @apply space-y-0.5;
   }
 
-  .header-nav-dropdown-menu--dual .header-nav-dropdown-link__desc {
-    @apply mt-0.5 block text-[0.75rem] font-normal leading-snug text-[#64748B];
+  .header-nav-dropdown-menu--no-col-titles .header-nav-dropdown-formations-col__head {
+    @apply hidden;
   }
 
-  .header-nav-dropdown-menu--dual .header-nav-dropdown-link--active .header-nav-dropdown-link__desc {
-    @apply text-[#3B82F6]/90;
-  }
-
-  /* L’équipe (dual sans panneau Formations) — liens compacts + descriptions */
+  /* Dual sans titres (L’équipe, Formations) — mêmes liens que Financement / Ressources */
   .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
     .header-nav-dropdown-link--formation {
     @apply mx-0 min-h-0 items-center gap-2 rounded-[10px] py-2.5 pl-3.5 pr-3 text-[0.9375rem] font-medium leading-snug text-[#0F172A]/88;
@@ -1695,17 +1708,6 @@
   .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
     .header-nav-dropdown-link--formation:hover {
     @apply bg-[#F5F9FF] text-[#081A3D];
-  }
-
-  .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
-    .header-nav-dropdown-link--with-meta {
-    @apply items-start py-3;
-  }
-
-  .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
-    .header-nav-dropdown-link--with-meta::before {
-    top: 1.2rem;
-    transform: none;
   }
 
   .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
@@ -1721,6 +1723,12 @@
   .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
     .header-nav-dropdown-link--active {
     @apply bg-[#EFF6FF] font-semibold text-[#155EDD];
+  }
+
+  /* Formations dual sans titres de colonnes — densifié, wrap conservé */
+  .header-nav-dropdown-menu--dual.header-nav-dropdown-menu--no-col-titles.header-nav-dropdown-menu--formations
+    .header-nav-dropdown-link--formation {
+    @apply mx-0 rounded-[10px] py-2.5 pl-3.5 pr-3;
   }
 
   .header-nav-dropdown-formations-grid--quad {

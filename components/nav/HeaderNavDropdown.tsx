@@ -65,6 +65,7 @@ function HeaderNavFormationsByLevel({
   layout,
   dualColumn = false,
   quadColumn = false,
+  hideColumnTitles = false,
 }: {
   columns: readonly HeaderMegaColumn[];
   pathname: string;
@@ -72,8 +73,11 @@ function HeaderNavFormationsByLevel({
   layout: 'columns' | 'stack';
   dualColumn?: boolean;
   quadColumn?: boolean;
+  /** Desktop : masque titres / intros de colonnes. Mobile stack conserve les titres. */
+  hideColumnTitles?: boolean;
 }) {
   const isStack = layout === 'stack';
+  const showColumnHead = isStack || !hideColumnTitles;
 
   return (
     <div
@@ -96,34 +100,35 @@ function HeaderNavFormationsByLevel({
             quadColumn ? ' header-nav-dropdown-formations-col--quad' : ''
           }`}
         >
-          <div
-            className={
-              isStack
-                ? undefined
-                : 'header-nav-dropdown-formations-col__head'
-            }
-          >
-            <p
-              className={`header-nav-dropdown-formations-level ${
-                isStack ? 'header-nav-dropdown-formations-level--stack' : ''
-              }`}
+          {showColumnHead ? (
+            <div
+              className={
+                isStack
+                  ? undefined
+                  : 'header-nav-dropdown-formations-col__head'
+              }
             >
-              {column.title}
-            </p>
-            {column.intro ? (
               <p
-                className={`text-xs leading-snug text-slate-500 ${
-                  isStack ? 'px-3 pb-1' : 'header-nav-dropdown-formations-intro'
+                className={`header-nav-dropdown-formations-level ${
+                  isStack ? 'header-nav-dropdown-formations-level--stack' : ''
                 }`}
               >
-                {column.intro}
+                {column.title}
               </p>
-            ) : null}
-          </div>
+              {column.intro && !hideColumnTitles ? (
+                <p
+                  className={`text-xs leading-snug text-slate-500 ${
+                    isStack ? 'px-3 pb-1' : 'header-nav-dropdown-formations-intro'
+                  }`}
+                >
+                  {column.intro}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           <ul className={isStack ? 'mt-1 space-y-0' : 'header-nav-dropdown-formations-links'}>
             {column.links.map((link) => {
               const active = headerNavLinkIsActive(link.href, pathname);
-              const hasMeta = Boolean(link.description || link.badge);
               return (
                 <li key={`${link.href}-${link.label}`}>
                   <Link
@@ -138,28 +143,18 @@ function HeaderNavFormationsByLevel({
                               : 'header-mobile-submenu-link--idle'
                           }`
                         : `header-nav-dropdown-link header-nav-dropdown-link--formation ${
-                            hasMeta ? 'header-nav-dropdown-link--with-meta' : ''
-                          } ${active ? 'header-nav-dropdown-link--active' : ''}`
+                            active ? 'header-nav-dropdown-link--active' : ''
+                          }`
                     }
                   >
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className={
-                          isStack
-                            ? 'header-mobile-submenu-link__label'
-                            : 'header-nav-dropdown-link__label'
-                        }
-                      >
-                        {link.label}
-                      </span>
-                      {link.description && !isStack ? (
-                        <span className="header-nav-dropdown-link__desc">{link.description}</span>
-                      ) : null}
-                      {link.description && isStack ? (
-                        <span className="mt-0.5 block text-xs font-normal text-slate-500">
-                          {link.description}
-                        </span>
-                      ) : null}
+                    <span
+                      className={
+                        isStack
+                          ? 'header-mobile-submenu-link__label'
+                          : 'header-nav-dropdown-link__label'
+                      }
+                    >
+                      {link.label}
                     </span>
                     {link.badge ? (
                       <span
@@ -254,14 +249,7 @@ function HeaderNavDropdownLinks({
               } ${childActive ? 'header-nav-dropdown-link--active' : ''}`}
             >
               <HeaderNavLinkIcon icon={child.icon} />
-              <span className="min-w-0 flex-1">
-                <span className="header-nav-dropdown-link__label">{child.label}</span>
-                {child.description ? (
-                  <span className="mt-0.5 block text-xs font-normal text-slate-500">
-                    {child.description}
-                  </span>
-                ) : null}
-              </span>
+              <span className="header-nav-dropdown-link__label">{child.label}</span>
               {child.badge ? (
                 <span className="header-nav-dropdown-link__badge">{child.badge}</span>
               ) : null}
@@ -321,14 +309,7 @@ function HeaderMobileNavLinks({
               }`}
             >
               <HeaderNavLinkIcon icon={child.icon} />
-              <span className="min-w-0 flex-1">
-                <span className="header-mobile-submenu-link__label">{child.label}</span>
-                {child.description ? (
-                  <span className="mt-0.5 block text-xs font-normal text-slate-500">
-                    {child.description}
-                  </span>
-                ) : null}
-              </span>
+              <span className="header-mobile-submenu-link__label">{child.label}</span>
               {child.badge ? (
                 <span className="header-mobile-submenu-link__badge">{child.badge}</span>
               ) : null}
@@ -379,6 +360,7 @@ export function HeaderNavDropdown({
   const hasMega = megaColumns.length > 0;
   const alignEnd = item.dropdownAlign === 'end';
   const hideHeading = Boolean(item.hideDropdownHeading);
+  const hideMegaColumnTitles = Boolean(item.hideMegaColumnTitles);
   const formationsPanel = Boolean(item.dropdownPanelFormations);
   const formationsDual = Boolean(item.dropdownPanelFormationsDual);
   const formationsMegaColumnCount = hasMega ? megaColumns.length : 0;
@@ -518,7 +500,9 @@ export function HeaderNavDropdown({
               hideHeading ? 'header-nav-dropdown-menu--compact py-2' : ''
             } ${formationsPanel ? 'header-nav-dropdown-menu--formations' : ''} ${
               formationsPanel && hasMega ? 'header-nav-dropdown-menu--formations-mega' : ''
-            } ${formationsGridDual ? 'header-nav-dropdown-menu--dual' : ''} max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain`}
+            } ${formationsGridDual ? 'header-nav-dropdown-menu--dual' : ''} ${
+              hideMegaColumnTitles ? 'header-nav-dropdown-menu--no-col-titles' : ''
+            } max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain`}
             aria-labelledby={buttonId}
           >
             {hideHeading ? null : (
@@ -550,6 +534,7 @@ export function HeaderNavDropdown({
                 layout="columns"
                 dualColumn={formationsGridDual}
                 quadColumn={formationsGridQuad}
+                hideColumnTitles={hideMegaColumnTitles}
               />
             ) : (
               <ul>
@@ -681,6 +666,10 @@ export function HeaderMobileNavSection({
   const megaColumns = item.megaColumns ?? [];
   const megaQuickLinks = item.megaQuickLinks ?? [];
   const formationsDual = Boolean(item.dropdownPanelFormationsDual);
+  const dualGroups =
+    formationsDual &&
+    children.length > 0 &&
+    children.some((group) => Boolean(group.children?.length));
   const hasFormationsMega =
     Boolean(item.dropdownPanelFormations) && megaColumns.length > 0 && !formationsDual;
   const hasMenu = headerNavItemHasPanel(item);
@@ -749,7 +738,7 @@ export function HeaderMobileNavSection({
           }${hasFormationsMega ? ' header-mobile-submenu--formations-flat max-h-[min(70vh,28rem)] overflow-y-auto overscroll-contain' : ''}`}
           aria-labelledby={buttonId}
         >
-          {formationsDual && children.length > 0 ? (
+          {dualGroups ? (
             <HeaderMobileFormationsDualGroups
               groups={children}
               pathname={pathname}

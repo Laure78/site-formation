@@ -10,7 +10,6 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
     href: LINKS.appelsOffres,
     label: 'Appels d’offres BTP',
     title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
-    description: 'Veille gratuite des marchés publics BTP et maîtrise d’œuvre.',
     featured: true,
     icon: 'search',
   },

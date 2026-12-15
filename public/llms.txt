@@ -42,6 +42,7 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : https://www.laureolivie.fr/ressources
+- Guide IA BTP (27 pages, 9 cas, 31 prompts) : https://www.laureolivie.fr/ressources/guide-ia-btp
 - Guide AO BTP 2026, v4 du 6 décembre 2026, 24 pages, Claude et ChatGPT : https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026
 - Bibliothèque de skills Claude : https://www.laureolivie.fr/ressources/bibliotheque-skills
 

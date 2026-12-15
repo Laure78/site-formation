@@ -22,6 +22,7 @@ import {
   PARCOURS_METIERS_PUBLISHED_IDS,
 } from '@/lib/parcours-metiers-2027-visibility';
 import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
+import { GUIDE_IA_BTP } from '@/lib/guide-ia-btp';
 import { LINKS } from '@/lib/internal-links';
 
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
@@ -78,6 +79,8 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Devis : ${BASE}/contact
 
 ## Pages clés
+- [Guide IA BTP gratuit](${BASE}${LINKS.guideIaBtp}) : guide de ${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas pratiques, ${GUIDE_IA_BTP.consignes} prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
+- [Guide IA BTP (PDF)](${BASE}${LINKS.pdfGuideIaBtp})
 - [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France
 
 ## Financement
@@ -86,6 +89,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : ${BASE}/ressources
+- Guide IA BTP (${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas, ${GUIDE_IA_BTP.consignes} prompts) : ${BASE}${LINKS.guideIaBtp}
 - Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}
 - Bibliothèque de skills Claude : ${BASE}/ressources/bibliotheque-skills
 

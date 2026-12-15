@@ -57,6 +57,8 @@ export type HeaderNavItem = {
   dropdownPanelFormations?: boolean;
   /** Méga-menu Formations — grille deux colonnes (formations + parcours). */
   dropdownPanelFormationsDual?: boolean;
+  /** Masque les titres de colonnes du méga-menu (libellés de liens seuls). */
+  hideMegaColumnTitles?: boolean;
   isActive?: (pathname: string) => boolean;
 };
 
@@ -144,6 +146,7 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       megaColumns: buildFormationsIaNavMegaColumns(),
       children: buildFormationsIaMobileNavGroups(),
       hideDropdownHeading: true,
+      hideMegaColumnTitles: true,
       dropdownPanelFormations: true,
       dropdownPanelFormationsDual: true,
     },
@@ -179,6 +182,7 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       megaColumns: buildOrganismeNavMegaColumns(),
       children: buildOrganismeMobileNavGroups(),
       hideDropdownHeading: true,
+      hideMegaColumnTitles: true,
       dropdownPanelFormationsDual: true,
       dropdownAlign: 'end',
     },
