@@ -56,9 +56,9 @@ export const NAV_FOOTER_MAQUETTE_NAVIGATION: readonly NavItem[] = [
     title: 'Équipe de formateurs IA BTP',
   },
   {
-    href: LINKS.etudesCasHub,
-    label: 'Études de cas',
-    title: 'Études de cas IA BTP',
+    href: LINKS.casClients,
+    label: 'Cas clients',
+    title: 'Cas clients et études de cas formation IA BTP',
   },
   {
     href: LINKS.ressources,
@@ -261,7 +261,7 @@ export const NAV_FOOTER_RESSOURCES: readonly NavItem[] = [
     title: 'Guides, modèles et outils IA BTP gratuits',
   },
   { href: LINKS.ressourcesTutos, label: 'Tutoriels', title: 'Tutoriels IA BTP pas à pas' },
-  { href: LINKS.etudesCasHub, label: 'Études de cas', title: 'Études de cas IA BTP' },
+  { href: LINKS.casClients, label: 'Cas clients', title: 'Cas clients et études de cas formation IA BTP' },
   {
     href: LINKS.prendreRdv,
     label: CTA_RDV_LABEL,

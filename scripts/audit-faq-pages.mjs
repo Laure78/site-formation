@@ -21,7 +21,7 @@ function walk(dir, acc = []) {
 
 function extractExportedFaqArrays(text, file) {
   const out = [];
-  const re = /export const (FAQ_[A-Z0-9_]+|ETUDES_DE_CAS_FAQ|DEV_WEB_IA_FAQ)\s*(?::[^=]+)?=\s*\[/g;
+  const re = /export const (FAQ_[A-Z0-9_]+|DEV_WEB_IA_FAQ)\s*(?::[^=]+)?=\s*\[/g;
   let m;
   while ((m = re.exec(text))) {
     const name = m[1];

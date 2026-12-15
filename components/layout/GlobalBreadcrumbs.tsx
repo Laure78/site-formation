@@ -36,8 +36,8 @@ export function GlobalBreadcrumbs() {
   if (items.length === 0) return null;
 
   const isFormateursHub = pathNorm === '/formateurs';
-  const isEtudesDeCasHub = pathNorm === '/etudes-de-cas';
-  const isCompactHubBreadcrumb = isFormateursHub || isEtudesDeCasHub;
+  const isCasClientsHub = pathNorm === '/cas-clients';
+  const isCompactHubBreadcrumb = isFormateursHub || isCasClientsHub;
   const isFinancementConstructys = pathNorm === LINKS.financement;
 
   return (

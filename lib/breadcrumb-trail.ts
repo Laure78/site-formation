@@ -36,7 +36,6 @@ const FORMATION_PATH_EXTRA_TITLES: Record<string, string> = {
 };
 
 const ETUDES_TITLES: Record<string, string> = {
-  '/etudes-de-cas': 'Études de cas — formation IA BTP',
   '/etudes-de-cas/ffb-csfe': 'Étude de cas FFB & CSFE — Étanchéité',
   '/etudes-de-cas/compte-rendu-vocal-chantier-btp': 'Étude de cas — CR vocal de chantier',
 };
@@ -280,12 +279,19 @@ function formationsTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
   ];
 }
 
+function casClientsTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
+  const hub = { label: 'Cas clients', href: LINKS.casClients };
+  if (pathNorm === LINKS.casClients) {
+    return [{ label: 'Accueil', href: '/' }, hub];
+  }
+  const title = humanizeSegment(pathNorm.split('/').pop() ?? '');
+  return [{ label: 'Accueil', href: '/' }, hub, { label: title, href: pathNorm }];
+}
+
 function etudesTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
+  const hub = { label: 'Cas clients', href: LINKS.casClients };
   const title = ETUDES_TITLES[pathNorm] ?? humanizeSegment(pathNorm.split('/').pop() ?? '');
-  return [
-    { label: 'Accueil', href: '/' },
-    { label: title, href: pathNorm },
-  ];
+  return [{ label: 'Accueil', href: '/' }, hub, { label: title, href: pathNorm }];
 }
 
 function retoursFormationsTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
@@ -469,6 +475,10 @@ export function buildBreadcrumbTrail(pathname: string): BreadcrumbHrefCrumb[] {
 
   if (pathNorm.startsWith('/blog')) {
     return blogTrail(pathNorm);
+  }
+
+  if (pathNorm.startsWith('/cas-clients')) {
+    return casClientsTrail(pathNorm);
   }
 
   if (pathNorm.startsWith('/etudes-de-cas')) {

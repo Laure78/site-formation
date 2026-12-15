@@ -264,7 +264,12 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'app/formation-ia-assistante-administrative-btp/page.tsx',
   ],
   '/formation-ia-assistante-travaux': ['app/formation-ia-assistante-travaux/page.tsx'],
-  '/etudes-de-cas': ['app/etudes-de-cas/page.tsx'],
+  '/cas-clients': [
+    'app/cas-clients/page.tsx',
+    'components/cas-clients/CasClientsHubContent.tsx',
+    'lib/cas-clients.ts',
+    'lib/etudes-de-cas-hub.ts',
+  ],
   '/etudes-de-cas/ffb-csfe': ['app/etudes-de-cas/ffb-csfe/page.tsx'],
   '/etudes-de-cas/compte-rendu-vocal-chantier-btp': [
     'app/etudes-de-cas/compte-rendu-vocal-chantier-btp/page.tsx',

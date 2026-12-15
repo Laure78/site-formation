@@ -489,6 +489,7 @@ export const LINKS = {
   downloadClaudeSkillsBtp: '/downloads/3-skills-claude-ai-btp.txt',
   /** @deprecated Préférer `financement` (hub) ou `financementConstructys` (détail Constructys). */
   financement100: '/financement-constructys-formation-ia-btp',
+  /** @deprecated Hub 301 → `casClients`. Ne pas lier en navigation ; fiches filles inchangées. */
   etudesCasHub: '/etudes-de-cas',
   /** Retours d’interventions et ateliers IA BTP (écoles, entreprises, fédérations). */
   retoursFormations: '/retours-formations',

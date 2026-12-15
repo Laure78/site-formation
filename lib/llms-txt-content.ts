@@ -78,7 +78,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Devis : ${BASE}/contact
 
 ## Pages clés
-- [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas réels (maçonnerie, MOE, MOEX, étanchéité, menuiserie, appels d'offres MH), formations en présentiel en Île-de-France
+- [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas anonymisés (maçonnerie, MOE, MOEX, étanchéité, menuiserie, appels d'offres MH) + études de cas FFB/CSFE et CR chantier, formations en présentiel en Île-de-France
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : ${BASE}/financement-formation

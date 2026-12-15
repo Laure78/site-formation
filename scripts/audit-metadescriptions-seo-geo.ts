@@ -39,7 +39,7 @@ import { SITE_CONFIG } from '../lib/seo';
 import { getBlogIndexMetadata, getBlogCategoryMetadata } from '../lib/blog-metadata';
 import { BLOG_CATEGORIES, type BlogCategoryId } from '../lib/blog';
 import { BLOG_CATEGORY_PATH_SLUGS } from '../lib/blog-index-urls';
-import { ETUDES_DE_CAS_SEO } from '../lib/etudes-de-cas-hub';
+import { CAS_CLIENTS_HUB } from '../lib/cas-clients';
 import { getHubFormateurProfileBySlug } from '../lib/formateurs/get-formateurs';
 import { DEPARTEMENT_PAGES } from '../lib/departement-pages';
 import { SERVICE_AREAS } from '../lib/service-areas';
@@ -600,10 +600,10 @@ function buildRegistry(): Map<string, RegistryEntry> {
     if (d) m.set(normUrl(p), { description: d, descriptionFinal: true, sourceFile: 'lib/blog-metadata.ts' });
   }
 
-  m.set(normUrl('/etudes-de-cas'), {
-    description: ETUDES_DE_CAS_SEO.description,
+  m.set(normUrl('/cas-clients'), {
+    description: CAS_CLIENTS_HUB.metaDescription,
     descriptionFinal: true,
-    sourceFile: 'lib/etudes-de-cas-hub.ts',
+    sourceFile: 'lib/cas-clients.ts',
   });
 
   m.set(normUrl('/formation-ia-bureau-etudes-btp'), {

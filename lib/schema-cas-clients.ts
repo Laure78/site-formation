@@ -2,11 +2,12 @@
  * JSON-LD — hub CollectionPage + fiches Article / FAQPage / BreadcrumbList.
  */
 import {
-  CAS_CLIENTS,
   CAS_CLIENTS_HUB,
   casClientPath,
+  getCasClientsOrdered,
   type CasClientFiche,
 } from '@/lib/cas-clients';
+import { ETUDES_DE_CAS_HUB_CARDS } from '@/lib/etudes-de-cas-hub';
 import { LINKS } from '@/lib/internal-links';
 import {
   SITE,
@@ -20,6 +21,21 @@ const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 export function buildCasClientsHubJsonLd(): Record<string, unknown> {
   const canonical = `${BASE}${LINKS.casClients}`;
+  const fiches = getCasClientsOrdered();
+  const ficheItems = fiches.map((fiche, idx) => ({
+    '@type': 'ListItem' as const,
+    position: idx + 1,
+    url: `${BASE}${casClientPath(fiche.slug)}`,
+    name: fiche.h1,
+  }));
+  const etudeItems = ETUDES_DE_CAS_HUB_CARDS.map((etude, idx) => ({
+    '@type': 'ListItem' as const,
+    position: fiches.length + idx + 1,
+    url: `${BASE}${etude.href}`,
+    name: etude.title,
+  }));
+  const itemListElement = [...ficheItems, ...etudeItems];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -32,13 +48,8 @@ export function buildCasClientsHubJsonLd(): Record<string, unknown> {
     dateModified: CAS_CLIENTS_HUB.dateModified,
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: CAS_CLIENTS.length,
-      itemListElement: CAS_CLIENTS.map((fiche, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        url: `${BASE}${casClientPath(fiche.slug)}`,
-        name: fiche.h1,
-      })),
+      numberOfItems: itemListElement.length,
+      itemListElement,
     },
   };
 }

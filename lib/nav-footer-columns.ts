@@ -77,25 +77,6 @@ const NAV_FOOTER_COL_FORMATIONS_PILLAR: NavFooterItem = {
   title: 'Formation IA BTP — présentiel Île-de-France',
 };
 
-/** Footer maquette 2026 — colonne Formations (accès hubs). */
-const NAV_FOOTER_COL_FORMATIONS_HUBS: readonly NavFooterItem[] = [
-  {
-    href: LINKS.formations,
-    label: 'Catalogue des formations IA',
-    title: 'Catalogue formations IA BTP — présentiel Île-de-France',
-  },
-  {
-    href: `${LINKS.formations}#plan-formation-entreprise`,
-    label: 'Formation intra-entreprise',
-    title: 'Formation IA intra-entreprise — sur site',
-  },
-  {
-    href: LINKS.parcoursMetiers,
-    label: 'Parcours métiers',
-    title: 'Parcours métiers IA BTP',
-  },
-];
-
 export function getNavFooterColFormations(at: Date = new Date()): readonly NavFooterItem[] {
   const catalogue = NAV_FOOTER_COL_FORMATIONS_CATALOGUE.filter((item) => {
     if (item.href === LINKS.formationConduiteTravauxSuiviChantier) {
@@ -106,7 +87,6 @@ export function getNavFooterColFormations(at: Date = new Date()): readonly NavFo
   return filterLinksWhenParcoursMetiersHidden([
     NAV_FOOTER_COL_FORMATIONS_PILLAR,
     ...catalogue,
-    ...NAV_FOOTER_COL_FORMATIONS_HUBS,
   ]);
 }
 
@@ -159,7 +139,7 @@ export const NAV_FOOTER_COL_ORGANISME: readonly NavFooterItem[] = [
   {
     href: LINKS.casClients,
     label: 'Cas clients',
-    title: 'Cas clients formation IA BTP — 9 fiches anonymisées',
+    title: 'Cas clients et études de cas formation IA BTP',
   },
   {
     href: LINKS.avisClients,

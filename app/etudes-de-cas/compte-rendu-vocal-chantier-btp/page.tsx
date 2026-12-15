@@ -195,8 +195,8 @@ export default function EtudeDeCasCrVocalChantierPage() {
               </Link>
             </li>
             <li>
-              <Link href={LINKS.etudesCasHub} className="font-medium text-[var(--accent)] hover:underline">
-                Toutes les études de cas
+              <Link href={LINKS.casClients} className="font-medium text-[var(--accent)] hover:underline">
+                Tous les cas clients
               </Link>
             </li>
             <li>

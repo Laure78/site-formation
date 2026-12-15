@@ -423,6 +423,17 @@ const nextConfig: NextConfig = {
         destination: '/formations',
         permanent: true,
       },
+      // Hub études de cas → hub cas clients (évite cannibalisation)
+      {
+        source: '/etudes-de-cas',
+        destination: '/cas-clients',
+        permanent: true,
+      },
+      {
+        source: '/etudes-de-cas/',
+        destination: '/cas-clients',
+        permanent: true,
+      },
       {
         source: '/formations/parcours/conducteur-de-travaux',
         destination: '/formations',

@@ -32,7 +32,7 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 - Devis : https://www.laureolivie.fr/contact
 
 ## Pages clés
-- [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas réels (maçonnerie, MOE, MOEX, étanchéité, menuiserie, appels d'offres MH), formations en présentiel en Île-de-France
+- [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas anonymisés (maçonnerie, MOE, MOEX, étanchéité, menuiserie, appels d'offres MH) + études de cas FFB/CSFE et CR chantier, formations en présentiel en Île-de-France
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : https://www.laureolivie.fr/financement-formation

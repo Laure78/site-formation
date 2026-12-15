@@ -257,6 +257,7 @@ export function gscRedirects2026April(): RedirectEntry[] {
 
 /** Chemins à exclure du sitemap (sources redirigées). */
 export const GSC_EXCLUDED_SITEMAP_PATHS = new Set<string>([
+  '/etudes-de-cas',
   '/blog/appels-d-offres-btp-l-ia-comme-assistant-741614-8',
   '/blog/automatiser-vos-emails-clients-avec-l-ia-741613-9',
   '/blog/chatgpt-pour-artisans-erreurs-a-eviter-741612-8',

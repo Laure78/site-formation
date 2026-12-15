@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { EnBref } from '@/app/components/EnBref';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CasClientRichText } from '@/components/cas-clients/CasClientRichText';
+import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import {
   casClientByline,
   casClientFormatLine,
@@ -48,45 +49,51 @@ export function CasClientFicheContent({ fiche }: Props) {
         </div>
       </section>
 
-      {fiche.sections.map((section) => (
-        <section
-          key={section.title}
-          className={OFC_SEC.white}
-          aria-labelledby={`section-${slugify(section.title)}`}
-        >
-          <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
-            <h2 id={`section-${slugify(section.title)}`} className={OFC_TYPE_H2}>
-              {section.title}
-            </h2>
-            {section.paragraphs?.map((p) => (
-              <p key={p.slice(0, 48)} className="mt-4 text-base leading-relaxed text-slate-700">
-                <CasClientRichText text={p} />
-              </p>
-            ))}
-            {section.bullets ? (
-              <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700">
-                {section.bullets.map((item) => (
-                  <li key={item.slice(0, 64)}>
-                    <CasClientRichText text={item} />
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {section.numbered ? (
-              <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-slate-700">
-                {section.numbered.map((item) => (
-                  <li key={item.slice(0, 64)}>
-                    <CasClientRichText text={item} />
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.afterNote ? (
-              <p className="mt-4 text-base leading-relaxed text-slate-700">{section.afterNote}</p>
-            ) : null}
-          </div>
-        </section>
-      ))}
+      {fiche.sections.map((section) => {
+        const isResultats = section.title === 'Résultats opérationnels';
+        return (
+          <section
+            key={section.title}
+            className={OFC_SEC.white}
+            aria-labelledby={`section-${slugify(section.title)}`}
+          >
+            <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
+              <h2 id={`section-${slugify(section.title)}`} className={OFC_TYPE_H2}>
+                {section.title}
+              </h2>
+              {section.paragraphs?.map((p) => (
+                <p key={p.slice(0, 48)} className="mt-4 text-base leading-relaxed text-slate-700">
+                  <CasClientRichText text={p} />
+                </p>
+              ))}
+              {section.bullets ? (
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700">
+                  {section.bullets.map((item) => (
+                    <li key={item.slice(0, 64)}>
+                      <CasClientRichText text={item} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {section.numbered ? (
+                <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-slate-700">
+                  {section.numbered.map((item) => (
+                    <li key={item.slice(0, 64)}>
+                      <CasClientRichText text={item} />
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.afterNote ? (
+                <p className="mt-4 text-base leading-relaxed text-slate-700">{section.afterNote}</p>
+              ) : null}
+              {isResultats && fiche.showGainsDisclaimer ? (
+                <DisclaimerGains className="mt-4" />
+              ) : null}
+            </div>
+          </section>
+        );
+      })}
 
       <section className={OFC_SEC.muted} aria-labelledby="livrables-titre">
         <div className={`${OFC_SECTION_INNER} max-w-3xl`}>

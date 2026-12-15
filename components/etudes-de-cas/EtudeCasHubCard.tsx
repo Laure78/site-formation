@@ -6,9 +6,13 @@ import { OFC_CARD } from '@/lib/ofc-interaction-classes';
 
 type EtudeCasHubCardProps = {
   etude: EtudeDeCasHubCard;
+  /** Titre de carte — h3 sous un H2 de section (hub cas clients). */
+  headingLevel?: 'h2' | 'h3';
 };
 
-export function EtudeCasHubCard({ etude }: EtudeCasHubCardProps) {
+export function EtudeCasHubCard({ etude, headingLevel = 'h2' }: EtudeCasHubCardProps) {
+  const TitleTag = headingLevel;
+
   return (
     <article className={`${OFC_CARD} flex h-full flex-col overflow-hidden p-0`}>
       <div className="relative aspect-[3/2] w-full bg-slate-100">
@@ -33,9 +37,9 @@ export function EtudeCasHubCard({ etude }: EtudeCasHubCardProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
           {etude.category}
         </p>
-        <h2 className="mt-2 font-display text-xl font-bold leading-snug text-ofc-ink md:text-[1.35rem]">
+        <TitleTag className="mt-2 font-display text-xl font-bold leading-snug text-ofc-ink md:text-[1.35rem]">
           {etude.title}
-        </h2>
+        </TitleTag>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600 md:text-base">
           {etude.description}
         </p>

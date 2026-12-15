@@ -59,7 +59,7 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
     LINKS.barometreIaBtpIdf,
     LINKS.formationDeveloppementWebIaSansCoder,
     // /formations/plateforme : noindex (hors sitemap)
-    LINKS.etudesCasHub,
+    // /etudes-de-cas → 301 /cas-clients (hors sitemap)
     LINKS.etudesCasFfbCsfe,
     LINKS.etudesCasCrVocalChantier,
     LINKS.casClients,

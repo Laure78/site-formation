@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { EnBref } from '@/app/components/EnBref';
 import { CtaVisio } from '@/components/CtaVisio';
+import { EtudeCasHubCard } from '@/components/etudes-de-cas/EtudeCasHubCard';
 import {
   CAS_CLIENTS_HUB,
   casClientByline,
   getCasClientsHubRows,
 } from '@/lib/cas-clients';
-import { OFC_TYPE_HERO, OFC_TYPE_H2, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { ETUDES_DE_CAS_HUB_CARDS } from '@/lib/etudes-de-cas-hub';
+import { OFC_TYPE_HERO, OFC_TYPE_H2, OFC_LINK, OFC_TYPE_LEAD } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC, OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 
 const HERO = ofcSectionClasses({
@@ -37,8 +39,13 @@ export function CasClientsHubContent() {
       <section className={OFC_SEC.muted} aria-labelledby="cas-clients-tableau-titre">
         <div className={`${OFC_SECTION_INNER} max-w-5xl`}>
           <h2 id="cas-clients-tableau-titre" className={OFC_TYPE_H2}>
-            Les cas par métier
+            Les cas clients par métier
           </h2>
+          <p className={`mt-3 max-w-3xl ${OFC_TYPE_LEAD}`}>
+            Interventions anonymisées (secteur + département) en présentiel en Île-de-France. Chaque
+            fiche suit la même analyse : profil &amp; contexte, problématique, solution IA déployée,
+            résultats opérationnels.
+          </p>
           <div className="mt-8 overflow-x-auto rounded-[8px] border border-slate-200/90 bg-white">
             <table className="min-w-full border-collapse text-left text-sm">
               <thead>
@@ -76,7 +83,24 @@ export function CasClientsHubContent() {
         </div>
       </section>
 
-      <section className={OFC_SEC.white} aria-labelledby="cas-clients-commun-titre">
+      <section className={OFC_SEC.white} aria-labelledby="cas-clients-etudes-titre">
+        <div className={`${OFC_SECTION_INNER} max-w-[75rem]`}>
+          <h2 id="cas-clients-etudes-titre" className={OFC_TYPE_H2}>
+            Études de cas détaillées
+          </h2>
+          <p className={`mt-3 max-w-3xl ${OFC_TYPE_LEAD}`}>
+            Retours terrain documentés : méthode, étapes et limites observées — FFB &amp; CSFE,
+            compte rendu de chantier avec l&apos;IA.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+            {ETUDES_DE_CAS_HUB_CARDS.map((etude) => (
+              <EtudeCasHubCard key={etude.href} etude={etude} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={OFC_SEC.muted} aria-labelledby="cas-clients-commun-titre">
         <div className={`${OFC_SECTION_INNER} max-w-4xl`}>
           <h2 id="cas-clients-commun-titre" className={OFC_TYPE_H2}>
             Ce que ces cas ont en commun

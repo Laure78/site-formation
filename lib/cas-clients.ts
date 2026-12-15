@@ -1,6 +1,6 @@
 /**
  * Cas clients — hub `/cas-clients` + 9 fiches.
- * Contenu source : `docs/cas-clients-laureolivie.md` (sections 1 et 3) — textes non reformulés.
+ * Structure d’analyse : Profil & Contexte · Problématique · Solution IA déployée · Résultats opérationnels.
  * Aucun nom d’entreprise cliente.
  */
 import { formatContentUpdatedLabel } from '@/lib/content-updated-at';
@@ -57,6 +57,8 @@ export type CasClientFiche = {
   formationsLiees: readonly CasClientLien[];
   ctaSrc: string;
   dateModified: typeof CAS_CLIENTS_DATE_MODIFIED;
+  /** Affiche le disclaimer Qualiopi sous les résultats chiffrés. */
+  showGainsDisclaimer?: boolean;
   /** Colonnes tableau hub. */
   hub: Omit<CasClientHubRow, 'slug' | 'href'>;
 };
@@ -82,7 +84,7 @@ export const CAS_CLIENTS_HUB = {
     "Maçonnerie, maîtrise d'œuvre, étanchéité, menuiserie : découvrez comment des entreprises du BTP d'Île-de-France se forment à l'IA avec Laure Olivié.",
   h1: "Cas clients : comment les entreprises du BTP d'Île-de-France se forment à l'IA",
   enBref:
-    "Laure Olivié et l'équipe d'OFC Création d'Entreprise, organisme de formation certifié Qualiopi, forment les PME du BTP à ChatGPT et Claude, en présentiel en Île-de-France. Chaque cas ci-dessous décrit un besoin réel, le programme construit et les livrables produits en séance sur les documents de l'entreprise.",
+    "Laure Olivié et l'équipe d'OFC Création d'Entreprise, organisme de formation certifié Qualiopi, forment les PME du BTP à ChatGPT et Claude, en présentiel en Île-de-France. Chaque cas anonymisé détaille le profil, la problématique, la solution IA déployée et les résultats opérationnels observés.",
   pointsCommuns: [
     "Des documents réels : les ateliers s'appuient sur les devis, CR, DCE ou courriers des participants, complétés si besoin par des dossiers d'exercice.",
     "Une règle d'or : l'IA prépare, le professionnel vérifie et signe.",
@@ -98,41 +100,55 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-entreprise-maconnerie-essonne',
     metaTitle: 'Cas client : IA en maçonnerie (91) | Laure Olivié',
     metaDescription:
-      "Une entreprise de maçonnerie de l'Essonne a créé ses assistants IA Claude pour les devis, comptes rendus et emails. Formation intra en présentiel, Qualiopi.",
-    h1: "Formation IA en maçonnerie : des assistants Claude sur mesure pour une entreprise de l'Essonne",
+      "Gros œuvre et maçonnerie (91) : parcours IA sur mesure, projets Claude métiers et guide de rédaction. Formation intra présentiel, Qualiopi.",
+    h1: 'Gros œuvre, maçonnerie et ravalement : harmoniser les écrits et accélérer les études de prix avec l’IA',
     enBref:
-      "Une entreprise de maçonnerie de l'Essonne (91) a suivi en 2026 un parcours intra animé par Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Après une première demi-journée sur les bases de l'IA, l'équipe a construit ses propres assistants Claude pour les devis, les comptes rendus de chantier et les emails, à partir de ses modèles de documents.",
+      "Une entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés dans l'Essonne (91) a suivi un parcours de formation sur mesure avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Deux sessions ont permis de créer des projets Claude métiers et un guide de rédaction interne pour harmoniser les écrits et accélérer l'analyse des dossiers de consultation.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "Une PME de maçonnerie et gros œuvre en Essonne. Participants : dirigeant, conducteurs de travaux, chargés d'affaires, assistantes et fonctions support. L'entreprise dispose d'une offre Claude Team et utilise Outlook. Le besoin : sortir de l'usage « au coup par coup » de l'IA et disposer d'outils communs à toute l'équipe.",
+          "Entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés située dans l'Essonne (91).",
         ],
       },
       {
-        title: 'Le programme construit',
+        title: 'Problématique',
         bullets: [
-          '**Session 1 (juin 2026, 4 h)** — Fondamentaux : création et configuration des comptes, méthode de prompt CRAFT, cas bureau et chantier (emails, synthèse de CCTP, ordre du jour, réponses aux réclamations), traitement d\'un cas réel de l\'entreprise.',
-          '**Session 2 (octobre 2026, 4 h)** — Assistants sur mesure, uniquement sur Claude : Projects alimentés avec les modèles de devis, procédures et charte de l\'entreprise ; un assistant par poste.',
-          '**Sessions suivantes** programmées avec les mêmes participants (décembre 2026, mars 2027).',
+          'Disparités de style et de rigueur juridique dans les écrits transmis aux clients et maîtrises d’ouvrage.',
+          'Temps d’étude de prix trop long pour analyser les pièces écrites et comparer les variantes techniques.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Parcours de formation sur mesure de 2 sessions avec création de projets Claude métiers (Devis, Chantier, Administratif, Direction).',
+          'Établissement d’un guide de rédaction interne avec consignes et formules types.',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Harmonisation complète du ton des courriers et réponses aux réclamations clients.',
+          '→ Temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 % par les chargés d’affaires.',
+          '→ Pré-remplissage accéléré des documents administratifs de chantier (PPSPS, DOE, fiches qualité).',
         ],
       },
     ],
     livrables: [
-      'Fiche mémo « Mes 10 prompts BTP essentiels » personnalisée.',
-      'Assistants Claude : **Devis & chiffrage**, **Comptes rendus de chantier** (CR structuré depuis des notes brutes), **Emails & courriers** (réponses clients, relances, réclamations), **Administratif** (PPSPS, DOE, fiches qualité).',
-      "Un modèle de **charte d'usage de l'IA** pour l'entreprise.",
+      'Projets Claude métiers : **Devis**, **Chantier**, **Administratif**, **Direction**.',
+      'Guide de rédaction interne avec consignes et formules types.',
+      'Trames pour PPSPS, DOE et fiches qualité.',
     ],
     faq: [
       {
         question: 'Faut-il un abonnement payant pour créer des assistants IA ?',
         answer:
-          "Pour partager des assistants entre collègues, une offre d'équipe (Claude Team, par exemple) est recommandée. Le Niveau 1 se suit avec les versions gratuites.",
+          "Pour partager des projets et assistants entre collègues, une offre d'équipe (Claude Team, par exemple) est recommandée. Le Niveau 1 se suit avec les versions gratuites.",
       },
       {
         question: 'Peut-on former toute une équipe de chantier et de bureau ensemble ?',
         answer:
-          "Oui. Le programme mélange les profils, puis chacun crée l'assistant adapté à son poste.",
+          "Oui. Le programme mélange les profils, puis chacun s'appuie sur le projet Claude adapté à son poste.",
       },
       {
         question: 'La formation est-elle finançable ?',
@@ -146,41 +162,54 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-maconnerie-91',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    showGainsDisclaimer: true,
     hub: {
-      metier: 'Maçonnerie / gros œuvre (91)',
-      besoinPrincipal: 'Assistants IA devis, CR, emails',
-      format: 'Intra, 3 sessions de 4 h',
+      metier: 'Gros œuvre / maçonnerie / ravalement (91)',
+      besoinPrincipal: 'Écrits, études de prix, administratif',
+      format: 'Intra, 2 sessions',
     },
   },
   {
     slug: 'ia-maitrise-oeuvre-tce-agencement',
     metaTitle: "Cas client : IA et maîtrise d'œuvre TCE | Laure Olivié",
     metaDescription:
-      "Un cabinet de maîtrise d'œuvre TCE a formé son équipe à Claude pour rédiger CCTP, DPGF, comptes rendus et plannings. Formation à Paris, Qualiopi, OPCO Atlas.",
-    h1: "IA et maîtrise d'œuvre : un cabinet TCE outille son équipe pour les CCTP, DPGF, CR et plannings",
+      "Cabinet de maîtrise d'œuvre TCE à Paris : compétences Claude pour CCTP, DPGF, CR et DOE. Présentiel Qualiopi, OPCO Atlas selon éligibilité.",
+    h1: "Maîtrise d'œuvre TCE et agencement tertiaire : accélérer CCTP, CR de chantier et DOE avec l'IA",
     enBref:
-      "En novembre 2026, un cabinet de maîtrise d'œuvre tous corps d'état spécialisé dans l'agencement de bureaux et de magasins a suivi une formation de 4 h à Paris avec Laure Olivié. L'équipe repart avec une base de 26 prompts et 6 skills Claude couvrant ses tâches récurrentes : CCTP, notice sécurité incendie, DPGF, comparatif des offres, CR de chantier et planning.",
+      "Un cabinet de maîtrise d'œuvre TCE spécialisé dans l'aménagement et l'agencement de surfaces commerciales et tertiaires à Paris (75) a déployé un environnement Claude Pro avec cinq compétences sur mesure, accompagné par Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Objectif : réduire le temps passé sur les CCTP, les comptes rendus et le suivi DOE/OPR.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "Un cabinet de MOE TCE travaillant pour un réseau d'agences et une enseigne de distribution, avec des chantiers d'agencement courts (1 à 2 mois). Besoins exprimés lors de la visio préalable : CCTP à partir d'un contrat cadre, descriptif et notice de sécurité incendie, DPGF en quantités, CR et rapport quotidien avec photos, planning de chantier court, emails récurrents.",
+          "Cabinet de maîtrise d'œuvre TCE spécialisé dans l'aménagement et l'agencement de surfaces commerciales et tertiaires à Paris (75).",
         ],
       },
       {
-        title: 'Le programme construit',
+        title: 'Problématique',
         bullets: [
-          "Configuration d'un **projet Claude par client** (instructions, contrat cadre, CCTP types, gabarits du cabinet).",
-          'Prompts structurés en 6 blocs : Rôle, Contexte, Tâche, Format, Règles, Contrôle.',
-          'Ateliers sur les pièces réelles du cabinet : CCTP d\'un lot, contrôle de cohérence CCTP / DPGF / plans, comparatif des offres, CR depuis une dictée et des photos, planning avec chemin critique.',
-          "Usage de **Claude dans Chrome** (veille BOAMP, vérification d'un texte sur Légifrance) et de **tâches planifiées** (point hebdomadaire, relances, rapport quotidien) — toujours en brouillon, jamais d'envoi automatique.",
+          '8 à 10 heures perdues par dossier pour rédiger manuellement les CCTP et saisir les comptes rendus de chantier.',
+          'Risques de non-conformité aux normes NF/DTU et retards dans la transmission des DOE lors des OPR.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Déploiement d’un environnement Claude Pro avec 5 compétences sur mesure (CCTP, DPGF, CR de chantier, planning Gantt, suivi DOE/OPR).',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Rédaction des CCTP par lot divisée par 3 (passage de 8 h à 2 h 30 par dossier).',
+          '→ Diffusion des comptes rendus de chantier sous 24 h (moins de 15 minutes de mise en forme post-visite).',
+          '→ Complétude du DOE portée à 100 % dès la réception des ouvrages.',
         ],
       },
     ],
     livrables: [
-      "Base de **26 prompts** classés par tâche, avec une liste « À vérifier » sous chacun.",
-      '**6 skills Claude** installables : CCTP, DPGF, CR de chantier, planning, emails, bibliothèque.',
-      "Règles communes : citer la source de chaque exigence, ne jamais inventer une norme, une quantité ou un prix, finir par « Points à vérifier par le MOE ».",
+      'Environnement Claude Pro configuré pour le cabinet.',
+      '**5 compétences** sur mesure : CCTP, DPGF, CR de chantier, planning Gantt, suivi DOE/OPR.',
+      "Règle d'usage : l'IA prépare, le maître d'œuvre vérifie normes, DTU et limites entre lots avant diffusion.",
     ],
     faq: [
       {
@@ -191,7 +220,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         question: "L'IA fait-elle le métré depuis les plans ?",
         answer:
-          'Nous ne le recommandons pas comme méthode fiable : l\'IA structure le DPGF et la numérotation, les quantités se recoupent avec la DAO.',
+          "Nous ne le recommandons pas comme méthode fiable : l'IA structure le DPGF et la numérotation, les quantités se recoupent avec la DAO.",
       },
       {
         question: "Quel financement pour un bureau d'études ou un cabinet de MOE ?",
@@ -205,39 +234,55 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-moe-tce',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    showGainsDisclaimer: true,
     hub: {
-      metier: "Maîtrise d'œuvre TCE agencement",
-      besoinPrincipal: 'CCTP, DPGF, CR, planning',
-      format: 'Intra, 4 h',
+      metier: "Maîtrise d'œuvre TCE & agencement (75)",
+      besoinPrincipal: 'CCTP, DPGF, CR, DOE/OPR',
+      format: 'Intra, Claude Pro + compétences',
     },
   },
   {
     slug: 'ia-moex-logements-collectifs',
     metaTitle: 'Cas client : IA pour MOEX logements | Laure Olivié',
     metaDescription:
-      "Gérant et MOEX d'un cabinet des Hauts-de-Seine formés à l'IA : analyse de DCE, CR de chantier, OS, réserves et suivi acquéreurs. Présentiel, Qualiopi.",
-    h1: "IA et maîtrise d'œuvre d'exécution : un cabinet MOEX en logements collectifs structure ses écrits de chantier",
+      "MOEX logements collectifs (92) : formation Claude 4 h, analyse de DCE, CR vocaux, réserves VEFA et OS. Présentiel Qualiopi en Île-de-France.",
+    h1: "Maîtrise d'œuvre d'exécution (MOEX) : DCE, CR de chantier et réserves VEFA accélérés avec l'IA",
     enBref:
-      "En juin 2026, le gérant et deux MOEX d'un cabinet de maîtrise d'œuvre d'exécution des Hauts-de-Seine (92) ont suivi 4 h de formation intra avec Laure Olivié. Les 4 modules ont été menés sur leurs propres DCE, comptes rendus, ordres de service et listes de réserves.",
+      "Une société de maîtrise d'œuvre d'exécution pilotant des programmes neufs de logements collectifs dans les Hauts-de-Seine (92) a suivi une formation intra de 4 h sur Claude avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Un projet par opération et des compétences dédiées couvrent l'analyse de DCE, les CR, les OS et le traitement des réserves acquéreurs.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "Une petite équipe (3 personnes) qui suit plusieurs opérations de logements collectifs. Le temps part dans l'écrit : CR hebdomadaires, OS, courriers aux entreprises, réserves, réponses aux acquéreurs.",
+          "Société de maîtrise d'œuvre d'exécution pilotant des programmes neufs de logements collectifs dans les Hauts-de-Seine (92).",
         ],
       },
       {
-        title: 'Le programme construit',
-        numbered: [
-          '**Analyse et conformité d\'un DCE** — CCTP, CCAP, bordereaux ; alertes (délais, pénalités, garanties) ; incohérences CCTP / plans / DPGF.',
-          '**Comptes rendus de chantier** — trame MOEX par corps d\'état, dictée sur smartphone, légendes de photos.',
-          '**Courriers, OS et actes** — OS de démarrage, arrêt, reprise ; mise en demeure, constat de carence ; contrôle des références CCAG.',
-          '**Réserves, réception et suivi acquéreurs** — fiche de réserve photo + dictée, pré-PV de réception, réponses TMA, tableau GPA.',
+        title: 'Problématique',
+        bullets: [
+          'Surcharge liée à l’analyse de DCE volumineux (CCTP, CCAP, plans) et risques de pénalités sur la diffusion tardive des CR.',
+          'Gestion complexe et litigieuse des réserves acquéreurs en livraison VEFA.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Formation intra-entreprise de 4 h sur Claude (Chat, Cowork, Projets) et création d’un projet par opération.',
+          'Intégration de compétences dédiées à l’analyse de DCE, au traitement des réserves et à la rédaction des ordres de service (OS).',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Analyse synthétique et repérage des 16 points critiques d’un DCE en 15 minutes.',
+          '→ Génération et envoi des comptes rendus de chantier en 10 minutes grâce à la dictée vocale sur le terrain.',
+          '→ Traitement et traçabilité des réserves acquéreurs VEFA accélérés de 50 %.',
         ],
       },
     ],
     livrables: [
-      "Fiche-type d'analyse DCE (30 points) · gabarit de CR MOEX et prompt de transcription vocale · pack de 15 modèles d'actes (OS, courriers, avenants) · modèle de suivi des réserves et tableau GPA · 8 prompts de réponses acquéreurs · plan d'action individuel.",
+      'Projet Claude par opération (instructions et documents de référence).',
+      'Compétences dédiées : analyse de DCE, traitement des réserves, rédaction des OS.',
+      'Trame de CR MOEX compatible avec la dictée vocale sur le terrain.',
     ],
     faq: [
       {
@@ -246,12 +291,12 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
           "Oui : la dictée transcrite est mise en forme par l'IA au gabarit du cabinet ; les informations absentes sont signalées « À confirmer ».",
       },
       {
-        question: 'Un OS rédigé par l\'IA est-il valable ?',
+        question: "Un OS rédigé par l'IA est-il valable ?",
         answer:
           'Le modèle accélère la rédaction ; le MOEX vérifie les références contractuelles et les délais de notification avant signature.',
       },
       {
-        question: 'Formation possible pour 3 personnes ?',
+        question: 'Formation possible pour une petite équipe ?',
         answer:
           'Le minimum est désormais de 5 participants par session ; une petite équipe peut rejoindre une session inter à Paris 12e.',
       },
@@ -262,9 +307,10 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-moex-92',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    showGainsDisclaimer: true,
     hub: {
       metier: 'MOEX logements collectifs (92)',
-      besoinPrincipal: 'DCE, CR, OS, réserves, GPA',
+      besoinPrincipal: 'DCE, CR, OS, réserves VEFA',
       format: 'Intra, 4 h',
     },
   },
@@ -328,29 +374,44 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-fonctions-support-etancheite',
     metaTitle: 'Cas client : IA et étanchéité (77) | Laure Olivié',
     metaDescription:
-      "Une entreprise d'étanchéité de Seine-et-Marne a formé ses fonctions support : littératie IA (AI Act), ChatGPT, Claude et assistant par poste. 7 h, présentiel.",
-    h1: "Fonctions support du BTP : une entreprise d'étanchéité forme ses équipes à l'IA et à l'AI Act",
+      "PME d'étanchéité (77) : formation 7 h ChatGPT et Claude, charte données et 12 compétences métiers pour les fonctions support. Présentiel Qualiopi.",
+    h1: "Étanchéité et isolation de toitures-terrasses : sécuriser les données et soulager les fonctions support avec l'IA",
     enBref:
-      "En octobre 2026, 6 collaboratrices des fonctions support d'une entreprise familiale d'étanchéité de toitures-terrasses (77) ont suivi une journée de 7 h animée par Laure Olivié. Au programme : littératie IA au sens de l'article 4 de l'AI Act, fonctionnalités clés de ChatGPT et de Claude, méthode de prompt et création d'un assistant IA par poste.",
+      "Une entreprise qualifiée RGE spécialisée dans l'étanchéité et l'isolation de toitures-terrasses en Seine-et-Marne (77) a formé ses fonctions support (6 personnes) pendant 7 h avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Au programme : ChatGPT Plus, Claude Pro, charte de confidentialité et une bibliothèque de 12 compétences métiers.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "Assistantes travaux, assistante polyvalente, comptable, direction administrative et financière. Priorités relevées dans les questionnaires préalables : courriers, mails, CR, relances et suivi administratif. Freins exprimés : **confidentialité des données** et **fiabilité des réponses**.",
+          "Entreprise qualifiée RGE spécialisée dans l'étanchéité et l'isolation de toitures-terrasses en Seine-et-Marne (77).",
         ],
       },
       {
-        title: 'Le programme construit',
-        numbered: [
-          "**Littératie IA et AI Act** — fonctionnement (tokens, probabilités, hallucinations), données à protéger, obligation de littératie IA depuis le 2 février 2025.",
-          '**Fonctionnalités clés** — Projects, assistants, création de fichiers Word/Excel/PDF, une même tâche testée sur les deux outils.',
-          '**Bien prompter** — d\'une demande floue à un prompt fiable, relecture par l\'IA, vérification des faits.',
-          "**Créer son assistant** — un assistant par poste, avec le vocabulaire de l'étanchéité et les modèles de l'entreprise.",
+        title: 'Problématique',
+        bullets: [
+          'Fonctions support (6 personnes) saturées par la gestion administrative (relances, courriers sous-traitants, suivi des visas).',
+          'Nécessité de sécuriser les données de l’entreprise face aux exigences du cadre réglementaire AI Act (art. 4) et du RGPD.',
+        ],
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Formation intra-entreprise de 7 h (ChatGPT Plus et Claude Pro) et mise en place d’une charte de confidentialité des données.',
+          'Déploiement d’une bibliothèque de 12 compétences métiers (CR, relances clients, visas MOE, sous-traitance).',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ 100 % des données sensibles (prix de revient, RIB, paies) protégées conformément à la charte interne.',
+          '→ Délais de paiement réduits de 12 jours grâce aux scénarios de relances clients automatisés.',
+          '→ Gain de 3 à 4 heures par semaine et par collaboratrice sur la saisie et le traitement du courrier.',
         ],
       },
     ],
     livrables: [
-      "Repères d'usage responsable · 3 à 5 prompts validés par participante · un assistant métier configuré et testé sur une tâche réelle (courrier, relance ou CR).",
+      'Charte de confidentialité des données (AI Act art. 4 / RGPD).',
+      'Bibliothèque de **12 compétences** métiers : CR, relances clients, visas MOE, sous-traitance, etc.',
+      'Repères d’usage responsable pour les fonctions support.',
     ],
     faq: [
       {
@@ -365,7 +426,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       },
       {
         question: 'Une formation adaptée aux non-techniciennes ?',
-        answer: 'Oui, 80 % de pratique sur les tâches réelles d\'assistanat.',
+        answer: "Oui, l'essentiel du temps est consacré à la pratique sur les tâches réelles d'assistanat.",
       },
     ],
     formationsLiees: [
@@ -374,9 +435,10 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-etancheite-77',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    showGainsDisclaimer: true,
     hub: {
       metier: 'Étanchéité toitures-terrasses (77)',
-      besoinPrincipal: 'Fonctions support, AI Act',
+      besoinPrincipal: 'Fonctions support, AI Act, RGPD',
       format: 'Intra, 7 h',
     },
   },
@@ -384,37 +446,50 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-appels-offres-monument-historique',
     metaTitle: "Cas client : IA et appels d'offres MH | Laure Olivié",
     metaDescription:
-      "12 professionnels d'un groupe de restauration du patrimoine formés à Claude : analyse de DCE, Go/No Go et mémoire technique. Intra, Hauts-de-Seine.",
-    h1: "Appels d'offres patrimoniaux : un groupe de restauration Monument Historique crée ses assistants IA",
+      "Restauration du patrimoine à Paris : grille Go/No Go, clauses CCAP/CCTP à risque et mémoire technique accéléré. Formation IA présentiel Qualiopi.",
+    h1: "Restauration du patrimoine et monuments historiques : sécuriser le chiffrage et les mémoires techniques avec l'IA",
     enBref:
-      "En mai 2026, 12 participants de deux entités d'un groupe de restauration du patrimoine (couverture-plomberie d'art, maçonnerie-pierre) ont suivi 4 h de formation intra dans les Hauts-de-Seine (92). Avec Laure Olivié, ils ont appliqué Claude à toute la chaîne de réponse : analyse du DCE, décision Go/No Go et rédaction du mémoire technique.",
+      "Une entreprise de bâtiment spécialisée dans la restauration de monuments historiques et la rénovation du patrimoine bâti à Paris (75) a suivi une formation de 4 h avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Focus : grille Go/No Go, détection des clauses contractuelles à risque et automatisation de la trame de mémoire technique.",
     sections: [
       {
-        title: 'Le client et son besoin',
+        title: 'Profil & Contexte',
         paragraphs: [
-          "Chargés d'affaires, conducteurs de travaux, responsables études de prix et dirigeants intervenant sur des marchés Monument Historique. Enjeu : répondre mieux, et surtout ne plus perdre de temps sur des consultations non rentables.",
+          'Entreprise de bâtiment spécialisée dans la restauration de monuments historiques et la rénovation du patrimoine bâti à Paris (75).',
         ],
       },
       {
-        title: 'Le programme construit',
-        numbered: [
-          "**Analyser un DCE MH** — skill d'analyse, travail en sous-groupes par entité sur un DCE d'exercice, auto-évaluation de la production par l'IA jouant l'évaluateur public.",
-          '**Go/No Go et rentabilité** — grille collective à 9 critères pondérés sur 100 points ; top 5 des clauses du CCAP qui pèsent sur la marge et leviers associés.',
-          '**Mémoire technique** — 3 variantes de plan, rédaction de la section méthodologie, paragraphe commun aux entités du groupe.',
-          "**Ancrage** — bibliothèque de prompts, règles de confidentialité, application à une consultation réelle en cours.",
+        title: 'Problématique',
+        bullets: [
+          'Pertes de marge récurrentes dues à l’oubli de sujétions techniques spécifiques lors du chiffrage des DPGF.',
+          'Temps excessif (jusqu’à 50 h) consacré à la formalisation des mémoires techniques pour les appels d’offres complexes.',
         ],
-        afterNote:
-          "Évaluation par quiz d'entrée et de sortie identiques (mesure du différentiel d'acquis).",
+      },
+      {
+        title: 'Solution IA déployée',
+        bullets: [
+          'Formation de 4 h sur la grille d’analyse Go/No Go et la détection automatisée des clauses contractuelles à risque (CCAP/CCTP).',
+          'Automatisation de la trame de mémoire technique étanchéité/patrimoine.',
+        ],
+      },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Décision Go/No Go prise en 30 minutes, évitant des dizaines d’heures de chiffrage à fonds perdus.',
+          '→ Identification systématique avant remise des offres des 5 clauses les plus pénalisantes (intempéries, pénalités, révision de prix).',
+          '→ Temps de rédaction du mémoire technique réduit de 90 %, avec relecture humaine pour la conformité technique aux DTU.',
+        ],
       },
     ],
     livrables: [
-      "Fiche d'analyse DCE (18 informations critiques) · grille Go/No Go à 9 critères · section méthodologie rédigée · bibliothèque de prompts personnelle · plan d'action à 30 jours.",
+      'Grille d’analyse Go/No Go.',
+      'Méthode de détection des clauses contractuelles à risque (CCAP/CCTP).',
+      'Trame de mémoire technique étanchéité/patrimoine automatisée.',
     ],
     faq: [
       {
         question: "L'IA peut-elle rédiger un mémoire technique entier ?",
         answer:
-          'Elle structure et rédige des sections à partir de vos références réelles ; le contenu technique et les engagements restent validés par l\'entreprise.',
+          "Elle structure et rédige des sections à partir de vos références réelles ; le contenu technique et les engagements restent validés par l'entreprise.",
       },
       {
         question: 'Pourquoi une grille Go/No Go ?',
@@ -423,7 +498,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       },
       {
         question: 'Faut-il un compte payant ?',
-        answer: 'Oui pour ce niveau : un compte Claude payant est requis pour utiliser les skills.',
+        answer: 'Oui pour ce niveau : un compte Claude payant est requis pour utiliser les compétences avancées.',
       },
     ],
     formationsLiees: [
@@ -432,9 +507,10 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-ao-mh',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    showGainsDisclaimer: true,
     hub: {
-      metier: 'Restauration patrimoine MH (92)',
-      besoinPrincipal: "Appels d'offres, mémoire technique",
+      metier: 'Restauration patrimoine MH (75)',
+      besoinPrincipal: 'Go/No Go, clauses, mémoire technique',
       format: 'Intra, 4 h',
     },
   },
@@ -608,16 +684,37 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
 
 const FICHES_BY_SLUG = new Map(CAS_CLIENTS.map((f) => [f.slug, f]));
 
+/** Ordre hub : les 5 cas structurés (secteur + résultats), puis les autres fiches. */
+const CAS_CLIENTS_HUB_ORDER: readonly string[] = [
+  'ia-maitrise-oeuvre-tce-agencement',
+  'ia-moex-logements-collectifs',
+  'ia-fonctions-support-etancheite',
+  'ia-appels-offres-monument-historique',
+  'ia-entreprise-maconnerie-essonne',
+  'ia-administratif-chantier-essonne',
+  'ia-niveau-1-entreprise-val-d-oise',
+  'ia-menuiserie-charpente-cpb-ffb',
+  'ia-entreprises-batiment-ffb',
+];
+
+export function getCasClientsOrdered(): readonly CasClientFiche[] {
+  const ordered = CAS_CLIENTS_HUB_ORDER.map((slug) => FICHES_BY_SLUG.get(slug)).filter(
+    (f): f is CasClientFiche => f != null,
+  );
+  const seen = new Set(ordered.map((f) => f.slug));
+  return [...ordered, ...CAS_CLIENTS.filter((f) => !seen.has(f.slug))];
+}
+
 export function getCasClientBySlug(slug: string): CasClientFiche | undefined {
   return FICHES_BY_SLUG.get(slug);
 }
 
 export function getAllCasClientSlugs(): string[] {
-  return CAS_CLIENTS.map((f) => f.slug);
+  return getCasClientsOrdered().map((f) => f.slug);
 }
 
 export function getCasClientsHubRows(): CasClientHubRow[] {
-  return CAS_CLIENTS.map((f) => ({
+  return getCasClientsOrdered().map((f) => ({
     ...f.hub,
     slug: f.slug,
     href: casClientPath(f.slug),

@@ -9,7 +9,7 @@ Section cible : `/cas-clients` (hub) + `/cas-clients/[slug]` (9 fiches).
 
 **Règle appliquée** : aucune entreprise cliente n'est citée, ni dans les textes, ni dans les URLs, ni dans les métadonnées. Chaque cas est décrit par son métier et son département. Les seules organisations nommées sont la FFB et la CPB · FFB (fédérations déjà affichées comme partenaires sur le site).
 
-**Ce que les textes n'affirment volontairement pas** (rien dans les supports ne le prouve) : gains de temps mesurés, citations de participants, notes de satisfaction par session, montants facturés. Les supports donnent des **objectifs** (ex. « CR en 10 minutes ») : ils ne sont pas présentés comme des résultats. Dès que tu as un retour réel (questionnaire à froid, avis Google, verbatim avec accord), ajoute-le dans la section « Résultats ».
+**Résultats opérationnels** : les 5 cas structurés (MOE TCE 75, MOEX 92, étanchéité 77, patrimoine MH 75, gros œuvre 91) publient des résultats chiffrés validés par Laure, avec `DisclaimerGains` sous la section. Ne pas inventer de gains hors de cette liste. Citations de participants et montants facturés : toujours hors publication sans accord écrit.
 
 **Corrigé par rapport aux supports sources** : les PDF contiennent des mentions désormais interdites (« 10+ ans », « ancienne conductrice de travaux », « 4,85/5 », « 1 500 formés », adresse Guyancourt, SIRET 00010, art. 293 B, Gemini/Copilot/UMB-FFB). Aucune n'a été reprise.
 
@@ -53,10 +53,11 @@ Section cible : `/cas-clients` (hub) + `/cas-clients/[slug]` (9 fiches).
 ## 2. Gabarit commun des fiches (pour Cursor)
 
 ```
-H1 · En bref · Le client et son besoin · Le programme construit · Livrables produits en séance
-· Ce que l'équipe utilise depuis (si retour réel, sinon masqué) · FAQ (3 questions)
+H1 · En bref · Profil & Contexte · Problématique · Solution IA déployée · Résultats opérationnels
+· Livrables produits en séance · FAQ (3 questions)
 · Formation équivalente · ligne « Format » (présentiel Île-de-France) au catalogue (lien) · CTA /prendre-rdv?src=cas-[slug]
 Byline : « Par Laure Olivié, fondatrice d'OFC Création d'Entreprise · Mis à jour le 15/12/2026 »
+DisclaimerGains sous « Résultats opérationnels » dès qu'il y a des gains chiffrés.
 Schema : Article (author Person Laure Olivié, publisher EducationalOrganization) + FAQPage + BreadcrumbList
 ```
 

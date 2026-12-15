@@ -100,6 +100,8 @@ function equipeNavActive(pathname: string): boolean {
 
 function casClientsNavActive(pathname: string): boolean {
   return (
+    pathname === LINKS.casClients ||
+    pathname.startsWith(`${LINKS.casClients}/`) ||
     pathname === LINKS.etudesCasHub ||
     pathname.startsWith(`${LINKS.etudesCasHub}/`)
   );
@@ -157,7 +159,7 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
     {
       id: 'cas-clients',
       label: 'Cas clients',
-      href: LINKS.etudesCasHub,
+      href: LINKS.casClients,
       isActive: casClientsNavActive,
     },
     {
