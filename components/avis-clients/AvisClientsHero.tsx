@@ -51,24 +51,6 @@ export function AvisClientsHero({ aggregate, aggregateSource, googleUrl }: AvisC
               Ils nous font confiance
             </p>
 
-            <div className="mt-6 rounded-2xl border border-[#377CF3]/20 bg-white/80 p-5 shadow-sm backdrop-blur-sm md:p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
-                En bref
-              </p>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
-                {MARQUE_COMMERCIALE} est la marque commerciale d&apos;{OFC_IDENTITE.raisonSociale}.
-                Cette page présente une sélection de retours publics sur nos formations IA pour le BTP
-                (présentiel, Île-de-France) — distincte des{' '}
-                <Link
-                  href={LINKS.indicateursResultats}
-                  className="font-medium text-[var(--accent)] hover:underline"
-                >
-                  indicateurs de satisfaction Qualiopi
-                </Link>
-                .
-              </p>
-            </div>
-
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
               Découvrez les retours des professionnels accompagnés dans l&apos;intégration de
               l&apos;intelligence artificielle à leurs pratiques métiers.

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { Download, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
-import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
@@ -102,14 +101,6 @@ const ETAPES = [
       'Check-list dossier AO à imprimer',
     ],
   },
-] as const;
-
-const EN_BREF = [
-  'Méthode en 5 étapes, du DCE reçu à l’offre remise',
-  '6 prompts prêts à copier (analyse du DCE, matrice de conformité, contrôle de chiffrage, plan du mémoire, remplissage du gabarit, contre-lecture) + 2 prompts bonus',
-  'Fonctions Claude et ChatGPT utiles en AO : projets, mémoire, lecture de fichiers, connecteurs, recherche approfondie, compléments Word, Skills et GPT personnalisés — vérifiées le 6 décembre 2026 dans les centres d’aide officiels',
-  '3 tutos pas à pas : régler un projet AO, créer une Skill dans Claude, créer une Skill ou un GPT dans ChatGPT (avec une Skill « analyse DCE » prête à copier)',
-  'Cadre réglementaire 2026 vérifié au 5 décembre 2026, 6 contrôles des sorties IA, 7 points de vigilance, check-list imprimable',
 ] as const;
 
 const VERSION_4_CHANGES = [
@@ -239,25 +230,6 @@ export default function GuideRepondreAoBtpOfc2026Page() {
             </div>
           </figure>
         </div>
-      </section>
-
-      <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="en-bref-repondre-ao">
-        <h2 id="en-bref-repondre-ao" className="font-display text-2xl font-bold text-slate-900 md:text-3xl">
-          En bref
-        </h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {EN_BREF.map((item) => (
-            <li
-              key={item}
-              className="flex gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-base font-medium leading-relaxed text-slate-700 md:text-lg"
-            >
-              <Check className="mt-1 h-5 w-5 shrink-0 text-[#377CF3]" aria-hidden />
-              {item}
-            </li>
-          ))}
-        </ul>
-        <DisclaimerGains className="mt-6 max-w-3xl !text-sm md:!text-base" />
-        <p className="mt-4 text-sm text-slate-500 md:text-base">{formatContentUpdatedLabel(GUIDE.dateModified)}</p>
       </section>
 
       <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="methode-dce-ia">

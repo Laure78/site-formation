@@ -12,6 +12,11 @@ Ne plus afficher ni créer de paragraphe / encadré **« En bref »** sur le sit
 - **Supprimer** tout rendu visible du composant `<EnBref />`, des titres « En bref » / « EN BREF », et des paragraphes équivalents sous le H1 (y compris `sr-only` dédié à ce bloc).
 - **Ne pas** ajouter de nouveau bloc « En bref » sur les pages (fiches, guides, formateurs, cas clients, catalogue, etc.).
 - Sur une page existante qui en a encore un : le retirer dès qu’on touche la page.
+- Blog legacy : filtrer via `filterArticleSectionsForDisplay` (`lib/blog-en-bref.ts`) — ne pas réintroduire de section `title: 'En bref'`.
+
+## État (stubs)
+
+`<EnBref />`, `BlogArticleEnBref`, `ShortAnswerBlock`, `AccueilEnBrefSection` retournent `null` — ne pas les « réactiver ».
 
 ## Ne pas confondre
 

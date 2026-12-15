@@ -40,7 +40,6 @@ import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-r
 import {
   GUIDE_CDT_AUDIENCE,
   GUIDE_CDT_EDITION2_NOUVEAUTES,
-  GUIDE_CDT_EN_BREF,
   GUIDE_CDT_FAQ,
   GUIDE_CDT_H1,
   GUIDE_CDT_HERO_PHASES,
@@ -93,15 +92,6 @@ export function GuideConducteurTravauxLandingPage() {
               </h1>
               <p className="mt-3 max-w-xl text-[0.875rem] leading-[1.55] text-ofc-ink-muted md:text-[0.9375rem]">
                 {GUIDE_CDT_INTRO}
-              </p>
-              <p
-                id="en-bref"
-                className="mt-4 rounded-xl border border-[#DAE3F0] bg-[#F8FAFC] px-4 py-3 text-sm leading-relaxed text-[#081A3D]"
-              >
-                <span className="font-display text-xs font-bold uppercase tracking-wide text-[#0755E8]">
-                  En bref
-                </span>
-                <span className="mt-1 block">{GUIDE_CDT_EN_BREF}</span>
               </p>
               <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a

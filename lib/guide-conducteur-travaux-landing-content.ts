@@ -232,7 +232,6 @@ export const GUIDE_CDT_SOMMAIRE_PDF = [
 ] as const;
 
 export const GUIDE_CDT_WEB_SOMMAIRE = [
-  { id: 'en-bref', label: 'En bref' },
   { id: 'presentation', label: 'Présentation du guide' },
   { id: 'tutoriels', label: 'Les tutoriels métier' },
   { id: 'edition-2', label: 'Nouveautés de l’édition 2' },

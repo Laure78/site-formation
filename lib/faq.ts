@@ -12,6 +12,7 @@ import {
   MENTIONS_TVA_REGIMES_COURT,
 } from '@/lib/tarifs-sessions';
 import {
+  libelleRegleTarifJourneeNiveau23,
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
@@ -284,11 +285,11 @@ export function getFaqCataloguePage(at: Date = new Date()): readonly FAQItem[] {
 export const FAQ_FORMATIONS: FAQItem[] = [
   {
     q: 'Le tarif est-il calculé par participant ou par entreprise ?',
-    a: 'Les tarifs catalogue sont toujours exprimés en HT par participant. Le devis précise le format (session collective dans vos locaux ou inter-entreprises), l’effectif, la durée et le montant total.',
+    a: `Les tarifs catalogue sont toujours exprimés en HT par participant. Le devis précise le format (session collective dans vos locaux ou inter-entreprises), l’effectif, la durée et le montant total. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`,
   },
   {
     q: 'Combien coûte une formation IA pour le BTP ?',
-    a: `Tarifs HT par participant : débutant 4 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} · avancé 7 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} · approfondi 14 h (2 jours) ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${MENTIONS_TVA_REGIMES_COURT} ${FINANCEMENT_FORMULATION_PRUDENTE} Grille détaillée : <a href="${LINKS.formations}#tarifs-formations-btp">tarifs formations BTP</a>.`,
+    a: `Tarifs HT par participant : débutant 4 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} · avancé 7 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} · approfondi 14 h (2 jours) ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()} ${MENTIONS_TVA_REGIMES_COURT} ${FINANCEMENT_FORMULATION_PRUDENTE} Grille détaillée : <a href="${LINKS.formations}#tarifs-formations-btp">tarifs formations BTP</a>.`,
   },
   {
     q: 'La formation peut-elle être financée par Constructys ?',

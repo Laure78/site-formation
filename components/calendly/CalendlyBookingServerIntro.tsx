@@ -11,7 +11,7 @@ type CalendlyBookingServerIntroProps = {
 };
 
 /**
- * Contenu agenda Calendly rendu côté serveur — H2, En bref, lien direct.
+ * Contenu agenda Calendly rendu côté serveur — H2, résumé, lien direct.
  * Le widget reste chargé dans un composant client en dessous.
  */
 export function CalendlyBookingServerIntro({
@@ -29,9 +29,7 @@ export function CalendlyBookingServerIntro({
       >
         {title}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong className="font-semibold text-slate-800">En bref.</strong> {enBref}
-      </p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">{enBref}</p>
       <p className="mt-2 text-sm">
         <a
           href={CALENDLY_URL}

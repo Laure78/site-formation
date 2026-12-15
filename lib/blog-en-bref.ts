@@ -34,12 +34,11 @@ export function resolveArticleEnBref(article: Pick<BlogArticle, 'enBref' | 'sect
   return null;
 }
 
-/** Retire la section « En bref » du corps si affichée sous le H1. */
+/** Retire la section legacy titre « En bref » du corps de l’article. */
 export function filterArticleSectionsForDisplay(
   sections: BlogArticle['sections'],
-  enBrefUnderH1: string[] | null,
+  _enBrefUnderH1?: string[] | null,
 ): BlogArticle['sections'] {
-  if (!enBrefUnderH1?.length) return sections;
   return sections.filter(
     (s) =>
       !(

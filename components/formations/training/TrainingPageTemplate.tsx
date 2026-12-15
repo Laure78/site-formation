@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { MentionTvaAsterisque } from '@/components/MentionTVA';
 import {
   TrainingDeliverables,
@@ -237,14 +236,6 @@ export async function TrainingPageTemplate({
       </div>
 
       <TrainingPageLayout sidebar={null}>
-        {!customHero && !content.hideHeroEnBref ? (
-          <section className="border-b border-slate-200 bg-white px-4 py-6 md:py-8">
-            <div className="mx-auto max-w-[78rem]">
-              <ShortAnswerBlock>{seo.enBref}</ShortAnswerBlock>
-            </div>
-          </section>
-        ) : null}
-
         <TrainingSection id={TRAINING_ANCHOR.presentation} title="Présentation" tone="white">
           <p className="mb-4 text-base leading-relaxed text-slate-700">{SITE_FORMATION_MODALITE_DETAIL}</p>
           <TrainingPresentationExpand summary={content.programIntro}>

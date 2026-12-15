@@ -3,6 +3,13 @@ import Link from 'next/link';
 import { Download } from 'lucide-react';
 import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
+import {
+  libelleRegleTarifJourneeNiveau23,
+  libelleTarifParticipantCatalogue,
+  TARIF_PARTICIPANT_NIV01_HT,
+  TARIF_PARTICIPANT_NIV02_HT,
+  TARIF_PARTICIPANT_NIV10_14H_HT,
+} from '@/lib/tarifs-catalogue-participant';
 
 export const revalidate = 3600;
 
@@ -240,20 +247,23 @@ export default function CGVPage() {
               <tr>
                 <td className={tdClass}>Débutant</td>
                 <td className={tdClass}>4 h</td>
-                <td className={tdClass}>150 €</td>
+                <td className={tdClass}>{libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}</td>
               </tr>
               <tr>
                 <td className={tdClass}>Avancé</td>
                 <td className={tdClass}>7 h</td>
-                <td className={tdClass}>310 €</td>
+                <td className={tdClass}>{libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}</td>
               </tr>
               <tr>
                 <td className={tdClass}>Approfondi</td>
                 <td className={tdClass}>14 h</td>
-                <td className={tdClass}>620 €</td>
+                <td className={tdClass}>{libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}</td>
               </tr>
             </tbody>
           </CgvTable>
+          <p className="mt-4">
+            Niveaux 2 et 3 : {libelleRegleTarifJourneeNiveau23()}
+          </p>
           <p className="mt-4">
             La grille publiée sur www.laureolivie.fr fait foi à la date de la commande. Les formations sur mesure font
             l&apos;objet d&apos;un devis spécifique.

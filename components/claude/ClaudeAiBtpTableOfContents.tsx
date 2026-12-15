@@ -3,7 +3,6 @@ import { PillarTableOfContents, type PillarTocItem } from '@/components/pillar/P
 /** Ordre aligné sur le parcours de la page pilier. */
 const ITEMS: PillarTocItem[] = [
   { label: 'En chiffres', anchor: 'en-chiffres' },
-  { label: 'En bref', anchor: 'en-bref' },
   { label: '5 interfaces', anchor: 'tableau-interfaces' },
   { label: 'Visuels interfaces', anchor: 'interfaces-visuels' },
   { label: '3 skills gratuits', anchor: 'lead-magnet-claude-skills' },

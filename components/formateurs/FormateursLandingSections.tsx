@@ -82,14 +82,6 @@ export function FormateursHeroSection() {
             >
               {H.intro}
             </p>
-            <div className="mt-5 max-w-xl rounded-xl border border-[#377CF3]/15 bg-white/90 px-4 py-3.5 shadow-sm ring-1 ring-[#377CF3]/5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
-                En bref
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700 text-pretty">
-                {H.enBref}
-              </p>
-            </div>
             <div className="formateurs-hub-hero__actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="#formateurs-profiles"

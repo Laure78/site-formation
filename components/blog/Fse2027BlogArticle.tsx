@@ -224,21 +224,7 @@ export function Fse2027BlogArticle() {
         ))}
       </div>
 
-      {/* En bref + sommaire */}
-      <div className="-mt-4 mb-14 grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
-        <div className="rounded-[18px] border border-[#DCE6FB] bg-white p-6">
-          <h2 className="text-lg font-bold text-[#0F172A]">En bref</h2>
-          <ul className="mt-2 space-y-1">
-            {(blogArticleFse2027FormationIaBtp.enBref as string[]).map((line) => (
-              <li key={line} className="flex gap-2.5 text-base leading-relaxed text-[#334155]">
-                <span className="font-bold text-[#2563EB]" aria-hidden>
-                  →
-                </span>
-                {line}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="-mt-4 mb-14 max-w-md">
         <nav
           aria-label="Sommaire"
           className="rounded-[18px] border border-[#DCE6FB] bg-white p-6"

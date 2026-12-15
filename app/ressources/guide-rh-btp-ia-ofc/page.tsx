@@ -2,7 +2,6 @@ import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
-import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { SOCIAL_PROOF } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
@@ -76,13 +75,6 @@ const PARTIES = [
       'Assistant RH sur-mesure (compétences Claude)',
     ],
   },
-] as const;
-
-const EN_BREF = [
-  '18 cas d’usage Claude / ChatGPT pour le service RH d’une PME BTP',
-  'De la fiche de poste au bilan social — prompts prêts à coller',
-  'Règles RGPD, AI Act 2026 et veille réglementaire RH',
-  'Annexe : 11 compétences RH à créer + 5 prompts avancés',
 ] as const;
 
 const FAQ = [
@@ -173,24 +165,6 @@ export default function GuideRhBtpIaOfcPage() {
             <CtaButton origin="ressources-guide-rh-btp-ia-ofc-hero" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10" />
           </div>
         </div>
-      </section>
-
-      <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="en-bref-rh">
-        <h2 id="en-bref-rh" className="font-display text-2xl font-bold text-slate-900">
-          En bref
-        </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {EN_BREF.map((item) => (
-            <li
-              key={item}
-              className="flex gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700"
-            >
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#377CF3]" aria-hidden />
-              {item}
-            </li>
-          ))}
-        </ul>
-        <DisclaimerGains className="mt-6 max-w-3xl" />
       </section>
 
       <section className="border-y border-slate-200 bg-[#F8FAFC] ofc-band" aria-labelledby="quatre-parties">

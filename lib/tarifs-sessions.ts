@@ -23,6 +23,7 @@ import {
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { getCatalogueFormationsCount } from '@/lib/formation-catalogue-visibility';
 import {
+  libelleRegleTarifJourneeNiveau23,
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
@@ -37,7 +38,7 @@ export const SESSION_DUREE_LIBELLE = FORMATION_NIV01.duree;
 
 /** Grille HT / participant — inter et intra identiques (pages commerciales, intra). */
 export function libelleGrilleTarifCatalogueHtParticipant(): string {
-  return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (niveau 1 · 4 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (niveau 2 · 7 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} (niveau 3 · 14 h) — ${libelleEffectifCatalogueGrille()}.`;
+  return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (niveau 1 · 4 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (niveau 2 · 7 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} (niveau 3 · 14 h) — ${libelleEffectifCatalogueGrille()}. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`;
 }
 
 /** NIV-04 — session matin uniquement */

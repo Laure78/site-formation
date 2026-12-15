@@ -32,7 +32,7 @@ export default function ConditionsUtilisationPluginPage() {
 
       <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
         <p>
-          <strong className="text-slate-900">En bref.</strong> Le plugin « Conducteur de travaux
+          Le plugin « Conducteur de travaux
           augmenté » est édité par {ORGANISME_FORMATION_QUALIOPI} ({MARQUE_COMMERCIALE}).{' '}
           {MENTION_MARQUE_EXPLOITANTE} Il propose des compétences et des outils d&apos;aide à la
           rédaction pour le pilotage de chantier BTP ; tout livrable doit être relu et validé par un

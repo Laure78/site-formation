@@ -49,11 +49,37 @@ export const TARIF_NUM01_4H_INTER_HT = TARIF_PARTICIPANT_NIV01_HT;
 /** @deprecated Alias — préférer TARIF_PARTICIPANT_NIV02_HT. */
 export const TARIF_PARTICIPANT_NIVEAU_2_4H_HT = TARIF_PARTICIPANT_NIV02_HT;
 
-/** Minimum participants — sessions convoquées par un réseau (Niveaux 1 et 3). */
+/** Minimum participants — sessions convoquées par un réseau (Niveau 1). */
 export const SESSION_CONVOQUEE_MIN_PARTICIPANTS = 6 as const;
 
-/** Minimum participants — Niveau 2 (7 h). */
-export const SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS = 5 as const;
+/**
+ * Minimum participants facturés — niveaux 2 et 3 (journée pédagogique 7 h).
+ * En dessous, le forfait « 5 participants » s’applique.
+ */
+export const SESSION_MIN_FACTURATION_NIVEAU_2_3 = 5 as const;
+
+/** @deprecated Alias — préférer `SESSION_MIN_FACTURATION_NIVEAU_2_3`. */
+export const SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS = SESSION_MIN_FACTURATION_NIVEAU_2_3;
+
+/**
+ * Plancher journée 7 h (niveaux 2 et 3) : 5 × tarif participant / journée.
+ * Ex. 5 × 310 = 1 550 € HT la journée.
+ */
+export const TARIF_JOURNEE_NIVEAU_2_3_PLANCHER_HT =
+  SESSION_MIN_FACTURATION_NIVEAU_2_3 * TARIF_PARTICIPANT_JOURNEE_7H_HT;
+
+/**
+ * Règle commerciale niveaux 2 et 3 — source unique (fiches, grille, FAQ, CGV, partenaires).
+ * « 310 € HT par participant et par journée (7 h), sur la base de 5 participants minimum… »
+ */
+export function libelleRegleTarifJourneeNiveau23(): string {
+  return (
+    `${formatNumberFr(TARIF_PARTICIPANT_JOURNEE_7H_HT)} € HT par participant et par journée (7 h), ` +
+    `sur la base de ${SESSION_MIN_FACTURATION_NIVEAU_2_3} participants minimum. ` +
+    `Avec moins de ${SESSION_MIN_FACTURATION_NIVEAU_2_3} participants, le tarif de ${SESSION_MIN_FACTURATION_NIVEAU_2_3} participants s’applique, ` +
+    `soit ${formatNumberFr(TARIF_JOURNEE_NIVEAU_2_3_PLANCHER_HT)} € HT la journée.`
+  );
+}
 
 /** « 310 € HT / participant » — format d’affichage catalogue (sessions avancées 7 h). */
 export function libelleTarifParticipantCatalogue(tarifHt: number): string {

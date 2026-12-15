@@ -90,12 +90,6 @@ export async function TrainingNiv03MaquetteTemplate({
         programmeHeading={content.programmeHeading}
       />
 
-      <section className="sr-only" aria-label="En bref">
-        <div className="mx-auto max-w-[78rem] px-4 py-2">
-          <ShortAnswerBlock>{seo.enBref}</ShortAnswerBlock>
-        </div>
-      </section>
-
       <TrainingPageLayout sidebar={null}>
         <TrainingSection id={TRAINING_ANCHOR.presentation} title="Présentation" tone="white">
           <p className="mb-4 text-base leading-relaxed text-slate-700">{SITE_FORMATION_MODALITE_DETAIL}</p>

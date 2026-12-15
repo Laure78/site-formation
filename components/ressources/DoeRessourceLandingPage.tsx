@@ -111,10 +111,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
               <p className="mt-3 max-w-xl text-[0.875rem] leading-[1.55] text-ofc-ink-muted md:text-[0.9375rem]">
                 {tuto.subtitle}
               </p>
-              <p id="en-bref" className="mt-3 text-xs leading-relaxed text-ofc-ink-muted md:text-sm">
-                <span className="font-semibold text-[#081A3D]">En bref — </span>
-                {DOE_EN_BREF}
-              </p>
+              <p className="mt-3 text-xs leading-relaxed text-ofc-ink-muted md:text-sm">{DOE_EN_BREF}</p>
               <DoeBenefitList items={tuto.heroLearnPoints} />
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a
@@ -224,10 +221,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
               <h2 id="comprendre-doe-title" className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
                 Comprendre le DOE
               </h2>
-              <p
-                id="en-bref"
-                className="mt-4 rounded-xl border border-[#0755E8]/15 bg-[#EAF3FF] px-4 py-4 text-sm leading-relaxed text-[#081A3D]"
-              >
+              <p className="mt-4 rounded-xl border border-[#0755E8]/15 bg-[#EAF3FF] px-4 py-4 text-sm leading-relaxed text-[#081A3D]">
                 <span className="font-display text-sm font-bold text-[#0755E8]">
                   Qu&apos;est-ce que le DOE&nbsp;?
                 </span>

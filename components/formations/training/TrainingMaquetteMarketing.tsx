@@ -51,7 +51,7 @@ type Props = {
   indicatorItems?: readonly { icon: LucideIcon; sub: string }[];
   /** Limite les puces affichées par carte programme (fiches allégées). */
   programmeMaxBullets?: number;
-  /** Bloc « En bref » visible sous le hero (GEO). */
+  /** @deprecated Plus affiché (règle supprimer-en-bref). */
   enBref?: string;
   ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
   /** Inséré avant le bloc programme (ex. cas métier NIV-14). */
@@ -162,12 +162,6 @@ export function TrainingMaquetteMarketing({
               <p className="mt-5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm leading-relaxed text-slate-700 md:text-base">
                 <span className="font-semibold text-[#101936]">Vous repartez avec — </span>
                 {slice.heroRepartezAvec}
-              </p>
-            ) : null}
-            {enBref ? (
-              <p className="mt-6 border-l-4 border-[#377CF3] bg-[#F8FAFC] py-3 pl-4 text-sm leading-relaxed text-slate-700 md:text-base">
-                <span className="font-semibold text-[#101936]">En bref — </span>
-                {enBref}
               </p>
             ) : null}
           </div>

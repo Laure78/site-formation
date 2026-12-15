@@ -41,7 +41,6 @@ import {
   GUIDE_CHATGPT_BTP_AVANT_APRES,
   GUIDE_CHATGPT_BTP_CHAPTERS,
   GUIDE_CHATGPT_BTP_CHECKLIST,
-  GUIDE_CHATGPT_BTP_EN_BREF,
   GUIDE_CHATGPT_BTP_FAQ,
   GUIDE_CHATGPT_BTP_FEATURES,
   GUIDE_CHATGPT_BTP_FEATURE_STRIP,
@@ -162,13 +161,6 @@ export function GuideChatgptBtpLandingPage() {
                 {GUIDE_CHATGPT_BTP_INTRO}
               </p>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-ofc-ink-muted">{GUIDE_CHATGPT_BTP_INTRO_SECOND}</p>
-              <p
-                id="en-bref"
-                className="mt-4 max-w-xl rounded-xl border border-[#DAE3F0] bg-white/90 px-4 py-3 text-sm leading-relaxed text-[#081A3D] shadow-sm"
-              >
-                <span className="font-display text-xs font-bold uppercase tracking-wide text-[#377CF3]">En bref</span>
-                <span className="mt-1 block text-ofc-ink-muted">{GUIDE_CHATGPT_BTP_EN_BREF}</span>
-              </p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a
                   href={guide.pdfPath}

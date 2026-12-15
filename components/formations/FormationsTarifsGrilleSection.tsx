@@ -9,6 +9,7 @@ import {
 import {
   MENTION_ABONNEMENTS_IA_HORS_FORFAIT,
 } from '@/lib/tarifs-sessions';
+import { libelleRegleTarifJourneeNiveau23 } from '@/lib/tarifs-catalogue-participant';
 import { MentionTVA } from '@/components/MentionTVA';
 
 /**
@@ -34,6 +35,9 @@ export function FormationsTarifsGrilleSection() {
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#64748B]">
         Chaque formation est proposée au tarif HT par participant. L&apos;effectif autorisé est
         indiqué pour chaque parcours. {FINANCEMENT_FORMULATION_PRUDENTE}
+      </p>
+      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#334155]">
+        Niveaux 2 et 3 : {libelleRegleTarifJourneeNiveau23()}
       </p>
 
       <ul className="mt-8 divide-y divide-[#E2E8F0] rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">

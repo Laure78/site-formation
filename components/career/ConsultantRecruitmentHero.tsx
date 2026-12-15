@@ -75,15 +75,6 @@ export function ConsultantRecruitmentHero() {
           </figure>
         </div>
 
-        <aside
-          className="mt-8 rounded-lg border border-slate-200 bg-slate-50/80 px-4 py-3.5 text-sm leading-relaxed text-slate-700 sm:px-5"
-          aria-label="En bref"
-        >
-          <p>
-            <span className="font-semibold text-slate-900">En bref — </span>
-            {H.enBref}
-          </p>
-        </aside>
       </div>
     </section>
   );

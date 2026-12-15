@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from 'react';
 
 const SECTIONS = [
   { id: 'en-chiffres', label: 'Chiffres' },
-  { id: 'en-bref', label: 'En bref' },
   { id: 'tableau-interfaces', label: '5 interfaces' },
   { id: 'prompts', label: 'Prompts' },
   { id: 'claude-ai-batiment', label: 'Bâtiment' },

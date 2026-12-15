@@ -6,9 +6,10 @@ import { LINKS } from '@/lib/internal-links';
 import { DEV_WEB_IA_FORMATION_TITRE } from '@/lib/formation-developpement-web-ia-content';
 import { FORMATION_NIV02 } from '@/data/formations';
 import {
+  libelleRegleTarifJourneeNiveau23,
   libelleTarifParticipantCatalogue,
-  SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS,
   SESSION_CONVOQUEE_MIN_PARTICIPANTS,
+  SESSION_MIN_FACTURATION_NIVEAU_2_3,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
@@ -48,7 +49,7 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
     formatLabel: FORMATION_NIV02.duree,
     description:
       'Approfondir l’utilisation de l’IA sur les appels d’offres, la conduite de travaux, Claude AI et la maîtrise d’œuvre.',
-    effectifMin: SESSION_CONVOQUEE_MIN_NIVEAU_2_PARTICIPANTS,
+    effectifMin: SESSION_MIN_FACTURATION_NIVEAU_2_3,
     tarifHtParParticipant: TARIF_PARTICIPANT_NIV02_HT,
     programmeHref: LINKS.formationsIaDisponibles,
     programmeLabel: 'Catalogue — formations IA disponibles',
@@ -59,7 +60,7 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
     formatLabel: '14 heures sur 2 jours (2 × 7 h)',
     description:
       'Concevoir et déployer ses propres applications et outils métier BTP avec l’IA, sans être développeur.',
-    effectifMin: SESSION_CONVOQUEE_MIN_PARTICIPANTS,
+    effectifMin: SESSION_MIN_FACTURATION_NIVEAU_2_3,
     tarifHtParParticipant: TARIF_PARTICIPANT_NIV10_14H_HT,
     programmeHref: LINKS.formationDeveloppementWebIaSansCoder,
     programmeLabel: 'Programme niveau 3 — création et déploiement d’applications métier BTP',
@@ -75,4 +76,4 @@ export function libelleTarifFederationParParticipant(
 }
 
 export const FEDERATION_PARCOURS_INTRO =
-  'Tarifs HT / participant pour les sessions convoquées par un réseau ou une entreprise. Minimum 6 participants (Niveaux 1 et 3), 5 participants (Niveau 2).' as const;
+  `Tarifs HT / participant pour les sessions convoquées par un réseau ou une entreprise. Minimum ${SESSION_CONVOQUEE_MIN_PARTICIPANTS} participants (Niveau 1). Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`;

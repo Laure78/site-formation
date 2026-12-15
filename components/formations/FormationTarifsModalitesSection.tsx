@@ -4,8 +4,10 @@ import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import {
   DEV_WEB_IA_INCLUS_TARIF,
 } from '@/lib/formation-developpement-web-ia-content';
-import { FEDERATION_PARCOURS_EFFECTIF_MIN } from '@/lib/parcours-federation-trois-niveaux';
-import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
+import {
+  libelleRegleTarifJourneeNiveau23,
+  libelleTarifParticipantCatalogue,
+} from '@/lib/tarifs-catalogue-participant';
 import { LINKS } from '@/lib/internal-links';
 import Link from 'next/link';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -28,6 +30,7 @@ export function FormationTarifsModalitesSection({ catalogueRef }: Props) {
   const formation = getFormationByCode(catalogueRef)!;
   const surDevis = isFormationSurDevis(formation);
   const isDevWebIa = catalogueRef === 'NIV-10';
+  const isNiveau23 = formation.niveau === 2 || formation.niveau === 3;
   const tarifParticipantHt = formation.tarifParticipantHt;
   const isTarifParticipant = tarifParticipantHt != null && tarifParticipantHt > 0;
   const effectifLabel = libelleEffectifFormation(formation);
@@ -61,6 +64,11 @@ export function FormationTarifsModalitesSection({ catalogueRef }: Props) {
                 Durée : {formation.duree}. Sessions collectives — dans vos locaux ou en
                 inter-entreprises selon les dates.
               </p>
+              {isNiveau23 ? (
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  {libelleRegleTarifJourneeNiveau23()}
+                </p>
+              ) : null}
               {isDevWebIa ? (
                 <>
                   <p className="mt-4 text-sm font-semibold text-slate-900">Le tarif comprend :</p>
@@ -84,8 +92,7 @@ export function FormationTarifsModalitesSection({ catalogueRef }: Props) {
               )}
               <p className="mt-3 text-sm text-slate-600">
                 Session maintenue sous réserve d&apos;un nombre minimum d&apos;inscrits (
-                {FEDERATION_PARCOURS_EFFECTIF_MIN} participants pour une session convoquée par un
-                réseau).
+                {formation.effectifMin} participants).
               </p>
             </>
           ) : surDevis ? (

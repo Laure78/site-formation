@@ -3,6 +3,7 @@
  * Importer `SITE` plutôt que recoder ces valeurs dans les pages ou composants.
  */
 
+import { formatNumberFr } from '@/lib/format-number-fr';
 import { LINKS } from '@/lib/internal-links';
 import {
   siteFormationModaliteDetail,
@@ -333,9 +334,18 @@ export const TARIF_PARTICIPANT_NIV13_HT = SITE_TARIFS.participant14hApprofondi;
 
 /** Ligne « Combien ça coûte ? » pour public/llms.txt. */
 export function siteTarifsLlmsGrilleLigne(): string {
-  const { participant4hNiveau1, participant7hJournee, participant4hNiveau2, participant14hApprofondi } =
-    SITE_TARIFS;
-  return `Inter : ${participant4hNiveau1} € HT (débutant 4 h), ${participant4hNiveau2} € HT (avancé 7 h), ${participant14hApprofondi} € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : ${participant4hNiveau2} € HT / participant en inter comme en intra. TVA exonérée (art. 261-4-4°-a du CGI).`;
+  const { participant4hNiveau1, participant4hNiveau2, participant14hApprofondi } = SITE_TARIFS;
+  /** Aligné sur `SESSION_MIN_FACTURATION_NIVEAU_2_3` (tarifs-catalogue-participant). */
+  const effectifMinFacturationNiv23 = 5;
+  const plancherJournee = formatNumberFr(effectifMinFacturationNiv23 * participant4hNiveau2);
+  return (
+    `Inter : ${participant4hNiveau1} € HT (débutant 4 h), ${participant4hNiveau2} € HT (avancé 7 h), ` +
+    `${participant14hApprofondi} € HT (approfondi 14 h : applications métier et agents IA Make). ` +
+    `Maîtrise d’œuvre et AMO (7 h) : ${participant4hNiveau2} € HT / participant en inter comme en intra. ` +
+    `Niveaux 2 et 3 : ${participant4hNiveau2} € HT par participant et par journée (7 h), sur la base de ${effectifMinFacturationNiv23} participants minimum ; ` +
+    `avec moins de ${effectifMinFacturationNiv23} participants, le tarif de ${effectifMinFacturationNiv23} participants s’applique (${plancherJournee} € HT la journée). ` +
+    `TVA exonérée (art. 261-4-4°-a du CGI).`
+  );
 }
 
 /** SIREN sans espaces. */

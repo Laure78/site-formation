@@ -303,17 +303,6 @@ export default function FormationsLinkedInLearningPage() {
               Laure Olivié, instructrice LinkedIn Learning
             </h2>
 
-            <div className="mt-6 rounded-2xl border border-[#377CF3]/20 bg-[#F2F2F2] p-5 md:p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">En bref</p>
-              <p className="mt-3 text-base leading-relaxed text-slate-700 md:text-lg">
-                Ancienne dirigeante d’une entreprise de travaux publics (ex-ALIA BTP), Laure Olivié
-                s’appuie sur {formatAnneesExperienceBTP()} pour former les équipes aux usages concrets
-                de l’intelligence artificielle. Instructrice LinkedIn Learning et formatrice IA depuis
-                2022, elle a publié 2 formations en français sur l&apos;IA appliquée au bâtiment.{' '}
-                {formatProsFormesEtNoteQualiopi()}
-              </p>
-            </div>
-
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 md:text-lg">
               <p>
                 Positionnement unique : formatrice IA BTP issue du terrain, ancienne dirigeante

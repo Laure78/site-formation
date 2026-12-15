@@ -9,7 +9,6 @@ import { ParcoursScrollLink } from './ParcoursScrollLink';
 import { ParcoursMaitreOeuvreHeroCtas } from './ParcoursMaitreOeuvreHeroCtas';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import {
-  buildParcoursMoeEnBref,
   PARCOURS_MOE_APPLICATIONS,
   PARCOURS_MOE_COMPARATIF_IA,
   PARCOURS_MOE_FORMATION_DETAILS,
@@ -22,18 +21,8 @@ import { PARCOURS_MODALITE_GEO } from '@/lib/catalogue-2027/parcours-commercial-
 
 type Props = { parcours: ParcoursComputed };
 
-export function ParcoursMaitreOeuvreEnBref({ parcours }: Props) {
-  return (
-    <section
-      aria-labelledby="parcours-moe-en-bref"
-      className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 md:p-8"
-    >
-      <h2 id="parcours-moe-en-bref" className="ofc-type-h3 text-[#101936]">
-        En bref
-      </h2>
-      <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">{buildParcoursMoeEnBref(parcours)}</p>
-    </section>
-  );
+export function ParcoursMaitreOeuvreEnBref(_props: Props) {
+  return null;
 }
 
 export function ParcoursMaitreOeuvreIndicateurs({ parcours: p }: Props) {

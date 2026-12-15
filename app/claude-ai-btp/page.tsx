@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, Cpu, Layers, MapPin, MinusCircle } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, MapPin, MinusCircle } from 'lucide-react';
 import { ClaudeAiBtpHero } from '@/components/claude/ClaudeAiBtpHero';
 import { ClaudeAiBtpQuickNav } from '@/components/claude/ClaudeAiBtpQuickNav';
 import { ClaudeAiBtpTableOfContents } from '@/components/claude/ClaudeAiBtpTableOfContents';
@@ -222,41 +222,6 @@ export default function ClaudeAiBtpPillarPage() {
 
             <article className="min-w-0 space-y-20 md:space-y-28">
               <ClaudeBtpStatsSection />
-
-              <section id="en-bref" className="scroll-mt-28" aria-labelledby="en-bref-heading">
-                <div className="rounded-2xl border border-[#377CF3]/20 bg-gradient-to-br from-[#EFF6FF] to-white p-6 shadow-[inset_4px_0_0_0_#377CF3,0_8px_30px_rgba(15,23,42,0.04)] md:p-8">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#377CF3]">L&apos;essentiel</p>
-                  <h2 id="en-bref-heading" className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0F172A] md:text-2xl">
-                    En bref
-                  </h2>
-                  <p className="tldr mt-4 max-w-3xl text-sm leading-relaxed text-[#64748B] md:text-base">
-                    Ce guide regroupe les <strong className="font-semibold text-[#0F172A]">cinq interfaces Claude</strong>{' '}
-                    utiles au BTP, des <strong className="font-semibold text-[#0F172A]">prompts copiables</strong> et une
-                    méthode de skill réutilisable — pour gagner du temps sur les DCE, les comptes rendus et l&apos;administratif,
-                    sans remplacer le jugement métier.
-                  </p>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-white/80 bg-white/90 p-4 shadow-sm">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F172A] text-white">
-                        <Cpu className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                      </div>
-                      <h3 className="mt-3 font-display text-base font-bold text-[#0F172A]">Écosystème Anthropic</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
-                        Chat, Cowork, Code, desktop, Chrome — DCE, mémoires, CR, veille AO, devis.
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/80 bg-white/90 p-4 shadow-sm">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#377CF3]">
-                        <Layers className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                      </div>
-                      <h3 className="mt-3 font-display text-base font-bold text-[#0F172A]">Ressource vivante</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
-                        Mise à jour lors des évolutions d&apos;outil — méthode OFC testée avec des pros du BTP.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </section>
 
               <ClaudeBtpInterfaceDecisionGrid />
               <ClaudeBtpInterfaceGallery />

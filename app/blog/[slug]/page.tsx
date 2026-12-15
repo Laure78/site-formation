@@ -42,7 +42,6 @@ import { RdvLink } from '@/components/RdvLink';
 import { LINKS } from '@/lib/internal-links';
 import { buildSiteCalendlyCtaUrl } from '@/lib/calendly';
 import { ArticleAuthorBio } from '@/components/blog/ArticleAuthorBio';
-import { BlogArticleEnBref } from '@/components/blog/BlogArticleEnBref';
 import { BlogArticleSchemas } from '@/components/blog/BlogArticleSchemas';
 import { getBlogArticleContentUpdatedAt, formatContentUpdatedLabel } from '@/lib/content-updated-at';
 import { Check, ExternalLink } from 'lucide-react';
@@ -58,10 +57,7 @@ import {
   sommaireItemsToAnchorMap,
 } from '@/lib/sommaire-ancre';
 import { autoLink, createAutoLinkScope } from '@/lib/autoLink';
-import {
-  filterArticleSectionsForDisplay,
-  resolveArticleEnBref,
-} from '@/lib/blog-en-bref';
+import { filterArticleSectionsForDisplay } from '@/lib/blog-en-bref';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -203,8 +199,7 @@ export default async function BlogArticlePage({ params }: Props) {
 
   const related = getRelatedArticlesForDisplay(slug, 6);
 
-  const enBrefSentences = resolveArticleEnBref(article);
-  const displaySections = filterArticleSectionsForDisplay(article.sections, enBrefSentences);
+  const displaySections = filterArticleSectionsForDisplay(article.sections);
 
   const wordCount = estimateWordCountFromArticle(article);
   const midCtaAfterIndex = getBlogCTAMidInsertAfterIndex(displaySections);
@@ -298,7 +293,6 @@ export default async function BlogArticlePage({ params }: Props) {
         <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
           {article.title}
         </h1>
-        {enBrefSentences ? <BlogArticleEnBref sentences={enBrefSentences} /> : null}
         <p className="mt-4 text-lg text-slate-600">{article.description}</p>
 
         {/* Bloc liens commerciaux contextuels — au moins 2-3 pages commerciales par article */}

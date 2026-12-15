@@ -73,11 +73,6 @@ export function generateArticle(idea: ContentIdea): GeneratedArticle {
 
   const sections: BlogArticle['sections'] = [
     {
-      type: 'definition',
-      title: 'En bref',
-      content: template.shortAnswer,
-    },
-    {
       type: 'paragraph',
       title: 'Définition',
       content: template.definition,

@@ -55,7 +55,7 @@ function guideAuthorLine(guide: SiteGuideEntry): string {
 export function GuidePage({
   guide,
   guideId,
-  enBref,
+  enBref: _enBref,
   aRetenir,
   sections,
   prompts,
@@ -81,11 +81,6 @@ export function GuidePage({
           <h1 className="font-display text-3xl font-bold leading-tight text-slate-900 md:text-4xl">{h1}</h1>
           <p className="mt-3 text-sm text-slate-600">{guideAuthorLine(guide)}</p>
         </header>
-
-        <div className="mt-8 rounded-xl border border-slate-200 bg-[#F2F2F2] px-5 py-4 text-slate-800">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">En bref</p>
-          <p className="mt-2 text-base leading-relaxed">{enBref}</p>
-        </div>
 
         <section
           className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:flex md:items-center md:gap-8"

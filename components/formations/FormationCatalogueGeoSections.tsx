@@ -3,7 +3,6 @@ import { CtaVisio } from '@/components/CtaVisio';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { IndicateursResultatsLink } from '@/components/formation/IndicateursResultatsLink';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -60,10 +59,6 @@ export function FormationCatalogueGeoSections({
 
   return (
     <div className="mx-auto max-w-4xl px-4">
-      <section id="en-bref" className="scroll-mt-24 mt-10">
-        <ShortAnswerBlock>{seo.enBref}</ShortAnswerBlock>
-      </section>
-
       <GeoAnswerSection id="public-cible" question="À qui s'adresse cette formation ?">
         <ul className="space-y-2">
           {seo.publicTargets.map((target) => (

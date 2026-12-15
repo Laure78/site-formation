@@ -13,7 +13,6 @@ import {
   FAQ_FINANCEMENT_FORMATION_PAGE,
   FINANCEMENT_FORMATION_BLOG_FSE,
   FINANCEMENT_FORMATION_DATE_MODIFIED,
-  FINANCEMENT_FORMATION_EN_BREF,
   FINANCEMENT_FORMATION_ETAPES,
   FINANCEMENT_FORMATION_FSE_ATLAS_OFC,
   FINANCEMENT_FORMATION_FSE_DISCLAIMER,
@@ -78,7 +77,7 @@ export function FinancementFormationPageView() {
             ]}
           />
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-10">
+          <div className="max-w-3xl">
             <div className="min-w-0">
               <h1 className="font-display text-[clamp(1.5rem,1rem+1.5vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-[#081943]">
                 {FINANCEMENT_FORMATION_PAGE_H1}
@@ -101,21 +100,6 @@ export function FinancementFormationPageView() {
                 officielles).
               </p>
             </div>
-
-            <aside
-              className="rounded-2xl border border-[#D7E5F7] bg-[#F2F2F2] p-5 shadow-[0_1px_3px_rgba(8,25,67,0.05)] md:p-6 lg:mt-2"
-              aria-labelledby="financement-en-bref-title"
-            >
-              <p
-                id="financement-en-bref-title"
-                className="text-xs font-bold uppercase tracking-[0.14em] text-[#377CF3]"
-              >
-                En bref
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#334155] md:text-[0.9375rem]">
-                {FINANCEMENT_FORMATION_EN_BREF}
-              </p>
-            </aside>
           </div>
         </div>
       </section>

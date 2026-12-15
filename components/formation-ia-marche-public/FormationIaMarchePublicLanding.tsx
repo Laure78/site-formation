@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { FormationMetierJsonLd } from '@/components/seo/FormationMetierJsonLd';
 import { Essentiel } from '@/components/readability/Essentiel';
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
@@ -64,7 +63,6 @@ function CalendlyBlock({
 
 function sommaireFor(config: FormationIaMarchePublicConfig) {
   const items: { href: string; label: string }[] = [
-    { href: '#en-bref', label: 'En bref' },
     { href: '#probleme', label: 'Le problème' },
     { href: '#solution-ia', label: 'Solution IA et garde-fous' },
     { href: '#methode', label: 'Méthode en 5 étapes' },
@@ -143,10 +141,6 @@ export function FormationIaMarchePublicLanding({
               </>
             ) : null}
           </p>
-
-          <div id="en-bref" className="mt-8 scroll-mt-24">
-            <ShortAnswerBlock>{config.shortAnswer}</ShortAnswerBlock>
-          </div>
 
           {config.essentielItems.length > 0 ? (
             <Essentiel

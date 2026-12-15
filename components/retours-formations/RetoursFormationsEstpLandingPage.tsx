@@ -104,12 +104,8 @@ export function RetoursFormationsEstpLandingPage() {
                   {p}
                 </p>
               ))}
-              <p
-                id="en-bref"
-                className="mt-4 max-w-xl rounded-xl border border-[#DAE3F0] bg-white/90 px-4 py-3 text-sm leading-relaxed text-[#081A3D] shadow-sm"
-              >
-                <span className="font-display text-xs font-bold uppercase tracking-wide text-[#377CF3]">En bref</span>
-                <span className="mt-1 block text-ofc-ink-muted">{EDUBIM_EN_BREF}</span>
+              <p className="mt-4 max-w-xl rounded-xl border border-[#DAE3F0] bg-white/90 px-4 py-3 text-sm leading-relaxed text-[#081A3D] shadow-sm">
+                <span className="block text-ofc-ink-muted">{EDUBIM_EN_BREF}</span>
                 <span className="mt-2 block text-sm">
                   <Link
                     href={RETOURS_FORMATIONS_HUB_LINKS.formationCdt}
