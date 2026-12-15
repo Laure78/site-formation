@@ -1703,6 +1703,12 @@
   }
 
   .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
+    .header-nav-dropdown-link--with-meta::before {
+    top: 1.2rem;
+    transform: none;
+  }
+
+  .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
     .header-nav-dropdown-link__label {
     @apply whitespace-nowrap font-medium leading-snug;
   }

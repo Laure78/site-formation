@@ -28,7 +28,7 @@ export function CasClientHubCard({ card, priority = false }: Props) {
             height={card.photo.height}
             className="h-full w-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-            quality={72}
+            quality={75}
             priority={priority}
           />
           <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#377CF3] shadow-sm">
@@ -41,40 +41,49 @@ export function CasClientHubCard({ card, priority = false }: Props) {
             {card.title}
           </h3>
 
-          <dl className="mt-3 space-y-2.5 text-sm leading-snug text-[#475569]">
-            {card.contexte ? (
-              <div>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
-                  Profil &amp; contexte
-                </dt>
-                <dd className="mt-0.5 line-clamp-2">{card.contexte}</dd>
-              </div>
-            ) : null}
-            {card.problematique ? (
-              <div>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
-                  Problématique
-                </dt>
-                <dd className="mt-0.5 line-clamp-2">{card.problematique}</dd>
-              </div>
-            ) : null}
-            {card.solution ? (
-              <div>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
-                  Solution IA
-                </dt>
-                <dd className="mt-0.5 line-clamp-2">{card.solution}</dd>
-              </div>
-            ) : null}
-            {card.resultat ? (
-              <div>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
-                  Résultat
-                </dt>
-                <dd className="mt-0.5 line-clamp-2 font-medium text-[#0B1220]">{card.resultat}</dd>
-              </div>
-            ) : null}
-          </dl>
+          {/* Maquette : accroche courte ; enrichi si les 4 blocs structurés existent. */}
+          {card.problematique || card.solution || card.resultat ? (
+            <dl className="mt-3 space-y-2.5 text-sm leading-snug text-[#475569]">
+              {card.contexte ? (
+                <div>
+                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
+                    Profil &amp; contexte
+                  </dt>
+                  <dd className="mt-0.5 line-clamp-2">{card.contexte}</dd>
+                </div>
+              ) : null}
+              {card.problematique ? (
+                <div>
+                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
+                    Problématique
+                  </dt>
+                  <dd className="mt-0.5 line-clamp-2">{card.problematique}</dd>
+                </div>
+              ) : null}
+              {card.solution ? (
+                <div>
+                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
+                    Solution IA
+                  </dt>
+                  <dd className="mt-0.5 line-clamp-2">{card.solution}</dd>
+                </div>
+              ) : null}
+              {card.resultat ? (
+                <div>
+                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
+                    Résultat
+                  </dt>
+                  <dd className="mt-0.5 line-clamp-2 font-medium text-[#0B1220]">
+                    {card.resultat}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : (
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#475569]">
+              {card.contexte}
+            </p>
+          )}
 
           <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#DCE4EF]/90 pt-4 text-xs font-medium text-[#475569]">
             <span className="inline-flex items-center gap-1.5">

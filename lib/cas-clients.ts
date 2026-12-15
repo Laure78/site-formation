@@ -471,8 +471,8 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       besoinPrincipal: 'Écrits, études de prix, administratif',
       format: 'Intra, 2 sessions',
     },
-  },,
-{
+  },
+  {
     slug: 'ia-administratif-chantier-essonne',
     metaTitle: 'Cas client : IA et administratif BTP (91) | Laure Olivié',
     metaDescription:
@@ -761,7 +761,9 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
 
 ] as const;
 
-const FICHES_BY_SLUG = new Map(CAS_CLIENTS.map((f) => [f.slug, f]));
+const FICHES_BY_SLUG = new Map(
+  CAS_CLIENTS.filter((f): f is CasClientFiche => Boolean(f?.slug)).map((f) => [f.slug, f]),
+);
 
 /** Ordre hub : 5 cas structurés (résultats) puis 4 interventions / fédérations. */
 const CAS_CLIENTS_HUB_ORDER: readonly string[] = [

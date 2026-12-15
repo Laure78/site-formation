@@ -127,7 +127,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '7 h',
     metiers: ['fonctions-support', 'entreprise-btp'],
     usages: ['administratif', 'documentation'],
-    photo: PHOTOS.accueilCtaFinalChantier,
+    photo: PHOTOS.btpFormationChantierEquipe2026,
     icon: 'shield',
   },
   'ia-appels-offres-monument-historique': {
@@ -188,34 +188,52 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
 
 function sectionText(
   fiche: CasClientFiche,
-  title: string,
-  kind: 'paragraph' | 'bullet',
+  titles: readonly string[],
+  kind: 'paragraph' | 'bullet' | 'any',
 ): string {
-  const section = fiche.sections.find((s) => s.title === title);
+  const section = fiche.sections.find((s) => titles.includes(s.title));
   if (!section) return '';
-  if (kind === 'paragraph') {
-    return section.paragraphs?.[0]?.trim() ?? '';
+  if (kind === 'paragraph' || kind === 'any') {
+    const p = section.paragraphs?.[0]?.trim();
+    if (p) return p;
   }
-  const raw = section.bullets?.[0] ?? '';
-  return raw.replace(/^→\s*/, '').trim();
+  if (kind === 'bullet' || kind === 'any') {
+    const raw = section.bullets?.[0] ?? section.numbered?.[0] ?? '';
+    return raw.replace(/^→\s*/, '').replace(/^\*\*/, '').trim();
+  }
+  return '';
+}
+
+/** Résumé court pour les cartes sans structure Profil / Problématique / Solution. */
+function cardFallbackSummary(fiche: CasClientFiche): string {
+  return fiche.hub.besoinPrincipal;
 }
 
 function buildCard(fiche: CasClientFiche): CasClientHubCardView | null {
   const presentation = CARD_BY_SLUG[fiche.slug];
   if (!presentation) return null;
+  const contexte =
+    sectionText(fiche, ['Profil & Contexte', 'Le client et son besoin'], 'any') ||
+    cardFallbackSummary(fiche);
+  const problematique = sectionText(fiche, ['Problématique'], 'bullet');
+  const solution =
+    sectionText(fiche, ['Solution IA déployée', 'Le programme construit'], 'any');
+  const resultat = sectionText(fiche, ['Résultats opérationnels'], 'bullet');
   return {
     slug: fiche.slug,
     href: casClientPath(fiche.slug),
     ...presentation,
-    contexte: sectionText(fiche, 'Profil & Contexte', 'paragraph'),
-    problematique: sectionText(fiche, 'Problématique', 'bullet'),
-    solution: sectionText(fiche, 'Solution IA déployée', 'bullet'),
-    resultat: sectionText(fiche, 'Résultats opérationnels', 'bullet'),
+    contexte,
+    problematique,
+    solution,
+    resultat,
   };
 }
 
 export function getCasClientHubCards(): CasClientHubCardView[] {
-  const bySlug = new Map(CAS_CLIENTS.map((f) => [f.slug, f]));
+  const bySlug = new Map(
+    CAS_CLIENTS.filter((f): f is CasClientFiche => Boolean(f?.slug)).map((f) => [f.slug, f]),
+  );
   const ordered: CasClientHubCardView[] = [];
   for (const slug of HUB_CARD_ORDER) {
     const fiche = bySlug.get(slug);

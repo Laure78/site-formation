@@ -20,7 +20,7 @@ Section cible : `/cas-clients` (hub) + `/cas-clients/[slug]` (9 fiches).
 **Meta Title** : Cas clients formation IA BTP | Laure Olivié (43 car.)
 **Meta Description** : Maçonnerie, maîtrise d'œuvre, étanchéité, menuiserie : découvrez comment des entreprises du BTP d'Île-de-France se forment à l'IA avec Laure Olivié. (148 car.)
 **URL** : /cas-clients
-**H1** : Cas clients : comment les entreprises du BTP d'Île-de-France se forment à l'IA
+**H1** : Des besoins métier réels. Des applications IA concrètes. (eyebrow « Cas clients » ; schemaName SEO distinct)
 
 **En bref** : Laure Olivié et l'équipe d'OFC Création d'Entreprise, organisme de formation certifié Qualiopi, forment les PME du BTP à ChatGPT et Claude, en présentiel en Île-de-France. Chaque cas ci-dessous décrit un besoin réel, le programme construit et les livrables produits en séance sur les documents de l'entreprise.
 
