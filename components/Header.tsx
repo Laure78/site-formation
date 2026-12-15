@@ -8,6 +8,7 @@ import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import {
+  Briefcase,
   Building2,
   Calendar,
   Menu,
@@ -42,6 +43,7 @@ const HeaderMobileDrawer = dynamic(
 const MOBILE_NAV_ICON: Record<string, LucideIcon> = {
   formations: GraduationCap,
   financement: Wallet,
+  'cas-clients': Briefcase,
   ressources: Layers,
   equipe: Building2,
 };
