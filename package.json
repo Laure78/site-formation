@@ -91,7 +91,9 @@
     "generate:charte-ia-doc": "node scripts/generate-modele-charte-ia-btp-doc.mjs",
     "generate:doe-ressource-files": "node scripts/generate-doe-ressource-files.mjs",
     "perf:lighthouse": "node scripts/lighthouse-baseline.mjs",
-    "perf:lighthouse:mobile": "node scripts/lighthouse-baseline.mjs --mobile"
+    "perf:lighthouse:mobile": "node scripts/lighthouse-baseline.mjs --mobile",
+    "perf:probe": "node scripts/perf-playwright-probe.mjs",
+    "perf:probe:mobile": "node scripts/perf-playwright-probe.mjs --mobile"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

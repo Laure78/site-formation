@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Poppins } from 'next/font/google';
 import { Mail, Phone } from 'lucide-react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { JsonLd } from '@/components/JsonLd';
@@ -28,11 +27,6 @@ export const metadata = createPageMetadata({
   path: LINKS.accessibiliteHandicap,
 });
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 const MAIL_SUBJECT = 'Demande d’aménagement de formation';
 const PHONE_ARIA = `Appeler ${QUALIOPI_REFERENT_HANDICAP.nom}, ${QUALIOPI_REFERENT_HANDICAP.role}, au ${CONTACT.phoneDisplay}`;
@@ -134,7 +128,7 @@ export default function AccessibiliteHandicapPage() {
   const mailtoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(MAIL_SUBJECT)}`;
 
   return (
-    <div className={`px-4 py-10 sm:px-6 md:py-12 lg:px-8 ${poppins.className}`}>
+    <div className={`px-4 py-10 sm:px-6 md:py-12 lg:px-8`}>
       <div className={OFC_SECTION_INNER}>
         <JsonLd
           id="schema-accessibilite-handicap"

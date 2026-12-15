@@ -9,7 +9,9 @@ import {
   decodeHtmlEntitiesOrNull,
 } from '@/lib/ao/decode-html-entities';
 import { displayAvisTitre } from '@/lib/ao/localized';
+import { avisMatchesAnyMetier } from '@/lib/ao/metiers';
 import { refreshAvisDerived } from '@/lib/ao/normalize';
+import { aoAvisSearchBlob, aoTextMatches } from '@/lib/ao/text-search';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 import { avisPublicId } from '@/lib/ao/routes';
 
@@ -25,9 +27,19 @@ export type AoAvisRow = AoAvisNormalized & {
 
 export type AoListFilters = {
   q?: string;
+  /** null = toutes les familles BTP (45 + 71). */
   famille?: AoFamille | null;
+  /** Un département (compat). */
   departement?: string | null;
+  /** Plusieurs départements (OU). Prioritaire sur `departement` si non vide. */
+  departements?: string[] | null;
+  /** Raccourci géo : idf | france. */
+  zone?: 'idf' | 'france' | null;
   statut?: AoStatut | null;
+  /** IDs métier (OU entre eux). */
+  metiers?: string[] | null;
+  acheteur?: string | null;
+  source?: AoSource | null;
   indexableOnly?: boolean;
   limit?: number;
   /** Décalage pour pagination (appliqué après filtre + tri). */
@@ -111,13 +123,22 @@ function sanitizeRow(row: AoAvisRow): AoAvisRow {
   return { ...refreshed, titre, acheteur, resume };
 }
 
+function avisStableKey(row: AoAvisRow): string {
+  return row.id || `${row.source}::${row.id_source}`;
+}
+
+function compareStable(a: AoAvisRow, b: AoAvisRow): number {
+  return avisStableKey(a).localeCompare(avisStableKey(b));
+}
+
 function sortAvis(rows: AoAvisRow[], filters: AoListFilters): AoAvisRow[] {
   const statut = filters.statut;
   if (statut === 'attribue') {
     return [...rows].sort((a, b) => {
       const ta = a.date_publication ? Date.parse(a.date_publication) : 0;
       const tb = b.date_publication ? Date.parse(b.date_publication) : 0;
-      return tb - ta;
+      if (tb !== ta) return tb - ta;
+      return compareStable(a, b);
     });
   }
   if (statut === 'cloture') {
@@ -132,28 +153,49 @@ function sortAvis(rows: AoAvisRow[], filters: AoListFilters): AoAvisRow[] {
         : b.date_publication
           ? Date.parse(b.date_publication)
           : 0;
-      return tb - ta;
+      if (tb !== ta) return tb - ta;
+      return compareStable(a, b);
     });
   }
   if (filters.orderByLimite || statut === 'en_cours' || !statut) {
     return [...rows].sort((a, b) => {
       const ta = a.date_limite ? Date.parse(a.date_limite) : Number.POSITIVE_INFINITY;
       const tb = b.date_limite ? Date.parse(b.date_limite) : Number.POSITIVE_INFINITY;
-      return ta - tb;
+      if (ta !== tb) return ta - tb;
+      return compareStable(a, b);
     });
   }
-  return rows;
+  return [...rows].sort(compareStable);
+}
+
+function resolveDepartementFilter(filters: AoListFilters): string[] | null {
+  if (filters.zone === 'france') return null;
+  if (filters.departements && filters.departements.length > 0) {
+    return filters.departements.filter(Boolean);
+  }
+  if (filters.departement) return [filters.departement];
+  if (filters.zone === 'idf') return [...AO_IDF_DEPARTEMENTS];
+  return null;
 }
 
 function matchesFilters(row: AoAvisRow, filters: AoListFilters): boolean {
   if (filters.famille && row.famille !== filters.famille) return false;
-  if (filters.departement && row.departement !== filters.departement) return false;
+  const depts = resolveDepartementFilter(filters);
+  if (depts && depts.length > 0) {
+    // Lieu d'exécution uniquement — pas le siège acheteur.
+    if (!row.departement || !depts.includes(row.departement)) return false;
+  }
   if (filters.statut && row.statut !== filters.statut) return false;
   if (filters.indexableOnly && !row.indexable) return false;
-  if (filters.q) {
-    const q = filters.q.toLowerCase().trim();
-    const blob = `${row.titre} ${row.acheteur ?? ''} ${row.resume ?? ''}`.toLowerCase();
-    if (!blob.includes(q)) return false;
+  if (filters.source && row.source !== filters.source) return false;
+  if (filters.metiers && filters.metiers.length > 0) {
+    if (!avisMatchesAnyMetier(row, filters.metiers)) return false;
+  }
+  if (filters.acheteur?.trim()) {
+    if (!aoTextMatches(row.acheteur || '', filters.acheteur)) return false;
+  }
+  if (filters.q?.trim()) {
+    if (!aoTextMatches(aoAvisSearchBlob(row), filters.q)) return false;
   }
   return true;
 }
@@ -470,6 +512,10 @@ export type AoHubDefaultBundle = {
  * Bundle hub par défaut (compteurs + 1ʳᵉ page travaux en cours) — une seule
  * lecture corpus mise en cache (tag `avis`).
  */
+/**
+ * Bundle hub par défaut : consultations en cours, **zone IDF**, famille travaux.
+ * Cache key bumpée (`v2`) après changement de périmètre géo.
+ */
 export const getCachedHubDefaultBundle = unstable_cache(
   async (): Promise<AoHubDefaultBundle> => {
     const rows = await loadAvisCorpusUncached();
@@ -477,6 +523,7 @@ export const getCachedHubDefaultBundle = unstable_cache(
     const filters: AoListFilters = {
       famille: 'travaux',
       statut: 'en_cours',
+      zone: 'idf',
       orderByLimite: true,
     };
     const filtered = sortAvis(
@@ -497,7 +544,7 @@ export const getCachedHubDefaultBundle = unstable_cache(
       },
     };
   },
-  ['ao-hub-default-bundle'],
+  ['ao-hub-default-bundle-v2-idf'],
   { revalidate: AO_AVIS_CACHE_REVALIDATE, tags: [AO_AVIS_CACHE_TAG] }
 );
 
@@ -523,6 +570,30 @@ export function parseAoFamille(
   raw: string | null | undefined,
   fallback: AoFamille | null = 'travaux'
 ): AoFamille | null {
+  if (raw === 'all' || raw === 'tous' || raw === '') return null;
   if (raw === 'travaux' || raw === 'archi_inge') return raw;
   return fallback;
+}
+
+/** Parse `departements=75,78` ou `zone=idf`. */
+export function parseAoZone(
+  raw: string | null | undefined
+): 'idf' | 'france' | null {
+  if (raw === 'idf' || raw === 'ile-de-france') return 'idf';
+  if (raw === 'france' || raw === 'fr') return 'france';
+  return null;
+}
+
+export function parseAoDepartements(
+  raw: string | null | undefined
+): string[] {
+  if (!raw?.trim()) return [];
+  return [
+    ...new Set(
+      raw
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => /^\d{2,3}$/.test(s))
+    ),
+  ];
 }

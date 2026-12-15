@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Poppins } from 'next/font/google';
 import { FileDown, ArrowRight } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { QUALIOPI_MENTION_PERIMETRE, QUALIOPI_NDA_MENTION_REGLEMENTAIRE } from '@/config/qualiopi';
@@ -25,11 +24,6 @@ export const metadata = createPageMetadata({
   path: PAGE_PATH,
 });
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 const DOCUMENTS = [
   {
@@ -100,7 +94,7 @@ const pageJsonLd = {
 export default function InformationsReglementairesPage() {
   return (
     <div
-      className={`ofc-page-article ofc-editorial ${poppins.className} text-[#1A1A1A]`}
+      className={`ofc-page-article ofc-editorial text-[#1A1A1A]`}
     >
       <JsonLd id="schema-informations-reglementaires" schema={pageJsonLd} />
 

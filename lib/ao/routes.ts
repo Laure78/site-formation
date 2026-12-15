@@ -101,13 +101,34 @@ export function aoHubListHref(opts: {
   q?: string;
   famille?: string;
   departement?: string | null;
+  departements?: string[] | null;
+  zone?: string | null;
+  metiers?: string[] | null;
+  acheteur?: string | null;
+  source?: string | null;
   statut?: string;
   page?: number;
 }): string {
   const params = new URLSearchParams();
   if (opts.q?.trim()) params.set('q', opts.q.trim());
-  if (opts.famille?.trim()) params.set('famille', opts.famille.trim());
-  if (opts.departement?.trim()) params.set('departement', opts.departement.trim());
+  if (opts.famille?.trim() && opts.famille !== 'travaux') {
+    params.set('famille', opts.famille.trim());
+  } else if (opts.famille === 'travaux') {
+    params.set('famille', 'travaux');
+  }
+  if (opts.zone === 'idf' || opts.zone === 'france') {
+    params.set('zone', opts.zone);
+  }
+  if (opts.departements && opts.departements.length > 0) {
+    params.set('departements', opts.departements.join(','));
+  } else if (opts.departement?.trim()) {
+    params.set('departement', opts.departement.trim());
+  }
+  if (opts.metiers && opts.metiers.length > 0) {
+    params.set('metiers', opts.metiers.join(','));
+  }
+  if (opts.acheteur?.trim()) params.set('acheteur', opts.acheteur.trim());
+  if (opts.source?.trim()) params.set('source', opts.source.trim());
   if (opts.statut?.trim() && opts.statut !== 'en_cours') {
     params.set('statut', opts.statut.trim());
   }

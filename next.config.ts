@@ -184,6 +184,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    /** AVIF puis WebP — réduit le poids LCP sans changer les sources. */
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',

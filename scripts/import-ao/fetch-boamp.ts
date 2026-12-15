@@ -1,12 +1,14 @@
 /**
  * Import BOAMP (DILA / OpenDataSoft) — CPV 45* et 71* uniquement.
  * Le CPV n'est PAS un champ de premier niveau : extraction depuis `donnees` (eForms).
+ * API : Explore v2.1 — https://boamp-datadila.opendatasoft.com/api/explore/v2.1/
  */
 import { AO_BOAMP_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
 import { extractCpvFromBoampDonnees, normalizeCpvCode } from '../../lib/ao/cpv';
+import { natureFromBoampFields } from '../../lib/ao/nature-avis';
 import {
   computeStatut,
-  primaryDepartement,
+  resolveDepartementsBoamp,
   withDerivedFields,
 } from '../../lib/ao/normalize';
 import { titulairesListeAffichable } from '../../lib/ao/privacy';
@@ -23,12 +25,42 @@ type BoampRecord = {
   datelimitereponse?: string | null;
   nature?: string | null;
   etat?: string | null;
+  type_avis?: string | null;
+  type_procedure?: string | null;
   url_avis?: string | null;
   titulaire?: string[] | string | null;
   donnees?: unknown;
 };
 
 const PAGE_SIZE = 100;
+const FETCH_TIMEOUT_MS = 45_000;
+
+function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function boampGet(url: string, retries = 5): Promise<Response> {
+  let last: Response | null = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (res.status !== 429 && res.status < 500) return res;
+      last = res;
+    } catch (err) {
+      if (attempt >= retries) throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+    const backoff = Math.min(60_000, 1_500 * 2 ** attempt);
+    await sleep(backoff);
+  }
+  return last!;
+}
 
 export async function fetchBoampSince(
   sinceDate: string,
@@ -65,12 +97,12 @@ export async function fetchBoampSince(
     url.searchParams.set('order_by', 'dateparution desc');
     url.searchParams.set('where', where);
 
-    const res = await fetch(url.toString(), {
-      headers: { Accept: 'application/json' },
-    });
+    const res = await boampGet(url.toString());
     if (!res.ok) {
       stats.errors += 1;
-      throw new Error(`BOAMP HTTP ${res.status} : ${await res.text().then((t) => t.slice(0, 200))}`);
+      throw new Error(
+        `BOAMP HTTP ${res.status} : ${await res.text().then((t) => t.slice(0, 200))}`
+      );
     }
     const data = (await res.json()) as {
       total_count?: number;
@@ -117,30 +149,25 @@ function mapBoampRow(row: BoampRecord): AoAvisNormalized | null {
   if (!isCpvTravauxOrArchi(cpv)) return null;
 
   const titre = (row.objet || '').trim() || `Avis BOAMP ${idSource}`;
-  const nature = (row.nature || '').toUpperCase();
-  /** Avis d’attribution / résultat — ne pas les mélanger aux consultations en cours. */
-  const forceAttribue =
-    nature.includes('ATTRIBUTION') ||
-    nature.includes('ATTRIBUE') ||
-    nature.includes('RESULTAT') ||
-    nature.includes('RÉSULTAT') ||
-    nature.includes('AWARD');
+  const natureAvis = natureFromBoampFields({
+    nature: row.nature,
+    etat: row.etat,
+    typeAvis: row.type_avis,
+  });
   const datePublication = row.dateparution ? row.dateparution.slice(0, 10) : null;
   const dateLimite = row.datelimitereponse || null;
   const statut = computeStatut({
     source: 'boamp',
     dateLimite,
     datePublication,
-    forceAttribue,
+    natureAvis,
+    forceAttribue: natureAvis === 'attribution',
+    forceCloture: natureAvis === 'annulation' || natureAvis === 'preinformation',
   });
-  const departement = primaryDepartement([
-    ...(Array.isArray(row.code_departement)
-      ? row.code_departement
-      : [row.code_departement]),
-    ...(Array.isArray(row.code_departement_prestation)
-      ? row.code_departement_prestation
-      : [row.code_departement_prestation]),
-  ]);
+  const geo = resolveDepartementsBoamp({
+    prestation: row.code_departement_prestation,
+    acheteur: row.code_departement,
+  });
 
   return withDerivedFields({
     source: 'boamp',
@@ -148,15 +175,17 @@ function mapBoampRow(row: BoampRecord): AoAvisNormalized | null {
     titre,
     acheteur: row.nomacheteur?.trim() || null,
     cpv_principal: cpv,
-    departement,
+    departement: geo.departement,
+    departement_acheteur: geo.departement_acheteur,
     region: null,
     date_publication: datePublication,
     date_limite: dateLimite,
     statut,
+    nature_avis: natureAvis,
     titulaire: titulairesListeAffichable(row.titulaire),
     montant_ht: null,
     duree_mois: null,
-    type_procedure: null,
+    type_procedure: row.type_procedure?.trim() || null,
     nombre_lots: null,
     lieu_execution: null,
     lien_officiel:

@@ -9,6 +9,10 @@ import {
   decodeHtmlEntitiesOrNull,
 } from '@/lib/ao/decode-html-entities';
 import { formatDateFr } from '@/lib/ao/display';
+import {
+  natureEligibleEnCours,
+  type AoNatureAvis,
+} from '@/lib/ao/nature-avis';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 
 export {
@@ -59,9 +63,16 @@ export function computeStatut(input: {
   dateLimite: string | null;
   datePublication: string | null;
   forceAttribue?: boolean;
+  /** Annulation / retrait → jamais « en cours ». */
+  forceCloture?: boolean;
+  natureAvis?: AoNatureAvis | null;
   now?: Date;
 }): AoStatut {
   if (input.forceAttribue || input.source === 'decp') return 'attribue';
+  if (input.natureAvis === 'attribution') return 'attribue';
+  if (input.forceCloture || input.natureAvis === 'annulation') return 'cloture';
+  // Préinformation : pas une consultation ouverte à répondre.
+  if (input.natureAvis === 'preinformation') return 'cloture';
   const now = input.now ?? new Date();
   if (input.dateLimite) {
     const lim = new Date(input.dateLimite);
@@ -106,16 +117,23 @@ export function refreshAvisDerived<
     departement: string | null;
     resume: string | null;
     titulaire?: string | null;
+    nature_avis?: AoNatureAvis | null;
     indexable: boolean;
   },
 >(row: T, now?: Date): T {
-  const statut = computeStatut({
+  const nature = row.nature_avis ?? null;
+  let statut = computeStatut({
     source: row.source,
     dateLimite: row.date_limite,
     datePublication: row.date_publication,
     forceAttribue: isAttributionSignal(row),
+    natureAvis: nature,
     now,
   });
+  // Défense : une nature non éligible ne reste pas « en cours ».
+  if (statut === 'en_cours' && nature && !natureEligibleEnCours(nature)) {
+    statut = nature === 'attribution' ? 'attribue' : 'cloture';
+  }
   const indexable = computeIndexable({
     statut,
     departement: row.departement,
@@ -137,16 +155,63 @@ export function computeIndexable(avis: {
   );
 }
 
+function cleanDeptCodes(
+  codes: Array<string | null | undefined | string[]>
+): string[] {
+  return codes
+    .flatMap((c) => (Array.isArray(c) ? c : [c]))
+    .map((c) => {
+      const raw = String(c || '').replace(/\D/g, '');
+      if (raw.startsWith('97') || raw.startsWith('98')) return raw.slice(0, 3);
+      return raw.slice(0, 2);
+    })
+    .filter((c) => c.length === 2 || c.length === 3);
+}
+
+/**
+ * @deprecated Préférer {@link resolveDepartementsBoamp} — ne plus mélanger acheteur / prestation.
+ * Conserve le 1er code ; ne force plus l’IDF si d’autres départements sont présents.
+ */
 export function primaryDepartement(
   codes: Array<string | null | undefined>
 ): string | null {
-  const cleaned = codes
-    .flatMap((c) => (Array.isArray(c) ? c : [c]))
-    .map((c) => String(c || '').replace(/\D/g, '').slice(0, 2))
-    .filter((c) => c.length === 2);
-  if (cleaned.length === 0) return null;
-  const idf = cleaned.find((c) => IDF_SET.has(c));
-  return idf ?? cleaned[0];
+  const cleaned = cleanDeptCodes(codes);
+  return cleaned[0] ?? null;
+}
+
+/**
+ * Lieu d'exécution prioritaire ; siège acheteur séparé.
+ * Ne déduit pas le lieu des travaux depuis le seul siège acheteur.
+ */
+export function resolveDepartementsBoamp(input: {
+  prestation?: Array<string | null | undefined> | string | null;
+  acheteur?: Array<string | null | undefined> | string | null;
+}): { departement: string | null; departement_acheteur: string | null } {
+  const prestation = cleanDeptCodes(
+    Array.isArray(input.prestation)
+      ? input.prestation
+      : input.prestation
+        ? [input.prestation]
+        : []
+  );
+  const acheteur = cleanDeptCodes(
+    Array.isArray(input.acheteur)
+      ? input.acheteur
+      : input.acheteur
+        ? [input.acheteur]
+        : []
+  );
+  const departement_acheteur = acheteur[0] ?? null;
+  if (prestation.length > 0) {
+    // Si plusieurs lieux dont IDF : privilégier IDF pour l’effort SEO, sans inventer.
+    const idf = prestation.find((c) => IDF_SET.has(c));
+    return {
+      departement: idf ?? prestation[0],
+      departement_acheteur,
+    };
+  }
+  // Pas de lieu d'exécution connu → département NULL (filtre géo strict n'inclut pas l'acheteur).
+  return { departement: null, departement_acheteur };
 }
 
 export function withDerivedFields(

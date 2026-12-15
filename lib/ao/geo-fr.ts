@@ -197,20 +197,50 @@ export function departementFromPostalCode(
   return digits.slice(0, 2);
 }
 
-/** NUTS d’abord, puis codes postaux (lieu d’exécution puis acheteur). */
+/**
+ * NUTS + CP de lieu d’exécution d’abord.
+ * Le CP acheteur ne sert qu’en secours pour `departement_acheteur`, jamais pour inventer le lieu des travaux.
+ */
 export function resolveTedGeo(input: {
   nutsCodes?: string[] | null;
+  /** Codes postaux / villes du lieu d’exécution uniquement. */
+  performancePostalCodes?: Array<string | null | undefined> | null;
+  /** @deprecated Utiliser performancePostalCodes + buyerPostalCodes. */
   postalCodes?: Array<string | null | undefined> | null;
-}): { departement: string | null; region: string | null } {
+  buyerPostalCodes?: Array<string | null | undefined> | null;
+}): {
+  departement: string | null;
+  region: string | null;
+  departement_acheteur: string | null;
+} {
   const fromNuts = departementFromNuts(input.nutsCodes);
-  if (fromNuts.departement) return fromNuts;
-
-  for (const raw of input.postalCodes ?? []) {
-    const dept = departementFromPostalCode(raw);
-    if (dept) return { departement: dept, region: regionForDept(dept) };
+  const perf =
+    input.performancePostalCodes ?? input.postalCodes ?? [];
+  let departement: string | null = fromNuts.departement;
+  if (!departement) {
+    for (const raw of perf) {
+      const dept = departementFromPostalCode(raw);
+      if (dept) {
+        departement = dept;
+        break;
+      }
+    }
   }
 
-  return { departement: null, region: fromNuts.region };
+  let departement_acheteur: string | null = null;
+  for (const raw of input.buyerPostalCodes ?? []) {
+    const dept = departementFromPostalCode(raw);
+    if (dept) {
+      departement_acheteur = dept;
+      break;
+    }
+  }
+
+  return {
+    departement,
+    region: departement ? regionForDept(departement) : fromNuts.region,
+    departement_acheteur,
+  };
 }
 
 export function flattenPostalFields(

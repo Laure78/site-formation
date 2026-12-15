@@ -5,6 +5,7 @@
 import { AO_TED_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
 import { pickPrincipalCpv } from '../../lib/ao/cpv';
 import { pickLocalized } from '../../lib/ao/localized';
+import { natureFromTedNoticeType } from '../../lib/ao/nature-avis';
 import {
   computeStatut,
   flattenPostalFields,
@@ -176,21 +177,17 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     ? notice['deadline-date-lot'][0]
     : notice['deadline-date-lot'];
   const dateLimite = deadlineRaw || null;
-  const noticeType = (notice['notice-type'] || '').toLowerCase();
-  /** CAN = Contract Award Notice (attribution) ; exclure des avis en cours. */
-  const forceAttribue =
-    noticeType.startsWith('can-') ||
-    noticeType.includes('award') ||
-    noticeType.includes('attribution');
-  const postalCodes = flattenPostalFields(
+  const natureAvis = natureFromTedNoticeType(notice['notice-type']);
+  const performancePostalCodes = flattenPostalFields(
     notice['place-of-performance-post-code-lot'],
     notice['place-of-performance-post-code-part'],
-    notice['place-of-performance-post-code-proc'],
-    notice['buyer-post-code']
+    notice['place-of-performance-post-code-proc']
   );
+  const buyerPostalCodes = flattenPostalFields(notice['buyer-post-code']);
   const geo = resolveTedGeo({
     nutsCodes: notice['place-of-performance'],
-    postalCodes,
+    performancePostalCodes,
+    buyerPostalCodes,
   });
   const cities = flattenPostalFields(
     notice['place-of-performance-city-lot'],
@@ -220,6 +217,7 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     acheteur,
     cpv_principal: cpv,
     departement: geo.departement,
+    departement_acheteur: geo.departement_acheteur,
     region: geo.region,
     date_publication: datePublication,
     date_limite: dateLimite,
@@ -227,8 +225,11 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
       source: 'ted',
       dateLimite,
       datePublication,
-      forceAttribue,
+      natureAvis,
+      forceAttribue: natureAvis === 'attribution',
+      forceCloture: natureAvis === 'annulation' || natureAvis === 'preinformation',
     }),
+    nature_avis: natureAvis,
     titulaire: null,
     montant_ht: montantRaw,
     duree_mois: null,

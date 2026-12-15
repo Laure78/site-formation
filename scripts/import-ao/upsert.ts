@@ -40,9 +40,22 @@ export async function upsertAvis(
       error &&
       /type_procedure|nombre_lots|lieu_execution/i.test(error.message)
     ) {
-      const stripped = batch.map(
-        ({ type_procedure: _tp, nombre_lots: _nl, lieu_execution: _le, ...rest }) => rest
-      );
+      const stripped = batch.map((row) => {
+        const {
+          type_procedure: _omitTp,
+          nombre_lots: _omitNl,
+          lieu_execution: _omitLe,
+          nature_avis: _omitNa,
+          departement_acheteur: _omitDa,
+          ...rest
+        } = row;
+        void _omitTp;
+        void _omitNl;
+        void _omitLe;
+        void _omitNa;
+        void _omitDa;
+        return rest;
+      });
       ({ error, count } = await client.from('avis').upsert(stripped, {
         onConflict: 'source,id_source',
         count: 'exact',

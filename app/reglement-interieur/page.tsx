@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Poppins } from 'next/font/google';
 import { FileDown } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import { LINKS } from '@/lib/internal-links';
@@ -24,11 +23,6 @@ export const metadata = createPageMetadata({
   path: PAGE_PATH,
 });
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 type Article = {
   id: string;
@@ -287,7 +281,7 @@ function ArticleBlock({ article }: { article: Article }) {
 export default function ReglementInterieurPage() {
   return (
     <div
-      className={`ofc-page-article ofc-editorial ${poppins.className} text-[#1A1A1A]`}
+      className={`ofc-page-article ofc-editorial text-[#1A1A1A]`}
     >
       <JsonLd id="schema-reglement-interieur" schema={pageJsonLd} />
 

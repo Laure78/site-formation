@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Poppins } from 'next/font/google';
 import { FileDown } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import {
@@ -45,11 +44,6 @@ export const metadata = createPageMetadata({
   path: PAGE_PATH,
 });
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 const SOMMAIRE = [
   { id: 'bienvenue', label: 'Bienvenue' },
@@ -114,7 +108,7 @@ function H2({ id, children }: { id: string; children: ReactNode }) {
 
 export default function LivretAccueilStagiairePage() {
   return (
-    <div className={`mx-auto max-w-4xl px-4 py-14 md:py-16 ${poppins.className} text-[#1A1A1A]`}>
+    <div className={`mx-auto max-w-4xl px-4 py-14 md:py-16 text-[#1A1A1A]`}>
       <JsonLd id="schema-livret-accueil-stagiaire" schema={pageJsonLd} />
 
       <header className="max-w-3xl">

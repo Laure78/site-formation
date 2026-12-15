@@ -38,27 +38,54 @@ function slugify(url) {
   }
 }
 
+const chromeCandidates = [
+  process.env.CHROME_PATH,
+  path.join(
+    process.env.HOME || '',
+    'Library/Caches/ms-playwright/chromium-1208/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+  ),
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+].filter(Boolean);
+const chromePath = chromeCandidates.find((p) => {
+  try {
+    return fs.existsSync(p);
+  } catch {
+    return false;
+  }
+});
+
 for (const url of targets) {
   const profile = mobile ? 'mobile' : 'desktop';
   const outFile = path.join(outDir, `lighthouse-${profile}-${slugify(url)}.json`);
   const lhArgs = [
     url,
-    '--only-categories=performance,accessibility,seo',
+    '--only-categories=performance,accessibility,seo,best-practices',
     '--output=json',
     `--output-path=${outFile}`,
-    '--chrome-flags=--headless --no-sandbox',
+    '--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage',
     '--quiet',
   ];
+  if (chromePath) {
+    lhArgs.push(`--chrome-path=${chromePath}`);
+  }
   if (mobile) {
     lhArgs.push('--screenEmulation.mobile=true', '--throttling.cpuSlowdownMultiplier=4');
   } else {
     lhArgs.push('--preset=desktop');
   }
-  console.log(`Lighthouse ${profile}: ${url}`);
-  execFileSync('npx', ['--yes', 'lighthouse@12.8.2', ...lhArgs], {
-    cwd: root,
-    stdio: 'inherit',
-  });
+  console.log(`Lighthouse ${profile}: ${url}${chromePath ? ` (chrome: ${path.basename(chromePath)})` : ''}`);
+  try {
+    execFileSync('npx', ['--yes', 'lighthouse@12.8.2', ...lhArgs], {
+      cwd: root,
+      stdio: 'inherit',
+      env: { ...process.env, CHROME_PATH: chromePath || process.env.CHROME_PATH },
+    });
+  } catch (err) {
+    console.error(
+      `Échec Lighthouse pour ${url}. Alternative : npm run perf:probe -- ${url}`,
+    );
+    throw err;
+  }
   const report = JSON.parse(fs.readFileSync(outFile, 'utf8'));
   const perf = report.categories.performance?.score;
   const lcp = report.audits['largest-contentful-paint']?.displayValue;
