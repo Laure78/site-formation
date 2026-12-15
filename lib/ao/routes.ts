@@ -111,11 +111,7 @@ export function aoHubListHref(opts: {
 }): string {
   const params = new URLSearchParams();
   if (opts.q?.trim()) params.set('q', opts.q.trim());
-  if (opts.famille?.trim() && opts.famille !== 'travaux') {
-    params.set('famille', opts.famille.trim());
-  } else if (opts.famille === 'travaux') {
-    params.set('famille', 'travaux');
-  }
+  if (opts.famille?.trim()) params.set('famille', opts.famille.trim());
   if (opts.zone === 'idf' || opts.zone === 'france') {
     params.set('zone', opts.zone);
   }

@@ -62,15 +62,16 @@ async function fetchTedGeo(
   const notice = data.notices?.[0];
   if (!notice) return { departement: null, region: null };
 
-  return resolveTedGeo({
+  const geo = resolveTedGeo({
     nutsCodes: notice['place-of-performance'],
-    postalCodes: flattenPostalFields(
+    performancePostalCodes: flattenPostalFields(
       notice['place-of-performance-post-code-lot'],
       notice['place-of-performance-post-code-part'],
-      notice['place-of-performance-post-code-proc'],
-      notice['buyer-post-code']
+      notice['place-of-performance-post-code-proc']
     ),
+    buyerPostalCodes: flattenPostalFields(notice['buyer-post-code']),
   });
+  return { departement: geo.departement, region: geo.region };
 }
 
 async function main() {

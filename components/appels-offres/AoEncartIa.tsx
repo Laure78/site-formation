@@ -31,11 +31,11 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
             Formation
           </p>
           <h2 className="font-display mt-2 text-lg font-bold tracking-tight text-ofc-ink md:text-xl">
-            Préparer votre réponse avec l’IA
+            Vous avez identifié un marché intéressant&nbsp;?
           </h2>
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-ofc-ink-muted">
-            Analysez un DCE et structurez un mémoire technique avec ChatGPT ou Claude — toujours avec
-            validation humaine. Présentiel en Île-de-France.
+            Apprenez à analyser votre DCE et à préparer votre réponse avec l’intelligence artificielle —
+            toujours avec validation humaine. Présentiel en Île-de-France.
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
@@ -43,7 +43,16 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
                 href={LINKS.formationAO}
                 className={`${OFC_LINK} inline-flex items-center gap-1`}
               >
-                Formation IA appels d’offres BTP
+                Formation IA et appels d’offres BTP
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={LINKS.formationIaMaitriseOeuvre}
+                className={`${OFC_LINK} inline-flex items-center gap-1`}
+              >
+                Formation IA et maîtrise d’œuvre
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
               </Link>
             </li>
@@ -52,7 +61,7 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
                 href={LINKS.iaAnalyseDce}
                 className={`${OFC_LINK} inline-flex items-center gap-1`}
               >
-                Analyser un DCE avec l’IA
+                Analyse de DCE avec l’IA
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
               </Link>
             </li>

@@ -34,5 +34,13 @@ export function faqVeilleAo(opts: {
       q: 'À quelle fréquence la veille est-elle mise à jour ?',
       a: `Les avis BOAMP et TED sont importés ${maj}. Les marchés attribués (DECP) sont rafraîchis une fois par jour. Informations indicatives : seul l'avis officiel fait foi.`,
     },
+    {
+      q: 'Quelle différence entre une consultation ouverte et un marché attribué ?',
+      a: 'Une consultation ouverte (BOAMP/TED) est un avis en cours auquel une entreprise peut encore répondre si l’échéance le permet. Un marché attribué (souvent via les DECP) décrit un contrat déjà notifié : ce n’est pas une nouvelle consultation. Les DECP ne sont jamais présentés ici comme des appels d’offres ouverts.',
+    },
+    {
+      q: 'Quelles sont les limites de cette veille ?',
+      a: 'Le périmètre couvre surtout les CPV 45 (travaux) et 71 (architecture / ingénierie). Les lieux d’exécution manquants ne sont pas inventés à partir du siège acheteur. Les catégories métiers sont estimées (non officielles). Consultez toujours l’avis et le profil acheteur avant de répondre.',
+    },
   ];
 }

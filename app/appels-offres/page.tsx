@@ -1,11 +1,12 @@
 import { AoHubView, AO_HUB_H1 } from '@/components/appels-offres/AoHubView';
 import { PHOTOS } from '@/lib/photos';
 import { getCachedHubDefaultBundle } from '@/lib/ao/queries';
-import { aoPathHub } from '@/lib/ao';
+import { aoHubListHref, aoPathHub } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 
 /**
  * Hub AO par défaut — ISR (pas de searchParams → pas de DYNAMIC).
+ * Périmètre : travaux en cours, **Île-de-France** (zone=idf implicite).
  * Les vues filtrées (?q=, ?page=, …) sont réécrites vers /appels-offres/filtre.
  */
 export const revalidate = 3600;
@@ -44,16 +45,18 @@ export default async function AppelsOffresHubPage() {
       list={list}
       famille="travaux"
       departement={null}
+      zone="idf"
       statut="en_cours"
       q=""
       hasQueryParams={false}
       prevHref={null}
       nextHref={
         list.pageCount > 1
-          ? `${aoPathHub()}?famille=travaux&page=2`
+          ? aoHubListHref({ famille: 'travaux', zone: 'idf', page: 2 })
           : null
       }
       initialDepartement=""
+      initialZone="idf"
     />
   );
 }
