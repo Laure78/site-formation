@@ -93,7 +93,7 @@ export function DatesLieuxSessionsExplorer({ confirmed, onDemand, formationOptio
 
   return (
     <section id="prochaines-sessions" className="scroll-mt-24" aria-labelledby="dates-lieux-sessions-h2">
-      <div className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-[80rem] ofc-px py-12 lg:py-16">
         <h2 id="dates-lieux-sessions-h2" className="font-display text-2xl font-bold text-[#101936] md:text-3xl">
           Les prochaines sessions
         </h2>

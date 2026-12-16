@@ -11,9 +11,9 @@ export const FINANCEMENT_NAV_CHILDREN: readonly HeaderNavLink[] = [
     title: 'Financement OPCO selon éligibilité — sans garantie de prise en charge',
   },
   {
-    href: `${LINKS.financement}#constructys-detail-heading`,
+    href: LINKS.financementConstructys,
     label: 'OPCO Constructys',
-    title: 'Constructys — entreprises du BTP',
+    title: 'Barèmes Constructys, démarches et reste à charge — entreprises du BTP',
   },
   {
     href: `${LINKS.financement}#atlas-detail-heading`,

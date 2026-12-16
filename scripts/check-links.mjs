@@ -51,6 +51,13 @@ function isKnownDynamicRoute(href) {
   if (href === '/manifest.webmanifest' || href === '/manifest') return true;
   if (/^\/blog\/page\/\d+$/.test(href)) return true;
   if (/^\/blog\/categorie\/[a-z0-9-]+(\/\d+)?$/.test(href)) return true;
+  if (/^\/formations\/parcours\/[a-z0-9-]+$/.test(href)) return true;
+  if (/^\/cas-clients\/[a-z0-9-]+$/.test(href)) return true;
+  if (/^\/formateurs\/[a-z0-9-]+$/.test(href)) return true;
+  if (/^\/retours-formations\/[a-z0-9-]+$/.test(href)) return true;
+  if (/^\/ressources\/[a-z0-9-]+$/.test(href)) return true;
+  if (/^\/appels-offres\/avis\/[a-z0-9-]+$/i.test(href)) return true;
+  if (/^\/nous-rejoindre\/[a-z0-9-]+$/.test(href)) return true;
   return false;
 }
 
@@ -96,11 +103,32 @@ function blogSlugs() {
       }
     }
   }
-  for (const rel of ['lib/blog.ts', 'lib/blog-claude-btp-2026-articles.ts', 'lib/blog-lsr-ao-modules-articles.ts']) {
+  for (const rel of [
+    'lib/blog.ts',
+    'lib/blog-claude-btp-2026-articles.ts',
+    'lib/blog-lsr-ao-modules-articles.ts',
+    'lib/blog-ia-devis-batiment-chiffrage-automatise.ts',
+    'lib/blog-claude-ia-maitrise-oeuvre-article.ts',
+    'lib/blog-fse-2027-article.ts',
+    'lib/blog-custom-page-slugs.ts',
+  ]) {
     const abs = path.join(ROOT, rel);
     if (!existsSync(abs)) continue;
     const txt = readFileSync(abs, 'utf8');
     for (const m of txt.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"]/g)) slugs.add(m[1]);
+    for (const m of txt.matchAll(/['"]([a-z0-9-]{8,})['"]/g)) {
+      // slugs listés dans blog-custom-page-slugs.ts
+      if (rel.endsWith('blog-custom-page-slugs.ts')) slugs.add(m[1]);
+    }
+  }
+  // Articles référencés via LINKS.blog*
+  try {
+    const links = readFileSync(path.join(ROOT, 'lib/internal-links.ts'), 'utf8');
+    for (const m of links.matchAll(/blog[A-Za-z0-9_]*:\s*'\/blog\/([a-z0-9-]+)'/g)) {
+      slugs.add(m[1]);
+    }
+  } catch {
+    /* ignore */
   }
   return [...slugs];
 }

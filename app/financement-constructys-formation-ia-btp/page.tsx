@@ -59,7 +59,7 @@ export default function FinancementConstructysPage() {
       <FinancementConstructysHero />
       <FinancementReassuranceBand />
 
-      <div className="financement-constructys-body mx-auto max-w-[80rem] px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="financement-constructys-body mx-auto max-w-[80rem] ofc-px pb-16">
         <div className="space-y-14 md:space-y-[4.5rem]">
           <FinancementEssentielSection />
           <FinancementBaremesSection />
@@ -80,7 +80,7 @@ export default function FinancementConstructysPage() {
         </div>
       </div>
 
-      <div className="border-t border-ofc-border bg-[var(--ofc-color-canvas)] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="border-t border-ofc-border bg-[var(--ofc-color-canvas)] ofc-px py-10">
         <div className="mx-auto max-w-[80rem]">
           <Link href="/" className="font-medium text-ofc-accent hover:underline">
             ← Retour à l&apos;accueil

@@ -63,7 +63,7 @@ export function FormateursHeroSection() {
       className="formateurs-page-hero formateurs-hub-hero relative overflow-x-hidden border-b border-[#DAE3F0]/80 bg-gradient-to-b from-[#F5F9FF] via-white to-white"
       aria-labelledby="formateurs-h1"
     >
-      <div className={`${OFC_SECTION_INNER} formateurs-hub-hero__inner px-4 pt-2 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} formateurs-hub-hero__inner pt-2`}>
         <div className="grid min-w-0 gap-10 py-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-12">
           <RevealShell className="min-w-0 order-1" as="div">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">
@@ -137,7 +137,7 @@ export function FormateursTrustStripSection() {
       className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-4 md:py-5"
       aria-label="Réassurance — formations métier, cas concrets, présentiel, zones"
     >
-      <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER}`}>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
           {FORMATEURS_INFO_STRIP.map(({ key, label }) => {
             const Icon = TRUST_ICONS[key];
@@ -171,7 +171,7 @@ export function FormateursDirectorySection({ formateurs }: DirectorySectionProps
       className={`${ofcSectionClasses({ tone: 'white', size: 'default', divide: false })} formateurs-hub-profiles-section bg-[#F8FAFC]`}
       aria-labelledby="formateurs-directory-heading"
     >
-      <div className={`${OFC_SECTION_INNER} formateurs-hub-profiles-section__inner px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} formateurs-hub-profiles-section__inner`}>
         <div
           id="formateurs-profiles"
           className="scroll-mt-[calc(var(--site-header-height,4rem)+0.5rem)]"
@@ -198,7 +198,7 @@ export function FormateursNavyCtaSection() {
 
   return (
     <section className="bg-white py-8 md:py-10" aria-labelledby="formateurs-navy-cta">
-      <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER}`}>
         <div className="relative overflow-hidden rounded-2xl bg-[#377CF3]">
           <div
             className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-25"
@@ -242,7 +242,7 @@ export function FormateursRecrutementBandSection() {
       className="border-t border-[#DAE3F0] bg-white"
       aria-labelledby="formateurs-recrutement-band"
     >
-      <div className={`${OFC_SECTION_INNER} px-4 py-12 sm:px-6 md:py-14 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} py-12 md:py-14`}>
         <div className="grid min-w-0 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
           <RevealShell
             className="min-w-0 overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-sm"

@@ -3,7 +3,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { CtaVisio } from '@/components/CtaVisio';
-import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
@@ -22,9 +21,6 @@ const PATH = '/ia-redaction-cctp';
 const META_TITLE = 'Rédiger un CCTP avec l’IA (maîtrise d’œuvre)';
 const META_DESCRIPTION =
   'Rédiger un CCTP avec l’IA : méthode MOE en 5 étapes, prompts et contrôles. Formation IA BTP en présentiel Île-de-France, Qualiopi. Prise en charge OPCO selon éligibilité.';
-
-const EN_BREF =
-  'Le CCTP (cahier des clauses techniques particulières) fixe le contenu technique d’un marché de travaux. Laure Olivié, propose une méthode pour que ChatGPT ou Claude structurent brouillons et trames — la cohérence normative, les quantités et le visa restent à la maîtrise d’œuvre, en présentiel en Île-de-France.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -129,9 +125,6 @@ export default function IaRedactionCctpPage() {
             <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
               Rédiger un CCTP avec l&apos;IA : méthode pour la maîtrise d&apos;œuvre
             </h1>
-            <EnBref className="mt-5">
-              <p>{EN_BREF}</p>
-            </EnBref>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               Rédiger un CCTP, c&apos;est prescrire sans ambiguïté ce que les entreprises doivent exécuter.
               L&apos;IA ne signe pas le document : elle vous aide à structurer, reformuler et contrôler — vous
@@ -246,9 +239,13 @@ export default function IaRedactionCctpPage() {
               <Link href={LINKS.iaAnalyseOffresMoe} className={OFC_LINK}>
                 méthode comparatif des offres et RAO
               </Link>
+              , les{' '}
+              <Link href={LINKS.iaDpgfQuantitatifs} className={OFC_LINK}>
+                DPGF et quantitatifs avec l&apos;IA
+              </Link>
               , le{' '}
               <Link href={LINKS.blogIaCctpPlansExecution} className={OFC_LINK}>
-                appliquer le CCTP aux plans d&apos;exécution
+                tutoriel CCTP et plans d&apos;exécution
               </Link>{' '}
               et le{' '}
               <Link href={LINKS.guideMaitriseOeuvreIa} className={OFC_LINK}>

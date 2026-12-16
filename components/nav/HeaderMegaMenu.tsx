@@ -44,7 +44,7 @@ export function HeaderMegaMenu({
       onPointerEnter={onPointerZoneEnter}
       onPointerLeave={onPointerZoneLeave}
     >
-      <div className="header-mega-menu__panel mx-auto max-h-[min(70vh,36rem)] max-w-[80rem] overflow-y-auto overscroll-contain px-4 sm:px-6 lg:px-8">
+      <div className="header-mega-menu__panel mx-auto max-h-[min(70vh,36rem)] max-w-[80rem] overflow-y-auto overscroll-contain ofc-px">
         <div className="rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_16px_40px_-20px_rgba(15,23,42,0.28)]">
           <div className="flex flex-col lg:flex-row">
             <div className="grid min-w-0 flex-1 gap-8 p-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10 lg:p-8">

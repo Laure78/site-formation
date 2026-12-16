@@ -12,7 +12,7 @@ export function FormateurProfileTrustBanner() {
       className="border-y border-[#377CF3]/10 bg-[#F5F9FF] py-8 sm:py-10"
       aria-label="Certification organisme et financement"
     >
-      <div className={`${OFC_SECTION_INNER} max-w-6xl px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} max-w-6xl`}>
         <ul className="grid gap-6 rounded-2xl border border-[#DAE3F0] bg-white p-5 shadow-sm sm:grid-cols-2 sm:items-center sm:gap-8 sm:p-6">
           <li className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
             <QualiopiBadge size="default" className="w-full max-w-[11rem] shrink-0" />

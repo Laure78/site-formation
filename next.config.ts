@@ -456,6 +456,17 @@ const nextConfig: NextConfig = {
         destination: '/formations',
         permanent: true,
       },
+      // Parcours AMO non publié (publication progressive) — aligné CDT / référent IA
+      {
+        source: '/formations/parcours/amo-btp',
+        destination: '/formations',
+        permanent: true,
+      },
+      {
+        source: '/formations/parcours/amo-btp/',
+        destination: '/formations',
+        permanent: true,
+      },
       {
         source: '/parcours/applications-metier-btp',
         destination: '/formations/developpement-web-ia-sans-coder',

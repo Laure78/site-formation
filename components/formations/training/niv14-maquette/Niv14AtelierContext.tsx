@@ -2,7 +2,7 @@
 
 export function Niv14AtelierContext() {
   return (
-    <div className="mx-auto max-w-[80rem] space-y-10 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[80rem] space-y-10 ofc-px">
       <section
         className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 md:p-8"
         aria-labelledby="niv14-exercice-guide-title"

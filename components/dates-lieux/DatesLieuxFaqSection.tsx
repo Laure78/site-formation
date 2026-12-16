@@ -3,7 +3,7 @@ import { DATES_LIEUX_FAQ } from '@/lib/dates-lieux/faq';
 
 export function DatesLieuxFaqSection() {
   return (
-    <section className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <section className="mx-auto max-w-[80rem] ofc-px py-12 lg:py-16">
       <FAQAccordion
         id="dates-lieux-faq"
         title="Inscription et modalités"

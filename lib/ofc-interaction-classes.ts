@@ -1,6 +1,6 @@
 /**
  * Classes utilitaires OFC — micro-interactions (voir `app/globals.css` @layer components).
- * Tokens : `lib/design-tokens.ts` · polices globales Inter + Outfit (`app/layout.tsx`).
+ * Tokens : `lib/design-tokens.ts` · police globale Inter (`app/layout.tsx`).
  *
  * @example
  * ```tsx

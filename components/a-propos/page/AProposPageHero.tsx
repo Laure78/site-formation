@@ -23,7 +23,7 @@ export function AProposPageHero() {
 
   return (
     <section className={`${OFC_SEC.hero} relative overflow-hidden`} aria-labelledby="a-propos-hero-title">
-      <div className="relative mx-auto grid max-w-[80rem] items-center gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10 lg:px-8">
+      <div className="relative mx-auto grid max-w-[80rem] items-center gap-8 ofc-px lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10">
         <div className="min-w-0">
           <p className="inline-flex rounded-full border border-ofc-accent/25 bg-ofc-accent-soft px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ofc-accent">
             {A_PROPOS_PAGE_HERO_EYEBROW}

@@ -275,7 +275,7 @@ export function Header() {
         data-nav-overflow="false"
       >
         <div
-          className={`site-header__inner mx-auto flex max-w-[80rem] min-w-0 px-4 sm:px-6 lg:px-8 ${
+          className={`site-header__inner ${
             parcoursMaquetteHeader ? 'site-header__inner--parcours-maquette' : ''
           }`}
         >

@@ -141,7 +141,7 @@ export default function SkillsChatgptBtpPage() {
       />
 
       <header className="border-b border-slate-200 bg-[#F2F2F2]">
-        <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_0.8fr] md:items-start md:py-14 lg:px-8">
+        <div className="mx-auto grid max-w-5xl gap-8 ofc-px py-10 md:grid-cols-[1.2fr_0.8fr] md:items-start md:py-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">
               {SKILLS_CHATGPT_BTP_META.eyebrow}
@@ -189,7 +189,7 @@ export default function SkillsChatgptBtpPage() {
         className="border-b border-slate-200 bg-white"
         aria-label="Sommaire de la page"
       >
-        <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto ofc-px py-3">
           {TOC.map((item) => (
             <a
               key={item.href}
@@ -205,7 +205,7 @@ export default function SkillsChatgptBtpPage() {
       <main>
         <section
           id="a-quoi-sert"
-          className="scroll-mt-28 mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+          className="scroll-mt-28 mx-auto max-w-5xl ofc-px py-12 md:py-14"
           aria-labelledby="a-quoi-sert-heading"
         >
           <h2
@@ -284,7 +284,7 @@ export default function SkillsChatgptBtpPage() {
           className="scroll-mt-28 border-y border-slate-200 bg-[#F2F2F2]"
           aria-labelledby="creer-skill-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 md:py-16">
             <h2
               id="creer-skill-heading"
               className="font-display text-2xl font-bold text-slate-900 md:text-2xl"
@@ -349,7 +349,7 @@ export default function SkillsChatgptBtpPage() {
 
         <section
           id="six-skills"
-          className="scroll-mt-28 mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+          className="scroll-mt-28 mx-auto max-w-5xl ofc-px py-12 md:py-16"
           aria-labelledby="six-skills-heading"
         >
           <h2
@@ -409,7 +409,7 @@ export default function SkillsChatgptBtpPage() {
           className="scroll-mt-28 border-y border-slate-200 bg-[#F2F2F2]"
           aria-labelledby="telechargements-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 md:py-14">
             <h2
               id="telechargements-heading"
               className="font-display text-2xl font-bold text-slate-900 md:text-2xl"
@@ -443,7 +443,7 @@ export default function SkillsChatgptBtpPage() {
 
         <section
           id="personnaliser"
-          className="scroll-mt-28 mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+          className="scroll-mt-28 mx-auto max-w-5xl ofc-px py-12 md:py-14"
           aria-labelledby="personnaliser-heading"
         >
           <h2
@@ -478,7 +478,7 @@ export default function SkillsChatgptBtpPage() {
           className="scroll-mt-28 border-y border-slate-200 bg-[#F2F2F2]"
           aria-labelledby="faq-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 md:py-14">
             <h2
               id="faq-heading"
               className="font-display text-2xl font-bold text-slate-900 md:text-2xl"
@@ -506,7 +506,7 @@ export default function SkillsChatgptBtpPage() {
           className="scroll-mt-28 bg-[#377CF3]"
           aria-labelledby="formation-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6 md:py-16 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 text-center md:py-16">
             <h2
               id="formation-heading"
               className="font-display text-2xl font-bold text-white md:text-2xl"

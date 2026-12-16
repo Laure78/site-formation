@@ -54,7 +54,7 @@ export function FormationsCataloguePageNav() {
       style={{ top: 'var(--site-header-height, 4.5rem)' }}
       aria-label="Sommaire de la page catalogue"
     >
-      <div className="mx-auto flex max-w-[80rem] gap-1 overflow-x-auto px-4 py-2 sm:px-6 lg:px-8 [scrollbar-width:none]">
+      <div className="mx-auto flex max-w-[80rem] gap-1 overflow-x-auto ofc-px py-2 [scrollbar-width:none]">
         {sections.map(({ id, label }) => {
           const active = activeId === id;
           return (

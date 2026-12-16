@@ -49,10 +49,10 @@ export function GlobalBreadcrumbs() {
     >
       <div
         className={cn(
-          'mx-auto max-w-[80rem] sm:px-6 lg:px-8',
-          isCompactHubBreadcrumb && 'px-5 pb-1 pt-2',
-          isFinancementConstructys && 'px-4 pb-0 pt-1.5 sm:px-6 lg:px-8',
-          !isCompactHubBreadcrumb && !isFinancementConstructys && 'max-w-[1400px] px-4 py-3 sm:px-8',
+          'ofc-px mx-auto max-w-[80rem]',
+          isCompactHubBreadcrumb && 'pb-1 pt-2',
+          isFinancementConstructys && 'pb-0 pt-1.5',
+          !isCompactHubBreadcrumb && !isFinancementConstructys && 'py-3',
         )}
       >
         <Breadcrumbs items={items} omitJsonLd />

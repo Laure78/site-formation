@@ -298,7 +298,7 @@ export function RessourcesHubLibrary({
         isDark ? 'ressources-hub-tutos' : ''
       }`}
     >
-      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <RessourcesMaquetteSectionTitle
             id="ressources-library-heading"

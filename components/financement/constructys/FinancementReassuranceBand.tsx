@@ -11,7 +11,7 @@ export function FinancementReassuranceBand() {
   return (
     <section
       aria-label="Points clés financement Constructys"
-      className="border-y border-[#D7E5F7] bg-[#EAF3FF]/70 px-4 py-7 sm:px-6 lg:px-8"
+      className="border-y border-[#D7E5F7] bg-[#EAF3FF]/70 ofc-px py-7"
     >
       <div className="mx-auto grid max-w-[80rem] gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
         {ITEMS.map((item, index) => {

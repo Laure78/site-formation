@@ -126,7 +126,7 @@ export function TrainingMaquetteMarketing({
   return (
     <div className={`formation-maquette formation-${programmeRef.toLowerCase()}-maquette overflow-x-hidden bg-white`}>
       <section className="border-b border-slate-100 bg-white" aria-labelledby={h1Id}>
-        <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
           <TrainingFormationBreadcrumb
             formationTitle={formationTitle}
             formationPath={formationPath}
@@ -134,7 +134,7 @@ export function TrainingMaquetteMarketing({
           />
         </div>
 
-        <div className="mx-auto grid max-w-[80rem] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
+        <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">{heroBadge}</p>
             <h1 id={h1Id} className="ofc-type-hero mt-4 text-balance text-[#101936]">
@@ -183,7 +183,7 @@ export function TrainingMaquetteMarketing({
         </div>
       </section>
 
-      <div className="mx-auto max-w-[80rem] space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16">
         <section aria-labelledby={`${programmeRef}-indicateurs-title`} className="-mt-4 scroll-mt-24 pt-2 sm:pt-4">
           <h2 id={`${programmeRef}-indicateurs-title`} className="sr-only">
             Informations clés de la formation

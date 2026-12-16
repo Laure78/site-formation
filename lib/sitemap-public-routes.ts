@@ -60,13 +60,19 @@ export function getSitemapCatalogueFormationPaths(): string[] {
   ]);
 }
 
-/** Pages tâches canoniques `/ia-*` (hors redirections GSC, ex. `/ia-conducteur-travaux`). */
+/**
+ * Pages tâches canoniques `/ia-*` (hors redirections GSC, ex. `/ia-conducteur-travaux`).
+ * Cluster MOE : CCTP, offres/RAO, DPGF — une URL par intention (.cursorrules).
+ */
 export function getSitemapIaTaskPaths(): string[] {
   return uniqPaths([
     LINKS.iaDevis,
     LINKS.iaAnalyseDce,
     LINKS.iaMemoireTechnique,
     LINKS.iaCompteRenduChantier,
+    LINKS.iaRedactionCctp,
+    LINKS.iaAnalyseOffresMoe,
+    LINKS.iaDpgfQuantitatifs,
   ]);
 }
 

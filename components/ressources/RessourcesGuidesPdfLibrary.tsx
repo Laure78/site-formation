@@ -58,7 +58,7 @@ export function RessourcesGuidesPdfLibrary({
     <div id="guides-pdf" className="scroll-mt-28 bg-white">
       {featuredVisible.length > 0 ? (
         <div className="ressources-hub-featured border-b border-slate-100 bg-white">
-          <div className="mx-auto max-w-[80rem] px-4 pb-10 pt-4 sm:px-6 md:pb-12 lg:px-8">
+          <div className="mx-auto max-w-[80rem] ofc-px pb-10 pt-4 md:pb-12">
           <RessourcesMaquetteSectionTitle
             id="ressources-featured-heading"
             className="mb-6"
@@ -76,7 +76,7 @@ export function RessourcesGuidesPdfLibrary({
         </div>
       ) : null}
 
-      <div className="mx-auto max-w-[80rem] px-4 pb-10 pt-8 sm:px-6 md:pb-12 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px pb-10 pt-8 md:pb-12">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <RessourcesMaquetteSectionTitle
             id="ressources-all-guides-heading"

@@ -18,6 +18,7 @@
     "audit:cta-labels": "node scripts/audit-cta-labels.mjs",
     "audit:formateur-seo": "node scripts/audit-formateur-profile-seo.mjs",
     "audit:sitemap": "node scripts/audit-sitemap-routes.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:meta": "node scripts/check-meta-lengths.mjs",
     "check:meta-routes": "npx tsx scripts/check-meta.ts",

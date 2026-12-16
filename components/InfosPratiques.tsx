@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Poppins } from 'next/font/google';
 import { CONTACT } from '@/lib/constants';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 import { LINKS } from '@/lib/internal-links';
@@ -15,12 +14,6 @@ import {
 } from '@/lib/financement-copy';
 
 export type { InfosPratiquesFormation } from '@/lib/infos-pratiques-types';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 type InfosPratiquesProps = {
   formation: InfosPratiquesFormation;
@@ -60,7 +53,7 @@ function ListItems({ items }: { items: readonly string[] }) {
 
 /**
  * Bloc « Informations réglementaires » — Indicateur 1 Qualiopi (11 sections audit + modalité pédagogique).
- * Charte OFC : #377CF3 · #F2F2F2 · Poppins · arrondis 8px.
+ * Charte OFC : #377CF3 · #F2F2F2 · Inter (layout racine) · arrondis 8px.
  */
 export function InfosPratiques({
   formation,
@@ -247,7 +240,7 @@ export function InfosPratiques({
       className={`scroll-mt-28 px-4 ${compact ? 'py-6 md:py-8' : 'py-14 md:py-16'} ${className}`.trim()}
     >
       <div
-        className={`mx-auto max-w-4xl rounded-lg border border-slate-200 bg-white px-4 py-4 md:px-5 md:py-5 ${poppins.className}`}
+        className="mx-auto max-w-4xl rounded-lg border border-slate-200 bg-white px-4 py-4 md:px-5 md:py-5"
       >
         {compact ? (
           <details className="group">

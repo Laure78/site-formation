@@ -40,7 +40,7 @@ export function FormateurProfileClosingCtaSection({
 
   return (
     <section className={FORMATEUR_PROFILE_ACCENT_CTA} aria-labelledby={headingId}>
-      <div className={`${OFC_SECTION_INNER} max-w-6xl px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} max-w-6xl`}>
         <div className="relative overflow-hidden rounded-2xl bg-[#377CF3]">
           <div
             className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-25"

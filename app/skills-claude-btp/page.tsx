@@ -78,7 +78,7 @@ export default function SkillsClaudeBtpPage() {
       />
 
       <header className="border-b border-slate-200 bg-[#F2F2F2]">
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+        <div className="mx-auto max-w-5xl ofc-px py-10 md:py-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">
             {SKILLS_CLAUDE_BTP_META.eyebrow}
           </p>
@@ -114,7 +114,7 @@ export default function SkillsClaudeBtpPage() {
       <main>
         <section
           id="qu-est-ce-qu-un-skill"
-          className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+          className="mx-auto max-w-5xl ofc-px py-12 md:py-14"
           aria-labelledby="definition-skill-heading"
         >
           <h2
@@ -165,7 +165,7 @@ export default function SkillsClaudeBtpPage() {
           className="scroll-mt-28 border-y border-slate-200 bg-[#F2F2F2]"
           aria-labelledby="usages-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 md:py-16">
             <h2
               id="usages-heading"
               className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl"
@@ -241,7 +241,7 @@ export default function SkillsClaudeBtpPage() {
           className="scroll-mt-28"
           aria-labelledby="installer-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 md:py-16">
             <h2
               id="installer-heading"
               className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl"
@@ -312,7 +312,7 @@ export default function SkillsClaudeBtpPage() {
           className="border-y border-slate-200 bg-[#F2F2F2]"
           aria-labelledby="preparer-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 md:py-14">
             <h2
               id="preparer-heading"
               className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl"
@@ -344,7 +344,7 @@ export default function SkillsClaudeBtpPage() {
         </section>
 
         <section
-          className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+          className="mx-auto max-w-5xl ofc-px py-12 md:py-14"
           aria-labelledby="controles-heading"
         >
           <div
@@ -383,7 +383,7 @@ export default function SkillsClaudeBtpPage() {
           className="border-t border-slate-200 bg-[#377CF3]"
           aria-labelledby="cta-formations-heading"
         >
-          <div className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6 md:py-16 lg:px-8">
+          <div className="mx-auto max-w-5xl ofc-px py-12 text-center md:py-16">
             <h2
               id="cta-formations-heading"
               className="font-display text-2xl font-bold text-white md:text-2xl"

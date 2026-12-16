@@ -56,6 +56,7 @@ function getAdditionalMarketingRoutes(baseUrl: string): MetadataRoute.Sitemap {
   const paths: string[] = [
     // N'inclure QUE des URLs canoniques répondant en 200. Jamais d'URL redirigée (3xx) ni de fichier statique (.txt/.pdf).
     LINKS.partenaires,
+    LINKS.financementConstructys,
     LINKS.barometreIaBtpIdf,
     LINKS.formationDeveloppementWebIaSansCoder,
     // /formations/plateforme : noindex (hors sitemap)

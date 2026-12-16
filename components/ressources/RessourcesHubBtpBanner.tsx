@@ -6,7 +6,7 @@ const PEDAGOGIE_BG = '/images/accueil/03-parcours-metiers-chantier.webp';
 /** Bandeau bleu marine — réalité du BTP. */
 export function RessourcesHubBtpBanner() {
   return (
-    <section aria-labelledby="ressources-btp-banner-title" className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8">
+    <section aria-labelledby="ressources-btp-banner-title" className="mx-auto max-w-[80rem] ofc-px py-12">
       <div className="relative overflow-hidden rounded-2xl">
         <div className="absolute inset-0" aria-hidden>
           <Image

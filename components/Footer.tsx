@@ -174,7 +174,7 @@ export function Footer() {
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-[80rem] px-4 md:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[80rem] ofc-px">
         <div className="grid grid-cols-1 items-start gap-8 py-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-6">
           <div className="min-w-0">
             <Link
@@ -297,7 +297,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 bg-black/20">
-        <div className="mx-auto flex max-w-[80rem] flex-col gap-3 px-4 py-4 text-xs text-white/65 md:px-6 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-8">
+        <div className="ofc-px mx-auto flex max-w-[80rem] flex-col gap-3 py-4 text-xs text-white/65 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
           <div className="min-w-0 max-w-3xl space-y-1 leading-relaxed">
             <p>
               © {year} {SITE.name} — organisme de formation certifié Qualiopi

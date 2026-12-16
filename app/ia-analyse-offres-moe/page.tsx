@@ -3,7 +3,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { CtaVisio } from '@/components/CtaVisio';
-import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
@@ -22,9 +21,6 @@ const PATH = '/ia-analyse-offres-moe';
 const META_TITLE = 'Comparatif des offres BTP avec l’IA (MOE)';
 const META_DESCRIPTION =
   'Comparatif offres et RAO avec l’IA : méthode MOE en 5 étapes. Formation IA BTP en présentiel IDF, OFC Qualiopi — prise en charge OPCO selon éligibilité.';
-
-const EN_BREF =
-  'En phase ACT, la maîtrise d’œuvre compare DPGF, mémoires techniques et critères du règlement de consultation. organisme de formation Laure Olivié (Laure Olivié) décrit comment ChatGPT ou Claude structurent contrôles, tableaux comparatifs et brouillon de rapport d’analyse des offres — la note et l’attribution restent humaines, en présentiel en Île-de-France.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -129,9 +125,6 @@ export default function IaAnalyseOffresMoePage() {
             <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
               Analyser et comparer les offres avec l&apos;IA : méthode maîtrise d&apos;œuvre
             </h1>
-            <EnBref className="mt-5">
-              <p>{EN_BREF}</p>
-            </EnBref>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               Après réception des offres, le goulot d&apos;étranglement est souvent le même : DPGF à
               contrôler, écarts à expliquer, mémoires à croiser avec le RC, puis rapport à rédiger.

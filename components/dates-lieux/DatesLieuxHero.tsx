@@ -13,7 +13,7 @@ export function DatesLieuxHero() {
   return (
     <section className="relative overflow-hidden bg-white" aria-labelledby="dates-lieux-h1">
       <div className="mx-auto grid max-w-[80rem] min-h-[min(28rem,80svh)] grid-cols-1 items-stretch lg:min-h-[min(32rem,85svh)] lg:grid-cols-[minmax(0,1fr)_minmax(0,52%)]">
-        <div className="relative z-10 flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-14 xl:pr-10">
+        <div className="relative z-10 flex flex-col justify-center ofc-px py-10 lg:py-14 xl:pr-10">
           <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#377CF3] sm:text-xs">
             Formations IA BTP · Île-de-France
           </p>
@@ -61,7 +61,7 @@ export function DatesLieuxHero() {
       </div>
 
       <div className="border-y border-[#E2E8F0] bg-[#F0F6FF]">
-        <ul className="mx-auto flex max-w-[80rem] flex-col gap-4 px-4 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-10 lg:px-8">
+        <ul className="ofc-px mx-auto flex max-w-[80rem] flex-col gap-4 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-10">
           {TRUST.map(({ Icon, label }) => (
             <li key={label} className="flex items-center gap-2.5 text-sm font-semibold text-[#101936]">
               <Icon className="h-5 w-5 text-[#377CF3]" strokeWidth={1.75} aria-hidden />

@@ -8,7 +8,7 @@ import { CtaDevis } from '@/components/CtaDevis';
 export function DatesLieuxModalityCards() {
   return (
     <section
-      className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="mx-auto max-w-[80rem] ofc-px py-12 lg:py-16"
       aria-labelledby="dates-lieux-modalites-h2"
     >
       <h2 id="dates-lieux-modalites-h2" className="sr-only">

@@ -49,7 +49,7 @@ export function ParcoursMetiersPage() {
       <div className="overflow-x-hidden bg-white pb-12 text-[#101936]">
         {/* Hero + fil d'Ariane (aligné fiche parcours) */}
         <section className="border-b border-slate-100 bg-white" aria-labelledby="parcours-metiers-hero-title">
-          <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[80rem] ofc-px pt-4">
             <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
               <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
                 <li>
@@ -67,7 +67,7 @@ export function ParcoursMetiersPage() {
             </nav>
           </div>
 
-          <div className="mx-auto grid max-w-[80rem] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
+          <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#377CF3]">
                 {PARCOURS_METIERS_HERO.badge}
@@ -101,7 +101,7 @@ export function ParcoursMetiersPage() {
           className="border-b border-slate-100 bg-white py-8 sm:py-10"
           aria-labelledby="parcours-metiers-indicateurs-title"
         >
-          <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[80rem] ofc-px">
             <h2 id="parcours-metiers-indicateurs-title" className="sr-only">
               Informations sur les parcours métiers
             </h2>
@@ -125,7 +125,7 @@ export function ParcoursMetiersPage() {
           className="border-b border-slate-100 bg-white py-12 sm:py-14"
           aria-labelledby="parcours-metiers-avantages-title"
         >
-          <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[80rem] ofc-px">
             <HubSectionHeading id="parcours-metiers-avantages-title" title={PARCOURS_METIERS_AVANTAGES_SECTION.title} />
             <ul className="mt-10 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {PARCOURS_METIERS_AVANTAGES_SECTION.cards.map((card) => (
@@ -149,7 +149,7 @@ export function ParcoursMetiersPage() {
           className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.75rem)] py-12 sm:py-16"
           aria-labelledby="parcours-metiers-grid-title"
         >
-          <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[80rem] ofc-px">
             <HubSectionHeading id="parcours-metiers-grid-title" title={PARCOURS_METIERS_SECTION.title} />
             <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-slate-600 md:mx-0 md:text-left">
               {PARCOURS_METIERS_SECTION.subtitle}
@@ -202,7 +202,7 @@ export function ParcoursMetiersPage() {
         {/* Pédagogie */}
         <section
           id={PARCOURS_METIERS_PEDAGOGIE.id}
-          className="mx-auto max-w-[80rem] px-4 pb-4 sm:px-6 sm:pb-6 lg:px-8"
+          className="mx-auto max-w-[80rem] ofc-px pb-4 sm:pb-6"
           aria-labelledby="parcours-metiers-pedagogie-title"
         >
           <div className="relative overflow-hidden rounded-2xl">
@@ -236,7 +236,7 @@ export function ParcoursMetiersPage() {
         <ParcoursMetiersHubContactBand />
 
         <section className="border-t border-slate-100 bg-[#F8FAFC] py-12 sm:py-16">
-          <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[80rem] ofc-px">
             <ParcoursMetiersHubContactSection />
           </div>
         </section>
@@ -254,7 +254,7 @@ export function ParcoursMetiersPage() {
           className="border-t border-slate-100 bg-white py-12 sm:py-16"
           aria-labelledby="parcours-metiers-faq-title"
         >
-          <div className="mx-auto max-w-[48rem] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[48rem] ofc-px">
             <HubSectionHeading id="parcours-metiers-faq-title" title="Questions fréquentes" />
             <div className="mt-8 space-y-3">
               {PARCOURS_METIERS_FAQ.map((item, i) => (

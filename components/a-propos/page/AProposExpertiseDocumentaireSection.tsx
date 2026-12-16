@@ -17,7 +17,7 @@ export function AProposExpertiseDocumentaireSection() {
       className="bg-[#0F172A] py-12 md:py-16"
       aria-labelledby="expertise-documentaire-title"
     >
-      <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER}`}>
         <h2
           id="expertise-documentaire-title"
           className="text-center font-display text-2xl font-bold tracking-tight text-white md:text-3xl"

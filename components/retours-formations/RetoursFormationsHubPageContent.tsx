@@ -19,7 +19,7 @@ export function RetoursFormationsHubPageContent() {
         className="relative overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white"
         aria-labelledby="retours-formations-h1"
       >
-        <div className={`${OFC_SECTION_INNER} relative px-4 py-10 sm:px-6 md:py-14 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER} relative py-10 md:py-14`}>
           <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
             Formations IA BTP · Interventions professionnelles
           </p>
@@ -41,7 +41,7 @@ export function RetoursFormationsHubPageContent() {
       </section>
 
       <section className="border-t border-slate-100 bg-white py-10 md:py-14" aria-labelledby="grille-interventions">
-        <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER}`}>
           <h2 id="grille-interventions" className="sr-only">
             Interventions publiées
           </h2>
@@ -79,7 +79,7 @@ export function RetoursFormationsHubPageContent() {
       </section>
 
       <section className="border-t border-[#377CF3]/10 bg-[#071B42] py-10 md:py-12" aria-labelledby="retours-cta">
-        <div className={`${OFC_SECTION_INNER} px-4 text-center sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER} text-center`}>
           <h2 id="retours-cta" className="font-display text-xl font-extrabold text-white md:text-2xl">
             Formez vos équipes à l’intelligence artificielle dans le BTP
           </h2>

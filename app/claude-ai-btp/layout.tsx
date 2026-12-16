@@ -1,6 +1,6 @@
 export const revalidate = 3600;
 
-/** Typographie alignée sur le layout racine (Inter + Outfit) — sans Poppins redondant. */
+/** Typographie alignée sur le layout racine (Inter) — sans police locale. */
 export default function ClaudeAiBtpLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

@@ -58,7 +58,7 @@ export function FormateurProfileHeroSection({
       className="relative overflow-hidden border-b border-[#DAE3F0]/80 bg-gradient-to-b from-[#F5F9FF] via-white to-white"
       aria-labelledby={h1Id}
     >
-      <div className={`${OFC_SECTION_INNER} relative max-w-6xl px-4 py-8 sm:px-6 md:py-10 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} relative max-w-6xl py-8 md:py-10`}>
         <FormateurProfileBreadcrumb currentName={fullName} />
         <ContentUpdatedLine className="mt-3" date={FORMATEUR_PROFILE_CONTENT_UPDATED_AT} />
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)] lg:items-start lg:gap-12">

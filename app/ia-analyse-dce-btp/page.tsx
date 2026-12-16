@@ -3,7 +3,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { CtaVisio } from '@/components/CtaVisio';
-import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
@@ -23,9 +22,6 @@ const PATH = '/ia-analyse-dce-btp';
 const META_TITLE = 'IA et analyse de DCE dans le BTP';
 const META_DESCRIPTION =
   "Analyse DCE (CCTP, CCAP, RC) avec l'IA : méthode et points de vigilance. Formation IA BTP, présentiel IDF, Qualiopi, OPCO selon éligibilité.";
-
-const EN_BREF =
-  'Un DCE, ou dossier de consultation des entreprises, regroupe les pièces transmises aux candidats d’un marché. L’IA (Claude ou ChatGPT) aide à extraire exigences, délais, pénalités et points de vigilance à partir du CCTP, du CCAP et du RC. La décision GO/NO GO et la validation commerciale restent humaines.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -142,9 +138,6 @@ export default function IaAnalyseDceBtpPage() {
             <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
               Analyser un DCE avec l&apos;IA : la méthode pour le BTP
             </h1>
-            <EnBref className="mt-5">
-              <p>{EN_BREF}</p>
-            </EnBref>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               Un DCE, c&apos;est souvent des heures de lecture — et le risque de rater une clause
               éliminatoire. L&apos;IA ne décide pas à votre place : elle structure l&apos;analyse pour

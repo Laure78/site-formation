@@ -9,7 +9,7 @@ const ICONS: Record<(typeof AGENTS_IA_METIER_CARDS)[number]['id'], typeof Briefc
 
 export function Niv13AgentsMetierCards() {
   return (
-    <section aria-labelledby="niv13-public-title" className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="niv13-public-title" className="mx-auto max-w-[80rem] ofc-px">
       <h2 id="niv13-public-title" className="ofc-type-h2 text-center text-[#101936] md:text-left">
         À qui s&apos;adresse cette formation ?
       </h2>

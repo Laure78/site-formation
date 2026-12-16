@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Poppins } from 'next/font/google';
 import { LOGO_ACTIVATEUR_FRANCE_NUM, LOGO_LINKEDIN_LEARNING } from '@/lib/client-logos';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { LINKS } from '@/lib/internal-links';
@@ -14,12 +13,6 @@ import { getStatsFreshnessLabel } from '@/lib/constants';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 
 import { A_PROPOS_TIMELINE } from '@/lib/a-propos-eeat-content';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 const statsFreshness = getStatsFreshnessLabel();
 
@@ -47,10 +40,10 @@ type AProposEeatSectionsProps = {
   hideTimeline?: boolean;
 };
 
-/** Sections E-E-A-T / GEO — timeline verticale, certifications, chiffres (charte OFC, Poppins). */
+/** Sections E-E-A-T / GEO — timeline verticale, certifications, chiffres (charte OFC, Inter). */
 export function AProposEeatSections({ hideTimeline = false }: AProposEeatSectionsProps) {
   return (
-    <div className={`space-y-0 border-b border-slate-200 bg-white ${poppins.className}`}>
+    <div className="space-y-0 border-b border-slate-200 bg-white">
       {/* 1. Timeline Parcours */}
       {!hideTimeline ? (
       <section

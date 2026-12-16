@@ -34,7 +34,7 @@ export function ParcoursMetiersHubModalitesPratiques() {
       className="scroll-mt-[calc(var(--site-header-height,4.5rem)+0.75rem)] border-t border-slate-100 bg-white py-12 sm:py-16"
       aria-labelledby="modalites-parcours-metiers-title"
     >
-      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px">
         <h2 id="modalites-parcours-metiers-title" className="ofc-type-h2 text-[#101936]">
           Modalités pratiques
         </h2>

@@ -51,7 +51,7 @@ export function Niv05MaquetteHero({
 
   return (
     <section className="border-b border-slate-100 bg-white" aria-labelledby={h1Id}>
-      <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px pt-4">
         <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
           <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
             <li>
@@ -80,7 +80,7 @@ export function Niv05MaquetteHero({
         </nav>
       </div>
 
-      <div className="mx-auto grid max-w-[80rem] items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-10">
+      <div className="mx-auto grid max-w-[80rem] items-center gap-8 ofc-px py-8 lg:grid-cols-2 lg:gap-10 lg:py-10">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">{levelBadgeLabel} · 4 h</p>
           <h1 id={h1Id} className="ofc-type-hero mt-3 text-balance text-[#101936]">

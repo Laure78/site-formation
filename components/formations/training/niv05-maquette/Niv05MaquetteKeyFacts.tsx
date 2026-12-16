@@ -12,7 +12,7 @@ type Props = {
 export function Niv05MaquetteKeyFacts({ effectifMin, effectifMax, levelBadgeLabel }: Props) {
   return (
     <section aria-labelledby="niv05-indicateurs-title" className="border-b border-slate-100 bg-white py-6">
-      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px">
         <h2 id="niv05-indicateurs-title" className="sr-only">
           Informations clés de la formation
         </h2>

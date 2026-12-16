@@ -147,7 +147,7 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
       {/* ——— Hero : titre minimal + calendrier prioritaire ——— */}
       <header
         id={PRENDRE_RDV_FORM_ANCHOR}
-        className="scroll-mt-[calc(var(--site-header-height,4rem)+0.25rem)] border-b border-slate-100 bg-white px-4 pb-4 pt-2 sm:px-6 lg:px-8 lg:pb-5 lg:pt-3"
+        className="scroll-mt-[calc(var(--site-header-height,4rem)+0.25rem)] border-b border-slate-100 bg-white ofc-px pb-4 pt-2 lg:pb-5 lg:pt-3"
         aria-labelledby="rdv-calendly-heading"
       >
         <div className="mx-auto w-full max-w-[80rem]">

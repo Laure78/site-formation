@@ -32,7 +32,7 @@ export default function ContactPage() {
     <>
       <JsonLd id="schema-contact-page" schema={getContactPageJsonLd()} />
 
-      <div className="mx-auto max-w-[80rem] px-4 pb-16 pt-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px pb-16 pt-3">
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
           <Suspense fallback={null}>
             <ContactPageIntro />

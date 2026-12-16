@@ -65,7 +65,7 @@ export function Niv05MaquetteMetierCards({
   );
 
   return (
-    <div className="mx-auto max-w-[80rem] space-y-10 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[80rem] space-y-10 ofc-px">
       <section aria-labelledby="niv05-metiers-title">
         <h2 id="niv05-metiers-title" className="ofc-type-h2 text-center text-[#101936] md:text-left">
           {painPointsTitle ?? 'De la conception à la réception — l’IA au service de la MOE'}

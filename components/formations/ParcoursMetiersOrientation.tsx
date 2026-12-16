@@ -45,7 +45,7 @@ export function ParcoursMetiersOrientation() {
   return (
     <>
       <section className={`${OFC_SEC.hero} relative overflow-hidden !py-10 md:!py-12`}>
-        <div className="relative mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[80rem] ofc-px">
           <p className="ofc-badge bg-ofc-accent-soft text-ofc-accent">Orientation · Parcours métiers</p>
           <h1 className="ofc-type-hero mt-5 max-w-3xl text-balance text-ofc-ink">
             {PARCOURS_METIERS_PAGE.h1}
@@ -66,7 +66,7 @@ export function ParcoursMetiersOrientation() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[80rem] px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px pb-20 pt-10">
         <ul className="grid list-none gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {parcours.map((p) => {
             const usages = usagesMetierCarte(p, competencesById);

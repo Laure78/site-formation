@@ -13,7 +13,7 @@ export function FormationsCatalogueChoixSection() {
       className="scroll-mt-24 border-b border-[#E2E8F0] bg-[#F8FAFC] py-12 md:py-14"
       aria-labelledby="formations-choix-title"
     >
-      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px">
         <h2 id="formations-choix-title" className="ofc-type-h2 text-ofc-ink">
           Quelle formation IA BTP choisir ?
         </h2>

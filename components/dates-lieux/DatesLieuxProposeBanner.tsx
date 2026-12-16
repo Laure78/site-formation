@@ -8,7 +8,7 @@ export function DatesLieuxProposeBanner({ formationOptions }: DatesLieuxProposeF
       className="scroll-mt-24 overflow-hidden bg-[#101936] text-white"
       aria-labelledby="dates-lieux-propose-h2"
     >
-      <div className="relative mx-auto grid max-w-[80rem] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-16">
+      <div className="relative mx-auto grid max-w-[80rem] gap-8 ofc-px py-14 lg:grid-cols-2 lg:items-center lg:py-16">
         <div
           className="pointer-events-none absolute -right-16 top-1/2 hidden h-64 w-64 -translate-y-1/2 opacity-20 lg:block"
           aria-hidden

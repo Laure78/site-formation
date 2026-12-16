@@ -2,22 +2,22 @@
 @import "./styles/animations.css";
 
 @theme {
-  /* ——— Typographie (corps Inter via --font-body, titres Outfit via --font-display) ——— */
+  /* ——— Typographie (Inter partout : corps + titres via --font-body) ——— */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  --text-xs: 0.9375rem;
+  --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 1.0625rem;
-  --text-sm--line-height: 1.55;
-  --text-base: 1.1875rem;
-  --text-base--line-height: 1.65;
-  --text-lg: 1.3125rem;
-  --text-lg--line-height: 1.6;
-  --text-xl: 1.4375rem;
-  --text-xl--line-height: 1.5;
-  --text-2xl: 1.625rem;
-  --text-2xl--line-height: 1.35;
-  --text-3xl: 2.0625rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 1.875rem;
   --text-3xl--line-height: 1.25;
 
   /* ——— Couleurs OFC (utilitaires Tailwind : bg-ofc-accent, text-ofc-ink, etc.) ——— */
@@ -79,8 +79,22 @@
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
+/** Marges gauche / droite site — utilitaire Tailwind `ofc-px`. */
+@utility ofc-px {
+  padding-inline: var(--ofc-gutter-x);
+  @media (min-width: 640px) {
+    padding-inline: var(--ofc-gutter-x-sm);
+  }
+  @media (min-width: 1024px) {
+    padding-inline: var(--ofc-gutter-x-lg);
+  }
+}
+
 @layer base {
   :root {
+    /* Titres = même police que le corps (Inter) */
+    --font-display: var(--font-body);
+
     /* Alias sémantiques — source unique (Tailwind @theme ci-dessus) */
     --ofc-color-accent: var(--color-ofc-accent);
     --ofc-color-accent-hover: var(--color-ofc-accent-hover);
@@ -113,6 +127,11 @@
 
     /* Conteneur site — aligné BeWork (1280px) */
     --ofc-site-max-width: 80rem;
+
+    /* Marges latérales (gouttières) — source unique vitrine */
+    --ofc-gutter-x: 1.25rem; /* 20px mobile */
+    --ofc-gutter-x-sm: 2rem; /* 32px ≥640px */
+    --ofc-gutter-x-lg: 3rem; /* 48px ≥1024px */
 
     /* Espacement sections — respiration sans vide excessif */
     --ofc-section-py: 2.75rem; /* ~44px mobile */
@@ -148,19 +167,13 @@
     scroll-padding-top: var(--site-header-height);
     overflow-x: clip;
     max-width: 100%;
-    /* ~18px mobile → ~19px desktop (base navigateur 16px) */
-    font-size: 112.5%;
-  }
-
-  @media (min-width: 768px) {
-    html {
-      font-size: 118.75%;
-    }
+    /* Base navigateur 16px — taille homogène partout */
+    font-size: 100%;
   }
 
   body {
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     max-width: 100%;
     overflow-x: clip;
   }
@@ -192,28 +205,28 @@
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ——— Échelle typographique OFC — hiérarchie lisible (titres moins imposants) ——— */
+/* ——— Échelle typographique OFC — hiérarchie compacte, même police partout ——— */
 .ofc-type-hero {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  font-weight: 800;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .ofc-type-h2 {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.35rem, 1.15rem + 0.85vw, 1.875rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   font-weight: 700;
 }
 
 .ofc-type-h3 {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   font-weight: 700;
 }
 
@@ -236,7 +249,7 @@
 
 .ofc-type-body {
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ofc-color-ink-muted);
 }
 
@@ -445,11 +458,11 @@
 /* Articles MDX blog — aligné `.article-html`, styles portés par `getBlogMdxComponents` */
 .article-mdx :where(h2) {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  @apply mt-10 scroll-mt-28 text-2xl font-bold tracking-tight text-slate-900 first:mt-0 md:text-3xl;
+  @apply mt-10 scroll-mt-28 text-xl font-bold tracking-tight text-slate-900 first:mt-0 md:text-2xl;
 }
 .article-mdx :where(h3) {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  @apply mt-8 scroll-mt-28 text-xl font-semibold text-slate-900 md:text-2xl;
+  @apply mt-8 scroll-mt-28 text-lg font-semibold text-slate-900 md:text-xl;
 }
 .article-mdx :where(p) {
   @apply mt-4 text-slate-700 leading-relaxed text-pretty sm:text-justify sm:hyphens-auto;
@@ -492,7 +505,20 @@
 
 /** Bandeau section autonome (guides ressources sans `.ofc-section`). */
 .ofc-band {
-  @apply px-4 py-10 sm:px-6 md:py-12 lg:px-8;
+  @apply py-10 md:py-12;
+  padding-inline: var(--ofc-gutter-x);
+}
+
+@media (min-width: 640px) {
+  .ofc-band {
+    padding-inline: var(--ofc-gutter-x-sm);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ofc-band {
+    padding-inline: var(--ofc-gutter-x-lg);
+  }
 }
 
 /* Banderole logos clients — défilement infini */
@@ -1338,8 +1364,21 @@
   }
 
   .site-header__inner {
-    @apply mx-auto flex max-w-[80rem] min-w-0 items-center px-4 sm:px-6 lg:px-8;
+    @apply mx-auto flex max-w-[80rem] min-w-0 items-center;
+    padding-inline: var(--ofc-gutter-x);
     @apply transition-[padding] duration-200 ease-out motion-reduce:transition-none;
+  }
+
+  @media (min-width: 640px) {
+    .site-header__inner {
+      padding-inline: var(--ofc-gutter-x-sm);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__inner {
+      padding-inline: var(--ofc-gutter-x-lg);
+    }
   }
 
   .site-header__top {
@@ -2067,9 +2106,22 @@
 
   /* ——— Rythme visuel sections OFC ——— */
   .ofc-section {
-    @apply relative scroll-mt-24 px-4 sm:px-6 lg:px-8;
+    @apply relative scroll-mt-24;
+    padding-inline: var(--ofc-gutter-x);
     padding-top: var(--ofc-section-py);
     padding-bottom: var(--ofc-section-py);
+  }
+
+  @media (min-width: 640px) {
+    .ofc-section {
+      padding-inline: var(--ofc-gutter-x-sm);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ofc-section {
+      padding-inline: var(--ofc-gutter-x-lg);
+    }
   }
 
   @media (min-width: 768px) {
@@ -2139,7 +2191,20 @@
   }
 
   .ofc-container {
-    @apply mx-auto w-full max-w-[80rem] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[80rem];
+    padding-inline: var(--ofc-gutter-x);
+  }
+
+  @media (min-width: 640px) {
+    .ofc-container {
+      padding-inline: var(--ofc-gutter-x-sm);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ofc-container {
+      padding-inline: var(--ofc-gutter-x-lg);
+    }
   }
 
   .ofc-badge {
@@ -2165,7 +2230,7 @@
 
   .ofc-process-step__n {
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    @apply text-3xl font-extrabold tracking-tight text-ofc-accent;
+    @apply text-2xl font-bold tracking-tight text-ofc-accent;
   }
 
   .ofc-faq-item {
@@ -2177,9 +2242,9 @@
     list-style: none;
     padding-block: 1.5rem;
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: var(--ofc-color-ink);
   }
 
@@ -2697,26 +2762,13 @@
   }
 
   .formateurs-hub-hero__title {
-    font-size: 1.75rem;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
     line-height: 1.2;
-  }
-
-  @media (min-width: 768px) {
-    .formateurs-hub-hero__title {
-      font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.625rem);
-      line-height: 1.15;
-    }
   }
 
   .formateurs-hub-hero__lead {
     font-size: 1rem;
     line-height: 1.55;
-  }
-
-  @media (min-width: 768px) {
-    .formateurs-hub-hero__lead {
-      font-size: 1.0625rem;
-    }
   }
 
   /* Hub /etudes-de-cas — hero compact sous le fil d'Ariane */
@@ -2738,15 +2790,8 @@
 
   .etudes-de-cas-hub-hero__title {
     margin-top: 0.5rem;
-    font-size: 1.75rem;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
     line-height: 1.2;
-  }
-
-  @media (min-width: 768px) {
-    .etudes-de-cas-hub-hero__title {
-      font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.5rem);
-      line-height: 1.15;
-    }
   }
 
   .etudes-de-cas-hub-hero__lead {
@@ -2783,15 +2828,8 @@
 
   .emplois-hub-hero__title {
     margin-top: 0.5rem;
-    font-size: 1.75rem;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
     line-height: 1.2;
-  }
-
-  @media (min-width: 768px) {
-    .emplois-hub-hero__title {
-      font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.5rem);
-      line-height: 1.15;
-    }
   }
 
   .emplois-hub-hero__lead {
@@ -2852,27 +2890,14 @@
 
   /* Hub /ressources — hero compact + catalogue resserré */
   .ressources-hub-hero__title {
-    font-size: 1.75rem;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
     line-height: 1.2;
-  }
-
-  @media (min-width: 768px) {
-    .ressources-hub-hero__title {
-      font-size: clamp(1.875rem, 1.35rem + 1.4vw, 2.625rem);
-      line-height: 1.15;
-    }
   }
 
   .ressources-hub-hero__intro {
     margin-top: 0.75rem;
     font-size: 1rem;
     line-height: 1.5;
-  }
-
-  @media (min-width: 768px) {
-    .ressources-hub-hero__intro {
-      font-size: 1.0625rem;
-    }
   }
 
   .ressources-page #catalogue-ressources {

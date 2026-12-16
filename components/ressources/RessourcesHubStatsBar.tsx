@@ -12,7 +12,7 @@ export function RessourcesHubStatsBar({ guideCount, complementaryCount }: Props)
       <h2 id="ressources-stats-title" className="sr-only">
         Repères du catalogue
       </h2>
-      <div className="mx-auto max-w-[80rem] px-4 pb-10 pt-2 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px pb-10 pt-2">
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
             { icon: BookOpen, label: `${guideCount} guide${guideCount > 1 ? 's' : ''}` },

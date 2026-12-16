@@ -3,7 +3,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { CtaVisio } from '@/components/CtaVisio';
-import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
@@ -22,9 +21,6 @@ const META_TITLE = "Compte rendu de chantier avec l'IA";
 /** 151 car. — brief à 162, allégée pour ≤160 */
 const META_DESCRIPTION =
   "Rédigez vos comptes rendus de chantier avec l'IA à partir de notes ou d'une dictée : méthode et prompts BTP. Vous validez. Présentiel IDF. Visio gratuite.";
-
-const EN_BREF =
-  'Un compte rendu de chantier structure les faits, décisions et actions d’une réunion. L’IA peut transformer notes ou dictée en document structuré par lot — à condition d’interdire l’invention et de valider qui / quoi / quand avant diffusion.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -127,9 +123,6 @@ export default function IaCompteRenduChantierPage() {
             <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
               Rédiger ses comptes rendus de chantier avec l&apos;IA
             </h1>
-            <EnBref className="mt-5">
-              <p>{EN_BREF}</p>
-            </EnBref>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               Trois à cinq heures par semaine perdues sur les CR : l&apos;IA transforme des notes
               brutes en document clair. Vous validez et signez le sens métier avant diffusion —

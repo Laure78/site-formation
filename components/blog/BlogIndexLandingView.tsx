@@ -265,7 +265,7 @@ export function BlogIndexLandingView({
       {faqSchema ? <JsonLd id="schema-blog-faq" schema={faqSchema} /> : null}
 
       <section className="border-b border-slate-100 bg-white" aria-labelledby="blog-hero-title">
-        <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
           <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
               <li>
@@ -283,7 +283,7 @@ export function BlogIndexLandingView({
           </nav>
         </div>
 
-        <div className="mx-auto grid max-w-[80rem] items-center gap-10 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-8 lg:grid-cols-2 lg:gap-12 lg:py-12">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">Blog IA BTP</p>
             <h1 id="blog-hero-title" className="ofc-type-hero mt-3 text-balance text-[#101936]">
@@ -329,7 +329,7 @@ export function BlogIndexLandingView({
         </div>
       </section>
 
-      <div className="mx-auto max-w-[80rem] space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8 lg:py-4">
+      <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16 lg:py-4">
         {showLandingExtras ? (
           <section aria-labelledby="blog-categories-title">
             <h2 id="blog-categories-title" className="sr-only">

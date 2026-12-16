@@ -62,7 +62,7 @@ Tokens dans `app/globals.css` (`@theme`). **Autorisé** d’enrichir le design s
 | Surface | `#F2F2F2` · canvas `#F7F9FC` |
 | Bordure | `#DAE3F0` / `ofc-border` |
 | CTA bouton | fond accent, texte blanc, rayon **8px** |
-| Titres | Outfit (`font-display`) · corps Inter |
+| Titres + corps | Inter (`font-sans` / `font-display` = même police) |
 
 BeWork : hors périmètre par défaut. Charte : [references/charte.md](references/charte.md).
 

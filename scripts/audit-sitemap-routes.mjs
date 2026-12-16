@@ -156,13 +156,40 @@ function formationIaHubSlugs() {
   return [...m[1].matchAll(/['"]([a-z0-9-]+)['"]/g)].map((x) => x[1]);
 }
 
+/**
+ * Uniquement le Set `GSC_EXCLUDED_SITEMAP_PATHS` (+ spreads de slugs blog).
+ * Ne pas scraper tout le fichier : les destinations de 301 y figurent aussi.
+ */
 function gscExcluded() {
   const txt = read('lib/gsc-redirects-2026.ts');
   const set = new Set();
-  // paths like '/foo'
-  for (const m of txt.matchAll(/['"](\/[a-z0-9/_-]+)['"]/g)) {
-    if (m[1].includes('*')) continue;
-    set.add(norm(m[1]));
+  const block = txt.match(
+    /export const GSC_EXCLUDED_SITEMAP_PATHS = new Set<string>\(\[([\s\S]*?)\]\)/,
+  );
+  if (block) {
+    for (const m of block[1].matchAll(/['"](\/[a-z0-9/_-]+)['"]/g)) {
+      set.add(norm(m[1]));
+    }
+    // ...BLOG_GEO_HORS_IDF_REDIRECTED_SLUGS.map((slug) => `/blog/${slug}`)
+    if (block[1].includes('BLOG_GEO_HORS_IDF_REDIRECTED_SLUGS')) {
+      const geo = txt.match(
+        /BLOG_GEO_HORS_IDF_REDIRECTED_SLUGS[^=]*=\s*[^\[]*\[([\s\S]*?)\]/,
+      );
+      if (geo) {
+        for (const m of geo[1].matchAll(/['"]([a-z0-9-]+)['"]/g)) {
+          set.add(norm(`/blog/${m[1]}`));
+        }
+      }
+    }
+  }
+  // Enrichissement runtime : BLOG_CONSOLIDATION_EXCLUDED_SITEMAP_PATHS
+  const cons = txt.match(
+    /BLOG_CONSOLIDATION_REDIRECTED_SLUGS[^=]*=\s*\[([\s\S]*?)\]/,
+  );
+  if (cons) {
+    for (const m of cons[1].matchAll(/['"]([a-z0-9-]+)['"]/g)) {
+      set.add(norm(`/blog/${m[1]}`));
+    }
   }
   return set;
 }
@@ -250,10 +277,19 @@ function rebuildSitemapPaths() {
     }
   }
 
-  // IA tasks (aligné getSitemapIaTaskPaths / LINKS)
-  for (const k of ['iaDevis', 'iaAnalyseDce', 'iaMemoireTechnique', 'iaCompteRenduChantier']) {
+  // IA tasks (aligné getSitemapIaTaskPaths / LINKS) — cluster MOE inclus
+  for (const k of [
+    'iaDevis',
+    'iaAnalyseDce',
+    'iaMemoireTechnique',
+    'iaCompteRenduChantier',
+    'iaRedactionCctp',
+    'iaAnalyseOffresMoe',
+    'iaDpgfQuantitatifs',
+  ]) {
     if (links[k]) add(links[k]);
   }
+  if (links.financementConstructys) add(links.financementConstructys);
 
   // Départements
   for (const name of readdirSync(path.join(ROOT, 'app')).filter((n) => n.startsWith('formation-ia-btp-'))) {
@@ -287,6 +323,15 @@ function rebuildSitemapPaths() {
     const canon = blogCanon.get(slug);
     if (canon) add(canon);
     else add(`/blog/${slug}`);
+  }
+  // Articles blog à page dédiée (hors MDX)
+  try {
+    const custom = read('lib/blog-custom-page-slugs.ts');
+    for (const m of custom.matchAll(/['"]([a-z0-9-]+)['"]/g)) {
+      add(`/blog/${m[1]}`);
+    }
+  } catch {
+    /* ignore */
   }
 
   // Catégories blog — from BLOG_CATEGORY_PATH_SLUGS
@@ -370,19 +415,63 @@ function main() {
     }
   } catch { /* */ }
 
+  // Dynamiques indexables absents du walk app/ (dossiers [slug])
+  const links = loadLinksMap();
+  for (const [key, href] of Object.entries(links)) {
+    if (
+      key === 'casClients' ||
+      key.startsWith('casClient') ||
+      key === 'retoursFormations' ||
+      key.startsWith('retoursFormations')
+    ) {
+      allPublic.add(norm(href));
+    }
+  }
+
   const redirects = redirectExactSources();
   const excluded = gscExcluded();
+  const cannibal = sitemapRedirectedCannibalPaths();
+
+  /** Hors sitemap volontaire : privés, merci, noindex, filtres AO, démos. */
+  const INTENTIONAL_SITEMAP_SKIP = new Set([
+    '/achat/succes',
+    '/appels-offres/archives',
+    '/appels-offres/barometre-ile-de-france',
+    '/appels-offres/filtre',
+    '/communaute-formateurs',
+    '/conditions-utilisation-plugin',
+    '/espace-formateurs/connexion',
+    '/formation-ia-[metier]-btp',
+    '/formations/plateforme',
+    '/marketing-export/bework/home-journee',
+    '/merci-rdv',
+    '/messages',
+    '/mon-espace',
+    '/mon-espace/agenda',
+    '/mon-espace/favoris',
+    '/mon-espace/notes',
+    '/mon-espace/ressources',
+    '/mon-espace/taches',
+    '/nous-rejoindre/merci',
+    '/outils/demo-cursor-vitrine-ffb',
+    '/outils/verification-dtu-bework',
+    '/ressources/guide-conducteur-de-travaux/merci',
+  ]);
 
   const expected = new Set();
   for (const p of allPublic) {
     if (isNoindex(p)) continue;
     if (NOINDEX_OR_PRIVATE_STATIC.has(p)) continue;
+    if (INTENTIONAL_SITEMAP_SKIP.has(p)) continue;
     if (excluded.has(p)) continue;
+    if (cannibal.has(p)) continue;
     if (redirects.has(p)) continue;
     if (p.includes('#')) continue;
     if (/\.(pdf|txt)$/i.test(p)) continue;
     // admin-like leftovers
     if (p.startsWith('/admin') || p.startsWith('/api')) continue;
+    if (p.startsWith('/mon-espace') || p.startsWith('/messages')) continue;
+    if (p.startsWith('/espace-formateurs') || p.startsWith('/espace-apprenant')) continue;
     expected.add(p);
   }
 

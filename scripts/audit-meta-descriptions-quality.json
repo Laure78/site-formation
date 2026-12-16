@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-02T19:09:27.005Z",
+  "generatedAt": "2026-12-16T14:12:45.896Z",
   "totals": {
-    "analyzed": 247,
-    "ok": 188,
+    "analyzed": 249,
+    "ok": 190,
     "issues": 59,
     "exactDuplicates": 71,
     "similarPairs": 36
@@ -13,7 +13,7 @@
         "/a-propos",
         "/a-propos"
       ],
-      "preview": "organisme certifié qualiopi, laure olivié accompagne les pme du btp avec une équipe de formateurs en"
+      "preview": "laure olivié, organisme de formation ia pour les pme du btp certifié qualiopi : fondatrice, équipe e"
     },
     {
       "urls": [
@@ -55,7 +55,7 @@
         "/avis-clients",
         "/avis-clients"
       ],
-      "preview": "avis google sur les formations ia btp de laure olivié (ofc) : retours de pme du bâtiment et des tp. "
+      "preview": "consultez les avis clients sur les formations ia btp de laure olivié et découvrez les retours d'expé"
     },
     {
       "urls": [
@@ -69,7 +69,7 @@
         "/cgv",
         "/cgv"
       ],
-      "preview": "cgv des formations laure olivié (ofc création d'entreprise) : vente, délais, annulations, paiement. "
+      "preview": "cgv laure olivié (ofc) : inscription, tarifs, paiement, annulation, financement opco et qualiopi. fo"
     },
     {
       "urls": [
@@ -125,7 +125,7 @@
         "/espace-formateurs/connexion",
         "/espace-formateurs/connexion"
       ],
-      "preview": "connexion à l’extranet formateurs laure olivié (ofc création d’entreprise)."
+      "preview": "connexion à l’extranet formateurs laure olivié."
     },
     {
       "urls": [
@@ -167,7 +167,7 @@
         "/formateurs",
         "/formateurs"
       ],
-      "preview": "formateurs laure olivié (ofc) : expertise métier btp et pédagogie ia en présentiel île-de-france. or"
+      "preview": "formation ia par des professionnels du btp : direction, conduite de travaux, ingénierie. formateurs "
     },
     {
       "urls": [
@@ -255,13 +255,6 @@
     },
     {
       "urls": [
-        "/formations/ia-btp-saint-quentin-en-yvelines",
-        "/formations/ia-btp-saint-quentin-en-yvelines"
-      ],
-      "preview": "formation ia pour le btp à saint-quentin-en-yvelines (78) : chatgpt, devis, cr chantier. qualiopi, c"
-    },
-    {
-      "urls": [
         "/formations",
         "/formations"
       ],
@@ -342,14 +335,14 @@
         "/nous-rejoindre/[slug]",
         "/nous-rejoindre/[slug]"
       ],
-      "preview": "offre d’emploi chez ofc création d’entreprise : formation ia pour le btp en présentiel île-de-france"
+      "preview": "offre d’emploi chez organisme de formation laure olivié : formation ia pour le btp en présentiel île"
     },
     {
       "urls": [
         "/nous-rejoindre/merci",
         "/nous-rejoindre/merci"
       ],
-      "preview": "votre candidature formateur indépendant ia btp a bien été transmise à ofc création d’entreprise."
+      "preview": "votre candidature formateur indépendant ia btp a bien été transmise à organisme de formation laure o"
     },
     {
       "urls": [
@@ -398,7 +391,7 @@
         "/politique-confidentialite",
         "/politique-confidentialite"
       ],
-      "preview": "politique de confidentialité laure olivié : ofc création d'entreprise, rgpd, droits d'accès et cooki"
+      "preview": "politique confidentialité laure olivié (ofc) : rgpd, droits d'accès, cookies. stagiaires et prospect"
     },
     {
       "urls": [
@@ -419,7 +412,7 @@
         "/qualiopi",
         "/qualiopi"
       ],
-      "preview": "qualiopi ofc création d’entreprise : certificat actions de formation, nda et preuve publique. format"
+      "preview": "qualiopi organisme de formation laure olivié : certificat actions de formation, nda et preuve publiq"
     },
     {
       "urls": [
@@ -469,6 +462,13 @@
         "/ressources/guide-conducteur-de-travaux"
       ],
       "preview": "guide ia conducteur de travaux : 6 skills claude, tuto connecteurs, dce à doe. pdf édition 2, 62 pag"
+    },
+    {
+      "urls": [
+        "/ressources/guide-ia-btp",
+        "/ressources/guide-ia-btp"
+      ],
+      "preview": "guide gratuit de 27 pages : 9 cas pratiques btp (dce, compte rendu, mémoire technique, ppsps) et 31 "
     },
     {
       "urls": [
@@ -714,40 +714,40 @@
       "status": "issue"
     },
     {
+      "url": "/cas-clients",
+      "file": "app/cas-clients/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "CAS_CLIENTS_HUB.metaDescription"
+    },
+    {
+      "url": "/cas-clients",
+      "file": "app/cas-clients/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "CAS_CLIENTS_HUB.metaDescription"
+    },
+    {
       "url": "/espace-formateurs/connexion",
       "file": "app/espace-formateurs/connexion/page.tsx",
-      "description": "Connexion à l’extranet formateurs Laure Olivié (OFC Création d’Entreprise).",
-      "length": 75,
+      "description": "Connexion à l’extranet formateurs Laure Olivié.",
+      "length": 47,
       "descriptionFinal": false,
       "appendAuthorSuffix": false,
       "problems": [
-        "courte (75)"
+        "courte (47)"
       ],
       "status": "issue"
     },
     {
       "url": "/espace-formateurs/connexion",
       "file": "app/espace-formateurs/connexion/page.tsx",
-      "description": "Connexion à l’extranet formateurs Laure Olivié (OFC Création d’Entreprise).",
-      "length": 75,
+      "description": "Connexion à l’extranet formateurs Laure Olivié.",
+      "length": 47,
       "descriptionFinal": false,
       "appendAuthorSuffix": false,
       "problems": [
-        "courte (75)"
+        "courte (47)"
       ],
       "status": "issue"
-    },
-    {
-      "url": "/etudes-de-cas",
-      "file": "app/etudes-de-cas/page.tsx",
-      "status": "ref_unresolved",
-      "ref": "ETUDES_DE_CAS_SEO.description"
-    },
-    {
-      "url": "/etudes-de-cas",
-      "file": "app/etudes-de-cas/page.tsx",
-      "status": "ref_unresolved",
-      "ref": "ETUDES_DE_CAS_SEO.description"
     },
     {
       "url": "/formateurs/[slug]",
@@ -772,6 +772,18 @@
       "file": "app/formateurs/[slug]/page.tsx",
       "status": "ref_unresolved",
       "ref": "MANUEL_GOMEZ_METADATA.description"
+    },
+    {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "LOUIS_NDAM_METADATA.description"
+    },
+    {
+      "url": "/formateurs/[slug]",
+      "file": "app/formateurs/[slug]/page.tsx",
+      "status": "ref_unresolved",
+      "ref": "CHRISTOPHE_DELGERY_METADATA.description"
     },
     {
       "url": "/formateurs/[slug]",
@@ -1004,30 +1016,6 @@
       "appendAuthorSuffix": false,
       "problems": [
         "courte (69)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/nous-rejoindre/merci",
-      "file": "app/nous-rejoindre/merci/page.tsx",
-      "description": "Votre candidature formateur indépendant IA BTP a bien été transmise à OFC Création d’Entreprise.",
-      "length": 96,
-      "descriptionFinal": false,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "courte (96)"
-      ],
-      "status": "issue"
-    },
-    {
-      "url": "/nous-rejoindre/merci",
-      "file": "app/nous-rejoindre/merci/page.tsx",
-      "description": "Votre candidature formateur indépendant IA BTP a bien été transmise à OFC Création d’Entreprise.",
-      "length": 96,
-      "descriptionFinal": false,
-      "appendAuthorSuffix": false,
-      "problems": [
-        "courte (96)"
       ],
       "status": "issue"
     },

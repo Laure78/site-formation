@@ -10,7 +10,7 @@ export function FormationsCatalogue2027Hero() {
       className={`${OFC_SEC.hero} pb-4 md:pb-5`}
       aria-labelledby="formations-catalogue-hero-h1"
     >
-      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px">
         <h1
           id="formations-catalogue-hero-h1"
           className="ofc-type-hero max-w-3xl text-balance text-ofc-ink"

@@ -59,7 +59,7 @@ export default function FormationIaEtudesPrixChiffrageBtpPage() {
       <JsonLd id="schema-faq-etudes-prix" schema={faqSchema} />
 
       <div className="border-b border-slate-100 bg-white">
-        <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
           <TrainingFormationBreadcrumb
             formationTitle={BREADCRUMB_PAGE_TITLE}
             formationPath={ETUDES_PRIX_CHIFFRAGE_PATH}

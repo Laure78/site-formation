@@ -70,7 +70,7 @@ export default function AProposPage() {
       <AProposPageHero />
       <AProposReperesBandeau />
 
-      <div className="mx-auto max-w-[80rem] space-y-12 px-4 py-10 sm:px-6 md:space-y-14 md:py-12 lg:px-8">
+      <div className="mx-auto max-w-[80rem] space-y-12 ofc-px py-10 md:space-y-14 md:py-12">
         <AProposExpertiseMetierSection />
         <AProposEquipeSection />
         <AProposHistoireSection />
@@ -84,7 +84,7 @@ export default function AProposPage() {
 
       <AProposCtaSection />
 
-      <div className="border-t border-ofc-border bg-[var(--ofc-color-canvas)] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="border-t border-ofc-border bg-[var(--ofc-color-canvas)] ofc-px py-8">
         <div className="mx-auto max-w-[80rem]">
           <Link href={LINKS.home} className="font-medium text-ofc-accent hover:underline">
             ← Retour à l&apos;accueil

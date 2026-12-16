@@ -35,10 +35,12 @@ export async function upsertAvis(
       onConflict: 'source,id_source',
       count: 'exact',
     });
-    // Migration 082 absente : retenter sans les colonnes optionnelles.
+    // Migrations 082/083 absentes : retenter sans les colonnes optionnelles.
     if (
       error &&
-      /type_procedure|nombre_lots|lieu_execution/i.test(error.message)
+      /type_procedure|nombre_lots|lieu_execution|nature_avis|departement_acheteur/i.test(
+        error.message
+      )
     ) {
       const stripped = batch.map((row) => {
         const {

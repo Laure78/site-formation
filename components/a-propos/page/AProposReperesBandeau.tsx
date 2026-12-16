@@ -36,7 +36,7 @@ export function AProposReperesBandeau() {
       className="border-y border-ofc-border bg-[#F2F2F2] py-5 md:py-6"
       aria-label="Repères — Qualiopi, équipe, pédagogie, zone"
     >
-      <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER}`}>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {items.map(({ icon: Icon, title, detail }) => (
             <li key={detail} className="flex min-w-0 items-start gap-3">

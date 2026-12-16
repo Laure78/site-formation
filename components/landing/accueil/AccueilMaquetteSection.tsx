@@ -30,7 +30,7 @@ export function AccueilMaquetteSection({
       tone={tone}
       size="compact"
       className={cn('ofc-section--divide-0 ofc-section--mesh-0 accueil-maquette__section', className)}
-      innerClassName={cn('accueil-maquette__inner px-4 sm:px-6 lg:px-8', innerClassName)}
+      innerClassName={cn('accueil-maquette__inner', innerClassName)}
     >
       {children}
     </Section>

@@ -14,7 +14,7 @@ export function ParcoursMetiersHubContactBand() {
       className="border-t border-slate-100 bg-white py-12 sm:py-14"
       aria-labelledby="parcours-hub-contact-band-title"
     >
-      <div className="mx-auto max-w-[48rem] px-4 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[48rem] ofc-px text-center">
         <h2 id="parcours-hub-contact-band-title" className="ofc-type-h2 text-balance text-[#101936]">
           {PARCOURS_METIERS_CONTACT_BAND.title}
         </h2>

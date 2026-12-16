@@ -60,7 +60,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
     <div className="overflow-x-hidden bg-white pb-24 lg:pb-20">
       {/* 01–02 Hero + fil d'Ariane */}
       <section className="border-b border-slate-100 bg-white" aria-labelledby={heroTitleId}>
-        <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
           <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
             <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
               <li>
@@ -100,7 +100,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
           </nav>
         </div>
 
-        <div className="mx-auto grid max-w-[80rem] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
+        <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#377CF3]">
               {isMoe ? PARCOURS_MOE_HERO_EYEBROW : `Parcours métier · ${PARCOURS_DISPONIBILITE_LIBELLE}`}
@@ -144,7 +144,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[80rem] space-y-14 px-4 sm:space-y-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16">
         {isMoe ? <ParcoursMaitreOeuvreEnBref parcours={p} /> : null}
 
         {/* 03 Informations clés */}
@@ -445,7 +445,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
       </div>
 
       {/* Ressources / maillage */}
-      <div className="mx-auto mt-16 max-w-[80rem] space-y-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto mt-16 max-w-[80rem] space-y-12 ofc-px">
         {maillageBlocks.map((block) => (
           <PageMaillageSection key={block.id} {...block} tone="white" className="!px-0" />
         ))}

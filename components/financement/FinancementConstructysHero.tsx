@@ -12,7 +12,7 @@ export function FinancementConstructysHero() {
 
   return (
     <section
-      className="financement-constructys-hero relative overflow-hidden bg-gradient-to-b from-[#EAF3FF]/45 via-white to-white px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:pt-10 lg:pb-12"
+      className="financement-constructys-hero relative overflow-hidden bg-gradient-to-b from-[#EAF3FF]/45 via-white to-white ofc-px pt-8 pb-10 lg:pt-10 lg:pb-12"
       aria-labelledby="financement-hero-title"
     >
       <div className="relative mx-auto grid max-w-[80rem] min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.39fr)_minmax(0,0.61fr)] lg:gap-10">

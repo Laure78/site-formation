@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import dynamic from 'next/dynamic';
-import { Inter, Outfit } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -23,17 +23,11 @@ const FormationCalendlyInlineGate = dynamic(
     })),
 );
 
+/** Une seule police site-wide (corps + titres) — homogénéité typo. */
 const inter = Inter({
   variable: '--font-body',
   subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-});
-
-const outfit = Outfit({
-  variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['700'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -163,7 +157,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="fr" className={inter.variable}>
       <head>
         {/* Organization + Person — `lib/schema.ts` → `buildLayoutRootJsonLdGraph()` */}
         <GlobalSiteJsonLd />

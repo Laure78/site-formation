@@ -106,7 +106,7 @@ export default function ChecklistIABTPPage() {
       <JsonLd id="schema-checklist-webpage" schema={pageJsonLd} />
       <JsonLd id="schema-checklist-faq" schema={faqSchema} />
 
-      <section className="px-4 py-10 sm:px-6 md:py-14 lg:px-8" aria-labelledby="checklist-ia-btp-h1">
+      <section className="ofc-px py-10 md:py-14" aria-labelledby="checklist-ia-btp-h1">
         <div className="mx-auto max-w-5xl space-y-10">
           <ShortAnswerBlock>
             Oui — cette checklist gratuite regroupe <strong>10 prompts ChatGPT</strong> calibrés BTP

@@ -13,7 +13,7 @@ import { LINKS } from '@/lib/internal-links';
 export function PartenairesPageHero() {
   return (
     <section
-      className="bg-gradient-to-b from-[#EFF6FF] via-white to-white px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-14 lg:pt-12"
+      className="bg-gradient-to-b from-[#EFF6FF] via-white to-white ofc-px pb-12 pt-10 lg:pb-14 lg:pt-12"
       aria-labelledby="partenaires-hero-title"
     >
       <div className="mx-auto max-w-6xl text-center">

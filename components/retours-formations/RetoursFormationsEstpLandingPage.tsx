@@ -86,7 +86,7 @@ export function RetoursFormationsEstpLandingPage() {
         className="relative scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)] overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white"
         aria-labelledby="hero-edubim"
       >
-        <div className={`${OFC_SECTION_INNER} relative px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16`}>
+        <div className={`${OFC_SECTION_INNER} relative py-10 md:py-14 lg:py-16`}>
           <div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)] lg:gap-12">
             <RevealShell className="min-w-0">
               <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
@@ -159,7 +159,7 @@ export function RetoursFormationsEstpLandingPage() {
       </section>
 
       <section className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-5 md:py-6" aria-label="Chiffres clés de l’atelier">
-        <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER}`}>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-0">
             {EDUBIM_STATS.map(({ k, v }, idx) => {
               const Icon = STAT_ICONS[idx] ?? FileText;
@@ -690,7 +690,7 @@ export function RetoursFormationsEstpLandingPage() {
       </AccueilMaquetteSection>
 
       <section className="bg-white py-10 md:py-12" aria-labelledby="cta-final-edubim">
-        <div className={`${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER}`}>
           <div className="relative overflow-hidden rounded-2xl bg-[#071B42] p-6 md:p-10">
             <h2 id="cta-final-edubim" className="font-display text-xl font-extrabold text-white md:text-2xl">
               Formez vos équipes à l’intelligence artificielle dans le BTP

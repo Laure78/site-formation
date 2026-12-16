@@ -31,7 +31,7 @@ export function FormationsCatalogueMaquetteHero() {
       aria-labelledby="formations-catalogue-hero-h1"
     >
       <div className="mx-auto grid max-w-[80rem] min-h-[min(28rem,80svh)] grid-cols-1 items-stretch lg:min-h-[min(32rem,85svh)] lg:grid-cols-[minmax(0,1fr)_minmax(0,52%)]">
-        <div className="relative z-10 flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-14 xl:pr-10">
+        <div className="relative z-10 flex flex-col justify-center ofc-px py-10 lg:py-14 xl:pr-10">
           <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#377CF3] sm:text-xs">
             Formations IA pour le BTP
           </p>

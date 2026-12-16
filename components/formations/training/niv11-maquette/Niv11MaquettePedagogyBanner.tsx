@@ -12,7 +12,7 @@ const ITEMS = [
 
 export function Niv11MaquettePedagogyBanner() {
   return (
-    <section aria-labelledby="niv11-pedagogie-title" className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="niv11-pedagogie-title" className="mx-auto max-w-[80rem] ofc-px">
       <div className="relative overflow-hidden rounded-2xl">
         <div className="absolute inset-0" aria-hidden>
           <Image

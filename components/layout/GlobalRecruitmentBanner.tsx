@@ -36,7 +36,7 @@ export function GlobalRecruitmentBanner() {
       role="region"
       aria-label="Recrutement formateurs IA BTP 2027"
     >
-      <div className="mx-auto flex max-w-[80rem] min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-2 px-4 py-2 sm:justify-between sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[80rem] min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-2 ofc-px py-2 sm:justify-between">
         <p className="min-w-0 text-center text-sm leading-snug sm:text-left">
           <span className="hidden sm:inline">{BANNER.desktopMessage}</span>
           <span className="sm:hidden">{BANNER.mobileMessage}</span>

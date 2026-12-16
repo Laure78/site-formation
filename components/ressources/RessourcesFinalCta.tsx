@@ -11,7 +11,7 @@ export function RessourcesFinalCta() {
       aria-labelledby="ressources-final-cta-heading"
       className="ressources-hub-final-cta scroll-mt-28 border-t border-slate-200 bg-white py-12 md:py-14"
     >
-      <div className="mx-auto max-w-[80rem] px-4 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px text-center">
         <h2
           id="ressources-final-cta-heading"
           className="font-display text-2xl font-bold text-balance text-[#101936] md:text-3xl"

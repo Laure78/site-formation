@@ -134,7 +134,7 @@ export function GuideClaudeBtpLandingPage() {
           aria-hidden
           className="guide-hero-orb guide-hero-orb--delay pointer-events-none absolute -right-10 bottom-4 h-56 w-56 rounded-full bg-[#377CF3]/10 blur-3xl"
         />
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16`}>
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative py-10 md:py-14 lg:py-16`}>
           <div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1.08fr)_minmax(20rem,36rem)]">
             <RevealShell className="min-w-0" distance={14}>
               <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
@@ -199,7 +199,7 @@ export function GuideClaudeBtpLandingPage() {
 
       {/* Bandeau métriques */}
       <section className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-5 md:py-6" aria-label="Le guide en un coup d’œil">
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>
           <RevealGroupShell
             as="ul"
             itemAs="li"
@@ -504,7 +504,7 @@ export function GuideClaudeBtpLandingPage() {
 
       {/* CTA final — maquette bandeau + couverture */}
       <section className="bg-white py-8 md:py-10" aria-labelledby="guide-claude-cta-final">
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>
           <div className="relative overflow-hidden rounded-2xl bg-[#071B42]">
             <div
               className="pointer-events-none absolute -right-8 top-1/2 hidden h-56 w-56 -translate-y-1/2 rounded-full bg-[#377CF3]/30 blur-3xl md:block"

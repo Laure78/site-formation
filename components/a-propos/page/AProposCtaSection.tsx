@@ -10,7 +10,7 @@ export function AProposCtaSection() {
       className="scroll-mt-24 bg-[#377CF3] py-10 md:py-12"
       aria-labelledby="a-propos-cta-title"
     >
-      <div className="mx-auto max-w-[80rem] px-4 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px text-center">
         <h2
           id="a-propos-cta-title"
           className="font-display text-2xl font-bold text-white md:text-3xl"

@@ -3,7 +3,6 @@ import { CtaButton } from '@/components/CtaButton';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { Check } from 'lucide-react';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
-import { EnBref } from '@/app/components/EnBref';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { JsonLd } from '@/components/JsonLd';
 import { FormationPartenairesMention } from '@/components/formations/FormationPartenairesMention';
@@ -139,13 +138,16 @@ export default function FormationIaConstructionPage() {
 
           <PreuveSociale className="mt-6" />
 
-          <EnBref>
-            <p>
-              Laure Olivié, organisme certifié Qualiopi, forme les professionnels de la
-              construction à ChatGPT et Claude sur leurs documents réels. Sessions intra ou inter,{' '}
-              {phraseSessionCataloguePresentielIdf()}. {FINANCEMENT_FORMULATION_PRUDENTE}
-            </p>
-          </EnBref>
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-600">
+            Laure Olivié, organisme certifié Qualiopi, forme les professionnels de la construction à
+            ChatGPT et Claude sur leurs documents réels. Sessions intra ou inter,{' '}
+            {phraseSessionCataloguePresentielIdf()}. {FINANCEMENT_FORMULATION_PRUDENTE} Pour
+            l&apos;intention générique « formation IA BTP », voir aussi la{' '}
+            <Link href={LINKS.formationIaBtpPillar} className="font-semibold text-[#377CF3] hover:underline">
+              page pilier formation IA BTP
+            </Link>
+            .
+          </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

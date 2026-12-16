@@ -3,7 +3,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { CtaVisio } from '@/components/CtaVisio';
-import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
@@ -22,9 +21,6 @@ const PATH = '/ia-dpgf-quantitatifs';
 const META_TITLE = 'DPGF et quantitatifs avec l’IA (MOE, métré)';
 const META_DESCRIPTION =
   'Structurer DPGF et quantitatifs avec l’IA : méthode en 5 étapes, croisement CCTP et métré. Formation IA BTP en présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.';
-
-const EN_BREF =
-  'La DPGF (décomposition du prix global et forfaitaire) décline le marché poste par poste ; le quantitatif en fixe les quantités estimatives. Laure Olivié, décrit comment ChatGPT ou Claude aident à structurer des bordereaux et repérer les écarts CCTP — plans, métré et prix restent contrôlés par le MOE, le métreur ou l’économiste, en présentiel en Île-de-France.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -129,9 +125,6 @@ export default function IaDpgfQuantitatifsPage() {
             <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
               DPGF et quantitatifs avec l&apos;IA : méthode MOE et métré
             </h1>
-            <EnBref className="mt-5">
-              <p>{EN_BREF}</p>
-            </EnBref>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               Un quantitatif mal calé bloque la consultation entière : postes oubliés, unités
               incohérentes, prix forfaitaires incompréhensibles. L&apos;IA accélère la structuration

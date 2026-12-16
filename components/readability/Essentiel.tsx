@@ -1,11 +1,4 @@
 import type { ReactNode } from 'react';
-import { Poppins } from 'next/font/google';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  display: 'swap',
-});
 
 export type EssentielProps = {
   /** 3 à 5 puces — phrases-clés déjà présentes sur la page (pas de paragraphe dupliqué). */
@@ -16,7 +9,7 @@ export type EssentielProps = {
 };
 
 /**
- * Encadré « L’essentiel en 30 secondes » — charte OFC (#377CF3, #F2F2F2, Poppins).
+ * Encadré « L’essentiel en 30 secondes » — charte OFC (#377CF3, #F2F2F2, Inter).
  * Server Component : tout le texte reste dans le DOM (SEO + lecture rapide).
  */
 export function Essentiel({ items, className = '', idPrefix = 'page' }: EssentielProps) {
@@ -27,7 +20,7 @@ export function Essentiel({ items, className = '', idPrefix = 'page' }: Essentie
 
   return (
     <aside
-      className={`rounded-2xl border border-[#377CF3]/25 bg-[#F2F2F2] px-5 py-5 shadow-[inset_3px_0_0_0_#377CF3] md:px-6 md:py-6 ${poppins.className} ${className}`.trim()}
+      className={`rounded-2xl border border-[#377CF3]/25 bg-[#F2F2F2] px-5 py-5 shadow-[inset_3px_0_0_0_#377CF3] md:px-6 md:py-6 ${className}`.trim()}
       aria-labelledby={headingId}
       data-essentiel
     >

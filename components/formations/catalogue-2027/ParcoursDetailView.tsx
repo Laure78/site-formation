@@ -11,7 +11,7 @@ export function ParcoursDetailView({ parcours: p }: Props) {
   const content = getParcoursMetierTemplateContent(p.id);
   if (!content) {
     return (
-      <div className="mx-auto max-w-[80rem] px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px py-16">
         <p className="text-slate-600">Parcours introuvable ou en cours de mise à jour.</p>
       </div>
     );

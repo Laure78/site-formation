@@ -1,8 +1,9 @@
 /**
- * Applique supabase/migrations/079_veille_ao.sql
+ * Applique les migrations veille AO (079+ par défaut, ou fichiers passés en args).
  *
  * Usage :
  *   node --env-file=.env.local scripts/apply-veille-ao-migration.mjs
+ *   node --env-file=.env.local scripts/apply-veille-ao-migration.mjs 083_veille_ao_nature_sync.sql
  *
  * Prérequis : DATABASE_URL ou SUPABASE_DB_PASSWORD (+ NEXT_PUBLIC_SUPABASE_URL)
  *   ou SUPABASE_ACCESS_TOKEN (Management API)
@@ -15,7 +16,16 @@ import dotenv from 'dotenv';
 dotenv.config({ path: '.env.local' });
 dotenv.config({ path: '.env.local.save' });
 
-const FILE = '079_veille_ao.sql';
+const DEFAULT_FILES = [
+  '079_veille_ao.sql',
+  '080_veille_ao_recalculer_statuts_where.sql',
+  '081_veille_ao_recalculer_statuts_preserve_attribue.sql',
+  '082_veille_ao_avis_extras.sql',
+  '083_veille_ao_nature_sync.sql',
+];
+
+const FILES = process.argv.slice(2).filter((a) => a.endsWith('.sql'));
+const MIGRATIONS = FILES.length ? FILES : DEFAULT_FILES;
 
 function projectRefFromUrl(supabaseUrl) {
   return new URL(supabaseUrl).hostname.split('.')[0];
@@ -38,7 +48,22 @@ async function verify(client) {
     WHERE table_schema = 'veille_ao' AND table_name = 'avis'
   `);
   if (!rows.length) throw new Error('Table veille_ao.avis absente après migration');
-  console.log('  Vérif OK : veille_ao.avis');
+  const cols = await client.query(`
+    SELECT column_name
+    FROM information_schema.columns
+    WHERE table_schema = 'veille_ao' AND table_name = 'avis'
+      AND column_name IN ('nature_avis', 'departement_acheteur')
+    ORDER BY column_name
+  `);
+  console.log(
+    `  Vérif OK : veille_ao.avis (+ ${cols.rows.map((r) => r.column_name).join(', ') || 'sans 083'})`
+  );
+}
+
+async function applySql(sql, label, runQuery) {
+  console.log(`→ ${label}…`);
+  await runQuery(sql);
+  console.log(`  OK ${label}`);
 }
 
 async function runViaPostgres(databaseUrl) {
@@ -48,10 +73,12 @@ async function runViaPostgres(databaseUrl) {
   });
   await client.connect();
   try {
-    const sql = readFileSync(resolve('supabase/migrations', FILE), 'utf8');
-    console.log(`→ ${FILE}…`);
-    await client.query(sql);
-    console.log(`  OK ${FILE}`);
+    for (const file of MIGRATIONS) {
+      const sql = readFileSync(resolve('supabase/migrations', file), 'utf8');
+      await applySql(sql, file, (q) => client.query(q));
+    }
+    // PostgREST : recharger le cache schéma pour les nouvelles colonnes
+    await client.query(`NOTIFY pgrst, 'reload schema'`);
     await verify(client);
   } finally {
     await client.end();
@@ -59,24 +86,34 @@ async function runViaPostgres(databaseUrl) {
 }
 
 async function runViaManagementApi(token, projectRef) {
-  const sql = readFileSync(resolve('supabase/migrations', FILE), 'utf8');
-  console.log(`→ ${FILE} (Management API)…`);
-  const res = await fetch(
-    `https://api.supabase.com/v1/projects/${projectRef}/database/query`,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ query: sql }),
+  const runQuery = async (sql) => {
+    const res = await fetch(
+      `https://api.supabase.com/v1/projects/${projectRef}/database/query`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ query: sql }),
+      }
+    );
+    const text = await res.text();
+    if (!res.ok && res.status !== 201 && res.status !== 200) {
+      throw new Error(`HTTP ${res.status} — ${text.slice(0, 400)}`);
     }
-  );
-  const text = await res.text();
-  if (!res.ok && res.status !== 201 && res.status !== 200) {
-    throw new Error(`${FILE} : HTTP ${res.status} — ${text.slice(0, 400)}`);
+  };
+
+  for (const file of MIGRATIONS) {
+    const sql = readFileSync(resolve('supabase/migrations', file), 'utf8');
+    await applySql(sql, `${file} (Management API)`, runQuery);
   }
-  console.log(`  OK ${FILE}`);
+  try {
+    await runQuery(`NOTIFY pgrst, 'reload schema'`);
+    console.log('  Schema cache rechargé');
+  } catch (err) {
+    console.warn('  Reload schema cache :', err instanceof Error ? err.message : err);
+  }
 }
 
 async function main() {
@@ -99,9 +136,8 @@ Ajoute dans .env.local l'un de :
   - SUPABASE_DB_PASSWORD=... (avec NEXT_PUBLIC_SUPABASE_URL)
   - SUPABASE_ACCESS_TOKEN=... (Management API)
 
-Ou colle le contenu de supabase/migrations/079_veille_ao.sql
-dans le SQL Editor Supabase, puis :
-  npx tsx --env-file=.env.local scripts/import-ao/run-7jours.ts --upsert
+Ou colle le contenu de supabase/migrations/083_veille_ao_nature_sync.sql
+dans le SQL Editor Supabase, puis relance le workflow « Veille AO — import ».
 `);
   process.exit(1);
 }

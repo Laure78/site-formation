@@ -17,7 +17,7 @@ export function AccueilCtaFinalSection() {
 
   return (
     <section className="bg-white py-10 md:py-14" aria-labelledby="accueil-cta-final">
-      <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>
         <div className="accueil-maquette-cta-final relative overflow-hidden rounded-2xl bg-[#377CF3]">
           <div className="relative flex min-h-[13rem] items-center p-6 md:min-h-[16rem] md:p-10">
             <Image

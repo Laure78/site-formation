@@ -27,7 +27,7 @@ export const metadata = createPageMetadata({
 
 export default function QualiopiPage() {
   return (
-    <div className="px-4 py-10 sm:px-6 md:py-12 lg:px-8">
+    <div className="ofc-px py-10 md:py-12">
       <div className={OFC_SECTION_INNER}>
         <Breadcrumb
           className="mb-6 text-sm"

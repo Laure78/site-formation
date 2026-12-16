@@ -95,7 +95,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
       {/* Bloc 1 — Hero */}
       <section id="doe-hero" className="relative overflow-hidden bg-white" aria-labelledby="doe-h1">
         <div
-          className={`${OFC_SECTION_INNER} accueil-maquette__inner relative px-4 py-8 sm:px-6 md:py-10 lg:px-8`}
+          className={`${OFC_SECTION_INNER} accueil-maquette__inner relative py-8 md:py-10`}
         >
           <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] lg:gap-10">
             <div className="min-w-0">
@@ -167,7 +167,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
 
       {/* Bloc 2 — Chiffres clés */}
       <section className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-4 md:py-5" aria-label="Le tutoriel en un coup d’œil">
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {DOE_KEY_STATS.map(({ k, v }, idx) => {
               const Icon = BANDEAU_ICONS[idx] ?? FileText;
@@ -205,7 +205,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
         </nav>
       </AccueilMaquetteSection>
 
-      <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>
         <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,13.5rem)_minmax(0,1fr)] lg:items-start">
           <DoeSidebarNav className="sticky top-[calc(var(--site-header-height,4.5rem)+0.75rem)] hidden lg:block" />
 
@@ -660,7 +660,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
       ) : null}
 
       <section className="bg-white py-8 md:py-10" aria-labelledby="doe-cta-final">
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner px-4 sm:px-6 lg:px-8`}>
+        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>
           <div className="relative overflow-hidden rounded-2xl bg-[#071B42] p-6 md:p-8">
             <div className="relative z-10 max-w-xl">
               <h2 id="doe-cta-final" className="font-display text-xl font-extrabold text-white md:text-2xl">

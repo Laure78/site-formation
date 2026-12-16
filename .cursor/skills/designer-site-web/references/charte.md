@@ -5,7 +5,7 @@
 - Marque : Laure Olivié — OFC Création d’Entreprise
 - Présentiel Île-de-France (sessions inter Paris 12e)
 - Voix : Laure, 1re personne, concret, jamais condescendant
-- Typo : titres Outfit, corps Inter (fallbacks system)
+- Typo : Inter partout (corps + titres, fallbacks system)
 - CTA visio : « Prenez RDV » · devis : « Demander un devis »
 
 Fichiers : `app/globals.css`, `lib/ofc-section-classes.ts`, `lib/ofc-interaction-classes.ts`.

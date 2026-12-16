@@ -1,11 +1,4 @@
-import { Poppins } from 'next/font/google';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
 
 type BlogCTAProps = {
   className?: string;
@@ -25,7 +18,7 @@ export function BlogCTA({ className = '', articleSlug, idSuffix = 'end' }: BlogC
 
   return (
     <aside
-      className={`rounded-[12px] bg-[#D4E3FC] p-6 ${poppins.className} ${className}`.trim()}
+      className={`rounded-[12px] bg-[#D4E3FC] p-6 ${className}`.trim()}
       aria-labelledby={titleId}
     >
       <h3

@@ -51,7 +51,7 @@ export function Niv11MaquetteMetierCards({ formationTitle, pdfHref }: Props) {
   );
 
   return (
-    <div className="mx-auto max-w-[80rem] space-y-10 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[80rem] space-y-10 ofc-px">
       <section aria-labelledby="niv11-metiers-title">
         <h2 id="niv11-metiers-title" className="ofc-type-h2 text-center text-[#101936] md:text-left">
           Une formation concrète pour structurer vos missions AMO avec l&apos;IA

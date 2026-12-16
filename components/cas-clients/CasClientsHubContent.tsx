@@ -30,8 +30,8 @@ import {
 import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
 
-/** Conteneur hub — même largeur / padding que les autres pages vitrine. */
-const HUB_INNER = `${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`;
+/** Conteneur hub — largeur vitrine ; les marges latérales viennent de `.ofc-section`. */
+const HUB_INNER = OFC_SECTION_INNER;
 
 function splitTitle(full: string, accent: string) {
   const idx = full.indexOf(accent);

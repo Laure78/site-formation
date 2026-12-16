@@ -51,7 +51,7 @@ export default function BarometreIaBtpIdfPage() {
   ]);
 
   return (
-    <div className={`${OFC_EDITORIAL} px-4 py-10 sm:px-6 md:py-12 lg:px-8`}>
+    <div className={`${OFC_EDITORIAL} ofc-px py-10 md:py-12`}>
       <div className={OFC_SECTION_INNER}>
         <JsonLd id="schema-barometre-ia-btp-idf" schema={getBarometrePageJsonLd()} />
         <JsonLd id="schema-barometre-breadcrumb" schema={breadcrumb} />

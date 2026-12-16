@@ -36,7 +36,7 @@ export function RessourcesHubMain({ guides, libraryResources, initialSearch = ''
         aria-label="Recherche et filtres"
         className="border-b border-slate-100 bg-white py-6 md:py-8"
       >
-        <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[80rem] ofc-px">
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">
               <RessourcesHubSearchField variant="bar" />

@@ -8,7 +8,7 @@ export function FormationsCatalogueBottomCta() {
       aria-labelledby="formations-catalogue-cta-fin"
       className="relative overflow-hidden bg-[#101936] py-12 sm:py-14"
     >
-      <div className="mx-auto flex max-w-[80rem] flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
+      <div className="mx-auto flex max-w-[80rem] flex-col items-start justify-between gap-6 ofc-px lg:flex-row lg:items-center lg:gap-10">
         <div className="max-w-3xl">
           <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white/80">
             Formez vos équipes à l’IA

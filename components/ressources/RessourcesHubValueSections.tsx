@@ -7,7 +7,7 @@ import { LINKS } from '@/lib/internal-links';
 /** Blocs « prêtes à l'emploi » + bandeau bleu clair. */
 export function RessourcesHubValueSections() {
   return (
-    <div className="mx-auto max-w-[80rem] space-y-14 px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-[80rem] space-y-14 ofc-px py-12 sm:py-14">
       <section aria-labelledby="ressources-pretes-title">
         <RessourcesMaquetteSectionTitle
           id="ressources-pretes-title"

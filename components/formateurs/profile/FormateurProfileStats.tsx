@@ -24,7 +24,7 @@ export function FormateurProfileStats({ formateur }: Props) {
       className={FORMATEUR_PROFILE_REASSURANCE_STRIP}
       aria-label="Indicateurs profil formateur"
     >
-      <div className={`${OFC_SECTION_INNER} max-w-6xl px-4 py-4 sm:px-6 md:py-5 lg:px-8`}>
+      <div className={`${OFC_SECTION_INNER} max-w-6xl py-4 md:py-5`}>
         <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">
           {items.map(({ Icon, label }) => (
             <li key={label} className="flex min-w-0 items-center gap-3">

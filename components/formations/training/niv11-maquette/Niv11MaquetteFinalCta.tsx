@@ -32,7 +32,7 @@ export function Niv11MaquetteFinalCta({ formationTitle, pdfHref }: Props) {
   return (
     <section
       aria-labelledby="niv11-cta-final-title"
-      className="mx-auto max-w-[80rem] px-4 pb-6 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[80rem] ofc-px pb-6"
     >
       <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] px-6 py-10 text-center md:px-10">
         <h2

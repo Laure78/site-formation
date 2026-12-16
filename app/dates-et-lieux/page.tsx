@@ -89,7 +89,7 @@ export default async function DatesEtLieuxPage() {
         />
       ) : null}
 
-      <div className="mx-auto max-w-[80rem] px-4 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px pt-4">
         <Breadcrumb items={breadcrumbItems} omitJsonLd showVisual className="text-sm" />
       </div>
 

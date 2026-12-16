@@ -14,7 +14,7 @@ export function Niv13AgentsCasPratiques() {
       className="scroll-mt-24"
       aria-labelledby="niv13-cas-pratiques-title"
     >
-      <div className="mx-auto max-w-[80rem] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[80rem] ofc-px">
         <h2 id="niv13-cas-pratiques-title" className="ofc-type-h2 text-[#101936]">
           Trois cas pratiques au choix
         </h2>

@@ -15,7 +15,7 @@ export function AccueilIntraBandeauSection() {
     >
       <RevealShell
         distance={ACCUEIL_MOTION_REVEAL.distance}
-        className={`${OFC_SECTION_INNER} accueil-maquette__inner flex flex-col items-start justify-between gap-4 px-4 sm:px-6 md:flex-row md:items-center lg:px-8`}
+        className={`${OFC_SECTION_INNER} accueil-maquette__inner flex flex-col items-start justify-between gap-4 md:flex-row md:items-center`}
       >
         <div className="max-w-2xl">
           <h2
