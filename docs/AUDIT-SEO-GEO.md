@@ -179,6 +179,14 @@ Objectifs non atteints volontairement :
 
 ---
 
+## Suite 16/12 (après « continu »)
+
+- Redirect 301 `/formations/parcours/amo-btp` → `/formations` (aligné CDT / référent).
+- Retrait des blocs « En bref » morts : CR chantier, DCE, devis, landing construction.
+- Landing `/formation-ia-construction` : lien contextuel vers le pilier `/formation-ia-btp` (sans 301 — arbitrage ouvert).
+- Contre-audit : `npm run audit:seo` + `check:links` → **OK**.
+- `npm run build` : compilation Turbopack OK ; phase TypeScript longue / non finalisée dans la session (lock `.next` possible si un autre build tourne). Relancer le build avant déploiement.
+
 ## Actions après déploiement
 
 1. Vérifier dans GSC que le sitemap `https://www.laureolivie.fr/sitemap.xml` est lu sans erreur.
