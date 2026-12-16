@@ -27,8 +27,11 @@ import {
   OFC_TYPE_H2,
   OFC_TYPE_LEAD,
 } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC, OFC_SECTION_INNER, OFC_SECTION_INNER_WIDE } from '@/lib/ofc-section-classes';
+import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
+
+/** Conteneur hub — même largeur / padding que les autres pages vitrine. */
+const HUB_INNER = `${OFC_SECTION_INNER} px-4 sm:px-6 lg:px-8`;
 
 function splitTitle(full: string, accent: string) {
   const idx = full.indexOf(accent);
@@ -42,8 +45,7 @@ function splitTitle(full: string, accent: string) {
 
 export function CasClientsHubContent() {
   const cards = getCasClientHubCards();
-  /** Photo HD existante (chantier / tablette) — évite le bandeau 406×162 trop léger. */
-  const heroPhoto = PHOTOS.accueilCtaFinalChantier;
+  const heroPhoto = PHOTOS.casClientsHubHero2026;
   const h1 = splitTitle(CAS_CLIENTS_HUB.h1, CAS_CLIENTS_HUB.h1Accent);
   const pedagogy = splitTitle(CAS_CLIENTS_HUB.pedagogyTitle, CAS_CLIENTS_HUB.pedagogyTitleAccent);
   const finalCta = splitTitle(CAS_CLIENTS_HUB.finalCtaTitle, CAS_CLIENTS_HUB.finalCtaTitleAccent);
@@ -63,8 +65,8 @@ export function CasClientsHubContent() {
               'radial-gradient(ellipse 80% 60% at 85% 20%, rgba(55,124,243,0.14), transparent 55%)',
           }}
         />
-        <div className={`${OFC_SECTION_INNER_WIDE} relative py-12 md:py-16 lg:py-20`}>
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+        <div className={`${HUB_INNER} relative py-10 md:py-14 lg:py-16`}>
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
             <div className="ofc-hero-enter max-w-xl">
               <p className={`${OFC_EYEBROW} text-[#377CF3]`}>{CAS_CLIENTS_HUB.eyebrow}</p>
               <h1
@@ -93,15 +95,15 @@ export function CasClientsHubContent() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+            <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80">
                 <Image
                   src={heroPhoto.src}
                   alt={heroPhoto.alt}
                   width={heroPhoto.width}
                   height={heroPhoto.height}
-                  className="h-full w-full object-cover object-[50%_30%]"
-                  sizes="(max-width: 1024px) 90vw, 520px"
+                  className="h-full w-full object-cover object-center"
+                  sizes="(max-width: 1024px) 90vw, 480px"
                   priority
                   fetchPriority="high"
                   quality={78}
@@ -113,7 +115,7 @@ export function CasClientsHubContent() {
 
         {/* Trust bar */}
         <div className="border-t border-[#DCE4EF]/90 bg-[#F2F2F2]/80">
-          <div className={`${OFC_SECTION_INNER_WIDE} py-5 md:py-6`}>
+          <div className={`${HUB_INNER} py-5 md:py-6`}>
             <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
               {CAS_CLIENTS_TRUST_ITEMS.map((item) => (
                 <li
@@ -137,7 +139,7 @@ export function CasClientsHubContent() {
         className={`${OFC_SEC.white} scroll-mt-28`}
         aria-labelledby="cas-clients-filtres-titre"
       >
-        <div className={OFC_SECTION_INNER_WIDE}>
+        <div className={OFC_SECTION_INNER}>
           <CasClientsFilterGrid
             cards={cards}
             filtersTitle={CAS_CLIENTS_HUB.filtersTitle}
@@ -148,7 +150,7 @@ export function CasClientsHubContent() {
 
       {/* ——— Pédagogie ——— */}
       <section className={OFC_SEC.muted} aria-labelledby="cas-clients-pedagogie-titre">
-        <div className={OFC_SECTION_INNER_WIDE}>
+        <div className={OFC_SECTION_INNER}>
           <RevealShell className="mx-auto max-w-3xl text-center">
             <h2
               id="cas-clients-pedagogie-titre"
@@ -200,7 +202,7 @@ export function CasClientsHubContent() {
 
       {/* ——— Études de cas détaillées (maillage SEO) ——— */}
       <section className={OFC_SEC.white} aria-labelledby="cas-clients-etudes-titre">
-        <div className={`${OFC_SECTION_INNER} max-w-[75rem]`}>
+        <div className={OFC_SECTION_INNER}>
           <RevealShell>
             <h2 id="cas-clients-etudes-titre" className={OFC_TYPE_H2}>
               Études de cas détaillées
@@ -224,7 +226,7 @@ export function CasClientsHubContent() {
         aria-labelledby="cas-clients-cta-titre"
       >
         <div
-          className={`${OFC_SECTION_INNER_WIDE} flex flex-col items-center gap-8 py-12 md:flex-row md:justify-between md:gap-10 md:py-14`}
+          className={`${HUB_INNER} flex flex-col items-center gap-8 py-10 md:flex-row md:justify-between md:gap-10 md:py-12`}
         >
           <div className="flex items-start gap-5 text-center md:text-left">
             <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-[8px] border border-white/15 bg-white/5 text-[#377CF3] sm:inline-flex">

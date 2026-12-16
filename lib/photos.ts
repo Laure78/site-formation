@@ -1323,6 +1323,70 @@ export const PHOTOS = {
     height: 1024,
   },
 
+  /** Hub `/cas-clients` — hero (session présentiel BTP). */
+  casClientsHubHero2026: {
+    src: '/images/cas-clients/cas-client-hub-hero.webp',
+    alt: 'Professionnels du BTP en session formation IA — ordinateurs et plans',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte maîtrise d’œuvre / CCTP. */
+  casClientMoePlansBureau2026: {
+    src: '/images/cas-clients/cas-client-moe-plans-bureau.webp',
+    alt: 'Maître d’œuvre et conducteur de travaux sur plans et CCTP — formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte MOEX logements. */
+  casClientMoexLogements2026: {
+    src: '/images/cas-clients/cas-client-moex-logements.webp',
+    alt: 'MOEX sur chantier de logements collectifs avec tablette — formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte étanchéité toiture. */
+  casClientEtancheiteToiture2026: {
+    src: '/images/cas-clients/cas-client-etancheite-toiture.webp',
+    alt: 'Équipe étanchéité sur toiture-terrasse avec plans — formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte patrimoine / monuments historiques. */
+  casClientPatrimoineMh2026: {
+    src: '/images/cas-clients/cas-client-patrimoine-mh.webp',
+    alt: 'Restauration patrimoine sur échafaudage — appels d’offres formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte maçonnerie / gros œuvre. */
+  casClientMaconnerieEssonne2026: {
+    src: '/images/cas-clients/cas-client-maconnerie-essonne.webp',
+    alt: 'Équipe maçonnerie sur chantier avec tablette — formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte administratif de chantier. */
+  casClientAdminChantier2026: {
+    src: '/images/cas-clients/cas-client-admin-chantier.webp',
+    alt: 'Administratif de chantier au bureau avec dossiers et casque — formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
+  /** Hub `/cas-clients` — carte menuiserie / charpente. */
+  casClientMenuiserieCharpente2026: {
+    src: '/images/cas-clients/cas-client-menuiserie-charpente.webp',
+    alt: 'Menuiserie et charpente bois — devis et plans en atelier, formation IA BTP',
+    width: 1152,
+    height: 864,
+  },
+
 };
 
 export type PhotoKey = keyof typeof PHOTOS;

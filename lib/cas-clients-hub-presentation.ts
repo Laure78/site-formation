@@ -109,7 +109,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: 'Claude Pro + compétences',
     metiers: ['maitrise-oeuvre'],
     usages: ['cctp-dpgf', 'comptes-rendus', 'documentation'],
-    photo: PHOTOS.formationsCatalogueCarteMaitriseOeuvreCctpDpgf2026,
+    photo: PHOTOS.casClientMoePlansBureau2026,
     icon: 'blueprint',
   },
   'ia-moex-logements-collectifs': {
@@ -118,7 +118,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '4 h',
     metiers: ['moex', 'maitrise-oeuvre'],
     usages: ['appels-offres', 'comptes-rendus', 'documentation'],
-    photo: PHOTOS.formationNiv05IaMaitriseOeuvre2026,
+    photo: PHOTOS.casClientMoexLogements2026,
     icon: 'hardhat',
   },
   'ia-fonctions-support-etancheite': {
@@ -127,7 +127,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '7 h',
     metiers: ['fonctions-support', 'entreprise-btp'],
     usages: ['administratif', 'documentation'],
-    photo: PHOTOS.btpFormationChantierEquipe2026,
+    photo: PHOTOS.casClientEtancheiteToiture2026,
     icon: 'shield',
   },
   'ia-appels-offres-monument-historique': {
@@ -136,7 +136,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '4 h',
     metiers: ['patrimoine', 'entreprise-btp'],
     usages: ['appels-offres', 'devis', 'documentation'],
-    photo: PHOTOS.formationIaAppelsOffresBtpHero2026,
+    photo: PHOTOS.casClientPatrimoineMh2026,
     icon: 'landmark',
   },
   'ia-entreprise-maconnerie-essonne': {
@@ -145,7 +145,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '2 sessions',
     metiers: ['entreprise-btp'],
     usages: ['devis', 'comptes-rendus', 'administratif'],
-    photo: PHOTOS.accueilCarteParcoursMetiers,
+    photo: PHOTOS.casClientMaconnerieEssonne2026,
     icon: 'building',
   },
   'ia-administratif-chantier-essonne': {
@@ -154,7 +154,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '2 × 4 h',
     metiers: ['entreprise-btp'],
     usages: ['administratif', 'devis', 'comptes-rendus'],
-    photo: PHOTOS.etudesCasHubCompteRenduVocal2026,
+    photo: PHOTOS.casClientAdminChantier2026,
     icon: 'clipboard',
   },
   'ia-niveau-1-entreprise-val-d-oise': {
@@ -163,7 +163,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '4 h',
     metiers: ['entreprise-btp'],
     usages: ['administratif', 'devis'],
-    photo: PHOTOS.etudesCasHubFormationIaBtp2026,
+    photo: PHOTOS.accueilCarteFormationsIa,
     icon: 'users',
   },
   'ia-menuiserie-charpente-cpb-ffb': {
@@ -172,7 +172,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '2 sessions',
     metiers: ['tous-corps-etat', 'entreprise-btp'],
     usages: ['devis', 'documentation', 'administratif'],
-    photo: PHOTOS.formationEntreprise,
+    photo: PHOTOS.casClientMenuiserieCharpente2026,
     icon: 'wood',
   },
   'ia-entreprises-batiment-ffb': {
@@ -181,7 +181,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     dureeLabel: '4 h',
     metiers: ['tous-corps-etat', 'entreprise-btp'],
     usages: ['devis', 'administratif'],
-    photo: PHOTOS.accueilEtudeCasFfbLaureIntervention,
+    photo: PHOTOS.etudesCasHubFormationIaBtp2026,
     icon: 'layers',
   },
 };
