@@ -1,25 +1,30 @@
 /**
- * Menu « Formations » — catalogue, niveaux, intra et parcours métiers.
+ * Menu « Formations » — fiches catalogue nommées, intra et parcours métiers.
  */
-import { buildFormationsIaNiveauHref } from '@/lib/catalogue-filter-url';
-import { FORMATIONS_NIVEAUX_IA } from '@/lib/formations-niveaux-ia';
+import { getCatalogueFormationsNavLinks } from '@/lib/catalogue-formations-nav';
 import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
 import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 
-const FORMATIONS_CATALOGUE_LINKS: readonly HeaderNavLink[] = [
-  {
-    href: LINKS.formations,
-    label: 'Toutes les formations IA BTP',
-    title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
-  },
-  ...FORMATIONS_NIVEAUX_IA.map((def) => ({
-    href: buildFormationsIaNiveauHref(def.niveau),
-    label: def.labelComplet,
-    title: `${def.labelComplet} — formations catalogue`,
-  })),
-] as const;
+function buildCatalogueFormationLinks(at: Date = new Date()): readonly HeaderNavLink[] {
+  return getCatalogueFormationsNavLinks(at).map((formation) => ({
+    href: formation.href,
+    label: formation.label,
+    title: formation.label,
+  }));
+}
+
+function buildFormationsCatalogueColumnLinks(at: Date = new Date()): readonly HeaderNavLink[] {
+  return [
+    {
+      href: LINKS.formations,
+      label: 'Toutes les formations IA BTP',
+      title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
+    },
+    ...buildCatalogueFormationLinks(at),
+  ];
+}
 
 const FORMATIONS_MODALITES_LINKS: readonly HeaderNavLink[] = [
   {
@@ -34,11 +39,13 @@ function formationsParcoursLinks(): readonly HeaderNavLink[] {
   return buildParcoursNavChildren();
 }
 
-/** Desktop — catalogue / niveaux, puis intra et parcours (ouvertures distinguées par badge). */
-export function buildFormationsIaNavMegaColumns(): readonly HeaderMegaColumn[] {
+/** Desktop — fiches catalogue nommées, puis intra et parcours. */
+export function buildFormationsIaNavMegaColumns(
+  at: Date = new Date(),
+): readonly HeaderMegaColumn[] {
   const parcours = formationsParcoursLinks();
   return [
-    { title: 'Catalogue de formations', links: FORMATIONS_CATALOGUE_LINKS },
+    { title: 'Catalogue de formations', links: buildFormationsCatalogueColumnLinks(at) },
     {
       title: 'Intra et parcours métiers',
       links: [...FORMATIONS_MODALITES_LINKS, ...parcours],
@@ -47,14 +54,16 @@ export function buildFormationsIaNavMegaColumns(): readonly HeaderMegaColumn[] {
 }
 
 /** Mobile — groupes accordéon. */
-export function buildFormationsIaMobileNavGroups(): readonly HeaderNavLink[] {
+export function buildFormationsIaMobileNavGroups(
+  at: Date = new Date(),
+): readonly HeaderNavLink[] {
   const parcours = formationsParcoursLinks();
   return [
     {
       href: LINKS.formations,
       label: 'Catalogue de formations',
       title: 'Catalogue des formations IA BTP',
-      children: FORMATIONS_CATALOGUE_LINKS,
+      children: buildFormationsCatalogueColumnLinks(at),
     },
     {
       href: `${LINKS.formations}#plan-formation-entreprise`,

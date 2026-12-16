@@ -136,15 +136,14 @@ export function headerUtilityOrganismeIsActive(pathname: string): boolean {
 }
 
 function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
-  void at;
   const items: HeaderNavItem[] = [
     {
       id: 'formations',
       label: 'Formations',
       href: LINKS.formations,
       isActive: formationsNavActive,
-      megaColumns: buildFormationsIaNavMegaColumns(),
-      children: buildFormationsIaMobileNavGroups(),
+      megaColumns: buildFormationsIaNavMegaColumns(at),
+      children: buildFormationsIaMobileNavGroups(at),
       hideDropdownHeading: true,
       hideMegaColumnTitles: true,
       dropdownPanelFormations: true,
