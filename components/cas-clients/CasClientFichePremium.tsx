@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
+import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { HomeFaqDetailsList } from '@/components/landing/HomeFaqDetailsList';
 import {
   casClientByline,
@@ -8,9 +9,11 @@ import {
   getCasClientBySlug,
   type CasClientFiche,
   type CasClientLivrableCard,
+  type CasClientModule,
 } from '@/lib/cas-clients';
 import { LINKS } from '@/lib/internal-links';
 import {
+  OFC_CTA_SECONDARY,
   OFC_EYEBROW,
   OFC_LINK,
   OFC_TYPE_H2,
@@ -25,10 +28,63 @@ type Props = {
 };
 
 const NAVY = '#081A3D';
+const ACCENT = '#377CF3';
+
+function ModuleIcon({ index }: { index: number }) {
+  const common = 'h-6 w-6 text-[#377CF3]';
+  if (index % 4 === 0) {
+    return (
+      <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d="M4 5.5h16v13H4v-13Z"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        />
+        <path d="M8 9.5h8M8 12.5h8M8 15.5h5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (index % 4 === 1) {
+    return (
+      <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d="M12 4.5v15M7 9.5l5-5 5 5"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M5 19.5h14" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (index % 4 === 2) {
+    return (
+      <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d="M7 3.5h7.5L19 8v12.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        />
+        <path d="M14.5 3.5V8H19" stroke="currentColor" strokeWidth="1.75" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M12 3.5 19.5 7v5.2c0 4.3-3 7.8-7.5 9.3-4.5-1.5-7.5-5-7.5-9.3V7L12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function LivrableIcon({ icon }: { icon: CasClientLivrableCard['icon'] }) {
   const common = 'h-7 w-7 text-[#377CF3]';
-  if (icon === 'charte') {
+  if (icon === 'charte' || icon === 'document') {
     return (
       <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
@@ -41,19 +97,33 @@ function LivrableIcon({ icon }: { icon: CasClientLivrableCard['icon'] }) {
       </svg>
     );
   }
-  if (icon === 'competences') {
+  if (icon === 'competences' || icon === 'laptop') {
     return (
       <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
-          d="M4 8.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-10Z"
+          d="M4 5.5h16v11H4v-11Z"
           stroke="currentColor"
           strokeWidth="1.75"
         />
+        <path d="M2.5 18.5h19" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (icon === 'layers') {
+    return (
+      <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
-          d="M9 8.5V7a3 3 0 0 1 6 0v1.5"
+          d="m12 4 8 4.5-8 4.5-8-4.5L12 4Z"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinejoin="round"
+        />
+        <path
+          d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"
           stroke="currentColor"
           strokeWidth="1.75"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     );
@@ -78,29 +148,95 @@ function LivrableIcon({ icon }: { icon: CasClientLivrableCard['icon'] }) {
 }
 
 function relatedFiches(fiche: CasClientFiche): CasClientFiche[] {
-  const premium = fiche.premium;
-  const slugs =
-    premium?.relatedCasSlugs?.filter((s) => s !== fiche.slug) ??
-    [];
-  const fromSlugs = slugs
+  const slugs = fiche.premium?.relatedCasSlugs?.filter((s) => s !== fiche.slug) ?? [];
+  return slugs
     .map((slug) => getCasClientBySlug(slug))
     .filter((f): f is CasClientFiche => f != null)
     .slice(0, 3);
-  return fromSlugs;
+}
+
+function ModuleCard({
+  module,
+  index,
+  ressource,
+}: {
+  module: CasClientModule;
+  index: number;
+  ressource?: CasClientModule['ressource'];
+}) {
+  return (
+    <li className="flex h-full flex-col rounded-[12px] border border-[#DAE3F0] bg-white p-6 shadow-[0_8px_24px_-18px_rgba(8,26,61,0.2)] transition-shadow motion-safe:hover:shadow-[0_12px_28px_-16px_rgba(8,26,61,0.28)]">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex h-11 w-11 items-center justify-center rounded-[8px] bg-[#EFF6FF]">
+          <ModuleIcon index={index} />
+        </div>
+        <span className="inline-flex items-center rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#377CF3]">
+          {module.duree}
+        </span>
+      </div>
+      <h3 className="mt-4 font-display text-lg font-bold text-[#081A3D]">{module.title}</h3>
+      {module.exercices.length > 0 ? (
+        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ofc-ink-muted">
+          {module.exercices.map((item) => (
+            <li key={item} className="flex gap-2">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-sm bg-[#081A3D]" aria-hidden />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {module.livrables.length > 0 ? (
+        <div className="mt-4 border-t border-[#DAE3F0] pt-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#081A3D]">Livrables</p>
+          <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ofc-ink-muted">
+            {module.livrables.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {ressource ? (
+        <p className="mt-auto pt-4">
+          <Link
+            href={ressource.href}
+            className={`${OFC_LINK} inline-flex items-center gap-1.5 text-sm font-semibold`}
+          >
+            {ressource.label}
+            <span aria-hidden>→</span>
+          </Link>
+        </p>
+      ) : null}
+    </li>
+  );
 }
 
 /**
- * Présentation premium d’une fiche cas client — sections facultatives.
- * Header / footer / fil d’Ariane global inchangés.
+ * Fiche cas client — direction artistique maquette (hero 2 col., infos clés,
+ * enjeux / solution, programme sur mesure, résultats, livrables, FAQ, CTA).
  */
 export function CasClientFichePremium({ fiche }: Props) {
   const premium = fiche.premium;
   if (!premium) return null;
 
-  const photoKey = premium.heroPhotoKey ?? 'casClientAdminChantier2026';
+  const photoKey = premium.heroPhotoKey ?? 'casClientsHubHero2026';
   const photo = PHOTOS[photoKey];
   const related = relatedFiches(fiche);
   const faqItems = fiche.faq.map((item) => ({ q: item.question, a: item.answer }));
+  const programmeHref = premium.programmeSurMesureHref ?? '#programme-sur-mesure';
+  const reservedHrefs = new Set<string>(fiche.formationsLiees.map((l) => l.href));
+  if (premium.formationCatalogue) reservedHrefs.add(premium.formationCatalogue.href);
+  const moduleRessources = (premium.programme?.modules ?? []).map((module) => {
+    const href = module.ressource?.href;
+    if (!href || reservedHrefs.has(href)) return undefined;
+    reservedHrefs.add(href);
+    return module.ressource;
+  });
+
+  const hasResultats =
+    premium.resultatsVerifies != null && premium.resultatsVerifies.length > 0;
+  const showGainsDisclaimer = Boolean(fiche.showGainsDisclaimer && hasResultats);
+  const catalogueHref = premium.formationCatalogue?.href;
+  const formationsAside = fiche.formationsLiees.filter((lien) => lien.href !== catalogueHref);
 
   return (
     <article>
@@ -123,19 +259,18 @@ export function CasClientFichePremium({ fiche }: Props) {
                 {premium.lead}
               </p>
               <p className="mt-3 text-sm text-ofc-ink-subtle">{casClientByline(fiche.dateModified)}</p>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <CtaVisio src={fiche.ctaSrc} variant="primary" />
+                <a href={programmeHref} className={OFC_CTA_SECONDARY}>
+                  Voir le programme sur mesure
+                </a>
               </div>
             </div>
             <figure className="relative">
               <div className="overflow-hidden rounded-[12px] border border-[#DAE3F0] bg-[#F2F2F2] shadow-[0_12px_40px_-24px_rgba(8,26,61,0.35)]">
                 <Image
                   src={photo.src}
-                  alt={
-                    photoKey === 'casClientAdminChantier2026'
-                      ? 'Fonctions support BTP au bureau avec dossiers — IA dans l’étanchéité (illustration)'
-                      : photo.alt
-                  }
+                  alt={photo.alt}
                   width={photo.width ?? 1152}
                   height={photo.height ?? 864}
                   priority
@@ -153,19 +288,25 @@ export function CasClientFichePremium({ fiche }: Props) {
         </div>
       </section>
 
-      {/* —— 2. Chiffres —— */}
+      {/* —— 2. Informations clés —— */}
       {premium.chiffresCles && premium.chiffresCles.length > 0 ? (
-        <section className="border-y border-[#DAE3F0] bg-[#F2F2F2]" aria-label="L’entreprise en chiffres">
+        <section
+          className="border-y border-[#DAE3F0] bg-white"
+          aria-label="Informations clés de la formation"
+        >
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px] py-8 md:py-10`}>
             <ul className="grid gap-8 sm:grid-cols-3 sm:gap-0">
               {premium.chiffresCles.map((item, index) => (
                 <li
-                  key={item.label}
+                  key={`${item.value}-${item.label}`}
                   className={`text-center sm:px-6 ${
                     index > 0 ? 'sm:border-l sm:border-[#DAE3F0]' : ''
                   }`}
                 >
-                  <p className="font-display text-3xl font-bold tracking-tight text-[#377CF3] md:text-4xl">
+                  <p
+                    className="font-display text-3xl font-bold tracking-tight md:text-4xl"
+                    style={{ color: ACCENT }}
+                  >
                     {item.value}
                   </p>
                   <p className="mt-2 text-sm font-medium text-[#081A3D] md:text-base">{item.label}</p>
@@ -176,24 +317,24 @@ export function CasClientFichePremium({ fiche }: Props) {
         </section>
       ) : null}
 
-      {/* —— 3. Enjeux / réponse —— */}
+      {/* —— 3. Enjeux / solution —— */}
       {(premium.enjeux.length > 0 || premium.reponse.length > 0) && (
-        <section className={OFC_SEC.white} aria-labelledby="cas-enjeux-reponse">
+        <section className={OFC_SEC.muted} aria-labelledby="cas-enjeux-reponse">
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
-            <h2 id="cas-enjeux-reponse" className="sr-only">
-              Enjeux et réponse apportée
+            <h2 id="cas-enjeux-reponse" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
+              Une réponse concrète aux enjeux métier
             </h2>
-            <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
               {premium.enjeux.length > 0 ? (
                 <div className="rounded-[12px] border border-[#DAE3F0] bg-white p-6 sm:p-8">
                   <h3 className={`${OFC_TYPE_H3} text-[#081A3D]`}>
-                    {premium.enjeuxTitle ?? 'Les enjeux de l’entreprise'}
+                    {premium.enjeuxTitle ?? 'Les enjeux métier'}
                   </h3>
                   <ul className="mt-5 space-y-3">
                     {premium.enjeux.map((item) => (
                       <li key={item} className="flex gap-3 text-base leading-relaxed text-ofc-ink-muted">
                         <span
-                          className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#377CF3]"
+                          className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#081A3D]"
                           aria-hidden
                         />
                         <span>{item}</span>
@@ -203,18 +344,15 @@ export function CasClientFichePremium({ fiche }: Props) {
                 </div>
               ) : null}
               {premium.reponse.length > 0 ? (
-                <div
-                  className="rounded-[12px] p-6 text-white sm:p-8"
-                  style={{ backgroundColor: NAVY }}
-                >
-                  <h3 className="font-display text-xl font-bold tracking-tight text-white md:text-2xl">
-                    {premium.reponseTitle ?? 'La réponse apportée'}
+                <div className="rounded-[12px] border border-[#DAE3F0] bg-white p-6 sm:p-8">
+                  <h3 className={`${OFC_TYPE_H3} text-[#081A3D]`}>
+                    {premium.reponseTitle ?? 'La solution déployée'}
                   </h3>
                   <ul className="mt-5 space-y-3">
                     {premium.reponse.map((item) => (
-                      <li key={item} className="flex gap-3 text-base leading-relaxed text-white/95">
+                      <li key={item} className="flex gap-3 text-base leading-relaxed text-ofc-ink-muted">
                         <span
-                          className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#377CF3]"
+                          className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#377CF3]"
                           aria-hidden
                         />
                         <span>{item}</span>
@@ -228,12 +366,80 @@ export function CasClientFichePremium({ fiche }: Props) {
         </section>
       )}
 
-      {/* —— 4. Livrables —— */}
-      {premium.livrableCards && premium.livrableCards.length > 0 ? (
-        <section className={OFC_SEC.muted} aria-labelledby="cas-livrables-titre">
+      {/* —— 4. Programme sur mesure —— */}
+      {premium.programme && premium.programme.modules.length > 0 ? (
+        <section
+          id="programme-sur-mesure"
+          className={`${OFC_SEC.white} scroll-mt-[calc(var(--site-header-height)+1rem)]`}
+          aria-labelledby="cas-programme-titre"
+        >
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
-            <h2 id="cas-livrables-titre" className={OFC_TYPE_H2}>
-              Livrables et outils métiers
+            <div className="max-w-3xl">
+              <h2 id="cas-programme-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
+                {premium.programme.title ?? 'Programme de formation sur mesure'}
+              </h2>
+              <p className="mt-2 text-sm text-ofc-ink-subtle md:text-base">{premium.programme.meta}</p>
+              {premium.programme.distinctionCatalogue ? (
+                <p className="mt-4 text-base leading-relaxed text-ofc-ink-muted">
+                  {premium.programme.distinctionCatalogue}
+                </p>
+              ) : null}
+            </div>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+              {premium.programme.modules.map((module, index) => (
+                <ModuleCard
+                  key={module.title}
+                  module={module}
+                  index={index}
+                  ressource={moduleRessources[index]}
+                />
+              ))}
+            </ul>
+            {premium.formationCatalogue ? (
+              <div className="mt-10 flex justify-center">
+                <Link href={premium.formationCatalogue.href} className={OFC_CTA_SECONDARY}>
+                  Voir la formation catalogue
+                </Link>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {/* —— 5. Résultats documentés —— */}
+      <section className={OFC_SEC.muted} aria-labelledby="cas-resultats-titre">
+        <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
+          <h2 id="cas-resultats-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
+            {premium.resultatsTitle ?? 'Résultats documentés'}
+          </h2>
+          {hasResultats ? (
+            <>
+              <ul className="mt-6 space-y-3">
+                {premium.resultatsVerifies!.map((item) => (
+                  <li key={item} className="flex gap-3 text-base leading-relaxed text-ofc-ink-muted">
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#377CF3]" aria-hidden />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              {showGainsDisclaimer ? <DisclaimerGains className="mt-6" /> : null}
+            </>
+          ) : (
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-ofc-ink-muted">
+              Aucun résultat chiffré propre à cette entreprise n’est publié ici : les indicateurs
+              parfois cités ailleurs ne sont pas repris faute de mesure documentée pour ce client.
+              Les livrables ci-dessous ont été produits en séance.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* —— 6. Livrables opérationnels —— */}
+      {premium.livrableCards && premium.livrableCards.length > 0 ? (
+        <section className={OFC_SEC.white} aria-labelledby="cas-livrables-titre">
+          <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
+            <h2 id="cas-livrables-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
+              Les livrables opérationnels
             </h2>
             <ul className="mt-8 grid gap-5 md:grid-cols-3">
               {premium.livrableCards.map((card) => (
@@ -255,70 +461,7 @@ export function CasClientFichePremium({ fiche }: Props) {
         </section>
       ) : null}
 
-      {/* —— 5. Usages métier —— */}
-      {premium.usagesMetier && premium.usagesMetier.length > 0 ? (
-        <section className={OFC_SEC.white} aria-labelledby="cas-usages-titre">
-          <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
-            <h2 id="cas-usages-titre" className={OFC_TYPE_H2}>
-              Applications et résultats opérationnels
-            </h2>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-ofc-ink-muted">
-              Pour chaque usage : la tâche métier, l’utilisation concrète de l’IA et le bénéfice
-              recherché — distinct d’un résultat mesuré.
-            </p>
-            <div className="mt-8 overflow-x-auto rounded-[12px] border border-[#DAE3F0]">
-              <table className="min-w-full border-collapse text-left text-sm md:text-base">
-                <thead className="bg-[#F2F2F2]">
-                  <tr>
-                    <th scope="col" className="px-4 py-3 font-semibold text-[#081A3D] sm:px-5">
-                      Tâche métier
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-[#081A3D] sm:px-5">
-                      Utilisation de l’IA
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-[#081A3D] sm:px-5">
-                      Bénéfice recherché
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#DAE3F0] bg-white">
-                  {premium.usagesMetier.map((row) => (
-                    <tr key={row.tache}>
-                      <td className="px-4 py-3.5 align-top font-medium text-[#081A3D] sm:px-5">
-                        {row.tache}
-                      </td>
-                      <td className="px-4 py-3.5 align-top text-ofc-ink-muted sm:px-5">
-                        {row.utilisationIa}
-                      </td>
-                      <td className="px-4 py-3.5 align-top text-ofc-ink-muted sm:px-5">
-                        {row.benefice}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {premium.resultatsVerifies && premium.resultatsVerifies.length > 0 ? (
-              <div className="mt-8 rounded-[12px] border border-[#DAE3F0] bg-[#F8FAFC] p-6">
-                <h3 className="font-display text-lg font-bold text-[#081A3D]">Résultats observés</h3>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-ofc-ink-muted">
-                  {premium.resultatsVerifies.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <p className="mt-6 text-sm leading-relaxed text-ofc-ink-subtle">
-                Aucun résultat chiffré propre à cette entreprise n’est publié ici : les indicateurs
-                parfois cités ailleurs (temps gagné, délais de paiement) ne sont pas repris faute de
-                mesure documentée pour ce client.
-              </p>
-            )}
-          </div>
-        </section>
-      ) : null}
-
-      {/* —— 6. Usage responsable —— */}
+      {/* —— 7. Usage responsable (optionnel) —— */}
       {premium.usageResponsable ? (
         <section className={OFC_SEC.muted} aria-labelledby="cas-responsable-titre">
           <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
@@ -334,7 +477,7 @@ export function CasClientFichePremium({ fiche }: Props) {
               <ul className="mt-5 space-y-3">
                 {premium.usageResponsable.points.map((point) => (
                   <li key={point} className="flex gap-3 text-base leading-relaxed text-ofc-ink-muted">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#377CF3]" aria-hidden />
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#377CF3]" aria-hidden />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -365,7 +508,7 @@ export function CasClientFichePremium({ fiche }: Props) {
         </section>
       ) : null}
 
-      {/* —— 7. FAQ + formations + cas liés —— */}
+      {/* —— 8. FAQ + formations + cas liés —— */}
       <section className={OFC_SEC.white} aria-labelledby="cas-faq-titre">
         <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
@@ -381,13 +524,15 @@ export function CasClientFichePremium({ fiche }: Props) {
               <div>
                 <h2 className={OFC_TYPE_H2}>Formations associées</h2>
                 <ul className="mt-5 space-y-3">
-                  {fiche.formationsLiees.map((lien) => (
-                    <li key={lien.href}>
-                      <Link href={lien.href} className={`${OFC_LINK} text-base font-semibold`}>
-                        {lien.label}
-                      </Link>
-                    </li>
-                  ))}
+                  {(premium.formationCatalogue ? formationsAside : fiche.formationsLiees).map(
+                    (lien) => (
+                      <li key={lien.href}>
+                        <Link href={lien.href} className={`${OFC_LINK} text-base font-semibold`}>
+                          {lien.label}
+                        </Link>
+                      </li>
+                    ),
+                  )}
                 </ul>
                 <p className="mt-5">
                   <Link href={LINKS.casClients} className={OFC_LINK}>
@@ -398,7 +543,7 @@ export function CasClientFichePremium({ fiche }: Props) {
               {related.length > 0 ? (
                 <div>
                   <h3 className="font-display text-lg font-bold text-[#081A3D]">
-                    Cas clients complémentaires
+                    Cas clients associés
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {related.map((autre) => (
@@ -419,19 +564,19 @@ export function CasClientFichePremium({ fiche }: Props) {
         </div>
       </section>
 
-      {/* —— 8. Conversion —— */}
+      {/* —— 9. CTA final —— */}
       <section className={OFC_SEC.whiteCompact} aria-labelledby="cas-fiche-cta-titre">
         <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
           <div
-            className="flex flex-col items-start justify-between gap-6 rounded-[12px] px-6 py-8 sm:px-8 md:flex-row md:items-center"
+            className="flex flex-col items-start justify-between gap-6 rounded-[12px] px-6 py-10 text-center sm:px-10 md:flex-row md:items-center md:text-left"
             style={{ backgroundColor: NAVY }}
           >
-            <div className="max-w-xl">
+            <div className="mx-auto max-w-xl md:mx-0">
               <h2
                 id="cas-fiche-cta-titre"
                 className="font-display text-xl font-bold text-white md:text-2xl"
               >
-                {premium.ctaTitle ?? 'Votre entreprise rencontre les mêmes problématiques ?'}
+                {premium.ctaTitle ?? 'Construisons votre formation IA sur mesure'}
               </h2>
               {premium.ctaDescription ? (
                 <p className="mt-3 text-sm leading-relaxed text-white/85 md:text-base">

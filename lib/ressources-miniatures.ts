@@ -36,6 +36,13 @@ export const RESSOURCES_MINIATURES = {
     width: 1024,
     height: 768,
   },
+  /** Hub `/ressources` — carte outil veille AO (CPV 45 + CPV 71 / MOE). */
+  appelsOffresBtpMoe: {
+    src: `${BASE}/miniature-appels-offres-btp-moe.jpg`,
+    alt: 'Veille appels d’offres BTP et maîtrise d’œuvre — marchés publics IDF, outil gratuit',
+    width: 1024,
+    height: 1024,
+  },
   guideClaude: {
     src: `${BASE}/miniature-guide-claude-btp.jpg`,
     alt: 'Guide Claude BTP — Projets, Skills et connecteurs, formation IA pour le BTP',

@@ -4,6 +4,7 @@
  * Aucun nom d’entreprise cliente. Gains chiffrés → `showGainsDisclaimer` + `<DisclaimerGains />`.
  */
 import { formatContentUpdatedLabel } from '@/lib/content-updated-at';
+import { getCasClientPremium } from '@/lib/cas-clients-premium';
 import { LINKS } from '@/lib/internal-links';
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
 import {
@@ -54,7 +55,7 @@ export type CasClientChiffreCle = {
 export type CasClientLivrableCard = {
   title: string;
   description: string;
-  icon: 'charte' | 'competences' | 'reperes';
+  icon: 'charte' | 'competences' | 'reperes' | 'document' | 'laptop' | 'layers';
 };
 
 /** Usage métier — distinction tâche / usage IA / bénéfice recherché (pas un résultat mesuré). */
@@ -64,22 +65,39 @@ export type CasClientUsageMetier = {
   benefice: string;
 };
 
+/** Module du programme sur mesure (durée confirmée + exercices + livrables). */
+export type CasClientModule = {
+  title: string;
+  /** Durée confirmée (ex. « 60 min », « 2 h »). */
+  duree: string;
+  /** Exercices / ateliers pratiques menés en séance. */
+  exercices: readonly string[];
+  /** Livrables produits dans le module. */
+  livrables: readonly string[];
+  /** Lien optionnel vers une ressource (fiche, guide) — une seule URL distincte. */
+  ressource?: CasClientLien;
+};
+
 /**
- * Layout premium optionnel (maquette cas client).
- * Sections absentes ou vides → non rendues. Ne pas migrer toutes les fiches d’un coup.
+ * Layout premium — maquette cas client (hero, infos clés, enjeux, programme, résultats, livrables).
+ * Contenu centralisé dans `lib/cas-clients-premium.ts` puis fusionné sur chaque fiche.
  */
 export type CasClientPremium = {
-  /** Sur-titre hero, ex. « CAS CLIENT — SEINE-ET-MARNE (77) ». */
+  /** Sur-titre hero, ex. « CAS CLIENT • MOEX ». */
   eyebrow: string;
   /** Accroche sous le H1. */
   lead: string;
-  /** Libellé court fil d’Ariane (ex. « Étanchéité »). */
+  /** Libellé court fil d’Ariane (ex. « MOEX »). */
   breadcrumbLabel?: string;
   /** Clé dans `PHOTOS` pour le hero. */
   heroPhotoKey?:
     | 'casClientAdminChantier2026'
     | 'casClientEtancheiteToiture2026'
     | 'casClientMoePlansBureau2026'
+    | 'casClientMoexLogements2026'
+    | 'casClientPatrimoineMh2026'
+    | 'casClientMaconnerieEssonne2026'
+    | 'casClientMenuiserieCharpente2026'
     | 'casClientsHubHero2026';
   /** Légende sous l’image (ex. « Illustration » si visuel généré / anonymisé). */
   heroCaption?: string;
@@ -88,6 +106,22 @@ export type CasClientPremium = {
   enjeux: readonly string[];
   reponseTitle?: string;
   reponse: readonly string[];
+  /** Métadonnées du programme sur mesure réalisé chez le client. */
+  programme?: {
+    title?: string;
+    /** Ex. « 4 heures • En intra-entreprise • En présentiel ». */
+    meta: string;
+    /** Note distinguant sur mesure vs catalogue. */
+    distinctionCatalogue?: string;
+    modules: readonly CasClientModule[];
+  };
+  /** Lien vers la formation catalogue équivalente (vérifié). */
+  formationCatalogue?: CasClientLien;
+  /**
+   * Ancre ou chemin interne vers le programme sur mesure affiché sur la page
+   * (jamais d’URL contenant un nom d’entreprise cliente).
+   */
+  programmeSurMesureHref?: string;
   livrableCards?: readonly CasClientLivrableCard[];
   usagesMetier?: readonly CasClientUsageMetier[];
   /**
@@ -95,6 +129,7 @@ export type CasClientPremium = {
    * Laisser vide / omettre si non justifiés.
    */
   resultatsVerifies?: readonly string[];
+  resultatsTitle?: string;
   usageResponsable?: {
     title: string;
     intro?: string;
@@ -125,7 +160,10 @@ export type CasClientFiche = {
   showGainsDisclaimer?: boolean;
   /** Colonnes tableau hub. */
   hub: Omit<CasClientHubRow, 'slug' | 'href'>;
-  /** Présentation premium (sections facultatives). */
+  /**
+   * Présentation premium — fournie par `lib/cas-clients-premium.ts` via
+   * {@link getCasClientBySlug} (ne pas dupliquer ici sauf override ponctuel).
+   */
   premium?: CasClientPremium;
 };
 
@@ -252,7 +290,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-moex-logements-collectifs',
     metaTitle: 'Cas client : IA pour MOEX logements | Laure Olivié',
     metaDescription:
-      "MOEX logements collectifs (92) : formation Claude 4 h, analyse de DCE, CR vocaux, réserves VEFA et OS. Présentiel Qualiopi en Île-de-France.",
+      "MOEX logements collectifs (92) : formation Claude 4 h, analyse de DCE, CR vocaux, réserves VEFA et OS. Présentiel Qualiopi en Île-de-France — prenez RDV.",
     h1: "Maîtrise d'œuvre d'exécution (MOEX) : DCE, CR de chantier et réserves VEFA accélérés avec l'IA",
     enBref:
       "Une société de maîtrise d'œuvre d'exécution pilotant des programmes neufs de logements collectifs dans les Hauts-de-Seine (92) a suivi une formation intra de 4 h sur Claude avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Un projet par opération et des compétences dédiées couvrent l'analyse de DCE, les CR, les OS et le traitement des réserves acquéreurs.",
@@ -411,103 +449,6 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       metier: 'Étanchéité toitures-terrasses (77)',
       besoinPrincipal: 'Fonctions support, usages IA, confidentialité',
       format: 'Intra, 7 h',
-    },
-    premium: {
-      eyebrow: 'CAS CLIENT — SEINE-ET-MARNE (77)',
-      lead:
-        'Structurer les usages de l’IA et simplifier la gestion administrative d’une entreprise spécialisée dans l’étanchéité des toitures-terrasses.',
-      breadcrumbLabel: 'Étanchéité',
-      heroPhotoKey: 'casClientAdminChantier2026',
-      heroCaption: 'Illustration',
-      chiffresCles: [
-        { value: '7 h', label: 'Formation intra-entreprise' },
-        { value: '6 personnes', label: 'Équipe des fonctions support' },
-        { value: '12', label: 'Compétences métiers' },
-      ],
-      enjeuxTitle: 'Les enjeux de l’entreprise',
-      enjeux: [
-        'Gestion administrative chronophage.',
-        'Relances clients.',
-        'Courriers aux sous-traitants.',
-        'Suivi des visas de la maîtrise d’œuvre.',
-        'Encadrement des usages de l’IA.',
-      ],
-      reponseTitle: 'La réponse apportée',
-      reponse: [
-        'Formation pratique sur ChatGPT Plus et Claude Pro.',
-        'Création d’une charte de confidentialité.',
-        'Bibliothèque de compétences métiers.',
-        'Sensibilisation aux risques liés aux données.',
-      ],
-      livrableCards: [
-        {
-          title: 'Charte de confidentialité',
-          description:
-            'Des règles pour encadrer les usages et limiter les risques liés aux données.',
-          icon: 'charte',
-        },
-        {
-          title: 'Bibliothèque de compétences métiers',
-          description:
-            'Des instructions et cas pratiques adaptés aux tâches administratives de l’entreprise.',
-          icon: 'competences',
-        },
-        {
-          title: 'Repères d’usage responsable',
-          description:
-            'Des bonnes pratiques pour vérifier les productions de l’IA et identifier les informations à ne pas transmettre.',
-          icon: 'reperes',
-        },
-      ],
-      usagesMetier: [
-        {
-          tache: 'Préparation des relances clients',
-          utilisationIa: 'Trames et reformulations à partir d’éléments validés par l’équipe',
-          benefice: 'Relances plus régulières, ton professionnel homogène',
-        },
-        {
-          tache: 'Rédaction des courriers administratifs',
-          utilisationIa: 'Brouillons de courriers (sous-traitance, demandes, accusés)',
-          benefice: 'Moins de temps sur la mise en forme',
-        },
-        {
-          tache: 'Gestion documentaire liée à la sous-traitance',
-          utilisationIa: 'Structuration de listes, check-lists et courriers types',
-          benefice: 'Suivi plus lisible des pièces attendues',
-        },
-        {
-          tache: 'Suivi des visas MOE',
-          utilisationIa: 'Aide à classer et reformuler les points de suivi',
-          benefice: 'Vue claire des documents en attente de visa',
-        },
-        {
-          tache: 'Préparation des comptes rendus',
-          utilisationIa: 'Première trame à partir de notes fournies',
-          benefice: 'CR plus rapidement prêts pour relecture humaine',
-        },
-      ],
-      usageResponsable: {
-        title: 'Usage responsable de l’IA',
-        intro:
-          'La session rappelle des règles opérationnelles. Elles ne constituent pas une attestation de conformité au RGPD ni au règlement (UE) 2024/1689 (AI Act).',
-        points: [
-          'Règles de confidentialité formalisées dans une charte interne.',
-          'Minimisation des données personnelles transmises aux outils.',
-          'Anonymisation lorsque cela est pertinent.',
-          'Vérification humaine systématique avant envoi ou archivage.',
-          'Montée en compétence progressive sur ChatGPT et Claude.',
-        ],
-        disclaimer:
-          'La formation et la charte interne aident à cadrer les usages ; elles ne remplacent pas un conseil juridique, un DPO ou un audit de conformité.',
-      },
-      ctaTitle: 'Votre entreprise rencontre les mêmes problématiques ?',
-      ctaDescription:
-        'Formez vos équipes aux usages concrets de l’intelligence artificielle adaptés à vos métiers.',
-      relatedCasSlugs: [
-        'ia-administratif-chantier-essonne',
-        'ia-maitrise-oeuvre-tce-agencement',
-        'ia-niveau-1-entreprise-val-d-oise',
-      ],
     },
   },
   {
@@ -961,16 +902,23 @@ const CAS_CLIENTS_HUB_ORDER: readonly string[] = [
   'ia-entreprises-batiment-ffb',
 ];
 
+function withPremium(fiche: CasClientFiche): CasClientFiche {
+  const premium = getCasClientPremium(fiche.slug) ?? fiche.premium;
+  return premium ? { ...fiche, premium } : fiche;
+}
+
 export function getCasClientsOrdered(): readonly CasClientFiche[] {
   const ordered = CAS_CLIENTS_HUB_ORDER.map((slug) => FICHES_BY_SLUG.get(slug)).filter(
     (f): f is CasClientFiche => f != null,
   );
   const seen = new Set(ordered.map((f) => f.slug));
-  return [...ordered, ...CAS_CLIENTS.filter((f) => !seen.has(f.slug))];
+  return [...ordered, ...CAS_CLIENTS.filter((f) => !seen.has(f.slug))].map(withPremium);
 }
 
 export function getCasClientBySlug(slug: string): CasClientFiche | undefined {
-  return FICHES_BY_SLUG.get(slug);
+  const fiche = FICHES_BY_SLUG.get(slug);
+  if (!fiche) return undefined;
+  return withPremium(fiche);
 }
 
 export function getAllCasClientSlugs(): string[] {

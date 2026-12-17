@@ -15,7 +15,7 @@ import { getFormationIaEntry } from '@/lib/seo-formation-ia-hub-data';
 const CAS_CLIENTS_CRUMB_LABELS: Record<string, string> = {
   'ia-fonctions-support-etancheite': 'Étanchéité',
   'ia-maitrise-oeuvre-tce-agencement': 'Maîtrise d’œuvre TCE',
-  'ia-moex-logements-collectifs': 'MOEX logements',
+  'ia-moex-logements-collectifs': 'MOEX',
   'ia-appels-offres-monument-historique': 'Patrimoine MH',
   'ia-entreprise-maconnerie-essonne': 'Maçonnerie (91)',
   'ia-administratif-chantier-essonne': 'Administratif chantier',

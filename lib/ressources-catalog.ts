@@ -387,7 +387,7 @@ function buildSpecialEntries(): RessourceCatalogEntry[] {
   return [
     {
       id: 'appels-offres-btp',
-      title: 'Appels d’offres BTP — veille marchés publics',
+      title: 'Appels d’offres BTP et maîtrise d’œuvre',
       shortDescription:
         'Veille gratuite des marchés publics de travaux (CPV 45) et de maîtrise d’œuvre (CPV 71), mise à jour deux fois par jour.',
       resourceType: 'outil',
@@ -403,6 +403,7 @@ function buildSpecialEntries(): RessourceCatalogEntry[] {
       isFree: true,
       requiresRegistration: false,
       viewUrl: LINKS.appelsOffres,
+      image: RESSOURCES_MINIATURES.appelsOffresBtpMoe,
       featured: true,
       external: false,
       sortOrder: 5,
