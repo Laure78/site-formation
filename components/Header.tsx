@@ -55,7 +55,6 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<Record<string, boolean>>({});
-  const [navPath, setNavPath] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
   const { compact, scrollHidden } = useSiteHeaderBehavior(headerRef);
@@ -69,12 +68,11 @@ export function Header() {
     setOpenId(null);
   };
 
-  if (navPath !== pathname) {
-    setNavPath(pathname);
+  useEffect(() => {
     setMobileOpen(false);
     setOpenId(null);
     setMobileExpanded({});
-  }
+  }, [pathname]);
 
   const toggleItem = (id: string) => {
     setOpenId((current) => (current === id ? null : id));

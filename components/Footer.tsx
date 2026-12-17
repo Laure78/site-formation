@@ -4,10 +4,8 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, MapPin, Phone } from 'lucide-react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { FooterGoogleReviewsBadge } from '@/components/FooterGoogleReviewsBadge';
-import { LinkedInButton } from '@/components/LinkedInButton';
 import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { requestCookieConsentDialog } from '@/lib/cookie-consent';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
@@ -15,16 +13,9 @@ import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { LINKS } from '@/lib/internal-links';
 import { LINKEDIN_PROFILE_ARIA } from '@/lib/linkedin-profile';
 import { SITE } from '@/lib/site';
-import { ORGANISME_FORMATION_QUALIOPI } from '@/lib/marque-identite';
-import {
-  SITE_FORMATION_MODALITE_ENCART,
-  siteAdresseLigne,
-  siteRcsLibelle,
-  siteSirenDisplay,
-} from '@/lib/site-config';
 import {
   PHOTOS,
-  SITE_BRAND_LOGO_FOOTER_IMAGE_CLASS,
+  SITE_BRAND_LOGO_IMAGE_CLASS,
   SITE_LOGO_ALT,
   SITE_LOGO_TITLE,
 } from '@/lib/photos';
@@ -32,22 +23,53 @@ import {
   getNavFooterColFormations,
   NAV_FOOTER_COL_FINANCEMENT_CONTACT,
   NAV_FOOTER_COL_ORGANISME,
+  NAV_FOOTER_COL_QUALITE,
   NAV_FOOTER_COL_RESSOURCES,
   type NavFooterItem as NavItem,
 } from '@/lib/nav-footer-columns';
 
-const FOOTER_BG = '#071B42';
-const FOOTER_ACCENT = '#377CF3';
-const PHONE_ARIA_LABEL = `Appeler ${SITE.name} au ${SITE.phoneDisplay}`;
-
 const FOOTER_LINK_CLASS =
-  'inline-flex min-h-8 max-w-full items-center rounded-md py-0.5 text-sm font-normal text-white/80 underline-offset-[3px] transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none';
+  'inline-flex min-h-8 max-w-full items-center rounded-ofc-sm py-0.5 text-sm font-normal text-ofc-ink-muted underline-offset-[3px] transition-colors hover:text-ofc-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent motion-reduce:transition-none';
 
 const FOOTER_LEGAL_LINK_CLASS =
-  'text-white/75 underline-offset-[3px] transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+  'text-ofc-ink-muted underline decoration-ofc-border-strong underline-offset-[3px] transition-colors hover:text-ofc-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent';
 
-const FOOTER_CONTACT_ROW_CLASS =
-  'inline-flex min-h-8 max-w-full items-center gap-2 rounded-md py-0.5 text-sm font-medium text-white/90 underline-offset-[3px] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+/** Pastilles zones / activités — style secondaire OFC (pas le look violet du modèle). */
+const FOOTER_PILL_CLASS =
+  'inline-flex min-h-9 items-center justify-center rounded-ofc-pill border border-ofc-border-strong bg-white px-5 py-1.5 text-sm font-semibold text-ofc-ink shadow-sm transition-colors hover:border-ofc-accent hover:text-ofc-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent motion-reduce:transition-none';
+
+const FOOTER_SECTION_HEADING_CLASS =
+  'text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-ofc-ink';
+
+/** Zones d’intervention — pastilles (pages locales + intra métropoles). */
+const FOOTER_ZONE_PILLS: readonly { href: string; label: string }[] = [
+  { href: LINKS.formationParis, label: 'Paris' },
+  { href: LINKS.formationIaBtpSeineEtMarne77, label: 'Seine-et-Marne' },
+  { href: LINKS.formationIaBtpYvelines78, label: 'Yvelines' },
+  { href: LINKS.formationIaBtpEssonne91, label: 'Essonne' },
+  { href: LINKS.formationIaBtpHautsDeSeine92, label: 'Hauts-de-Seine' },
+  { href: LINKS.formationIaBtpSeineSaintDenis93, label: 'Seine-Saint-Denis' },
+  { href: LINKS.formationIaBtpValDeMarne94, label: 'Val-de-Marne' },
+  { href: LINKS.formationIaBtpValDoise95, label: "Val-d'Oise" },
+  { href: LINKS.formationIleDeFrance, label: 'Île-de-France' },
+  { href: LINKS.formationIaBtpBordeaux, label: 'Bordeaux' },
+  { href: LINKS.formationIaBtpLyon, label: 'Lyon' },
+  { href: LINKS.formationIaBtpNantes, label: 'Nantes' },
+  { href: LINKS.formationIaBtpRennes, label: 'Rennes' },
+];
+
+const FOOTER_ACTIVITES: readonly { href: string; label: string; title: string }[] = [
+  {
+    href: LINKS.formationIaBtp,
+    label: 'Bâtiment',
+    title: 'Formation IA pour le bâtiment',
+  },
+  {
+    href: LINKS.formationConduiteTravauxSuiviChantier,
+    label: 'Travaux publics',
+    title: 'Formation IA conduite de travaux et travaux publics',
+  },
+];
 
 function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
@@ -84,12 +106,8 @@ function FooterNavLink({ item }: { item: NavItem }) {
 function FooterColumnHeading({ children }: { children: ReactNode }) {
   return (
     <>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">{children}</p>
-      <div
-        className="mt-2.5 h-0.5 w-7 rounded-full"
-        style={{ backgroundColor: FOOTER_ACCENT }}
-        aria-hidden
-      />
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ofc-ink">{children}</p>
+      <div className="mt-2.5 h-0.5 w-7 rounded-full bg-ofc-accent" aria-hidden />
     </>
   );
 }
@@ -106,7 +124,7 @@ function FooterNavColumn({
   return (
     <nav aria-label={ariaLabel} className="min-w-0">
       <FooterColumnHeading>{heading}</FooterColumnHeading>
-      <ul className="mt-3 space-y-0">
+      <ul className="mt-3 space-y-0.5">
         {items.map((item) => (
           <li key={`${item.href}-${item.label}`}>
             <FooterNavLink item={item} />
@@ -114,25 +132,6 @@ function FooterNavColumn({
         ))}
       </ul>
     </nav>
-  );
-}
-
-function ContactIcon({ children }: { children: ReactNode }) {
-  return (
-    <span
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/8 text-white/85 ring-1 ring-white/12"
-      aria-hidden
-    >
-      {children}
-    </span>
-  );
-}
-
-function LegalSep() {
-  return (
-    <span className="px-1.5 text-white/30 select-none" aria-hidden>
-      ·
-    </span>
   );
 }
 
@@ -151,7 +150,26 @@ function LinkedInMark() {
   );
 }
 
-/** Footer site unique — maquette 2026 (marque + colonnes + barre légale). */
+function FooterPillLink({
+  href,
+  label,
+  title,
+}: {
+  href: string;
+  label: string;
+  title?: string;
+}) {
+  return (
+    <Link href={href} className={FOOTER_PILL_CLASS} title={title ?? label}>
+      {label}
+    </Link>
+  );
+}
+
+/**
+ * Footer site unique — structure type maquette (colonnes · pastilles · légal),
+ * rendu en charte OFC (canvas, accent #377CF3, soulignement colonnes).
+ */
 export function Footer() {
   const pathname = usePathname();
   if (
@@ -163,73 +181,91 @@ export function Footer() {
   }
 
   const year = new Date().getFullYear();
-  const siren = siteSirenDisplay();
   const footerFormations = getNavFooterColFormations();
 
   return (
-    <footer className="relative text-white" style={{ backgroundColor: FOOTER_BG }}>
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{ background: `linear-gradient(90deg, transparent, ${FOOTER_ACCENT}, transparent)` }}
-        aria-hidden
-      />
-
+    <footer className="relative border-t border-ofc-border bg-gradient-to-b from-ofc-accent-soft via-ofc-canvas to-white text-ofc-ink">
       <div className="relative mx-auto max-w-[80rem] ofc-px">
-        <div className="grid grid-cols-1 items-start gap-8 py-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-6">
+        {/* ——— Navigation principale ——— */}
+        <div className="grid grid-cols-1 items-start gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-8">
           <div className="min-w-0">
             <Link
               href={SITE.links.home}
-              className="inline-block max-w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-block max-w-full rounded-ofc-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent"
             >
               <Image
-                src={PHOTOS.siteBrandLogoFooter.src}
+                src={PHOTOS.siteBrandLogo.src}
                 alt={SITE_LOGO_ALT}
                 title={SITE_LOGO_TITLE}
-                width={PHOTOS.siteBrandLogoFooter.width}
-                height={PHOTOS.siteBrandLogoFooter.height}
-                className={SITE_BRAND_LOGO_FOOTER_IMAGE_CLASS}
+                width={PHOTOS.siteBrandLogo.width}
+                height={PHOTOS.siteBrandLogo.height}
+                className={SITE_BRAND_LOGO_IMAGE_CLASS}
                 quality={IMAGE_QUALITY_DEFAULT}
-                sizes="352px"
+                sizes="208px"
                 loading="lazy"
               />
             </Link>
-            <p className="mt-3 max-w-[17.5rem] text-sm leading-relaxed text-white/75">
-              <span className="font-semibold text-white">{SITE.name}</span>
+            <p className="mt-3 max-w-[16rem] text-sm leading-relaxed text-ofc-ink-muted">
+              <span className="font-semibold text-ofc-ink">{SITE.name}</span>
               <br />
               {SITE.footer.identityIntro}
             </p>
-            <p className="mt-2 max-w-[17.5rem] text-xs leading-relaxed text-white/55">
-              {SITE_FORMATION_MODALITE_ENCART}
+            <p className="mt-2 max-w-[16rem] text-xs leading-relaxed text-ofc-ink-subtle">
+              {SITE.perimeter}
             </p>
-            <p className="mt-2 max-w-[17.5rem] text-[11px] leading-snug text-white/50">
-              {ORGANISME_FORMATION_QUALIOPI}
-              <br />
-              Siège : {siteAdresseLigne()}
-              <br />
-              SIREN {siren} · {siteRcsLibelle()}
-            </p>
+            <a
+              href={QUALIOPI_LEGAL.certificatPdfHref}
+              className="mt-5 inline-block max-w-[11rem] overflow-hidden rounded-ofc-lg shadow-sm ring-1 ring-ofc-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent"
+              download
+              title={QUALIOPI_LEGAL.certificatPdfLabel}
+            >
+              <QualiopiBadge size="default" className="w-full max-w-[11rem]" />
+            </a>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <FooterGoogleReviewsBadge />
+            </div>
           </div>
 
-          <FooterNavColumn ariaLabel="Formations" heading="Formations" items={footerFormations} />
-          <FooterNavColumn ariaLabel="Ressources" heading="Ressources" items={NAV_FOOTER_COL_RESSOURCES} />
           <FooterNavColumn
-            ariaLabel="Notre organisme"
-            heading="Notre organisme"
-            items={NAV_FOOTER_COL_ORGANISME}
+            ariaLabel="Formations"
+            heading="Formations"
+            items={[
+              ...footerFormations,
+              {
+                href: LINKS.formations,
+                label: 'Toutes les formations',
+                title: 'Catalogue des formations IA BTP',
+              },
+            ]}
           />
-          <nav aria-label="Financement et contact" className="min-w-0">
-            <FooterColumnHeading>Financement et contact</FooterColumnHeading>
-            <ul className="mt-3 space-y-0">
+          <FooterNavColumn
+            ariaLabel="Ressources"
+            heading="Ressources"
+            items={NAV_FOOTER_COL_RESSOURCES}
+          />
+          <FooterNavColumn
+            ariaLabel="Qualité et accessibilité"
+            heading="Qualité et accessibilité"
+            items={[
+              ...NAV_FOOTER_COL_QUALITE,
+              ...NAV_FOOTER_COL_ORGANISME.filter(
+                (item) =>
+                  item.href !== LINKS.qualiopi &&
+                  item.href !== LINKS.indicateursResultats &&
+                  item.href !== LINKS.accessibiliteHandicap,
+              ).slice(0, 3),
+            ]}
+          />
+          <nav aria-label="Contact" className="min-w-0">
+            <FooterColumnHeading>Contact</FooterColumnHeading>
+            <ul className="mt-3 space-y-0.5">
               {NAV_FOOTER_COL_FINANCEMENT_CONTACT.map((item) => (
                 <li key={`${item.href}-${item.label}`}>
                   <FooterNavLink item={item} />
                 </li>
               ))}
-              <li className="pt-1.5">
-                <a href={`tel:${SITE.phone}`} aria-label={PHONE_ARIA_LABEL} className={FOOTER_CONTACT_ROW_CLASS}>
-                  <ContactIcon>
-                    <Phone size={14} strokeWidth={1.75} />
-                  </ContactIcon>
+              <li>
+                <a href={`tel:${SITE.phone}`} className={FOOTER_LINK_CLASS}>
                   {SITE.phoneDisplay}
                 </a>
               </li>
@@ -237,108 +273,92 @@ export function Footer() {
                 <a
                   href={`mailto:${SITE.email}`}
                   data-no-cfemail
-                  className={`${FOOTER_CONTACT_ROW_CLASS} break-all`}
+                  className={`${FOOTER_LINK_CLASS} break-all`}
                 >
-                  <ContactIcon>
-                    <Mail size={14} strokeWidth={1.5} />
-                  </ContactIcon>
                   {SITE.email}
                 </a>
               </li>
-              <li>
-                <span className={`${FOOTER_CONTACT_ROW_CLASS} font-normal text-white/75`}>
-                  <ContactIcon>
-                    <MapPin size={14} strokeWidth={1.75} />
-                  </ContactIcon>
-                  {SITE.footer.locationLine}
-                </span>
-              </li>
-              <li className="pt-1.5">
-                <LinkedInButton variant="icon" />
+              <li className="pt-3">
+                <ExternalLinkAnchor
+                  href={SITE.social.linkedin}
+                  aria-label={LINKEDIN_PROFILE_ARIA.footer}
+                  title={LINKEDIN_PROFILE_ARIA.footer}
+                  className="inline-flex min-h-9 items-center gap-2 rounded-ofc-lg border border-ofc-border-strong bg-white px-3.5 py-1.5 text-sm font-semibold text-ofc-ink shadow-sm transition-colors hover:border-ofc-accent hover:text-ofc-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent"
+                >
+                  <LinkedInMark />
+                  Laure Olivié
+                  <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
+                </ExternalLinkAnchor>
               </li>
             </ul>
           </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-white/10 py-4">
-          <ExternalLinkAnchor
-            href={SITE.social.linkedin}
-            aria-label={LINKEDIN_PROFILE_ARIA.footer}
-            title={LINKEDIN_PROFILE_ARIA.footer}
-            className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-white/8 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/12 transition hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <LinkedInMark />
-            {SITE.social.linkedinFollowersFooterLabel}
-            <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
-          </ExternalLinkAnchor>
-          <FooterGoogleReviewsBadge />
-          <a
-            href={QUALIOPI_LEGAL.certificatPdfHref}
-            className="inline-block max-w-[10.5rem] rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            download
-            title={QUALIOPI_LEGAL.certificatPdfLabel}
-          >
-            <QualiopiBadge size="default" className="w-full max-w-[10.5rem]" />
-          </a>
-          <p className="max-w-[16rem] text-[11px] leading-snug text-white/50">
-            Certification Qualiopi — Actions de formation · n° {QUALIOPI_LEGAL.certificatNumero}
-            {' · '}
-            <a
-              href={QUALIOPI_LEGAL.certificatPdfHref}
-              className="text-white/70 underline-offset-[3px] hover:text-white hover:underline"
-              download
-              title={QUALIOPI_LEGAL.certificatPdfLabel}
-              type="application/pdf"
-            >
-              Voir le certificat
-            </a>
+        {/* ——— Activités ——— */}
+        <div className="border-t border-ofc-border py-10">
+          <p className={FOOTER_SECTION_HEADING_CLASS}>Nos activités</p>
+          <div className="mx-auto mt-2.5 h-0.5 w-7 rounded-full bg-ofc-accent" aria-hidden />
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            {FOOTER_ACTIVITES.map((item) => (
+              <FooterPillLink key={item.href} {...item} />
+            ))}
+          </div>
+        </div>
+
+        {/* ——— Zones d’intervention ——— */}
+        <div className="border-t border-ofc-border py-10">
+          <p className={FOOTER_SECTION_HEADING_CLASS}>Nos zones d&apos;intervention</p>
+          <div className="mx-auto mt-2.5 h-0.5 w-7 rounded-full bg-ofc-accent" aria-hidden />
+          <p className="mx-auto mt-3 max-w-xl text-center text-xs text-ofc-ink-muted">
+            Présentiel Île-de-France · intra sur demande à Bordeaux, Lyon, Nantes et Rennes
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            {FOOTER_ZONE_PILLS.map((item) => (
+              <FooterPillLink key={`${item.href}-${item.label}`} href={item.href} label={item.label} />
+            ))}
+          </div>
+        </div>
+
+        {/* ——— Mentions Qualiopi ——— */}
+        <div className="border-t border-ofc-border py-8">
+          <p className="mx-auto max-w-3xl text-center text-[11px] leading-relaxed text-ofc-ink-subtle">
+            {QUALIOPI_LEGAL.qualiopiCategoryMention} Qualiopi n° {QUALIOPI_LEGAL.certificatNumero} (
+            {QUALIOPI_LEGAL.organismeCertificateur}), valide {QUALIOPI_LEGAL.certificatValidite}.{' '}
+            {QUALIOPI_LEGAL.ndaExactMention}
           </p>
         </div>
-      </div>
 
-      <div className="border-t border-white/10 bg-black/20">
-        <div className="ofc-px mx-auto flex max-w-[80rem] flex-col gap-3 py-4 text-xs text-white/65 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
-          <div className="min-w-0 max-w-3xl space-y-1 leading-relaxed">
-            <p>
-              © {year} {SITE.name} — organisme de formation certifié Qualiopi
-              {' · '}
-              SIREN&nbsp;: {siren}
-              {SITE.siret ? ` · SIRET\u00a0: ${SITE.siret}` : ''}
-              {' · '}
-              {siteRcsLibelle()}
-              {' · '}
-              NDA&nbsp;: {SITE.nda}
+        {/* ——— Barre légale ——— */}
+        <div className="border-t border-ofc-border py-6">
+          <div className="flex flex-col items-center gap-3 text-center text-xs text-ofc-ink-muted sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-2">
+            <p className="font-medium text-ofc-ink">
+              © {year} {SITE.name} — {QUALIOPI_LEGAL.raisonSociale}
             </p>
-            <p className="text-[11px] text-white/50">{QUALIOPI_LEGAL.ndaExactMention}</p>
-          </div>
-          <nav
-            aria-label="Liens légaux"
-            className="flex shrink-0 flex-wrap items-center gap-x-1 gap-y-1.5"
-          >
-            <Link href={LINKS.mentionsLegales} className={FOOTER_LEGAL_LINK_CLASS}>
-              Mentions légales
-            </Link>
-            <LegalSep />
-            <Link href={LINKS.cgv} className={FOOTER_LEGAL_LINK_CLASS}>
-              CGV
-            </Link>
-            <LegalSep />
-            <Link href={LINKS.politiqueConfidentialite} className={FOOTER_LEGAL_LINK_CLASS}>
-              Confidentialité
-            </Link>
-            <LegalSep />
-            <Link href={LINKS.accessibiliteHandicap} className={FOOTER_LEGAL_LINK_CLASS}>
-              Accessibilité
-            </Link>
-            <LegalSep />
-            <button
-              type="button"
-              onClick={() => requestCookieConsentDialog()}
-              className={FOOTER_LEGAL_LINK_CLASS}
+            <nav
+              aria-label="Liens légaux"
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
             >
-              Gestion des cookies
-            </button>
-          </nav>
+              <Link href={LINKS.mentionsLegales} className={FOOTER_LEGAL_LINK_CLASS}>
+                Mentions légales
+              </Link>
+              <Link href={LINKS.politiqueConfidentialite} className={FOOTER_LEGAL_LINK_CLASS}>
+                Politique de confidentialité
+              </Link>
+              <Link href={LINKS.cgv} className={FOOTER_LEGAL_LINK_CLASS}>
+                Conditions générales de vente
+              </Link>
+              <Link href={LINKS.accessibiliteHandicap} className={FOOTER_LEGAL_LINK_CLASS}>
+                Accessibilité
+              </Link>
+              <button
+                type="button"
+                onClick={() => requestCookieConsentDialog()}
+                className={FOOTER_LEGAL_LINK_CLASS}
+              >
+                Gestion des cookies
+              </button>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

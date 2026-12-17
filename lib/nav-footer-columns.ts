@@ -168,6 +168,64 @@ export const NAV_FOOTER_COL_ORGANISME: readonly NavFooterItem[] = [
   },
 ];
 
+/** Footer — colonne Accompagnement (maquette claire). */
+export const NAV_FOOTER_COL_ACCOMPAGNEMENT: readonly NavFooterItem[] = [
+  {
+    href: LINKS.appelsOffres,
+    label: 'Appels d’offres BTP',
+    title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
+  },
+  {
+    href: LINKS.guideIaBtp,
+    label: 'Guide IA BTP (gratuit)',
+    title: 'Guide IA BTP — 27 pages, 31 prompts ChatGPT et Claude',
+  },
+  {
+    href: LINKS.diagnostic,
+    label: 'Diagnostic IA BTP',
+    title: 'Diagnostic maturité IA — PME BTP',
+  },
+  {
+    href: LINKS.aPropos,
+    label: 'Qui sommes-nous ?',
+    title: 'Laure Olivié — organisme de formation IA BTP',
+  },
+  {
+    href: LINKS.blog,
+    label: 'Blog',
+    title: 'Blog IA BTP',
+  },
+  {
+    href: LINKS.nousRejoindre,
+    label: 'Devenez consultant',
+    title: 'Recrutement formateurs IA BTP',
+  },
+];
+
+/** Footer — colonne Qualité et accessibilité (maquette claire). */
+export const NAV_FOOTER_COL_QUALITE: readonly NavFooterItem[] = [
+  {
+    href: LINKS.qualiopi,
+    label: 'Certificat Qualiopi',
+    title: 'Certification Qualiopi — actions de formation',
+  },
+  {
+    href: LINKS.indicateursResultats,
+    label: 'Indicateurs de résultats',
+    title: 'Indicateurs Qualiopi OFC',
+  },
+  {
+    href: LINKS.livretAccueilStagiaire,
+    label: 'Livret d’accueil et règlement intérieur',
+    title: 'Livret d’accueil stagiaire et règlement intérieur',
+  },
+  {
+    href: LINKS.accessibiliteHandicap,
+    label: 'Accessibilité et handicap',
+    title: 'Accessibilité des formations et référente handicap',
+  },
+];
+
 /** Footer maquette 2026 — colonne Financement et contact. */
 export const NAV_FOOTER_COL_FINANCEMENT_CONTACT: readonly NavFooterItem[] = [
   {
