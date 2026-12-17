@@ -34,9 +34,9 @@ const FOOTER_LINK_CLASS =
 const FOOTER_LEGAL_LINK_CLASS =
   'text-ofc-ink-muted underline decoration-ofc-border-strong underline-offset-[3px] transition-colors hover:text-ofc-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent';
 
-/** Pastilles zones / activités — style secondaire OFC (pas le look violet du modèle). */
+/** Pastilles zones / activités — hover lift + remplissage accent (motion-safe). */
 const FOOTER_PILL_CLASS =
-  'inline-flex min-h-9 items-center justify-center rounded-ofc-pill border border-ofc-border-strong bg-white px-5 py-1.5 text-sm font-semibold text-ofc-ink shadow-sm transition-colors hover:border-ofc-accent hover:text-ofc-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent motion-reduce:transition-none';
+  'inline-flex min-h-9 items-center justify-center rounded-ofc-pill border border-ofc-border-strong bg-white px-5 py-1.5 text-sm font-semibold text-ofc-ink shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out hover:border-ofc-accent hover:bg-ofc-accent hover:text-white hover:shadow-[0_8px_20px_-8px_rgba(55,124,243,0.45)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 
 const FOOTER_SECTION_HEADING_CLASS =
   'text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-ofc-ink';
@@ -68,6 +68,11 @@ const FOOTER_ACTIVITES: readonly { href: string; label: string; title: string }[
     href: LINKS.formationConduiteTravauxSuiviChantier,
     label: 'Travaux publics',
     title: 'Formation IA conduite de travaux et travaux publics',
+  },
+  {
+    href: LINKS.formationIaMaitriseOeuvre,
+    label: "Maîtrise d'œuvre",
+    title: "Formation IA maîtrise d'œuvre",
   },
 ];
 
