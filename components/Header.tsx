@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   Building2,
+  Calendar,
   Menu,
   Search,
   X,
@@ -182,10 +183,13 @@ export function Header() {
   const espaceActive =
     pathname === LINKS.espaceApprenant || pathname?.startsWith(`${LINKS.espaceApprenant}/`);
 
+  const calendarIcon = <Calendar className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden />;
+
   const mobileMenuButton = (
     <div className="site-header__menu-toggle flex shrink-0 items-center gap-2 lg:hidden">
       <HeaderPrimaryCta
         src="header-mobile-bar"
+        leadingAdornment={calendarIcon}
         className="site-header__rdv-compact"
       />
       <button
@@ -269,7 +273,7 @@ export function Header() {
             parcoursMaquetteHeader ? 'site-header__inner--parcours-maquette' : ''
           }`}
         >
-          <div className="site-header__main-row flex h-16 w-full min-w-0 items-center gap-3 sm:gap-4 lg:gap-6">
+          <div className="site-header__main-row flex h-full w-full min-w-0 items-center gap-3 sm:gap-4 lg:gap-6">
             <div className="site-header__brand-group flex min-w-0 shrink-0 items-center">
               {brandLink}
             </div>
@@ -287,7 +291,7 @@ export function Header() {
 
             <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
               {desktopTools}
-              <HeaderPrimaryCta origin="header-desktop" />
+              <HeaderPrimaryCta origin="header-desktop" leadingAdornment={calendarIcon} />
             </div>
 
             {mobileMenuButton}
