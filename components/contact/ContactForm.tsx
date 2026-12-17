@@ -149,6 +149,7 @@ export function ContactForm({
       formationTheme: fd.get('formationTheme') || '',
       formationHint: formationHintParam || fd.get('formationHint') || '',
       website: fd.get('website') || '',
+      fax: fd.get('fax') || '',
       formStartedAt: formStartedAtRef.current,
     };
 
@@ -244,7 +245,7 @@ export function ContactForm({
         onSubmit={handleSubmit}
         onFocus={handleStart}
         noValidate
-        className={compact ? 'mt-4 space-y-4' : 'mt-6 space-y-5'}
+        className={`relative ${compact ? 'mt-4 space-y-4' : 'mt-6 space-y-5'}`}
         aria-describedby={error ? errorSummaryId : undefined}
       >
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -252,6 +253,15 @@ export function ContactForm({
           <input
             id={`${formId}-website`}
             name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+          />
+          <label htmlFor={`${formId}-fax`}>Fax</label>
+          <input
+            id={`${formId}-fax`}
+            name="fax"
             type="text"
             tabIndex={-1}
             autoComplete="off"

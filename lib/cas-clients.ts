@@ -13,7 +13,7 @@ import {
   siteSiegeParis12,
 } from '@/lib/site-config';
 
-export const CAS_CLIENTS_DATE_MODIFIED = '2026-12-15' as const;
+export const CAS_CLIENTS_DATE_MODIFIED = '2026-12-17' as const;
 
 export type CasClientFaqItem = {
   question: string;
@@ -45,6 +45,70 @@ export type CasClientHubRow = {
   href: string;
 };
 
+/** Chiffre clé — bandeau (valeur + libellé). Ne jamais inventer de métrique. */
+export type CasClientChiffreCle = {
+  value: string;
+  label: string;
+};
+
+export type CasClientLivrableCard = {
+  title: string;
+  description: string;
+  icon: 'charte' | 'competences' | 'reperes';
+};
+
+/** Usage métier — distinction tâche / usage IA / bénéfice recherché (pas un résultat mesuré). */
+export type CasClientUsageMetier = {
+  tache: string;
+  utilisationIa: string;
+  benefice: string;
+};
+
+/**
+ * Layout premium optionnel (maquette cas client).
+ * Sections absentes ou vides → non rendues. Ne pas migrer toutes les fiches d’un coup.
+ */
+export type CasClientPremium = {
+  /** Sur-titre hero, ex. « CAS CLIENT — SEINE-ET-MARNE (77) ». */
+  eyebrow: string;
+  /** Accroche sous le H1. */
+  lead: string;
+  /** Libellé court fil d’Ariane (ex. « Étanchéité »). */
+  breadcrumbLabel?: string;
+  /** Clé dans `PHOTOS` pour le hero. */
+  heroPhotoKey?:
+    | 'casClientAdminChantier2026'
+    | 'casClientEtancheiteToiture2026'
+    | 'casClientMoePlansBureau2026'
+    | 'casClientsHubHero2026';
+  /** Légende sous l’image (ex. « Illustration » si visuel généré / anonymisé). */
+  heroCaption?: string;
+  chiffresCles?: readonly CasClientChiffreCle[];
+  enjeuxTitle?: string;
+  enjeux: readonly string[];
+  reponseTitle?: string;
+  reponse: readonly string[];
+  livrableCards?: readonly CasClientLivrableCard[];
+  usagesMetier?: readonly CasClientUsageMetier[];
+  /**
+   * Résultats effectivement documentés pour ce client uniquement.
+   * Laisser vide / omettre si non justifiés.
+   */
+  resultatsVerifies?: readonly string[];
+  usageResponsable?: {
+    title: string;
+    intro?: string;
+    points: readonly string[];
+    /** Rappelle que formation / charte ≠ garantie de conformité. */
+    disclaimer: string;
+  };
+  /** CTA final. */
+  ctaTitle?: string;
+  ctaDescription?: string;
+  /** Slugs de cas complémentaires (sinon auto : 2–3 autres fiches). */
+  relatedCasSlugs?: readonly string[];
+};
+
 export type CasClientFiche = {
   slug: string;
   metaTitle: string;
@@ -56,11 +120,13 @@ export type CasClientFiche = {
   faq: readonly CasClientFaqItem[];
   formationsLiees: readonly CasClientLien[];
   ctaSrc: string;
-  dateModified: typeof CAS_CLIENTS_DATE_MODIFIED;
+  dateModified: string;
   /** Affiche le disclaimer Qualiopi sous les résultats chiffrés. */
   showGainsDisclaimer?: boolean;
   /** Colonnes tableau hub. */
   hub: Omit<CasClientHubRow, 'slug' | 'href'>;
+  /** Présentation premium (sections facultatives). */
+  premium?: CasClientPremium;
 };
 
 /** Ligne Format — présentiel IDF, siège inter depuis site-config. */
@@ -257,74 +323,191 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
   },
   {
     slug: 'ia-fonctions-support-etancheite',
-    metaTitle: 'Cas client : IA et étanchéité (77) | Laure Olivié',
+    metaTitle: 'Cas client IA dans l’étanchéité | Laure Olivié',
     metaDescription:
-      "PME d'étanchéité (77) : formation 7 h ChatGPT et Claude, charte données et 12 compétences métiers pour les fonctions support. Présentiel Qualiopi.",
-    h1: "Étanchéité et isolation de toitures-terrasses : sécuriser les données et soulager les fonctions support avec l'IA",
+      'Découvrez comment une entreprise d’étanchéité forme ses fonctions support à l’IA pour structurer ses usages et simplifier l’administratif. Présentiel IDF.',
+    h1: 'L’IA au service des fonctions support dans l’étanchéité',
     enBref:
-      "Une entreprise qualifiée RGE spécialisée dans l'étanchéité et l'isolation de toitures-terrasses en Seine-et-Marne (77) a formé ses fonctions support (6 personnes) pendant 7 h avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Au programme : ChatGPT Plus, Claude Pro, charte de confidentialité et une bibliothèque de 12 compétences métiers.",
+      'Entreprise d’étanchéité et d’isolation de toitures-terrasses en Seine-et-Marne (77) : formation intra 7 h pour structurer les usages de ChatGPT Plus et Claude Pro au sein de l’équipe des fonctions support, avec charte de confidentialité et bibliothèque de 12 compétences métiers. Présentiel, organisme certifié Qualiopi.',
     sections: [
       {
         title: 'Profil & Contexte',
         paragraphs: [
-          "Entreprise qualifiée RGE spécialisée dans l'étanchéité et l'isolation de toitures-terrasses en Seine-et-Marne (77).",
+          'Entreprise spécialisée dans l’étanchéité et l’isolation de toitures-terrasses en Seine-et-Marne (77).',
+          'Session intra-entreprise de 7 h destinée à l’équipe des fonctions support (6 personnes), pour structurer les usages de l’IA et simplifier la gestion administrative.',
         ],
       },
       {
         title: 'Problématique',
         bullets: [
-          'Fonctions support (6 personnes) saturées par la gestion administrative (relances, courriers sous-traitants, suivi des visas).',
-          'Nécessité de sécuriser les données de l’entreprise face aux exigences du cadre réglementaire AI Act (art. 4) et du RGPD.',
+          'Gestion administrative chronophage.',
+          'Relances clients.',
+          'Courriers aux sous-traitants.',
+          'Suivi des visas de la maîtrise d’œuvre.',
+          'Encadrement des usages de l’IA.',
         ],
       },
       {
         title: 'Solution IA déployée',
         bullets: [
-          'Formation intra-entreprise de 7 h (ChatGPT Plus et Claude Pro) et mise en place d’une charte de confidentialité des données.',
-          'Déploiement d’une bibliothèque de 12 compétences métiers (CR, relances clients, visas MOE, sous-traitance).',
+          'Formation pratique sur ChatGPT Plus et Claude Pro.',
+          'Création d’une charte de confidentialité.',
+          'Bibliothèque de compétences métiers (12).',
+          'Sensibilisation aux risques liés aux données.',
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Applications métier',
         bullets: [
-          '→ 100 % des données sensibles (prix de revient, RIB, paies) protégées conformément à la charte interne.',
-          '→ Délais de paiement réduits de 12 jours grâce aux scénarios de relances clients automatisés.',
-          '→ Gain de 3 à 4 heures par semaine et par collaboratrice sur la saisie et le traitement du courrier.',
+          'Préparation des relances clients.',
+          'Rédaction des courriers administratifs.',
+          'Gestion documentaire liée à la sous-traitance.',
+          'Suivi des visas MOE.',
+          'Préparation des comptes rendus.',
         ],
+        afterNote:
+          'Les bénéfices attendus portent sur le gain de temps et la régularité des livrables administratifs, avec relecture humaine systématique. Aucun résultat chiffré propre à cette entreprise n’est publié ici faute de mesure documentée.',
       },
     ],
     livrables: [
-      'Charte de confidentialité des données (AI Act art. 4 / RGPD).',
-      'Bibliothèque de **12 compétences** métiers : CR, relances clients, visas MOE, sous-traitance, etc.',
-      'Repères d’usage responsable pour les fonctions support.',
+      'Charte de confidentialité des données.',
+      'Bibliothèque de **12 compétences** métiers adaptées aux tâches administratives.',
+      'Repères d’usage responsable pour vérifier les productions de l’IA.',
     ],
     faq: [
       {
-        question: "L'AI Act concerne-t-il une PME du BTP ?",
+        question: 'Quels usages de l’IA pour une entreprise d’étanchéité ?',
         answer:
-          "Oui : toute entreprise qui utilise l'IA doit assurer un niveau suffisant de littératie IA à son personnel (article 4).",
+          'Pour les fonctions support : préparation des relances clients, courriers administratifs et sous-traitance, suivi des visas MOE et trames de comptes rendus. L’IA prépare, le collaborateur vérifie et valide. Les usages chantier ou techniques restent hors de ce cas.',
       },
       {
-        question: 'Comment rassurer sur la confidentialité ?',
+        question: 'Comment encadrer les données confidentielles ?',
         answer:
-          "La formation pose des règles claires : ce qu'on peut confier à l'IA, ce qu'on anonymise, ce qu'on ne dépose jamais.",
+          'La session pose des règles de minimisation, d’anonymisation lorsque c’est pertinent, et d’interdiction de coller des données sensibles (prix de revient, RIB, paies, pièces d’identité) dans un outil grand public. Une charte interne formalise ces règles. Elle ne remplace pas un audit de conformité RGPD ou AI Act.',
       },
       {
-        question: 'Une formation adaptée aux non-techniciennes ?',
-        answer: "Oui, l'essentiel du temps est consacré à la pratique sur les tâches réelles d'assistanat.",
+        question: 'La formation est-elle adaptée aux fonctions support ?',
+        answer:
+          'Oui : l’essentiel du temps est consacré à la pratique sur les tâches administratives réelles de l’équipe (courriers, relances, suivi documentaire), sans prérequis technique BTP.',
+      },
+      {
+        question: 'Est-il possible d’organiser une formation dans les locaux de l’entreprise ?',
+        answer:
+          'Oui, en intra-entreprise en Île-de-France (présentiel). Les tarifs catalogue sont identiques en inter et en intra. Prise en charge OPCO/Constructys selon éligibilité.',
       },
     ],
     formationsLiees: [
-      { href: LINKS.formationIaBtpNiveau1BatimentTp, label: "Les bases de l'IA" },
+      { href: LINKS.formationIaBtpNiveau1BatimentTp, label: 'Les bases de l’IA dans le BTP' },
       { href: LINKS.formationMaitriserClaudeAiBtp, label: 'Maîtriser Claude AI pour le BTP' },
+      {
+        href: LINKS.formationAssistantsIaPersonnalisesBtp,
+        label: 'Assistants IA personnalisés pour le BTP',
+      },
     ],
     ctaSrc: 'cas-etancheite-77',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
-    showGainsDisclaimer: true,
+    showGainsDisclaimer: false,
     hub: {
       metier: 'Étanchéité toitures-terrasses (77)',
-      besoinPrincipal: 'Fonctions support, AI Act, RGPD',
+      besoinPrincipal: 'Fonctions support, usages IA, confidentialité',
       format: 'Intra, 7 h',
+    },
+    premium: {
+      eyebrow: 'CAS CLIENT — SEINE-ET-MARNE (77)',
+      lead:
+        'Structurer les usages de l’IA et simplifier la gestion administrative d’une entreprise spécialisée dans l’étanchéité des toitures-terrasses.',
+      breadcrumbLabel: 'Étanchéité',
+      heroPhotoKey: 'casClientAdminChantier2026',
+      heroCaption: 'Illustration',
+      chiffresCles: [
+        { value: '7 h', label: 'Formation intra-entreprise' },
+        { value: '6 personnes', label: 'Équipe des fonctions support' },
+        { value: '12', label: 'Compétences métiers' },
+      ],
+      enjeuxTitle: 'Les enjeux de l’entreprise',
+      enjeux: [
+        'Gestion administrative chronophage.',
+        'Relances clients.',
+        'Courriers aux sous-traitants.',
+        'Suivi des visas de la maîtrise d’œuvre.',
+        'Encadrement des usages de l’IA.',
+      ],
+      reponseTitle: 'La réponse apportée',
+      reponse: [
+        'Formation pratique sur ChatGPT Plus et Claude Pro.',
+        'Création d’une charte de confidentialité.',
+        'Bibliothèque de compétences métiers.',
+        'Sensibilisation aux risques liés aux données.',
+      ],
+      livrableCards: [
+        {
+          title: 'Charte de confidentialité',
+          description:
+            'Des règles pour encadrer les usages et limiter les risques liés aux données.',
+          icon: 'charte',
+        },
+        {
+          title: 'Bibliothèque de compétences métiers',
+          description:
+            'Des instructions et cas pratiques adaptés aux tâches administratives de l’entreprise.',
+          icon: 'competences',
+        },
+        {
+          title: 'Repères d’usage responsable',
+          description:
+            'Des bonnes pratiques pour vérifier les productions de l’IA et identifier les informations à ne pas transmettre.',
+          icon: 'reperes',
+        },
+      ],
+      usagesMetier: [
+        {
+          tache: 'Préparation des relances clients',
+          utilisationIa: 'Trames et reformulations à partir d’éléments validés par l’équipe',
+          benefice: 'Relances plus régulières, ton professionnel homogène',
+        },
+        {
+          tache: 'Rédaction des courriers administratifs',
+          utilisationIa: 'Brouillons de courriers (sous-traitance, demandes, accusés)',
+          benefice: 'Moins de temps sur la mise en forme',
+        },
+        {
+          tache: 'Gestion documentaire liée à la sous-traitance',
+          utilisationIa: 'Structuration de listes, check-lists et courriers types',
+          benefice: 'Suivi plus lisible des pièces attendues',
+        },
+        {
+          tache: 'Suivi des visas MOE',
+          utilisationIa: 'Aide à classer et reformuler les points de suivi',
+          benefice: 'Vue claire des documents en attente de visa',
+        },
+        {
+          tache: 'Préparation des comptes rendus',
+          utilisationIa: 'Première trame à partir de notes fournies',
+          benefice: 'CR plus rapidement prêts pour relecture humaine',
+        },
+      ],
+      usageResponsable: {
+        title: 'Usage responsable de l’IA',
+        intro:
+          'La session rappelle des règles opérationnelles. Elles ne constituent pas une attestation de conformité au RGPD ni au règlement (UE) 2024/1689 (AI Act).',
+        points: [
+          'Règles de confidentialité formalisées dans une charte interne.',
+          'Minimisation des données personnelles transmises aux outils.',
+          'Anonymisation lorsque cela est pertinent.',
+          'Vérification humaine systématique avant envoi ou archivage.',
+          'Montée en compétence progressive sur ChatGPT et Claude.',
+        ],
+        disclaimer:
+          'La formation et la charte interne aident à cadrer les usages ; elles ne remplacent pas un conseil juridique, un DPO ou un audit de conformité.',
+      },
+      ctaTitle: 'Votre entreprise rencontre les mêmes problématiques ?',
+      ctaDescription:
+        'Formez vos équipes aux usages concrets de l’intelligence artificielle adaptés à vos métiers.',
+      relatedCasSlugs: [
+        'ia-administratif-chantier-essonne',
+        'ia-maitrise-oeuvre-tce-agencement',
+        'ia-niveau-1-entreprise-val-d-oise',
+      ],
     },
   },
   {

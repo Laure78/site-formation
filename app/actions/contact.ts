@@ -10,12 +10,12 @@ import {
   parseContactFormPayload,
   type ContactFormInput,
 } from '@/lib/contact-form-validation';
+import { assessContactFormSpam } from '@/lib/contact-form-spam';
 import { SITE_CONFIG } from '@/lib/seo';
 import { CONTACT_FORM_SUCCESS } from '@/lib/contact-page-config';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const MIN_SUBMIT_MS = 3_000;
 const MAX_BODY_BYTES = 12_000;
 
 export type ContactFormActionResult =
@@ -99,12 +99,21 @@ export async function submitContactFormAction(
 
   const data = parsed.data;
 
-  if (data.website?.trim()) {
-    return { ok: true, message: CONTACT_FORM_SUCCESS };
-  }
+  const spam = assessContactFormSpam({
+    name: data.name,
+    email: data.email,
+    company: data.company,
+    message: data.message,
+    phone: data.phone,
+    participants: data.participants,
+    website: data.website,
+    fax: data.fax,
+    formStartedAt: data.formStartedAt,
+  });
 
-  const now = Date.now();
-  if (data.formStartedAt && now - data.formStartedAt < MIN_SUBMIT_MS) {
+  if (spam.isSpam) {
+    console.info('[submitContactForm] spam_blocked', spam.reason, spam.score);
+    // Même réponse qu’un succès : ne pas donner d’indice aux bots
     return { ok: true, message: CONTACT_FORM_SUCCESS };
   }
 

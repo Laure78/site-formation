@@ -122,7 +122,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     icon: 'hardhat',
   },
   'ia-fonctions-support-etancheite': {
-    title: "PME d'étanchéité & isolation de toitures-terrasses (77)",
+    title: 'IA & fonctions support — étanchéité toitures-terrasses (77)',
     modalite: 'Intra',
     dureeLabel: '7 h',
     metiers: ['fonctions-support', 'entreprise-btp'],

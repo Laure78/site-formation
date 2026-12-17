@@ -58,7 +58,10 @@ export const contactFormSchema = z.object({
   period: z.string().trim().max(120, 'Valeur trop longue.').optional().or(z.literal('')),
   formationTheme: z.string().trim().max(200, 'Valeur trop longue.').optional().or(z.literal('')),
   formationHint: z.string().trim().max(200).optional().or(z.literal('')),
+  /** Honeypot — doit rester vide. */
   website: z.string().optional().default(''),
+  /** Second honeypot — doit rester vide. */
+  fax: z.string().optional().default(''),
   /** Timestamp ms (anti-bot rapide). */
   formStartedAt: z.coerce.number().int().positive().optional(),
 });

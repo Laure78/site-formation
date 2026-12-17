@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { CtaVisio } from '@/components/CtaVisio';
+import { CasClientFichePremium } from '@/components/cas-clients/CasClientFichePremium';
 import { CasClientRichText } from '@/components/cas-clients/CasClientRichText';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import {
@@ -24,6 +24,10 @@ type Props = {
 };
 
 export function CasClientFicheContent({ fiche }: Props) {
+  if (fiche.premium) {
+    return <CasClientFichePremium fiche={fiche} />;
+  }
+
   const formatLine = casClientFormatLine();
 
   return (
@@ -45,7 +49,6 @@ export function CasClientFicheContent({ fiche }: Props) {
             {fiche.h1}
           </h1>
           <p className="mt-3 text-sm text-slate-500">{casClientByline(fiche.dateModified)}</p>
-          <EnBref text={fiche.enBref} className="mt-6" />
         </div>
       </section>
 

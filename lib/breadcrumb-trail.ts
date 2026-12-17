@@ -11,6 +11,19 @@ import { TUTOS } from '@/lib/tutos';
 import { DEPARTEMENT_PAGES } from '@/lib/departement-pages';
 import { getFormationIaEntry } from '@/lib/seo-formation-ia-hub-data';
 
+/** Libellés courts fil d’Ariane — sans importer `lib/cas-clients` (bundle client). */
+const CAS_CLIENTS_CRUMB_LABELS: Record<string, string> = {
+  'ia-fonctions-support-etancheite': 'Étanchéité',
+  'ia-maitrise-oeuvre-tce-agencement': 'Maîtrise d’œuvre TCE',
+  'ia-moex-logements-collectifs': 'MOEX logements',
+  'ia-appels-offres-monument-historique': 'Patrimoine MH',
+  'ia-entreprise-maconnerie-essonne': 'Maçonnerie (91)',
+  'ia-administratif-chantier-essonne': 'Administratif chantier',
+  'ia-niveau-1-entreprise-val-d-oise': 'Bases IA (95)',
+  'ia-menuiserie-charpente-cpb-ffb': 'Menuiserie / charpente',
+  'ia-entreprises-batiment-ffb': 'Entreprises FFB',
+};
+
 export type BreadcrumbHrefCrumb = { label: string; href: string; link?: boolean };
 
 const EXACT: Record<string, string> = {
@@ -285,7 +298,8 @@ function casClientsTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
   if (pathNorm === LINKS.casClients) {
     return [{ label: 'Accueil', href: '/' }, hub];
   }
-  const title = humanizeSegment(pathNorm.split('/').pop() ?? '');
+  const slug = pathNorm.split('/').pop() ?? '';
+  const title = CAS_CLIENTS_CRUMB_LABELS[slug] ?? humanizeSegment(slug);
   return [{ label: 'Accueil', href: '/' }, hub, { label: title, href: pathNorm }];
 }
 

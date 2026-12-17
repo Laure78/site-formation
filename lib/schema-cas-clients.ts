@@ -112,9 +112,10 @@ export function buildCasClientFaqJsonLd(fiche: CasClientFiche): Record<string, u
 }
 
 export function buildCasClientBreadcrumbJsonLd(fiche: CasClientFiche): Record<string, unknown> {
+  const crumbLabel = fiche.premium?.breadcrumbLabel ?? fiche.hub.metier;
   return buildBreadcrumbListJsonLd([
     { name: 'Accueil', url: BASE },
     { name: 'Cas clients', url: `${BASE}${LINKS.casClients}` },
-    { name: fiche.hub.metier, url: `${BASE}${casClientPath(fiche.slug)}` },
+    { name: crumbLabel, url: `${BASE}${casClientPath(fiche.slug)}` },
   ]);
 }
