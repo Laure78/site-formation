@@ -21,7 +21,7 @@ export const FORMATION_IA_CONSTRUCTION_PATH = '/formation-ia-construction' as co
 export const FORMATION_IA_CONSTRUCTION_SEO = {
   title: 'Formation IA construction en Île-de-France | Laure Olivié',
   description:
-    'Formez vos équipes à l’IA appliquée à la construction : devis, DCE et comptes rendus de chantier. En présentiel en Île-de-France. Qualiopi.',
+    'Formation IA construction : devis, DCE et comptes rendus de chantier. Présentiel en Île-de-France, organisme Qualiopi. Visio découverte 30 min.',
   h1: 'Formation IA pour les professionnels de la construction',
 } as const;
 

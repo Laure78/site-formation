@@ -1958,6 +1958,60 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-01.webp',
+        destination:
+          '/images/retours-formations/edubim-2026/carrousel/edubim-methode-ia-chantier.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-02.webp',
+        destination: '/images/retours-formations/edubim-2026/carrousel/edubim-ia-prepare.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-03.webp',
+        destination: '/images/retours-formations/edubim-2026/carrousel/edubim-bon-prompt.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-04.webp',
+        destination: '/images/retours-formations/edubim-2026/carrousel/edubim-hallucinations.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-05.webp',
+        destination: '/images/retours-formations/edubim-2026/carrousel/edubim-projet-claude.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-06.webp',
+        destination:
+          '/images/retours-formations/edubim-2026/carrousel/edubim-trois-demonstrations.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-07.webp',
+        destination: '/images/retours-formations/edubim-2026/carrousel/edubim-pieges-reperes.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-08.webp',
+        destination: '/images/retours-formations/edubim-2026/carrousel/edubim-prompt-ou-skill.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-09.webp',
+        destination:
+          '/images/retours-formations/edubim-2026/carrousel/edubim-verification-humaine.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retours-formations/edubim-2026/carrousel/slide-10.webp',
+        destination:
+          '/images/retours-formations/edubim-2026/carrousel/edubim-gestion-chantier-ia.webp',
+        permanent: true,
+      },
+      {
         source: '/images/laure-olivie-formatrice-ia-btp-portrait.webp',
         destination: '/images/formatrice-ia-btp-laure-olivie.webp',
         permanent: true,

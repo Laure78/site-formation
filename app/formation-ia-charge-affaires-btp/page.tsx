@@ -44,7 +44,7 @@ const COURSE_JSON_LD: Record<string, unknown> = {
   ...buildFormationFicheCourseJsonLd({
     name: "Formation IA pour Chargé d'Affaires BTP",
     description:
-      "Formation IA chargés d'affaires BTP : devis, mémoires, DCE et relances avec ChatGPT. Présentiel IDF, Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio.",
+      'Formation IA chargé d’affaires BTP : chiffrage, DCE et relances plus fluides, sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
     path: PATH,
     educationalLevel: 'Advanced',
     organizationId: `${BASE_URL}/#organization`,

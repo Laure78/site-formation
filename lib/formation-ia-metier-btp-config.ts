@@ -322,7 +322,7 @@ export const FORMATION_IA_METIER_CHARPENTIER_MENUISIER: FormationIaMetierBtpConf
   h1: 'Formation IA charpentier & menuisier bois — Île-de-France',
   metaTitle: 'Formation IA métiers du bois BTP',
   metaDescription:
-    'Formation IA pour les pros du BTP : charpente et menuiserie bois, DTU 31.1/31.2, calepinage, devis. Qualiopi, présentiel Île-de-France.',
+    'Formation IA charpente et menuiserie bois : DTU 31.1/31.2, calepinage, nomenclatures et devis. Présentiel Île-de-France, Qualiopi. Visio découverte.',
   keywords: [
     'formation IA charpentier menuisier',
     'formation IA métiers du bois BTP',

@@ -432,9 +432,9 @@ export function RetoursFormationsEstpLandingPage() {
         />
         <EdubimCarousel />
         <ul className="sr-only">
-          {EDUBIM_CARROUSEL_SLIDES.map((title, i) => (
-            <li key={title}>
-              Slide {i + 1} : {title}
+          {EDUBIM_CARROUSEL_SLIDES.map((slide, i) => (
+            <li key={slide.file}>
+              Slide {i + 1} : {slide.title}
             </li>
           ))}
         </ul>

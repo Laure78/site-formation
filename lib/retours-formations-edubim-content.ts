@@ -245,17 +245,48 @@ export const EDUBIM_VIGILANCE_CHECKLIST = [
   'Le document a-t-il été validé par un professionnel ?',
 ] as const;
 
+/** Titres + fichiers WebP descriptifs (anciens `slide-NN.webp` → redirects 308). */
 export const EDUBIM_CARROUSEL_SLIDES = [
-  'L’IA au service du chantier : la méthode.',
-  'L’IA prépare.',
-  'Un bon prompt.',
-  'Elle se trompe.',
-  'D’abord, le projet.',
-  'Trois démonstrations en direct.',
-  'Les pièges repérés.',
-  'Prompt ou skill ?',
-  'Es-tu sûr ?',
-  'La gestion de chantier avec l’IA.',
+  {
+    title: 'L’IA au service du chantier : la méthode.',
+    file: 'edubim-methode-ia-chantier.webp',
+  },
+  {
+    title: 'L’IA prépare.',
+    file: 'edubim-ia-prepare.webp',
+  },
+  {
+    title: 'Un bon prompt.',
+    file: 'edubim-bon-prompt.webp',
+  },
+  {
+    title: 'Elle se trompe.',
+    file: 'edubim-hallucinations.webp',
+  },
+  {
+    title: 'D’abord, le projet.',
+    file: 'edubim-projet-claude.webp',
+  },
+  {
+    title: 'Trois démonstrations en direct.',
+    file: 'edubim-trois-demonstrations.webp',
+  },
+  {
+    title: 'Les pièges repérés.',
+    file: 'edubim-pieges-reperes.webp',
+  },
+  {
+    title: 'Prompt ou skill ?',
+    file: 'edubim-prompt-ou-skill.webp',
+  },
+  {
+    title: 'Es-tu sûr ?',
+    file: 'edubim-verification-humaine.webp',
+  },
+  {
+    title: 'La gestion de chantier avec l’IA.',
+    file: 'edubim-gestion-chantier-ia.webp',
+  },
 ] as const;
 
 export const EDUBIM_FAQ: readonly FAQItem[] = [

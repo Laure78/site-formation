@@ -12,7 +12,7 @@ import { EDUBIM_2026_ASSETS } from '@/lib/retours-formations';
 const SLIDE_BASE = '/images/retours-formations/edubim-2026/carrousel';
 
 function slideSrc(index: number): string {
-  return `${SLIDE_BASE}/slide-${String(index + 1).padStart(2, '0')}.webp`;
+  return `${SLIDE_BASE}/${EDUBIM_CARROUSEL_SLIDES[index].file}`;
 }
 
 export function EdubimCarousel() {
@@ -38,7 +38,7 @@ export function EdubimCarousel() {
     return () => window.removeEventListener('keydown', onKey);
   }, [go, index, lightbox]);
 
-  const alt = `${EDUBIM_CARROUSEL_SLIDES[index]} — slide ${index + 1} sur ${total}, carrousel atelier EduBIM 2026`;
+  const alt = `${EDUBIM_CARROUSEL_SLIDES[index].title} — carrousel atelier EduBIM 2026`;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -82,7 +82,7 @@ export function EdubimCarousel() {
       </div>
 
       <p className="mt-3 text-center text-sm font-medium text-ofc-ink-muted" aria-live="polite">
-        {EDUBIM_CARROUSEL_SLIDES[index]}
+        {EDUBIM_CARROUSEL_SLIDES[index].title}
       </p>
 
       <div className="mt-4 flex justify-center">
@@ -165,11 +165,11 @@ function CarouselFooter({
         >
           {Array.from({ length: total }, (_, i) => (
             <button
-              key={EDUBIM_CARROUSEL_SLIDES[i]}
+              key={EDUBIM_CARROUSEL_SLIDES[i].file}
               type="button"
               role="tab"
               aria-selected={i === index}
-              aria-label={`Slide ${i + 1} : ${EDUBIM_CARROUSEL_SLIDES[i]}`}
+              aria-label={`Slide ${i + 1} : ${EDUBIM_CARROUSEL_SLIDES[i].title}`}
               onClick={() => go(i)}
               className={`relative h-12 w-[4.5rem] shrink-0 overflow-hidden rounded-md border-2 ${
                 i === index ? 'border-[#377CF3]' : 'border-transparent opacity-80 hover:opacity-100'

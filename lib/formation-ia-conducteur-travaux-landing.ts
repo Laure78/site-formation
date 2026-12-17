@@ -18,7 +18,7 @@ export const FORMATION_IA_CONDUCTEUR_TRAVAUX_SEO = {
   title: 'Formation IA conducteur travaux — 5 h/sem',
   titleAbsolute: 'Formation IA conducteur travaux — 5 h/sem',
   description:
-    'Formation conducteurs travaux. Automatiser CR, PPSPS, suivi chantier. Qualiopi, Constructys. Découverte gratuite.',
+    'Formation IA conducteurs de travaux : CR, PPSPS et suivi de chantier avec ChatGPT et Claude. Présentiel IDF, Qualiopi, OPCO selon éligibilité.',
   h1: "Formation IA pour conducteurs de travaux BTP — Gagnez 5h/semaine",
   calendlyCtaLabel: 'Visio découverte conducteur de travaux — 30 min gratuit',
 } as const;
