@@ -1642,6 +1642,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/images/partenaires/logo-estp-formation-btp.png',
+        destination: '/images/partenaires/logo-estp-formation-btp.webp',
+        permanent: true,
+      },
+      {
         source: '/images/partenaires/logo-ifrb-77-formation-batiment.jpg',
         destination: '/images/partenaires/logo-ifrb-78-91-95-formation-batiment.webp',
         permanent: true,

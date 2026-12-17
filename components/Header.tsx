@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   Building2,
-  Calendar,
   Menu,
   Search,
   X,
@@ -183,29 +182,22 @@ export function Header() {
   const espaceActive =
     pathname === LINKS.espaceApprenant || pathname?.startsWith(`${LINKS.espaceApprenant}/`);
 
-  const calendarIcon = <Calendar className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />;
-
   const mobileMenuButton = (
     <div className="site-header__menu-toggle flex shrink-0 items-center gap-2 lg:hidden">
       <HeaderPrimaryCta
         src="header-mobile-bar"
-        leadingAdornment={calendarIcon}
-        className="site-header__rdv-compact h-11 min-h-11 px-3 text-sm sm:px-3.5"
+        className="site-header__rdv-compact"
       />
       <button
         ref={menuButtonRef}
         type="button"
         onClick={() => (mobileOpen ? setMobileOpen(false) : openMobileMenu())}
-        className={`inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-[10px] border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] ${
-          mobileOpen
-            ? 'border-[#0F172A] bg-[#0F172A] text-white'
-            : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#377CF3]/40 hover:bg-[#F1F5F9]'
-        }`}
+        className={`site-header__burger${mobileOpen ? ' site-header__burger--open' : ''}`}
         aria-expanded={mobileOpen}
         aria-controls="header-mobile-drawer"
         aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
       >
-        {mobileOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
+        {mobileOpen ? <X size={18} strokeWidth={2.25} /> : <Menu size={18} strokeWidth={2.25} />}
       </button>
     </div>
   );
@@ -277,7 +269,7 @@ export function Header() {
             parcoursMaquetteHeader ? 'site-header__inner--parcours-maquette' : ''
           }`}
         >
-          <div className="site-header__main-row flex min-h-[4.5rem] w-full min-w-0 items-center gap-3 sm:gap-4 lg:min-h-[4.75rem] lg:gap-5">
+          <div className="site-header__main-row flex h-16 w-full min-w-0 items-center gap-3 sm:gap-4 lg:gap-6">
             <div className="site-header__brand-group flex min-w-0 shrink-0 items-center">
               {brandLink}
             </div>
@@ -285,7 +277,7 @@ export function Header() {
             <div className="site-header__nav-slot relative hidden min-w-0 flex-1 items-center justify-center lg:flex">
               <nav
                 ref={desktopNavRef}
-                className="site-header__nav hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1"
+                className="site-header__nav hidden min-w-0 items-center justify-center gap-0.5 lg:flex"
                 aria-label="Navigation principale"
                 data-header-nav-pill=""
               >
@@ -293,12 +285,9 @@ export function Header() {
               </nav>
             </div>
 
-            <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-3 lg:flex xl:gap-3.5">
+            <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
               {desktopTools}
-              <HeaderPrimaryCta
-                origin="header-desktop"
-                leadingAdornment={calendarIcon}
-              />
+              <HeaderPrimaryCta origin="header-desktop" />
             </div>
 
             {mobileMenuButton}

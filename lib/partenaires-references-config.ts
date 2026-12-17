@@ -349,7 +349,7 @@ export const PARTENAIRES_REFERENCES: readonly PartenaireReference[] = [
     organizationType: 'Institut de formation',
     relationshipLabel: 'Formatrice invitée',
     logo: {
-      src: '/images/partenaires/logo-estp-formation-btp.png',
+      src: '/images/retours-formations/edubim-2026/logo-estp.webp',
       alt: ALT_LOGO_ESTP,
       width: 435,
       height: 103,

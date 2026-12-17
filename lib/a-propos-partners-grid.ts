@@ -86,7 +86,7 @@ export const A_PROPOS_PARTNERS_GRID: AProposPartner[] = [
     name: 'ESTP',
     subtitle: 'École Spéciale des Travaux Publics',
     href: PARTNER_WEBSITES.estp,
-    logo: '/images/partenaires/logo-estp-formation-btp.png',
+    logo: '/images/retours-formations/edubim-2026/logo-estp.webp',
     alt: ALT_LOGO_ESTP,
   },
   {
