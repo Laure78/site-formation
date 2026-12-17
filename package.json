@@ -25,6 +25,7 @@
     "check:interdits": "npx tsx scripts/check-interdits.ts",
     "audit:meta-lengths": "node scripts/audit-page-metadata.mjs && node scripts/check-meta-lengths.mjs",
     "audit:meta-descriptions": "node scripts/audit-meta-descriptions-quality.mjs",
+    "audit:seo-meta-alt": "node --import tsx scripts/audit-seo-meta-alt-resolved.mjs --json tmp/audit-seo-meta-alt-resolved.json",
     "audit:metadescriptions-seo-geo": "npx tsx scripts/audit-metadescriptions-seo-geo.ts",
     "audit:qc-renforce": "npx tsx scripts/audit-metadescriptions-seo-geo.ts && node scripts/audit-images-seo.mjs --json tmp/audit-images-seo.json && node scripts/audit-qc-renforce-prod-local.mjs",
     "audit:faq": "node scripts/audit-faq-pages.mjs",

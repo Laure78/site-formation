@@ -4,8 +4,8 @@
  * Title : `[Prénom Nom] | Formateur IA BTP – [Spécialité]` (Formatrice pour Laure ;
  * variante « et » pour Manuel G., comme l’exemple du brief).
  *
- * Description : « Découvrez [Prénom Nom], [formateur|formatrice] IA spécialisé(e) dans [expertise].
- * Formations pour les PME du BTP en [zones]. »
+ * Description : « [Prénom Nom], [formateur|formatrice] IA spécialisé(e) [expertise].
+ * Forme les PME du BTP en [zones]. »
  *
  * Experts métiers (hors catalogue IA NIV) : pas de « IA » dans le title — fait exact.
  */
@@ -30,31 +30,31 @@ export const LAURE_OLIVIE_PROFILE_SEO = {
 export const MANUEL_GOMEZ_PROFILE_SEO = {
   title: 'Manuel G. | Formateur IA BTP et travaux publics',
   description:
-    `Découvrez Manuel G., formateur IA spécialisé dans les travaux publics et les appels d’offres. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
+    `Manuel G., formateur IA spécialisé travaux publics et appels d’offres. Forme les PME du BTP en présentiel en Île-de-France et en métropoles.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const LOUIS_NDAM_PROFILE_SEO = {
   title: 'Louis N. | Formateur IA BTP – pilotage de projet',
   description:
-    `Découvrez Louis N., formateur IA spécialisé dans le pilotage de projet et le reporting. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
+    `Louis N., formateur IA spécialisé pilotage de projet et reporting BTP. Forme les PME du bâtiment en présentiel en ${ZONES_IA_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const CHRISTOPHE_DELGERY_PROFILE_SEO = {
   title: 'Christophe D. | Formateur IA BTP – appels d’offres',
   description:
-    `Découvrez Christophe D., formateur IA spécialisé dans les appels d’offres et la conformité. Formations pour les PME du BTP en ${ZONES_IA_META}.`,
+    `Christophe D., formateur IA spécialisé appels d’offres et conformité BTP. Forme les PME du bâtiment en présentiel en ${ZONES_IA_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MARC_DELCOURT_PROFILE_SEO = {
   title: 'Marc D. | Formateur BTP – gestion de PME',
   description:
-    `Découvrez Marc D., formateur spécialisé dans le prix de revient et la trésorerie des PME. Formations pour les PME du BTP en ${ZONE_IDF_META}.`,
+    `Marc D., formateur spécialisé prix de revient et trésorerie des PME du BTP. Formations en ${ZONE_IDF_META} pour les équipes, Qualiopi.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const THOMAS_GARNIER_PROFILE_SEO = {
   title: 'Thomas G. | Formateur BTP – devis et appels d’offres',
   description:
-    `Découvrez Thomas G., formateur spécialisé dans le devis et les appels d’offres BTP. Formations pour les PME du bâtiment en ${ZONE_IDF_META}.`,
+    `Thomas G., formateur spécialisé devis et appels d’offres pour PME du bâtiment. Formations en ${ZONE_IDF_META}, organisme Qualiopi.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const FORMATEUR_PROFILE_SEO_BY_ID: Readonly<

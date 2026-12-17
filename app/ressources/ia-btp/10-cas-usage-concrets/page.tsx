@@ -27,7 +27,7 @@ import { JsonLd } from '@/components/JsonLd';
 export const metadata = createPageMetadata({
   title: 'IA dans le BTP : 10 cas d\'usage concrets (2026)',
   description:
-    "Dix cas d'usage IA dans le BTP avec exemples et ROI : devis, appels d’offres, chantier. Guide 2026. ChatGPT BTP pour prioriser vos actions concrètes PME.",
+    "Dix cas d’usage IA dans le BTP : devis, DCE, CR de chantier et appels d’offres. Exemples terrain pour prioriser vos actions — Laure Olivié.",
   descriptionFinal: true,
   path: '/ressources/ia-btp/10-cas-usage-concrets',
   keywords: [
@@ -44,7 +44,8 @@ export const metadata = createPageMetadata({
 
 const articleSchema = getArticleSchema({
   headline: 'IA dans le BTP : 10 cas d\'usage concrets (2026)',
-  description: 'Découvrez 10 applications pratiques de l\'intelligence artificielle dans le secteur du BTP. Exemples réels, gains de temps, et retour sur investissement.',
+  description:
+    'Dix applications concrètes de l’IA dans le BTP : devis, DCE, CR chantier et appels d’offres. Exemples terrain et méthode — Laure Olivié.',
   path: '/ressources/ia-btp/10-cas-usage-concrets',
   datePublished: '2026-03-17',
   dateModified: '2026-03-17',

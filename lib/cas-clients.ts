@@ -185,7 +185,7 @@ export function casClientPath(slug: string): string {
 export const CAS_CLIENTS_HUB = {
   metaTitle: 'Cas clients formation IA BTP | Laure Olivié',
   metaDescription:
-    "Neuf cas clients BTP anonymisés : maîtrise d'œuvre, étanchéité, patrimoine, gros œuvre, FFB et CPB. Profil, problématique, solution IA et résultats.",
+    "Cas clients formation IA BTP anonymisés : maîtrise d’œuvre, étanchéité, patrimoine, gros œuvre, FFB et CPB. Problématique, solution et résultats.",
   /** Eyebrow au-dessus du H1 (maquette). */
   eyebrow: 'Cas clients',
   h1: 'Des besoins métier réels. Des applications IA concrètes.',
@@ -218,7 +218,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-maitrise-oeuvre-tce-agencement',
     metaTitle: "Cas client : IA et maîtrise d'œuvre TCE | Laure Olivié",
     metaDescription:
-      "Cabinet de maîtrise d'œuvre TCE à Paris : compétences Claude pour CCTP, DPGF, CR et DOE. Présentiel Qualiopi, OPCO Atlas selon éligibilité.",
+      "Maîtrise d’œuvre TCE à Paris : Claude pour CCTP, DPGF, CR de chantier et DOE. Formation IA présentiel Qualiopi, financement OPCO Atlas selon éligibilité.",
     h1: "Maîtrise d'œuvre TCE et agencement tertiaire : accélérer CCTP, CR de chantier et DOE avec l'IA",
     enBref:
       "Un cabinet de maîtrise d'œuvre TCE spécialisé dans l'aménagement et l'agencement de surfaces commerciales et tertiaires à Paris (75) a déployé un environnement Claude Pro avec cinq compétences sur mesure, accompagné par Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Objectif : réduire le temps passé sur les CCTP, les comptes rendus et le suivi DOE/OPR.",
@@ -290,7 +290,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-moex-logements-collectifs',
     metaTitle: 'Cas client : IA pour MOEX logements | Laure Olivié',
     metaDescription:
-      "MOEX logements collectifs (92) : formation Claude 4 h, analyse de DCE, CR vocaux, réserves VEFA et OS. Présentiel Qualiopi en Île-de-France — prenez RDV.",
+      "MOEX logements collectifs (Hauts-de-Seine) : formation Claude 4 h pour DCE, CR vocaux, réserves VEFA et OS. Présentiel Qualiopi en Île-de-France.",
     h1: "Maîtrise d'œuvre d'exécution (MOEX) : DCE, CR de chantier et réserves VEFA accélérés avec l'IA",
     enBref:
       "Une société de maîtrise d'œuvre d'exécution pilotant des programmes neufs de logements collectifs dans les Hauts-de-Seine (92) a suivi une formation intra de 4 h sur Claude avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Un projet par opération et des compétences dédiées couvrent l'analyse de DCE, les CR, les OS et le traitement des réserves acquéreurs.",
@@ -363,7 +363,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-fonctions-support-etancheite',
     metaTitle: 'Cas client IA dans l’étanchéité | Laure Olivié',
     metaDescription:
-      'Découvrez comment une entreprise d’étanchéité forme ses fonctions support à l’IA pour structurer ses usages et simplifier l’administratif. Présentiel IDF.',
+      "Fonctions support d’une entreprise d’étanchéité formées à ChatGPT et Claude : charte, assistants par poste et administratif. Présentiel IDF, Qualiopi.",
     h1: 'L’IA au service des fonctions support dans l’étanchéité',
     enBref:
       'Entreprise d’étanchéité et d’isolation de toitures-terrasses en Seine-et-Marne (77) : formation intra 7 h pour structurer les usages de ChatGPT Plus et Claude Pro au sein de l’équipe des fonctions support, avec charte de confidentialité et bibliothèque de 12 compétences métiers. Présentiel, organisme certifié Qualiopi.',
@@ -455,7 +455,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-appels-offres-monument-historique',
     metaTitle: "Cas client : IA et appels d'offres MH | Laure Olivié",
     metaDescription:
-      "Restauration du patrimoine à Paris : grille Go/No Go, clauses CCAP/CCTP à risque et mémoire technique accéléré. Formation IA présentiel Qualiopi.",
+      "Patrimoine et monuments historiques à Paris : grille Go/No Go, clauses CCAP/CCTP à risque et mémoire technique. Formation IA présentiel Qualiopi.",
     h1: "Restauration du patrimoine et monuments historiques : sécuriser le chiffrage et les mémoires techniques avec l'IA",
     enBref:
       "Une entreprise de bâtiment spécialisée dans la restauration de monuments historiques et la rénovation du patrimoine bâti à Paris (75) a suivi une formation de 4 h avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Focus : grille Go/No Go, détection des clauses contractuelles à risque et automatisation de la trame de mémoire technique.",
@@ -527,7 +527,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-entreprise-maconnerie-essonne',
     metaTitle: 'Cas client : IA en maçonnerie (91) | Laure Olivié',
     metaDescription:
-      "Gros œuvre et maçonnerie (91) : parcours IA sur mesure, projets Claude métiers et guide de rédaction. Formation intra présentiel, Qualiopi.",
+      "Gros œuvre et maçonnerie (91) : parcours IA sur mesure avec projets Claude métiers et guide de rédaction. Intra présentiel Qualiopi en Île-de-France.",
     h1: 'Gros œuvre, maçonnerie générale et ravalement : harmoniser les écrits et accélérer les études de prix avec l’IA',
     enBref:
       "Une entreprise de gros œuvre, maçonnerie et ravalement de 75 salariés dans l'Essonne (91) a suivi un parcours de formation sur mesure avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Deux sessions ont permis de créer des projets Claude métiers et un guide de rédaction interne pour harmoniser les écrits et accélérer l'analyse des dossiers de consultation.",
@@ -600,7 +600,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-administratif-chantier-essonne',
     metaTitle: 'Cas client : IA et administratif BTP (91) | Laure Olivié',
     metaDescription:
-      "7 collaborateurs d'une entreprise BTP de l'Essonne formés à l'IA : devis, CR, PV de réception, prompts par métier et assistant IA d'entreprise.",
+      "Administratif de chantier en Essonne : 7 collaborateurs formés à l’IA pour devis, CR, PV et prompts métier. Présentiel Qualiopi en Île-de-France.",
     h1: "IA et administratif de chantier : 7 collaborateurs d'une entreprise de l'Essonne passent à la pratique",
     enBref:
       "En juin 2026, une entreprise du BTP de l'Essonne (91) a suivi 8 heures de formation intra en deux demi-journées avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Direction, conducteur de travaux, chef de chantier, bureau d'études et géomètre ont travaillé sur leurs documents réels, avec un travail intersession entre les deux dates.",
@@ -672,7 +672,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-niveau-1-entreprise-val-d-oise',
     metaTitle: "Cas client : bases de l'IA BTP (95) | Laure Olivié",
     metaDescription:
-      "Directeur, responsables de pôle, métreur, assistantes et commerciaux d'une entreprise du Val-d'Oise formés aux bases de l'IA. 4 h en présentiel, Qualiopi.",
+      "Bases de l’IA pour une entreprise BTP du Val-d’Oise : direction, études, assistantes et commerciaux. Session 4 h en présentiel, organisme Qualiopi.",
     h1: "Bases de l'IA : une entreprise du BTP du Val-d'Oise embarque tous ses services",
     enBref:
       "En décembre 2026, une entreprise du BTP du Val-d'Oise (95), équipée d'une licence ChatGPT entreprise, a organisé une session intra de 4 h avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) pour poser un socle commun : direction, pôles travaux, études et services, métreur, assistantes et commerciaux.",
@@ -745,7 +745,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-menuiserie-charpente-cpb-ffb',
     metaTitle: 'Cas client : IA menuiserie, CPB · FFB | Laure Olivié',
     metaDescription:
-      "Avec la Chambre des Professionnels du Bois (FFB), des entreprises de menuiserie et charpente se forment à l'IA : devis DTU, DOE, PV, communication. Paris.",
+      "Menuiserie et charpente avec la CPB (FFB) : devis DTU, DOE, PV et communication formés à l’IA. Session présentiel à Paris, organisme Qualiopi.",
     h1: "Métiers du bois : la Chambre des Professionnels du Bois (FFB) forme ses adhérents à l'IA",
     enBref:
       "En septembre 2026, la CPB · FFB a organisé deux sessions inter-entreprises de 4 h à Paris avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Dirigeants d'entreprises de menuiserie, charpente, agencement et parquets, chargés d'affaires et fonctions support ont appliqué l'IA à leurs devis, documents de chantier et communication.",
@@ -815,7 +815,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     slug: 'ia-entreprises-batiment-ffb',
     metaTitle: 'Cas client : IA bâtiment avec la FFB | Laure Olivié',
     metaDescription:
-      "Sessions inter FFB en Île-de-France : chefs d'entreprise, chefs de chantier et assistantes formés à l'IA pour devis, DOE, planning et réseaux sociaux.",
+      "Sessions inter FFB en Île-de-France : dirigeants, chefs de chantier et assistantes formés à l’IA pour devis, DOE, planning et réseaux sociaux.",
     h1: "Entreprises du bâtiment : des sessions inter avec la FFB pour démarrer avec l'IA",
     enBref:
       "Avec la FFB, Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) anime en Île-de-France des sessions inter-entreprises de 4 h pour les entreprises du bâtiment de tous corps d'état. Chefs d'entreprise, chefs de chantier, conducteurs de travaux et assistantes y travaillent sur leurs propres devis et documents.",

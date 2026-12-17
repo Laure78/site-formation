@@ -22,6 +22,8 @@ const EMPTY_ALT_ALLOWLIST = [
   'app/outils/demo-cursor-vitrine-ffb/',
   'components/ui/OfcYouTubeEmbed.tsx',
   'components/ressources/RessourceGuideLibraryCard.tsx',
+  // Vignettes carrousel : nom accessible sur le bouton parent (aria-label).
+  'components/retours-formations/EdubimCarousel.tsx',
 ];
 
 function walk(dir, acc = []) {
@@ -66,11 +68,17 @@ function extractImageTags(source, file) {
   for (const m of imageBlocks) {
     const block = m[0];
     const line = source.slice(0, m.index).split('\n').length;
+    // Contexte parent (aria-hidden sur le wrapper) : 240 car. avant la balise.
+    const before = source.slice(Math.max(0, m.index - 240), m.index);
+    const decorativeContext =
+      /\baria-hidden\b/.test(block) ||
+      /\baria-hidden\b/.test(before) ||
+      /role=["']presentation["']/.test(before);
     if (!/\balt=/.test(block)) {
       issues.push({ type: 'missing-alt', file, line, snippet: block.slice(0, 80) });
     } else if (
       /alt=\{?\s*['"]\s*['"]\s*\}?/.test(block) &&
-      !/\baria-hidden\b/.test(block) &&
+      !decorativeContext &&
       !EMPTY_ALT_ALLOWLIST.some((p) => file.includes(p))
     ) {
       issues.push({ type: 'empty-alt', file, line, note: 'alt vide — vérifier si décoratif' });

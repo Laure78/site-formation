@@ -260,7 +260,7 @@ export const PARCOURS_METIER_TEMPLATE_BY_ID: Record<ParcoursId, ParcoursMetierTe
   'referent-ia-btp': {
     heroImage: {
       src: `${REFERENT_IMG_BASE}/01-referent-ia-btp-chantier-hero.webp`,
-      alt: 'Professionnel du BTP avec casque et gilet haute visibilité utilisant un ordinateur portable sur chantier — visuel d’illustration',
+      alt: 'Professionnel du BTP casqué et en gilet consulte un ordinateur portable sur chantier',
     },
     heroDescription:
       'Pour profils déjà à l’aise avec l’IA qui veulent structurer appels d’offres, outils métier et pilotage des usages en entreprise BTP.',

@@ -131,12 +131,12 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-05': {
-    metaTitle: 'Formation IA maîtrise d’œuvre MOE MOE',
+    metaTitle: 'Formation IA maîtrise d’œuvre MOE',
     h1: 'Formation IA maîtrise d’œuvre — BET et économistes',
     subtitle:
       'CCTP, DPGF, DCE, comptes rendus, ordres de service, visas, situations, OPR et réserves : ChatGPT et Claude sur vos dossiers, en présentiel en Île-de-France.',
     metaDescription:
-      'Formation IA maîtrise d’œuvre : bureaux d’études, économistes, MOE et OPC — CCTP, DPGF, offres, CR et OS. 7 h, présentiel IDF, Qualiopi.',
+      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour bureaux d’études, économistes, MOE et OPC. Présentiel IDF, Qualiopi.',
     enBref: formationMoeNiv05EnBref(),
     publicTargets: [
       'Maîtres d’œuvre de conception et d’exécution (MOE)',

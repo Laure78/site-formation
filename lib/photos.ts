@@ -840,13 +840,13 @@ export const PHOTOS = {
   },
   constructysDceCasquePlans: {
     src: '/images/formation-ia-analyse-dce-btp.webp',
-    alt: "Classeur DCE et plans menant à une synthèse Go/No Go d'appel d'offres",
+    alt: "Classeur DCE et plans pour préparer une synthèse Go/No Go d'appel d'offres",
     width: 1024,
     height: 1024,
   },
   constructysConducteurTravaux: {
     src: '/images/formation-ia-chantier-conducteur-travaux.webp',
-    alt: 'Professionnel casqué consulte une tablette sur un chantier avec grue',
+    alt: 'Conducteur de travaux consulte une tablette numérique sur un chantier urbain',
     width: 1024,
     height: 1024,
   },
@@ -914,7 +914,7 @@ export const PHOTOS = {
   /** Accueil — cas d'usage analyse DCE et appels d'offres (synthèse Go/No Go) */
   accueilAnalyseDceAppelsOffresBtp2026: {
     src: '/images/formation-ia-analyse-dce-btp.webp',
-    alt: "Classeur DCE et plans menant à une synthèse Go/No Go d'appel d'offres",
+    alt: "Dossier DCE, plans et casque pour analyser un appel d'offres BTP",
     width: 1024,
     height: 1024,
   },
@@ -1318,7 +1318,7 @@ export const PHOTOS = {
   /** Accueil maquette — bandeau CTA final (chantier). */
   accueilCtaFinalChantier: {
     src: '/images/formation-ia-chantier-conducteur-travaux.webp',
-    alt: 'Professionnel casqué consulte une tablette sur un chantier avec grue — formation IA BTP',
+    alt: 'Professionnel casqué consulte une tablette au pied d’une grue sur chantier',
     width: 1024,
     height: 1024,
   },
@@ -1326,7 +1326,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — hero (session présentiel BTP). */
   casClientsHubHero2026: {
     src: '/images/cas-clients/cas-client-hub-hero.webp',
-    alt: 'Professionnels du BTP en session formation IA — ordinateurs et plans',
+    alt: 'Professionnels du BTP en atelier autour d’ordinateurs, casques et plans déroulés',
     width: 1152,
     height: 864,
   },
@@ -1334,7 +1334,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte maîtrise d’œuvre / CCTP. */
   casClientMoePlansBureau2026: {
     src: '/images/cas-clients/cas-client-moe-plans-bureau.webp',
-    alt: 'Maître d’œuvre et conducteur de travaux sur plans et CCTP — formation IA BTP',
+    alt: 'Deux professionnels examinent des plans de bâtiment au bureau, casques et chantier en fond',
     width: 1152,
     height: 864,
   },
@@ -1342,7 +1342,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte MOEX logements. */
   casClientMoexLogements2026: {
     src: '/images/cas-clients/cas-client-moex-logements.webp',
-    alt: 'MOEX sur chantier de logements collectifs avec tablette — formation IA BTP',
+    alt: 'Conducteur de travaux consulte une tablette sur un chantier de logements en béton',
     width: 1152,
     height: 864,
   },
@@ -1350,7 +1350,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte étanchéité toiture. */
   casClientEtancheiteToiture2026: {
     src: '/images/cas-clients/cas-client-etancheite-toiture.webp',
-    alt: 'Équipe étanchéité sur toiture-terrasse avec plans — formation IA BTP',
+    alt: 'Deux professionnels consultent un plan sur toiture-terrasse, rouleaux d’étanchéité au premier plan',
     width: 1152,
     height: 864,
   },
@@ -1358,7 +1358,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte patrimoine / monuments historiques. */
   casClientPatrimoineMh2026: {
     src: '/images/cas-clients/cas-client-patrimoine-mh.webp',
-    alt: 'Restauration patrimoine sur échafaudage — appels d’offres formation IA BTP',
+    alt: 'Trois professionnels en EPI consultent une tablette devant une façade patrimoniale échafaudée',
     width: 1152,
     height: 864,
   },
@@ -1366,7 +1366,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte maçonnerie / gros œuvre. */
   casClientMaconnerieEssonne2026: {
     src: '/images/cas-clients/cas-client-maconnerie-essonne.webp',
-    alt: 'Équipe maçonnerie sur chantier avec tablette — formation IA BTP',
+    alt: 'Trois professionnels du gros œuvre consultent une tablette près d’un mur de briques',
     width: 1152,
     height: 864,
   },
@@ -1374,7 +1374,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte administratif de chantier. */
   casClientAdminChantier2026: {
     src: '/images/cas-clients/cas-client-admin-chantier.webp',
-    alt: 'Administratif de chantier au bureau avec dossiers et casque — formation IA BTP',
+    alt: 'Collaboratrice au bureau écrit dans un agenda, dossiers et casque jaune sur le bureau',
     width: 1152,
     height: 864,
   },
@@ -1382,7 +1382,7 @@ export const PHOTOS = {
   /** Hub `/cas-clients` — carte menuiserie / charpente. */
   casClientMenuiserieCharpente2026: {
     src: '/images/cas-clients/cas-client-menuiserie-charpente.webp',
-    alt: 'Menuiserie et charpente bois — devis et plans en atelier, formation IA BTP',
+    alt: 'Deux menuisiers comparent un plan papier et une tablette sur un établi d’atelier bois',
     width: 1152,
     height: 864,
   },

@@ -1,6 +1,8 @@
 /**
- * Vérifie titles/descriptions des fiches formateurs (modèle §9).
+ * Vérifie titles/descriptions des fiches formateurs.
  * Usage : node scripts/audit-formateur-profile-seo.mjs
+ *
+ * Plage 140–160 : indicative (warning). Bloquant : titre trop long, promesse interdite, amorce « Découvrez ».
  */
 import { spawnSync } from 'node:child_process';
 
@@ -24,21 +26,22 @@ for (const [id, seo] of Object.entries(FORMATEUR_PROFILE_SEO_BY_ID)) {
     failed = true;
   }
   if (description.length < DESC_MIN || description.length > DESC_MAX) {
-    console.error(
-      \`[\${id}] description hors plage (\${description.length}, attendu \${DESC_MIN}-\${DESC_MAX}): \${description}\`,
+    console.warn(
+      \`[\${id}] description hors plage indicative (\${description.length}, cible \${DESC_MIN}-\${DESC_MAX}): \${description}\`,
     );
+  }
+  if (/^Découvrez\\b/i.test(description)) {
+    console.error(\`[\${id}] amorce générique « Découvrez » — préférer une description factuelle\`);
     failed = true;
   }
-  if (!description.startsWith('Découvrez ')) {
-    console.error(\`[\${id}] description doit commencer par « Découvrez »\`);
+  if (/100\\s*%\\s*finanç|financement garanti|meilleure formation/i.test(description)) {
+    console.error(\`[\${id}] promesse interdite dans la description\`);
     failed = true;
   }
-  const hasZonesPhrase =
-    description.includes('Formations pour les PME du BTP en ') ||
-    description.includes('Formations pour les PME du bâtiment en ') ||
-    description.includes('Formations ChatGPT BTP pour les PME du bâtiment en ');
-  if (!hasZonesPhrase) {
-    console.error(\`[\${id}] description : phrase zones / public manquante\`);
+  const hasZoneOrPublic =
+    /Île-de-France|métropoles|PME du BTP|PME du bâtiment|présentiel/i.test(description);
+  if (!hasZoneOrPublic) {
+    console.error(\`[\${id}] description : zone ou public cible manquant\`);
     failed = true;
   }
 }

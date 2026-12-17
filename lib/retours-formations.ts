@@ -62,10 +62,10 @@ export const RETOURS_FORMATIONS_HUB_PATH = '/retours-formations' as const;
 export const RETOURS_FORMATIONS_HUB_SEO = {
   title: 'Retours de formation IA BTP',
   description:
-    'Découvrez les formations IA BTP de Laure Olivié auprès des entreprises, fédérations professionnelles et écoles d’ingénieurs. Expertise et cas pratiques.',
+    'Retours de formation IA BTP : interventions en entreprises, fédérations professionnelles et écoles d’ingénieurs. Cas pratiques et méthode Laure Olivié.',
   openGraphTitle: 'Retours de formation et interventions IA BTP',
   openGraphDescription:
-    'Découvrez nos interventions professionnelles et nos cas pratiques d’intelligence artificielle appliquée aux métiers du bâtiment et des travaux publics.',
+    'Interventions professionnelles et cas pratiques d’IA appliquée aux métiers du bâtiment et des travaux publics — Laure Olivié.',
   image: {
     url: '/images/retours-formations/edubim-2026/og-estp-edubim-2026.webp',
     width: 1200,
