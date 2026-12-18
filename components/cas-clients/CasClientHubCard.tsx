@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, Users } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Users } from 'lucide-react';
 import { CasClientCardCategoryIcon } from '@/components/cas-clients/CasClientHubIcons';
 import type { CasClientHubCardView } from '@/lib/cas-clients-hub-presentation';
 import { OFC_CARD, OFC_CARD_ARROW } from '@/lib/ofc-interaction-classes';
@@ -12,12 +12,16 @@ type Props = {
 };
 
 export function CasClientHubCard({ card, priority = false }: Props) {
+  const ctaLabel = `Découvrir le cas client ${card.secteur}`;
+  const hasStructured =
+    Boolean(card.problematique) || Boolean(card.solution) || Boolean(card.resultat);
+
   return (
     <article className={`${OFC_CARD} group flex h-full flex-col overflow-hidden p-0`}>
       <Link
         href={card.href}
         className="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
-        aria-label={`Voir le cas : ${card.title}`}
+        aria-label={ctaLabel}
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
           <Image
@@ -31,33 +35,33 @@ export function CasClientHubCard({ card, priority = false }: Props) {
             quality={75}
             priority={priority}
           />
-          <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#377CF3] shadow-sm">
-            <CasClientCardCategoryIcon icon={card.icon} className="h-[1.05rem] w-[1.05rem]" />
+          <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-[8px] border border-white/70 bg-white/95 px-2.5 py-1.5 text-[#377CF3] shadow-sm">
+            <CasClientCardCategoryIcon icon={card.icon} className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate text-[0.7rem] font-semibold uppercase tracking-wide text-[#0B1220]">
+              {card.secteur}
+            </span>
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col px-5 pb-5 pt-4 md:px-5 md:pb-5 md:pt-4">
+        <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
           <h3 className="font-display text-[1.05rem] font-bold leading-snug text-[#0B1220] md:text-[1.1rem]">
             {card.title}
           </h3>
+          {card.localisation ? (
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#377CF3]" aria-hidden strokeWidth={1.75} />
+              {card.localisation}
+            </p>
+          ) : null}
 
-          {/* Maquette : accroche courte ; enrichi si les 4 blocs structurés existent. */}
-          {card.problematique || card.solution || card.resultat ? (
+          {hasStructured ? (
             <dl className="mt-3 space-y-2.5 text-sm leading-snug text-[#475569]">
-              {card.contexte ? (
-                <div>
-                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
-                    Profil &amp; contexte
-                  </dt>
-                  <dd className="mt-0.5 line-clamp-2">{card.contexte}</dd>
-                </div>
-              ) : null}
               {card.problematique ? (
                 <div>
                   <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
                     Problématique
                   </dt>
-                  <dd className="mt-0.5 line-clamp-2">{card.problematique}</dd>
+                  <dd className="mt-0.5">{card.problematique}</dd>
                 </div>
               ) : null}
               {card.solution ? (
@@ -65,7 +69,7 @@ export function CasClientHubCard({ card, priority = false }: Props) {
                   <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
                     Solution IA
                   </dt>
-                  <dd className="mt-0.5 line-clamp-2">{card.solution}</dd>
+                  <dd className="mt-0.5">{card.solution}</dd>
                 </div>
               ) : null}
               {card.resultat ? (
@@ -73,16 +77,19 @@ export function CasClientHubCard({ card, priority = false }: Props) {
                   <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
                     Résultat
                   </dt>
-                  <dd className="mt-0.5 line-clamp-2 font-medium text-[#0B1220]">
-                    {card.resultat}
-                  </dd>
+                  <dd className="mt-0.5 font-medium text-[#0B1220]">{card.resultat}</dd>
+                </div>
+              ) : card.contexte ? (
+                <div>
+                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
+                    Contexte
+                  </dt>
+                  <dd className="mt-0.5">{card.contexte}</dd>
                 </div>
               ) : null}
             </dl>
           ) : (
-            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#475569]">
-              {card.contexte}
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">{card.contexte}</p>
           )}
 
           <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#DCE4EF]/90 pt-4 text-xs font-medium text-[#475569]">
@@ -90,12 +97,14 @@ export function CasClientHubCard({ card, priority = false }: Props) {
               <Users className="h-3.5 w-3.5 text-[#377CF3]" aria-hidden strokeWidth={1.75} />
               {card.modalite}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#377CF3]" aria-hidden strokeWidth={1.75} />
-              {card.dureeLabel}
-            </span>
+            {card.dureeLabel ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-[#377CF3]" aria-hidden strokeWidth={1.75} />
+                {card.dureeLabel}
+              </span>
+            ) : null}
             <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-[#377CF3]">
-              Voir le cas
+              Découvrir le cas client
               <ArrowRight className={`${OFC_CARD_ARROW} h-4 w-4`} aria-hidden />
             </span>
           </div>

@@ -17,6 +17,7 @@ export type CasClientMetierFilter =
   | 'moex'
   | 'fonctions-support'
   | 'patrimoine'
+  | 'metiers-bois'
   | 'tous-corps-etat';
 
 export type CasClientUsageFilter =
@@ -25,7 +26,8 @@ export type CasClientUsageFilter =
   | 'cctp-dpgf'
   | 'comptes-rendus'
   | 'administratif'
-  | 'documentation';
+  | 'documentation'
+  | 'communication';
 
 export type CasClientCardIcon =
   | 'building'
@@ -42,6 +44,10 @@ export type CasClientHubCardView = {
   slug: string;
   href: string;
   title: string;
+  /** Secteur / métier court (badge). */
+  secteur: string;
+  /** Localisation vérifiée (ex. « Paris (75) ») — omise si non confirmée. */
+  localisation?: string;
   /** Profil & contexte (1 phrase). */
   contexte: string;
   /** Première problématique. */
@@ -51,7 +57,8 @@ export type CasClientHubCardView = {
   /** Premier résultat opérationnel (sans flèche). */
   resultat: string;
   modalite: 'Intra' | 'Inter';
-  dureeLabel: string;
+  /** Durée confirmée uniquement — absente si non documentée. */
+  dureeLabel?: string;
   metiers: readonly CasClientMetierFilter[];
   usages: readonly CasClientUsageFilter[];
   photo: SitePhotoAsset;
@@ -63,25 +70,28 @@ export const CAS_CLIENT_METIER_FILTERS: readonly {
   label: string;
 }[] = [
   { id: 'tous', label: 'Tous' },
-  { id: 'entreprise-btp', label: 'Entreprise BTP' },
+  { id: 'entreprise-btp', label: 'Entreprises BTP' },
   { id: 'maitrise-oeuvre', label: "Maîtrise d'œuvre" },
   { id: 'moex', label: 'MOEX' },
   { id: 'fonctions-support', label: 'Fonctions support' },
   { id: 'patrimoine', label: 'Patrimoine / MH' },
+  { id: 'metiers-bois', label: 'Métiers du bois' },
   { id: 'tous-corps-etat', label: "Tous corps d'état" },
 ] as const;
 
+/** Uniquement les usages présents sur au moins un cas publié. */
 export const CAS_CLIENT_USAGE_FILTERS: readonly {
   id: CasClientUsageFilter | 'tous';
   label: string;
 }[] = [
   { id: 'tous', label: 'Tous' },
   { id: 'appels-offres', label: "Appels d'offres" },
-  { id: 'devis', label: 'Devis / chiffrage' },
-  { id: 'cctp-dpgf', label: 'CCTP / DPGF' },
+  { id: 'devis', label: 'Devis et chiffrage' },
+  { id: 'cctp-dpgf', label: 'DCE, CCTP, CCAP et DPGF' },
   { id: 'comptes-rendus', label: 'Comptes rendus' },
-  { id: 'administratif', label: 'Administratif' },
-  { id: 'documentation', label: 'Documentation' },
+  { id: 'administratif', label: 'Gestion administrative' },
+  { id: 'documentation', label: 'DOE et documentation' },
+  { id: 'communication', label: 'Communication' },
 ] as const;
 
 /** Ordre grille = 9 cas. */
@@ -104,25 +114,31 @@ type CardPresentation = Omit<
 
 const CARD_BY_SLUG: Record<string, CardPresentation> = {
   'ia-maitrise-oeuvre-tce-agencement': {
-    title: "Maîtrise d'œuvre TCE & agencement tertiaire (75)",
+    title: "Maîtrise d'œuvre TCE & agencement tertiaire",
+    secteur: "Maîtrise d'œuvre",
+    localisation: 'Paris (75)',
     modalite: 'Intra',
-    dureeLabel: 'Claude Pro + compétences',
+    // Durée session non documentée sur la fiche — ne pas inventer.
     metiers: ['maitrise-oeuvre'],
     usages: ['cctp-dpgf', 'comptes-rendus', 'documentation'],
     photo: PHOTOS.casClientMoePlansBureau2026,
     icon: 'blueprint',
   },
   'ia-moex-logements-collectifs': {
-    title: "Maîtrise d'œuvre d'exécution (MOEX) — logements collectifs (92)",
+    title: "Maîtrise d'œuvre d'exécution (MOEX) — logements collectifs",
+    secteur: 'MOEX',
+    localisation: 'Hauts-de-Seine (92)',
     modalite: 'Intra',
     dureeLabel: '4 h',
     metiers: ['moex', 'maitrise-oeuvre'],
-    usages: ['appels-offres', 'comptes-rendus', 'documentation'],
+    usages: ['appels-offres', 'cctp-dpgf', 'comptes-rendus', 'documentation'],
     photo: PHOTOS.casClientMoexLogements2026,
     icon: 'hardhat',
   },
   'ia-fonctions-support-etancheite': {
-    title: 'IA & fonctions support — étanchéité toitures-terrasses (77)',
+    title: 'Étanchéité et isolation de toitures-terrasses',
+    secteur: 'Fonctions support',
+    localisation: 'Seine-et-Marne (77)',
     modalite: 'Intra',
     dureeLabel: '7 h',
     metiers: ['fonctions-support', 'entreprise-btp'],
@@ -131,7 +147,9 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     icon: 'shield',
   },
   'ia-appels-offres-monument-historique': {
-    title: 'Restauration du patrimoine & monuments historiques (75)',
+    title: 'Restauration du patrimoine et monuments historiques',
+    secteur: 'Patrimoine / MH',
+    localisation: 'Paris (75)',
     modalite: 'Intra',
     dureeLabel: '4 h',
     metiers: ['patrimoine', 'entreprise-btp'],
@@ -140,7 +158,9 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     icon: 'landmark',
   },
   'ia-entreprise-maconnerie-essonne': {
-    title: 'Gros œuvre, maçonnerie générale & ravalement (91)',
+    title: 'Gros œuvre, maçonnerie générale et ravalement',
+    secteur: 'Gros œuvre',
+    localisation: 'Essonne (91)',
     modalite: 'Intra',
     dureeLabel: '2 sessions',
     metiers: ['entreprise-btp'],
@@ -149,7 +169,9 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     icon: 'building',
   },
   'ia-administratif-chantier-essonne': {
-    title: 'Entreprise BTP — administratif de chantier (91)',
+    title: 'Entreprise BTP — administratif de chantier',
+    secteur: 'Entreprise BTP',
+    localisation: 'Essonne (91)',
     modalite: 'Intra',
     dureeLabel: '2 × 4 h',
     metiers: ['entreprise-btp'],
@@ -158,7 +180,9 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     icon: 'clipboard',
   },
   'ia-niveau-1-entreprise-val-d-oise': {
-    title: "Entreprise BTP — bases de l'IA (95)",
+    title: "Entreprise BTP — bases de l'IA",
+    secteur: 'Entreprise BTP',
+    localisation: "Val-d'Oise (95)",
     modalite: 'Intra',
     dureeLabel: '4 h',
     metiers: ['entreprise-btp'],
@@ -167,16 +191,18 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
     icon: 'users',
   },
   'ia-menuiserie-charpente-cpb-ffb': {
-    title: 'Menuiserie, charpente (CPB · FFB)',
+    title: 'Menuiserie et charpente — CPB / FFB',
+    secteur: 'Métiers du bois',
     modalite: 'Inter',
     dureeLabel: '2 sessions',
-    metiers: ['tous-corps-etat', 'entreprise-btp'],
-    usages: ['devis', 'documentation', 'administratif'],
+    metiers: ['metiers-bois', 'tous-corps-etat', 'entreprise-btp'],
+    usages: ['devis', 'documentation', 'administratif', 'communication'],
     photo: PHOTOS.casClientMenuiserieCharpente2026,
     icon: 'wood',
   },
   'ia-entreprises-batiment-ffb': {
-    title: "Tous corps d'état (FFB)",
+    title: "Tous corps d'état — FFB",
+    secteur: "Tous corps d'état",
     modalite: 'Inter',
     dureeLabel: '4 h',
     metiers: ['tous-corps-etat', 'entreprise-btp'],
@@ -209,16 +235,30 @@ function cardFallbackSummary(fiche: CasClientFiche): string {
   return fiche.hub.besoinPrincipal;
 }
 
+/** Extrait carte : 1ʳᵉ phrase, plafond lisible sans line-clamp CSS. */
+function cardExcerpt(raw: string, max = 180): string {
+  const clean = raw.replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const sentence = clean.match(/^(.+?[.!?])(?:\s|$)/);
+  const candidate = (sentence?.[1] ?? clean).trim();
+  if (candidate.length <= max) return candidate;
+  const cut = candidate.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+}
+
 function buildCard(fiche: CasClientFiche): CasClientHubCardView | null {
   const presentation = CARD_BY_SLUG[fiche.slug];
   if (!presentation) return null;
-  const contexte =
+  const contexte = cardExcerpt(
     sectionText(fiche, ['Profil & Contexte', 'Le client et son besoin'], 'any') ||
-    cardFallbackSummary(fiche);
-  const problematique = sectionText(fiche, ['Problématique'], 'bullet');
-  const solution =
-    sectionText(fiche, ['Solution IA déployée', 'Le programme construit'], 'any');
-  const resultat = sectionText(fiche, ['Résultats opérationnels'], 'bullet');
+      cardFallbackSummary(fiche),
+  );
+  const problematique = cardExcerpt(sectionText(fiche, ['Problématique'], 'bullet'));
+  const solution = cardExcerpt(
+    sectionText(fiche, ['Solution IA déployée', 'Le programme construit'], 'any'),
+  );
+  const resultat = cardExcerpt(sectionText(fiche, ['Résultats opérationnels'], 'bullet'), 160);
   return {
     slug: fiche.slug,
     href: casClientPath(fiche.slug),
@@ -249,6 +289,11 @@ export function getCasClientHubCards(): CasClientHubCardView[] {
   return ordered;
 }
 
+/** Nombre de cas publiés sur le hub — source unique pour le bandeau de réassurance. */
+export function getCasClientsHubCount(): number {
+  return getCasClientHubCards().length;
+}
+
 export function filterCasClientHubCards(
   cards: readonly CasClientHubCardView[],
   metier: CasClientMetierFilter | 'tous',
@@ -261,47 +306,65 @@ export function filterCasClientHubCards(
   });
 }
 
-export const CAS_CLIENTS_TRUST_ITEMS = [
-  {
-    id: 'count',
-    label: '9 cas clients anonymisés',
-    icon: 'layers' as const,
-  },
-  {
-    id: 'metiers',
-    label: "Formations métier BTP et maîtrise d'œuvre",
-    icon: 'hardhat' as const,
-  },
-  {
-    id: 'qualiopi',
-    label: 'Organisme certifié Qualiopi',
-    icon: 'badge' as const,
-  },
-] as const;
+export type CasClientsTrustItem = {
+  id: string;
+  label: string;
+  icon: 'layers' | 'hardhat' | 'badge' | 'map';
+};
+
+/** Bandeau de réassurance — le compteur suit la source de données. */
+export function getCasClientsTrustItems(count = getCasClientsHubCount()): readonly CasClientsTrustItem[] {
+  return [
+    {
+      id: 'count',
+      label: `${count} cas clients anonymisés`,
+      icon: 'layers',
+    },
+    {
+      id: 'metiers',
+      label: "Formations spécialisées BTP et maîtrise d'œuvre",
+      icon: 'hardhat',
+    },
+    {
+      id: 'qualiopi',
+      label: 'Organisme certifié Qualiopi',
+      icon: 'badge',
+    },
+    {
+      id: 'presentiel',
+      label: 'Formations en présentiel',
+      icon: 'map',
+    },
+  ] as const;
+}
+
+/** @deprecated Préférer {@link getCasClientsTrustItems}. */
+export const CAS_CLIENTS_TRUST_ITEMS = getCasClientsTrustItems(9);
 
 export const CAS_CLIENTS_PEDAGOGY = [
   {
     id: 'docs',
     title: 'Documents professionnels',
-    detail: 'AO, CCTP, DPGF, DOE…',
+    detail:
+      'Ateliers sur devis, DCE, CCTP, DPGF, DOE, comptes rendus et courriers professionnels.',
     icon: 'file' as const,
   },
   {
     id: 'craft',
     title: 'Méthode CRAFT',
-    detail: 'Structure, efficacité, fiabilité',
+    detail: 'Contexte — Rôle — Action — Format — Ton.',
     icon: 'target' as const,
   },
   {
     id: 'livrables',
     title: 'Livrables réutilisables',
-    detail: 'Modèles, prompts, procédures',
+    detail: 'Prompts, modèles, gabarits et assistants IA adaptés aux tâches métier.',
     icon: 'layers' as const,
   },
   {
     id: 'humain',
     title: 'Validation humaine',
-    detail: 'Contrôle, cohérence, qualité métier',
+    detail: "L'IA prépare. Le professionnel contrôle, valide et signe.",
     icon: 'users' as const,
   },
 ] as const;

@@ -36,6 +36,8 @@ export function buildCasClientsHubJsonLd(): Record<string, unknown> {
   }));
   const itemListElement = [...ficheItems, ...etudeItems];
 
+  const orgId = siteSchemaOrganizationId(BASE);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -45,6 +47,8 @@ export function buildCasClientsHubJsonLd(): Record<string, unknown> {
     url: canonical,
     inLanguage: 'fr-FR',
     isPartOf: { '@type': 'WebSite', name: 'laureolivie.fr', url: BASE },
+    about: { '@type': 'EducationalOrganization', '@id': orgId },
+    publisher: { '@type': 'EducationalOrganization', '@id': orgId },
     dateModified: CAS_CLIENTS_HUB.dateModified,
     mainEntity: {
       '@type': 'ItemList',

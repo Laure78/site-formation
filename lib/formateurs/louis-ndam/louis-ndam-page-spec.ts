@@ -28,7 +28,8 @@ import {
 } from '@/lib/formateurs/louis-ndam/louis-ndam-content';
 import { getLouisNdamPageJsonLd } from '@/lib/formateurs/louis-ndam/louis-ndam-schema';
 
-export function buildLouisNdamPageSpec(_formateur: FormateurProfile): FormateurProfilePageSpec {
+export function buildLouisNdamPageSpec(formateur: FormateurProfile): FormateurProfilePageSpec {
+  void formateur;
   return {
     displayName: 'Louis N.',
     jsonLdId: 'schema-louis-ndam-profile',

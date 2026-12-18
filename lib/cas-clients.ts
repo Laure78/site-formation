@@ -14,7 +14,7 @@ import {
   siteSiegeParis12,
 } from '@/lib/site-config';
 
-export const CAS_CLIENTS_DATE_MODIFIED = '2026-12-17' as const;
+export const CAS_CLIENTS_DATE_MODIFIED = '2026-12-18' as const;
 
 export type CasClientFaqItem = {
   question: string;
@@ -183,9 +183,9 @@ export function casClientPath(slug: string): string {
 }
 
 export const CAS_CLIENTS_HUB = {
-  metaTitle: 'Cas clients formation IA BTP | Laure Olivié',
+  metaTitle: "Cas clients IA BTP et maîtrise d'œuvre | Laure Olivié",
   metaDescription:
-    "Cas clients formation IA BTP anonymisés : maîtrise d’œuvre, étanchéité, patrimoine, gros œuvre, FFB et CPB. Problématique, solution et résultats.",
+    "Découvrez des cas clients de formations IA pour le BTP et la maîtrise d'œuvre : devis, appels d'offres, comptes rendus et chantier. Prenez RDV.",
   /** Eyebrow au-dessus du H1 (maquette). */
   eyebrow: 'Cas clients',
   h1: 'Des besoins métier réels. Des applications IA concrètes.',
@@ -194,7 +194,7 @@ export const CAS_CLIENTS_HUB = {
   /** Nom CollectionPage JSON-LD (intention SEO, distinct du H1 marketing). */
   schemaName: 'Cas clients formation IA BTP — entreprises d’Île-de-France',
   lead:
-    "Découvrez comment les entreprises du BTP et de la maîtrise d'œuvre intègrent l'IA dans leur quotidien professionnel.",
+    "Découvrez comment les entreprises du BTP et de la maîtrise d'œuvre intègrent l'intelligence artificielle dans leur quotidien professionnel grâce à des formations adaptées à leurs métiers.",
   enBref:
     "Laure Olivié et l'équipe d'OFC Création d'Entreprise, organisme de formation certifié Qualiopi, forment les PME du BTP à ChatGPT et Claude, en présentiel en Île-de-France. Chaque cas anonymisé détaille le profil, la problématique, la solution IA déployée et les résultats opérationnels observés.",
   pointsCommuns: [
@@ -209,6 +209,10 @@ export const CAS_CLIENTS_HUB = {
   pedagogyTitleAccent: 'vos métiers',
   finalCtaTitle: "Et si l'IA répondait aussi à vos besoins métier ?",
   finalCtaTitleAccent: 'vos besoins métier ?',
+  finalCtaLead:
+    'Construisons une formation adaptée aux activités, aux documents et aux problématiques de votre entreprise.',
+  finalCtaFinancement:
+    "Formations en présentiel. Prise en charge possible selon l'éligibilité de l'entreprise et l'accord du financeur.",
   ctaSrc: 'cas-clients-hub',
   dateModified: CAS_CLIENTS_DATE_MODIFIED,
 } as const;

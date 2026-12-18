@@ -11,7 +11,6 @@ import { getFormateurZoneLinks } from '@/lib/formateurs/formateur-zone-local-lin
 import { OFC_LINK, OFC_TYPE_BODY } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { LINKS } from '@/lib/internal-links';
-import { MODALITE_POSITIONNEMENT } from '@/lib/tarifs-sessions';
 
 type Props = {
   formateur: FormateurProfile;
@@ -25,6 +24,7 @@ export function FormateurProfileZonesSection({ formateur, headingId, title }: Pr
 
   const zoneLinks = getFormateurZoneLinks(zones, FORMATEUR_ZONE_LABELS);
   const zonesLine = formatFormateurZonesLabel(zones);
+  const hasMetropoles = zones.some((z) => z !== 'idf');
 
   return (
     <section
@@ -55,10 +55,10 @@ export function FormateurProfileZonesSection({ formateur, headingId, title }: Pr
         <p className={`${OFC_TYPE_BODY} mt-6 flex items-start gap-2 text-ofc-ink-muted`}>
           <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#377CF3]" aria-hidden />
           <span>
-            Formations en {MODALITE_POSITIONNEMENT.toLowerCase()} — inter et intra en Île-de-France
-            {zones.length > 1
-              ? ', intra sur demande dans les autres villes listées.'
-              : ', selon les programmes et disponibilités.'}
+            Formations en présentiel — inter et intra
+            {hasMetropoles
+              ? ' en Île-de-France, et intra sur demande dans les autres villes listées pour ce formateur.'
+              : ' en Île-de-France, selon les programmes et disponibilités.'}
             {zonesLine ? ` Zones couvertes : ${zonesLine}.` : null}{' '}
             <Link href={LINKS.formationIleDeFrance} className={OFC_LINK}>
               Hub Île-de-France

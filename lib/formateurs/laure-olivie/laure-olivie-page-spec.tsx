@@ -49,7 +49,12 @@ export function buildLaureOliviePageSpec(formateur: FormateurProfile): Formateur
       secondaryFormationsHref: `#${LAURE_FORMATIONS_SECTION_ID}`,
       secondaryFormationsLabel: 'Voir ses formations',
       visioSrc: 'formateur-laure-olivie-hero',
-      afterPresentation: <LinkedInButton variant="button" />,
+      afterPresentation: (
+        <LinkedInButton
+          variant="button"
+          className="!bg-white/10 !text-white ring-1 ring-white/40 hover:!bg-white/20"
+        />
+      ),
     },
     stats: [
       {

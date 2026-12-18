@@ -7,6 +7,7 @@ import {
   HardHat,
   Landmark,
   Layers,
+  MapPin,
   Ruler,
   Target,
   Trees,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import type {
   CasClientCardIcon,
+  CasClientsTrustItem,
 } from '@/lib/cas-clients-hub-presentation';
 
 const CARD_ICONS: Record<CasClientCardIcon, LucideIcon> = {
@@ -43,11 +45,12 @@ export function CasClientsTrustIcon({
   icon,
   className = 'h-5 w-5',
 }: {
-  icon: 'layers' | 'hardhat' | 'badge';
+  icon: CasClientsTrustItem['icon'];
   className?: string;
 }) {
   if (icon === 'hardhat') return <HardHat className={className} aria-hidden strokeWidth={1.75} />;
   if (icon === 'badge') return <BadgeCheck className={className} aria-hidden strokeWidth={1.75} />;
+  if (icon === 'map') return <MapPin className={className} aria-hidden strokeWidth={1.75} />;
   return <Layers className={className} aria-hidden strokeWidth={1.75} />;
 }
 
