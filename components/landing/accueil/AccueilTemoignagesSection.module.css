@@ -1,0 +1,151 @@
+.section {
+  background: #f2f2f2;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.inner {
+  width: min(100% - 2rem, 63rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .inner {
+    width: min(100% - 4rem, 63rem);
+  }
+}
+
+.eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b1220;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), 'Century Gothic', CenturyGothic, sans-serif;
+  font-size: clamp(1.47rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #081a3d;
+  text-wrap: balance;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  border: 1px solid #dae3f0;
+  border-radius: 24px;
+  background: #fff;
+  padding: 1.35rem;
+  box-shadow: 0 4px 16px rgba(29, 29, 33, 0.04);
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  width: 100%;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.starOn {
+  color: #0b1220;
+}
+
+.starOff {
+  color: #dae3f0;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #42526b;
+}
+
+.cardTitle {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-display), 'Century Gothic', CenturyGothic, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #081a3d;
+}
+
+.excerpt {
+  margin: 0.65rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #42526b;
+}
+
+.excerptClamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.excerptOpen {
+  display: block;
+}
+
+.moreBtn {
+  margin-top: 0.55rem;
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0;
+  min-height: 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0b1220;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.moreBtn:hover {
+  color: #377cf3;
+}
+
+.moreBtn:focus-visible {
+  outline: 2px solid #377cf3;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.author {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid #dae3f0;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0b1220;
+}

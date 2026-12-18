@@ -1,36 +1,32 @@
 /**
- * Témoignages clients — source unique pour `components/Temoignages.tsx`.
+ * Témoignages / avis clients — grille accueil.
  *
- * TODO(témoignages réels) : renseigner au moins 3 entrées vérifiables
- * (accord explicite pour prénom / fonction / entreprise, citation fidèle, date).
- * Tant que `TEMOIGNAGES` est vide, le composant ne rend rien — aucune section
- * ne doit annoncer des avis absents.
+ * // À VALIDER PAR LAURE : uniquement de vrais avis Google, recopiés avec leur date
  */
 
-export type Temoignage = {
-  prenom: string;
-  fonction: string;
-  entreprise: string;
-  secteur: string;
-  verbatim: string;
-  formation: string;
-  /** ISO `YYYY-MM-DD` ou libellé court (ex. `mars 2026`). */
+export type TemoignageAccueil = {
+  id: string;
+  /** Note sur 5. */
+  note: number;
+  /** Date d’affichage, ex. « mars 2026 ». */
   date: string;
+  /** Titre court en gras. */
+  titre: string;
+  /** Extrait de l’avis. */
+  extrait: string;
+  /** Prénom. */
+  prenom: string;
+  /** Initiale du nom (sans nom complet). */
+  initiale: string;
 };
 
-/** Tableau vide volontairement — ne pas inventer d’avis. */
-export const TEMOIGNAGES: Temoignage[] = [
-  // TODO(témoignage #1) — { prenom, fonction, entreprise, secteur, verbatim, formation, date }
-  // TODO(témoignage #2)
-  // TODO(témoignage #3)
-];
+/** Tableau vide = section masquée jusqu’à validation Laure. */
+export const temoignages: readonly TemoignageAccueil[] = [];
 
-/** Entrées affichables (champs essentiels non vides). */
-export function getTemoignagesRemplis(list: readonly Temoignage[] = TEMOIGNAGES): Temoignage[] {
-  return list.filter(
-    (t) =>
-      t.prenom.trim().length > 0 &&
-      t.verbatim.trim().length > 0 &&
-      t.fonction.trim().length > 0
-  );
-}
+/** En-tête de section — visible uniquement si `temoignages` n’est pas vide. */
+export const TEMOIGNAGES_SECTION = {
+  // À VALIDER PAR LAURE
+  eyebrow: 'Avis clients',
+  // À VALIDER PAR LAURE
+  title: 'Ce que disent les professionnels formés',
+} as const;
