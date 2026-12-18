@@ -4,6 +4,7 @@ import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
 import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlerteTally';
+import { ACCUEIL_CTA_FINAL } from '@/data/accueil-cta-final';
 import { getAccueilChoixMetierCards } from '@/lib/accueil-config';
 import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { contactDevisHref } from '@/lib/contact-href';
@@ -141,9 +142,16 @@ export function AccueilContact() {
           <p>Exemple de demande — « Je souhaite former six conducteurs de travaux à la rédaction de comptes rendus de chantier, dans nos locaux à Versailles. »</p>
         </div>
         <div className={styles.closeActions}>
-          <CtaDevis href={contactDevisHref({ src: 'accueil-cta-final' })} className={styles.whiteBtn} />
-          <span>Vous préférez en discuter ?</span>
-          <CtaVisio src="accueil-cta-final" variant="inline" className={styles.rdv} />
+          <CtaVisio src="accueil-cta-final" className={styles.closePrimary} />
+          <p className={styles.visioHint}>
+            <span className={styles.visioDot} aria-hidden />
+            {ACCUEIL_CTA_FINAL.visioHint}
+          </p>
+          <CtaDevis
+            href={contactDevisHref({ src: 'accueil-cta-final' })}
+            variant="secondary"
+            className={styles.closeDevis}
+          />
         </div>
       </div>
       <aside className={styles.extra} aria-label="Autres accès">
