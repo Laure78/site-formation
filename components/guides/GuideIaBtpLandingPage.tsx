@@ -42,22 +42,22 @@ export function GuideIaBtpLandingPage() {
   return (
     <div className="bg-white [&_a]:scroll-mt-28 [&_button]:scroll-mt-28 [&_summary]:scroll-mt-28">
       <section className="border-b border-[#DAE3F0] bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white">
-        <div className="ofc-px mx-auto w-full max-w-[1220px] py-8 md:py-12">
-          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">
+        <div className={`ofc-px py-5 sm:py-8 md:py-12 ${styles.shell}`}>
+          <div className={styles.heroGrid}>
             <div className="min-w-0">
               <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${styles.accent}`}>
                 {GUIDE_IA_BTP.editionLabel}
               </p>
-              <h1 className="mt-3 font-display text-[2rem] font-bold leading-tight text-[#0B1220] md:text-5xl">
+              <h1 className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-[#0B1220] sm:mt-3 sm:text-[2rem] md:text-5xl">
                 {GUIDE_IA_BTP_H1}
               </h1>
-              <p className="mt-3 max-w-2xl text-lg font-semibold leading-snug text-[#0B1220] md:text-xl">
+              <p className="mt-2 max-w-2xl text-base font-semibold leading-snug text-[#0B1220] sm:mt-3 sm:text-lg md:text-xl">
                 {GUIDE_IA_BTP_SUBTITLE}
               </p>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#42526B]">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#42526B] sm:mt-4">
                 {GUIDE_IA_BTP_ACCROCHE}
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center">
                 <GuideIaBtpDownloadButton
                   position="haut"
                   className="w-full sm:w-auto"
@@ -124,9 +124,9 @@ export function GuideIaBtpLandingPage() {
         </div>
       </section>
 
-      <div className="ofc-px mx-auto w-full max-w-[1220px] py-10 lg:py-14">
-        <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:gap-12">
-          <div className="lg:sticky lg:top-24">
+      <div className={`ofc-px py-10 lg:py-14 ${styles.shell}`}>
+        <div className={styles.contentGrid}>
+          <div className={styles.sommaireSticky}>
             <SommaireAncre
               items={[...GUIDE_IA_BTP_SOMMAIRE]}
               instanceId="guide-ia-btp"
@@ -136,7 +136,7 @@ export function GuideIaBtpLandingPage() {
               <GuideIaBtpDownloadButton
                 position="haut"
                 className="w-full px-4 text-sm"
-                label="Télécharger le PDF"
+                label="Télécharger le guide gratuit"
               />
             </div>
           </div>

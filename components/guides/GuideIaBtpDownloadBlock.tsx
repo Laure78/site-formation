@@ -36,7 +36,7 @@ export function GuideIaBtpDownloadBlock({
         <GuideIaBtpDownloadButton
           position={position}
           className="w-full md:w-auto"
-          label="Télécharger le guide"
+          label="Télécharger le guide gratuit"
         />
       </div>
     </section>
