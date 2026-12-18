@@ -62,7 +62,7 @@ export default function CommunauteFormateursPage() {
                 href={FACEBOOK_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#1877F2] px-8 py-4 font-semibold text-white shadow-lg transition-all hover:bg-[#0d65d9] hover:shadow-xl"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#1877F2] px-8 py-4 font-semibold text-white shadow-lg transition-[background-color,box-shadow,transform] hover:bg-[#0d65d9] hover:shadow-xl"
               >
                 <ExternalLink size={20} strokeWidth={1.5} />
                 Rejoindre le groupe Facebook

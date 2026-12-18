@@ -360,7 +360,7 @@ export default function CasUsageIABTPPage() {
             {DEMARRER_IA_BTP_STEPS.map(({ step, title, body, Icon }) => (
               <li
                 key={step}
-                className="group relative flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:border-[var(--accent)]/35 hover:shadow-md md:p-8"
+                className="group relative flex flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:border-[var(--accent)]/35 hover:shadow-md md:p-8"
               >
                 <div className="flex items-start gap-4">
                   <div
@@ -418,7 +418,7 @@ export default function CasUsageIABTPPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <Link
               href="/formations"
-              className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[var(--accent)] hover:shadow-md"
+              className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-[transform,box-shadow,border-color] hover:border-[var(--accent)] hover:shadow-md"
             >
               <h3 className="font-semibold text-slate-900 group-hover:text-[var(--accent)]">
                 Formations IA appliquées au bâtiment
@@ -433,7 +433,7 @@ export default function CasUsageIABTPPage() {
 
             <Link
               href="/formations/ia-batiment-travaux-publics"
-              className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[var(--accent)] hover:shadow-md"
+              className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-[transform,box-shadow,border-color] hover:border-[var(--accent)] hover:shadow-md"
             >
               <h3 className="font-semibold text-slate-900 group-hover:text-[var(--accent)]">
                 ChatGPT pour entreprises BTP
@@ -448,7 +448,7 @@ export default function CasUsageIABTPPage() {
 
             <Link
               href="/formations/ia-appels-offre-btp"
-              className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[var(--accent)] hover:shadow-md"
+              className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-[transform,box-shadow,border-color] hover:border-[var(--accent)] hover:shadow-md"
             >
               <h3 className="font-semibold text-slate-900 group-hover:text-[var(--accent)]">
                 IA pour appels d'offres

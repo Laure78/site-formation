@@ -450,7 +450,7 @@ export function DiagnosticIABTPWizard() {
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                 <div
-                  className="h-full rounded-full bg-[#377CF3] transition-all duration-300"
+                  className="h-full rounded-full bg-[#377CF3] transition-[width] duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>

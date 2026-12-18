@@ -29,7 +29,7 @@ export function DashboardCharts({ data }: Props) {
           </div>
           <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-slate-200">
             <div
-              className="h-full rounded-full bg-[var(--accent)] transition-all"
+              className="h-full rounded-full bg-[var(--accent)] transition-[width]"
               style={{ width: `${Math.min(100, item.avg)}%` }}
             />
           </div>

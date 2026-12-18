@@ -58,7 +58,7 @@ export function SuiviFiltersBar({
               type="button"
               disabled={pending}
               onClick={() => update({ statut: active ? null : key })}
-              className={`rounded-2xl border px-4 py-3.5 text-left transition-all ${
+              className={`rounded-2xl border px-4 py-3.5 text-left transition-[border-color,box-shadow,background-color] ${
                 active
                   ? `${meta.tone} shadow-[0_1px_3px_rgba(15,23,42,0.06)] ring-1 ring-[#377CF3]/25`
                   : 'border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300'

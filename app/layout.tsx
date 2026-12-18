@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import dynamic from 'next/dynamic';
-import { Inter } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -23,11 +23,11 @@ const FormationCalendlyInlineGate = dynamic(
     })),
 );
 
-/** Une seule police site-wide (corps + titres) — homogénéité typo. */
-const inter = Inter({
+/** Une seule police site-wide (corps + titres) — Poppins, repli Century Gothic. */
+const poppins = Poppins({
   variable: '--font-body',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '800'],
   display: 'swap',
 });
 
@@ -157,7 +157,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={poppins.variable}>
       <head>
         {/* Organization + Person — `lib/schema.ts` → `buildLayoutRootJsonLdGraph()` */}
         <GlobalSiteJsonLd />

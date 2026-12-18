@@ -2,8 +2,8 @@
 @import "./styles/animations.css";
 
 @theme {
-  /* ——— Typographie (Inter partout : corps + titres via --font-body) ——— */
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  /* ——— Typographie (Poppins partout : corps + titres via --font-body) ——— */
+  --font-sans: var(--font-body), 'Century Gothic', CenturyGothic, sans-serif;
 
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
@@ -34,6 +34,12 @@
   --color-ofc-card: #ffffff;
   --color-ofc-success: #059669;
   --color-ofc-on-accent: #ffffff;
+
+  /* Tokens refonte — bg-ofc-blue, bg-ofc-grey, bg-ofc-night */
+  --color-ofc-blue: #377cf3;
+  --color-ofc-grey: #f2f2f2;
+  /* Bleu nuit du bloc CTA final accueil (AccueilVente.module.css --ink) */
+  --color-ofc-night: #081a3d;
 
   /* Alias sémantiques demandés (miroir des tokens OFC) */
   --color-primary: #377cf3;
@@ -76,7 +82,7 @@
 
 /* Utilitaire Tailwind v4 — requis pour @apply font-display (.article-mdx, etc.) */
 @utility font-display {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-display), 'Century Gothic', CenturyGothic, sans-serif;
 }
 
 /** Marges gauche / droite site — utilitaire Tailwind `ofc-px`. */
@@ -92,7 +98,7 @@
 
 @layer base {
   :root {
-    /* Titres = même police que le corps (Inter) */
+    /* Titres = même police que le corps (Poppins) */
     --font-display: var(--font-body);
 
     /* Alias sémantiques — source unique (Tailwind @theme ci-dessus) */
@@ -118,8 +124,10 @@
     --nav-cta-hover: var(--ofc-color-accent-hover);
     --header-border: var(--ofc-color-border);
     --ofc-surface: var(--ofc-color-surface);
-    --ofc-blue: var(--ofc-color-accent);
+    --ofc-blue: var(--color-ofc-blue);
     --ofc-blue-hover: var(--ofc-color-accent-hover);
+    --ofc-grey: var(--color-ofc-grey);
+    --ofc-night: var(--color-ofc-night);
 
     /* Fallback avant mesure JS — pilule sticky top 16px + hauteur CTA 52px */
     --site-header-height: 6rem;
@@ -200,6 +208,21 @@
     html {
       scroll-behavior: auto;
     }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Focus clavier global — anneau OFC 2 px, décalé de 2 px */
+  :where(a, button, summary, input, select, textarea, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--color-ofc-blue);
+    outline-offset: 2px;
   }
 
   h2 {

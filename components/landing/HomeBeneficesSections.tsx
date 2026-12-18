@@ -330,7 +330,7 @@ export function HomeBeneficesSections() {
                 return (
                 <div
                   key={card.title}
-                  className={`${OFC_GAIN_CARD} group/card rounded-2xl border border-white/10 bg-white/[0.08] p-6 shadow-lg shadow-blue-950/20 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:bg-white/[0.14] hover:shadow-xl hover:shadow-blue-950/30`}
+                  className={`${OFC_GAIN_CARD} group/card rounded-2xl border border-white/10 bg-white/[0.08] p-6 shadow-lg shadow-blue-950/20 backdrop-blur-md transition-[transform,box-shadow,border-color,background-color] duration-300 hover:border-white/20 hover:bg-white/[0.14] hover:shadow-xl hover:shadow-blue-950/30`}
                 >
                   <div className="relative flex h-[3.75rem] w-[3.75rem] items-center justify-center" aria-hidden>
                     <span className="benefit-icon-halo absolute -inset-1 z-0 rounded-2xl opacity-90 transition-opacity duration-300 group-hover/card:opacity-100" />
@@ -376,7 +376,7 @@ export function HomeBeneficesSections() {
                   return (
                   <div
                     key={card.title}
-                    className={`${OFC_GAIN_CARD} group/card rounded-2xl border border-white/10 bg-white/[0.08] p-6 shadow-lg shadow-blue-950/20 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:bg-white/[0.14] hover:shadow-xl hover:shadow-blue-950/30`}
+                    className={`${OFC_GAIN_CARD} group/card rounded-2xl border border-white/10 bg-white/[0.08] p-6 shadow-lg shadow-blue-950/20 backdrop-blur-md transition-[transform,box-shadow,border-color,background-color] duration-300 hover:border-white/20 hover:bg-white/[0.14] hover:shadow-xl hover:shadow-blue-950/30`}
                   >
                     <div className="relative flex h-[3.75rem] w-[3.75rem] items-center justify-center" aria-hidden>
                       <span className="benefit-icon-halo absolute -inset-1 z-0 rounded-2xl opacity-90 transition-opacity duration-300 group-hover/card:opacity-100" />

@@ -88,7 +88,7 @@ export default function RessourcesIABTPPage() {
               <Link
                 key={article.href}
                 href={article.href}
-                className="group flex flex-col gap-6 rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition-all hover:border-[#BFDBFE] hover:shadow-[0_14px_44px_rgba(15,23,42,0.08)] md:flex-row md:items-center"
+                className="group flex flex-col gap-6 rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition-[transform,box-shadow,border-color] hover:border-[#BFDBFE] hover:shadow-[0_14px_44px_rgba(15,23,42,0.08)] md:flex-row md:items-center"
               >
                 <div className="flex-1">
                   {article.badge ? (

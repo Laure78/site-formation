@@ -32,7 +32,7 @@ function ProgressMini({ done, total }: { done: number; total: number }) {
       </div>
       <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/80">
         <div
-          className="h-full rounded-full bg-[#377CF3]/70 transition-all"
+          className="h-full rounded-full bg-[#377CF3]/70 transition-[width]"
           style={{ width: `${pct}%` }}
         />
       </div>

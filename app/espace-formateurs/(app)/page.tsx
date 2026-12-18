@@ -65,7 +65,7 @@ export default async function EspaceFormateursAccueilPage() {
           <p className="mt-2 font-display text-3xl font-bold text-[#377CF3]">{completeness.percent} %</p>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-[#377CF3] transition-all"
+              className="h-full rounded-full bg-[#377CF3] transition-[width]"
               style={{ width: `${completeness.percent}%` }}
             />
           </div>

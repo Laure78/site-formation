@@ -4,13 +4,10 @@ import {
   Children,
   createElement,
   isValidElement,
-  useLayoutEffect,
-  useRef,
-  type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
 
 type RevealTag =
   | 'div'
@@ -25,165 +22,156 @@ type RevealTag =
   | 'footer'
   | 'figure';
 
+const EASE_REVEAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const DEFAULT_DISTANCE = 24;
+const DEFAULT_DURATION = 0.6;
+
+/**
+ * `delay` historique = millisecondes (ex. `delay={80}`).
+ * Valeurs ≤ 5 sont traitées comme des secondes (API Framer Motion).
+ */
+function normalizeDelaySeconds(delay: number | undefined): number {
+  if (delay == null || delay === 0) return 0;
+  return delay <= 5 ? delay : delay / 1000;
+}
+
 export type RevealProps = {
   children: ReactNode;
   className?: string;
   /** Élément HTML enveloppant (défaut : `div`). */
   as?: RevealTag;
-  /** Délai avant transition (ms) — utile pour le stagger dans un groupe. */
+  /**
+   * Délai avant transition.
+   * — Historique : millisecondes (`80` → 0,08 s).
+   * — Ou secondes si ≤ 5 (`0.08`).
+   */
   delay?: number;
-  /** Décalage vertical initial en px (transform uniquement, pas de CLS). */
+  /**
+   * Décalage stagger transmis aux enfants motion (secondes).
+   * Utile si ce Reveal enveloppe une grille de `motion` enfants.
+   */
+  stagger?: number;
+  /** Décalage vertical initial en px (transform uniquement). Défaut : 24. */
   distance?: number;
-  /** Seuil Intersection Observer (0–1). */
+  /** @deprecated Préférer `viewport.amount` via amount — conservé pour compat. */
   threshold?: number;
+  /** Portion visible pour déclencher (0–1). Défaut : 0.2. */
+  amount?: number;
   rootMargin?: string;
-} & Omit<HTMLAttributes<HTMLElement>, 'children' | 'className'>;
+} & Omit<HTMLAttributes<HTMLElement>, 'children' | 'className' | 'onDrag' | 'onDragStart' | 'onDragEnd'>;
 
 export type RevealGroupProps = {
   children: ReactNode;
   className?: string;
-  /** Écart entre chaque enfant (ms). */
+  /** Écart entre chaque enfant (ms) — API historique. */
   staggerMs?: number;
+  /** Écart entre chaque enfant (secondes) — API refonte. */
+  stagger?: number;
   distance?: number;
   threshold?: number;
+  amount?: number;
   rootMargin?: string;
   as?: RevealTag;
   /** Élément HTML de chaque enfant (ex. `li` dans un `ul`). */
   itemAs?: RevealTag;
 };
 
-function isInViewport(el: HTMLElement, threshold: number): boolean {
-  const rect = el.getBoundingClientRect();
-  const vh = window.innerHeight || document.documentElement.clientHeight;
-  const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-  const ratio = rect.height > 0 ? visible / rect.height : 0;
-  return ratio >= threshold || (rect.top < vh * 0.92 && rect.bottom > 0);
-}
+const motionTags = {
+  div: motion.div,
+  section: motion.section,
+  article: motion.article,
+  li: motion.li,
+  ul: motion.ul,
+  ol: motion.ol,
+  span: motion.span,
+  aside: motion.aside,
+  header: motion.header,
+  footer: motion.footer,
+  figure: motion.figure,
+} as const;
 
 /**
- * Apparition douce au scroll (fade + léger translate-y), une seule fois.
+ * Apparition au défilement (opacity 0→1, y→0, 0,6 s).
  *
- * **SSR / accessibilité**
- * - Le contenu est **visible** dans le HTML serveur (pas d’`opacity: 0` sans JS).
- * - L’état « en attente » n’est appliqué qu’au client, avant peinture, pour les blocs hors écran.
- * - `prefers-reduced-motion: reduce` → aucune animation.
- * - Pas de CLS : seuls `opacity` et `transform` sont animés.
- *
- * @example
- * ```tsx
- * <Reveal as="section" className="mt-12">
- *   <h2>Titre de section</h2>
- *   <p>Paragraphe déjà présent dans le DOM.</p>
- * </Reveal>
- *
- * <RevealGroup className="grid gap-6 sm:grid-cols-3" staggerMs={90}>
- *   {items.map((item) => (
- *     <article key={item.id} className="rounded-2xl border p-6">{item.title}</article>
- *   ))}
- * </RevealGroup>
- * ```
+ * - `once: true`, `amount: 0.2`
+ * - `prefers-reduced-motion` → pas d’animation, contenu visible
+ * - Pas de CLS : seuls opacity / transform
  */
 export function Reveal({
   children,
   className = '',
   as = 'div',
   delay = 0,
-  distance = 8,
-  threshold = 0,
-  rootMargin = '0px 0px 12% 0px',
+  stagger,
+  distance = DEFAULT_DISTANCE,
+  threshold,
+  amount = 0.2,
+  rootMargin,
   style,
   ...rest
 }: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const MotionTag = motionTags[as] ?? motion.div;
+  const delaySec = normalizeDelaySeconds(delay);
+  const viewportAmount = threshold ?? amount;
 
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (reducedMotion) {
-      el.dataset.revealState = 'off';
-      return;
-    }
-
-    let observer: IntersectionObserver | undefined;
-    let safetyTimer: number | undefined;
-
-    const markVisible = () => {
-      if (el.dataset.revealState === 'visible') return;
-      el.dataset.revealState = 'visible';
-      observer?.disconnect();
-      if (safetyTimer !== undefined) window.clearTimeout(safetyTimer);
-    };
-
-    if (isInViewport(el, Math.max(threshold, 0.05))) {
-      markVisible();
-      return;
-    }
-
-    el.dataset.revealState = 'pending';
-
-    observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) markVisible();
+  if (prefersReducedMotion) {
+    return createElement(
+      as,
+      {
+        className: className.trim() || undefined,
+        style,
+        ...rest,
       },
-      { threshold, rootMargin }
+      children,
     );
-    observer.observe(el);
+  }
 
-    const onScrollOrResize = () => {
-      if (el.dataset.revealState !== 'pending') return;
-      if (isInViewport(el, Math.max(threshold, 0.05))) markVisible();
-    };
+  const transition = {
+    duration: DEFAULT_DURATION,
+    ease: EASE_REVEAL,
+    delay: delaySec,
+    ...(stagger != null
+      ? {
+          staggerChildren: stagger,
+        }
+      : null),
+  };
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
-
-    // Filet de sécurité : ne jamais laisser un bloc invisible (évite les « vides » au scroll).
-    safetyTimer = window.setTimeout(() => {
-      if (el.dataset.revealState === 'pending') markVisible();
-    }, 2000);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
-      if (safetyTimer !== undefined) window.clearTimeout(safetyTimer);
-    };
-  }, [reducedMotion, threshold, rootMargin]);
-
-  const mergedStyle = {
-    ...style,
-    '--reveal-delay': `${delay}ms`,
-    '--reveal-distance': `${distance}px`,
-  } as CSSProperties;
-
-  return createElement(
-    as,
-    {
-      ref,
-      'data-reveal': true,
-      className: className.trim() || undefined,
-      style: mergedStyle,
-      ...rest,
+  const motionProps = {
+    className: className.trim() || undefined,
+    style,
+    initial: { opacity: 0, y: distance },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: {
+      once: true,
+      amount: viewportAmount,
+      ...(rootMargin ? { margin: rootMargin } : null),
     },
-    children
-  );
+    transition,
+    ...rest,
+  } as HTMLMotionProps<'div'>;
+
+  return <MotionTag {...motionProps}>{children}</MotionTag>;
 }
 
 /** Enveloppe chaque enfant direct dans un `<Reveal>` avec stagger progressif. */
 export function RevealGroup({
   children,
   className = '',
-  staggerMs = 60,
-  distance,
+  staggerMs,
+  stagger,
+  distance = DEFAULT_DISTANCE,
   threshold,
+  amount,
   rootMargin,
   as = 'div',
   itemAs,
 }: RevealGroupProps) {
   const items = Children.toArray(children).filter(Boolean);
   const childAs = itemAs ?? as;
+  const stepSec =
+    stagger != null ? stagger : staggerMs != null ? staggerMs / 1000 : 0.06;
 
   return createElement(
     as,
@@ -194,14 +182,15 @@ export function RevealGroup({
         <Reveal
           key={key}
           as={childAs}
-          delay={index * staggerMs}
+          delay={stepSec * index}
           distance={distance}
           threshold={threshold}
+          amount={amount}
           rootMargin={rootMargin}
         >
           {child}
         </Reveal>
       );
-    })
+    }),
   );
 }

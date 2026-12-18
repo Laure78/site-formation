@@ -463,7 +463,7 @@ export function ListeDetailView({
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-[#377CF3] transition-all"
+            className="h-full rounded-full bg-[#377CF3] transition-[width]"
             style={{ width: `${pct}%` }}
           />
         </div>

@@ -66,7 +66,7 @@ function NavLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-[background-color,color,box-shadow] ${
         active
           ? 'bg-[#377CF3] text-white shadow-sm shadow-blue-500/20'
           : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-sm'
