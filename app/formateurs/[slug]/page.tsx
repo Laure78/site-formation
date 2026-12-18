@@ -276,7 +276,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: CHRISTOPHE_DELGERY_PATH,
         appendAuthorSuffix: false,
         keywords: [
-          'Christophe Delgery formateur IA BTP',
+          'Christophe D. formateur IA BTP',
           'Formation IA appels d’offres',
           'Formation IA conformité BTP',
           'Formation agents IA BTP',

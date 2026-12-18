@@ -159,8 +159,7 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
   id: 'christophe-delgery',
   slug: 'christophe-d',
   prenom: 'Christophe',
-  /** Nom public complet — validation Laure + formateur avant prod. */
-  nom: 'Delgery',
+  nom: 'D.',
   intitule: 'Formateur IA BTP, automatisation et agents IA',
   parcours:
     'Ingénieur diplômé (ESM2 / Centrale Méditerranée), titulaire d’un master supply chain et systèmes d’information, et ancien ingénieur principal logistique, il accompagne les équipes du BTP dans l’intégration de l’IA à leurs processus : dossiers marchés, conformité documentaire, suivi de chantier et automatisation. Formé à l’automatisation et aux agents IA (Millenium, 120 h), il anime les formations IA BTP du catalogue (niveaux 1 à 3) en présentiel selon les zones et disponibilités.',

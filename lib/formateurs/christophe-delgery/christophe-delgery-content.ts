@@ -21,8 +21,8 @@ export const CHRISTOPHE_OUTILS_SECTION_ID = 'christophe-outils' as const;
 export const CHRISTOPHE_REALISATIONS_SECTION_ID = 'christophe-realisations' as const;
 export const CHRISTOPHE_PEDAGOGIE_SECTION_ID = 'christophe-pedagogie' as const;
 
-/** Nom public affiché sur la fiche (validation Laure + formateur avant prod). */
-export const CHRISTOPHE_DELGERY_DISPLAY_NAME = 'Christophe Delgery' as const;
+/** Nom public : prénom + initiale (règle formateurs hors Laure). */
+export const CHRISTOPHE_DELGERY_DISPLAY_NAME = 'Christophe D.' as const;
 
 export const CHRISTOPHE_DELGERY_METADATA = CHRISTOPHE_DELGERY_PROFILE_SEO;
 
@@ -32,7 +32,7 @@ export const CHRISTOPHE_HERO_SUBTITLE =
   'Formateur IA BTP, automatisation et agents IA' as const;
 
 export const CHRISTOPHE_HERO_INTRO =
-  'Ingénieur diplômé, titulaire d’un master supply chain et systèmes d’information, et ancien ingénieur principal logistique, Christophe Delgery accompagne les équipes du bâtiment et des travaux publics dans l’intégration de l’intelligence artificielle à leurs processus métier : analyse des dossiers marchés, conformité documentaire, suivi de chantier et automatisation.';
+  'Ingénieur diplômé, titulaire d’un master supply chain et systèmes d’information, et ancien ingénieur principal logistique, Christophe D. accompagne les équipes du bâtiment et des travaux publics dans l’intégration de l’intelligence artificielle à leurs processus métier : analyse des dossiers marchés, conformité documentaire, suivi de chantier et automatisation.';
 
 /** Conservé pour compatibilité FormateurIaPageContent — non affiché (En bref désactivé). */
 export const CHRISTOPHE_DELGERY_EN_BREF = CHRISTOPHE_HERO_INTRO;
@@ -40,7 +40,7 @@ export const CHRISTOPHE_DELGERY_EN_BREF = CHRISTOPHE_HERO_INTRO;
 export const CHRISTOPHE_PARCOURS_HERO = CHRISTOPHE_HERO_INTRO;
 
 export const CHRISTOPHE_FORMATIONS_INTRO =
-  'Christophe Delgery peut intervenir sur les formations IA BTP du catalogue publié (niveaux 1 à 3), selon les dates, les lieux et ses disponibilités. Chaque carte renvoie au programme officiel.';
+  'Christophe D. peut intervenir sur les formations IA BTP du catalogue publié (niveaux 1 à 3), selon les dates, les lieux et ses disponibilités. Chaque carte renvoie au programme officiel.';
 
 export const CHRISTOPHE_EXPERTISE_INTRO =
   'Quatre compétences pour accélérer vos processus BTP.';
@@ -356,7 +356,7 @@ export function christopheFormationsNiveauResume(niveau: FormationNiveau): strin
 export function getChristopheDelgeryFaqItems(): readonly FAQItem[] {
   return [
     {
-      q: 'Pour quels publics Christophe Delgery intervient-il ?',
+      q: 'Pour quels publics Christophe D. intervient-il ?',
       a: 'PME et majors du BTP, dirigeants et responsables formation, conducteurs de travaux, chargés d’affaires, responsables logistique et achats, équipes appels d’offres, MOE, MOA, AMO bâtiment / construction et fonctions support.',
     },
     {
@@ -389,7 +389,7 @@ export const CHRISTOPHE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   enBrefId: 'christophe-en-bref',
   enBrefHero: CHRISTOPHE_DELGERY_EN_BREF,
   quiEstHeadingId: 'christophe-qui-est',
-  quiEstTitle: 'Qui est Christophe Delgery ?',
+  quiEstTitle: 'Qui est Christophe D. ?',
   quiEstBody: CHRISTOPHE_PARCOURS_HERO,
   badge: CHRISTOPHE_HERO_BADGE,
   h1: CHRISTOPHE_DELGERY_DISPLAY_NAME,

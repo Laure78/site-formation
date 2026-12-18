@@ -76,7 +76,7 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
   {
     id: 'christophe-delgery',
     prenom: 'Christophe',
-    nom: 'Delgery',
+    nom: 'D.',
     expertise: 'IA BTP, automatisation et agents IA',
     bullets: [
       'Ingénieur diplômé (ESM2 / Centrale Méditerranée).',

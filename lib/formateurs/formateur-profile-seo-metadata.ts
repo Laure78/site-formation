@@ -40,9 +40,9 @@ export const LOUIS_NDAM_PROFILE_SEO = {
 } as const satisfies FormateurProfileSeoMeta;
 
 export const CHRISTOPHE_DELGERY_PROFILE_SEO = {
-  title: 'Christophe Delgery | Formateur IA BTP et automatisation',
+  title: 'Christophe D. | Formateur IA BTP et automatisation',
   description:
-    'Christophe Delgery, ingénieur et formateur IA BTP spécialisé en appels d’offres, conformité documentaire, automatisation n8n et agents IA.',
+    'Christophe D., ingénieur et formateur IA BTP spécialisé en appels d’offres, conformité documentaire, automatisation n8n et agents IA.',
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MARC_DELCOURT_PROFILE_SEO = {
