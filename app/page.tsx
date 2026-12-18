@@ -4,6 +4,7 @@ import {
   AccueilExemple, AccueilTerrain, AccueilFormats, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
 import { AccueilMethodeSection } from '@/components/landing/accueil/AccueilMethodeSection';
+import { AccueilSectionBleueEquipe } from '@/components/landing/accueil/AccueilSectionBleueEquipe';
 import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
@@ -93,6 +94,7 @@ export default function HomePage() {
       <AccueilMethodeSection />
       <AccueilTerrain />
       <AccueilFormats />
+      <AccueilSectionBleueEquipe />
       <AccueilQuestions />
       <AccueilContact />
 
