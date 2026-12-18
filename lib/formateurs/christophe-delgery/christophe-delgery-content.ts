@@ -32,7 +32,7 @@ export const CHRISTOPHE_HERO_SUBTITLE =
   'Formateur IA BTP, automatisation et agents IA' as const;
 
 export const CHRISTOPHE_HERO_INTRO =
-  'Ingénieur diplômé et ancien ingénieur principal logistique, Christophe Delgery accompagne les équipes du bâtiment et des travaux publics dans l’intégration de l’intelligence artificielle à leurs processus métier : analyse des dossiers marchés, conformité documentaire, suivi de chantier et automatisation.';
+  'Ingénieur diplômé, titulaire d’un master supply chain et systèmes d’information, et ancien ingénieur principal logistique, Christophe Delgery accompagne les équipes du bâtiment et des travaux publics dans l’intégration de l’intelligence artificielle à leurs processus métier : analyse des dossiers marchés, conformité documentaire, suivi de chantier et automatisation.';
 
 /** Conservé pour compatibilité FormateurIaPageContent — non affiché (En bref désactivé). */
 export const CHRISTOPHE_DELGERY_EN_BREF = CHRISTOPHE_HERO_INTRO;
@@ -164,6 +164,11 @@ export const CHRISTOPHE_DIPLOMES: readonly ChristopheDiplomeItem[] = [
       'École supérieure de mécanique de Marseille (ESM2), l’une des écoles à l’origine de Centrale Méditerranée.',
   },
   {
+    annee: '',
+    titre: 'Master supply chain et systèmes d’information',
+    detail: 'Master supply chain et systèmes d’information.',
+  },
+  {
     annee: '2019',
     titre: 'Formation de formateurs',
     detail: 'Certificat de réussite Unow. Obtention : 1er novembre 2019.',
@@ -199,6 +204,7 @@ export const CHRISTOPHE_DIPLOMES: readonly ChristopheDiplomeItem[] = [
 /** Libellés courts pour le bloc profil (hub / schema). */
 export const CHRISTOPHE_FORMATIONS_PRO_LABELS = [
   'Ingénieur — ESM2 / Centrale Méditerranée',
+  'Master supply chain et systèmes d’information',
   'Formation de formateurs — Unow (2019)',
   'Coach professionnel — MHD Formation (2020)',
   'Gestion des conflits — ISFORM (2021)',
