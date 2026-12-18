@@ -3,7 +3,14 @@ import { getLmsAutomationSettings } from '@/lib/lms-automation-settings';
 import { inviteOrResendApprenant } from '@/lib/invitation';
 
 export type InviteSessionPersonToLmsResult =
-  | { ok: true; status: 'cree' | 'deja_invite' | 'renvoye' | 'skipped'; detail?: string }
+  | {
+      ok: true;
+      status: 'cree' | 'deja_invite' | 'renvoye' | 'skipped';
+      detail?: string;
+      inviteUrl?: string;
+      emailSent?: boolean;
+      invitationId?: string;
+    }
   | { ok: false; error: string };
 
 function formatSessionDateFr(startsOn: string | null, endsOn: string | null): string | null {
@@ -25,9 +32,13 @@ export async function inviteSessionPersonToLms(params: {
   sessionId: string;
   person: { id: string; email: string; first_name: string; last_name: string };
   invitedBy: string;
+  /** Action admin explicite : ignore le réglage d’automatisation. */
+  force?: boolean;
+  /** Si une invitation est déjà en attente, génère un nouveau lien copiable. */
+  renewIfPending?: boolean;
 }): Promise<InviteSessionPersonToLmsResult> {
   const settings = await getLmsAutomationSettings();
-  if (!settings.invitation_auto_enabled) {
+  if (!params.force && !settings.invitation_auto_enabled) {
     return { ok: true, status: 'skipped', detail: 'invitation_auto_disabled' };
   }
 
@@ -76,11 +87,38 @@ export async function inviteSessionPersonToLms(params: {
       sessionDateLabel: sessionDateLabel ?? undefined,
     },
     params.invitedBy,
+    { renewIfPending: Boolean(params.renewIfPending) },
   );
 
   if (!result.ok) {
     return { ok: false, error: result.error };
   }
+
+  let finalResult = result;
+  if (params.renewIfPending && result.status === 'deja_invite') {
+    const renewed = await inviteOrResendApprenant(
+      {
+        email: params.person.email,
+        firstName: params.person.first_name,
+        lastName: params.person.last_name,
+        formationId: courseId,
+        action: 'resend',
+        invitationId: result.invitationId,
+        sessionDateLabel: sessionDateLabel ?? undefined,
+      },
+      params.invitedBy,
+    );
+    if (!renewed.ok) {
+      return { ok: false, error: renewed.error };
+    }
+    finalResult = renewed;
+  }
+
+  const inviteMeta = {
+    inviteUrl: finalResult.inviteUrl,
+    emailSent: finalResult.emailSent,
+    invitationId: finalResult.invitationId,
+  };
 
   const email = params.person.email.trim().toLowerCase();
   const { data: profile } = await admin.from('profiles').select('id').eq('email', email).maybeSingle();
@@ -91,5 +129,5 @@ export async function inviteSessionPersonToLms(params: {
       .eq('id', params.person.id);
   }
 
-  return { ok: true, status: result.status };
+  return { ok: true, status: finalResult.status, ...inviteMeta };
 }

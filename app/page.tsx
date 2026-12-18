@@ -3,10 +3,6 @@ import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/Ac
 import {
   AccueilExemple, AccueilTerrain, AccueilFormats, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
-import { AccueilMethodeSection } from '@/components/landing/accueil/AccueilMethodeSection';
-import { AccueilSectionBleueEquipe } from '@/components/landing/accueil/AccueilSectionBleueEquipe';
-import { AccueilTemoignagesSection } from '@/components/landing/accueil/AccueilTemoignagesSection';
-import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
 import { buildHomeFAQPageJsonLd } from '@/lib/faq';
@@ -86,14 +82,10 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <AccueilHeroSection />
-      <ClientsLogosMarquee />
       <AccueilChoixSection />
       <AccueilExemple />
-      <AccueilMethodeSection />
       <AccueilTerrain />
       <AccueilFormats />
-      <AccueilSectionBleueEquipe />
-      <AccueilTemoignagesSection />
       <AccueilQuestions />
       <AccueilContact />
 

@@ -7,6 +7,7 @@ import { ResetProgressionButton } from './ResetProgressionButton';
 import { SupprimerInscriptionButton } from './SupprimerInscriptionButton';
 import { SatisfactionJ1TestButton } from './SatisfactionJ1TestButton';
 import { formatSatisfactionReminderAdminLabel } from '@/lib/satisfaction-reminder-logic';
+import { RenvoyerInvitationButton } from '../RenvoyerInvitationButton';
 
 export default async function AdminApprenantProfilPage({
   params,
@@ -66,7 +67,7 @@ export default async function AdminApprenantProfilPage({
     ? await adminDb
         .from('invitations')
         .select(
-          'id, status, formation_id, created_at, last_sent_at, opened_at, accepted_at, sent_count, expires_at',
+          'id, email, first_name, last_name, status, formation_id, created_at, last_sent_at, opened_at, accepted_at, sent_count, expires_at',
         )
         .or(`user_id.eq.${id},email.eq.${emailKey}`)
         .order('created_at', { ascending: false })
@@ -154,6 +155,23 @@ export default async function AdminApprenantProfilPage({
                     · Consultée : {inv.opened_at ? fmtDt(inv.opened_at as string) : 'Non'}
                     {inv.accepted_at ? ` · Compte activé : ${fmtDt(inv.accepted_at as string)}` : ''}
                   </p>
+                  {accountStatus === 'invited' && inv.status !== 'accepted' && inv.formation_id ? (
+                    <div className="mt-2">
+                      <RenvoyerInvitationButton
+                        invitation={{
+                          id: inv.id as string,
+                          email: (inv.email as string) || emailKey,
+                          first_name: (inv.first_name as string | null) ?? profile.first_name,
+                          last_name: (inv.last_name as string | null) ?? profile.last_name,
+                          formation_id: inv.formation_id as string,
+                          status: inv.status as string,
+                          sent_count: (inv.sent_count as number) ?? 1,
+                          expires_at: inv.expires_at as string,
+                          courses: { title: inv.courseTitle },
+                        }}
+                      />
+                    </div>
+                  ) : null}
                 </li>
               );
             })}

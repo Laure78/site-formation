@@ -34,6 +34,10 @@ import {
   updateSupportAction,
 } from '../actions';
 import { SessionSatisfactionPanel } from '@/components/admin/satisfaction/SessionSatisfactionPanel';
+import {
+  InviteAllParticipantsButton,
+  ParticipantInviteButton,
+} from '@/components/admin/sessions/ParticipantInviteControls';
 
 const TONE: Record<string, string> = {
   slate: 'bg-slate-100 text-slate-700',
@@ -293,6 +297,7 @@ export default async function SessionDetailPage({
                 Ajouter un participant
               </button>
             </form>
+            <InviteAllParticipantsButton sessionId={id} />
             <div className="flex flex-wrap gap-2">
               <form action={generateConvocationsAction}>
                 <input type="hidden" name="sessionId" value={id} />
@@ -310,25 +315,33 @@ export default async function SessionDetailPage({
             <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
               {participants.map((p) => {
                 const person = p.person as {
+                  id: string;
                   first_name: string;
                   last_name: string;
                   email: string;
                 };
                 return (
-                  <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                  <li key={p.id} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <p className="font-medium text-slate-900">
                         {person.first_name} {person.last_name}
                       </p>
                       <p className="text-sm text-slate-500">{person.email}</p>
                     </div>
-                    <form action={removeParticipantAction}>
-                      <input type="hidden" name="sessionId" value={id} />
-                      <input type="hidden" name="participantId" value={p.id} />
-                      <button type="submit" className="text-sm font-medium text-red-600">
-                        Retirer
-                      </button>
-                    </form>
+                    <div className="flex flex-col items-stretch gap-2 sm:items-end">
+                      <ParticipantInviteButton
+                        sessionId={id}
+                        personId={person.id}
+                        email={person.email}
+                      />
+                      <form action={removeParticipantAction}>
+                        <input type="hidden" name="sessionId" value={id} />
+                        <input type="hidden" name="participantId" value={p.id} />
+                        <button type="submit" className="text-sm font-medium text-red-600">
+                          Retirer
+                        </button>
+                      </form>
+                    </div>
                   </li>
                 );
               })}

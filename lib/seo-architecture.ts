@@ -32,8 +32,8 @@ export const PILLAR_PAGES = [
   {
     id: 'chatgpt-entreprises-btp',
     path: '/formations/ia-batiment-travaux-publics',
-    title: 'Fondamentaux de l’intelligence artificielle | Laure Olivié',
-    description: 'Fondamentaux de l’IA en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi.',
+    title: 'Fondamentaux IA BTP : initiation (4 h) | Laure Olivié',
+    description: 'Fondamentaux IA BTP en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
     h1: 'Fondamentaux de l’intelligence artificielle pour démarrer sur vos documents BTP',
     keywords: ['fondamentaux de l’intelligence artificielle', 'formation IA débutant', 'ChatGPT PME BTP'],
   },

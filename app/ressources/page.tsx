@@ -2,11 +2,9 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata } from '@/lib/seo';
 import { RessourcesHubHero } from '@/components/ressources/RessourcesHubHero';
-import { RessourcesHubStatsBar } from '@/components/ressources/RessourcesHubStatsBar';
 import { RessourcesHubValueSections } from '@/components/ressources/RessourcesHubValueSections';
 import { RessourcesHubBtpBanner } from '@/components/ressources/RessourcesHubBtpBanner';
 import { RessourcesHubMain } from '@/components/ressources/RessourcesHubMain';
-import { getRessourcesHubDisplayCounts } from '@/lib/ressources-hub-display-counts';
 import { buildGuidesPdfItemListJsonLd } from '@/lib/schema-ressources-guides-pdf-jsonld';
 import { RessourcesHubComplementary } from '@/components/ressources/RessourcesHubComplementary';
 import { RessourcesDisclaimerSection } from '@/components/ressources/RessourcesDisclaimerSection';
@@ -73,7 +71,6 @@ export default async function RessourcesIndexPage({ searchParams }: PageProps) {
     (r) => r.resourceType !== 'guide' && r.resourceType !== 'modele-fichier',
   );
   const guides = getGuidesLibraryEntries();
-  const counts = getRessourcesHubDisplayCounts(guides, libraryCatalog);
   const resolvedParams = searchParams ? await searchParams : {};
   const initialSearch = buildInitialSearch(resolvedParams);
   const initialQuery = readQueryParam(resolvedParams);
@@ -84,10 +81,6 @@ export default async function RessourcesIndexPage({ searchParams }: PageProps) {
         <JsonLd id="schema-ressources-hub" data={hubJsonLd} />
 
         <RessourcesHubHero />
-        <RessourcesHubStatsBar
-          guideCount={counts.guides}
-          complementaryCount={counts.complementary}
-        />
         <RessourcesHubValueSections />
 
         <div

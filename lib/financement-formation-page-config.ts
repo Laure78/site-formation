@@ -9,16 +9,16 @@ import { SITE, SITE_FINANCEMENT } from '@/lib/site-config';
 export const FINANCEMENT_FORMATION_PATH = '/financement-formation' as const;
 
 export const FINANCEMENT_FORMATION_PAGE_H1 =
-  'Financement de votre formation IA BTP : OPCO et FSE+';
+  'Financement de votre formation IA BTP : OPCO';
 
 /** Segment title — suffixe « | Laure Olivié » ajouté par `createPageMetadata`. */
-export const FINANCEMENT_FORMATION_META_TITLE = 'Financement formation IA BTP : OPCO, FSE+';
+export const FINANCEMENT_FORMATION_META_TITLE = 'Financement formation IA BTP : OPCO';
 
 export const FINANCEMENT_FORMATION_META_DESCRIPTION =
   'Formation IA BTP et maîtrise d’œuvre : financement Constructys, Atlas ou OPCO EP selon éligibilité. Organisme Qualiopi, présentiel en Île-de-France.';
 
 /** Date de dernière vérification des informations (affichage + sitemap). */
-export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-01';
+export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-18';
 
 export const FINANCEMENT_FORMATION_HERO_SUBTITLE =
   'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie et bureaux d’études : nous vous aidons à préparer votre dossier selon éligibilité — sans garantie de prise en charge.';

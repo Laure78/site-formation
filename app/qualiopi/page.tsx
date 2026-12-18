@@ -18,7 +18,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 export const revalidate = 3600;
 
 export const metadata = createPageMetadata({
-  title: 'Organisme certifié Qualiopi — organisme de formation Laure Olivié',
+  title: 'Certification Qualiopi — actions de formation',
   description:
     'Qualiopi OFC Laure Olivié : certificat actions de formation, NDA et preuve publique. Organisme IA BTP — réservez votre visio découverte.',
   descriptionFinal: true,

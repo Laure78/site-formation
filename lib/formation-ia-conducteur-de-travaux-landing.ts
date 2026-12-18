@@ -17,7 +17,7 @@ export const FORMATION_IA_CONDUCTEUR_B1_TITLE =
   'IA conducteur de travaux : usages et prompts' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION =
-  'IA conducteur de travaux : usages et prompts pour CR, PPSPS, DOE et courriers. Guide métier, puis fiche 7 h en présentiel Île-de-France.' as const;
+  'IA conducteur de travaux : usages et prompts pour CR, PPSPS, DOE et courriers. Guide métier, puis fiche 7 h en présentiel Île-de-France. Qualiopi.' as const;
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
@@ -83,7 +83,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
     title: 'Comment se déroule une formation IA conduite de travaux ?',
     paragraphs: [
       'Les exercices reprennent des situations de conduite de travaux : réunion de chantier du matin, relance sous-traitant en fin de journée, lecture d\'un avenant avant négociation.',
-      'Vous repartez avec des prompts réutilisables et une méthode en trois temps : capturer l\'information, structurer avec l\'IA, relire et valider avant diffusion. Pour le programme catalogue détaillé (durée, tarif), voir le programme IA suivi de chantier.',
+      'Vous repartez avec des prompts réutilisables et une méthode en trois temps : capturer l\'information, structurer avec l\'IA, relire et valider avant diffusion. Pour le programme catalogue détaillé (durée, tarif), voir la formation IA conducteur de travaux.',
     ],
   },
   faq: [
@@ -101,7 +101,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Quelle durée et quel format ?',
-      a: `Session catalogue ${dureeCatalogueParCode('NIV-03')} en présentiel. Voir le programme IA suivi de chantier (fiche NIV-03) pour durée, tarif et inscription.`,
+      a: `Session catalogue ${dureeCatalogueParCode('NIV-03')} en présentiel. Voir la formation IA conducteur de travaux (fiche NIV-03) pour durée, tarif et inscription.`,
     },
     {
       q: 'Financement OPCO possible ?',
@@ -124,7 +124,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   campaignSlug: 'formation-ia-conducteur-de-travaux',
   programmeRef: 'NIV-03',
   catalogueHref: LINKS.formationConduiteTravauxSuiviChantier,
-  catalogueLabel: 'programme IA suivi de chantier',
+  catalogueLabel: 'Formation IA conducteur de travaux (7 h)',
   relatedLinks: filterLinksWhenParcoursMetiersHidden([
     { href: LINKS.guideConducteurTravauxIaBtp, label: 'Guide IA conducteur de travaux (ressource)' },
     {

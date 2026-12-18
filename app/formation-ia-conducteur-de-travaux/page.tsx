@@ -334,7 +334,7 @@ export default function FormationIaConducteurDeTravauxPage() {
                 href={LINKS.formationConduiteTravauxSuiviChantier}
                 className="font-medium text-[#377CF3] underline hover:no-underline"
               >
-                programme IA suivi de chantier (NIV-03)
+                formation IA conducteur de travaux (7 h)
               </Link>
               .
             </p>

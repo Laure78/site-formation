@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { buildBreadcrumbTrail } from '@/lib/breadcrumb-trail';
 import { cn } from '@/lib/cn';
 import { isAuthConnexionPage } from '@/lib/auth-connexion-chrome';
+import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiersMaquetteRoute } from '@/lib/parcours-metiers-maquette-route';
 import { isCatalogueFormationFichePath } from '@/lib/training-maquette-formation-route';
@@ -16,6 +17,7 @@ import { isCatalogueFormationFichePath } from '@/lib/training-maquette-formation
 export function GlobalBreadcrumbs() {
   const pathname = usePathname() ?? '/';
   if (isAuthConnexionPage(pathname)) return null;
+  if (!shouldShowPublicSiteChrome(pathname)) return null;
   if (isParcoursMetiersMaquetteRoute(pathname)) return null;
   const pathNorm = pathname.replace(/\/$/, '') || '/';
   /** Fil intégré au hero des fiches catalogue maquette. */

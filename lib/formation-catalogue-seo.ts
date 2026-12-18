@@ -47,12 +47,12 @@ const QUALIOPI_MENTION = `${formatOrganismeQualiopiCourt()}, présentiel Île-de
 
 export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCatalogueSeoConfig> = {
   'NIV-01': {
-    metaTitle: 'Fondamentaux de l’intelligence artificielle',
+    metaTitle: 'Fondamentaux IA BTP : initiation (4 h)',
     h1: 'Fondamentaux de l’intelligence artificielle pour démarrer sur vos documents BTP',
     subtitle:
       'Apprenez à utiliser ChatGPT et Claude pour préparer vos devis, emails, comptes rendus, DOE et contenus professionnels. Formation pratique sur vos propres documents BTP.',
     metaDescription:
-      'Fondamentaux de l’IA en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.',
+      'Fondamentaux IA BTP en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
     enBref: `Formation IA débutant (${SESSION_DUREE_LIBELLE}, présentiel Île-de-France) : bases de ChatGPT et Claude pour préparer devis, emails, comptes rendus, DOE et PV. L’IA assiste ; le professionnel valide prix, métrés et références techniques. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants et équipes de PME du bâtiment et des travaux publics',
@@ -94,8 +94,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Analysez vos CCTP, produisez vos comptes rendus et organisez le suivi du chantier jusqu\'à la réception avec ChatGPT et Claude.',
     metaDescription:
-      `Formation IA conducteur de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
-    enBref: `Le programme IA suivi de chantier apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
+      `Formation IA conducteur de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.`,
+    enBref: `La formation IA conducteur de travaux apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Conducteurs de travaux',
       'Assistants travaux',

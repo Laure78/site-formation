@@ -37,7 +37,7 @@ type Props = {
   metaLine?: string;
   /** Mini-cartes clés (durée, niveau, format…). */
   factCards?: readonly TrainingHeroFactCard[];
-  /** Tarif libre (ex. prix de lancement) — sinon CataloguePriceBadge si catalogueRef. */
+  /** Tarif libre — sinon CataloguePriceBadge si catalogueRef. */
   priceSlot?: ReactNode;
   catalogueRef?: string;
   primaryCta?: TrainingHeroCta;

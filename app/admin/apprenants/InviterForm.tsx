@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2, UserPlus, X } from 'lucide-react';
+import { InviteLinkCopy } from '@/components/admin/apprenants/InviteLinkCopy';
 import {
   inviteApprenantsBatchAction,
   type InviteBatchResult,
@@ -30,6 +31,8 @@ export function InviterForm({ courses, compact = false }: Props) {
   const [messageSingle, setMessageSingle] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null
   );
+  const [inviteUrlSingle, setInviteUrlSingle] = useState<string | null>(null);
+  const [inviteEmailSingle, setInviteEmailSingle] = useState<string>('');
   const submittingSingleRef = useRef(false);
 
   // Invitation en lot
@@ -55,6 +58,7 @@ export function InviterForm({ courses, compact = false }: Props) {
     submittingSingleRef.current = true;
     setLoadingSingle(true);
     setMessageSingle(null);
+    setInviteUrlSingle(null);
     try {
       const res = await fetch('/api/admin/apprenants', {
         method: 'POST',
@@ -67,7 +71,12 @@ export function InviterForm({ courses, compact = false }: Props) {
           action: 'create',
         }),
       });
-      let data: { error?: string; status?: string; message?: string } = {};
+      let data: {
+        error?: string;
+        status?: string;
+        message?: string;
+        inviteUrl?: string | null;
+      } = {};
       try {
         data = await res.json();
       } catch {
@@ -82,16 +91,20 @@ export function InviterForm({ courses, compact = false }: Props) {
         return;
       }
       const labels: Record<ApiStatus, string> = {
-        cree: `Invitation envoyée à ${email.trim().toLowerCase()} — vérifiez la boîte mail (et les spams).`,
+        cree: `Lien individuel créé pour ${email.trim().toLowerCase()} — vérifiez la boîte mail (et les spams).`,
         deja_invite:
-          'Invitation déjà envoyée et encore valide. Utilisez « Renvoyer l’invitation » si besoin.',
-        renvoye: `Invitation renvoyée à ${email.trim().toLowerCase()}.`,
+          'Un nouveau lien individuel a été généré. Le participant crée son mot de passe à la première connexion.',
+        renvoye: `Nouveau lien généré pour ${email.trim().toLowerCase()}.`,
       };
       setMessageSingle({
         type: 'ok',
         text: labels[data.status as ApiStatus] ?? data.message ?? 'OK',
       });
-      if (data.status === 'cree') {
+      if (data.inviteUrl) {
+        setInviteUrlSingle(data.inviteUrl);
+        setInviteEmailSingle(email.trim().toLowerCase());
+      }
+      if (data.status === 'cree' || data.status === 'renvoye') {
         setEmail('');
         setFirstName('');
         setLastName('');
@@ -127,6 +140,7 @@ export function InviterForm({ courses, compact = false }: Props) {
           invalid: [],
           duplicatesInInput: [],
           errors: ['Session expirée ou droits insuffisants. Reconnectez-vous en admin.'],
+          links: [],
         });
         return;
       }
@@ -144,6 +158,7 @@ export function InviterForm({ courses, compact = false }: Props) {
         invalid: [],
         duplicatesInInput: [],
         errors: [detail],
+        links: [],
       });
     } finally {
       setLoadingBatch(false);
@@ -267,6 +282,11 @@ export function InviterForm({ courses, compact = false }: Props) {
             {messageSingle.text}
           </p>
         ) : null}
+        {inviteUrlSingle ? (
+          <div className="mt-3">
+            <InviteLinkCopy url={inviteUrlSingle} email={inviteEmailSingle} />
+          </div>
+        ) : null}
       </div>
 
       <dialog
@@ -371,6 +391,21 @@ export function InviterForm({ courses, compact = false }: Props) {
                   <li key={i}>{err}</li>
                 ))}
               </ul>
+            ) : null}
+            {result.links?.some((l) => l.inviteUrl) ? (
+              <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">
+                {result.links
+                  .filter((l) => l.inviteUrl)
+                  .map((l) => (
+                    <InviteLinkCopy key={l.email} url={l.inviteUrl!} email={l.email} />
+                  ))}
+              </div>
+            ) : null}
+            {result.alreadyInvited > 0 ? (
+              <p className="mt-2 text-xs text-slate-600">
+                Pour un compte déjà invité, utilisez « Renvoyer » afin de générer un nouveau lien
+                copiable.
+              </p>
             ) : null}
           </div>
         ) : null}

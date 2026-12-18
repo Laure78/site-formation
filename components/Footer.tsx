@@ -11,6 +11,7 @@ import { requestCookieConsentDialog } from '@/lib/cookie-consent';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { LINKS } from '@/lib/internal-links';
+import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 import { LINKEDIN_PROFILE_ARIA } from '@/lib/linkedin-profile';
 import { SITE } from '@/lib/site';
 import {
@@ -177,11 +178,7 @@ function FooterPillLink({
  */
 export function Footer() {
   const pathname = usePathname();
-  if (
-    pathname?.startsWith('/admin') ||
-    pathname?.startsWith('/demo/') ||
-    pathname?.startsWith('/outils/demo-')
-  ) {
+  if (!shouldShowPublicSiteChrome(pathname)) {
     return null;
   }
 
@@ -327,6 +324,9 @@ export function Footer() {
         {/* ——— Mentions Qualiopi ——— */}
         <div className="border-t border-ofc-border py-8">
           <p className="mx-auto max-w-3xl text-center text-[11px] leading-relaxed text-ofc-ink-subtle">
+            {QUALIOPI_LEGAL.raisonSociale}
+            {QUALIOPI_LEGAL.siret ? ` · SIRET ${QUALIOPI_LEGAL.siret}` : ''}
+            {QUALIOPI_LEGAL.nda ? ` · NDA ${QUALIOPI_LEGAL.nda}` : ''}.{' '}
             {QUALIOPI_LEGAL.qualiopiCategoryMention} Qualiopi n° {QUALIOPI_LEGAL.certificatNumero} (
             {QUALIOPI_LEGAL.organismeCertificateur}), valide {QUALIOPI_LEGAL.certificatValidite}.{' '}
             {QUALIOPI_LEGAL.ndaExactMention}

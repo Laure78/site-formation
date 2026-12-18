@@ -34,31 +34,31 @@ const PAGES = [
   },
   {
     path: '/formations/ia-batiment-travaux-publics',
-    titleSegment: 'Formation IA BTP : devis et chantier',
+    titleSegment: 'Fondamentaux IA BTP : initiation (4 h)',
     description:
-      'Formation IA pour le BTP en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel IDF, Qualiopi, financement OPCO selon éligibilité.',
+      'Fondamentaux IA BTP en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   },
   {
     path: '/formations/ia-appels-offre-btp',
-    titleSegment: 'Formation IA appels d\u2019offres BTP | DCE',
+    titleSegment: 'Formation IA appels d\u2019offres BTP (7 h)',
     description:
-      'Formation IA appels d\u2019offres BTP : analyser un DCE, préparer le chiffrage et rédiger un mémoire technique avec l\u2019IA. 4 h présentiel Île-de-France, Qualiopi.',
+      'Formation IA appels d\u2019offres BTP (7 h) : analyse DCE, CCTP, mémoire technique avec ChatGPT ou Claude. Présentiel IDF, Qualiopi, OPCO selon éligibilité.',
   },
   {
     path: '/formations/ia-conduite-travaux-suivi-chantier',
     titleSegment: 'Formation IA conducteur de travaux (7 h)',
     description:
-      'Formation IA conducteur de travaux (7 h) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.',
+      'Formation IA conducteur de travaux (7 h) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   },
   {
     path: '/formations/maitriser-claude-ai-btp',
     titleSegment: 'Formation Claude AI BTP | Projects & Cowork',
     description:
-      'Formation Claude AI BTP : Projects, Cowork, Skills et connecteurs sur vos dossiers chantier. 4 h présentiel IDF, Qualiopi, financement OPCO selon éligibilité.',
+      'Formation Claude AI BTP (7 h) : Projects, Cowork, Skills et connecteurs sur vos dossiers chantier. Présentiel IDF, Qualiopi, financement OPCO selon éligibilité.',
   },
   {
     path: '/formation-ia-btp-ile-de-france',
-    titleSegment: 'Formation IA BTP Île-de-France',
+    titleSegment: 'Formation IA BTP Île-de-France : présentiel',
     description:
       'Formation IA pour le BTP en Île-de-France : devis, DCE et CR en présentiel. Qualiopi, financement OPCO possible selon éligibilité. Visio découverte 30 min.',
   },
@@ -88,7 +88,7 @@ const PAGES = [
   },
   {
     path: '/financement-constructys-formation-ia-btp',
-    titleSegment: 'Formation IA BTP: prise en charge Constructys',
+    titleSegment: 'Formation IA BTP et Constructys',
     description:
       'Formation IA pour les PME du BTP : barèmes Constructys, prise en charge selon éligibilité, démarches et reste à charge. Présentiel Île-de-France, Qualiopi.',
   },

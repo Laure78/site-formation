@@ -7,6 +7,7 @@ export interface Profile {
   email: string | null;
   full_name: string | null;
   role: UserRole;
+  account_status?: 'invited' | 'active' | 'disabled' | string | null;
   created_at: string;
   updated_at: string;
 }

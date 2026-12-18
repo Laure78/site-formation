@@ -1398,9 +1398,15 @@
   .site-header {
     @apply sticky z-50 border-0 bg-transparent;
     top: 16px;
-    padding: 0 24px;
+    padding: 0 12px;
     height: auto;
     @apply transition-[transform] duration-300 ease-out motion-reduce:transition-none;
+  }
+
+  @media (min-width: 640px) {
+    .site-header {
+      padding-inline: 16px;
+    }
   }
 
   .site-header[data-scroll-hidden='true'] {
@@ -1409,7 +1415,7 @@
 
   .site-header__inner {
     @apply relative mx-auto flex min-w-0 items-center;
-    max-width: 1200px;
+    max-width: 1360px;
     min-height: 4rem;
     height: auto;
     padding-block: 6px;
@@ -1533,6 +1539,17 @@
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3];
   }
 
+  /* Tablette large : garder logo, rubriques, recherche et RDV dans la capsule */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .site-header__tool-link {
+      display: none;
+    }
+
+    .site-header__rdv-cta {
+      padding-inline: 1rem;
+    }
+  }
+
   .site-header__tool-link--active {
     @apply bg-[#EFF6FF] font-semibold text-[#377CF3];
   }
@@ -1569,10 +1586,21 @@
     filter: brightness(1.08);
   }
 
+  .site-header__main-row {
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-header__main-row {
+      gap: 1rem;
+    }
+  }
+
   /* Desktop : logo · nav centrée · outils + CTA */
   @media (min-width: 1024px) {
     .site-header__main-row {
-      @apply flex-nowrap items-center justify-between gap-4;
+      @apply flex-nowrap items-center justify-between;
+      gap: 0.5rem;
     }
 
     .site-header__brand-group {
@@ -1580,9 +1608,7 @@
     }
 
     .site-header__nav-slot {
-      @apply flex min-h-10 min-w-0 flex-1 items-center justify-center overflow-x-auto overflow-y-visible [scrollbar-width:none];
-      -webkit-overflow-scrolling: touch;
-      scroll-padding-inline: 0.5rem;
+      @apply flex min-h-10 min-w-0 flex-1 items-center justify-center overflow-visible;
     }
 
     .site-header__nav-slot::-webkit-scrollbar {
@@ -1600,6 +1626,12 @@
 
     .site-header__main-row > .site-header__desktop-only-actions {
       @apply shrink-0;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-header__main-row {
+      gap: 1rem;
     }
   }
 
@@ -1732,15 +1764,15 @@
   }
 
   .header-nav-trigger__link {
-    @apply inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-l-full py-2.5 pl-3.5 pr-0.5 leading-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:gap-1 lg:py-2.5 lg:pl-3.5;
+    @apply inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-l-full py-2.5 pl-3.5 pr-0.5 leading-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] lg:gap-1 lg:py-2.5 lg:pl-2.5 xl:pl-3.5;
   }
 
   .header-nav-trigger--simple .header-nav-trigger__link {
-    @apply rounded-full px-3.5;
+    @apply rounded-full px-3.5 lg:px-2.5 xl:px-3.5;
   }
 
   .header-nav-trigger__toggle {
-    @apply inline-flex items-center rounded-r-full py-2.5 pr-3 pl-0.5 text-current/55 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current;
+    @apply inline-flex items-center rounded-r-full py-2.5 pr-3 pl-0.5 text-current/55 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] hover:text-current lg:pr-2 xl:pr-3;
   }
 
   .header-nav-trigger__badge {

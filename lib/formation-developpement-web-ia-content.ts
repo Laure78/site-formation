@@ -53,7 +53,10 @@ export const PROGRAMME_PDF_14H = 'Programme_NIV-10_Outil_metier_BTP_sans_coder_1
 
 export const DEV_WEB_IA_BADGE_NOUVELLE = 'Nouvelle formation' as const;
 export const DEV_WEB_IA_BADGE_NOUVEAU = 'Nouveau' as const;
-export const DEV_WEB_IA_PRIX_LANCEMENT_LABEL = 'Prix de lancement' as const;
+export const DEV_WEB_IA_TARIF_LABEL = 'Tarif' as const;
+
+/** @deprecated Conservé pour les imports existants — n’affiche plus « prix de lancement ». */
+export const DEV_WEB_IA_PRIX_LANCEMENT_LABEL = DEV_WEB_IA_TARIF_LABEL;
 
 export const DEV_WEB_IA_FINANCEMENT_MENTION =
   'Prise en charge OPCO/Constructys selon éligibilité — un reste à charge peut s’appliquer.' as const;

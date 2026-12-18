@@ -7,7 +7,7 @@ import {
   hashInvitationToken,
   invitationExpiresAt,
 } from '@/lib/invitation-token';
-import { sendInvitationEmail } from '@/lib/send-invitation-email';
+import { buildInviteUrl, sendInvitationEmail } from '@/lib/send-invitation-email';
 import { randomBytes } from 'crypto';
 
 /** Plafond de renvois d’email par chaîne d’invitation (anti-spam Resend). */
@@ -42,7 +42,14 @@ export const inviteApprenantSchema = z.object({
 export type InviteApprenantInput = z.infer<typeof inviteApprenantSchema>;
 
 export type InviteApprenantResult =
-  | { ok: true; status: 'cree' | 'deja_invite' | 'renvoye'; invitationId: string }
+  | {
+      ok: true;
+      status: 'cree' | 'deja_invite' | 'renvoye';
+      invitationId: string;
+      /** Présent uniquement à la création / au renvoi (token jamais restocké en clair). */
+      inviteUrl?: string;
+      emailSent?: boolean;
+    }
   | { ok: false; error: string; code?: 'validation' | 'auth' | 'email' | 'not_found' | 'forbidden' };
 
 export type InvitationByTokenHash = {
@@ -232,11 +239,6 @@ async function markInvitationAccepted(invitationId: string): Promise<void> {
     .eq('status', 'pending');
 }
 
-async function revokeInvitation(invitationId: string): Promise<void> {
-  const admin = createAdminClient();
-  await admin.from('invitations').update({ status: 'revoked' }).eq('id', invitationId);
-}
-
 /**
  * Envoie l’email d’invitation (lien sécurisé, sans mot de passe en clair),
  * inscrit à la formation, et finalise selon le statut du compte.
@@ -253,8 +255,12 @@ async function deliverInvitationCredentials(params: {
   userId: string;
   accountStatus: string | null;
   sessionDateLabel?: string | null;
-}): Promise<{ ok: true } | { ok: false; error: string; code?: 'email' | 'auth' }> {
+}): Promise<
+  | { ok: true; inviteUrl: string | null; emailSent: boolean }
+  | { ok: false; error: string; code?: 'email' | 'auth' }
+> {
   const isActive = params.accountStatus === 'active';
+  const inviteUrl = isActive ? null : buildInviteUrl(params.token);
 
   const sent = await sendInvitationEmail({
     to: params.email,
@@ -266,16 +272,13 @@ async function deliverInvitationCredentials(params: {
     sessionDateLabel: params.sessionDateLabel ?? null,
   });
 
-  if (!sent.ok) {
-    await revokeInvitation(params.invitationId);
-    return { ok: false, error: 'Échec d’envoi de l’email', code: 'email' };
-  }
-
   const admin = createAdminClient();
-  await admin
-    .from('invitations')
-    .update({ last_sent_at: new Date().toISOString() })
-    .eq('id', params.invitationId);
+  if (sent.ok) {
+    await admin
+      .from('invitations')
+      .update({ last_sent_at: new Date().toISOString() })
+      .eq('id', params.invitationId);
+  }
 
   // Inscription dès l’invitation (visibilité admin) — upsert idempotent.
   await enrollUserInFormation(params.userId, params.formationId);
@@ -287,16 +290,17 @@ async function deliverInvitationCredentials(params: {
       lastName: params.lastName,
     });
     await markInvitationAccepted(params.invitationId);
-    return { ok: true };
+    return { ok: true, inviteUrl: null, emailSent: sent.ok };
   }
 
   // Nouveau compte / invited : invitation reste pending jusqu’à création du MDP via le lien.
+  // Si l’email échoue, le lien reste valable pour copie manuelle par l’admin.
   await updateApprenantProfileNames({
     userId: params.userId,
     firstName: params.firstName,
     lastName: params.lastName,
   });
-  return { ok: true };
+  return { ok: true, inviteUrl, emailSent: sent.ok };
 }
 
 async function getFormationTitle(formationId: string): Promise<string | null> {
@@ -353,7 +357,8 @@ async function createInvitationRow(params: {
  */
 export async function inviteOrResendApprenant(
   input: InviteApprenantInput,
-  invitedBy: string
+  invitedBy: string,
+  options?: { renewIfPending?: boolean }
 ): Promise<InviteApprenantResult> {
   const admin = createAdminClient();
   const formationTitle = await getFormationTitle(input.formationId);
@@ -454,7 +459,13 @@ export async function inviteOrResendApprenant(
     if (!delivered.ok) {
       return { ok: false, error: delivered.error, code: delivered.code };
     }
-    return { ok: true, status: 'renvoye', invitationId: created.id };
+    return {
+      ok: true,
+      status: 'renvoye',
+      invitationId: created.id,
+      inviteUrl: delivered.inviteUrl ?? undefined,
+      emailSent: delivered.emailSent,
+    };
   }
 
   const { data: existingPending } = await admin
@@ -469,6 +480,16 @@ export async function inviteOrResendApprenant(
     .maybeSingle();
 
   if (existingPending) {
+    if (options?.renewIfPending) {
+      return inviteOrResendApprenant(
+        {
+          ...input,
+          action: 'resend',
+          invitationId: existingPending.id,
+        },
+        invitedBy
+      );
+    }
     return {
       ok: true,
       status: 'deja_invite',
@@ -516,7 +537,13 @@ export async function inviteOrResendApprenant(
     return { ok: false, error: delivered.error, code: delivered.code };
   }
 
-  return { ok: true, status: 'cree', invitationId: created.id };
+  return {
+    ok: true,
+    status: 'cree',
+    invitationId: created.id,
+    inviteUrl: delivered.inviteUrl ?? undefined,
+    emailSent: delivered.emailSent,
+  };
 }
 
 /**

@@ -41,17 +41,17 @@ export function ApprenantFormationsBoard({
 
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="text-center">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
+      <div>
+        <h1 className="font-display text-xl font-bold tracking-tight text-slate-900">
           Bienvenue {firstName}
         </h1>
-        <p className="mt-2 text-slate-500">
-          Retrouvez et suivez l&apos;avancement de toutes vos formations ici
+        <p className="mt-1 text-sm text-slate-500">
+          Vos formations, votre avancement et vos supports au même endroit.
         </p>
       </div>
 
       <div
-        className="mt-8 flex justify-center gap-1 border-b border-slate-200"
+        className="mt-5 flex gap-1 border-b border-slate-200"
         role="tablist"
         aria-label="Filtrer les formations"
       >

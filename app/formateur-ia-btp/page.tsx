@@ -3,7 +3,6 @@ import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { RelatedLinks } from '@/components/RelatedLinks';
-import { EnBref } from '@/app/components/EnBref';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import type { FAQItem } from '@/lib/faq';
@@ -22,9 +21,10 @@ const PATH = '/formateur-ia-btp';
 const PAGE_INNER = OFC_SECTION_INNER;
 
 /** Segment sans suffixe — `buildMetadata` ajoute « | Laure Olivié ». */
-const META_TITLE = 'Formateur IA bâtiment Île-de-France';
-/** 153 car. — intention « formateur » + IDF, sans ellipse */
-const META_DESCRIPTION = `Formateur IA BTP en Île-de-France : Laure Olivié anime des sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Prenez RDV découverte.`;
+const META_TITLE = 'Formateur IA BTP sur vos documents';
+/** 154 car. — intention « choisir un formateur / une session », distincte de /a-propos */
+const META_DESCRIPTION =
+  'Formateur IA BTP en Île-de-France : sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Page distincte de l’organisme. Prenez RDV découverte.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -107,19 +107,16 @@ export default function FormateurIaBtpPage() {
                 {SITE_CONFIG.name} · Formatrice Qualiopi · Présentiel Île-de-France
               </p>
               <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl lg:text-2xl">
-                Formatrice IA spécialisée bâtiment et construction en Île-de-France
+                Choisir un formateur IA BTP : sessions sur vos documents
               </h1>
-              <EnBref className="mt-4">
-                <p>
-                  Laure Olivié forme les professionnels du BTP à l&apos;intelligence artificielle sur leurs
-                  documents réels — devis, DCE, mémoires techniques, comptes rendus de chantier. Ancienne
-                  dirigeante d’une entreprise de travaux publics, elle intervient via un organisme certifié
-                  Qualiopi, en présentiel intra ou inter.
-                </p>
-              </EnBref>
               <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">
-                Vous cherchez un formateur IA pour le bâtiment ou la construction, à Paris ou en
-                Île-de-France ? Laure Olivié forme vos équipes en présentiel, sur vos vrais documents.
+                Cette page aide à choisir un prestataire formateur IA pour le BTP et à comprendre le
+                déroulement d&apos;une session. L&apos;identité de l&apos;organisme, l&apos;équipe et
+                l&apos;historique sont présentés sur la page{' '}
+                <Link href={LINKS.aPropos} className={OFC_LINK}>
+                  à propos de Laure Olivié
+                </Link>
+                .
               </p>
             </div>
 
@@ -160,15 +157,22 @@ export default function FormateurIaBtpPage() {
           <div className={`${PAGE_INNER} lg:grid lg:grid-cols-2 lg:items-start lg:gap-10 xl:gap-14`}>
             <div className="min-w-0">
               <h2 id="profil-rare" className="font-display text-2xl font-bold text-slate-900 md:text-2xl">
-                Un profil rare : {formatAnneesExperienceBTP()} + expertise IA
+                Comment se déroule une session de formation IA BTP
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Avant ChatGPT et Claude AI, Laure Olivié a dirigé une entreprise de travaux publics (ex-ALIA
-                BTP) : plannings, sous-traitance, suivi de chantier, pression des délais.
+                Une session utile commence par vos documents autorisés ou anonymisés : devis, extraits de
+                DCE, comptes rendus, courriers. Le formateur montre le prompt, le brouillon obtenu, puis
+                la relecture métier — pas une démonstration générique d&apos;outil.
               </p>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
-                Fondatrice de {SITE_CONFIG.name}, elle forme depuis 2022 des TPE et PME du BTP — une
-                formatrice qui parle le langage du terrain, pas seulement celui des outils.
+                Les participants testent ChatGPT et Claude (outils enseignés chez OFC) sur des cas de
+                leur métier. L&apos;IA prépare ; le professionnel valide avant tout envoi. Le parcours
+                de Laure Olivié ({formatAnneesExperienceBTP()}, ancienne dirigeante d&apos;une entreprise
+                de travaux publics) est détaillé sur{' '}
+                <Link href={LINKS.aPropos} className={OFC_LINK}>
+                  la page organisme
+                </Link>
+                .
               </p>
             </div>
             <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 lg:mt-0 lg:border-l-[3px] lg:border-l-[#377CF3] lg:pl-6">
@@ -188,12 +192,13 @@ export default function FormateurIaBtpPage() {
           <div className={`${PAGE_INNER} lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-10 xl:gap-14`}>
             <div className="min-w-0">
               <h2 id="ce-que-change" className="font-display text-2xl font-bold text-slate-900 md:text-2xl">
-                Ce qu&apos;un formateur IA spécialisé BTP change pour vos équipes
+                Ce qu&apos;il faut vérifier avant de retenir un formateur IA BTP
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Pas de PowerPoint générique : on applique l&apos;IA à vos documents métier. Les gains sont
-                concrets — temps récupéré, livrables plus propres — avec une{' '}
-                <strong>validation métier</strong> avant tout envoi client ou maître d&apos;ouvrage.
+                Un formateur IA spécialisé BTP travaille vos pièces métier, pas un diaporama
+                généraliste. Vérifiez la méthode CRAFT, la relecture humaine et le présentiel en
+                Île-de-France — les gains éventuels dépendent de vos documents et restent à valider en
+                interne.
               </p>
             </div>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0">

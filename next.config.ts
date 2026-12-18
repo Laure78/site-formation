@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       "",
   },
   serverExternalPackages: ['unpdf', 'mammoth'],
+  outputFileTracingIncludes: {
+    '/api/lms-supports/[id]': ['./content/lms-supports/**/*'],
+    '/api/lms-supports/[id]/preview': ['./content/lms-supports/**/*'],
+  },
   turbopack: {
     root: TURBOPACK_ROOT,
   },

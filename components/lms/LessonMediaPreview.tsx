@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Download,
   ExternalLink,
   FileSpreadsheet,
   FileText,
@@ -144,15 +145,27 @@ export function LessonMediaPreview({
             {title ? ` · ${title}` : ''}
           </p>
         </div>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <ExternalLink size={16} strokeWidth={1.5} />
-          {type === 'lien' ? lienButtonLabel(url) : 'Ouvrir'}
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <ExternalLink size={16} strokeWidth={1.5} />
+            {type === 'lien' ? lienButtonLabel(url) : 'Ouvrir'}
+          </a>
+          {type !== 'lien' || isPdfUrl(url) || isSpreadsheetUrl(url) ? (
+            <a
+              href={url}
+              download
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#377CF3] px-3 py-2 text-sm font-semibold text-white hover:bg-[#2A6BD9]"
+            >
+              <Download size={16} strokeWidth={1.5} />
+              Télécharger
+            </a>
+          ) : null}
+        </div>
       </div>
 
       {/* Visionneuse */}

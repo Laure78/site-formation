@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { CtaButton } from '@/components/CtaButton';
-import { CTA_RDV_LABEL } from '@/components/CtaRdv';
+import { CtaVisio } from '@/components/CtaVisio';
 import { Check } from 'lucide-react';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
@@ -10,7 +9,6 @@ import { LiensConnexes } from '@/components/LiensConnexes';
 import { LaureOlivieFormationPortrait } from '@/components/laure-olivie/LaureOlivieFormationPortrait';
 import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/MetierIdfPresentielLine';
 import { PreuveSociale } from '@/components/PreuveSociale';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { createPageMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
@@ -75,7 +73,7 @@ const SOMMAIRE = [
   { href: '#methode', label: 'Méthode en 3 étapes + 3 prompts' },
   { href: '#controle', label: 'Contrôle humain et confidentialité' },
   { href: '#faq', label: 'Questions fréquentes' },
-  { href: LINKS.prendreRdv, label: CTA_RDV_LABEL },
+  { href: LINKS.prendreRdv, label: 'Prenez RDV' },
 ];
 
 function CtaVisioBlock({
@@ -131,9 +129,9 @@ export default function FormationIaConstructionPage() {
             className="mt-2 text-xs text-slate-500"
           />
           <p className="mt-4 text-lg text-slate-600">
-            Formation à l&apos;intelligence artificielle pour la construction : devis, analyse de DCE,
-            mémoires techniques et comptes rendus — en présentiel en Île-de-France, pour les équipes
-            du BTP et de la construction.
+            Formation destinée aux entreprises générales, à la maîtrise d&apos;œuvre, aux bureaux
+            d&apos;études et aux économistes de la construction : DCE, DPGF, coordination TCE et
+            comptes rendus de réunion — en présentiel en Île-de-France.
           </p>
 
           <PreuveSociale className="mt-6" />
@@ -141,12 +139,12 @@ export default function FormationIaConstructionPage() {
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-600">
             Laure Olivié, organisme certifié Qualiopi, forme les professionnels de la construction à
             ChatGPT et Claude sur leurs documents réels. Sessions intra ou inter,{' '}
-            {phraseSessionCataloguePresentielIdf()}. {FINANCEMENT_FORMULATION_PRUDENTE} Pour
-            l&apos;intention générique « formation IA BTP », voir aussi la{' '}
+            {phraseSessionCataloguePresentielIdf()}. {FINANCEMENT_FORMULATION_PRUDENTE} La page{' '}
             <Link href={LINKS.formationIaBtpPillar} className="font-semibold text-[#377CF3] hover:underline">
-              page pilier formation IA BTP
-            </Link>
-            .
+              formation IA BTP
+            </Link>{' '}
+            couvre l&apos;offre générique bâtiment et travaux publics ; cette page oriente les équipes
+            études, direction de travaux TCE et maîtrise d&apos;œuvre.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -156,22 +154,10 @@ export default function FormationIaConstructionPage() {
             >
               Voir les programmes
             </Link>
-<CtaButton
-              origin="formation-ia-construction-hero"
-              variant="unstyled"
+            <CtaVisio
+              src="formation-ia-construction-hero"
               className="inline-flex items-center rounded-lg border border-[#377CF3] px-5 py-3 text-sm font-semibold text-[#377CF3] hover:bg-blue-50"
             />
-          </div>
-
-          <div className="mt-8">
-            <ShortAnswerBlock>
-              Cette page oriente vers le catalogue{' '}
-              <Link href={LINKS.formationIaBtp} className="font-medium text-[#377CF3] hover:underline">
-                formation IA BTP
-              </Link>{' '}
-              : mêmes modules en présentiel en Île-de-France, avec exercices sur devis, DCE/CCTP,
-              mémoires techniques et CR de chantier — relecture humaine obligatoire.
-            </ShortAnswerBlock>
           </div>
         </header>
 
@@ -194,9 +180,9 @@ export default function FormationIaConstructionPage() {
         <section id="publics" className="scroll-mt-24 mt-14">
           <h2 className="font-display text-2xl font-bold text-slate-900">À qui s&apos;adressent ces formations ?</h2>
           <p className="mt-4 leading-relaxed text-slate-600">
-            Les programmes du catalogue couvrent les fonctions qui produisent ou valident les documents de
-            chantier et d&apos;études — du dirigeant de PME au bureau d&apos;études, sans prérequis technique
-            sur l&apos;IA.
+            Les programmes visent les fonctions études, direction de travaux TCE, maîtrise d&apos;œuvre
+            et bureaux d&apos;études — sans prérequis technique sur l&apos;IA. Les PME du bâtiment et
+            des travaux publics, au sens large, sont orientées vers le catalogue général.
           </p>
           <ul className="mt-6 space-y-3 text-slate-700">
             {CONSTRUCTION_PUBLICS.map((line) => (
@@ -207,7 +193,7 @@ export default function FormationIaConstructionPage() {
             ))}
           </ul>
           <h3 className="mt-10 font-display text-xl font-semibold text-slate-900">
-            Exemples d&apos;usages pour les PME du bâtiment
+            Exemples d&apos;usages pour les équipes études et travaux
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Exercices pédagogiques sur documents autorisés ou anonymisés — chaque livrable est relu

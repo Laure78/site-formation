@@ -8,7 +8,7 @@ import {
   DEV_WEB_IA_PARCOURS_14H,
   DEV_WEB_IA_PDF_14H_HREF,
   PROGRAMME_PDF_14H,
-  DEV_WEB_IA_PRIX_LANCEMENT_LABEL,
+  DEV_WEB_IA_TARIF_LABEL,
   devWebIaInscriptionHref,
   devWebIaPrimaryCtaHref,
 } from '@/lib/formation-developpement-web-ia-content';
@@ -45,7 +45,7 @@ export function DevWebIaPrixLancementCard({ className, showCtas = true }: Props)
         {DEV_WEB_IA_BADGE_NOUVELLE}
       </p>
       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#377CF3]">
-        {DEV_WEB_IA_PRIX_LANCEMENT_LABEL}
+        {DEV_WEB_IA_TARIF_LABEL}
       </p>
 
       <div className="mt-4 rounded-xl border border-slate-200/90 bg-white/90 p-4">

@@ -50,7 +50,7 @@ export const TARIF_NUM01_4H_INTER_HT = TARIF_PARTICIPANT_NIV01_HT;
 export const TARIF_PARTICIPANT_NIVEAU_2_4H_HT = TARIF_PARTICIPANT_NIV02_HT;
 
 /** Minimum participants — sessions convoquées par un réseau (Niveau 1). */
-export const SESSION_CONVOQUEE_MIN_PARTICIPANTS = 6 as const;
+export const SESSION_CONVOQUEE_MIN_PARTICIPANTS = 8 as const;
 
 /**
  * Minimum participants facturés — niveaux 2 et 3 (journée pédagogique 7 h).

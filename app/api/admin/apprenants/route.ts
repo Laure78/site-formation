@@ -38,7 +38,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const result = await inviteOrResendApprenant(parsed.data, access.userId);
+  const result = await inviteOrResendApprenant(parsed.data, access.userId, {
+    renewIfPending: parsed.data.action === 'create',
+  });
   if (!result.ok) {
     const status =
       result.code === 'not_found'
@@ -52,15 +54,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: result.error, code: result.code }, { status });
   }
 
+  const emailSent = result.emailSent !== false;
   return NextResponse.json({
     ok: true,
     status: result.status,
     invitationId: result.invitationId,
+    inviteUrl: result.inviteUrl ?? null,
+    emailSent,
     message:
-      result.status === 'cree'
-        ? 'Invitation créée et email envoyé.'
-        : result.status === 'renvoye'
-          ? 'Invitation renvoyée.'
-          : 'Une invitation valide existe déjà pour cet email et cette formation.',
+      result.status === 'deja_invite'
+        ? 'Invitation déjà en attente. Générez un nouveau lien pour le copier.'
+        : emailSent
+          ? result.status === 'renvoye'
+            ? 'Nouveau lien créé et email renvoyé.'
+            : 'Invitation créée : lien individuel envoyé par email.'
+          : 'Lien individuel créé. L’email n’a pas pu être envoyé — copiez le lien ci-dessous.',
   });
 }

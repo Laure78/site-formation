@@ -10,6 +10,13 @@ import { checkRateLimit } from '@/lib/rate-limit';
 import { revalidatePath } from 'next/cache';
 import { saveLmsAutomationSettings } from '@/lib/lms-automation-settings';
 
+export type InviteBatchLink = {
+  email: string;
+  inviteUrl: string | null;
+  status: 'cree' | 'deja_invite' | 'renvoye';
+  emailSent: boolean;
+};
+
 export type InviteBatchResult = {
   treated: number;
   sent: number;
@@ -17,6 +24,7 @@ export type InviteBatchResult = {
   invalid: string[];
   duplicatesInInput: string[];
   errors: string[];
+  links: InviteBatchLink[];
 };
 
 /**
@@ -61,6 +69,7 @@ export async function inviteApprenantsBatchAction(
       invalid: [],
       duplicatesInInput: [],
       errors: ['Trop d’envois récents. Réessayez dans quelques minutes.'],
+      links: [],
     };
   }
 
@@ -73,6 +82,7 @@ export async function inviteApprenantsBatchAction(
       invalid: [],
       duplicatesInInput: [],
       errors: ['Identifiant de formation invalide'],
+      links: [],
     };
   }
 
@@ -90,6 +100,7 @@ export async function inviteApprenantsBatchAction(
       invalid: [],
       duplicatesInInput: [],
       errors: ['Formation introuvable ou non publiée'],
+      links: [],
     };
   }
 
@@ -101,6 +112,7 @@ export async function inviteApprenantsBatchAction(
       invalid: [],
       duplicatesInInput: [],
       errors: ['Liste d’emails trop volumineuse'],
+      links: [],
     };
   }
 
@@ -117,8 +129,11 @@ export async function inviteApprenantsBatchAction(
       invalid: parsed.invalid,
       duplicatesInInput: parsed.duplicatesInInput,
       errors: ['Maximum 80 emails par envoi. Découpez la liste.'],
+      links: [],
     };
   }
+
+  const links: InviteBatchLink[] = [];
 
   for (const email of parsed.valid) {
     const names = namesFromEmail(email);
@@ -134,13 +149,27 @@ export async function inviteApprenantsBatchAction(
       continue;
     }
 
-    const result = await inviteOrResendApprenant(input.data, admin.userId);
+    const result = await inviteOrResendApprenant(input.data, admin.userId, {
+      renewIfPending: true,
+    });
     if (!result.ok) {
       errors.push(`${email} : ${result.error}`);
     } else if (result.status === 'cree' || result.status === 'renvoye') {
       sent++;
+      links.push({
+        email,
+        inviteUrl: result.inviteUrl ?? null,
+        status: result.status,
+        emailSent: result.emailSent !== false,
+      });
     } else if (result.status === 'deja_invite') {
       alreadyInvited++;
+      links.push({
+        email,
+        inviteUrl: result.inviteUrl ?? null,
+        status: 'deja_invite',
+        emailSent: true,
+      });
     }
   }
 
@@ -151,6 +180,7 @@ export async function inviteApprenantsBatchAction(
     invalid: parsed.invalid,
     duplicatesInInput: parsed.duplicatesInInput,
     errors,
+    links,
   };
 }
 
@@ -275,7 +305,10 @@ export async function resendInvitationAction(input: {
   lastName: string;
   formationId: string;
   invitationId: string;
-}): Promise<{ ok: true; status: string } | { ok: false; error: string }> {
+}): Promise<
+  | { ok: true; status: string; inviteUrl?: string; emailSent?: boolean }
+  | { ok: false; error: string }
+> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -298,7 +331,12 @@ export async function resendInvitationAction(input: {
 
   const result = await inviteOrResendApprenant(parsed.data, admin.userId);
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, status: result.status };
+  return {
+    ok: true,
+    status: result.status,
+    inviteUrl: result.inviteUrl,
+    emailSent: result.emailSent,
+  };
 }
 
 export async function getApprenantsCsv(): Promise<string | null> {

@@ -21,7 +21,7 @@ export const FINANCEMENT_PAGE_H1 =
 
 /** Segment title — suffixe « | Laure Olivié » ajouté par buildTitle (total 60 car.). */
 export const FINANCEMENT_PAGE_META_TITLE =
-  'Formation IA BTP: prise en charge Constructys' as const;
+  'Formation IA BTP et Constructys' as const;
 
 export const FINANCEMENT_PAGE_META_DESCRIPTION =
   'Formation IA pour les PME du BTP : barèmes Constructys, prise en charge selon éligibilité, démarches et reste à charge. Présentiel Île-de-France, Qualiopi.' as const;

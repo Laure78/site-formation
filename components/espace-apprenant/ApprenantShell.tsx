@@ -7,6 +7,7 @@ import {
   Home,
   Users,
   BookOpen,
+  FolderOpen,
   Menu,
   X,
   LogOut,
@@ -33,10 +34,18 @@ export function ApprenantShell({
   const [open, setOpen] = useState(false);
 
   const general = [
-    { href: '/espace-apprenant', label: 'Tableau de bord', icon: Home, exact: true },
+    { href: LINKS.espaceApprenant, label: 'Tableau de bord', icon: Home, exact: true },
+    {
+      href: LINKS.espaceApprenantSupports || `${LINKS.espaceApprenant}/supports`,
+      label: 'Supports',
+      icon: FolderOpen,
+      exact: false,
+    },
     { href: LINKS.monEspace, label: 'Mon espace', icon: LayoutDashboard, exact: false },
     { href: '/messages', label: 'Communauté', icon: Users, exact: false },
-  ];
+  ].filter((item): item is typeof item & { href: string } => Boolean(item.href));
+
+  const enrolled = courses.filter((c) => Boolean(c.slug));
 
   return (
     <div className="min-h-screen bg-[#F4F6F8]">
@@ -51,7 +60,7 @@ export function ApprenantShell({
             >
               <Menu size={20} strokeWidth={1.75} />
             </button>
-            <Link href="/espace-apprenant" className="flex items-center gap-2">
+            <Link href={LINKS.espaceApprenant} className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#377CF3] text-xs font-bold text-white">
                 LO
               </span>
@@ -62,7 +71,7 @@ export function ApprenantShell({
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              href="/espace-apprenant"
+              href={LINKS.espaceApprenant}
               className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-500">
@@ -75,7 +84,6 @@ export function ApprenantShell({
       </header>
 
       <div className="mx-auto flex max-w-[1400px]">
-        {/* Overlay mobile */}
         {open && (
           <div
             className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -106,7 +114,7 @@ export function ApprenantShell({
             </p>
             <ul className="mt-2 space-y-0.5">
               {general.map(({ href, label, icon: Icon, exact }) => {
-                const active = exact ? pathname === href : pathname.startsWith(href);
+                const active = exact ? pathname === href : Boolean(pathname?.startsWith(href));
                 return (
                   <li key={href}>
                     <Link
@@ -130,12 +138,12 @@ export function ApprenantShell({
               Mes formations
             </p>
             <ul className="mt-2 space-y-0.5">
-              {courses.length === 0 ? (
+              {enrolled.length === 0 ? (
                 <li className="px-3 py-2 text-xs text-slate-500">Aucune inscription</li>
               ) : (
-                courses.map((c) => {
+                enrolled.map((c) => {
                   const href = `/espace-apprenant/cours/${c.slug}`;
-                  const active = pathname.startsWith(href);
+                  const active = Boolean(pathname?.startsWith(href));
                   return (
                     <li key={c.slug}>
                       <Link

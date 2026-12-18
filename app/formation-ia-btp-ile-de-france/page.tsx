@@ -127,7 +127,7 @@ export default function FormationIaBtpIleDeFrancePage() {
               Présentiel · organisme certifié Qualiopi · Constructys · Île-de-France
             </p>
             <h1 className="mt-4 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl lg:text-2xl">
-              Catalogue formation IA BTP en Île-de-France (présentiel)
+              Formation IA pour le BTP en Île-de-France
             </h1>
             <ContentUpdatedLine
               date={getPillarPageContentUpdatedAt('/formation-ia-btp-ile-de-france')}

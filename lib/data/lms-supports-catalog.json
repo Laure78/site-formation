@@ -1,0 +1,1086 @@
+{
+  "packs": [
+    {
+      "id": "batiment-ffb",
+      "label": "Entreprises du bâtiment — FFB",
+      "order": 1
+    },
+    {
+      "id": "bois-cpb",
+      "label": "Construction bois — CPB / FFB",
+      "order": 2
+    },
+    {
+      "id": "etancheite-csfe",
+      "label": "Étanchéité — CSFE / FFB",
+      "order": 3
+    },
+    {
+      "id": "formation-initiale",
+      "label": "Formation initiale BTP",
+      "order": 4
+    },
+    {
+      "id": "administratif-chantier",
+      "label": "Administratif et gestion de chantier",
+      "order": 5
+    },
+    {
+      "id": "conduite-travaux",
+      "label": "Conduite de travaux et suivi de chantier",
+      "order": 6
+    },
+    {
+      "id": "assistant-ia",
+      "label": "Créer son assistant IA",
+      "order": 7
+    },
+    {
+      "id": "skills-claude",
+      "label": "Skills et plugin Claude",
+      "order": 8
+    },
+    {
+      "id": "biblio-skills",
+      "label": "Bibliothèque de skills Claude",
+      "order": 9
+    },
+    {
+      "id": "litteratie-ia",
+      "label": "Littératie IA et prompting",
+      "order": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "aa307fd5a011523d",
+      "title": "Module 1 - Fondamentaux (1)",
+      "ext": "pdf",
+      "fileName": "aa307fd5a011523d.pdf",
+      "downloadName": "module-1-fondamentaux-1.pdf",
+      "size": 252090,
+      "sha256": "aa307fd5a011523d436c806b69c1c58671666b07474f284c140740190c24c470",
+      "packs": [
+        "batiment-ffb"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "415a42c184413480",
+      "title": "Module 1 - Fondamentaux (2)",
+      "ext": "xlsx",
+      "fileName": "415a42c184413480.xlsx",
+      "downloadName": "module-1-fondamentaux-2.xlsx",
+      "size": 20323,
+      "sha256": "415a42c1844134806ef059c1b3869bb6d1c10154a35641bfdead9e213fd93d25",
+      "packs": [
+        "batiment-ffb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "519c5fc430478adb",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "519c5fc430478adb.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 99986,
+      "sha256": "519c5fc430478adbc74d5aaf60fd6674a8300dff0dcc9c553cbb00d60753bc01",
+      "packs": [
+        "batiment-ffb"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "61dffc621b175370",
+      "title": "Prompts création de contenu",
+      "ext": "xlsx",
+      "fileName": "61dffc621b175370.xlsx",
+      "downloadName": "prompts-creation-de-contenu.xlsx",
+      "size": 17693,
+      "sha256": "61dffc621b17537057f3e01a32a75da978052d838608aeea58d381520c56b904",
+      "packs": [
+        "batiment-ffb",
+        "formation-initiale"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "36a5cfce37e7b25f",
+      "title": "Prompts devis chiffrage",
+      "ext": "xlsx",
+      "fileName": "36a5cfce37e7b25f.xlsx",
+      "downloadName": "prompts-devis-chiffrage.xlsx",
+      "size": 17540,
+      "sha256": "36a5cfce37e7b25f34fbac1832dee77a9bc921bfef7dd6627543a4797fd4b482",
+      "packs": [
+        "batiment-ffb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "68779d1e163b964a",
+      "title": "Prompts rapport fin de chantier",
+      "ext": "xlsx",
+      "fileName": "68779d1e163b964a.xlsx",
+      "downloadName": "prompts-rapport-fin-de-chantier.xlsx",
+      "size": 17918,
+      "sha256": "68779d1e163b964ab5c559d76e5768b5bf56e8a86518fa68dd4c0a91551f1ce4",
+      "packs": [
+        "batiment-ffb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "5ca011c31961dec8",
+      "title": "Vidéo avant-après chantier (1)",
+      "ext": "pdf",
+      "fileName": "5ca011c31961dec8.pdf",
+      "downloadName": "video-avant-apres-chantier-1.pdf",
+      "size": 4180902,
+      "sha256": "5ca011c31961dec835be14a5822091bb9279b15f1a278229816eea16cfca17b5",
+      "packs": [
+        "batiment-ffb",
+        "bois-cpb"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "5d36ecc7fe47ff9a",
+      "title": "Vidéo avant-après chantier (2)",
+      "ext": "pdf",
+      "fileName": "5d36ecc7fe47ff9a.pdf",
+      "downloadName": "video-avant-apres-chantier-2.pdf",
+      "size": 36226,
+      "sha256": "5d36ecc7fe47ff9afda0284b9c2fb558794f3c287a12d7246e787c65e59a9aed",
+      "packs": [
+        "batiment-ffb"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "01aa9dba52e373c0",
+      "title": "Base de prompts réseaux sociaux",
+      "ext": "xlsx",
+      "fileName": "01aa9dba52e373c0.xlsx",
+      "downloadName": "base-de-prompts-reseaux-sociaux.xlsx",
+      "size": 31909,
+      "sha256": "01aa9dba52e373c08471d28135575ee6a9d61c82b1795df0e3c99ee88cd5c4fb",
+      "packs": [
+        "bois-cpb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "fb8cb116f2751f12",
+      "title": "Module 1 - Fondamentaux (1)",
+      "ext": "pdf",
+      "fileName": "fb8cb116f2751f12.pdf",
+      "downloadName": "module-1-fondamentaux-1.pdf",
+      "size": 268845,
+      "sha256": "fb8cb116f2751f12c75baba888fa9057d047674d3bf21913ceb7730e9a9f6761",
+      "packs": [
+        "bois-cpb"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "29b76aeed64da55e",
+      "title": "Module 1 - Fondamentaux (2)",
+      "ext": "xlsx",
+      "fileName": "29b76aeed64da55e.xlsx",
+      "downloadName": "module-1-fondamentaux-2.xlsx",
+      "size": 23778,
+      "sha256": "29b76aeed64da55ecfb47cb9075dd34a69bc27f4ffe03bfd184c1fa95f064f05",
+      "packs": [
+        "bois-cpb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "d0aea7a0dabe1d27",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "d0aea7a0dabe1d27.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 114198,
+      "sha256": "d0aea7a0dabe1d273a989c73290c9d8d48a6efaae83d08b7462883dfd8dcf09d",
+      "packs": [
+        "bois-cpb"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "a6e4d26a813625bc",
+      "title": "Prompts module 2",
+      "ext": "xlsx",
+      "fileName": "a6e4d26a813625bc.xlsx",
+      "downloadName": "prompts-module-2.xlsx",
+      "size": 28018,
+      "sha256": "a6e4d26a813625bcea2b6bbabf6eda8a6444c8608c805a114b40d03d245ecc77",
+      "packs": [
+        "bois-cpb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "4d7af8def45eb551",
+      "title": "Prompts module 3",
+      "ext": "xlsx",
+      "fileName": "4d7af8def45eb551.xlsx",
+      "downloadName": "prompts-module-3.xlsx",
+      "size": 29640,
+      "sha256": "4d7af8def45eb5517e678f0e6010b0e164f57818904b3e8c64d7b8ce2a638d66",
+      "packs": [
+        "bois-cpb"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "36297e099372a13e",
+      "title": "Bonus Module 4",
+      "ext": "pdf",
+      "fileName": "36297e099372a13e.pdf",
+      "downloadName": "bonus-module-4.pdf",
+      "size": 240521,
+      "sha256": "36297e099372a13e9e51579b40a89c9a0eb863ff9731c4f83fa36403b306af7e",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "bc6c3c99593cec53",
+      "title": "Module 1 - Analyse DCE avec ChatGPT (1)",
+      "ext": "pdf",
+      "fileName": "bc6c3c99593cec53.pdf",
+      "downloadName": "module-1-analyse-dce-avec-chatgpt-1.pdf",
+      "size": 347732,
+      "sha256": "bc6c3c99593cec53643837a3b6a37bb7202eb3c8038d83bf50b9ebd7b6c8a427",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "4f26e4f7532fbab4",
+      "title": "Module 1 - Analyse DCE avec ChatGPT (2)",
+      "ext": "pdf",
+      "fileName": "4f26e4f7532fbab4.pdf",
+      "downloadName": "module-1-analyse-dce-avec-chatgpt-2.pdf",
+      "size": 58176,
+      "sha256": "4f26e4f7532fbab44739dd63dcd32a496eadd379a9d2947919a44d461799c8ef",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "c056605b8daf4805",
+      "title": "Module 1 - Analyse DCE avec Claude",
+      "ext": "pdf",
+      "fileName": "c056605b8daf4805.pdf",
+      "downloadName": "module-1-analyse-dce-avec-claude.pdf",
+      "size": 349786,
+      "sha256": "c056605b8daf480542a92f2e01e5cfadf43dcce9bbf379c9471912d58d6362aa",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "e12688dad31c1b6d",
+      "title": "Module 2 - Go No Go avec ChatGPT (1)",
+      "ext": "pdf",
+      "fileName": "e12688dad31c1b6d.pdf",
+      "downloadName": "module-2-go-no-go-avec-chatgpt-1.pdf",
+      "size": 195981,
+      "sha256": "e12688dad31c1b6d27ef33efe2fae99fc3212db9a664e77674bbc7e2efa1220a",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "99e4d9c658baf4b7",
+      "title": "Module 2 - Go No Go avec ChatGPT (2)",
+      "ext": "pdf",
+      "fileName": "99e4d9c658baf4b7.pdf",
+      "downloadName": "module-2-go-no-go-avec-chatgpt-2.pdf",
+      "size": 56550,
+      "sha256": "99e4d9c658baf4b7c8207359a944bda2654ad8c33cc521f70ece86cb533458bd",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "7c83d239349bac0a",
+      "title": "Module 2 - Go No Go avec Claude",
+      "ext": "pdf",
+      "fileName": "7c83d239349bac0a.pdf",
+      "downloadName": "module-2-go-no-go-avec-claude.pdf",
+      "size": 205543,
+      "sha256": "7c83d239349bac0a746245bad5f4607fa96da7913e571cbea1f3fb85bb840ff4",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "55b2dd387e381394",
+      "title": "Module 3 - Mémoire technique avec ChatGPT (1)",
+      "ext": "pdf",
+      "fileName": "55b2dd387e381394.pdf",
+      "downloadName": "module-3-memoire-technique-avec-chatgpt-1.pdf",
+      "size": 189131,
+      "sha256": "55b2dd387e38139467fb25c1a45bb331054283faa6b60639cfeed4b6d00864a2",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "149afe303257222c",
+      "title": "Module 3 - Mémoire technique avec ChatGPT (2)",
+      "ext": "pdf",
+      "fileName": "149afe303257222c.pdf",
+      "downloadName": "module-3-memoire-technique-avec-chatgpt-2.pdf",
+      "size": 71640,
+      "sha256": "149afe303257222caae520624d91155ee427c47f22e6cbf9b4bf2c3b13b99842",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "7e723de25a2fb496",
+      "title": "Module 3 - Mémoire technique avec Claude",
+      "ext": "pdf",
+      "fileName": "7e723de25a2fb496.pdf",
+      "downloadName": "module-3-memoire-technique-avec-claude.pdf",
+      "size": 198467,
+      "sha256": "7e723de25a2fb496a76ecf4090544f9ac3f7f3558030edf36e5497aab12d32bd",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "ac473328031edf11",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "ac473328031edf11.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 115591,
+      "sha256": "ac473328031edf1188fd0ebd663bf6aef5e6a938c804963b5febf51bba448c12",
+      "packs": [
+        "etancheite-csfe"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "20acd5bc54bf0006",
+      "title": "Cas pratique - Analyse CCTP",
+      "ext": "pdf",
+      "fileName": "20acd5bc54bf0006.pdf",
+      "downloadName": "cas-pratique-analyse-cctp.pdf",
+      "size": 1495736,
+      "sha256": "20acd5bc54bf000631a8794948beafef13b3172883570810882e03ad53895b1b",
+      "packs": [
+        "formation-initiale"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "b39a63b932a3b621",
+      "title": "Creer votre assistant IA",
+      "ext": "pdf",
+      "fileName": "b39a63b932a3b621.pdf",
+      "downloadName": "creer-votre-assistant-ia.pdf",
+      "size": 269516,
+      "sha256": "b39a63b932a3b62198d35497eed7b939a487404a4db3c8bce932bc217c7529f4",
+      "packs": [
+        "formation-initiale",
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "6f7a0350d71c0357",
+      "title": "Module 3 - Exercices pratiques",
+      "ext": "pdf",
+      "fileName": "6f7a0350d71c0357.pdf",
+      "downloadName": "module-3-exercices-pratiques.pdf",
+      "size": 171574,
+      "sha256": "6f7a0350d71c0357996751608777a3172c94a8c96f1a97f7b55c1059a8e48c97",
+      "packs": [
+        "formation-initiale"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "821c14c243772a39",
+      "title": "Module 4 - Exercices pratiques",
+      "ext": "pdf",
+      "fileName": "821c14c243772a39.pdf",
+      "downloadName": "module-4-exercices-pratiques.pdf",
+      "size": 152098,
+      "sha256": "821c14c243772a39da189961d16431b1239dd6875d9af4e6f7bc83eb5259f7bd",
+      "packs": [
+        "formation-initiale"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "e5abaa40656e2af2",
+      "title": "Module 5 - Bilan",
+      "ext": "pdf",
+      "fileName": "e5abaa40656e2af2.pdf",
+      "downloadName": "module-5-bilan.pdf",
+      "size": 159541,
+      "sha256": "e5abaa40656e2af2941f6773b69b4c6c517288a8063c8e02e035c56ba8c86e92",
+      "packs": [
+        "formation-initiale"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "91090b784bb4cb23",
+      "title": "Modules 1 et 2 - Sensibilisation",
+      "ext": "pdf",
+      "fileName": "91090b784bb4cb23.pdf",
+      "downloadName": "modules-1-et-2-sensibilisation.pdf",
+      "size": 295098,
+      "sha256": "91090b784bb4cb23290b18c6f00b3099e87af6e6396110cf01446e5036458f6d",
+      "packs": [
+        "formation-initiale"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "da966cb4677d8b33",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "da966cb4677d8b33.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 105927,
+      "sha256": "da966cb4677d8b330ddd200ccce200c93dbef709b3eb5ea7c3bb7a56230e145d",
+      "packs": [
+        "formation-initiale"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "9feb46eb769e4a46",
+      "title": "Formation IA Claude BTP",
+      "ext": "pdf",
+      "fileName": "9feb46eb769e4a46.pdf",
+      "downloadName": "formation-ia-claude-btp.pdf",
+      "size": 619998,
+      "sha256": "9feb46eb769e4a4651b14923c162c29d93da6ef16be017efb556481b603b7b23",
+      "packs": [
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "7735cd1bb79c89d5",
+      "title": "Module 1 - Fondamentaux",
+      "ext": "pdf",
+      "fileName": "7735cd1bb79c89d5.pdf",
+      "downloadName": "module-1-fondamentaux.pdf",
+      "size": 177398,
+      "sha256": "7735cd1bb79c89d59c16ff326ee56b0908555bd7111a876d1202bfb74a359ab4",
+      "packs": [
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "6515b3ffb2c1daad",
+      "title": "Module 2 - Administratif de chantier",
+      "ext": "pdf",
+      "fileName": "6515b3ffb2c1daad.pdf",
+      "downloadName": "module-2-administratif-de-chantier.pdf",
+      "size": 93015,
+      "sha256": "6515b3ffb2c1daad058f21a301b8bfa7de389781853b2b2c8b4508e1eab2c942",
+      "packs": [
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "6c6f402a03bab32e",
+      "title": "Module 3 - Exercices pratiques",
+      "ext": "pdf",
+      "fileName": "6c6f402a03bab32e.pdf",
+      "downloadName": "module-3-exercices-pratiques.pdf",
+      "size": 96772,
+      "sha256": "6c6f402a03bab32e175086aa08284a88d58eb29311f5dfa5662cf05fae967c93",
+      "packs": [
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "98870fd6f12cf921",
+      "title": "Programme",
+      "ext": "pdf",
+      "fileName": "98870fd6f12cf921.pdf",
+      "downloadName": "programme.pdf",
+      "size": 108658,
+      "sha256": "98870fd6f12cf921eb1ec0f444083ecfa9dd8634047789cea7e11488add7a4f9",
+      "packs": [
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "13ba9ff6b9120547",
+      "title": "Programme de formation Claude",
+      "ext": "pdf",
+      "fileName": "13ba9ff6b9120547.pdf",
+      "downloadName": "programme-de-formation-claude.pdf",
+      "size": 97293,
+      "sha256": "13ba9ff6b9120547a071d3065370203dc9ba3f83c51ae102cdc51cb75e3de327",
+      "packs": [
+        "administratif-chantier"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "8319d1c86c95aad7",
+      "title": "Bilan",
+      "ext": "pdf",
+      "fileName": "8319d1c86c95aad7.pdf",
+      "downloadName": "bilan.pdf",
+      "size": 55231,
+      "sha256": "8319d1c86c95aad7126556202a1db7da937724fc33230619a9bb71d1dc80b57d",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "d6db93461b3ff190",
+      "title": "Introduction Claude AI",
+      "ext": "pdf",
+      "fileName": "d6db93461b3ff190.pdf",
+      "downloadName": "introduction-claude-ai.pdf",
+      "size": 193923,
+      "sha256": "d6db93461b3ff190333dfd9cd06e511b0134b6f087c3e41a4973d0fd36a1fce7",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "8f1daa248a03de23",
+      "title": "Module 1 - Analyse des offres",
+      "ext": "pdf",
+      "fileName": "8f1daa248a03de23.pdf",
+      "downloadName": "module-1-analyse-des-offres.pdf",
+      "size": 138535,
+      "sha256": "8f1daa248a03de235c1babc90463a48e3050df2c3c23a93b5ebb0bcd57a93b0e",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "e8115bd4e5f26dbf",
+      "title": "Module 1 - Base de prompts",
+      "ext": "xlsx",
+      "fileName": "e8115bd4e5f26dbf.xlsx",
+      "downloadName": "module-1-base-de-prompts.xlsx",
+      "size": 11011,
+      "sha256": "e8115bd4e5f26dbf65a149eeb0051804b17d1a112b80c598d438fdf4a5dc8828",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "55637fe0cbf4d2b1",
+      "title": "Module 2 - Base de prompts CR chantier",
+      "ext": "xlsx",
+      "fileName": "55637fe0cbf4d2b1.xlsx",
+      "downloadName": "module-2-base-de-prompts-cr-chantier.xlsx",
+      "size": 10044,
+      "sha256": "55637fe0cbf4d2b1ddd339d287479f003e35f0a8c56cefccc5eac3c86032bdb1",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "2fd2a1e939a3c21c",
+      "title": "Module 2 - Comptes rendus de chantier",
+      "ext": "pdf",
+      "fileName": "2fd2a1e939a3c21c.pdf",
+      "downloadName": "module-2-comptes-rendus-de-chantier.pdf",
+      "size": 124387,
+      "sha256": "2fd2a1e939a3c21cd42f504201afe606d7ce70820c36f5e7032d55eab6584f8e",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "0b85ffc0aa0fe47d",
+      "title": "Module 3 - Base de prompts",
+      "ext": "xlsx",
+      "fileName": "0b85ffc0aa0fe47d.xlsx",
+      "downloadName": "module-3-base-de-prompts.xlsx",
+      "size": 12387,
+      "sha256": "0b85ffc0aa0fe47d9931f01b89fc8bd214302bc433a56c9de2668f163ac516cf",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "28dd497e91a5becf",
+      "title": "Module 3 - Courriers, OS et actes administratifs",
+      "ext": "pdf",
+      "fileName": "28dd497e91a5becf.pdf",
+      "downloadName": "module-3-courriers-os-et-actes-administratifs.pdf",
+      "size": 123566,
+      "sha256": "28dd497e91a5becfaef2376fa87541ee7188506595003603a1d30f8006cb2fe6",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "06797c82f49ef204",
+      "title": "Module 4 - Base de prompts",
+      "ext": "xlsx",
+      "fileName": "06797c82f49ef204.xlsx",
+      "downloadName": "module-4-base-de-prompts.xlsx",
+      "size": 9790,
+      "sha256": "06797c82f49ef20484cd5f5a6bc549b34183e156cc603b9afa9a75219a56a478",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "f35ea6725c23c8ff",
+      "title": "Module 4 - Réserves, réception et suivi acquéreurs",
+      "ext": "pdf",
+      "fileName": "f35ea6725c23c8ff.pdf",
+      "downloadName": "module-4-reserves-reception-et-suivi-acquereurs.pdf",
+      "size": 114772,
+      "sha256": "f35ea6725c23c8ff4fcc5e58ccc79074139e5c33d0deb5baa711b5d6bc930176",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "c6049c1977e8f9e9",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "c6049c1977e8f9e9.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 98416,
+      "sha256": "c6049c1977e8f9e908706e7f70cf20c7252d3219e6aa95e3a3222245558c664f",
+      "packs": [
+        "conduite-travaux"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "f26bdf9d02208266",
+      "title": "Assistant IA avec Claude (1)",
+      "ext": "pdf",
+      "fileName": "f26bdf9d02208266.pdf",
+      "downloadName": "assistant-ia-avec-claude-1.pdf",
+      "size": 380651,
+      "sha256": "f26bdf9d02208266d47f863b1c9f6bba6f6f4309064be21332c215746bcf80aa",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "06d8c53ea1bbf9a9",
+      "title": "Assistant IA avec Claude (2)",
+      "ext": "pdf",
+      "fileName": "06d8c53ea1bbf9a9.pdf",
+      "downloadName": "assistant-ia-avec-claude-2.pdf",
+      "size": 313108,
+      "sha256": "06d8c53ea1bbf9a9c682c438dfd0efca5d1442e158a95ab9ac15e0457c6fc3df",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "ebc1c198ba4cd221",
+      "title": "Assistant IA avec Claude (3)",
+      "ext": "pdf",
+      "fileName": "ebc1c198ba4cd221.pdf",
+      "downloadName": "assistant-ia-avec-claude-3.pdf",
+      "size": 747450,
+      "sha256": "ebc1c198ba4cd221f55386e91da64f91f9f30163d3798a21883956baa2d42aa7",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "62c256be79886476",
+      "title": "Assistant IA avec Claude (4)",
+      "ext": "pdf",
+      "fileName": "62c256be79886476.pdf",
+      "downloadName": "assistant-ia-avec-claude-4.pdf",
+      "size": 1692590,
+      "sha256": "62c256be798864762c67f6433d326df55216b5286cfc0c2c2b76fcb0d7213698",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "45221aca35d47fd4",
+      "title": "Assistant IA avec Claude (5)",
+      "ext": "pdf",
+      "fileName": "45221aca35d47fd4.pdf",
+      "downloadName": "assistant-ia-avec-claude-5.pdf",
+      "size": 192283,
+      "sha256": "45221aca35d47fd451d38bbf1cb50c59379f942f7b3f875b238edb4ee67ecb5c",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "7b9ef2b7d5799649",
+      "title": "Assistant IA avec Claude (6)",
+      "ext": "pdf",
+      "fileName": "7b9ef2b7d5799649.pdf",
+      "downloadName": "assistant-ia-avec-claude-6.pdf",
+      "size": 2166401,
+      "sha256": "7b9ef2b7d5799649b40d94bea894e622cc692e9312d1987caedb12ebd9505cf0",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "d2463bf369eeedfb",
+      "title": "Assistant IA avec Claude (7)",
+      "ext": "zip",
+      "fileName": "d2463bf369eeedfb.zip",
+      "downloadName": "assistant-ia-avec-claude-7.zip",
+      "size": 802877,
+      "sha256": "d2463bf369eeedfb739b8ac829d56af48e632df147cfe71c3bd0973c4211f873",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/zip"
+    },
+    {
+      "id": "334c99eea6f5076c",
+      "title": "Modele de Charte IA",
+      "ext": "docx",
+      "fileName": "334c99eea6f5076c.docx",
+      "downloadName": "modele-de-charte-ia.docx",
+      "size": 96349,
+      "sha256": "334c99eea6f5076c1e073ae088ec5dbc2e6d11f1533ba6b5096bf3919f96c1b3",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "id": "eb4938b1d52e8b36",
+      "title": "Module 1 - Fondamentaux (1)",
+      "ext": "pdf",
+      "fileName": "eb4938b1d52e8b36.pdf",
+      "downloadName": "module-1-fondamentaux-1.pdf",
+      "size": 244335,
+      "sha256": "eb4938b1d52e8b3676ab91224e672418455214616bedc4ecf5ed1e87752aa84e",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "ea87916deaf9e363",
+      "title": "Module 1 - Fondamentaux (2)",
+      "ext": "pdf",
+      "fileName": "ea87916deaf9e363.pdf",
+      "downloadName": "module-1-fondamentaux-2.pdf",
+      "size": 75415,
+      "sha256": "ea87916deaf9e3639113947a30863baf1a643977aff7fb11bd1e1354bcaaf81f",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "566114d9d44aaf26",
+      "title": "Module 1 - Fondamentaux (3)",
+      "ext": "xlsx",
+      "fileName": "566114d9d44aaf26.xlsx",
+      "downloadName": "module-1-fondamentaux-3.xlsx",
+      "size": 17589,
+      "sha256": "566114d9d44aaf265e25bec61a75cd41827e267d61c942dbf664f6f0dbae3e5e",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "870d492df76cd2f0",
+      "title": "Module 2 - Creer votre assistant (1)",
+      "ext": "pdf",
+      "fileName": "870d492df76cd2f0.pdf",
+      "downloadName": "module-2-creer-votre-assistant-1.pdf",
+      "size": 215227,
+      "sha256": "870d492df76cd2f035a7826cd070b7f4c6e9e42ff4013040f9f1865be7b191bb",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "551bc487062b42cb",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "551bc487062b42cb.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 87555,
+      "sha256": "551bc487062b42cb77b6a2a4cb30dd40ac13b0f9c02bde94175a1686545f7738",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "ec72b565de3e112c",
+      "title": "Programme de formation session 2",
+      "ext": "pdf",
+      "fileName": "ec72b565de3e112c.pdf",
+      "downloadName": "programme-de-formation-session-2.pdf",
+      "size": 86612,
+      "sha256": "ec72b565de3e112cff0abe7467b623b5af5fb2c9415dd2dafc7a3a3d0ff6dfcd",
+      "packs": [
+        "assistant-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "88dd64491bf0b0e8",
+      "title": "Plugin Claude",
+      "ext": "plugin",
+      "fileName": "88dd64491bf0b0e8.plugin",
+      "downloadName": "plugin-claude.plugin",
+      "size": 7322,
+      "sha256": "88dd64491bf0b0e8f68960a8a6bbc5af15e3a572e6309bffe6cafe9838456f6c",
+      "packs": [
+        "skills-claude"
+      ],
+      "mime": "application/zip"
+    },
+    {
+      "id": "03e94bf99e60b8d2",
+      "title": "Skills Claude",
+      "ext": "zip",
+      "fileName": "03e94bf99e60b8d2.zip",
+      "downloadName": "skills-claude.zip",
+      "size": 1878218,
+      "sha256": "03e94bf99e60b8d2d4e2da788a66fc15efec18c3170c024074cd47a796cd51cd",
+      "packs": [
+        "skills-claude"
+      ],
+      "mime": "application/zip"
+    },
+    {
+      "id": "dee323425835d4a4",
+      "title": "Support de formation",
+      "ext": "pdf",
+      "fileName": "dee323425835d4a4.pdf",
+      "downloadName": "support-de-formation.pdf",
+      "size": 290673,
+      "sha256": "dee323425835d4a49f442b83d4f3494a7ade288e264ec4fc5eaaa263c1c0f525",
+      "packs": [
+        "skills-claude"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "6d5298cbbc22263e",
+      "title": "Bibliothèque de skills Claude",
+      "ext": "zip",
+      "fileName": "6d5298cbbc22263e.zip",
+      "downloadName": "bibliotheque-de-skills-claude.zip",
+      "size": 3969092,
+      "sha256": "6d5298cbbc22263ec7e19d18f1182c4ad26f5acec91ee2c285bae742283895d5",
+      "packs": [
+        "biblio-skills"
+      ],
+      "mime": "application/zip"
+    },
+    {
+      "id": "9cc3e7e08c43902a",
+      "title": "Partie 1 - Prise en main",
+      "ext": "pdf",
+      "fileName": "9cc3e7e08c43902a.pdf",
+      "downloadName": "partie-1-prise-en-main.pdf",
+      "size": 5367154,
+      "sha256": "9cc3e7e08c43902a4daa2d79156674554f3bb7159fc99efeee57f7390da2a47a",
+      "packs": [
+        "biblio-skills"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "045d4e8f9092a401",
+      "title": "Partie 2 - Cas pratiques",
+      "ext": "pdf",
+      "fileName": "045d4e8f9092a401.pdf",
+      "downloadName": "partie-2-cas-pratiques.pdf",
+      "size": 5601011,
+      "sha256": "045d4e8f9092a401e2d101a37b51886c8f14df78bbe035294f54e645f4004603",
+      "packs": [
+        "biblio-skills"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "d76ab85ad1219828",
+      "title": "Plugin skills Claude",
+      "ext": "zip",
+      "fileName": "d76ab85ad1219828.zip",
+      "downloadName": "plugin-skills-claude.zip",
+      "size": 10959,
+      "sha256": "d76ab85ad121982852333874caee5e1a2d3ddddae0e58554b52f3aeb5a97d4b6",
+      "packs": [
+        "biblio-skills"
+      ],
+      "mime": "application/zip"
+    },
+    {
+      "id": "df087e06d1e79301",
+      "title": "Module 1 - Litteratie IA (1)",
+      "ext": "pdf",
+      "fileName": "df087e06d1e79301.pdf",
+      "downloadName": "module-1-litteratie-ia-1.pdf",
+      "size": 333849,
+      "sha256": "df087e06d1e793011c1a02a90a162c3ae72c595abdf4f98093f9968cd49ddc1f",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "492359c2eba1db27",
+      "title": "Module 1 - Litteratie IA (2)",
+      "ext": "docx",
+      "fileName": "492359c2eba1db27.docx",
+      "downloadName": "module-1-litteratie-ia-2.docx",
+      "size": 14235,
+      "sha256": "492359c2eba1db27c8b9155f3b5bb45ce9ef0319a703334f7a0881e347efd1f4",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "id": "12d45df72722f6d8",
+      "title": "Module 2 - Bien prompter (1)",
+      "ext": "xlsx",
+      "fileName": "12d45df72722f6d8.xlsx",
+      "downloadName": "module-2-bien-prompter-1.xlsx",
+      "size": 13759,
+      "sha256": "12d45df72722f6d8576cd0e60c2055118caa0752b41ce97485f3ad91544d3e28",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": "73e0addc2de9a3c4",
+      "title": "Module 2 - Bien prompter (2)",
+      "ext": "pdf",
+      "fileName": "73e0addc2de9a3c4.pdf",
+      "downloadName": "module-2-bien-prompter-2.pdf",
+      "size": 121072,
+      "sha256": "73e0addc2de9a3c41663ae2a6552b808d2b698b8decba60548c865a4e590bdaa",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "1a1d5637c77b6738",
+      "title": "Module 3 - Fonctionnalites",
+      "ext": "pdf",
+      "fileName": "1a1d5637c77b6738.pdf",
+      "downloadName": "module-3-fonctionnalites.pdf",
+      "size": 1516058,
+      "sha256": "1a1d5637c77b6738f150059a9a3bfd0131fd19402170d5aba9dd1501af3dbda5",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "c507df82c898514c",
+      "title": "Module 4 - Creer son assistant (1)",
+      "ext": "pdf",
+      "fileName": "c507df82c898514c.pdf",
+      "downloadName": "module-4-creer-son-assistant-1.pdf",
+      "size": 341068,
+      "sha256": "c507df82c898514c60ab91dd2f60df2c8577bd0f80f9528fcf381ed541396ddb",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "44241b1ff39f6cd3",
+      "title": "Module 4 - Creer son assistant (2)",
+      "ext": "pdf",
+      "fileName": "44241b1ff39f6cd3.pdf",
+      "downloadName": "module-4-creer-son-assistant-2.pdf",
+      "size": 1056834,
+      "sha256": "44241b1ff39f6cd34fef0103584c194e0225ea4720169d7d3f221e9384872404",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/pdf"
+    },
+    {
+      "id": "f784b1b74228b584",
+      "title": "Module 4 - Creer son assistant (3)",
+      "ext": "zip",
+      "fileName": "f784b1b74228b584.zip",
+      "downloadName": "module-4-creer-son-assistant-3.zip",
+      "size": 20314,
+      "sha256": "f784b1b74228b584cc3b92e7eecc712438ecbdd93dc8370d0d95297ac135b2bb",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/zip"
+    },
+    {
+      "id": "5207ceb38e8e99e5",
+      "title": "Programme de formation",
+      "ext": "pdf",
+      "fileName": "5207ceb38e8e99e5.pdf",
+      "downloadName": "programme-de-formation.pdf",
+      "size": 105819,
+      "sha256": "5207ceb38e8e99e525a3b74d20176266d7928c4ca870e724798ad38d339d1163",
+      "packs": [
+        "litteratie-ia"
+      ],
+      "mime": "application/pdf"
+    }
+  ]
+}

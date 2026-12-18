@@ -97,15 +97,6 @@ export function CourseViewer({
 
   const resList = selectedLessonId ? (lessonResources[selectedLessonId] ?? []) : [];
   const pdfResources = resList.filter((r) => r.file_type === 'pdf');
-  const linkResources = resList.filter(
-    (r) =>
-      !isSpreadsheetResource({
-        fileUrl: r.file_url,
-        fileType: r.file_type,
-        title: r.title,
-      }) &&
-      (r.file_type === 'link' || (!r.file_type && r.file_url?.startsWith('http')))
-  );
 
   // Bases Excel du module courant (toutes leçons du module) — affichées sous le titre module
   const currentModule = modules.find((m) =>
@@ -150,10 +141,6 @@ export function CourseViewer({
     }
     return list;
   })();
-
-  useEffect(() => {
-    setSelectedPdfIndex(0);
-  }, [selectedLessonId]);
 
   const markCompleteQuietly = async (lessonId: string) => {
     if (!enrollmentId) return;
@@ -208,6 +195,7 @@ export function CourseViewer({
 
   const goToLesson = (id: string) => {
     setSelectedLessonId(id);
+    setSelectedPdfIndex(0);
     setSidebarOpen(false);
   };
 
@@ -216,7 +204,9 @@ export function CourseViewer({
       <div className="fixed left-0 right-0 top-16 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
         <select
           value={selectedLessonId ?? ''}
-          onChange={(e) => setSelectedLessonId(e.target.value || null)}
+          onChange={(e) => {
+            if (e.target.value) goToLesson(e.target.value);
+          }}
           className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
         >
           {allLessons.map((l) => (
@@ -456,24 +446,40 @@ export function CourseViewer({
                 )}
               </div>
 
-              {linkResources.length > 0 && (
-                <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
+              {resList.length > 0 && (
+                <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
                   <h3 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
-                    <Link2 size={18} strokeWidth={1.5} />
-                    Ressources pédagogiques
+                    <FileText size={18} strokeWidth={1.5} />
+                    Supports de la leçon
                   </h3>
                   <ul className="space-y-2">
-                    {linkResources.map((r) => (
-                      <li key={r.id}>
-                        <a
-                          href={r.file_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-[var(--accent)] hover:underline"
-                        >
-                          <ExternalLink size={14} strokeWidth={1.5} />
-                          {r.title || new URL(r.file_url).hostname}
-                        </a>
+                    {resList.map((r) => (
+                      <li
+                        key={r.id}
+                        className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 sm:flex-row sm:items-center"
+                      >
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800">
+                          {r.title || r.file_url}
+                        </span>
+                        <div className="flex shrink-0 gap-2">
+                          <a
+                            href={r.file_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                          >
+                            <ExternalLink size={14} strokeWidth={1.5} />
+                            Voir
+                          </a>
+                          <a
+                            href={r.file_url}
+                            download
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#377CF3] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#2A6BD9]"
+                          >
+                            <Download size={14} strokeWidth={1.5} />
+                            Télécharger
+                          </a>
+                        </div>
                       </li>
                     ))}
                   </ul>

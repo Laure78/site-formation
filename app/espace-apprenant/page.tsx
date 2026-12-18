@@ -5,6 +5,9 @@ import { SessionLogger } from '@/components/SessionLogger';
 import { ApprenantShell } from '@/components/espace-apprenant/ApprenantShell';
 import { ApprenantFormationsBoard } from '@/components/espace-apprenant/ApprenantFormationsBoard';
 import { getApprenantFormations } from '@/lib/espace-apprenant-formations';
+import { getLmsSupportsCatalog } from '@/lib/lms-supports';
+import Link from 'next/link';
+import { lmsSupportsLibraryHref } from '@/lib/lms-supports-display';
 
 export default async function EspaceApprenantPage({
   searchParams,
@@ -23,6 +26,7 @@ export default async function EspaceApprenantPage({
 
   const profile = await getProfile(user.id);
   const formations = await getApprenantFormations(user.id);
+  const supportsCount = getLmsSupportsCatalog().items.length;
 
   const firstName =
     profile?.full_name?.trim().split(/\s+/)[0] ||
@@ -44,6 +48,20 @@ export default async function EspaceApprenantPage({
           Accès administrateur refusé pour ce compte. Vous êtes sur l’espace apprenant.
         </div>
       ) : null}
+      <div className="mx-auto mb-5 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+        <div>
+          <p className="text-sm font-semibold text-slate-900">Supports de formation</p>
+          <p className="text-xs text-slate-500">
+            {supportsCount} fichiers uniques · visionneuse et téléchargement
+          </p>
+        </div>
+        <Link
+          href={lmsSupportsLibraryHref()}
+          className="inline-flex rounded-lg bg-[#377CF3] px-3 py-2 text-sm font-semibold text-white hover:bg-[#2A6BD9]"
+        >
+          Ouvrir les supports
+        </Link>
+      </div>
       <ApprenantFormationsBoard firstName={firstName} formations={formations} />
     </ApprenantShell>
   );

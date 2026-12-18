@@ -34,8 +34,12 @@ export default async function InvitationPage({
     }
   }
 
-  // RPC ne renvoie que pending non expirée → pas de distinction état (anti-énumération)
-  if (!invitation) {
+  // Pas de distinction d’état côté visiteur (anti-énumération)
+  if (
+    !invitation ||
+    invitation.status !== 'pending' ||
+    new Date(invitation.expires_at) <= new Date()
+  ) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
         <h1 className="font-display text-2xl font-bold text-slate-900">

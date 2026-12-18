@@ -11,7 +11,7 @@ const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 const PAGE_URL = `${BASE}${LINKS.indicateursResultats}`;
 
 export const INDICATEURS_RESULTATS_PAGE_TITLE =
-  'Indicateurs de résultats des formations | OFC';
+  'Indicateurs de résultats des formations | Laure Olivié';
 
 export const INDICATEURS_RESULTATS_PAGE_DESCRIPTION =
   'Indicateurs de résultats OFC : satisfaction à chaud, méthode de calcul et période. Transparence Qualiopi sur les formations IA BTP en Île-de-France.';

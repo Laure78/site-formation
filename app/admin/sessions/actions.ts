@@ -197,6 +197,108 @@ export async function addParticipantAction(formData: FormData) {
   revalidateSession(sessionId);
 }
 
+export async function inviteParticipantLmsAction(input: {
+  sessionId: string;
+  personId: string;
+}): Promise<
+  | { ok: true; email: string; inviteUrl: string | null; status: string; emailSent: boolean; detail?: string }
+  | { ok: false; error: string }
+> {
+  const actorId = await requireActor();
+  const admin = createAdminClient();
+  const { data: person } = await admin
+    .from('training_people')
+    .select('id, email, first_name, last_name')
+    .eq('id', input.personId)
+    .maybeSingle();
+  if (!person?.email) return { ok: false, error: 'Participant introuvable' };
+
+  const { inviteSessionPersonToLms } = await import(
+    '@/lib/training-ops/invite-session-participant-lms'
+  );
+  const result = await inviteSessionPersonToLms({
+    sessionId: input.sessionId,
+    person: {
+      id: person.id,
+      email: person.email,
+      first_name: person.first_name,
+      last_name: person.last_name,
+    },
+    invitedBy: actorId,
+    force: true,
+    renewIfPending: true,
+  });
+  if (!result.ok) return { ok: false, error: result.error };
+  revalidateSession(input.sessionId);
+  return {
+    ok: true,
+    email: person.email,
+    inviteUrl: result.inviteUrl ?? null,
+    status: result.status,
+    emailSent: result.emailSent !== false,
+    detail: result.detail,
+  };
+}
+
+export async function inviteAllSessionParticipantsLmsAction(sessionId: string): Promise<
+  | {
+      ok: true;
+      links: { email: string; name: string; inviteUrl: string | null; status: string }[];
+      errors: string[];
+    }
+  | { ok: false; error: string }
+> {
+  const actorId = await requireActor();
+  const { listSessionParticipants } = await import('@/lib/training-ops/participants');
+  const { inviteSessionPersonToLms } = await import(
+    '@/lib/training-ops/invite-session-participant-lms'
+  );
+  const participants = await listSessionParticipants(sessionId);
+  const links: { email: string; name: string; inviteUrl: string | null; status: string }[] = [];
+  const errors: string[] = [];
+
+  for (const p of participants) {
+    if (p.status === 'annule') continue;
+    const person = p.person as {
+      id: string;
+      email: string;
+      first_name: string;
+      last_name: string;
+    };
+    const result = await inviteSessionPersonToLms({
+      sessionId,
+      person: {
+        id: person.id,
+        email: person.email,
+        first_name: person.first_name,
+        last_name: person.last_name,
+      },
+      invitedBy: actorId,
+      force: true,
+      renewIfPending: true,
+    });
+    if (!result.ok) {
+      errors.push(`${person.email} : ${result.error}`);
+      continue;
+    }
+    if (result.status === 'skipped') {
+      errors.push(
+        `${person.email} : invitation impossible (${result.detail ?? 'session sans cours LMS'})`,
+      );
+      continue;
+    }
+    links.push({
+      email: person.email,
+      name: `${person.first_name} ${person.last_name}`.trim(),
+      inviteUrl: result.inviteUrl ?? null,
+      status: result.status,
+    });
+  }
+
+  revalidateSession(sessionId);
+  return { ok: true, links, errors };
+}
+
 export async function removeParticipantAction(formData: FormData) {
   const actorId = await requireActor();
   const participantId = String(formData.get('participantId') ?? '');

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2, Mail } from 'lucide-react';
+import { InviteLinkCopy } from '@/components/admin/apprenants/InviteLinkCopy';
 
 type InvitationRow = {
   id: string;
@@ -26,6 +27,7 @@ export function RenvoyerInvitationButton({ invitation, variant = 'default' }: Pr
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [inviteUrl, setInviteUrl] = useState<string | null>(null);
   const submittingRef = useRef(false);
 
   const course = Array.isArray(invitation.courses) ? invitation.courses[0] : invitation.courses;
@@ -39,6 +41,7 @@ export function RenvoyerInvitationButton({ invitation, variant = 'default' }: Pr
     submittingRef.current = true;
     setLoading(true);
     setMsg(null);
+    setInviteUrl(null);
     try {
       const res = await fetch('/api/admin/apprenants', {
         method: 'POST',
@@ -52,7 +55,7 @@ export function RenvoyerInvitationButton({ invitation, variant = 'default' }: Pr
           invitationId: invitation.id,
         }),
       });
-      let data: { error?: string; status?: string } = {};
+      let data: { error?: string; status?: string; inviteUrl?: string | null } = {};
       try {
         data = await res.json();
       } catch {
@@ -63,7 +66,8 @@ export function RenvoyerInvitationButton({ invitation, variant = 'default' }: Pr
         setMsg(data.error ?? `Erreur HTTP ${res.status}`);
         return;
       }
-      setMsg(`Invitation renvoyée à ${invitation.email}`);
+      setMsg(`Nouveau lien généré pour ${invitation.email}`);
+      if (data.inviteUrl) setInviteUrl(data.inviteUrl);
       router.refresh();
     } catch (err) {
       setMsg(err instanceof Error ? err.message : 'Connexion impossible');
@@ -88,12 +92,17 @@ export function RenvoyerInvitationButton({ invitation, variant = 'default' }: Pr
         title={course?.title ? `Renvoyer — ${course.title}` : 'Renvoyer l’invitation'}
       >
         {loading ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Mail size={16} aria-hidden />}
-        {loading ? 'Envoi en cours…' : 'Renvoyer l’invitation'}
+        {loading ? 'Génération…' : 'Générer / renvoyer le lien'}
       </button>
+      {inviteUrl ? (
+        <div className="mt-2 w-full min-w-[240px] max-w-md">
+          <InviteLinkCopy url={inviteUrl} email={invitation.email} />
+        </div>
+      ) : null}
       {msg ? (
         <span
           className={`max-w-[280px] text-xs ${
-            msg.startsWith('Invitation renvoyée') ? 'text-emerald-700' : 'text-rose-700'
+            msg.startsWith('Nouveau lien') ? 'text-emerald-700' : 'text-rose-700'
           } ${variant === 'primary' ? 'text-left' : 'text-right'}`}
           role="status"
         >

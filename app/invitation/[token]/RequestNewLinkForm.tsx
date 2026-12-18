@@ -34,8 +34,9 @@ export function RequestNewLinkForm() {
     <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm">
       <h2 className="font-display text-lg font-semibold text-slate-900">Demander un nouvel accès</h2>
       <p className="mt-1 text-sm text-slate-600">
-        Indiquez l’email de l’invitation. Si un compte correspond, un nouvel email avec identifiants et mot de
-        passe temporaire sera envoyé. Le message de confirmation est toujours le même (sécurité).
+        Indiquez l’email de l’invitation. Si un compte correspond, un nouveau lien sera envoyé pour créer
+        votre mot de passe. Aucun mot de passe provisoire n’est envoyé. Le message de confirmation est
+        toujours le même (sécurité).
       </p>
       <label className="mt-4 block text-sm font-medium text-slate-700">Email</label>
       <input

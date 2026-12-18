@@ -4,8 +4,7 @@ import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
 import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlerteTally';
-import { ACCUEIL_CTA_FINAL } from '@/data/accueil-cta-final';
-import { getAccueilChoixMetierCards } from '@/lib/accueil-config';
+import { ACCUEIL_LOGOS_PARTENAIRES, getAccueilChoixMetierCards } from '@/lib/accueil-config';
 import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { contactDevisHref } from '@/lib/contact-href';
 import {
@@ -18,7 +17,7 @@ import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { POSITIONNEMENT_TERRAIN_LAURE } from '@/lib/positionnement-experience-btp';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
-import { SITE_INTER_LIEU_COURT } from '@/lib/site-config';
+import { SITE } from '@/lib/site-config';
 import styles from './AccueilVente.module.css';
 
 export function AccueilExemple() {
@@ -28,7 +27,7 @@ export function AccueilExemple() {
       <div className={styles.inner}>
         <p className={styles.kicker}>Exercice de formation · Exemple fictif</p>
         <h2 id="accueil-resultats-title">Des notes de chantier au relevé de décisions</h2>
-        <div className={styles.demo}>
+        <div className={styles.demo} id="accueil-methode-title">
           <div>
             <h3>Notes de réunion</h3>
             <blockquote>
@@ -93,6 +92,16 @@ export function AccueilTerrain() {
             <Link href={QUALIOPI_LEGAL.certificatPdfHref}>Certificat Qualiopi (PDF)</Link>
           </div>
         </div>
+        <ul className={styles.logos} aria-label="Références et partenaires">
+          {ACCUEIL_LOGOS_PARTENAIRES.map((logo) => (
+            <li key={logo.id}>
+              <a href={logo.href}>
+                <Image src={logo.src} width={logo.width} height={logo.height}
+                  sizes="100px" alt={logo.alt} loading="lazy" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -116,9 +125,7 @@ export function AccueilFormats() {
           <div>
             <h3>Inscrire un collaborateur en session inter</h3>
             <p>
-              Votre collaborateur rejoint un groupe en présentiel en Île-de-France
-              ({SITE_INTER_LIEU_COURT}). Des sessions sont aussi organisées avec nos partenaires
-              FFB Artisans et {CPB_NOM_COMPLET}.
+              {`Votre collaborateur rejoint un groupe en présentiel en Île-de-France, au ${SITE.adresse.rue}, ${SITE.adresse.cp} ${SITE.adresse.ville}. Des sessions sont aussi organisées avec nos partenaires FFB Artisans et ${CPB_NOM_COMPLET}.`}
             </p>
             <div className={styles.actions}>
               <Link className={styles.outline} href={LINKS.datesEtLieux}>Voir les dates des sessions inter</Link>
@@ -150,16 +157,9 @@ export function AccueilContact() {
           <p>Exemple de demande — « Je souhaite former six conducteurs de travaux à la rédaction de comptes rendus de chantier, dans nos locaux à Versailles. »</p>
         </div>
         <div className={styles.closeActions}>
-          <CtaVisio src="accueil-cta-final" className={styles.closePrimary} />
-          <p className={styles.visioHint}>
-            <span className={styles.visioDot} aria-hidden />
-            {ACCUEIL_CTA_FINAL.visioHint}
-          </p>
-          <CtaDevis
-            href={contactDevisHref({ src: 'accueil-cta-final' })}
-            variant="secondary"
-            className={styles.closeDevis}
-          />
+          <CtaDevis href={contactDevisHref({ src: 'accueil-cta-final' })} className={styles.whiteBtn} />
+          <span>Vous préférez en discuter ?</span>
+          <CtaVisio src="accueil-cta-final" variant="inline" className={styles.rdv} />
         </div>
       </div>
       <aside className={styles.extra} aria-label="Autres accès">

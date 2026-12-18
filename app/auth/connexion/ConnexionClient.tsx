@@ -147,7 +147,7 @@ export default function ConnexionClient({
           ? 'Accès réservé aux intervenants invités par Laure Olivié : charte, programmes et interventions.'
           : isAdminLogin
             ? 'Accès réservé aux formateurs et administrateurs de la plateforme.'
-            : 'Retrouvez vos supports et ressources de formation.'}
+            : 'Retrouvez vos supports et ressources de formation. Première connexion : ouvrez le lien d’invitation pour créer votre mot de passe.'}
       </p>
 
       {resetOk ? (

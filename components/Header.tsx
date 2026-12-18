@@ -25,6 +25,7 @@ import { getHeaderNav, headerNavItemHasPanel } from '@/lib/header-nav';
 import { HeaderPrimaryCta } from '@/components/nav/HeaderPrimaryCta';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
 import { LINKS } from '@/lib/internal-links';
+import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 import {
   HeaderNavDropdown,
   HeaderNavSimpleLink,
@@ -161,11 +162,7 @@ export function Header() {
 
   const parcoursMaquetteHeader = pathname ? isParcoursMetiersMaquetteRoute(pathname) : false;
 
-  if (
-    pathname?.startsWith('/admin') ||
-    pathname?.startsWith('/demo/') ||
-    pathname?.startsWith('/outils/demo-')
-  ) {
+  if (!shouldShowPublicSiteChrome(pathname)) {
     return null;
   }
 
@@ -284,7 +281,7 @@ export function Header() {
             parcoursMaquetteHeader ? 'site-header__inner--parcours-maquette' : ''
           }`}
         >
-          <div className="site-header__main-row flex h-full w-full min-w-0 items-center gap-3 sm:gap-4 lg:gap-6">
+          <div className="site-header__main-row flex h-full w-full min-w-0 items-center">
             <div className="site-header__brand-group flex min-w-0 shrink-0 items-center">
               {brandLink}
             </div>

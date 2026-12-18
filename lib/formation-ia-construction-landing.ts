@@ -19,10 +19,10 @@ import { CONTACT, IDF_ZONE_INTERVENTION, IDF_ZONE_PRESENTIEL } from '@/lib/const
 export const FORMATION_IA_CONSTRUCTION_PATH = '/formation-ia-construction' as const;
 
 export const FORMATION_IA_CONSTRUCTION_SEO = {
-  title: 'Formation IA construction en Île-de-France | Laure Olivié',
+  title: 'Formation IA entreprises de construction | Laure Olivié',
   description:
-    'Formation IA construction pour entreprises générales, MOE, BET et économistes : DCE, DPGF, coordination. Présentiel Île-de-France, Qualiopi.',
-  h1: 'Formation IA pour le secteur de la construction',
+    'Formation IA pour entreprises générales, MOE et BET : DCE, DPGF et coordination TCE. Présentiel Île-de-France, Qualiopi. Prenez RDV découverte.',
+  h1: 'Formation IA pour entreprises générales, MOE et bureaux d’études',
 } as const;
 
 /** Publics visés — angle EG / MOE / BET (différencié du pilier BTP générique). */
