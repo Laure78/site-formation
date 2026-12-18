@@ -4,8 +4,6 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { CLIENT_LOGOS_MARQUEE } from '@/lib/client-logos';
-import { Reveal, RevealGroup } from '@/components/motion/Reveal';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
 
 function LogoTile({
   logo,
@@ -16,46 +14,39 @@ function LogoTile({
   idSuffix?: string;
   decorativeDuplicate?: boolean;
 }) {
-  const imageBlock = (
-    <>
-      <div className="relative h-10 w-[9.5rem] shrink-0 md:h-11 md:w-[10.5rem]">
-        <Image
-          src={logo.src}
-          alt={decorativeDuplicate ? '' : logo.alt}
-          title={
-            decorativeDuplicate
-              ? undefined
-              : logo.linkTitle ?? (logo.caption ? `${logo.name} — ${logo.caption}` : logo.name)
-          }
-          fill
-          loading="lazy"
-          sizes="(max-width: 768px) 152px, 168px"
-          className="object-contain object-center p-0.5 opacity-[0.92] transition group-hover:opacity-100"
-        
-          quality={70}/>
-      </div>
-      {logo.caption ? (
-        <span className="max-w-[9rem] text-center text-[0.6rem] font-medium leading-tight text-slate-500 md:text-[0.65rem]">
-          {logo.caption}
-        </span>
-      ) : null}
-    </>
+  const image = (
+    <div className="relative h-[1.875rem] w-[7.5rem] shrink-0 md:h-8 md:w-[8.5rem]">
+      <Image
+        src={logo.src}
+        alt={decorativeDuplicate ? '' : logo.alt}
+        title={
+          decorativeDuplicate
+            ? undefined
+            : logo.linkTitle ?? (logo.caption ? `${logo.name} — ${logo.caption}` : logo.name)
+        }
+        fill
+        loading="lazy"
+        sizes="(max-width: 768px) 120px, 136px"
+        className="object-contain object-center opacity-90 transition group-hover:opacity-100"
+        quality={70}
+      />
+    </div>
   );
 
   return (
     <div
       key={`${logo.id}${idSuffix}`}
-      className="flex min-h-[5rem] shrink-0 flex-col items-center justify-center gap-0.5 px-4 py-0.5 md:min-h-[5.5rem] md:px-5"
+      className="flex h-10 shrink-0 items-center justify-center px-7"
     >
       {decorativeDuplicate ? (
-        imageBlock
+        image
       ) : (
         <ExternalLinkAnchor
           href={logo.href}
           title={logo.linkTitle ?? `Site officiel ${logo.name}`}
-          className="group flex flex-col items-center justify-center gap-0.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+          className="group flex items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
         >
-          {imageBlock}
+          {image}
         </ExternalLinkAnchor>
       )}
     </div>
@@ -88,6 +79,10 @@ type ClientsLogosMarqueeProps = {
   embedded?: boolean;
 };
 
+/**
+ * Bandeau preuve sociale type iavenir :
+ * libellé fixe à gauche + logos en défilement infini à droite.
+ */
 export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueeProps) {
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -100,60 +95,49 @@ export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueePro
   }, []);
 
   const inner = (
-      <div className={embedded ? undefined : 'mx-auto max-w-6xl px-4 sm:px-8'}>
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-8 lg:gap-10">
-          <div className="flex shrink-0 md:pt-0.5">
-            <span
-              className="block h-10 w-1 rounded-full bg-[var(--accent)] md:h-12"
-              aria-hidden
-            />
-          </div>
-          <Reveal className="min-w-0 flex-1">
-            <h2
-              id="clients-logos-heading"
-              className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]"
-            >
-              Ils m&apos;ont fait confiance
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-600 md:text-sm">
-              Fédérations, organismes de formation et entreprises du secteur.
-            </p>
-          </Reveal>
-        </div>
+    <div className="mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-10">
+      <p
+        id="clients-logos-heading"
+        className="shrink-0 whitespace-nowrap text-center font-mono text-[0.7rem] font-medium uppercase leading-4 tracking-[0.08em] text-slate-500 md:text-left md:text-xs"
+      >
+        Ils nous font confiance
+      </p>
 
-        <div className="relative mt-6 overflow-hidden md:mt-8">
-          {reduceMotion ? (
-            <RevealGroup
-              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-6 py-2 md:gap-x-8"
-              staggerMs={45}
-            >
-              {CLIENT_LOGOS_MARQUEE.map((logo) => (
-                <LogoTile key={logo.id} logo={logo} />
-              ))}
-            </RevealGroup>
-          ) : (
-            <Reveal>
-              <div className="flex w-max animate-marquee-scroll will-change-transform">
-                <div className="flex items-center">
-                  <LogoRow idSuffix="-a" />
-                </div>
-                <div className="flex items-center" aria-hidden>
-                  <LogoRow idSuffix="-b" decorativeDuplicate />
-                </div>
-              </div>
-            </Reveal>
-          )}
-        </div>
+      <div className="clients-logos-marquee relative min-w-0 flex-1 overflow-hidden">
+        {reduceMotion ? (
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-1">
+            {CLIENT_LOGOS_MARQUEE.map((logo) => (
+              <LogoTile key={logo.id} logo={logo} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex w-max animate-marquee-scroll will-change-transform">
+            <div className="flex items-center">
+              <LogoRow idSuffix="-a" />
+            </div>
+            <div className="flex items-center" aria-hidden>
+              <LogoRow idSuffix="-b" decorativeDuplicate />
+            </div>
+          </div>
+        )}
       </div>
+    </div>
   );
 
   if (embedded) {
-    return <div className="min-w-0 overflow-hidden">{inner}</div>;
+    return (
+      <div
+        className="border-y border-[#E6E5E1] bg-white"
+        aria-labelledby="clients-logos-heading"
+      >
+        {inner}
+      </div>
+    );
   }
 
   return (
     <section
-      className={`${OFC_SEC.mutedCompact} scroll-mt-24`}
+      className="scroll-mt-24 border-y border-[#E6E5E1] bg-white"
       aria-labelledby="clients-logos-heading"
     >
       {inner}

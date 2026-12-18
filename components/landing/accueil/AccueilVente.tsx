@@ -4,7 +4,7 @@ import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
 import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlerteTally';
-import { ACCUEIL_LOGOS_PARTENAIRES, getAccueilChoixMetierCards } from '@/lib/accueil-config';
+import { getAccueilChoixMetierCards } from '@/lib/accueil-config';
 import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { contactDevisHref } from '@/lib/contact-href';
 import {
@@ -88,16 +88,6 @@ export function AccueilTerrain() {
             <Link href={QUALIOPI_LEGAL.certificatPdfHref}>Certificat Qualiopi (PDF)</Link>
           </div>
         </div>
-        <ul className={styles.logos} aria-label="Références et partenaires">
-          {ACCUEIL_LOGOS_PARTENAIRES.map((logo) => (
-            <li key={logo.id}>
-              <a href={logo.href}>
-                <Image src={logo.src} width={logo.width} height={logo.height}
-                  sizes="100px" alt={logo.alt} loading="lazy" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
