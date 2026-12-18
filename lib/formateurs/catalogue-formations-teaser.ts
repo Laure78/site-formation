@@ -9,7 +9,7 @@ export const FORMATEUR_CATALOGUE_TEASER_SPECIALTY: Record<FormateurId, string> =
   'laure-olivie': 'Intelligence artificielle appliquée au BTP.',
   'marc-delcourt': 'Gestion, prix de revient et trésorerie.',
   'manuel-gomez': 'Intelligence artificielle appliquée aux métiers du bâtiment et des travaux publics.',
-  'christophe-delgery': 'Appels d’offres, conformité et IA sur le terrain.',
+  'christophe-delgery': 'Appels d’offres, conformité, automatisation et agents IA.',
   'louis-ndam': 'IA générative et management de projet (CNFPT).',
 };
 

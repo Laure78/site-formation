@@ -8,17 +8,17 @@ export type FormateurHubCardExpertise = {
 
 const HUB_CARD_EXPERTISE: Readonly<Record<FormateurId, FormateurHubCardExpertise>> = {
   'christophe-delgery': {
-    savoirFaire: 'Ingénieur (Centrale Méditerranée), spécialiste BTP',
+    savoirFaire: 'Ingénieur ESM2, automatisation et agents IA',
     casUsage:
-      'Logistique et IA — appels d’offres, conformité, CCTP et suivi de chantier',
+      'Appels d’offres, conformité documentaire, logistique chantier et automatisation',
   },
   'manuel-gomez': {
     savoirFaire: 'Dirigeant d’une entreprise de travaux publics',
     casUsage: 'Ancien conducteur de travaux',
   },
   'louis-ndam': {
-    savoirFaire: 'Formateur IA et management de projet',
-    casUsage: 'Plus de dix ans de pilotage de projets complexes',
+    savoirFaire: 'Formateur IA BTP & management de projet',
+    casUsage: 'Pilotage, reporting et appels d’offres — Grand Paris Express',
   },
   'laure-olivie': {
     savoirFaire: 'Fondatrice et coordinatrice pédagogique',

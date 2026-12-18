@@ -13,7 +13,7 @@ import { HeaderMobileNavSection } from '@/components/nav/HeaderNavDropdown';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
 import { CONTACT } from '@/lib/constants';
 import { SITE } from '@/lib/site';
-import { SITE_FORMAT_MODALITE_ENCART } from '@/lib/site-config';
+import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
 import { LINKS } from '@/lib/internal-links';
 import { headerNavLinkIsActive, type HeaderNavItem } from '@/lib/header-nav';
 
@@ -225,7 +225,7 @@ export function HeaderMobileDrawer({
               </div>
             </nav>
             <div className="shrink-0 border-t border-[#E2E8F0] bg-white px-4 py-4">
-              <p className="mb-3 text-xs font-medium text-[#64748B]">{SITE_FORMAT_MODALITE_ENCART}</p>
+              <p className="mb-3 text-xs font-medium text-[#64748B]">{SITE_FORMATION_MODALITE_ENCART}</p>
               <div className="flex flex-col gap-3">
                 <HeaderPrimaryCta
                   origin="header-mobile-drawer"

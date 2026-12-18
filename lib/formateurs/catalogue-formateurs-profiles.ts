@@ -68,12 +68,12 @@ const LOUIS_NDAM: FormateurProfile = {
   slug: 'louis-n',
   prenom: 'Louis',
   nom: 'N.',
-  intitule: 'Formateur en intelligence artificielle et management de projet',
+  intitule: 'Formateur IA BTP & Management de projet',
   parcours: LOUIS_PARCOURS_COURT,
   specialites: [
     'Pilotage de projets et reporting',
     'IA générative et analyse de données',
-    'Maîtrise d’ouvrage et ingénierie',
+    'IA et appels d’offres BTP',
     'Management des risques',
     'Formation professionnelle',
   ],
@@ -84,32 +84,35 @@ const LOUIS_NDAM: FormateurProfile = {
   formationsHubLabel: 'Formations IA BTP animées',
   experiences: [
     {
-      periode: 'Depuis 08/2021',
-      titre: 'Responsable reporting — Société des Grands Projets',
-      detail:
-        'Grand Paris Express (lignes 15 Est et 15 Ouest) : outils d’analyse, pilotage coûts et délais, coordination d’acteurs multiples.',
-    },
-    {
       periode: 'Depuis 09/2026',
       titre: 'Formateur — CNFPT (Île-de-France)',
       detail:
-        'Formations management de projet et IA pour les agents territoriaux, ateliers sur cas réels et protection des données.',
+        'Management de projet et IA pour les agents territoriaux : conception de modules, ateliers sur cas réels et sessions programmées en février et mars 2027.',
+    },
+    {
+      periode: 'Depuis 08/2021',
+      titre: 'Responsable reporting — Société des Grands Projets',
+      detail:
+        'Grand Paris Express (lignes 15 Est et 15 Ouest) : pilotage de la performance, suivi des coûts et délais, coordination multi-acteurs.',
     },
     {
       periode: '2018 – 2021',
       titre: 'Enseignant / formateur — GRETA des Yvelines',
-      detail: 'Formation d’adultes et de jeunes publics, adaptation pédagogique et évaluation des acquis.',
+      detail: 'Formation continue d’adultes, transmission des compétences et évaluation des acquis.',
     },
     {
       periode: '2013 – 2016',
       titre: 'Ingénieur projets et risques — EDF (Centre d’ingénierie thermique)',
       detail:
-        'Analyse de systèmes complexes, évaluation des risques techniques et organisationnels, études d’aide à la décision.',
+        'Évaluation des risques techniques, ingénierie et audits d’entreprises de travaux.',
     },
   ] satisfies readonly FormateurExperienceStep[],
   formationsProfessionnelles: [
     'Master 2 Management et administration des entreprises — IAE Nice (2017)',
     'Master 2 Maintenance et maîtrise des risques industriels — Université Paris-Est Créteil (2015)',
+    'Claude Academy — Anthropic (2 badges)',
+    'Certification LearningShelter — RS6110 (No-code & automation)',
+    'Préparation PMP',
   ],
   modalite:
     'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités (base : Yvelines, 78).',
@@ -156,16 +159,16 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
   id: 'christophe-delgery',
   slug: 'christophe-d',
   prenom: 'Christophe',
-  nom: 'D.',
-  intitule: 'Ingénieur BTP — logistique, conformité et intelligence artificielle',
+  /** Nom public complet — validation Laure + formateur avant prod. */
+  nom: 'Delgery',
+  intitule: 'Formateur IA BTP, automatisation et agents IA',
   parcours:
-    'Ingénieur (Centrale Méditerranée) et titulaire d’un master supply chain et systèmes d’information, il aide les professionnels du BTP à intégrer l’intelligence artificielle de façon concrète et fiable sur le terrain. Coach certifié (RNCP), formé à l’automatisation et à l’IA (Académie Millenium / Theyo), créateur de contenus assistés par IA et concepteur de sites web via l’IA, il partage des méthodes pragmatiques et vérifiables pour gagner en efficacité sur les dossiers BTP (appels d’offres, conformité, CCTP, suivi de chantier).',
+    'Ingénieur diplômé (ESM2 / Centrale Méditerranée) et ancien ingénieur principal logistique, il accompagne les équipes du BTP dans l’intégration de l’IA à leurs processus : dossiers marchés, conformité documentaire, suivi de chantier et automatisation. Formé à l’automatisation et aux agents IA (Millenium, 120 h), il anime les formations IA BTP du catalogue (niveaux 1 à 3) en présentiel selon les zones et disponibilités.',
   specialites: [
-    'Appels d’offres et conformité fournisseurs',
-    'Intégration de l’IA sur le terrain BTP',
-    'CCTP et suivi de chantier',
-    'Logistique et supply chain chantier',
-    'Automatisation et méthodes vérifiables',
+    'Appels d’offres et conformité documentaire',
+    'IA et logistique chantier',
+    'Automatisation et agents IA',
+    'Formation et accompagnement des équipes',
   ],
   domaineIds: ['numerique-ia', 'commercial', 'travaux'],
   formationCodes: [...IA_FORMATION_CODES_NIV_1_2_3],
@@ -174,31 +177,48 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
   formationsHubLabel: 'Formations IA BTP animées',
   experiences: [
     {
-      titre: 'Manager logistique — Vinci Construction et Bouygues Bâtiment',
+      periode: '2026',
+      titre: 'Neoaxess — Tunnel de Fehmarn',
+      detail: 'Formation des équipes de sécurité à l’hyperviseur Gemos.',
+    },
+    {
+      periode: '2013–2015 et 2024–2025',
+      titre: 'Neoaxess',
       detail:
-        'Équipes jusqu’à 80 personnes, budgets jusqu’à 25 M€ au sein de grands projets.',
+        'Formation aux solutions WISE et Visioaxess auprès d’opérateurs et d’agents de sécurité (périodes distinctes).',
     },
     {
-      titre: 'Product manager et référent appels d’offres complexes — Logisur (Groupe Louange)',
-      detail: 'Accompagnement de l’écosystème BTP sur les dossiers commerciaux complexes.',
+      periode: '2021–2023',
+      titre: 'Once For All / Attestation Légale',
+      detail:
+        'Formation à la plateforme Sywa et conformité documentaire des fournisseurs et sous-traitants.',
     },
     {
-      titre: 'Conformité fournisseurs — Attestation Légale (Once For All)',
-      detail: 'Référent sur la conformité et le contrôle des pièces fournisseurs.',
+      periode: '2016–2021',
+      titre: 'Logisur, Groupe Louange',
+      detail:
+        'Responsabilité produit et accompagnement des équipes logistiques et d’encadrement de chantier (LSoft et application mobile).',
     },
     {
-      titre: 'Solutions sécurité, hypervision et automatisation — Neoaxess',
-      detail: 'Product management sur des solutions de sécurité et d’automatisation.',
+      periode: '2010–2013',
+      titre: 'Vinci Construction — BATEG',
+      detail: 'Ingénieur principal logistique sur grands projets BTP.',
+    },
+    {
+      periode: '2010',
+      titre: 'Bouygues Bâtiment Île-de-France',
+      detail: 'Expérience professionnelle documentée dans le secteur de la construction.',
     },
   ] satisfies readonly FormateurExperienceStep[],
   formationsProfessionnelles: [
-    'Ingénieur — Centrale Méditerranée',
-    'Master supply chain et systèmes d’information',
-    'Coach certifié (RNCP)',
-    'Automatisation et IA — Académie Millenium / Theyo',
+    'Ingénieur — ESM2 / Centrale Méditerranée (1999)',
+    'Formation de formateurs — Unow (2019)',
+    'Coach professionnel — MHD Formation (2020)',
+    'Gestion des conflits — ISFORM (2021)',
+    'Automatisation et agents IA — Millenium (2026, 120 h)',
   ],
   modalite:
-    'Formations en présentiel — Paris et Île-de-France, Lyon, Nantes, Rennes et Bordeaux, selon les programmes et disponibilités.',
+    'Formations en présentiel — Île-de-France (inter et intra) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes, selon les programmes et disponibilités.',
   portrait: photoPortrait(PHOTOS.formateurChristopheDelgery),
   status: 'confirmed',
   publie: true,

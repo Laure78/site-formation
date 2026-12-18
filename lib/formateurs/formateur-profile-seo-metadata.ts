@@ -34,15 +34,15 @@ export const MANUEL_GOMEZ_PROFILE_SEO = {
 } as const satisfies FormateurProfileSeoMeta;
 
 export const LOUIS_NDAM_PROFILE_SEO = {
-  title: 'Louis N. | Formateur IA BTP – pilotage de projet',
+  title: 'Louis N. | Formateur IA BTP & management de projet',
   description:
     `Louis N., formateur IA spécialisé pilotage de projet et reporting BTP. Forme les PME du bâtiment en présentiel en ${ZONES_IA_META}.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const CHRISTOPHE_DELGERY_PROFILE_SEO = {
-  title: 'Christophe D. | Formateur IA BTP – appels d’offres',
+  title: 'Christophe Delgery | Formateur IA BTP et automatisation',
   description:
-    `Christophe D., formateur IA spécialisé appels d’offres et conformité BTP. Forme les PME du bâtiment en présentiel en ${ZONES_IA_META}.`,
+    'Christophe Delgery, ingénieur et formateur IA BTP spécialisé en appels d’offres, conformité documentaire, automatisation n8n et agents IA.',
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MARC_DELCOURT_PROFILE_SEO = {
@@ -64,9 +64,13 @@ export const FORMATEUR_PROFILE_SEO_BY_ID: Readonly<
 const FORMATEUR_PROFILE_SEO_BY_SLUG: Readonly<Record<string, FormateurProfileSeoMeta>> = {
   'laure-olivie': LAURE_OLIVIE_PROFILE_SEO,
   'manuel-gomez': MANUEL_GOMEZ_PROFILE_SEO,
+  'manuel-g': MANUEL_GOMEZ_PROFILE_SEO,
   'louis-ndam': LOUIS_NDAM_PROFILE_SEO,
+  'louis-n': LOUIS_NDAM_PROFILE_SEO,
   'christophe-delgery': CHRISTOPHE_DELGERY_PROFILE_SEO,
+  'christophe-d': CHRISTOPHE_DELGERY_PROFILE_SEO,
   'marc-delcourt': MARC_DELCOURT_PROFILE_SEO,
+  'marc-d': MARC_DELCOURT_PROFILE_SEO,
 };
 
 export function getFormateurProfileSeoBySlug(

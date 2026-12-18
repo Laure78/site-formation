@@ -76,11 +76,11 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
   {
     id: 'christophe-delgery',
     prenom: 'Christophe',
-    nom: 'D.',
-    expertise: 'Ingénierie et logistique de chantier',
+    nom: 'Delgery',
+    expertise: 'IA BTP, automatisation et agents IA',
     bullets: [
-      'Ingénieur diplômé de Centrale Méditerranée.',
-      'Ancien manager logistique chez VINCI Construction et Bouygues Bâtiment.',
+      'Ingénieur diplômé (ESM2 / Centrale Méditerranée).',
+      'Ancien ingénieur principal logistique chez Vinci Construction (BATEG).',
     ],
     href: LINKS.formateurChristopheDelgery,
     photo: PHOTOS.formateurChristopheDelgery,

@@ -386,7 +386,7 @@ export const PHOTOS = {
   },
   formateurChristopheDelgery: {
     src: '/images/formateurs/christophe-delgery.jpg',
-    alt: 'Christophe D., formateur IA appliquée au BTP',
+    alt: 'Christophe Delgery, formateur IA BTP et automatisation',
     width: 767,
     height: 1024,
     objectPosition: '50% 18%',

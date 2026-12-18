@@ -94,7 +94,7 @@ export function FormateurProfileCoursesByNiveau({
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Euro className="h-4 w-4 shrink-0" aria-hidden />
-                      {tarifLabel} HT / participant
+                      {tarifLabel}
                     </span>
                   </div>
                 </div>

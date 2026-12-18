@@ -526,7 +526,7 @@ function buildRegistry(): Map<string, RegistryEntry> {
     if (f) {
       const description =
         slug === 'christophe-d'
-          ? 'Christophe D., formateur IA BTP (OFC) : appels d’offres, conformité et logistique chantier. ChatGPT et Claude en présentiel IDF, organisme Qualiopi.'
+          ? 'Christophe Delgery, ingénieur et formateur IA BTP spécialisé en appels d’offres, conformité documentaire, automatisation n8n et agents IA.'
           : clampMetaDescription(
               `${f.prenom} ${f.nom}, formateur IA BTP chez Laure Olivié : ${f.intitule}. ChatGPT et Claude en présentiel Île-de-France, organisme Qualiopi.`,
             );

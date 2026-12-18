@@ -1,5 +1,5 @@
 import { faqAnswerPlainTextForSchema } from '@/lib/faq-plain-text';
-import { contentUpdatedAtToSchemaIso, FORMATEUR_PROFILE_CONTENT_UPDATED_AT } from '@/lib/content-updated-at';
+import { contentUpdatedAtToSchemaIso, getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
 import {
   getLouisNdamFaqItems,
   LOUIS_NDAM_PATH,
@@ -31,7 +31,9 @@ export function getLouisNdamPageJsonLd(
   const image =
     formateur.portrait.kind === 'photo' ? `${base}${formateur.portrait.src}` : undefined;
   const fullName = `${formateur.prenom} ${formateur.nom}`;
-  const dateModified = contentUpdatedAtToSchemaIso(FORMATEUR_PROFILE_CONTENT_UPDATED_AT);
+  const dateModified = contentUpdatedAtToSchemaIso(
+    getPillarPageContentUpdatedAt('/formateurs/louis-n'),
+  );
 
   const person: Record<string, unknown> = {
     '@type': 'Person',

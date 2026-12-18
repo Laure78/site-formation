@@ -276,11 +276,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: CHRISTOPHE_DELGERY_PATH,
         appendAuthorSuffix: false,
         keywords: [
-          'Christophe D. formateur IA BTP',
+          'Christophe Delgery formateur IA BTP',
           'Formation IA appels d’offres',
           'Formation IA conformité BTP',
           'Formation agents IA BTP',
-          'Vinci Construction',
+          'automatisation n8n BTP',
           'Île-de-France',
           'organisme de formation Laure Olivié',
         ],
