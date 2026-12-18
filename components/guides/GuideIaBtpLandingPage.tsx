@@ -40,7 +40,7 @@ export function GuideIaBtpLandingPage() {
   const portrait = PHOTOS.studioLight;
 
   return (
-    <div className="bg-white">
+    <div className="bg-white [&_a]:scroll-mt-28 [&_button]:scroll-mt-28 [&_summary]:scroll-mt-28">
       <section className="border-b border-[#DAE3F0] bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white">
         <div className="ofc-px mx-auto w-full max-w-[1220px] py-8 md:py-12">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">
