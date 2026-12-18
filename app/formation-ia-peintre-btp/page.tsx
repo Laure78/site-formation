@@ -7,7 +7,7 @@ export const revalidate = 3600;
 const PATH = '/formation-ia-peintre-btp';
 
 const SEO_DESCRIPTION =
-  'Formation IA pour le BTP : ChatGPT pour devis surfaces, relances SAV et CR peintre. Présentiel IDF, Qualiopi, financement OPCO possible selon éligibilité.';
+  'Formation IA peintre BTP : ChatGPT pour devis surfaces, relances SAV et comptes rendus. Présentiel IDF, Qualiopi, financement OPCO possible selon éligibilité.';
 
 export const metadata = createMetierBtpPageMetadata('peintre', {
   title: 'Formation IA peintre BTP en Île-de-France',

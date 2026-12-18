@@ -14,7 +14,7 @@ export const INTRA_PATH = LINKS.formationIaIntraEntrepriseBtp;
 export const INTRA_META = {
   title: 'Formation IA intra-entreprise BTP | Laure Olivié',
   description:
-    'Formez vos équipes BTP à l’IA en présentiel en Île-de-France. Formation IA pour le BTP : catalogue ou parcours sur mesure, cas métier et devis.',
+    'Formation IA intra-entreprise BTP en présentiel Île-de-France : catalogue ou parcours sur mesure, cas métier et devis. Qualiopi.',
   h1: 'Formation IA intra-entreprise : faites progresser vos équipes BTP',
   eyebrow: 'Formation IA en entreprise · BTP · Île-de-France',
   intro:

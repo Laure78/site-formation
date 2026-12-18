@@ -89,12 +89,12 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-03': {
-    metaTitle: 'Programme IA suivi de chantier',
-    h1: `Programme IA suivi de chantier : CR, DOE et relances (${dureeCatalogueParCode('NIV-03')})`,
+    metaTitle: `Formation IA conducteur de travaux (${dureeCatalogueParCode('NIV-03')})`,
+    h1: `Formation IA conducteur de travaux : CR, PPSPS, DOE et suivi de chantier (${dureeCatalogueParCode('NIV-03')})`,
     subtitle:
       'Analysez vos CCTP, produisez vos comptes rendus et organisez le suivi du chantier jusqu\'à la réception avec ChatGPT et Claude.',
     metaDescription:
-      `Programme IA suivi de chantier (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
+      `Formation IA conducteur de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
     enBref: `Le programme IA suivi de chantier apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Conducteurs de travaux',
@@ -320,7 +320,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Concevez une application adaptée à votre entreprise, sans savoir coder.',
     metaDescription:
-      'Formation IA pour le BTP : créer une application métier sur mesure avec l’IA, sans coder. 14 heures — 2 jours, présentiel Île-de-France, Qualiopi.',
+      "Créer une application métier BTP sur mesure avec l'IA, sans coder. Formation 14 h — 2 jours, présentiel Île-de-France, organisme Qualiopi.",
     enBref: `Formation IA pour le BTP : concevoir, construire et tester une application métier avec l’IA générative, sans compétence en programmation. 14 heures — 2 jours, ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}, présentiel Île-de-France uniquement. Qualiopi — Laure Olivié.`,
     publicTargets: [
       'Dirigeants de TPE et PME du BTP',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:29:04.551Z",
+  "generatedAt": "2026-12-18T15:38:45.906Z",
   "totals": {
     "analyzed": 248,
     "ok": 190,
@@ -27,7 +27,7 @@
         "/accessibilite-handicap",
         "/accessibilite-handicap"
       ],
-      "preview": "aménagements handicap pour suivre une formation ia pour le btp : parcours adapté et référente handic"
+      "preview": "aménagements handicap pour suivre une formation ia btp : parcours adapté et référente handicap ofc. "
     },
     {
       "urls": [
@@ -69,7 +69,7 @@
         "/cgv",
         "/cgv"
       ],
-      "preview": "cgv laure olivié (ofc) : inscription, tarifs, paiement, annulation, financement opco et qualiopi. fo"
+      "preview": "cgv ofc laure olivié : inscription, tarifs, paiement, annulation et financement opco selon éligibili"
     },
     {
       "urls": [
@@ -97,7 +97,7 @@
         "/contact",
         "/contact"
       ],
-      "preview": "contactez laure olivié pour devis ou échange : formation ia pour le btp en île-de-france. présentiel"
+      "preview": "contactez laure olivié pour un devis ou un échange : formations ia btp en présentiel en île-de-franc"
     },
     {
       "urls": [
@@ -118,7 +118,7 @@
         "/diagnostic-ia-btp",
         "/diagnostic-ia-btp"
       ],
-      "preview": "diagnostic ia btp gratuit : tâches automatisables, cas d'usage prioritaires et parcours adapté. form"
+      "preview": "diagnostic ia btp gratuit : tâches automatisables, cas d'usage prioritaires et parcours adapté pour "
     },
     {
       "urls": [
@@ -139,7 +139,7 @@
         "/etudes-de-cas/ffb-csfe",
         "/etudes-de-cas/ffb-csfe"
       ],
-      "preview": "étude de cas ffb et csfe : formation ia pour le btp en fédération, modules et bénéfices terrain. lau"
+      "preview": "étude de cas ffb et csfe : formation ia en fédération du bâtiment, modules et bénéfices terrain. lau"
     },
     {
       "urls": [
@@ -202,28 +202,28 @@
         "/formation-ia-btp",
         "/formation-ia-btp"
       ],
-      "preview": "formation ia pour le btp et formation ia bâtiment : claude et chatgpt sur devis, dce et chantier. pr"
+      "preview": "formation ia btp : analyse de dce, devis, cctp et comptes rendus. présentiel île-de-france, qualiopi"
     },
     {
       "urls": [
         "/formation-ia-canalisateur-tp",
         "/formation-ia-canalisateur-tp"
       ],
-      "preview": "formation ia pour le btp canalisateur tp : devis, rapports chantier, conformité. qualiopi. financeme"
+      "preview": "formation ia canalisateur tp : devis, rapports de chantier et conformité documentaire. qualiopi. fin"
     },
     {
       "urls": [
         "/formation-ia-conducteur-de-travaux",
         "/formation-ia-conducteur-de-travaux"
       ],
-      "preview": "formation ia conducteurs de travaux : cr, ppsps, doe et courriers avec chatgpt et claude. présentiel"
+      "preview": "ia conducteur de travaux : usages et prompts pour cr, ppsps, doe et courriers. guide métier, puis fi"
     },
     {
       "urls": [
         "/formation-ia-couvreur-btp",
         "/formation-ia-couvreur-btp"
       ],
-      "preview": "formation ia pour le btp : couvreurs-zingueurs en idf — devis toiture, cr chantier, dtu et appels d'"
+      "preview": "formation ia couvreur-zingueur btp en idf : devis toiture, cr chantier, dtu et appels d'offres. prés"
     },
     {
       "urls": [
@@ -237,14 +237,14 @@
         "/formation-ia-geometre-tp",
         "/formation-ia-geometre-tp"
       ],
-      "preview": "formation ia pour le btp — géomètre tp : rapports levés, devis, docs techniques. qualiopi. financeme"
+      "preview": "formation ia géomètre tp : rapports de levés, devis et documents techniques. qualiopi. financement o"
     },
     {
       "urls": [
         "/formation-ia-gros-oeuvre-btp",
         "/formation-ia-gros-oeuvre-btp"
       ],
-      "preview": "formation ia pour le btp — entreprises de gros œuvre : dce, planning et coordination des lots. prése"
+      "preview": "formation ia gros œuvre btp : dce, planning et coordination des lots pour les entreprises. présentie"
     },
     {
       "urls": [
@@ -300,7 +300,7 @@
         "/livret-accueil-stagiaire",
         "/livret-accueil-stagiaire"
       ],
-      "preview": "livret d'accueil stagiaire ofc : déroulement, évaluation, accessibilité et contacts. formation ia po"
+      "preview": "livret d'accueil stagiaire ofc : déroulement, évaluation, accessibilité et contacts. sessions présen"
     },
     {
       "urls": [
@@ -314,7 +314,7 @@
         "/mentions-legales",
         "/mentions-legales"
       ],
-      "preview": "mentions légales du site laure olivié : marque commerciale, éditeur ofc création d'entreprise, siège"
+      "preview": "mentions légales laure olivié : marque commerciale, éditeur ofc création d'entreprise, siège paris, "
     },
     {
       "urls": [
@@ -384,7 +384,7 @@
         "/partenaires",
         "/partenaires"
       ],
-      "preview": "références ffb, csfe et partenaires : laure olivié anime une formation ia pour le btp concrète auprè"
+      "preview": "références ffb, csfe et partenaires : laure olivié anime des formations ia concrètes auprès des rése"
     },
     {
       "urls": [
@@ -398,21 +398,21 @@
         "/prendre-rdv",
         "/prendre-rdv"
       ],
-      "preview": "réservez 30 min avec laure olivié : formation ia pour le btp, devis, chantiers et appels d’offres. v"
+      "preview": "réservez 30 min avec laure olivié : formations ia btp, devis, chantiers et appels d'offres. visio dé"
     },
     {
       "urls": [
         "/prompts-ia-conducteur-travaux",
         "/prompts-ia-conducteur-travaux"
       ],
-      "preview": "20 prompts ia conducteur de travaux : cr, ppsps, réserves, courriers moe. copier-coller chatgpt/clau"
+      "preview": "20 prompts ia conducteur de travaux : cr, ppsps, réserves, courriers moe. à copier-coller dans chatg"
     },
     {
       "urls": [
         "/qualiopi",
         "/qualiopi"
       ],
-      "preview": "qualiopi organisme de formation laure olivié : certificat actions de formation, nda et preuve publiq"
+      "preview": "qualiopi ofc laure olivié : certificat actions de formation, nda et preuve publique. organisme ia bt"
     },
     {
       "urls": [
@@ -440,14 +440,14 @@
         "/ressources/bibliotheque-skills",
         "/ressources/bibliotheque-skills"
       ],
-      "preview": "bibliothèque skills claude gratuits pour le btp : cr, dce, mémoire, ppsps et doe (.skill). formation"
+      "preview": "bibliothèque skills claude gratuits pour le btp : cr, dce, mémoire, ppsps et doe (.skill). télécharg"
     },
     {
       "urls": [
         "/ressources/guide-assistants-travaux-ofc",
         "/ressources/guide-assistants-travaux-ofc"
       ],
-      "preview": "guide pdf assistants travaux : 12 missions (ppsps, cr, doe, dgd) avec l’ia. formation ia pour le btp"
+      "preview": "guide pdf assistants travaux : 12 missions (ppsps, cr, doe, dgd) avec l’ia. pdf gratuit ofc qualiopi"
     },
     {
       "urls": [
@@ -489,7 +489,7 @@
         "/ressources/ia-btp",
         "/ressources/ia-btp"
       ],
-      "preview": "guides et ressources formation ia pour le btp : cas d'usage, chatgpt, devis automatisés. contenus po"
+      "preview": "guides et ressources ia btp : cas d'usage, chatgpt et devis automatisés. contenus pour dirigeants et"
     },
     {
       "urls": [

@@ -40,8 +40,8 @@ export function getPublishedFormations(at: Date = new Date()): readonly Formatio
 /** Meta description page `/formations` — 25–160 car. (Bing / Google SERP). */
 export function getCataloguePageMetaDescription(at: Date = new Date()): string {
   const raw = isFormationCataloguePublished('NIV-03', at)
-    ? 'Formation IA pour le BTP : catalogue Qualiopi (devis, AO, chantier, Claude, applications métier, MOE). Présentiel IDF — financement Constructys selon éligibilité.'
-    : 'Formation IA pour le BTP : catalogue Qualiopi (devis, AO, Claude, applications métier, MOE). Présentiel IDF — financement Constructys selon éligibilité.';
+    ? 'Catalogue des formations IA BTP Qualiopi : devis, appels d’offres, chantier, Claude, applications métier et MOE. Présentiel IDF — Constructys selon éligibilité.'
+    : 'Catalogue des formations IA BTP Qualiopi : devis, appels d’offres, Claude, applications métier et MOE. Présentiel IDF — Constructys selon éligibilité.';
   return clampMetaDescription(raw);
 }
 

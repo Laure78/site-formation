@@ -30,7 +30,7 @@ export const ISOLATION_SOURCES_OFFICIELLES = [
 export const ISOLATION_SEO = {
   title: 'IA isolation : fiches et dossiers chantier',
   description:
-    'Formation IA entreprise d’isolation : fiches produits, exigences et dossiers sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA entreprise d’isolation : fiches produits, exigences et dossiers sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Formation IA pour les entreprises d’isolation',
   openGraphTitle: 'Formation IA entreprise d’isolation BTP',
 } as const;

@@ -14,7 +14,7 @@ export const TUTO_MEMOIRE_TECHNIQUE: TutoData = {
 
   metaTitle: 'Tuto skill Mémoire Technique BTP : assistant Claude AO',
   metaDescription:
-    'Tuto mémoire technique BTP : créez un skill Claude pour rédiger vos mémoires AO, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto mémoire technique BTP : créez un skill Claude pour rédiger vos mémoires AO, sous relecture métier. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'mémoire technique BTP',
     'skill Claude mémoire technique',

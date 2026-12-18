@@ -85,8 +85,8 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Fondamentaux de l'intelligence artificielle](${BASE}/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](${BASE}/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](${BASE}/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).
-- [Formation IA conducteur de travaux](${BASE}/formation-ia-conducteur-de-travaux) : usages et prompts pour conducteurs de travaux.
-- [Programme IA suivi de chantier](${BASE}/formations/ia-conduite-travaux-suivi-chantier) : fiche catalogue 7 h suivi de chantier.
+- [IA conducteur de travaux : usages et prompts](${BASE}/formation-ia-conducteur-de-travaux) : guide métier (usages, prompts).
+- [Formation IA conducteur de travaux](${BASE}/formations/ia-conduite-travaux-suivi-chantier) : fiche catalogue 7 h, conduite de travaux et suivi de chantier.
 - [Formation IA maîtrise d'œuvre (MOE)](${BASE}/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](${BASE}/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.

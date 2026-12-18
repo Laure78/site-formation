@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 const PAGE_TITLE = 'Réclamations | Laure Olivié';
 const PAGE_DESCRIPTION =
-  'Déposez une réclamation OFC : canaux, délais (48 h et 15 jours ouvrés) et recours. Organisme Qualiopi — formation IA pour le BTP en présentiel en IDF.';
+  'Déposez une réclamation OFC : canaux, délais (48 h et 15 jours ouvrés) et recours. Organisme Qualiopi — formations IA BTP en présentiel en IDF.';
 
 export const metadata = createPageMetadata({
   title: PAGE_TITLE,

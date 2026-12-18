@@ -13,7 +13,7 @@ const PAGE_PATH = LINKS.reglementInterieur;
 const PAGE_URL = siteAbsoluteUrl(PAGE_PATH);
 const PAGE_TITLE = 'Règlement intérieur | Laure Olivié';
 const PAGE_DESCRIPTION =
-  'Règlement intérieur OFC applicable aux stagiaires : discipline, sécurité, IA et réclamations. Qualiopi — formation IA pour le BTP en présentiel en IDF.';
+  'Règlement intérieur OFC applicable aux stagiaires : discipline, sécurité, IA et réclamations. Qualiopi — formations IA BTP en présentiel en IDF.';
 
 export const metadata = createPageMetadata({
   title: PAGE_TITLE,

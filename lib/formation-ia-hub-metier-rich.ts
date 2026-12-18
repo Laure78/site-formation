@@ -13,7 +13,7 @@ const HUB_PLATRERIE: FormationIaMetierDynamicConfig = {
   path: '/formation-ia/platrerie-cloisons-faux-plafonds',
   seoTitle: 'Formation IA plâtrerie BTP : cloisons, DTU 25',
   seoDescription:
-    'Formation IA plâtrerie BTP : cloisons, faux plafonds et DTU 25 plus clairs, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA plâtrerie BTP : cloisons, faux plafonds et DTU 25 plus clairs, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   keywords: [
     'formation IA plâtrerie BTP',
     'formation IA plaquiste',

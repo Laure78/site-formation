@@ -35,7 +35,7 @@ import { SITE_CONFIG } from '../lib/seo';
 import { getBlogIndexMetadata, getBlogCategoryMetadata } from '../lib/blog-metadata';
 import { BLOG_CATEGORIES, type BlogCategoryId } from '../lib/blog';
 import { BLOG_CATEGORY_PATH_SLUGS } from '../lib/blog-index-urls';
-import { CAS_CLIENTS_HUB } from '../lib/cas-clients';
+import { CAS_CLIENTS, CAS_CLIENTS_HUB, casClientPath } from '../lib/cas-clients';
 import { getHubFormateurProfileBySlug } from '../lib/formateurs/get-formateurs';
 import { DEPARTEMENT_PAGES } from '../lib/departement-pages';
 import { SERVICE_AREAS } from '../lib/service-areas';
@@ -69,6 +69,10 @@ import { TUTO_SKILL_PIC_META, TUTO_SKILL_PIC_PATH } from '../lib/tuto-skill-pic-
 import { buildMdxBlogMetadata } from '../lib/blog-mdx';
 import { LINKS } from '../lib/internal-links';
 import { readdirSync, statSync } from 'node:fs';
+import {
+  buildAoAvisMetaDescription,
+  buildAoListeMetaDescription,
+} from '../lib/ao/avis-metadata';
 
 const ROOT = process.cwd();
 const BASE = (SITE_CONFIG.url || 'https://www.laureolivie.fr').replace(/\/$/, '');
@@ -600,6 +604,13 @@ function buildRegistry(): Map<string, RegistryEntry> {
     descriptionFinal: true,
     sourceFile: 'lib/cas-clients.ts',
   });
+  for (const fiche of CAS_CLIENTS) {
+    m.set(normUrl(casClientPath(fiche.slug)), {
+      description: fiche.metaDescription,
+      descriptionFinal: true,
+      sourceFile: 'lib/cas-clients.ts',
+    });
+  }
 
   m.set(normUrl('/formation-ia-bureau-etudes-btp'), {
     description: BUREAU_ETUDES_SEO.description,
@@ -740,6 +751,7 @@ function classifyPageType(url: string): string {
   if (url === '/a-propos') return 'À propos';
   if (url === '/contact') return 'Contact';
   if (url.startsWith('/auth') || url.includes('connexion')) return 'Auth / espace privé';
+  if (url.startsWith('/appels-offres')) return 'Veille appels d’offres';
   return 'Autre';
 }
 
@@ -800,17 +812,36 @@ function scoreGeo(desc: string, pageType: string): number {
   return Math.max(0, Math.min(10, s));
 }
 
-function detectAnomalies(desc: string, isDupe: boolean, pageType: string): string[] {
+function detectAnomalies(
+  desc: string,
+  isDupe: boolean,
+  pageType: string,
+  url = '',
+): string[] {
   const a: string[] = [];
   if (desc.startsWith('(ressource fichier')) return [];
   if (!desc) a.push('absente');
   const len = desc.length;
   if (len > 160) a.push(`longueur ${len} (>160)`);
-  if (len < 100 && !pageType.includes('Auth')) a.push(`courte ${len}`);
-  if (len >= 100 && len < 140 && !pageType.includes('Auth')) a.push(`sous 140 car.`);
+  if (len < 100 && !pageType.includes('Auth') && pageType !== 'Veille appels d’offres') {
+    a.push(`courte ${len}`);
+  }
+  if (len >= 100 && len < 140 && !pageType.includes('Auth') && pageType !== 'Veille appels d’offres') {
+    a.push(`sous 140 car.`);
+  }
   if (isDupe) a.push('doublon exact');
   if (!/[.!?]$/.test(desc.trim()) && desc) a.push('ponctuation finale');
   for (const w of FORBIDDEN) if (desc.includes(w)) a.push(`interdit:${w}`);
+  // Anti-cannibalisation : requête pilier réservée à /formation-ia-btp (et hub IDF si variante géo).
+  const path = normUrl(url);
+  if (
+    /formation ia pour le btp/i.test(desc) &&
+    path !== '/formation-ia-btp' &&
+    path !== '/formation-ia-btp-ile-de-france' &&
+    !path.startsWith('/blog/ia-pour-le-btp')
+  ) {
+    a.push('pilier « Formation IA pour le BTP » hors URL propriétaire');
+  }
   return a;
 }
 
@@ -900,6 +931,47 @@ async function main() {
       });
       continue;
     }
+    // Fiches avis AO : meta générée au runtime (DB) — template déterministe pour l’audit.
+    if (/^\/appels-offres\/avis\//.test(url)) {
+      const id = url.split('/').pop() || 'avis';
+      const titre = id.replace(/^boamp--|^ted--|^decp--/i, '').replace(/-/g, ' ');
+      resolved.set(url, {
+        description: buildAoAvisMetaDescription({
+          titre: `Avis marché public ${titre}`,
+          famille: 'travaux',
+          acheteur: null,
+          departement: null,
+          dateLimite: null,
+        }),
+        descriptionFinal: true,
+        sourceFile: 'lib/ao/avis-metadata.ts (dynamique DB)',
+      });
+      continue;
+    }
+    // Hubs/départements AO : generateMetadata dynamique — même helper que le runtime.
+    if (/^\/appels-offres\/(travaux|architecture-ingenierie)(\/|$)/.test(url)) {
+      const parts = url.split('/').filter(Boolean);
+      const famille = parts[1] === 'architecture-ingenierie' ? 'archi_inge' : 'travaux';
+      const dept = parts[2]
+        ? parts[2]
+            .split('-')
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(' ')
+        : famille === 'archi_inge'
+          ? 'France (CPV 71)'
+          : 'France (CPV 45)';
+      resolved.set(url, {
+        description: buildAoListeMetaDescription({
+          count: 0,
+          famille,
+          scopeLabel: dept,
+          maj: null,
+        }),
+        descriptionFinal: true,
+        sourceFile: 'lib/ao/avis-metadata.ts (buildAoListeMetaDescription)',
+      });
+      continue;
+    }
     const reg = registry.get(normUrl(url));
     if (reg) {
       resolved.set(url, reg);
@@ -928,7 +1000,7 @@ async function main() {
     const pageType = classifyPageType(url);
     const keyword = guessKeyword(url, pageType);
     const intent = guessIntent(pageType);
-    const anomalies = detectAnomalies(descBefore, isDupe, pageType);
+    const anomalies = detectAnomalies(descBefore, isDupe, pageType, url);
     const seoBefore = scoreSeo(descBefore, pageType, isDupe, url);
     const geoBefore = scoreGeo(descBefore, pageType);
     const needsFix = anomalies.length > 0 && !pageType.includes('Auth');

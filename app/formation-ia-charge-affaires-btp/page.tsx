@@ -44,7 +44,7 @@ const COURSE_JSON_LD: Record<string, unknown> = {
   ...buildFormationFicheCourseJsonLd({
     name: "Formation IA pour Chargé d'Affaires BTP",
     description:
-      'Formation IA chargé d’affaires BTP : chiffrage, DCE et relances plus fluides, sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+      'Formation IA chargé d’affaires BTP : chiffrage, DCE et relances plus fluides, sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
     path: PATH,
     educationalLevel: 'Advanced',
     organizationId: `${BASE_URL}/#organization`,
@@ -77,7 +77,7 @@ const COURSE_JSON_LD: Record<string, unknown> = {
 export const metadata = createMetierBtpPageMetadata('chargé d\'affaires', {
   title: SEO_TITLE,
   description:
-    'Formation IA chargé d’affaires BTP : chiffrage, DCE et relances plus fluides, sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA chargé d’affaires BTP : chiffrage, DCE et relances plus fluides, sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   descriptionFinal: true,
   path: PATH,
   keywords: [

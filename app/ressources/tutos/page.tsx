@@ -24,7 +24,7 @@ function pdfHref(pdfFile: string): string {
 export const metadata: Metadata = createPageMetadata({
   title: 'Tutos PDF IA BTP gratuits — Claude & DCE',
   description:
-    'Tutos PDF IA BTP : mémoire technique, DCE, DUERP et chantier, gratuits, actionnables, sans inscription. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tutos PDF IA BTP : mémoire technique, DCE, DUERP et chantier, gratuits, actionnables, sans inscription. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   path: PATH,
   openGraphType: 'website',
   appendAuthorSuffix: false,

@@ -14,7 +14,7 @@ export const TUTO_TRI_DCE_CLAUDE_CHROME: TutoData = {
 
   metaTitle: 'Tuto Claude in Chrome BTP : trie tes DCE BOAMP en automatique',
   metaDescription:
-    'Tuto tri DCE Claude in Chrome : filtrez le BOAMP automatiquement chaque matin selon vos 5 critères. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto tri DCE Claude in Chrome : filtrez le BOAMP automatiquement chaque matin selon vos 5 critères. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'Claude in Chrome',
     'extension Claude Chrome',

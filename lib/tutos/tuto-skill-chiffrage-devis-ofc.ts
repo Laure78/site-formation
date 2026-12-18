@@ -14,7 +14,7 @@ export const TUTO_SKILL_CHIFFRAGE_DEVIS_OFC: TutoData = {
 
   metaTitle: 'Tuto skill chiffrage devis BTP : BPU en 30 min',
   metaDescription:
-    'Tuto skill chiffrage devis BTP : métré → devis Word/Excel (BPU, TVA) en 30 min. Formation IA pour le BTP, présentiel IDF, Qualiopi — tuto gratuit.',
+    'Tuto skill chiffrage devis BTP : métré → devis Word/Excel (BPU, TVA) en 30 min. Présentiel IDF, Qualiopi — téléchargez le tuto gratuit.',
   keywords: [
     'chiffrage devis BTP',
     'skill Claude devis',

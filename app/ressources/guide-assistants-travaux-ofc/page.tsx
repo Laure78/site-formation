@@ -23,7 +23,7 @@ const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 const META_TITLE = 'Guide assistants travaux IA — 12 missions | Laure Olivié';
 /** Meta ≤ 160 car. + expression clé formation IA */
 const META_DESCRIPTION =
-  'Guide PDF assistants travaux : 12 missions (PPSPS, CR, DOE, DGD) avec l’IA. Formation IA pour le BTP, présentiel Île-de-France, Qualiopi — PDF gratuit.';
+  'Guide PDF assistants travaux : 12 missions (PPSPS, CR, DOE, DGD) avec l’IA. PDF gratuit OFC Qualiopi — validation métier obligatoire.';
 
 export const metadata = createPageMetadata({
   title: META_TITLE,

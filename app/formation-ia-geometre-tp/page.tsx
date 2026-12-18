@@ -24,7 +24,7 @@ const PATH = '/formation-ia-geometre-tp';
 export const metadata = createPageMetadata({
   title: 'Formation IA Géomètre TP Île-de-France',
   description:
-    'Formation IA pour le BTP — géomètre TP : rapports levés, devis, docs techniques. Qualiopi. Financement OPCO possible selon éligibilité. Île-de-France.',
+    'Formation IA géomètre TP : rapports de levés, devis et documents techniques. Qualiopi. Financement OPCO possible selon éligibilité. Île-de-France.',
   descriptionFinal: true,
   path: PATH,
   keywords: [

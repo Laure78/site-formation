@@ -19,7 +19,7 @@ const PATH = LINKS.bibliothequeSkills;
 const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 
 const PAGE_META_DESCRIPTION =
-  'Bibliothèque skills Claude gratuits pour le BTP : CR, DCE, mémoire, PPSPS et DOE (.skill). Formation IA pour le BTP — téléchargement, organisme Qualiopi.';
+  'Bibliothèque skills Claude gratuits pour le BTP : CR, DCE, mémoire, PPSPS et DOE (.skill). Téléchargement gratuit, organisme Qualiopi.';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Bibliothèque skills Claude BTP',

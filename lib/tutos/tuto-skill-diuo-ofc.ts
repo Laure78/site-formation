@@ -14,7 +14,7 @@ export const TUTO_SKILL_DIUO_OFC: TutoData = {
 
   metaTitle: 'Tuto skill DIUO : pièces SPS pour ton lot en 30 min',
   metaDescription:
-    'Tuto skill DIUO SPS : préparer la liasse pièces lot en 30 min avec Claude. Formation IA pour le BTP, présentiel Île-de-France, Qualiopi — tuto gratuit.',
+    'Tuto skill DIUO SPS : préparer la liasse pièces lot en 30 min avec Claude. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'DIUO BTP',
     'dossier intervention ultérieure ouvrage',

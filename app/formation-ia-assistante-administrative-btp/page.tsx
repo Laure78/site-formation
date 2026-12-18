@@ -27,7 +27,7 @@ const PATH = '/formation-ia-assistante-administrative-btp';
 export const metadata = createMetierBtpPageMetadata('assistante administrative', {
   title: 'IA admin & gestion BTP — courriers',
   description:
-    'Formation IA pour le BTP : assistantes admin et de gestion — courriers, facturation, relances, DGD, DC4. Présentiel IDF, Qualiopi, OPCO selon éligibilité.',
+    'Formation IA assistantes administratives BTP : courriers, facturation, relances, DGD et DC4. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.',
   descriptionFinal: true,
   path: PATH,
   keywords: [

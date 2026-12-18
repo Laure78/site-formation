@@ -156,9 +156,9 @@ async function main() {
       process.exitCode = 1;
       return;
     }
-    const { sql, repaired } = await recalculerEtRepareStatuts(client);
+    const { sql, repaired, forcedClosed } = await recalculerEtRepareStatuts(client);
     console.log(
-      `${status === 'success' ? 'OK' : 'PARTIAL'} (recalcul SQL=${sql ?? '—'} · réparation JS=${repaired})`
+      `${status === 'success' ? 'OK' : 'PARTIAL'} (recalcul SQL=${sql ?? '—'} · réparation JS=${repaired} · indexable forcé clôturés=${forcedClosed})`
     );
     if (status === 'partial') {
       console.warn('Import partiel : ne pas présenter comme synchronisation complète.');

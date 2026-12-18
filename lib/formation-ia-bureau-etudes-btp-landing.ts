@@ -21,7 +21,7 @@ export const FORMATION_IA_BUREAU_ETUDES_BTP_PATH =
 export const BUREAU_ETUDES_SEO = {
   title: "IA bureau d'études BTP : DCE et exigences",
   description:
-    "Formation IA bureau d'études BTP : croiser DCE, tableaux d'exigences et clarifications sous validation. Formation IA pour le BTP. Présentiel IDF, Qualiopi.",
+    "Formation IA bureau d'études BTP : croiser DCE, tableaux d'exigences et clarifications sous validation. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.",
   h1: "Formation IA pour les bureaux d'études BTP",
   openGraphTitle: "Formation IA bureau d'études BTP — DCE et exigences",
 } as const;

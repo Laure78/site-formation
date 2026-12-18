@@ -14,7 +14,7 @@ export const TUTO_PPSPS: TutoData = {
 
   metaTitle: 'Tuto skill PPSPS BTP : Plan Particulier Sécurité 30 min',
   metaDescription:
-    'Tuto skill Claude PPSPS : Plan Particulier de Sécurité chantier en 30 min. Formation IA pour le BTP, présentiel Île-de-France, Qualiopi — tuto gratuit.',
+    'Tuto skill Claude PPSPS : Plan Particulier de Sécurité chantier en 30 min. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'PPSPS BTP',
     'Plan Particulier Sécurité Protection Santé',

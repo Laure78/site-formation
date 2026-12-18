@@ -24,7 +24,7 @@ const PATH = '/formation-ia-canalisateur-tp';
 export const metadata = createPageMetadata({
   title: 'Formation IA Canalisateur TP Île-de-France',
   description:
-    'Formation IA pour le BTP canalisateur TP : devis, rapports chantier, conformité. Qualiopi. Financement OPCO possible selon éligibilité. Île-de-France.',
+    'Formation IA canalisateur TP : devis, rapports de chantier et conformité documentaire. Qualiopi. Financement OPCO possible selon éligibilité. Île-de-France.',
   descriptionFinal: true,
   path: PATH,
   keywords: [

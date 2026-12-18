@@ -105,7 +105,7 @@ const courseJsonLd = {
   audience: {
     '@type': 'Audience',
     audienceType:
-      "Professionnels du BTP — dirigeants de TPE et PME du bâtiment, conducteurs de travaux, chargés d'affaires, fonctions support",
+      "Professionnels du BTP — dirigeants de PME du bâtiment et des travaux publics, conducteurs de travaux, chargés d'affaires, fonctions support",
   },
   instructor: {
     '@type': 'Person',

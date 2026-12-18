@@ -14,7 +14,7 @@ export const TUTO_SKILL_METRE_EXCEL_OFC: TutoData = {
 
   metaTitle: 'Tuto skill métré Excel BTP : quantités traçables en 45 min',
   metaDescription:
-    'Tuto skill métré Excel BTP : quantités traçables, formules visibles et récap DPGF/BPU, sous contrôle. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto skill métré Excel BTP : quantités traçables, formules visibles et récap DPGF/BPU, sous contrôle. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'métré Excel BTP',
     'skill Claude métré',

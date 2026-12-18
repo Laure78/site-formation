@@ -36,7 +36,7 @@ export const METALLERIE_SOURCES_OFFICIELLES = [
 export const METALLERIE_SEO = {
   title: 'IA métallerie : serrurerie et devis',
   description:
-    'Formation IA métallerie et serrurerie : devis, CCTP, fournisseurs et suivi pose sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA métallerie et serrurerie : devis, CCTP, fournisseurs et suivi pose sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Formation IA pour les entreprises de métallerie et de serrurerie',
   openGraphTitle: 'Formation IA métallerie & serrurerie BTP',
 } as const;

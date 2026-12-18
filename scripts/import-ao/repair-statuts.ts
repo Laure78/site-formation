@@ -45,8 +45,10 @@ async function main() {
   }
 
   if (withSql) {
-    const { sql, repaired } = await recalculerEtRepareStatuts(client);
-    console.log(`recalcul SQL=${sql ?? '—'} · réparation JS=${repaired}`);
+    const { sql, repaired, forcedClosed } = await recalculerEtRepareStatuts(client);
+    console.log(
+      `recalcul SQL=${sql ?? '—'} · réparation JS=${repaired} · indexable forcé clôturés=${forcedClosed}`
+    );
     return;
   }
 

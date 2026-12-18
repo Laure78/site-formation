@@ -16,7 +16,7 @@ const FILE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${FILE_HREF}`;
 
 const META_TITLE = 'Guide dirigeant BTP : 6 leviers IA';
 const META_DESCRIPTION =
-  'Guide PDF dirigeant BTP : 6 leviers IA (Go/No-Go, marge, litiges, RH) + 24 prompts. Formation IA pour le BTP, présentiel Île-de-France, Qualiopi — gratuit.';
+  'Guide PDF dirigeant BTP : 6 leviers IA (Go/No-Go, marge, litiges, RH) + 24 prompts. Téléchargement gratuit OFC Qualiopi.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

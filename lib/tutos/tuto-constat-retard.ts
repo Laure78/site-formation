@@ -14,7 +14,7 @@ export const TUTO_CONSTAT_RETARD: TutoData = {
 
   metaTitle: 'Tuto skill Constat de retard BTP : courrier en 8 min Claude',
   metaDescription:
-    'Tuto constat de retard BTP : courrier de réserves plus rapide avec Claude AI, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto constat de retard BTP : courrier de réserves plus rapide avec Claude AI, sous relecture métier. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'constat de retard BTP',
     'courrier de réserves BTP',

@@ -147,12 +147,14 @@ export function refreshAvisDerived<
  * Indexabilité SEO (sitemap + robots) :
  * uniquement avis **en cours**, département **IDF**, résumé non vide.
  * Avis clôturés / attribués / hors IDF / sans résumé → noindex,follow et exclus du sitemap.
+ * Règle absolue : `cloture` | `attribue` ⇒ jamais indexable (Option A SEO 18/12/2026).
  */
 export function computeIndexable(avis: {
   statut: AoStatut;
   departement: string | null;
   resume: string | null;
 }): boolean {
+  if (avis.statut === 'cloture' || avis.statut === 'attribue') return false;
   return (
     avis.statut === 'en_cours' &&
     Boolean(avis.departement && IDF_SET.has(avis.departement)) &&

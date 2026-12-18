@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 
 const SEO_TITLE = 'Formation IA pour Étancheur — ChatGPT BTP';
 const SEO_DESCRIPTION =
-  'Formation IA étancheur : devis, CCTP et mémoires techniques plus structurés, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.';
+  'Formation IA étancheur : devis, CCTP et mémoires techniques plus structurés, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.';
 
 export const metadata = createPageMetadata({
   title: SEO_TITLE,

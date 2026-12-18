@@ -115,7 +115,7 @@ export type ApplicationMetierNiveauUx = {
 export const PARCOURS_APPLICATIONS_METIER = {
   metaTitle: 'Création d’applications BTP : parcours 21 h',
   metaDescription:
-    'Parcours Création d’applications BTP en 3 niveaux (21 h) : créer, connecter et industrialiser une application avec l’IA. Formation IA pour le BTP, Qualiopi.',
+    'Parcours Création d’applications BTP en 3 niveaux (21 h) : créer, connecter et industrialiser une application avec l’IA. Présentiel IDF, Qualiopi.',
   h1: 'Création d’applications BTP avec l’intelligence artificielle',
   messagePrincipal:
     'Vos processus métier reposent encore sur des fichiers Excel, des e-mails et des tâches manuelles ?',

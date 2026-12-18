@@ -39,7 +39,7 @@ export function FormationsCatalogueMaquetteHero() {
             id="formations-catalogue-hero-h1"
             className="mt-3 font-display text-[clamp(1.75rem,1.2rem+2.2vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-[#101936] text-balance"
           >
-            L’IA au service de vos métiers du BTP
+            Catalogue des formations IA pour les métiers du BTP
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
             Devis, appels d&apos;offres, conduite de travaux : des formations concrètes et directement

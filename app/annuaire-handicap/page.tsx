@@ -19,7 +19,8 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'Annuaire handicap — OFC formation BTP',
   description:
-    "Annuaire handicap : AGEFIPH, MDPH, accompagnement. Contacts utiles pour les stagiaires en situation de handicap en formation IA pour le BTP, OFC.",
+    "Annuaire handicap : AGEFIPH, MDPH, accompagnement. Contacts utiles pour les stagiaires en situation de handicap lors des sessions IA BTP d'OFC en Île-de-France.",
+  descriptionFinal: true,
   path: '/annuaire-handicap',
   keywords: ['handicap formation professionnelle', 'AGEFIPH', 'MDPH', 'formation IA appliquée au bâtiment'],
 });

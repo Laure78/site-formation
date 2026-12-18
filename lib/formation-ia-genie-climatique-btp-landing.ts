@@ -22,7 +22,7 @@ export const FORMATION_IA_GENIE_CLIMATIQUE_BTP_PATH =
 export const GENIE_CLIMATIQUE_SEO = {
   title: 'IA génie climatique : CVC et chauffagiste',
   description:
-    'Formation IA génie climatique et CVC : CCTP, fiches techniques, rapports et DOE sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA génie climatique et CVC : CCTP, fiches techniques, rapports et DOE sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Formation IA pour le génie climatique, le CVC et les entreprises chauffagistes',
   openGraphTitle: 'IA génie climatique / CVC — formation documentaire BTP',
 } as const;

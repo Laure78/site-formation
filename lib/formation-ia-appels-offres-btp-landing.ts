@@ -19,7 +19,7 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
     title: 'IA appels d\'offres BTP : DCE et mémoire',
     titleAbsolute: 'IA appels d\'offres BTP : DCE et mémoire | Laure Olivié',
     description:
-      'Formation IA appels d’offres BTP : DCE, CCTP et mémoire technique plus clairs, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+      'Formation IA appels d’offres BTP : DCE, CCTP et mémoire technique plus clairs, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
     openGraphTitle: 'IA appels d\'offres BTP : DCE et mémoire',
     keywords: [
       'formation IA appels d\'offres BTP',

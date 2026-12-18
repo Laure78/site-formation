@@ -185,7 +185,7 @@ export function casClientPath(slug: string): string {
 export const CAS_CLIENTS_HUB = {
   metaTitle: "Cas clients IA BTP et maîtrise d'œuvre | Laure Olivié",
   metaDescription:
-    "Découvrez des cas clients de formations IA pour le BTP et la maîtrise d'œuvre : devis, appels d'offres, comptes rendus et chantier. Prenez RDV.",
+    "Découvrez des cas clients de formations IA BTP et maîtrise d'œuvre : devis, appels d'offres, comptes rendus et chantier. Prenez RDV.",
   /** Eyebrow au-dessus du H1 (maquette). */
   eyebrow: 'Cas clients',
   h1: 'Des besoins métier réels. Des applications IA concrètes.',

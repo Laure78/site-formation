@@ -14,7 +14,7 @@ export const TUTO_DUERP: TutoData = {
 
   metaTitle: 'Tuto skill DUERP : rédige ton Document Unique en 30 min',
   metaDescription:
-    'Tuto DUERP BTP : skill Claude pour structurer et prioriser votre Document Unique, sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto DUERP BTP : skill Claude pour structurer et prioriser votre Document Unique, sous validation métier. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'DUERP BTP',
     'Document Unique Évaluation Risques Professionnels',

@@ -38,8 +38,8 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 - [Fondamentaux de l'intelligence artificielle](https://www.laureolivie.fr/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](https://www.laureolivie.fr/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](https://www.laureolivie.fr/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).
-- [Formation IA conducteur de travaux](https://www.laureolivie.fr/formation-ia-conducteur-de-travaux) : usages et prompts pour conducteurs de travaux.
-- [Programme IA suivi de chantier](https://www.laureolivie.fr/formations/ia-conduite-travaux-suivi-chantier) : fiche catalogue 7 h suivi de chantier.
+- [IA conducteur de travaux : usages et prompts](https://www.laureolivie.fr/formation-ia-conducteur-de-travaux) : guide métier (usages, prompts).
+- [Formation IA conducteur de travaux](https://www.laureolivie.fr/formations/ia-conduite-travaux-suivi-chantier) : fiche catalogue 7 h, conduite de travaux et suivi de chantier.
 - [Formation IA maîtrise d'œuvre (MOE)](https://www.laureolivie.fr/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](https://www.laureolivie.fr/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](https://www.laureolivie.fr/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.

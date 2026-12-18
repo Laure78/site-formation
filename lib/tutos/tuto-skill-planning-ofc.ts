@@ -14,7 +14,7 @@ export const TUTO_SKILL_PLANNING_OFC: TutoData = {
 
   metaTitle: 'Tuto skill planning chantier : recalage en 30 min',
   metaDescription:
-    'Tuto skill planning chantier BTP : chemin critique, aléas et note d’impact Excel avec Claude. Formation IA pour le BTP — PDF gratuit pas à pas.',
+    'Tuto skill planning chantier BTP : chemin critique, aléas et note d’impact Excel avec Claude. PDF gratuit OFC Qualiopi — pas à pas.',
   keywords: [
     'planning chantier',
     'recalage planning BTP',

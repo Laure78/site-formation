@@ -143,14 +143,35 @@ export async function repairStatutsFromSignals(
   return { scanned: rows.length, updated, errors };
 }
 
-/** SQL recalcul + filet JS (préserve attributions même sans migration 081). */
+/**
+ * Filet SEO Option A : force `indexable=false` sur clôturés/attribués encore indexables.
+ * Utile si la migration 084 n’est pas encore appliquée, ou après un import partiel.
+ */
+export async function forceIndexableFalseForClosed(
+  client: SupabaseClient
+): Promise<{ updated: number; error: string | null }> {
+  const { data, error } = await client
+    .from('avis')
+    .update({ indexable: false, maj_le: new Date().toISOString() })
+    .eq('indexable', true)
+    .in('statut', ['cloture', 'attribue'])
+    .select('id');
+  if (error) return { updated: 0, error: error.message };
+  return { updated: data?.length ?? 0, error: null };
+}
+
+/** SQL recalcul + filet JS (préserve attributions) + forçage indexable sur clôturés. */
 export async function recalculerEtRepareStatuts(
   client: SupabaseClient
-): Promise<{ sql: number | null; repaired: number }> {
+): Promise<{ sql: number | null; repaired: number; forcedClosed: number }> {
   const sql = await recalculerStatuts(client);
   const { updated, errors } = await repairStatutsFromSignals(client);
   if (errors.length) {
     console.warn('repairStatutsFromSignals:', errors.slice(0, 5).join(' · '));
   }
-  return { sql, repaired: updated };
+  const forced = await forceIndexableFalseForClosed(client);
+  if (forced.error) {
+    console.warn('forceIndexableFalseForClosed:', forced.error);
+  }
+  return { sql, repaired: updated, forcedClosed: forced.updated };
 }

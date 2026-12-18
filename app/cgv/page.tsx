@@ -16,7 +16,8 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'CGV — Laure Olivié, formation IA BTP',
   description:
-    "CGV Laure Olivié (OFC) : inscription, tarifs, paiement, annulation, financement OPCO et Qualiopi. Formations IA BTP en présentiel, Île-de-France.",
+    'CGV OFC Laure Olivié : inscription, tarifs, paiement, annulation et financement OPCO selon éligibilité. Formations IA BTP présentiel IDF, Qualiopi.',
+  descriptionFinal: true,
   path: '/cgv',
   keywords: ['CGV formation professionnelle', 'conditions vente formation BTP', 'Qualiopi Laure Olivié'],
 });

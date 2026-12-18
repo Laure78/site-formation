@@ -13,7 +13,7 @@ export const TUTO_SKILL_MEMOIRE_RECLAMATION_BEWORK: TutoData = {
 
   metaTitle: 'Tuto mémoire réclamation : skill Claude en 45 min | Laure Olivié',
   metaDescription:
-    'Tuto skill mémoire de réclamation BTP : CCAG art. 55, chiffrage et délai 30 j avec Claude. Formation IA pour le BTP — PDF gratuit pas à pas.',
+    'Tuto skill mémoire de réclamation BTP : CCAG art. 55, chiffrage et délai 30 j avec Claude. PDF gratuit OFC Qualiopi — pas à pas.',
   keywords: [
     'mémoire de réclamation',
     'réclamation marché public BTP',

@@ -211,9 +211,9 @@ export const FORMATION_RICH_COURSE_NIV02: FormationCatalogueRichCourseConfig = {
 
 export const CATALOGUE_COURSE_CONDUITE_TRAVAUX_NIV03: CatalogueCourseJsonLdConfig = {
   path: LINKS.formationConduiteTravauxSuiviChantier,
-  name: "L'IA appliquée à la conduite de travaux",
+  name: 'Formation IA conducteur de travaux',
   description:
-    'Formation IA niveau 2 : conduite de travaux et suivi chantier (CCTP, CR, PPSPS). 7 h, présentiel Île-de-France.',
+    'Formation IA conducteur de travaux et suivi de chantier (CCTP, CR, PPSPS, DOE). 7 h, présentiel Île-de-France.',
   price: prixCatalogue('NIV-03'),
   keywords: ['CCTP', 'DPGF', 'PPSPS', 'skills Claude', 'conduite de travaux'],
   courseCode: 'NIV-03',
@@ -596,7 +596,7 @@ export const CATALOGUE_COURSE_DEV_WEB_IA_NIV10: CatalogueCourseJsonLdConfig = {
   path: LINKS.formationDeveloppementWebIaSansCoder,
   name: 'Créer des applications métier BTP avec l’IA',
   description:
-    'Formation IA pour le BTP : créer une application métier sur mesure avec l’IA, sans coder. 14 heures — 2 jours, présentiel Île-de-France, Qualiopi.',
+    "Créer une application métier BTP sur mesure avec l'IA, sans coder. Formation 14 h — 2 jours, présentiel Île-de-France, organisme Qualiopi.",
   price: prixCatalogue('NIV-10'),
   keywords: [
     'formation ERP BTP avec IA',

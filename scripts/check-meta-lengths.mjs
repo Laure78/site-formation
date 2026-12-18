@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Valide la longueur des title (≤ 60 car.) et meta descriptions (150–160 car.)
- * des pages clés du site.
+ * Contrôle éditorial des titles / descriptions des pages clés.
+ * Google n’impose pas 150–160 caractères : on avertit hors 130–170, on n’échoue
+ * que si le title dépasse 65 car. (suffixe compris) ou si la description est vide / > 180.
  *
  * Usage : node scripts/check-meta-lengths.mjs
- * Échoue (exit 1) si une valeur sort des bornes.
  */
 
 const BRAND_SUFFIX = ' | Laure Olivié';
@@ -13,22 +13,24 @@ const BRAND_SUFFIX = ' | Laure Olivié';
 const PAGES = [
   {
     path: '/',
-    titleSegment: 'Formation IA BTP Île-de-France : devis, DCE',
+    titleSegment: 'Laure Olivié | Organisme de formation IA BTP Qualiopi',
+    titleAbsolute: true,
     description:
-      'Formation IA pour le BTP : devis, DCE, comptes rendus et mémoires techniques avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.',
+      'Formez vos équipes du bâtiment, des travaux publics et de la maîtrise d’œuvre à ChatGPT et Claude. Formations pratiques en présentiel Île-de-France, Qualiopi.',
   },
   {
     path: '/formation-ia-btp',
-    titleSegment: 'Formation IA pour le BTP : IA bâtiment',
+    titleSegment: 'Formation IA BTP et bâtiment | Laure Olivié',
+    titleAbsolute: true,
     description:
-      'Formation IA pour le BTP et formation IA bâtiment : Claude et ChatGPT sur devis, DCE et chantier. Présentiel IDF, Qualiopi. Financement OPCO selon éligibilité.',
+      'Formation IA BTP : analyse de DCE, devis, CCTP et comptes rendus. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude pour PME du bâtiment et TP.',
   },
   {
     path: '/formations',
-    titleSegment: 'Catalogue des formations IA BTP en Île-de-France',
+    titleSegment: 'Catalogue des formations IA BTP | Laure Olivié',
     titleAbsolute: true,
     description:
-      'Catalogue formations IA BTP en Île-de-France : devis, appels d\'offres, chantier et Claude. Programmes Qualiopi, présentiel, financement OPCO selon éligibilité.',
+      'Catalogue IA BTP : devis, AO et chantier, présentiel IDF. Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio gratuite.',
   },
   {
     path: '/formations/ia-batiment-travaux-publics',
@@ -44,9 +46,9 @@ const PAGES = [
   },
   {
     path: '/formations/ia-conduite-travaux-suivi-chantier',
-    titleSegment: 'Formation IA suivi de chantier : CR, CCTP',
+    titleSegment: 'Formation IA conducteur de travaux (7 h)',
     description:
-      'Formation IA suivi de chantier : CR, CCTP et DOE avec Claude sur vos documents BTP. 4 h présentiel Île-de-France, Qualiopi, financement OPCO selon éligibilité.',
+      'Formation IA conducteur de travaux (7 h) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.',
   },
   {
     path: '/formations/maitriser-claude-ai-btp',
@@ -123,11 +125,13 @@ const PAGES = [
   },
 ];
 
-const TITLE_MAX = 60;
-const DESC_MIN = 150;
-const DESC_MAX = 160;
+const TITLE_MAX = 65;
+const DESC_WARN_MIN = 130;
+const DESC_WARN_MAX = 170;
+const DESC_FAIL_MAX = 180;
 
 let failures = 0;
+let warnings = 0;
 
 for (const page of PAGES) {
   const fullTitle = page.titleAbsolute
@@ -137,25 +141,28 @@ for (const page of PAGES) {
   const descLen = page.description.length;
 
   const titleOk = titleLen <= TITLE_MAX;
-  const descOk = descLen >= DESC_MIN && descLen <= DESC_MAX;
+  const descFail = !page.description.trim() || descLen > DESC_FAIL_MAX;
+  const descWarn = descLen < DESC_WARN_MIN || descLen > DESC_WARN_MAX;
 
   if (!titleOk) {
     console.error(`❌ ${page.path} — title ${titleLen} car. (max ${TITLE_MAX}) : ${fullTitle}`);
     failures++;
   }
-  if (!descOk) {
-    const issue = descLen < DESC_MIN ? `< ${DESC_MIN}` : `> ${DESC_MAX}`;
-    console.error(`❌ ${page.path} — description ${descLen} car. (${issue}) : ${page.description}`);
+  if (descFail) {
+    console.error(`❌ ${page.path} — description ${descLen} car. (vide ou > ${DESC_FAIL_MAX}) : ${page.description}`);
     failures++;
+  } else if (descWarn) {
+    console.warn(`⚠ ${page.path} — description ${descLen} car. (repère ${DESC_WARN_MIN}–${DESC_WARN_MAX})`);
+    warnings++;
   }
-  if (titleOk && descOk) {
+  if (titleOk && !descFail && !descWarn) {
     console.log(`✅ ${page.path} — T=${titleLen} D=${descLen}`);
   }
 }
 
 if (failures > 0) {
-  console.error(`\n${failures} erreur(s) détectée(s).`);
+  console.error(`\n${failures} erreur(s) détectée(s), ${warnings} avertissement(s).`);
   process.exit(1);
 } else {
-  console.log(`\n✅ Toutes les pages OK (title ≤ ${TITLE_MAX}, description ${DESC_MIN}–${DESC_MAX}).`);
+  console.log(`\n✅ Contrôle OK (title ≤ ${TITLE_MAX} ; descriptions : avertissement hors ${DESC_WARN_MIN}–${DESC_WARN_MAX}). ${warnings} avertissement(s).`);
 }

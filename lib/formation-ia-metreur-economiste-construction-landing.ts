@@ -21,7 +21,7 @@ export const FORMATION_IA_METREUR_ECONOMISTE_CONSTRUCTION_PATH =
 export const METREUR_ECONOMISTE_SEO = {
   title: 'IA métreur BTP : DPGF, DQE et métrés',
   description:
-    'Formation IA métreur économiste : DPGF, DQE et métrés contrôlés avant diffusion, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA métreur économiste : DPGF, DQE et métrés contrôlés avant diffusion, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Formation IA pour métreurs et économistes de la construction',
   openGraphTitle: 'Formation IA métreur économiste BTP — DPGF, DQE, métrés',
 } as const;

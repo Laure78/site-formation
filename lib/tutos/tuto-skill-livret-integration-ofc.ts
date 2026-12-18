@@ -14,7 +14,7 @@ export const TUTO_SKILL_LIVRET_INTEGRATION_OFC: TutoData = {
 
   metaTitle: "Tuto skill livret d'intégration BTP en 20 min",
   metaDescription:
-    "Tuto skill livret d'intégration BTP : accueil sécurité, parcours J1/S1/M1 et EPI en 20 min avec Claude. Formation IA pour le BTP, présentiel Île-de-France.",
+    "Tuto skill livret d'intégration BTP : accueil sécurité, parcours J1/S1/M1 et EPI en 20 min avec Claude. OFC Qualiopi — présentiel Île-de-France.",
   keywords: [
     "livret d'intégration BTP",
     "livret d'accueil chantier",

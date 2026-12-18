@@ -22,7 +22,7 @@ export const FORMATION_IA_ACHATS_APPROVISIONNEMENT_BTP_PATH =
 export const ACHATS_SEO = {
   title: 'IA achats BTP : consultation fournisseurs',
   description:
-    'Formation IA achats BTP : consultations, comparatifs d’offres et suivi livraisons sous validation. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA achats BTP : consultations, comparatifs d’offres et suivi livraisons sous validation. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Formation IA pour les achats et l’approvisionnement chantier BTP',
   openGraphTitle: 'IA achats & approvisionnement chantier BTP',
 } as const;

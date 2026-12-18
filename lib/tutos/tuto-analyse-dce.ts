@@ -14,7 +14,7 @@ export const TUTO_ANALYSE_DCE: TutoData = {
 
   metaTitle: 'Tuto skill Analyse DCE BTP : 220 pages en 3 minutes Claude',
   metaDescription:
-    'Tuto analyse DCE BTP : skill Claude pour extraire les pièces d’un dossier AO, sous contrôle métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto analyse DCE BTP : skill Claude pour extraire les pièces d’un dossier AO, sous contrôle métier. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'analyse DCE BTP',
     'skill Claude DCE',

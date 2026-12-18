@@ -14,7 +14,7 @@ export const TUTO_SKILL_ANALYSE_CCTP_OFC: TutoData = {
 
   metaTitle: 'Tuto skill Analyse CCTP : 80 pages en 20 min',
   metaDescription:
-    'Tuto skill Analyse CCTP BTP : dépouiller un CCTP en 20 min avec Claude. Formation IA pour le BTP, présentiel IDF, Qualiopi — tuto gratuit PDF.',
+    'Tuto skill Analyse CCTP BTP : dépouiller un CCTP en 20 min avec Claude. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'analyser un CCTP',
     'CCTP marché public BTP',

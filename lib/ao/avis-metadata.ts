@@ -55,3 +55,31 @@ export function buildAoAvisMetaDescription(input: {
     : 'non indiquée';
   return `Appel d'offres ${familleMetaLabel(input.famille)} : ${objet}. Acheteur : ${acheteur}, dép. ${dep}. Date limite : ${dateLimite}.`;
 }
+
+const AO_LISTE_DESC_MAX = 160;
+
+/**
+ * Meta description hubs / départements AO (phrase complète, sans slice mid-mot).
+ * Ex. « 42 AO travaux en Hauts-de-Seine. Mise à jour 18/03/2026. Visio découverte. »
+ */
+export function buildAoListeMetaDescription(input: {
+  count: number;
+  famille: AoFamille;
+  scopeLabel: string;
+  maj?: string | null;
+}): string {
+  const maj = input.maj ? formatDateFr(input.maj) : null;
+  const scope = (input.scopeLabel || '').trim() || 'France';
+  const base =
+    input.famille === 'archi_inge'
+      ? `${input.count} AO architecture/ingénierie en ${scope}.`
+      : `${input.count} AO travaux BTP en ${scope}.`;
+  const withMaj = maj ? `${base} Mise à jour ${maj}.` : base;
+  const full = `${withMaj} Visio découverte gratuite.`;
+  if (full.length <= AO_LISTE_DESC_MAX) return full;
+  const shorter = maj
+    ? `${base} MAJ ${maj}. Visio découverte.`
+    : `${base} Visio découverte gratuite.`;
+  if (shorter.length <= AO_LISTE_DESC_MAX) return shorter;
+  return truncateAtWord(shorter, AO_LISTE_DESC_MAX - 1).replace(/[.]*$/, '') + '.';
+}

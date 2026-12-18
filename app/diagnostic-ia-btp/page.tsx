@@ -12,7 +12,7 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'Diagnostic IA BTP gratuit',
   description:
-    "Diagnostic IA BTP gratuit : tâches automatisables, cas d'usage prioritaires et parcours adapté. Formation IA pour le BTP pour votre entreprise — Qualiopi.",
+    "Diagnostic IA BTP gratuit : tâches automatisables, cas d'usage prioritaires et parcours adapté pour votre entreprise du bâtiment — Qualiopi.",
   descriptionFinal: true,
   path: '/diagnostic-ia-btp',
   appendAuthorSuffix: false,

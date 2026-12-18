@@ -13,7 +13,7 @@ export const ACCESSIBILITE_HANDICAP_PAGE_TITLE =
   'Accessibilité et handicap des formations | OFC';
 
 export const ACCESSIBILITE_HANDICAP_PAGE_DESCRIPTION =
-  'Aménagements handicap pour suivre une formation IA pour le BTP : parcours adapté et référente handicap OFC. Contactez Laure Olivié avant la session IDF.';
+  'Aménagements handicap pour suivre une formation IA BTP : parcours adapté et référente handicap OFC. Contactez Laure Olivié avant la session en Île-de-France.';
 
 export function getAccessibiliteHandicapPageJsonLd(): Record<string, unknown> {
   return {

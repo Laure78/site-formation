@@ -76,7 +76,7 @@ function buildParMetierLinks(): HeaderNavLink[] {
       title: 'Formation IA dirigeants et PME BTP',
     },
     {
-      href: LINKS.formationIaConducteurDeTravaux,
+      href: LINKS.formationConduiteTravauxSuiviChantier,
       label: 'Conducteurs de travaux',
       description: 'CR, DOE, relances et suivi de chantier.',
       title: 'Formation IA conducteur de travaux',

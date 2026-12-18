@@ -15,7 +15,7 @@ export const TUTO_PV_LEVEE_RESERVES: TutoData = {
   metaTitle:
     'Tuto skill PV levée de réserves BTP : 3 min au lieu de 30 avec Claude',
   metaDescription:
-    'Tuto PV levée de réserves BTP : skill Claude pour un PV prêt à signer en trois minutes, sous contrôle. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto PV levée de réserves BTP : skill Claude pour un PV prêt à signer en trois minutes, sous contrôle. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   keywords: [
     'PV levée de réserves',
     'levée de réserves BTP',

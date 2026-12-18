@@ -3,15 +3,11 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Calendar, Mail, MapPin, Phone } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
 import { ContactPreserveDevisLink } from '@/components/contact/ContactPreserveDevisLink';
 import { LinkedInButton } from '@/components/LinkedInButton';
 import {
   CONTACT_COORDINATES_INTRO,
   CONTACT_LOCATION_LABEL,
-  CONTACT_PAGE_H1,
-  CONTACT_PAGE_PROOF_LINE,
-  CONTACT_PAGE_SUBTITLE,
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PRIMARY_EMAIL,
@@ -19,11 +15,9 @@ import {
 } from '@/lib/contact-page-config';
 import { LINKS } from '@/lib/internal-links';
 import { trackContactCtaClick } from '@/lib/ga4-analytics';
-import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import {
   OFC_CTA_PRIMARY,
   OFC_CTA_SECONDARY,
-  OFC_TYPE_LEAD,
 } from '@/lib/ofc-interaction-classes';
 
 /**
@@ -34,24 +28,13 @@ export function ContactPageIntro() {
   const formationRecap = searchParams.get('formation')?.trim() || null;
 
   return (
-    <header className="min-w-0 space-y-4" aria-labelledby="contact-hero-title">
-      <Badge>Contact</Badge>
-      <h1
-        id="contact-hero-title"
-        className="font-display text-[clamp(1.65rem,2.8vw,2.35rem)] font-bold leading-[1.12] tracking-tight text-ofc-ink"
-      >
-        {CONTACT_PAGE_H1}
-      </h1>
+    <div className="min-w-0 space-y-4">
       {formationRecap ? (
         <p className="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-sm text-slate-800">
           <span className="font-semibold">Formation sélectionnée : </span>
           {formationRecap}
         </p>
       ) : null}
-      <p className={`${OFC_TYPE_LEAD} max-w-xl text-base text-ofc-ink-muted`}>{CONTACT_PAGE_SUBTITLE}</p>
-      <p className="text-sm font-medium text-ofc-ink-subtle">{CONTACT_PAGE_PROOF_LINE}</p>
-
-      <TrainingDeliveryInfo variant="inline" className="text-ofc-ink-muted" />
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <ContactPreserveDevisLink
@@ -116,6 +99,6 @@ export function ContactPageIntro() {
           .
         </p>
       </section>
-    </header>
+    </div>
   );
 }

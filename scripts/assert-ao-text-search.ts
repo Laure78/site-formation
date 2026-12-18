@@ -9,7 +9,11 @@ import {
   natureFromBoampFields,
   natureFromTedNoticeType,
 } from '../lib/ao/nature-avis';
-import { computeStatut, resolveDepartementsBoamp } from '../lib/ao/normalize';
+import {
+  computeIndexable,
+  computeStatut,
+  resolveDepartementsBoamp,
+} from '../lib/ao/normalize';
 import { avisMatchesMetier } from '../lib/ao/metiers';
 
 function section(name: string) {
@@ -62,6 +66,32 @@ assert.equal(
     natureAvis: 'consultation',
   }),
   'cloture'
+);
+
+section('indexable — clôturé / attribué jamais indexable');
+assert.equal(
+  computeIndexable({
+    statut: 'cloture',
+    departement: '75',
+    resume: 'Résumé IDF avec contenu.',
+  }),
+  false
+);
+assert.equal(
+  computeIndexable({
+    statut: 'attribue',
+    departement: '78',
+    resume: 'Résumé IDF avec contenu.',
+  }),
+  false
+);
+assert.equal(
+  computeIndexable({
+    statut: 'en_cours',
+    departement: '75',
+    resume: 'Résumé IDF avec contenu.',
+  }),
+  true
 );
 
 section('géo BOAMP — pas de lieu inventé depuis acheteur');

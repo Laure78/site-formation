@@ -16,7 +16,7 @@ const FILE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${FILE_HREF}`;
 
 const META_TITLE = 'Guide chef de chantier : 6 skills Claude';
 const META_DESCRIPTION =
-  'Guide chef de chantier : 6 skills Claude (accueil, rapport, appro, réserves). Formation IA pour le BTP, présentiel Île-de-France, Qualiopi — PDF gratuit.';
+  'Guide chef de chantier : 6 skills Claude (accueil, rapport, appro, réserves). PDF gratuit OFC Qualiopi — à adapter sur vos chantiers.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

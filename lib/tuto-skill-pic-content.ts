@@ -14,10 +14,10 @@ export const TUTO_SKILL_PIC_UPDATED_AT = '2026-09-08';
 export const TUTO_SKILL_PIC_META = {
   title: 'Créer un skill Claude pour préparer un PIC | Laure Olivié',
   description:
-    'Tuto skill PIC : préparez votre plan d’installation de chantier avec Claude, sous contrôle métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Tuto skill PIC : préparez votre plan d’installation de chantier avec Claude, sous contrôle métier. PDF gratuit OFC Qualiopi. Relecture humaine obligatoire.',
   ogTitle: 'Créer un skill Claude pour préparer un PIC',
   ogDescription:
-    'Méthode pas à pas, prompts à copier et points de contrôle pour organiser les infos chantier avec un skill Claude. Formation IA pour le BTP.',
+    'Méthode pas à pas, prompts à copier et points de contrôle pour organiser les infos chantier avec un skill Claude. Tuto gratuit IA BTP.',
   shortTitle: 'Skill PIC',
   h1: 'Créer un skill Claude pour préparer votre PIC',
   eyebrow: 'Tutoriel pratique • IA et préparation de chantier',

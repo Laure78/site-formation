@@ -20,7 +20,7 @@ export const FORMATION_IA_GROS_OEUVRE_BTP_META_TITLE =
 
 /** 150–160 car., phrase complète, commence par « Formation IA gros œuvre », finit par un CTA. */
 export const FORMATION_IA_GROS_OEUVRE_BTP_META_DESCRIPTION =
-  'Formation IA pour le BTP — entreprises de gros œuvre : DCE, planning et coordination des lots. Présentiel IDF, Qualiopi. Prenez un rendez-vous découverte.' as const;
+  'Formation IA gros œuvre BTP : DCE, planning et coordination des lots pour les entreprises. Présentiel IDF, Qualiopi. Prenez un rendez-vous découverte.' as const;
 
 export const FORMATION_IA_GROS_OEUVRE_BTP_H1 =
   'Formation IA pour entreprises de gros œuvre — DCE, planning et coordination des lots' as const;

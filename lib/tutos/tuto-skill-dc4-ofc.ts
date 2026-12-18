@@ -14,7 +14,7 @@ export const TUTO_SKILL_DC4_OFC: TutoData = {
 
   metaTitle: 'Tuto skill DC4 : déclaration sous-traitance 12 min',
   metaDescription:
-    'Tuto skill DC4 BTP : déclaration de sous-traitance, paiement direct et pièces acheteur avec Claude. Formation IA pour le BTP — PDF gratuit pas à pas.',
+    'Tuto skill DC4 BTP : déclaration de sous-traitance, paiement direct et pièces acheteur avec Claude. PDF gratuit OFC Qualiopi — pas à pas.',
   keywords: [
     'DC4',
     'déclaration de sous-traitance',

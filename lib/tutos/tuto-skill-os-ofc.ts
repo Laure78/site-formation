@@ -14,7 +14,7 @@ export const TUTO_SKILL_OS_OFC: TutoData = {
 
   metaTitle: 'Tuto skill ordre de service : analyse en 5 min',
   metaDescription:
-    'Tuto skill OS BTP : décortiquer un ordre de service, observations CCAG art. 3.8 et chiffrage avec Claude. Formation IA pour le BTP — PDF gratuit.',
+    'Tuto skill OS BTP : décortiquer un ordre de service, observations CCAG art. 3.8 et chiffrage avec Claude. Téléchargez le PDF gratuit.',
   keywords: [
     'ordre de service',
     'OS marché public',

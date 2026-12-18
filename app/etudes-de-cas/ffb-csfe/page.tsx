@@ -30,7 +30,7 @@ const ETUDE_CAS_THUMBNAILS = [
 ] as const;
 
 const PAGE_META_DESCRIPTION =
-  'Étude de cas FFB et CSFE : formation IA pour le BTP en fédération, modules et bénéfices terrain. Laure Olivié, Qualiopi, présentiel IDF. RDV découverte.';
+  'Étude de cas FFB et CSFE : formation IA en fédération du bâtiment, modules et bénéfices terrain. Laure Olivié, Qualiopi, présentiel IDF. RDV découverte.';
 
 export const metadata = createPageMetadata({
   title: 'Étude de cas FFB & CSFE — formation IA BTP',

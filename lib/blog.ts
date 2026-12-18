@@ -928,7 +928,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'Formation IA bâtiment : guide pratique Qualiopi',
     title: 'Formation IA appliquée au bâtiment : guide complet 2026',
     description:
-      `${formatProsFormesEtNoteQualiopi()} Formation IA pour le BTP Qualiopi ; financement Constructys si éligible. Gagnez 3 à 5 h par semaine sur l’administratif.`,
+      `${formatProsFormesEtNoteQualiopi()} Guide formation IA BTP 2026 : formats, Constructys selon éligibilité, Qualiopi. Sessions présentiel en Île-de-France.`,
     date: '2026-03-17',
     keywords: [
       'formation IA pour les pros du BTP',

@@ -11,13 +11,13 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH = '/formation-ia-conducteur
 
 /** Landing guide métier — intention « usages / prompts » (la fiche transactionnelle = NIV-03). */
 export const FORMATION_IA_CONDUCTEUR_B1_H1 =
-  'Formation IA conducteur de travaux : usages et prompts en Île-de-France' as const;
+  'IA pour conducteurs de travaux : usages, prompts et formation en Île-de-France' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_TITLE =
-  'Formation IA conducteur de travaux' as const;
+  'IA conducteur de travaux : usages et prompts' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION =
-  'Formation IA conducteur de travaux et conduite de travaux : CR, PPSPS, DOE et courriers. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude.' as const;
+  'IA conducteur de travaux : usages et prompts pour CR, PPSPS, DOE et courriers. Guide métier, puis fiche 7 h en présentiel Île-de-France.' as const;
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,

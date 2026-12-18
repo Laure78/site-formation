@@ -11,11 +11,11 @@ export const FORMATION_CHATGPT_BTP_PATH = '/formation-chatgpt-btp' as const;
 export const FORMATION_CHATGPT_BTP_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_CHATGPT_BTP_PATH,
   seo: {
-    title: 'Formation ChatGPT BTP | IA bâtiment',
-    titleAbsolute: 'Formation ChatGPT BTP | IA pour les entreprises du bâtiment',
+    title: 'Formation ChatGPT BTP',
+    titleAbsolute: 'Formation ChatGPT BTP | Laure Olivié',
     description:
-      'Formation ChatGPT BTP : devis, CR et analyse documentaire plus rapides au bureau, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
-    openGraphTitle: 'Formation ChatGPT BTP | IA pour les entreprises du bâtiment',
+      'Formation ChatGPT BTP : devis, CR et analyse documentaire plus rapides au bureau, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
+    openGraphTitle: 'Formation ChatGPT BTP | Laure Olivié',
     keywords: [
       'formation ChatGPT BTP',
       'ChatGPT bâtiment',

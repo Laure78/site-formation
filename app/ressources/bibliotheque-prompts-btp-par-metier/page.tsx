@@ -15,7 +15,7 @@ const FILE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${FILE_HREF}`;
 
 const META_TITLE = 'Bibliothèque prompts BTP par métier';
 const META_DESCRIPTION =
-  'Bibliothèque prompts IA BTP par métier : Excel gratuit (dirigeant, CDT, BE, chantier). Formation IA pour le BTP Qualiopi, présentiel IDF. Téléchargez.';
+  'Bibliothèque prompts IA BTP par métier : Excel gratuit (dirigeant, CDT, BE, chantier). Téléchargement OFC Qualiopi — adaptez à vos dossiers.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

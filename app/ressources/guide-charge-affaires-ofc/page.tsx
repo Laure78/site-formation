@@ -15,7 +15,7 @@ const FILE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${FILE_HREF}`;
 
 const META_TITLE = 'IA chargé d’affaires BTP : 12 cas Claude';
 const META_DESCRIPTION =
-  'PDF chargé d’affaires BTP : 12 cas Claude (DCE, mémoire, DPGF, DGD). Formation IA pour le BTP en Île-de-France, Qualiopi — téléchargement PDF gratuit.';
+  'PDF chargé d’affaires BTP : 12 cas Claude (DCE, mémoire, DPGF, DGD). Téléchargement gratuit OFC Qualiopi — présentiel IDF sur demande.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { ContactPageIntro } from '@/components/contact/ContactPageIntro';
+import { ContactPageIntroHeader } from '@/components/contact/ContactPageIntroHeader';
 import { ContactPathCards } from '@/components/contact/ContactPathCards';
 import { ContactFormSectionFromUrl } from '@/components/contact/ContactFormSectionFromUrl';
 import { ContactAfterSendInfo } from '@/components/contact/ContactAfterSendInfo';
@@ -34,9 +35,12 @@ export default function ContactPage() {
 
       <div className="mx-auto max-w-[80rem] ofc-px pb-16 pt-3">
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
-          <Suspense fallback={null}>
-            <ContactPageIntro />
-          </Suspense>
+          <header className="min-w-0 space-y-4" aria-labelledby="contact-hero-title">
+            <ContactPageIntroHeader />
+            <Suspense fallback={null}>
+              <ContactPageIntro />
+            </Suspense>
+          </header>
 
           <div className="ofc-card min-w-0 p-4 sm:p-5 lg:sticky lg:top-[calc(var(--site-header-height,4rem)+0.75rem)]">
             <ContactPageCalendlyAside />

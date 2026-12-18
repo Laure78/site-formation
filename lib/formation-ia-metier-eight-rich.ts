@@ -43,7 +43,7 @@ export const FORMATION_IA_METIER_MACON: FormationIaMetierBtpConfig = {
   metaTitle: 'Formation IA maçon BTP : devis, DTU 20.1',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA pour le BTP — maçons : devis, métrés et DTU 20.1 (pas le lot gros œuvre). Présentiel Île-de-France, Qualiopi. Prenez un rendez-vous découverte.',
+    'Formation IA maçons BTP : devis, métrés et DTU 20.1 (pas le lot gros œuvre). Présentiel Île-de-France, Qualiopi. Visio découverte.',
   keywords: [
     'formation IA maçon BTP',
     'formation IA maçonnerie',
@@ -182,7 +182,7 @@ export const FORMATION_IA_METIER_COUVREUR: FormationIaMetierBtpConfig = {
   h1: 'Formation IA couvreur zingueur — DTU 40, toiture & Qualiopi',
   metaTitle: 'Formation IA couvreur zingueur — toiture, zinguerie',
   metaDescription:
-    'Formation IA couvreur-zingueur BTP : métrés toiture, devis et mémoires plus clairs, sous relecture métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA couvreur-zingueur BTP : métrés toiture, devis et mémoires plus clairs, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   keywords: [
     'formation IA couvreur zingueur',
     'formation IA couvreur BTP',
@@ -379,7 +379,7 @@ export const FORMATION_IA_METIER_PLAQUISTE: FormationIaMetierBtpConfig = {
   metaTitle: 'IA plâtrerie : cloisons et coordination',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA plâtrerie : cloisons, doublages, plafonds et interfaces de lots sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA plâtrerie : cloisons, doublages, plafonds et interfaces de lots sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   keywords: [
     'formation IA plâtrerie',
     'formation IA plaquiste plâtrier',
@@ -627,7 +627,7 @@ export const FORMATION_IA_METIER_CARRELEUR: FormationIaMetierBtpConfig = {
   metaTitle: 'IA carrelage : devis, relevés et réserves',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA entreprise de carrelage : relevés, postes de préparation, devis et réserves sous validation. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA entreprise de carrelage : relevés, postes de préparation, devis et réserves sous validation. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   keywords: [
     'formation IA entreprise de carrelage',
     'formation IA carreleur',
@@ -782,7 +782,7 @@ export const FORMATION_IA_METIER_CHARPENTIER: FormationIaMetierBtpConfig = {
   h1: 'Formation IA charpentier — bois, DTU 31 & Qualiopi',
   metaTitle: 'Formation IA charpentier — ossatures, coupes, DTU 31',
   metaDescription:
-    'Formation IA charpentier BTP : nomenclatures, DTU 31 et mémoires plus rapides, sous contrôle métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA charpentier BTP : nomenclatures, DTU 31 et mémoires plus rapides, sous contrôle métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   keywords: [
     'formation IA charpentier',
     'formation IA charpentier BTP',

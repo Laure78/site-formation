@@ -11,7 +11,7 @@ import {
 export const metadata = createPageMetadata({
   title: 'Ressources IA BTP — guides pratiques',
   description:
-    "Guides et ressources formation IA pour le BTP : cas d'usage, ChatGPT, devis automatisés. Contenus pour dirigeants et équipes du bâtiment. À télécharger.",
+    "Guides et ressources IA BTP : cas d'usage, ChatGPT et devis automatisés. Contenus pour dirigeants et équipes du bâtiment. À télécharger.",
   descriptionFinal: true,
   path: '/ressources/ia-btp',
   keywords: [

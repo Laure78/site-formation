@@ -34,7 +34,7 @@ const NAV_FOOTER_COL_FORMATIONS_OWNERS: readonly NavFooterItem[] = [
     title: 'Formation IA construction',
   },
   {
-    href: LINKS.formationIaConducteurDeTravaux,
+    href: LINKS.formationConduiteTravauxSuiviChantier,
     label: 'Formation IA conducteur de travaux',
     title: 'Formation IA conducteur de travaux',
   },
@@ -68,9 +68,9 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
     title: 'Fondamentaux de l’intelligence artificielle (4 h)',
   },
   {
-    href: LINKS.formationConduiteTravauxSuiviChantier,
-    label: 'Programme IA suivi de chantier',
-    title: 'Programme IA suivi de chantier (7 h)',
+    href: LINKS.formationIaConducteurDeTravaux,
+    label: 'IA conducteur de travaux : usages',
+    title: 'IA conducteur de travaux : usages et prompts',
   },
   {
     href: LINKS.formationMaitriserClaudeAiBtp,
@@ -110,15 +110,15 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
 ];
 
 export function getNavFooterColFormations(at: Date = new Date()): readonly NavFooterItem[] {
-  const catalogue = NAV_FOOTER_COL_FORMATIONS_CATALOGUE.filter((item) => {
+  const owners = NAV_FOOTER_COL_FORMATIONS_OWNERS.filter((item) => {
     if (item.href === LINKS.formationConduiteTravauxSuiviChantier) {
       return isFormationCataloguePublished('NIV-03', at);
     }
     return true;
   });
   return filterLinksWhenParcoursMetiersHidden([
-    ...NAV_FOOTER_COL_FORMATIONS_OWNERS,
-    ...catalogue,
+    ...owners,
+    ...NAV_FOOTER_COL_FORMATIONS_CATALOGUE,
   ]);
 }
 

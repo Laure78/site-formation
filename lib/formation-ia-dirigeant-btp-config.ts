@@ -12,7 +12,7 @@ export function formationIaDirigeantBtpMetadata(): Metadata {
   return createPageMetadata({
     title: "Formation IA direction d'entreprise BTP, IDF",
     description:
-      'Formation IA pour le BTP : dirigeants et CODIR (20 salariés et plus), pilotage et déploiement IA. Présentiel IDF, Qualiopi. Prenez un rendez-vous découverte.',
+      'Formation IA dirigeants et CODIR BTP (20 salariés et plus) : pilotage et déploiement IA. Présentiel IDF, Qualiopi. Prenez un rendez-vous découverte.',
     descriptionFinal: true,
     path: FORMATION_IA_DIRIGEANT_BTP_PATH,
     keywords: [

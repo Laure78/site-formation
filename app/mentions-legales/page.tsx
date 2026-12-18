@@ -14,7 +14,8 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'Mentions légales | Laure Olivié',
   description:
-    "Mentions légales du site Laure Olivié : marque commerciale, éditeur OFC Création d'Entreprise, siège Paris, hébergeur, RGPD. Formation IA BTP, Qualiopi.",
+    "Mentions légales Laure Olivié : marque commerciale, éditeur OFC Création d'Entreprise, siège Paris, hébergeur et RGPD. Organisme Qualiopi.",
+  descriptionFinal: true,
   path: '/mentions-legales',
   keywords: ['mentions légales Laure Olivié', 'organisme formation Qualiopi', 'RGPD formation BTP'],
 });

@@ -20,7 +20,7 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'Organisme certifié Qualiopi — organisme de formation Laure Olivié',
   description:
-    'Qualiopi organisme de formation Laure Olivié : certificat actions de formation, NDA et preuve publique. Formation IA pour le BTP. Réservez votre visio découverte.',
+    'Qualiopi OFC Laure Olivié : certificat actions de formation, NDA et preuve publique. Organisme IA BTP — réservez votre visio découverte.',
   descriptionFinal: true,
   path: LINKS.qualiopi,
 });

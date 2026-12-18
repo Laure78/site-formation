@@ -27,7 +27,7 @@ const PATH = '/formation-ia-macon-paysagiste-btp';
 export const metadata = createMetierBtpPageMetadata('maçon paysagiste', {
   title: 'Formation IA maçon paysagiste BTP IDF',
   description:
-    'Formation IA maçon paysagiste BTP : devis dallage et terrasses plus structurés, sous contrôle métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA maçon paysagiste BTP : devis dallage et terrasses plus structurés, sous contrôle métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   descriptionFinal: true,
   path: PATH,
   keywords: [

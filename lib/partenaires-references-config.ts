@@ -33,7 +33,7 @@ export const PARTENAIRES_PAGE_CLARIFICATION =
 export const PARTENAIRES_PAGE_META_TITLE = 'Références formation IA BTP | Laure Olivié' as const;
 
 export const PARTENAIRES_PAGE_META_DESCRIPTION =
-  'Références FFB, CSFE et partenaires : Laure Olivié anime une formation IA pour le BTP concrète auprès des réseaux et fédérations du bâtiment en Île-de-France.' as const;
+  'Références FFB, CSFE et partenaires : Laure Olivié anime des formations IA concrètes auprès des réseaux et fédérations du bâtiment en Île-de-France.' as const;
 
 export type PartenaireOrganizationCategory = 'btp' | 'autres';
 

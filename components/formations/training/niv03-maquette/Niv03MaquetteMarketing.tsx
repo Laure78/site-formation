@@ -34,6 +34,7 @@ import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
 
 type Props = {
   h1Id: string;
+  heroH1: string;
   formationTitle: string;
   effectifMin: number;
   effectifMax: number;
@@ -67,6 +68,7 @@ function pickTeachingModules(modules: readonly CatalogueProgramModule[]) {
 /** Sections marketing maquette NIV-03 — hero à CTA final. */
 export function Niv03MaquetteMarketing({
   h1Id,
+  heroH1,
   formationTitle,
   effectifMin,
   effectifMax,
@@ -134,7 +136,7 @@ export function Niv03MaquetteMarketing({
               Formation IA BTP · Niveau avancé
             </p>
             <h1 id={h1Id} className="ofc-type-hero mt-4 text-balance text-[#101936]">
-              {formationTitle}
+              {heroH1}
             </h1>
             <p className="ofc-type-lead mt-4 text-balance text-[#101936]">
               Pilotez vos chantiers et simplifiez le suivi avec ChatGPT et Claude

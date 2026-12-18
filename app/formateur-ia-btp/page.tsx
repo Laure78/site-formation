@@ -24,7 +24,7 @@ const PAGE_INNER = OFC_SECTION_INNER;
 /** Segment sans suffixe — `buildMetadata` ajoute « | Laure Olivié ». */
 const META_TITLE = 'Formateur IA bâtiment Île-de-France';
 /** 153 car. — intention « formateur » + IDF, sans ellipse */
-const META_DESCRIPTION = `Formateur IA BTP en Île-de-France : Laure Olivié anime une formation IA pour le BTP sur devis, DCE et chantier. Qualiopi OFC, présentiel. RDV découverte.`;
+const META_DESCRIPTION = `Formateur IA BTP en Île-de-France : Laure Olivié anime des sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Prenez RDV découverte.`;
 
 export const metadata = buildMetadata({
   title: META_TITLE,

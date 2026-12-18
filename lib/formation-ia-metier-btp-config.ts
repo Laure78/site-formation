@@ -477,7 +477,7 @@ export const FORMATION_IA_METIER_PLOMBIER: FormationIaMetierBtpConfig = {
   metaTitle: 'IA plomberie : devis sanitaire et DTU 60',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA plomberie : devis sanitaire, évacuations, SAV et dossiers aides sous validation métier. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA plomberie : devis sanitaire, évacuations, SAV et dossiers aides sous validation métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   keywords: [
     'formation IA plomberie',
     'formation IA plombier BTP',

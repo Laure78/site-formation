@@ -22,6 +22,7 @@ const DEFAULT_FILES = [
   '081_veille_ao_recalculer_statuts_preserve_attribue.sql',
   '082_veille_ao_avis_extras.sql',
   '083_veille_ao_nature_sync.sql',
+  '084_veille_ao_indexable_force_closed.sql',
 ];
 
 const FILES = process.argv.slice(2).filter((a) => a.endsWith('.sql'));

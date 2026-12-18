@@ -185,8 +185,10 @@ async function main() {
     const result = await upsertAvis(client, all);
     console.log(`  upserted≈${result.upserted}`);
     if (result.errors.length) console.warn('  errors:', result.errors);
-    const { sql, repaired } = await recalculerEtRepareStatuts(client);
-    console.log(`  recalcul SQL=${sql ?? '—'} · réparation JS=${repaired}`);
+    const { sql, repaired, forcedClosed } = await recalculerEtRepareStatuts(client);
+    console.log(
+      `  recalcul SQL=${sql ?? '—'} · réparation JS=${repaired} · indexable forcé clôturés=${forcedClosed}`
+    );
     const { revalidateAvisCache } = await import('./revalidate-avis-cache');
     const rev = await revalidateAvisCache();
     console.log(`  revalidateTag(avis): ${rev.ok ? 'OK' : 'échec'} — ${rev.detail}`);

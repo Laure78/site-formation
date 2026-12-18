@@ -11,7 +11,7 @@ export const ETUDES_PRIX_CHIFFRAGE_PATH = LINKS.formationIaEtudesPrixChiffrageBt
 export const ETUDES_PRIX_SEO = {
   title: 'IA études de prix BTP : DPGF et chiffrage',
   description:
-    'Formation IA études de prix BTP : DPGF, métrés et BPU assistés, validation métier obligatoire. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA études de prix BTP : DPGF, métrés et BPU assistés, validation métier obligatoire. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Programme : études de prix et chiffrage BTP avec l’IA (4 h)',
   openGraphTitle: 'Programme IA études de prix BTP (4 h)',
 } as const;

@@ -14,7 +14,7 @@ export const TUTO_SKILL_RECOUVREMENT_RG_OFC: TutoData = {
 
   metaTitle: 'Tuto skill recouvrement RG : relances en 15 min',
   metaDescription:
-    'Tuto skill recouvrement et retenue de garantie BTP : mise en demeure, art. 1799-1 et libération RG avec Claude. Formation IA pour le BTP — Word gratuit.',
+    'Tuto skill recouvrement et retenue de garantie BTP : mise en demeure, art. 1799-1 et libération RG avec Claude. Modèle Word gratuit OFC Qualiopi.',
   keywords: [
     'recouvrement BTP',
     'retenue de garantie',

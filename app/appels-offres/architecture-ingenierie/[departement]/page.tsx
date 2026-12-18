@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation';
 import { AoDepartementPage } from '@/components/appels-offres/AoDepartementPage';
-import { formatDateFr, listAvis } from '@/lib/ao/queries';
+import { listAvis } from '@/lib/ao/queries';
 import {
-    aoPathDepartement,
+  aoPathDepartement,
   idfDepartementStaticParams,
   resolveDepartementParam,
 } from '@/lib/ao';
+import { buildAoListeMetaDescription } from '@/lib/ao/avis-metadata';
 import { buildMetadata } from '@/lib/seo';
 
 export const revalidate = 43200; // 12 h ISR
@@ -29,10 +30,15 @@ export async function generateMetadata({ params }: Props) {
   });
   const maj = avis[0]?.maj_le || avis[0]?.date_publication;
   const titleBase = `AO maîtrise d'œuvre ${resolved.label}`;
-  const description = `${avis.length} AO architecture/ingénierie en ${resolved.label}. Mise à jour ${formatDateFr(maj)}. Visio découverte gratuite.`;
+  const description = buildAoListeMetaDescription({
+    count: avis.length,
+    famille: 'archi_inge',
+    scopeLabel: resolved.label,
+    maj,
+  });
   return buildMetadata({
     title: titleBase,
-    description: description.slice(0, 160),
+    description,
     descriptionFinal: true,
     path: aoPathDepartement('archi_inge', resolved.slug),
     openGraphType: 'website',

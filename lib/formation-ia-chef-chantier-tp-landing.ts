@@ -10,7 +10,7 @@ export const FORMATION_IA_CHEF_CHANTIER_TP_PATH =
 export const FORMATION_IA_CHEF_CHANTIER_TP_SEO = {
   title: 'IA chef de chantier : rapport et coordination',
   description:
-    'Formation IA chef de chantier : notes vocales en rapport journalier, suivi équipes et matériel. Formation IA pour le BTP. Présentiel IDF, Qualiopi.',
+    'Formation IA chef de chantier : notes vocales en rapport journalier, suivi équipes et matériel. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
   h1: 'Formation IA pour chefs de chantier (TP & chantier)',
 } as const;
 
