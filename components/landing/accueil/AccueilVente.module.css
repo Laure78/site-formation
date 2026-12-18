@@ -519,7 +519,7 @@
   .sheet table { font-size: .825rem; }
 }
 @media (max-width: 559px) {
-  .actions > a, .closeActions > .whiteBtn { width: 100%; }
+  .actions > a, .closeActions > .closePrimary, .closeActions > .closeDevis { width: 100%; }
   .sheet :is(thead, tbody, tr, th, td) { display: block; }
   .sheet table { display: block; }
   .sheet thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
