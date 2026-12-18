@@ -34,6 +34,21 @@ export function formatSupportSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} Mo`;
 }
 
+const CLIENT_NAME_RE =
+  /\b(capron|promotech|ascco|ifrbtp\s*77|ifrbtp|winsport|pdf[-\s]?btp)\b/gi;
+
+/** Affichage LMS : retire les noms de clients des libellés visibles. */
+export function anonymizeSupportLabel(value: string): string {
+  return value
+    .replace(CLIENT_NAME_RE, '')
+    .replace(/[-_]{2,}/g, '-')
+    .replace(/\/{2,}/g, '/')
+    .replace(/[-_]+(?=\/|$|\.[A-Za-z0-9]+$)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[-/\s]+|[-/\s]+$/g, '')
+    .trim() || 'Fichier';
+}
+
 export function supportKindLabel(ext: string): string {
   switch (ext) {
     case 'pdf':

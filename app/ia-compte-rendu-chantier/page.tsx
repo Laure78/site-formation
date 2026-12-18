@@ -217,7 +217,7 @@ export default function IaCompteRenduChantierPage() {
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               Le CR de réunion de coordination doit être opposable : décisions, ordres de service,
               réserves, participants et diffusion aux entreprises. L&apos;IA rédige le brouillon à
-              partir de vos notes ; le MOE ou le MOE valide chaque engagement avant envoi. La{' '}
+              partir de vos notes ; le MOE valide chaque engagement avant envoi. La{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 formation IA maîtrise d&apos;œuvre
               </Link>{' '}
@@ -231,11 +231,8 @@ export default function IaCompteRenduChantierPage() {
               chantier, les tableaux d&apos;actions et les relances entreprise. L&apos;IA structure
               les puces et propose un plan d&apos;actions — les jalons, les responsabilités
               contractuelles et la diffusion MOA restent validés par le MOE ou le pilote OPC. Même
-              méthode de prompts ; voir la{' '}
-              <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
-                formation IA maîtrise d&apos;œuvre
-              </Link>{' '}
-              pour les usages CR, OS et réserves côté maîtrise d&apos;œuvre d&apos;exécution.
+              méthode de prompts, avec une relecture croisée du tableau d&apos;actions avant
+              diffusion.
             </p>
           </div>
         </section>
@@ -382,10 +379,24 @@ export default function IaCompteRenduChantierPage() {
             <p className="mt-4 text-sm leading-relaxed text-slate-500">
               Notez les repères [À COMPLÉTER] : les notes ne disent pas qui doit transmettre les
               fiches techniques. Une IA bien guidée le signale au lieu de l&apos;inventer. Voir aussi{' '}
-              <Link href="/blog/ia-rapport-intervention-doe" className={OFC_LINK}>
+              <Link href={LINKS.blogIaRapportInterventionDoe} className={OFC_LINK}>
                 rapports d&apos;intervention et DOE avec l&apos;IA
               </Link>
               .
+            </p>
+            <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+              Check-list de relecture avant diffusion
+            </h3>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-600">
+              <li>Présents, absents et destinataires correspondent à la feuille de présence.</li>
+              <li>Chaque action a un responsable nommé et une échéance réelle, ou [À COMPLÉTER].</li>
+              <li>Les décisions opposables (OS, réserves, reports) sont distinguées des simples constats.</li>
+              <li>Aucun montant, délai ou nom n&apos;a été ajouté s&apos;il n&apos;était pas dans les notes.</li>
+              <li>Le CR du MOE et le CR interne entreprise ne sont pas fusionnés sans le vouloir.</li>
+            </ul>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              L&apos;IA prépare, le conducteur de travaux ou le MOE valide. Un compte rendu diffusé
+              sans cette relecture peut créer un engagement que personne n&apos;a pris en réunion.
             </p>
           </div>
         </section>
@@ -469,11 +480,8 @@ export default function IaCompteRenduChantierPage() {
               Se former
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              La{' '}
-              <Link href={LINKS.formationIaConducteurDeTravaux} className={OFC_LINK}>
-                formation IA pour conducteurs de travaux
-              </Link>{' '}
-              travaille les comptes rendus et le suivi chantier en présentiel en Île-de-France.
+              La formation IA pour conducteurs de travaux travaille les comptes rendus et le suivi
+              chantier en présentiel en Île-de-France.
               Vue d&apos;ensemble :{' '}
               <Link href={LINKS.formationIaBtp} className={OFC_LINK}>
                 formation IA pour le BTP

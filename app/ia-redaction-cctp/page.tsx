@@ -182,6 +182,42 @@ export default function IaRedactionCctpPage() {
             <p className="mt-4 text-sm leading-relaxed text-slate-500">
               Formulation de principe : l&apos;IA prépare, le maître d&apos;œuvre valide.
             </p>
+            <h3 className="mt-10 font-display text-xl font-semibold text-slate-900">
+              Exemple fictif : un article de CCTP trop vague, puis reformulé
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Cas pédagogique, sans chantier réel. L&apos;extrait d&apos;origine laisse trop de
+              latitude à l&apos;entreprise. L&apos;IA peut proposer une reformulation ; le MOE
+              conserve les choix techniques, les normes citées et les essais.
+            </p>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Formulation trop ouverte
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  « Les menuiseries seront de bonne qualité, posées selon les règles de l&apos;art.
+                  L&apos;entreprise prévoira les joints nécessaires. »
+                </p>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
+                  Brouillon à valider par le MOE
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  « Menuiseries extérieures aluminium à rupture de pont thermique, Uw ≤ [valeur
+                  notice MOA]. Pose en applique selon DTU 36.5. Calfeutrement : [type de joint
+                  prescrit]. Essais d&apos;étanchéité à l&apos;air : [protocole prévu au marché].
+                  Toute variante est soumise au visa du MOE. »
+                </p>
+              </div>
+            </div>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Points à contrôler avant diffusion : performances issues de la notice MOA (pas
+              inventées), DTU réellement applicable, interfaces avec le gros œuvre et le second
+              œuvre, et cohérence avec la DPGF du même lot. Si une valeur manque, le brouillon doit
+              écrire [À COMPLÉTER] plutôt que de la combler.
+            </p>
           </div>
         </section>
 

@@ -1637,7 +1637,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       'Analyser un CCTP avec l’IA : méthode en 20 minutes pour extraire normes, risques et manques. ChatGPT BTP, sous relecture. Réservez votre visio découverte.',
     date: '2026-04-10',
-    dateModified: '2026-04-10',
+    dateModified: '2026-12-18',
     keywords: [
       'analyse CCTP IA',
       'CCTP appel d\'offres BTP',
@@ -1700,6 +1700,17 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         title: 'Ce que l’IA ne remplace pas',
         content:
           'Elle ne valide pas vos prix ni vos marges, ne connaît pas vos contraintes internes et n’engage pas votre entreprise. Vous restez responsable de chaque engagement dans l’offre et de la cohérence avec votre retour d’expérience terrain.',
+      },
+      {
+        type: 'list',
+        title: 'Ce qu’il faut relire après l’analyse IA d’un CCTP',
+        content: [
+          'Chaque norme ou DTU cité : vérifier qu’il figure bien dans le CCTP ou une pièce jointe, avec la page source.',
+          'Les exigences « implicites » : l’IA peut transformer une recommandation en obligation, ou l’inverse.',
+          'Le croisement CCTP / BPU : un poste signalé comme manquant peut être inclus dans un forfait ou un autre lot.',
+          'Les questions au maître d’ouvrage : les reformuler avant envoi, pour ne pas poser une question déjà tranchée dans le RC ou le CCAP.',
+          'Le plan de mémoire : l’aligner sur les sous-critères du règlement de consultation, pas seulement sur le sommaire du CCTP.',
+        ],
       },
       {
         type: 'list',

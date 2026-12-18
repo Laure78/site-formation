@@ -82,6 +82,7 @@ export function SupportViewer({ item }: { item: LmsSupportItem }) {
             src={`${fileUrl}#view=FitH`}
             title={`Aperçu PDF — ${item.title}`}
             className="h-[min(75vh,820px)] w-full min-h-[420px] border-0 bg-white"
+            style={{ height: 'min(75vh, 820px)', minHeight: 420 }}
           />
         ) : error ? (
           <p className="px-5 py-10 text-center text-sm text-slate-600">{error}</p>
@@ -99,7 +100,7 @@ export function SupportViewer({ item }: { item: LmsSupportItem }) {
                 {preview.rows.map((row, i) => (
                   <tr key={i} className={i === 0 ? 'bg-slate-50 font-semibold' : 'odd:bg-white even:bg-slate-50/60'}>
                     {row.map((cell, j) => (
-                      <td key={j} className="max-w-[280px] truncate border-b border-slate-100 px-3 py-2 text-slate-700">
+                      <td key={j} className="max-w-[320px] whitespace-pre-wrap break-words border-b border-slate-100 px-3 py-2 text-slate-700">
                         {cell}
                       </td>
                     ))}
@@ -110,8 +111,8 @@ export function SupportViewer({ item }: { item: LmsSupportItem }) {
           </div>
         ) : preview.kind === 'archive' ? (
           <ul className="divide-y divide-slate-100">
-            {preview.files.map((f) => (
-              <li key={f.name} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+            {preview.files.map((f, index) => (
+              <li key={`${f.name}-${index}`} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
                 <span className="truncate text-slate-800">{f.name}</span>
                 <span className="shrink-0 text-xs text-slate-500">{formatSupportSize(f.size)}</span>
               </li>

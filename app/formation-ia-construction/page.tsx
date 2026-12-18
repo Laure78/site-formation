@@ -197,11 +197,7 @@ export default function FormationIaConstructionPage() {
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Exercices pédagogiques sur documents autorisés ou anonymisés — chaque livrable est relu
-            avant envoi. Programmes :{' '}
-            <Link href={LINKS.formations} className="font-medium text-[#377CF3] hover:underline">
-              catalogue formations IA construction et bâtiment
-            </Link>
-            .
+            avant envoi. Les programmes détaillés sont dans le catalogue.
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {CONSTRUCTION_PME_BATIMENT_USAGES.map((item) => (
@@ -275,11 +271,8 @@ export default function FormationIaConstructionPage() {
             ))}
           </ol>
           <p className="mt-6 text-slate-600">
-            {MODALITE_FORMATIONS_STANDARD} Vue d&apos;ensemble :{' '}
-            <Link href={LINKS.formations} className="font-semibold text-[#377CF3] underline">
-              catalogue des formations IA pour le BTP
-            </Link>
-            .
+            {MODALITE_FORMATIONS_STANDARD} Les fiches programmes restent accessibles via le bouton
+            « Voir les programmes » en tête de page.
           </p>
         </section>
 
@@ -443,11 +436,7 @@ export default function FormationIaConstructionPage() {
         <section className="not-prose mt-14 border-t border-slate-200 pt-10">
           <h2 className="font-display text-xl font-bold text-slate-900">Formations complémentaires</h2>
           <ul className="mt-4 list-inside list-disc space-y-2 text-slate-700">
-            <li>
-              <Link href={LINKS.formations} className="text-[#377CF3] hover:underline">
-                Catalogue des formations IA pour le BTP
-              </Link>
-            </li>
+            <li>Catalogue des formations IA pour le BTP — bouton « Voir les programmes » en tête de page.</li>
             <li>
               <Link href={LINKS.formationIaAppelsOffresBtp} className="text-[#377CF3] hover:underline">
                 Formation IA appels d&apos;offres et DCE BTP
@@ -458,11 +447,7 @@ export default function FormationIaConstructionPage() {
                 Formation IA BTP à Paris (75)
               </Link>
             </li>
-            <li>
-              <Link href={LINKS.formationIleDeFrance} className="text-[#377CF3] hover:underline">
-                Formations IA en présentiel en Île-de-France
-              </Link>
-            </li>
+            <li>Formations IA en présentiel en Île-de-France — lien dans la section zone d&apos;intervention.</li>
             <li>
               <Link href={LINKS.formationConducteurTravaux} className="text-[#377CF3] hover:underline">
                 Formation IA pour conducteurs de travaux BTP

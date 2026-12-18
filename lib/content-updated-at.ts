@@ -23,7 +23,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/a-propos': '2026-11-25',
   '/formations/ia-maitrise-oeuvre': '2026-12-03',
   '/formations/parcours/maitre-oeuvre': '2026-12-18',
-  '/ia-compte-rendu-chantier': '2026-12-03',
+  '/ia-compte-rendu-chantier': '2026-12-18',
   '/formations/ia-assistance-maitrise-ouvrage': '2026-11-25',
   '/formations/ia-appels-offre-btp': '2026-11-25',
   '/formations/ia-conduite-travaux-suivi-chantier': '2026-12-18',

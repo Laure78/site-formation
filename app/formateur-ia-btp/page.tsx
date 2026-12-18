@@ -22,9 +22,9 @@ const PAGE_INNER = OFC_SECTION_INNER;
 
 /** Segment sans suffixe — `buildMetadata` ajoute « | Laure Olivié ». */
 const META_TITLE = 'Formateur IA BTP sur vos documents';
-/** 154 car. — intention « choisir un formateur / une session », distincte de /a-propos */
+/** 149 car. — intention « choisir un formateur / une session », distincte de /a-propos */
 const META_DESCRIPTION =
-  'Formateur IA BTP en Île-de-France : sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Page distincte de l’organisme. Prenez RDV découverte.';
+  'Formateur IA BTP en Île-de-France : sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Méthode et documents réels. Prenez RDV découverte.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -112,11 +112,7 @@ export default function FormateurIaBtpPage() {
               <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">
                 Cette page aide à choisir un prestataire formateur IA pour le BTP et à comprendre le
                 déroulement d&apos;une session. L&apos;identité de l&apos;organisme, l&apos;équipe et
-                l&apos;historique sont présentés sur la page{' '}
-                <Link href={LINKS.aPropos} className={OFC_LINK}>
-                  à propos de Laure Olivié
-                </Link>
-                .
+                l&apos;historique sont dans la section « Références et preuves ».
               </p>
             </div>
 
@@ -168,11 +164,7 @@ export default function FormateurIaBtpPage() {
                 Les participants testent ChatGPT et Claude (outils enseignés chez OFC) sur des cas de
                 leur métier. L&apos;IA prépare ; le professionnel valide avant tout envoi. Le parcours
                 de Laure Olivié ({formatAnneesExperienceBTP()}, ancienne dirigeante d&apos;une entreprise
-                de travaux publics) est détaillé sur{' '}
-                <Link href={LINKS.aPropos} className={OFC_LINK}>
-                  la page organisme
-                </Link>
-                .
+                de travaux publics) figure dans la section « Références et preuves ».
               </p>
             </div>
             <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 lg:mt-0 lg:border-l-[3px] lg:border-l-[#377CF3] lg:pl-6">

@@ -1,6 +1,6 @@
 import { unzipSync, strFromU8 } from 'fflate';
 import mammoth from 'mammoth';
-import type { LmsSupportItem } from '@/lib/lms-supports-display';
+import { anonymizeSupportLabel, type LmsSupportItem } from '@/lib/lms-supports-display';
 
 export type SupportPreview =
   | { kind: 'pdf' }
@@ -21,9 +21,13 @@ function decodeXml(value: string): string {
   return value
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+    .replace(/&#39;/g, "'")
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16))
+    )
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&amp;/g, '&');
 }
 
 function parseSharedStrings(xml: string): string[] {
@@ -99,7 +103,7 @@ function previewArchive(buffer: Buffer): SupportPreview {
   const files = unzipSync(new Uint8Array(buffer));
   const list = Object.entries(files)
     .filter(([name]) => !name.endsWith('/'))
-    .map(([name, data]) => ({ name, size: data.byteLength }))
+    .map(([name, data]) => ({ name: anonymizeSupportLabel(name), size: data.byteLength }))
     .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   return { kind: 'archive', files: list.slice(0, 200) };
 }
