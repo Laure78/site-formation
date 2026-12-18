@@ -23,6 +23,7 @@ export const LINKS = {
   /** Données propriétaires — adoption IA BTP en Île-de-France (GEO). */
   barometreIaBtpIdf: '/barometre-ia-btp-ile-de-france',
   /** Article pilier GEO — guide formation IA appliquée au bâtiment 2026 */
+  blogIaPourLeBtp: '/blog/ia-pour-le-btp',
   blogFormationIaBtpGuide2026: '/blog/formation-ia-btp-guide-complet-2026',
   /** Article MDX — guide pratique formation IA pour le BTP 2026 (calendrier éditorial) */
   blogFormationIaBtpGuide2026Mdx: '/blog/formation-ia-btp-guide-complet-2026',
@@ -220,9 +221,6 @@ export const LINKS = {
   /** Programme 14 h — référence catalogue NIV-10 (2 × 7 h). */
   pdfProgrammeDeveloppementWebIaSansCoder14h:
     '/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf',
-  /** Programmes PDF — Outils chantier IA (7 h / 14 h) */
-  pdfProgrammeOutilsChantierIa7h: '/programmes/programme-outils-chantier-ia-7h.pdf',
-  pdfProgrammeOutilsChantierIa14h: '/programmes/programme-outils-chantier-ia-14h.pdf',
   pdfProgrammeIaBtpNiveau1BatimentTp:
     '/programmes/Programme_NIV-01_Bases_IA_BTP_4h.pdf',
   pdfProgrammeIaBtpNiveau2AppelsOffre: PDF_PROGRAMME_NIV02_AO_BTP,

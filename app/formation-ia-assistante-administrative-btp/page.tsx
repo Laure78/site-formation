@@ -563,9 +563,35 @@ export default function FormationIaAssistanteAdministrativeBtpPage() {
             ]}
           />
 
+        <section id="rh-et-intra" className="scroll-mt-24 mt-14 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+          <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">
+            Pour les responsables RH et formation
+          </h2>
+          <p className="mt-4 text-slate-600 leading-relaxed">
+            Cette landing cible les <strong>fonctions support</strong> (assistantes administratives et de
+            gestion) d&apos;une PME du BTP. Pour construire un plan de montée en compétences multi-métiers —
+            effectifs, niveaux, disponibilités — partez du{' '}
+            <Link href={LINKS.guideRhBtpIaOfc} className="font-semibold text-[var(--accent)] hover:underline">
+              guide RH BTP et IA
+            </Link>
+            , puis organisez une{' '}
+            <Link href={LINKS.formationIaIntraEntrepriseBtp} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA intra-entreprise
+            </Link>{' '}
+            ou une{' '}
+            <Link href={LINKS.formationIaDirigeantPmeBtp} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA pour les PME du BTP
+            </Link>
+            . Le socle pédagogique reste le programme débutant (4 h) du catalogue, adapté aux documents de
+            votre bureau.
+          </p>
+        </section>
+
         <AllerPlusLoin
           links={[
             { href: LINKS.formationIaAssistanteTravaux, label: 'Formation IA assistante travaux — PPSPS, CR, DOE' },
+            { href: LINKS.guideRhBtpIaOfc, label: 'Guide RH BTP et IA — cas d’usage' },
+            { href: LINKS.formationIaIntraEntrepriseBtp, label: 'Formation IA intra-entreprise BTP' },
             { href: LINKS.formations, label: 'Catalogue formations IA pour les pros du BTP' },
             { href: LINKS.financement, label: 'Financement Constructys' },
             { href: LINKS.prendreRdv, label: CTA_RDV_LABEL },

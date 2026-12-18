@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T14:12:45.896Z",
+  "generatedAt": "2026-12-18T14:29:04.551Z",
   "totals": {
-    "analyzed": 249,
+    "analyzed": 248,
     "ok": 190,
-    "issues": 59,
+    "issues": 58,
     "exactDuplicates": 71,
     "similarPairs": 36
   },
@@ -216,7 +216,7 @@
         "/formation-ia-conducteur-de-travaux",
         "/formation-ia-conducteur-de-travaux"
       ],
-      "preview": "ia pour conducteurs de travaux : cr, ppsps, doe et courriers avec chatgpt et claude. présentiel île-"
+      "preview": "formation ia conducteurs de travaux : cr, ppsps, doe et courriers avec chatgpt et claude. présentiel"
     },
     {
       "urls": [
@@ -482,7 +482,7 @@
         "/ressources/ia-btp/10-cas-usage-concrets",
         "/ressources/ia-btp/10-cas-usage-concrets"
       ],
-      "preview": "dix cas d'usage ia dans le btp avec exemples et roi : devis, appels d’offres, chantier. guide 2026. "
+      "preview": "dix cas d’usage ia dans le btp : devis, dce, cr de chantier et appels d’offres. exemples terrain pou"
     },
     {
       "urls": [

@@ -156,7 +156,7 @@ const DEPT_META_SHORT_QUALIOPI_EXTRA = new Set(['Yvelines', 'Essonne', "Val-d'Oi
 
 /**
  * Meta description pages `/formation-ia-btp-*` — patron 150–160 car., phrase complète.
- * Patron : « Formation IA pour le BTP [locatif] : devis, DCE et comptes rendus sur vos documents.
+ * Patron : « IA BTP [locatif] : devis, DCE et comptes rendus sur vos documents.
  * Présentiel, intra ou inter, [organisme ]Qualiopi. Visio découverte [de] 30 min. »
  */
 export function buildFormationIaBtpDeptMetaDescription(
@@ -174,7 +174,7 @@ export function buildFormationIaBtpDeptMetaDescription(
   let visio = 'Visio découverte de 30 min.';
 
   const compose = () =>
-    `Formation IA pour le BTP ${locatif} : devis, DCE et comptes rendus sur vos documents. ${presentiel}, ${qualiopi}. ${visio}`;
+    `IA BTP ${locatif} : devis, DCE et comptes rendus sur vos documents. ${presentiel}, ${qualiopi}. ${visio}`;
 
   let text = compose();
   if (text.length > 160) {
@@ -205,18 +205,20 @@ export function buildIdfDeptMetaDescription(
     return buildFormationIaBtpDeptMetaDescription(deptCode, departementNom);
   }
   const locatif = deptLocatif(getDeptGrammar(deptCode, departementNom));
-  return `Formation IA BTP ${locatif} (${deptCode}) : présentiel intra sur vos documents réels. Qualiopi, Constructys.`;
+  return `IA BTP ${locatif} (${deptCode}) : présentiel intra sur vos documents réels. Qualiopi, Constructys.`;
 }
 
-/** Segment title (≤ budget segment) — suffixe « | Laure Olivié » ajouté par buildMetadata. */
+/** Segment title (≤ budget segment) — suffixe « | Laure Olivié » ajouté par buildMetadata.
+ * Anti-cannibalisation : ne pas reprendre « Formation IA BTP » (propriétaire = `/formation-ia-btp`).
+ */
 export function buildIdfDeptPageTitle(departementNom: string, deptCode: string): string {
-  const full = `Formation IA BTP ${departementNom} (${deptCode})`;
+  const full = `IA BTP ${departementNom} (${deptCode}) — présentiel`;
   if (full.length <= 40) return full;
-  const short = `Formation IA BTP (${deptCode}) — ${departementNom}`;
+  const short = `IA BTP (${deptCode}) — ${departementNom}`;
   if (short.length <= 40) return short;
-  return `Formation IA BTP ${departementNom} (${deptCode})`.slice(0, 40).replace(/\s+\S*$/, '').trim();
+  return `IA BTP ${departementNom} (${deptCode})`.slice(0, 40).replace(/\s+\S*$/, '').trim();
 }
 
 export function buildIdfRegionalMetaDescription(): string {
-  return `Formation IA BTP en présentiel dans toute l'Île-de-France : devis, DCE, comptes rendus sur vos vrais documents. Qualiopi, Constructys.`;
+  return `Sessions IA BTP en présentiel dans toute l'Île-de-France : devis, DCE, comptes rendus sur vos documents. Qualiopi, Constructys.`;
 }

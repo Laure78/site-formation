@@ -8,7 +8,7 @@ import {
   SCHEMA_PUBLIC_SITE_URL,
 } from '@/lib/schema-constants';
 import { LINKS } from '@/lib/internal-links';
-import { TARIF_SESSION_FORFAIT_HT } from '@/lib/tarifs-sessions';
+import { SITE_TARIFS } from '@/lib/site-config';
 import {
   buildHomeHeroImageObjectNode,
   buildHomeTerrainImageObjectNodes,
@@ -16,6 +16,7 @@ import {
 } from '@/lib/schema-image-objects';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
+import { getFormationByCode } from '@/data/formations';
 
 export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
   const base = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
@@ -28,7 +29,18 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
   const imageHeroId = HOME_HERO_IMAGE_OBJECT_ID;
 
   const terrainImageNodes = buildHomeTerrainImageObjectNodes();
-  const priceStr = String(TARIF_SESSION_FORFAIT_HT);
+  /** Aligné sur NIV-01 (4 h) — ne pas réutiliser le forfait 7 h. */
+  const priceStr = String(SITE_TARIFS.participant4hNiveau1);
+  const niv01Objectifs = getFormationByCode('NIV-01')?.objectifs ?? [];
+  const teaches =
+    niv01Objectifs.length > 0
+      ? [...niv01Objectifs]
+      : [
+          'Formuler une demande précise à ChatGPT ou Claude avec la méthode CRAFT',
+          'Préparer et structurer une première version de devis BTP',
+          'Rédiger un compte rendu, une trame de DOE ou de PV à partir de notes',
+          'Créer des emails et contenus professionnels avec relecture humaine',
+        ];
 
   return {
     '@context': 'https://schema.org',
@@ -39,7 +51,7 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
         '@type': 'WebPage',
         '@id': webpageId,
         url: base,
-        name: 'Formation IA pour le BTP Île-de-France',
+        name: 'Formation IA BTP et bâtiment',
         isPartOf: { '@id': websiteId },
         about: { '@id': courseId },
         primaryImageOfPage: { '@id': imageHeroId },
@@ -72,8 +84,8 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
       {
         '@type': 'Course',
         '@id': courseId,
-        name: "Formation IA pour les pros du BTP — niveau 1 bâtiment & travaux publics",
-        description: `Formation pratique de 4 heures pour former les équipes BTP et du secteur de la construction à ChatGPT et Claude AI : devis, comptes rendus de chantier, administratif, documents bâtiment et TP. Satisfaction ${formatNoteSatisfactionAffichageComplet()}.`,
+        name: 'Les bases de l’IA pour les professionnels du BTP',
+        description: `Formation pratique de 4 heures pour former les équipes BTP et du secteur de la construction à ChatGPT et Claude : devis, comptes rendus de chantier, administratif, documents bâtiment et TP. Satisfaction ${formatNoteSatisfactionAffichageComplet()}.`,
         url: `${base}${LINKS.formationIaBtpNiveau1BatimentTp}`,
         provider: { '@id': orgId },
         instructor: { '@id': laureId },
@@ -87,14 +99,7 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
         ],
         keywords:
           'formation IA BTP, formation IA bâtiment, formation IA construction, ChatGPT BTP, travaux publics, entreprises de construction',
-        teaches: [
-          'Utilisation de ChatGPT pour rédiger des devis BTP',
-          "Analyse de DCE et CCTP avec l'IA",
-          "Rédaction de mémoires techniques pour appels d'offres",
-          'Automatisation des comptes rendus de chantier',
-          "Gestion des emails et de la relation client avec l'IA",
-          "Confidentialité et bonnes pratiques de l'IA en entreprise BTP",
-        ],
+        teaches,
         coursePrerequisites: "Savoir naviguer sur internet, disposer d'un ordinateur",
         numberOfCredits: 0,
         timeRequired: 'PT4H',
@@ -118,9 +123,9 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
           price: priceStr,
           priceCurrency: 'EUR',
           availability: 'https://schema.org/InStock',
-          category: 'Intra-entreprise',
+          category: 'Inter-entreprises',
           eligibleRegion: { '@type': 'Country', name: 'France' },
-          url: `${base}${LINKS.formations}`,
+          url: `${base}${LINKS.formationIaBtpNiveau1BatimentTp}`,
         },
         audience: {
           '@type': 'EducationalAudience',

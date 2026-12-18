@@ -5,16 +5,16 @@ import { SECONDARY_SERVICE_AREAS } from '@/lib/service-areas';
 /** Page pilier SEO — `/formation-ia-btp` (formation IA pour le BTP / formation IA bâtiment). */
 export const FORMATION_IA_BTP_PILLAR_PATH = '/formation-ia-btp' as const;
 
-/** Title SEO ≤ 65 car. (format projet). Évite la juxtaposition « IA BTP » (nom d’entreprise). */
+/** Title SEO ≤ 60 car. suffixe compris — priorité « formation IA BTP » + « formation IA bâtiment ». */
 export const FORMATION_IA_BTP_PILLAR_TITLE =
-  'Formation IA pour le BTP : IA bâtiment | Laure Olivié';
+  'Formation IA BTP et bâtiment | Laure Olivié';
 
-/** Meta description ~155–160 car. — contient « formation IA pour le BTP ». */
+/** Meta description ~140–160 car. — mot-clé principal + présentiel IDF + Qualiopi. */
 export const FORMATION_IA_BTP_PILLAR_DESCRIPTION =
-  'Formation IA pour le BTP et formation IA bâtiment : Claude et ChatGPT sur devis, DCE et chantier. Présentiel IDF, Qualiopi. Financement OPCO selon éligibilité.';
+  'Formation IA BTP : analyse de DCE, devis, CCTP et comptes rendus. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude pour PME du bâtiment et TP.';
 
 export const FORMATION_IA_BTP_PILLAR_H1 =
-  'Formation IA pour le BTP : maîtriser l’intelligence artificielle dans le bâtiment';
+  'Formation IA BTP : l’intelligence artificielle appliquée à vos métiers';
 
 /** Bloc GEO « En bref » — 40–80 mots, citable sans le reste de la page. */
 export const FORMATION_IA_BTP_PILLAR_EN_BREF =

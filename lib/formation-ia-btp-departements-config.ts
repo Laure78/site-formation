@@ -147,7 +147,7 @@ function ffbCasClient(deptCode: string): string {
 /** Yvelines (78) — contenu détaillé (pilote SEO). */
 export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
   path: '/formation-ia-btp-yvelines-78',
-  h1: 'Formation IA pour le BTP dans les Yvelines (78) — Versailles et agglomération',
+  h1: 'Sessions IA BTP dans les Yvelines (78) — Versailles et agglomération',
   metaTitle: buildIdfDeptPageTitle('Yvelines', '78'),
   metaDescription: buildDeptMetaDescription('Yvelines', '78', 'Versailles, SQY, Trappes'),
   keywords: [

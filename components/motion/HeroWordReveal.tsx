@@ -62,6 +62,8 @@ export function HeroWordReveal({
           >
             {word}
           </motion.span>
+          {/* Espace texte pour crawlers / lecteurs d’écran (le margin CSS seul ne suffit pas). */}
+          {index < words.length - 1 ? ' ' : null}
         </span>
       ))}
     </span>

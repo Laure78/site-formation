@@ -20,7 +20,7 @@ const PATH = '/ia-redaction-cctp';
 
 const META_TITLE = 'Rédiger un CCTP avec l’IA (maîtrise d’œuvre)';
 const META_DESCRIPTION =
-  'Rédiger un CCTP avec l’IA : méthode MOE en 5 étapes, prompts et contrôles. Formation IA BTP en présentiel Île-de-France, Qualiopi. Prise en charge OPCO selon éligibilité.';
+  'Rédiger un CCTP avec l’IA : méthode MOE en 5 étapes, prompts et contrôles humains. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -247,9 +247,13 @@ export default function IaRedactionCctpPage() {
               <Link href={LINKS.blogIaCctpPlansExecution} className={OFC_LINK}>
                 tutoriel CCTP et plans d&apos;exécution
               </Link>{' '}
-              et le{' '}
+              , le{' '}
               <Link href={LINKS.guideMaitriseOeuvreIa} className={OFC_LINK}>
                 guide maîtrise d&apos;œuvre et IA
+              </Link>
+              {' '}et les modalités de{' '}
+              <Link href={LINKS.financement} className={OFC_LINK}>
+                financement OPCO selon éligibilité
               </Link>
               .
             </p>

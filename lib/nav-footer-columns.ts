@@ -16,32 +16,66 @@ export type NavFooterItem = {
   title?: string;
 };
 
-/** Fiches catalogue publiées — ordre aligné hub `/formations` (sans icônes). */
+/** URLs propriétaires SEO — 1 ancre exacte = 1 URL (anti-cannibalisation). */
+const NAV_FOOTER_COL_FORMATIONS_OWNERS: readonly NavFooterItem[] = [
+  {
+    href: LINKS.formationIaBtp,
+    label: 'Formation IA BTP et bâtiment',
+    title: 'Formation IA BTP et bâtiment',
+  },
+  {
+    href: LINKS.formationIaTravauxPublics,
+    label: 'Formation IA travaux publics',
+    title: 'Formation IA travaux publics',
+  },
+  {
+    href: LINKS.formationIaConstruction,
+    label: 'Formation IA construction',
+    title: 'Formation IA construction',
+  },
+  {
+    href: LINKS.formationIaConducteurDeTravaux,
+    label: 'Formation IA conducteur de travaux',
+    title: 'Formation IA conducteur de travaux',
+  },
+  {
+    href: LINKS.formationIaMaitriseOeuvre,
+    label: "Formation IA maîtrise d'œuvre",
+    title: "Formation IA maîtrise d'œuvre",
+  },
+  {
+    href: LINKS.formationAO,
+    label: "Formation IA appels d'offres BTP",
+    title: "Formation IA appels d'offres BTP",
+  },
+  {
+    href: LINKS.formationIaMarchePublicTravaux,
+    label: 'Formation IA marchés publics',
+    title: 'Formation IA marchés publics de travaux',
+  },
+  {
+    href: LINKS.formationIaParis,
+    label: 'Formation IA Paris',
+    title: 'Formation intelligence artificielle Paris',
+  },
+];
+
+/** Fiches catalogue complémentaires (hors ancres propriétaires ci-dessus). */
 const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
   {
     href: LINKS.formationIaBtpNiveau1BatimentTp,
     label: "Les bases de l'IA",
-    title: "Formation IA BTP niveau 1 — bases ChatGPT et Claude",
-  },
-  {
-    href: LINKS.formationAO,
-    label: "IA et appels d'offres",
-    title: "Formation IA appels d'offres BTP",
+    title: 'Fondamentaux de l’intelligence artificielle (4 h)',
   },
   {
     href: LINKS.formationConduiteTravauxSuiviChantier,
-    label: 'IA et conduite de travaux',
-    title: 'Formation IA conduite de travaux et suivi de chantier',
+    label: 'Programme IA suivi de chantier',
+    title: 'Programme IA suivi de chantier (7 h)',
   },
   {
     href: LINKS.formationMaitriserClaudeAiBtp,
     label: 'Maîtriser Claude AI',
     title: 'Formation Claude AI pour le BTP',
-  },
-  {
-    href: LINKS.formationIaMaitriseOeuvre,
-    label: "IA et maîtrise d'œuvre",
-    title: "Formation IA maîtrise d'œuvre — CCTP, DPGF, chantier",
   },
   {
     href: LINKS.formationIaAssistanceMaitriseOuvrage,
@@ -68,14 +102,12 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
     label: 'Automatiser ses tâches avec l’IA dans le BTP',
     title: 'Formation automatisation IA dans le BTP',
   },
+  {
+    href: LINKS.formationIaIntraEntrepriseBtp,
+    label: 'Formation IA intra-entreprise',
+    title: 'Formation IA intra-entreprise BTP',
+  },
 ];
-
-/** Pilier SEO — en tête de la colonne Formations. */
-const NAV_FOOTER_COL_FORMATIONS_PILLAR: NavFooterItem = {
-  href: LINKS.formationIaBtp,
-  label: 'Formations IA BTP',
-  title: 'Formation IA BTP — présentiel Île-de-France',
-};
 
 export function getNavFooterColFormations(at: Date = new Date()): readonly NavFooterItem[] {
   const catalogue = NAV_FOOTER_COL_FORMATIONS_CATALOGUE.filter((item) => {
@@ -85,7 +117,7 @@ export function getNavFooterColFormations(at: Date = new Date()): readonly NavFo
     return true;
   });
   return filterLinksWhenParcoursMetiersHidden([
-    NAV_FOOTER_COL_FORMATIONS_PILLAR,
+    ...NAV_FOOTER_COL_FORMATIONS_OWNERS,
     ...catalogue,
   ]);
 }

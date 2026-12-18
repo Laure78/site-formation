@@ -45,7 +45,7 @@ export const ACCUEIL_HERO_LEAD =
 
 export const ACCUEIL_HERO_EYEBROW = 'En présentiel · Île-de-France' as const;
 
-export const ACCUEIL_HERO_H1 = 'Formations IA pour le BTP' as const;
+export const ACCUEIL_HERO_H1 = 'Laure Olivié — formation IA spécialisée BTP' as const;
 
 export type AccueilChoixMetierCarte = {
   id: string;

@@ -45,7 +45,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
     description:
       'Parcours IA conducteur de travaux : 6 modules, 24 h en présentiel Île-de-France. Planning, CR, réception. Ouverture 2027. Visio découverte gratuite.',
     keywords:
-      'formation IA conducteur de travaux, planning chantier IA, compte rendu chantier, réception travaux, BTP',
+      'parcours IA conducteur de travaux, planning chantier IA, compte rendu chantier, réception travaux, BTP',
     schemaDescription:
       'Parcours conducteur de travaux : préparation et suivi de chantier, planning, CR, coordination jusqu’à la réception. Modules en présentiel IDF, prix au module.',
   },
@@ -68,11 +68,11 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
       'Parcours référent IA : structuration des usages, Claude et ChatGPT, prototypes métier et plan de déploiement en PME du BTP. Modules facturés à l’unité.',
   },
   'maitre-oeuvre': {
-    titleSegment: 'Parcours IA maître d’œuvre 25 h',
+    titleSegment: 'Parcours MOE : niveaux 1 à 3 en IA',
     description:
-      'Parcours IA maître d’œuvre : initiation, MOE et application métier BTP. 25 h en présentiel Île-de-France, 1 080 € HT par participant. Visio découverte gratuite.',
+      'Parcours MOE niveaux 1 à 3 : initiation IA, usages documentaires et application métier. 25 h en présentiel Île-de-France, 1 080 € HT / participant. Qualiopi.',
     keywords:
-      'parcours IA maître d’œuvre, formation IA MOE, bureaux d’études, économistes construction, CCTP IA, MOE, présentiel Île-de-France',
+      'parcours MOE niveaux 1 à 3, progression IA MOE, bureaux d’études, économistes construction, CCTP IA, présentiel Île-de-France',
     schemaDescription:
       'Parcours MOE : initiation IA, usages documentaires maîtrise d’œuvre et prototype d’application métier. 25 h, 3 modules, présentiel Île-de-France, 1 080 € HT / participant en inter.',
   },
@@ -114,7 +114,7 @@ export const PARCOURS_METIER_PAGE_H1: Record<ParcoursId, string> = {
   'conducteur-de-travaux': 'Parcours IA conducteur de travaux — 6 modules, ouverture 2027',
   'assistant-de-gestion-btp': 'Formation IA assistant de gestion BTP',
   'referent-ia-btp': 'Formation référent IA BTP',
-  'maitre-oeuvre': 'Parcours IA maître d’œuvre en 25 h',
+  'maitre-oeuvre': 'Parcours MOE : progression niveaux 1 à 3 en IA',
   'amo-btp': 'Formation IA AMO BTP',
 };
 
@@ -123,9 +123,9 @@ export function parcoursMetierPageH1(id: ParcoursId): string {
 }
 
 export const PARCOURS_MOE_OPEN_GRAPH = {
-  title: 'Parcours IA maître d’œuvre en 25 h',
+  title: 'Parcours MOE : niveaux 1 à 3 en IA',
   description:
-    'Initiation IA, usages MOE et prototype d’application métier : trois modules, 25 h, 1 080 € HT / participant — présentiel Île-de-France.',
+    'Progression IA MOE : initiation, usages documentaires et prototype métier — trois modules, 25 h, 1 080 € HT / participant, présentiel Île-de-France.',
 } as const;
 
 export function parcoursMetierPageDescription(p: ParcoursComputed): string {

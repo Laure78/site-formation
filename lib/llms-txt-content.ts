@@ -28,7 +28,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-15';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-18';
 /** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
@@ -78,6 +78,22 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Visio découverte gratuite : ${BASE}/prendre-rdv
 - Devis : ${BASE}/contact
 
+## Formations par intention
+- [Formation IA BTP et bâtiment](${BASE}/formation-ia-btp) : page pilier pour la formation IA BTP et la formation IA bâtiment en présentiel.
+- [Formation IA BTP Île-de-France](${BASE}/formation-ia-btp-ile-de-france) : hub régional formation IA BTP Île-de-France (présentiel).
+- [Formation intelligence artificielle Paris](${BASE}/formation-ia-paris) : sessions inter au 61 rue de Lyon, Paris 12e.
+- [Fondamentaux de l'intelligence artificielle](${BASE}/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
+- [Formation IA travaux publics](${BASE}/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
+- [Formation IA construction](${BASE}/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).
+- [Formation IA conducteur de travaux](${BASE}/formation-ia-conducteur-de-travaux) : usages et prompts pour conducteurs de travaux.
+- [Programme IA suivi de chantier](${BASE}/formations/ia-conduite-travaux-suivi-chantier) : fiche catalogue 7 h suivi de chantier.
+- [Formation IA maîtrise d'œuvre (MOE)](${BASE}/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
+- [Parcours MOE niveaux 1 à 3](${BASE}/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
+- [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.
+- [Formation IA marchés publics](${BASE}/formation-ia-marche-public-travaux) : spécificités de la commande publique de travaux.
+- [IA pour le BTP](${BASE}/blog/ia-pour-le-btp) : guide informationnel usages, outils et limites.
+- [IA et appels d'offres BTP](${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026) : guide DCE et mémoire technique.
+
 ## Pages clés
 - [Guide IA BTP gratuit](${BASE}${LINKS.guideIaBtp}) : guide de ${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas pratiques, ${GUIDE_IA_BTP.consignes} prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](${BASE}${LINKS.pdfGuideIaBtp})
@@ -107,6 +123,7 @@ Hub : ${BASE}/blog
   - [Fiabilité IA BTP — vérifier ChatGPT et Claude](${BASE}/blog/ia-fiabilite-btp-verifier-chatgpt-claude)
   - [IA et données de chantier (RGPD)](${BASE}/blog/ia-donnees-chantier-rgpd)
   - [DTU et réglementation avec l'IA](${BASE}/blog/ia-dtu-reglementation)
+  - [IA pour le BTP : usages et limites](${BASE}/blog/ia-pour-le-btp)
   - [Cours LinkedIn Learning « L'IA pour le BTP »](${BASE}/blog/ia-pour-le-btp-cours-linkedin-learning)
 - Appels d'offres → ${BASE}/blog/categorie/appels-offres
   - [Guide mémoire technique et appels d'offres 2026](${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026) (pilier)

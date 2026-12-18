@@ -47,15 +47,15 @@ const QUALIOPI_MENTION = `${formatOrganismeQualiopiCourt()}, présentiel Île-de
 
 export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCatalogueSeoConfig> = {
   'NIV-01': {
-    metaTitle: 'Formation IA BTP : devis et chantier',
-    h1: 'Formation IA BTP : gagnez du temps sur vos devis et documents de chantier',
+    metaTitle: 'Fondamentaux de l’intelligence artificielle',
+    h1: 'Fondamentaux de l’intelligence artificielle pour démarrer sur vos documents BTP',
     subtitle:
       'Apprenez à utiliser ChatGPT et Claude pour préparer vos devis, emails, comptes rendus, DOE et contenus professionnels. Formation pratique sur vos propres documents BTP.',
     metaDescription:
-      'Formation IA pour le BTP en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel IDF, Qualiopi, financement OPCO selon éligibilité.',
-    enBref: `Formation IA BTP de niveau débutant (${SESSION_DUREE_LIBELLE}, présentiel Île-de-France) : ChatGPT et Claude pour préparer devis, emails, comptes rendus, DOE et PV. L’IA assiste ; le professionnel valide prix, métrés et références techniques. ${QUALIOPI_MENTION}.`,
+      'Fondamentaux de l’IA en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi, OPCO selon éligibilité.',
+    enBref: `Formation IA débutant (${SESSION_DUREE_LIBELLE}, présentiel Île-de-France) : bases de ChatGPT et Claude pour préparer devis, emails, comptes rendus, DOE et PV. L’IA assiste ; le professionnel valide prix, métrés et références techniques. ${QUALIOPI_MENTION}.`,
     publicTargets: [
-      'Dirigeants et équipes de TPE/PME du bâtiment et des travaux publics',
+      'Dirigeants et équipes de PME du bâtiment et des travaux publics',
       'Conducteurs de travaux et chefs de chantier',
       'Chargés d\'affaires et techniciens bureau d\'études',
       'Assistantes administratives et fonctions support du BTP',
@@ -89,13 +89,13 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-03': {
-    metaTitle: 'Formation IA conduite de travaux (7 h)',
-    h1: `Formation IA conduite de travaux : CCTP, CR et DOE avec l’IA (${dureeCatalogueParCode('NIV-03')})`,
+    metaTitle: 'Programme IA suivi de chantier',
+    h1: `Programme IA suivi de chantier : CR, DOE et relances (${dureeCatalogueParCode('NIV-03')})`,
     subtitle:
       'Analysez vos CCTP, produisez vos comptes rendus et organisez le suivi du chantier jusqu\'à la réception avec ChatGPT et Claude.',
     metaDescription:
-      `Formation IA conduite de travaux (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité. Visio découverte.`,
-    enBref: `La formation IA pour conducteurs de travaux apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
+      `Programme IA suivi de chantier (${dureeCatalogueParCode('NIV-03')}) : CCTP, PPSPS, CR et DOE sur vos dossiers BTP. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
+    enBref: `Le programme IA suivi de chantier apprend à utiliser ChatGPT et Claude pour analyser un CCTP, préparer un compte rendu, suivre les actions, gérer les réserves et structurer un DOE. Session ${dureeCatalogueParCode('NIV-03')} en présentiel — ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Conducteurs de travaux',
       'Assistants travaux',
@@ -131,12 +131,12 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-05': {
-    metaTitle: 'Formation IA maîtrise d’œuvre MOE',
-    h1: 'Formation IA maîtrise d’œuvre — BET et économistes',
+    metaTitle: 'Formation IA maîtrise d’œuvre (MOE)',
+    h1: 'Formation IA maîtrise d’œuvre (MOE) — BET et économistes',
     subtitle:
       'CCTP, DPGF, DCE, comptes rendus, ordres de service, visas, situations, OPR et réserves : ChatGPT et Claude sur vos dossiers, en présentiel en Île-de-France.',
     metaDescription:
-      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour bureaux d’études, économistes, MOE et OPC. Présentiel IDF, Qualiopi.',
+      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour BET, économistes, MOE et OPC. Présentiel IDF, Qualiopi. Visio découverte.',
     enBref: formationMoeNiv05EnBref(),
     publicTargets: [
       'Maîtres d’œuvre de conception et d’exécution (MOE)',

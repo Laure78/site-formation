@@ -21,16 +21,16 @@ export const FORMATION_IA_CONSTRUCTION_PATH = '/formation-ia-construction' as co
 export const FORMATION_IA_CONSTRUCTION_SEO = {
   title: 'Formation IA construction en Île-de-France | Laure Olivié',
   description:
-    'Formation IA construction : devis, DCE et comptes rendus de chantier. Présentiel en Île-de-France, organisme Qualiopi. Visio découverte 30 min.',
-  h1: 'Formation IA pour les professionnels de la construction',
+    'Formation IA construction pour entreprises générales, MOE, BET et économistes : DCE, DPGF, coordination. Présentiel Île-de-France, Qualiopi.',
+  h1: 'Formation IA pour le secteur de la construction',
 } as const;
 
-/** Publics visés — alignés sur le positionnement OFC (sans label « artisans »). */
+/** Publics visés — angle EG / MOE / BET (différencié du pilier BTP générique). */
 export const CONSTRUCTION_PUBLICS = [
-  'Dirigeants et directions de PME du bâtiment et de la construction',
-  'Conducteurs de travaux et chefs de chantier',
-  'Chargés d’affaires et équipes études de prix',
-  'Bureaux d’études, BET et fonctions support (QSE, achats, administratif)',
+  'Entreprises générales et directions de travaux TCE',
+  'Maîtres d’œuvre, OPC et économistes de la construction',
+  'Bureaux d’études techniques et équipes études de prix',
+  'Chargés d’affaires et fonctions support en entreprise de construction',
 ] as const;
 
 /** Usages enseignés — PME du bâtiment (alignés programmes NIV-01 à NIV-03). */

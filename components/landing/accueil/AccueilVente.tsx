@@ -13,10 +13,12 @@ import {
   formatPeriodeReferenceAffichage,
 } from '@/lib/data/indicateurs-resultats';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
+import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import { POSITIONNEMENT_TERRAIN_LAURE } from '@/lib/positionnement-experience-btp';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
+import { SITE_INTER_LIEU_COURT } from '@/lib/site-config';
 import styles from './AccueilVente.module.css';
 
 export function AccueilExemple() {
@@ -68,12 +70,14 @@ export function AccueilTerrain() {
           <p className={styles.kicker}>{laure.signatureName} · Fondatrice et formatrice</p>
           <h2 id="accueil-experience-terrain-title">« {laure.h2} »</h2>
           <p>
-            J’ai dirigé ALIA BTP dans les Yvelines. Avec mon équipe, je forme les PME du bâtiment et
-            des travaux publics à utiliser ChatGPT et Claude sur les documents qu’elles préparent au quotidien.
+            J’ai dirigé ALIA BTP dans les Yvelines. Avec mon équipe, je forme les dirigeants et les
+            équipes du bâtiment, des travaux publics et de la maîtrise d’œuvre à utiliser ChatGPT et
+            Claude sur leurs documents métiers : devis, DCE, CCTP, comptes rendus et dossiers de réception.
           </p>
           <div className={styles.links}>
             <Link href={laure.ctaHref}>Mon parcours</Link>
             <Link href={LINKS.formateurs}>Découvrir les formateurs</Link>
+            <Link href={LINKS.casClients}>Voir les cas clients</Link>
           </div>
         </div>
       </div>
@@ -111,10 +115,14 @@ export function AccueilFormats() {
           </div>
           <div>
             <h3>Inscrire un collaborateur en session inter</h3>
-            <p>Votre collaborateur rejoint un groupe en présentiel en Île-de-France.
-              Les sessions inter sont organisées exclusivement avec nos partenaires FFB Artisans et FFB Métiers du bois.</p>
+            <p>
+              Votre collaborateur rejoint un groupe en présentiel en Île-de-France
+              ({SITE_INTER_LIEU_COURT}). Des sessions sont aussi organisées avec nos partenaires
+              FFB Artisans et {CPB_NOM_COMPLET}.
+            </p>
             <div className={styles.actions}>
               <Link className={styles.outline} href={LINKS.datesEtLieux}>Voir les dates des sessions inter</Link>
+              <Link className={styles.textLink} href={LINKS.financement}>Financement OPCO selon éligibilité</Link>
             </div>
           </div>
         </div>

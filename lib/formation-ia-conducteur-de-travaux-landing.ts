@@ -11,13 +11,13 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH = '/formation-ia-conducteur
 
 /** Landing guide métier — intention « usages / prompts » (la fiche transactionnelle = NIV-03). */
 export const FORMATION_IA_CONDUCTEUR_B1_H1 =
-  'IA pour conducteurs de travaux en Île-de-France : usages, prompts et formation' as const;
+  'Formation IA conducteur de travaux : usages et prompts en Île-de-France' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_TITLE =
-  'IA conducteur de travaux : usages et prompts' as const;
+  'Formation IA conducteur de travaux' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION =
-  'Formation IA conducteurs de travaux : CR, PPSPS, DOE et courriers avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi, catalogue 7 h.' as const;
+  'Formation IA conducteur de travaux et conduite de travaux : CR, PPSPS, DOE et courriers. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude.' as const;
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
@@ -79,11 +79,11 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
     'Assistants travaux',
   ],
   specialSection: {
-    id: 'terrain',
-    title: 'Une formation IA conçue pour le terrain',
+    id: 'conduite',
+    title: 'Comment se déroule une formation IA conduite de travaux ?',
     paragraphs: [
-      'Les exercices reprennent des situations rencontrées par les conducteurs de travaux : réunion de chantier du matin, relance sous-traitant en fin de journée, lecture d\'un avenant avant négociation.',
-      'Vous repartez avec des prompts réutilisables et une méthode en trois temps : capturer l\'information, structurer avec l\'IA, relire et valider avant diffusion.',
+      'Les exercices reprennent des situations de conduite de travaux : réunion de chantier du matin, relance sous-traitant en fin de journée, lecture d\'un avenant avant négociation.',
+      'Vous repartez avec des prompts réutilisables et une méthode en trois temps : capturer l\'information, structurer avec l\'IA, relire et valider avant diffusion. Pour le programme catalogue détaillé (durée, tarif), voir le programme IA suivi de chantier.',
     ],
   },
   faq: [
@@ -101,7 +101,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Quelle durée et quel format ?',
-      a: `Session catalogue ${dureeCatalogueParCode('NIV-03')} en présentiel. Programme NIV-03 conduite de travaux disponible en catalogue.`,
+      a: `Session catalogue ${dureeCatalogueParCode('NIV-03')} en présentiel. Voir le programme IA suivi de chantier (fiche NIV-03) pour durée, tarif et inscription.`,
     },
     {
       q: 'Financement OPCO possible ?',
@@ -124,22 +124,15 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   campaignSlug: 'formation-ia-conducteur-de-travaux',
   programmeRef: 'NIV-03',
   catalogueHref: LINKS.formationConduiteTravauxSuiviChantier,
-  catalogueLabel: 'Voir le programme',
+  catalogueLabel: 'programme IA suivi de chantier',
   relatedLinks: filterLinksWhenParcoursMetiersHidden([
-    { href: LINKS.aPropos, label: 'Organisme de formation IA pour le BTP' },
     { href: LINKS.guideConducteurTravauxIaBtp, label: 'Guide IA conducteur de travaux (ressource)' },
     {
       href: LINKS.parcoursConducteurDeTravaux,
       label: 'Parcours Conducteur de travaux (plusieurs modules)',
     },
-    { href: LINKS.formationChatgptBtp, label: 'Formation ChatGPT pour le BTP' },
-    { href: LINKS.formationIaAppelsOffresBtp, label: 'Formation IA appels d\'offres BTP' },
-    { href: LINKS.formationClaudeBtp, label: 'Formation Claude pour le bâtiment' },
-    { href: LINKS.formationIaBtpPillar, label: 'Formation IA pour le BTP — pilier' },
-    { href: LINKS.iaCompteRenduChantier, label: 'Comptes rendus de chantier avec l\'IA' },
-    {
-      href: LINKS.formationDeveloppementWebIaSansCoder,
-      label: 'Créer des applications métier BTP avec l’IA',
-    },
+    { href: LINKS.formationIaAppelsOffresBtp, label: "Formation IA appels d'offres BTP" },
+    { href: LINKS.formationIaBtpPillar, label: 'Formation IA BTP et bâtiment' },
+    { href: LINKS.iaCompteRenduChantier, label: "Comptes rendus de chantier avec l'IA" },
   ]),
 };

@@ -21,6 +21,12 @@ export const SITEMAP_PRIORITY = {
 export const SITEMAP_TIER1_STATIC_PATHS = [
   LINKS.home,
   LINKS.formationIaBtpPillar,
+  LINKS.formationIleDeFrance,
+  LINKS.formationIaParis,
+  LINKS.formationIaConstruction,
+  LINKS.formationIaTravauxPublics,
+  LINKS.formationIaConducteurDeTravaux,
+  LINKS.formationIaMarchePublicTravaux,
   LINKS.formations,
   LINKS.financement,
   LINKS.aPropos,

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { JsonLd } from '@/components/JsonLd';
-import { EnBref } from '@/app/components/EnBref';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { VoirAussi } from '@/components/VoirAussi';
 import { buildMetadata, getBreadcrumbSchema, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
@@ -26,11 +25,11 @@ export const revalidate = 3600;
 const PATH = '/formation-ia-paris';
 const PAGE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 
-/** 58 car. — suffixe inclus, ≤ 60. */
-const META_TITLE_ABSOLUTE = 'Formation IA BTP Paris : bâtiment, chantier | Laure Olivié';
-/** 152 car. */
+/** 56 car. — suffixe inclus, ≤ 60. Intention : formation intelligence artificielle Paris. */
+const META_TITLE_ABSOLUTE = 'Formation intelligence artificielle Paris | Laure Olivié';
+/** ~155 car. */
 const META_DESCRIPTION =
-  'Formation IA BTP à Paris pour les entreprises du bâtiment et de la construction : devis, DCE, CR. Présentiel, Qualiopi. Réservez votre visio découverte.';
+  'Formation IA Paris en présentiel (61 rue de Lyon, Paris 12e) : ChatGPT et Claude pour le BTP. Qualiopi. Visio découverte pour cadrer votre projet.';
 
 const GEO_DEPT_LINKS = [
   { href: LINKS.formationIaBtpYvelines78, label: 'Formation IA BTP Yvelines (78)' },
@@ -56,13 +55,13 @@ const ARRONDISSEMENTS_PARIS = [
 ] as const;
 
 export const metadata = buildMetadata({
-  title: 'Formation IA BTP Paris : bâtiment, chantier',
+  title: 'Formation intelligence artificielle Paris',
   titleAbsolute: META_TITLE_ABSOLUTE,
   description: META_DESCRIPTION,
   descriptionFinal: true,
   path: PATH,
   openGraphType: 'website',
-  openGraphTitle: 'Formation IA BTP Paris : bâtiment, chantier',
+  openGraphTitle: META_TITLE_ABSOLUTE,
   openGraphDescription: META_DESCRIPTION,
   keywords: [
     'formation IA BTP Paris',
@@ -85,7 +84,7 @@ const COURSE_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Course',
   '@id': `${PAGE_URL}#course`,
-  name: 'Formation IA BTP à Paris — bâtiment et construction, en présentiel',
+  name: 'Formation intelligence artificielle à Paris — présentiel pour le BTP',
   description: META_DESCRIPTION,
   url: PAGE_URL,
   provider: { '@id': `${SITE_CONFIG.url.replace(/\/$/, '')}/#organization` },
@@ -142,7 +141,7 @@ const FAQ_PARIS: FAQItem[] = [
 const BREADCRUMB_JSON_LD = getBreadcrumbSchema([
   { name: 'Accueil', path: '/' },
   { name: 'Formations', path: LINKS.formations },
-  { name: 'Formation IA BTP à Paris', path: PATH },
+  { name: 'Formation intelligence artificielle Paris', path: PATH },
 ]);
 
 const PROGRAMME_BLOCS = [
@@ -197,29 +196,22 @@ export default function FormationIaParisPage() {
               Présentiel · organisme certifié Qualiopi · Paris &amp; Île-de-France
             </p>
             <h1 className="mt-4 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl lg:text-2xl">
-              Formation IA BTP à Paris — bâtiment et construction, en présentiel
+              Formation intelligence artificielle à Paris — présentiel pour le BTP
             </h1>
 
-            <EnBref>
-              <p>
-                Laure Olivié, organisme certifié Qualiopi, forme les équipes du bâtiment et de
-                la construction à Paris en présentiel : sessions de {DUREE_NIV01} sur vos devis, DCE et comptes
-                rendus — y compris en site occupé et copropriété.
-              </p>
-              <p>
-                Public : dirigeants, conducteurs de travaux, chargés d&apos;affaires, entreprises générales,
-                maîtres d&apos;œuvre et fonctions support.
-              </p>
-              <p>
-                Financement OPCO possible selon éligibilité — jamais présenté comme acquis.
-              </p>
-            </EnBref>
+            <p className="mt-4 text-base leading-relaxed text-slate-700 md:text-lg">
+              Laure Olivié, organisme certifié Qualiopi, forme les équipes du bâtiment et de la
+              construction à Paris en présentiel (inter au 61 rue de Lyon, Paris 12e) : sessions de{' '}
+              {DUREE_NIV01} sur vos devis, DCE et comptes rendus. Public : dirigeants, conducteurs de
+              travaux, chargés d&apos;affaires, entreprises générales, maîtres d&apos;œuvre et fonctions
+              support. Financement OPCO possible selon éligibilité.
+            </p>
 
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               La formation IA BTP à Paris s&apos;adresse aux équipes qui produisent des documents de chantier
               et d&apos;études au quotidien. En {DUREE_NIV01} de présentiel, vous travaillez ChatGPT et Claude sur
-              vos pièces réelles — pas sur des exemples fictifs. organisme de formation Laure Olivié est certifié
-              Qualiopi ; satisfaction {formatNoteSatisfactionAffichageComplet()}.
+              vos pièces réelles — pas sur des exemples fictifs. L&apos;organisme de formation Laure Olivié est
+              certifié Qualiopi ; satisfaction {formatNoteSatisfactionAffichageComplet()}.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
               Le bassin parisien intra-muros impose des contraintes spécifiques : site occupé, copropriétés,

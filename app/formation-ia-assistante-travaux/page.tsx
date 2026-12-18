@@ -345,6 +345,21 @@ export default function FormationIaAssistanteTravauxPage() {
             >
               guide des assistants travaux
             </Link>
+            . Les responsables RH qui cadrent plusieurs postes (travaux + administratif) peuvent s&apos;appuyer
+            sur le{' '}
+            <Link
+              href={LINKS.guideRhBtpIaOfc}
+              className="font-semibold text-[var(--accent)] underline hover:no-underline"
+            >
+              guide RH BTP et IA
+            </Link>{' '}
+            puis sur une{' '}
+            <Link
+              href={LINKS.formationIaIntraEntrepriseBtp}
+              className="font-semibold text-[var(--accent)] underline hover:no-underline"
+            >
+              formation IA intra-entreprise
+            </Link>
             .
           </p>
         </section>

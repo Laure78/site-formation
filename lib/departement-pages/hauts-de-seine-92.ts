@@ -10,7 +10,7 @@ export const DEPARTEMENT_HAUTS_DE_SEINE_92: DepartementPageData = {
   path: '/formation-ia-btp-hauts-de-seine-92',
   slug: 'hauts-de-seine-92',
   accroche:
-    "Formation IA pour le BTP en présentiel dans les Hauts-de-Seine (92), intra-entreprise (dans vos locaux) ou inter. Département de donneurs d'ordre et de tertiaire : la session cible la productivité sur l'écrit contractuel, les mémoires techniques et la conduite de travaux — Nanterre, La Défense, Boulogne, Issy.",
+    "Sessions IA BTP en présentiel dans les Hauts-de-Seine (92), intra-entreprise (dans vos locaux) ou inter. Département de donneurs d'ordre et de tertiaire : la session cible la productivité sur l'écrit contractuel, les mémoires techniques et la conduite de travaux — Nanterre, La Défense, Boulogne, Issy.",
   villes: [
     'Nanterre',
     'Boulogne-Billancourt',
@@ -46,9 +46,9 @@ export const DEPARTEMENT_HAUTS_DE_SEINE_92: DepartementPageData = {
     label: "L'IA au service des maîtres d'œuvre",
     description: 'DCE, CR chantier, réserves — cœur de métier du 92 tertiaire.',
   },
-  metaTitle: 'Formation IA BTP Hauts-de-Seine (92)',
+  metaTitle: 'IA BTP Hauts-de-Seine (92) — présentiel',
   metaDescription:
-    'Formation IA pour le BTP en présentiel dans le 92 : session intra ou inter en Île-de-France. Qualiopi, prise en charge OPCO/Constructys selon éligibilité.',
+    'Sessions IA BTP en présentiel dans le 92 : session intra ou inter en Île-de-France. Qualiopi, prise en charge OPCO/Constructys selon éligibilité.',
   keywords: [
     'formation IA pour les pros du BTP 92',
     'formation ChatGPT Hauts-de-Seine',

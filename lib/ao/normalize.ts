@@ -143,6 +143,11 @@ export function refreshAvisDerived<
   return { ...row, statut, indexable };
 }
 
+/**
+ * Indexabilité SEO (sitemap + robots) :
+ * uniquement avis **en cours**, département **IDF**, résumé non vide.
+ * Avis clôturés / attribués / hors IDF / sans résumé → noindex,follow et exclus du sitemap.
+ */
 export function computeIndexable(avis: {
   statut: AoStatut;
   departement: string | null;

@@ -12,7 +12,7 @@ export const DEPARTEMENT_PARIS_75: DepartementPageData = {
   path: '/formation-ia-btp-paris',
   slug: 'paris',
   accroche:
-    "Formation IA pour le BTP en présentiel à Paris : devis, DCE et comptes rendus sur vos documents réels, en intra (dans vos locaux) ou en inter. Le bassin parisien intra-muros impose des contraintes spécifiques — site occupé, copropriétés, accès chantiers et exigences patrimoniales — que la session traite avec vos pièces concrètes.",
+    "Sessions IA BTP en présentiel à Paris : devis, DCE et comptes rendus sur vos documents réels, en intra (dans vos locaux) ou en inter. Le bassin parisien intra-muros impose des contraintes spécifiques — site occupé, copropriétés, accès chantiers et exigences patrimoniales — que la session traite avec vos pièces concrètes.",
   villes: [
     'Paris 1er–4e (centre & Louvre)',
     'Paris 11e–12e (Bastille, Nation)',

@@ -3,7 +3,6 @@ import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { JsonLd } from '@/components/JsonLd';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { FAQSection } from '@/components/landing/FAQSection';
-import { EnBref } from '@/app/components/EnBref';
 import { VoirAussi } from '@/components/VoirAussi';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import type { FAQItem } from '@/lib/faq';
@@ -40,7 +39,7 @@ export const revalidate = 3600;
 const PATH = '/formation-ia-btp-ile-de-france';
 
 /** Segment sans suffixe — `buildMetadata` ajoute « | Laure Olivié » (total ≤ 60). */
-const META_TITLE = 'Formation IA BTP Île-de-France';
+const META_TITLE = 'Formation IA BTP Île-de-France : présentiel';
 /** 155 caractères — phrase complète, sans ellipse */
 const META_DESCRIPTION = `Formation IA pour le BTP en Île-de-France : devis, DCE et CR en présentiel. Qualiopi, financement OPCO possible selon éligibilité. Visio découverte 30 min.`;
 
@@ -128,31 +127,28 @@ export default function FormationIaBtpIleDeFrancePage() {
               Présentiel · organisme certifié Qualiopi · Constructys · Île-de-France
             </p>
             <h1 className="mt-4 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl lg:text-2xl">
-              Formation IA pour le BTP en Île-de-France
+              Catalogue formation IA BTP en Île-de-France (présentiel)
             </h1>
             <ContentUpdatedLine
               date={getPillarPageContentUpdatedAt('/formation-ia-btp-ile-de-france')}
               className="mt-2 text-xs text-slate-500"
             />
-            <EnBref>
-              <p>
-                En Île-de-France, Laure Olivié propose des formations IA pour le BTP via organisme de formation Laure Olivié, organisme certifié Qualiopi : sessions en présentiel uniquement, sur documents
-                réels — devis, DCE, mémoires techniques, comptes rendus. Catalogue intra ou inter ; financement OPCO
-                possible selon éligibilité. </p>
-            </EnBref>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              Laure Olivié forme les TPE et PME du bâtiment et de la construction en présentiel uniquement, en
-              Île-de-France uniquement : devis, DCE, comptes rendus et administratif sur vos documents réels.{' '}
-              Organisme
-              certifié Qualiopi — {FINANCEMENT_FORMULATION_PRUDENTE}
+              Laure Olivié forme les PME du bâtiment, des travaux publics et de la maîtrise d’œuvre en présentiel
+              en Île-de-France : devis, DCE, CCTP, comptes rendus et administratif sur vos documents réels.{' '}
+              Organisme certifié Qualiopi — {FINANCEMENT_FORMULATION_PRUDENTE}
             </p>
             <p className="mt-6 text-base leading-relaxed text-slate-600">
               <Link href={LINKS.formations} className={OFC_LINK}>
                 Voir le catalogue des formations IA BTP
               </Link>
               {' · '}
-              <Link href={LINKS.formationIaConstruction} className={OFC_LINK}>
-                Formations IA pour la construction
+              <Link href={LINKS.casClients} className={OFC_LINK}>
+                Cas clients formation IA BTP
+              </Link>
+              {' · '}
+              <Link href={LINKS.financement} className={OFC_LINK}>
+                Financement OPCO selon éligibilité
               </Link>
               {' · '}
               <Link href={LINKS.appelsOffres} className={OFC_LINK}>

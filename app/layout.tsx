@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: 'fr_FR',
       url: baseUrl,
       siteName: OG_SITE_NAME,
-      title: 'Formation IA appliquée au bâtiment Île-de-France — Laure Olivié (Qualiopi)',
+      title: 'Laure Olivié — formation IA spécialisée BTP (Qualiopi)',
       description: siteDescription,
       images: [
         {
@@ -81,7 +81,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Formation IA pour le BTP — Laure Olivié (Qualiopi · Constructys)',
+      title: 'Laure Olivié — organisme formation IA BTP (Qualiopi · Constructys)',
       description: siteDescription,
       images: [`${baseUrl}${PHOTOS.heroAccueilFormationIABtpEchange2026.src}`],
     },

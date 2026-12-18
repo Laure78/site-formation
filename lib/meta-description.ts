@@ -42,7 +42,8 @@ export function buildMetaDescription(text: string, max = META_DESCRIPTION_MAX): 
   const hasSeoPhrase = META_DESCRIPTION_SEO_PHRASES.some((p) =>
     base.toLowerCase().includes(p.toLowerCase()),
   );
-  const withSeo = hasSeoPhrase ? base : `${base} Formation IA pour le BTP.`;
+  /** Ne pas injecter la requête pilier « Formation IA pour le BTP » (URL propriétaire `/formation-ia-btp`). */
+  const withSeo = hasSeoPhrase ? base : `${base} ChatGPT BTP.`;
   return clampMetaDescription(withSeo, max);
 }
 

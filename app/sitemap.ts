@@ -244,7 +244,7 @@ const SITEMAP_REDIRECTED_CANNIBAL_PATHS = new Set<string>([
   '/formation-ia-artisans-btp',
   '/formation-ia/platrerie-cloisons-faux-plafonds',
   '/expert-ia-btp',
-  '/formation-ia-construction',
+  // `/formation-ia-construction` : page 200 distincte (angle secteur construction / EG / MOE / BET) — réintégrée au sitemap via landings métier.
   '/blog/formation-ia-cctp-analyse-dce-btp',
   '/formations/ia-btp-morangis',
   '/formations/ia-btp-longjumeau',

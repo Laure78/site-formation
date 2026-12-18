@@ -100,7 +100,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Bordeaux', 'Bordeaux Métropole', 'Gironde', 'Nouvelle-Aquitaine'],
     seo: {
-      metaTitle: 'Formation IA BTP Bordeaux | ChatGPT et Claude',
+      metaTitle: 'IA BTP Bordeaux (intra) | ChatGPT et Claude',
       metaDescription:
         'Formez vos équipes du BTP à ChatGPT et Claude à Bordeaux. Formation IA en présentiel, dans votre entreprise. Organisme certifié Qualiopi.',
       keywords: [
@@ -129,7 +129,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Lyon', 'Métropole de Lyon', 'Rhône', 'Auvergne-Rhône-Alpes'],
     seo: {
-      metaTitle: 'Formation IA BTP Lyon | ChatGPT et Claude',
+      metaTitle: 'IA BTP Lyon (intra) | ChatGPT et Claude',
       metaDescription:
         'Formation IA à Lyon pour les PME du BTP, bureaux d’études et maîtres d’œuvre. ChatGPT, Claude et applications métiers en intra-entreprise.',
       keywords: [
@@ -158,7 +158,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Nantes', 'Nantes Métropole', 'Loire-Atlantique', 'Pays de la Loire'],
     seo: {
-      metaTitle: 'Formation IA BTP Nantes | ChatGPT et Claude',
+      metaTitle: 'IA BTP Nantes (intra) | ChatGPT et Claude',
       metaDescription:
         'Formation IA BTP à Nantes : devis, appels d’offres, études de prix et gestion de chantier. Interventions en présentiel dans votre entreprise.',
       keywords: [
@@ -187,7 +187,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Rennes', 'Rennes Métropole', 'Ille-et-Vilaine', 'Bretagne'],
     seo: {
-      metaTitle: 'Formation IA BTP Rennes | ChatGPT et Claude',
+      metaTitle: 'IA BTP Rennes (intra) | ChatGPT et Claude',
       metaDescription:
         'Développez les usages de l’IA dans votre PME du BTP à Rennes. ChatGPT, Claude et assistants métiers. Formation en intra-entreprise sur demande.',
       keywords: [

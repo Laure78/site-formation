@@ -8,7 +8,6 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
 import { RdvLink } from '@/components/RdvLink';
 import { FAQSection } from '@/components/landing/FAQSection';
-import { EnBref } from '@/app/components/EnBref';
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { ContextualLinksSection } from '@/components/layout/ContextualLinksSection';
 import { VoirAussi } from '@/components/VoirAussi';
@@ -77,14 +76,11 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
   const locatif = deptLocatif(grammar);
   const deptLabel = `${data.nom} (${data.code})`;
   const villesHero = data.villes.slice(0, 3).join(', ');
-  /** H1 distinct par département — évite le clone doorway « Formation IA BTP {dept} ». */
+  /** H1 local — sans « Formation IA BTP / pour le BTP » (propriétaire = `/formation-ia-btp`). */
   const h1 =
     data.h1 ??
-    `Formation IA pour le BTP ${locatif} (${data.code}) — ${villesHero}`;
+    `Sessions IA BTP ${locatif} (${data.code}) — ${villesHero}`;
   const campaign = `dept-${data.code}`;
-  const enBref =
-    data.enBref ??
-    `Formation IA pour le BTP ${locatif} (${data.code}) : sessions en présentiel (intra ou inter) pour dirigeants et équipes du bâtiment. Cas d’usage : devis, DCE, comptes rendus et appels d’offres sur documents réels. Organisme Qualiopi — financement OPCO possible selon éligibilité.`;
 
   const metaDescription =
     data.metaDescription ??
@@ -145,9 +141,6 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
           <h1 className="font-display mt-6 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
             {h1}
           </h1>
-          <EnBref className="mt-5">
-            <p>{enBref}</p>
-          </EnBref>
 
           {/* 2. Chapô */}
           <p className="mt-6 text-lg leading-relaxed text-slate-700 md:text-xl">{data.accroche}</p>

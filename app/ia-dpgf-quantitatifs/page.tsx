@@ -20,7 +20,7 @@ const PATH = '/ia-dpgf-quantitatifs';
 
 const META_TITLE = 'DPGF et quantitatifs avec l’IA (MOE, métré)';
 const META_DESCRIPTION =
-  'Structurer DPGF et quantitatifs avec l’IA : méthode en 5 étapes, croisement CCTP et métré. Formation IA BTP en présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.';
+  'DPGF et quantitatifs avec l’IA : méthode en 5 étapes, croisement CCTP et métré. Présentiel IDF, Qualiopi. OPCO selon éligibilité. Prenez RDV.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

@@ -14,33 +14,30 @@ import { JsonLd } from '@/components/JsonLd';
 import { PHOTOS } from '@/lib/photos';
 import { buildHomeUnifiedGraphJsonLd } from '@/lib/schema-home-unified-graph';
 
+/** Accueil = marque + conversion — ne pas reprendre le title exact du pilier `/formation-ia-btp`. */
 const HOME_META_TITLE_ABSOLUTE =
-  'Formations IA BTP en Île-de-France | Laure Olivié';
+  'Laure Olivié | Organisme de formation IA BTP Qualiopi';
 const HOME_META_DESCRIPTION =
-  'Formation IA pour le BTP : devis, DCE, chantier en présentiel. Inter IDF, intra dans vos locaux. Qualiopi, OPCO selon éligibilité. Réservez une visio gratuite.';
+  'Formez vos équipes du bâtiment, des travaux publics et de la maîtrise d’œuvre à ChatGPT et Claude. Formations pratiques en présentiel Île-de-France, Qualiopi.';
 
 const HOME_FAQ_PAGE_JSON_LD = buildHomeFAQPageJsonLd();
 
 export const revalidate = 3600;
 
 const homeMetadata = buildMetadata({
-  title: 'Formations IA pour le BTP',
+  title: 'Organisme de formation IA BTP Qualiopi',
   description: HOME_META_DESCRIPTION,
   descriptionFinal: true,
   path: '/',
   keywords: [
-    'formation IA pour le BTP',
-    'formation IA appliquée au bâtiment',
-    'formation IA bâtiment',
-    'formation IA construction',
-    'formation intelligence artificielle BTP',
-    'formation IA par des professionnels du BTP',
+    'organisme formation IA BTP',
+    'Laure Olivié Qualiopi',
+    'formation ChatGPT Claude BTP',
     'formatrice IA bâtiment',
     'formateur IA spécialisé BTP',
     'expert IA BTP',
-    'formation IA BTP Île-de-France',
-    'formation IA BTP Yvelines',
-    'formation IA travaux publics',
+    'présentiel Île-de-France',
+    'formation IA Yvelines',
     'formation IA entreprise du bâtiment',
     'intelligence artificielle bâtiment',
     'ChatGPT BTP',

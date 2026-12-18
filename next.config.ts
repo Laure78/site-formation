@@ -460,6 +460,17 @@ const nextConfig: NextConfig = {
         destination: '/formations',
         permanent: true,
       },
+      // PDF obsolètes (Guyancourt / SIRET 00010 / anciens tarifs) — retirés 18/12/2026
+      {
+        source: '/programmes/programme-outils-chantier-ia-7h.pdf',
+        destination: '/formations',
+        permanent: true,
+      },
+      {
+        source: '/programmes/programme-outils-chantier-ia-14h.pdf',
+        destination: '/formations',
+        permanent: true,
+      },
       // Hub études de cas → hub cas clients (évite cannibalisation)
       {
         source: '/etudes-de-cas',

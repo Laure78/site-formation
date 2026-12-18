@@ -60,19 +60,19 @@ const FOOTER_ZONE_PILLS: readonly { href: string; label: string }[] = [
 
 const FOOTER_ACTIVITES: readonly { href: string; label: string; title: string }[] = [
   {
-    href: LINKS.formationIaBtp,
-    label: 'Bâtiment',
-    title: 'Formation IA pour le bâtiment',
-  },
-  {
-    href: LINKS.formationConduiteTravauxSuiviChantier,
+    href: LINKS.formationIaTravauxPublics,
     label: 'Travaux publics',
-    title: 'Formation IA conduite de travaux et travaux publics',
+    title: 'Formation IA travaux publics',
   },
   {
     href: LINKS.formationIaMaitriseOeuvre,
     label: "Maîtrise d'œuvre",
     title: "Formation IA maîtrise d'œuvre",
+  },
+  {
+    href: LINKS.formationIaConstruction,
+    label: 'Construction',
+    title: 'Formation IA construction',
   },
 ];
 

@@ -66,19 +66,50 @@ function buildParBesoinLinks(): HeaderNavLink[] {
   ];
 }
 
-function buildPourChoisirLinks(): HeaderNavLink[] {
+/** Entrées décideurs / métiers — pages landings existantes uniquement. */
+function buildParMetierLinks(): HeaderNavLink[] {
   return [
     {
-      href: LINKS.formationsOrientation,
-      label: 'Quelle formation choisir ?',
-      description: 'Questionnaire d’orientation en 4 questions.',
-      title: 'Orientation formation IA BTP',
+      href: LINKS.formationIaDirigeantPmeBtp,
+      label: 'Dirigeants et PME',
+      description: 'Cadrer la montée en compétences IA de l’entreprise.',
+      title: 'Formation IA dirigeants et PME BTP',
     },
     {
-      href: LINKS.financement,
-      label: 'Financement des formations',
-      description: 'Constructys et prise en charge OPCO selon éligibilité.',
-      title: 'Financement formation IA BTP',
+      href: LINKS.formationIaConducteurDeTravaux,
+      label: 'Conducteurs de travaux',
+      description: 'CR, DOE, relances et suivi de chantier.',
+      title: 'Formation IA conducteur de travaux',
+    },
+    {
+      href: LINKS.formationChargeAffairesBtp,
+      label: 'Chargés d’affaires',
+      description: 'DCE, mémoires et suivi commercial.',
+      title: 'Formation IA chargé d’affaires BTP',
+    },
+    {
+      href: LINKS.formationIaMaitriseOeuvre,
+      label: 'Maîtrise d’œuvre',
+      description: 'CCTP, DPGF, offres et coordination chantier.',
+      title: 'Formation IA maîtrise d’œuvre (MOE)',
+    },
+    {
+      href: LINKS.formationIaAssistanceMaitriseOuvrage,
+      label: 'AMO bâtiment',
+      description: 'Consultations, dépouillement et reporting MOA.',
+      title: 'Formation IA AMO bâtiment / construction',
+    },
+    {
+      href: LINKS.formationIaBureauEtudesBtp,
+      label: 'Bureaux d’études',
+      description: 'Analyse documentaire et production technique.',
+      title: 'Formation IA bureau d’études BTP',
+    },
+    {
+      href: LINKS.formationIaAssistanteBtp,
+      label: 'Fonctions support',
+      description: 'Administratif, courriers et reporting.',
+      title: 'Formation IA fonctions support BTP',
     },
   ];
 }
@@ -87,7 +118,7 @@ export function buildFormationsMegaColumns(): readonly HeaderMegaColumn[] {
   return [
     { title: 'Par niveau', links: buildParNiveauLinks() },
     { title: 'Par besoin', links: buildParBesoinLinks() },
-    { title: 'Pour choisir', links: buildPourChoisirLinks() },
+    { title: 'Par métier', links: buildParMetierLinks() },
   ];
 }
 
@@ -97,6 +128,21 @@ export function buildFormationsMegaQuickLinks(): readonly HeaderNavLink[] {
       href: LINKS.formations,
       label: 'Toutes les formations',
       title: 'Catalogue formations IA BTP — présentiel Île-de-France',
+    },
+    {
+      href: LINKS.formationsOrientation,
+      label: 'Quelle formation choisir ?',
+      title: 'Orientation formation IA BTP',
+    },
+    {
+      href: LINKS.formationIaIntraEntrepriseBtp,
+      label: 'Formation intra-entreprise',
+      title: 'Formation IA intra-entreprise BTP',
+    },
+    {
+      href: LINKS.financement,
+      label: 'Financement',
+      title: 'Financement formation IA BTP — OPCO / Constructys',
     },
   ];
 }
@@ -121,8 +167,8 @@ export function buildFormationsMobileNavGroups(): readonly HeaderNavLink[] {
     },
     {
       href: '#',
-      label: 'Pour choisir',
-      children: buildPourChoisirLinks(),
+      label: 'Par métier',
+      children: buildParMetierLinks(),
     },
   ];
 }

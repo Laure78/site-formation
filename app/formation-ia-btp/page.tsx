@@ -606,25 +606,44 @@ export default function FormationIaBtpPillarPage() {
           </p>
           <p>
             <strong>Conducteurs de travaux</strong> — pour automatiser les CR de chantier, les emails de réserve et les
-            rapports d&apos;avancement. Vous dictez, l&apos;IA rédige.
+            rapports d&apos;avancement. Voir la{' '}
+            <Link href={LINKS.formationIaConducteurDeTravaux} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA conducteur de travaux
+            </Link>
+            .
           </p>
           <p>
             <strong>Chefs d&apos;entreprise et dirigeants de PME BTP</strong> — pour gagner du temps sur les devis, les
-            AO, la communication et la prospection. En Île-de-France, où les marchés sont nombreux et la concurrence
-            forte, répondre plus vite et mieux que les autres fait la différence.
+            AO, la communication et la prospection. Voir la{' '}
+            <Link href={LINKS.formationIaDirigeantPmeBtp} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA pour les PME du BTP
+            </Link>
+            {' '}ou organiser une{' '}
+            <Link href={LINKS.formationIaIntraEntrepriseBtp} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA intra-entreprise
+            </Link>
+            .
           </p>
           <p>
             <strong>Chargés d&apos;affaires et métreurs</strong> — pour analyser les DCE plus rapidement, structurer les
-            mémoires techniques et automatiser les relances commerciales.
+            mémoires techniques et automatiser les relances commerciales. Voir la{' '}
+            <Link href={LINKS.formationChargeAffairesBtp} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA chargé d&apos;affaires BTP
+            </Link>
+            .
           </p>
           <p>
             <strong>Fonctions support BTP</strong> — assistantes et assistants administratifs, comptables et secrétaires
-            de direction dans les PME du bâtiment. L&apos;IA devient un assistant qui rédige, formate et relance à votre
-            place.
+            de direction dans les PME du bâtiment. Voir la{' '}
+            <Link href={LINKS.formationIaAssistanteBtp} className="font-semibold text-[var(--accent)] hover:underline">
+              formation IA fonctions support
+            </Link>
+            .
           </p>
           <p>
             <strong>Ce n&apos;est pas fait pour vous si</strong> vous cherchez une formation théorique sur l&apos;IA en
-            général, ou si vous êtes développeur ou data scientist. Cette formation est 100 % terrain, 100 % BTP.
+            général, ou si vous êtes développeur ou data scientist. Cette formation reste centrée sur le terrain et les
+            documents du BTP.
           </p>
           </Reveal>
         </section>

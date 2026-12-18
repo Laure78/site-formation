@@ -25,9 +25,9 @@ import { LINKS } from '@/lib/internal-links';
 
 export const revalidate = 3600;
 export const metadata = createPageMetadata({
-  title: 'IA travaux publics : VRD et terrassement',
+  title: 'Formation IA travaux publics en Île-de-France',
   description:
-    'Formation IA travaux publics : préparation chantier, VRD, situations et DOE. Contrôle métier, présentiel IDF, Qualiopi, financement OPCO selon éligibilité.',
+    'Formation IA travaux publics : préparation chantier, VRD, situations et DOE. Contrôle métier, présentiel IDF, Qualiopi, OPCO selon éligibilité.',
   descriptionFinal: true,
   path: LINKS.formationIaTravauxPublics,
   keywords: [

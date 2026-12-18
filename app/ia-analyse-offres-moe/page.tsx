@@ -144,8 +144,12 @@ export default function IaAnalyseOffresMoePage() {
               ,{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 formation IA maîtrise d&apos;œuvre
-              </Link>{' '}
-              en présentiel en Île-de-France.
+              </Link>
+              {' '}et{' '}
+              <Link href={LINKS.financement} className={OFC_LINK}>
+                financement OPCO selon éligibilité
+              </Link>
+              {' '}— présentiel en Île-de-France.
             </p>
           </div>
         </section>

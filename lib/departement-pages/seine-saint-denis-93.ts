@@ -10,7 +10,7 @@ export const DEPARTEMENT_SEINE_SAINT_DENIS_93: DepartementPageData = {
   path: '/formation-ia-btp-seine-saint-denis-93',
   slug: 'seine-saint-denis-93',
   accroche:
-    "Formation IA pour le BTP en présentiel en Seine-Saint-Denis (93), intra-entreprise (dans vos locaux) ou inter. Territoire de grands chantiers et de marchés publics : la session met l'accent sur la réponse aux marchés, le gros œuvre / TP et la production documentaire de chantier à forte cadence — Bobigny, Saint-Denis, Montreuil, Aubervilliers.",
+    "Sessions IA BTP en présentiel en Seine-Saint-Denis (93), intra-entreprise (dans vos locaux) ou inter. Territoire de grands chantiers et de marchés publics : la session met l'accent sur la réponse aux marchés, le gros œuvre / TP et la production documentaire de chantier à forte cadence — Bobigny, Saint-Denis, Montreuil, Aubervilliers.",
   villes: [
     'Bobigny',
     'Saint-Denis',
@@ -48,9 +48,9 @@ export const DEPARTEMENT_SEINE_SAINT_DENIS_93: DepartementPageData = {
     label: 'Formation IA maçon BTP',
     description: 'Gros œuvre et marchés structurants — enjeu fort en Seine-Saint-Denis.',
   },
-  metaTitle: 'Formation IA BTP Seine-Saint-Denis (93)',
+  metaTitle: 'IA BTP Seine-Saint-Denis (93) — présentiel',
   metaDescription:
-    'Formation IA pour le BTP en présentiel dans le 93 : session intra ou inter en Île-de-France. Qualiopi, prise en charge OPCO/Constructys selon éligibilité.',
+    'Sessions IA BTP en présentiel dans le 93 : session intra ou inter en Île-de-France. Qualiopi, prise en charge OPCO/Constructys selon éligibilité.',
   keywords: [
     'formation IA appliquée au bâtiment 93',
     'formation ChatGPT Seine-Saint-Denis',
