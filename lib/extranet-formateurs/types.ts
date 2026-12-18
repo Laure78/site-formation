@@ -4,6 +4,22 @@ export type ExtranetTrainerStatus = 'invited' | 'onboarding' | 'active' | 'suspe
 
 export type ExtranetAdminValidationStatus = 'pending' | 'in_review' | 'approved' | 'blocked';
 
+/** Libellés FR — jamais afficher les clés techniques (pending, onboarding…). */
+export const TRAINER_STATUS_LABELS: Record<ExtranetTrainerStatus, string> = {
+  invited: 'Invité',
+  onboarding: 'À compléter',
+  active: 'Actif',
+  suspended: 'Suspendu',
+  archived: 'Archivé',
+};
+
+export const ADMIN_VALIDATION_STATUS_LABELS: Record<ExtranetAdminValidationStatus, string> = {
+  pending: 'En attente',
+  in_review: 'Examen en cours',
+  approved: 'Validé',
+  blocked: 'Bloqué',
+};
+
 export type ExtranetTrainerRow = {
   id: string;
   user_id: string | null;

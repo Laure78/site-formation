@@ -1,8 +1,6 @@
-import { requireExtranetTrainerAccess } from '@/lib/extranet-formateurs/access';
-import { ProfilForm } from '@/components/espace-formateurs/ProfilForm';
+import { permanentRedirect } from 'next/navigation';
+import { LINKS } from '@/lib/internal-links';
 
-export default async function EspaceFormateursProfilPage() {
-  const access = await requireExtranetTrainerAccess();
-  if (!access.ok) return null;
-  return <ProfilForm trainer={access.trainer} />;
+export default function EspaceFormateursProfilRedirectPage() {
+  permanentRedirect(LINKS.espaceFormateursDocuments);
 }

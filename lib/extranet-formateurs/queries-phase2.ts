@@ -162,3 +162,51 @@ export async function fetchProgramVersionById(id: string): Promise<ExtranetProgr
   const { data } = await admin.from('extranet_program_versions').select('*').eq('id', id).maybeSingle();
   return (data as ExtranetProgramVersionRow | null) ?? null;
 }
+
+export type MissionListItem = ExtranetMissionRow & {
+  program_title: string | null;
+  linked_resources_count: number;
+};
+
+/** Enrichit les missions avec le titre programme et le nombre de supports liés. */
+export async function fetchMissionsListForTrainer(trainerId: string): Promise<MissionListItem[]> {
+  const missions = await fetchMissionsForTrainer(trainerId);
+  if (missions.length === 0) return [];
+
+  const admin = createAdminClient();
+  const versionIds = [...new Set(missions.map((m) => m.program_version_id).filter(Boolean))];
+
+  const { data: versions } = versionIds.length
+    ? await admin.from('extranet_program_versions').select('id, program_id').in('id', versionIds)
+    : { data: [] as { id: string; program_id: string }[] };
+
+  const programIds = [...new Set((versions ?? []).map((v) => v.program_id))];
+  const { data: programs } = programIds.length
+    ? await admin.from('extranet_programs').select('id, title').in('id', programIds)
+    : { data: [] as { id: string; title: string }[] };
+
+  const versionToProgram = new Map((versions ?? []).map((v) => [v.id, v.program_id]));
+  const programTitle = new Map((programs ?? []).map((p) => [p.id, p.title]));
+
+  const resourceCountByProgram = new Map<string, number>();
+  if (programIds.length) {
+    const { data: resources } = await admin
+      .from('extranet_trainer_resources')
+      .select('id, program_id')
+      .in('program_id', programIds)
+      .eq('is_archived', false);
+    for (const r of resources ?? []) {
+      if (!r.program_id) continue;
+      resourceCountByProgram.set(r.program_id, (resourceCountByProgram.get(r.program_id) ?? 0) + 1);
+    }
+  }
+
+  return missions.map((m) => {
+    const programId = versionToProgram.get(m.program_version_id) ?? null;
+    return {
+      ...m,
+      program_title: programId ? (programTitle.get(programId) ?? null) : null,
+      linked_resources_count: programId ? (resourceCountByProgram.get(programId) ?? 0) : 0,
+    };
+  });
+}

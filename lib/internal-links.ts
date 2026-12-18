@@ -396,15 +396,20 @@ export const LINKS = {
   /** Espace apprenant LMS (après connexion) */
   espaceApprenant: '/espace-apprenant',
   /** Extranet formateurs indépendants (privé, hors SEO) */
+  /** Entrée extranet — redirige vers Mes interventions. */
   espaceFormateurs: '/espace-formateurs',
   espaceFormateursConnexion: '/espace-formateurs/connexion',
+  /** @deprecated → documents (redirect 308) */
   espaceFormateursProfil: '/espace-formateurs/profil',
   espaceFormateursDocuments: '/espace-formateurs/documents',
   espaceFormateursCharte: '/espace-formateurs/charte',
+  /** @deprecated → supports (redirect 308) */
   espaceFormateursProgrammes: '/espace-formateurs/programmes',
   espaceFormateursSupports: '/espace-formateurs/supports',
   espaceFormateursInterventions: '/espace-formateurs/interventions',
+  /** @deprecated → interventions (redirect 308) */
   espaceFormateursAgenda: '/espace-formateurs/agenda',
+  /** @deprecated → conformité (redirect 308) */
   espaceFormateursQualite: '/espace-formateurs/qualite',
   espaceFormateursConformite: '/espace-formateurs/conformite',
   /** Connexion espace apprenant LMS (indexable SEO/GEO) */

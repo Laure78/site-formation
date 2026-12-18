@@ -110,7 +110,7 @@ export function computeInterventionReadiness(input: {
       label: 'Dossier de compétences (profil + évaluations)',
       ok: completeness.percent >= 70,
       indicator: QUALIOPI_INDICATOR_LABELS.ind21.code,
-      href: LINKS.espaceFormateursProfil,
+      href: LINKS.espaceFormateursDocuments,
     },
   ];
 

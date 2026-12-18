@@ -32,11 +32,11 @@ export default async function EspaceFormateursConnexionPage({
   if (user?.email) {
     const ok = await userHasExtranetTrainer(user.email, user.id);
     if (ok) {
-      redirect(params.next ?? LINKS.espaceFormateurs);
+      redirect(params.next ?? LINKS.espaceFormateursInterventions);
     }
   }
 
-  const next = params.next ?? LINKS.espaceFormateurs;
+  const next = params.next ?? LINKS.espaceFormateursInterventions;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F2F2F2]">

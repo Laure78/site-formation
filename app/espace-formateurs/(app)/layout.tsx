@@ -10,7 +10,9 @@ export default async function EspaceFormateursAppLayout({ children }: { children
   const access = await requireExtranetTrainerAccess();
   if (!access.ok) {
     if (access.reason === 'unauthenticated') {
-      redirect(`${LINKS.espaceFormateursConnexion}?next=${encodeURIComponent('/espace-formateurs')}`);
+      redirect(
+        `${LINKS.espaceFormateursConnexion}?next=${encodeURIComponent(LINKS.espaceFormateursInterventions)}`
+      );
     }
     redirect(
       `${LINKS.espaceFormateursConnexion}?error=${encodeURIComponent(extranetAccessDeniedMessage(access.reason))}`

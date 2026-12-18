@@ -92,3 +92,23 @@ export const DOC_STATUS_LABELS: Record<ExtranetDocStatus, string> = {
   expired: 'Expiré',
   superseded: 'Remplacé',
 };
+
+/** Statuts affichés sur la liste « Mes documents ». */
+export type DocListStatus = 'a_fournir' | 'en_validation' | 'valide' | 'a_renouveler';
+
+export const DOC_LIST_STATUS_LABELS: Record<DocListStatus, string> = {
+  a_fournir: 'À fournir',
+  en_validation: 'En validation',
+  valide: 'Validé',
+  a_renouveler: 'À renouveler',
+};
+
+export function resolveDocListStatus(
+  status: ExtranetDocStatus | null | undefined
+): DocListStatus {
+  if (!status) return 'a_fournir';
+  if (status === 'approved') return 'valide';
+  if (status === 'pending') return 'en_validation';
+  if (status === 'expired' || status === 'rejected') return 'a_renouveler';
+  return 'a_fournir';
+}

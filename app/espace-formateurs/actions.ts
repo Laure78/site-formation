@@ -53,6 +53,8 @@ export async function updateExtranetProfileAction(formData: FormData): Promise<{
   }
 
   revalidatePath('/espace-formateurs');
+  revalidatePath('/espace-formateurs/interventions');
+  revalidatePath('/espace-formateurs/documents');
   revalidatePath('/espace-formateurs/profil');
   return { ok: true };
 }
@@ -140,7 +142,9 @@ export async function uploadExtranetDocumentAction(formData: FormData): Promise<
   });
 
   revalidatePath('/espace-formateurs');
+  revalidatePath('/espace-formateurs/interventions');
   revalidatePath('/espace-formateurs/documents');
+  revalidatePath('/espace-formateurs/conformite');
   return { ok: true };
 }
 
@@ -207,7 +211,9 @@ export async function acceptCharterAction(charterVersionId: string): Promise<{ o
   }
 
   revalidatePath('/espace-formateurs');
+  revalidatePath('/espace-formateurs/interventions');
   revalidatePath('/espace-formateurs/charte');
+  revalidatePath('/espace-formateurs/conformite');
   return { ok: true };
 }
 
