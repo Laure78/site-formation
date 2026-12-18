@@ -1,16 +1,18 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+import { useCallback, useId, useState } from 'react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
-import { CLIENT_LOGOS_MARQUEE } from '@/lib/client-logos';
+import { clients, type AccueilClientLogo } from '@/data/clients';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 function LogoTile({
   logo,
   idSuffix = '',
   decorativeDuplicate = false,
 }: {
-  logo: (typeof CLIENT_LOGOS_MARQUEE)[number];
+  logo: AccueilClientLogo;
   idSuffix?: string;
   decorativeDuplicate?: boolean;
 }) {
@@ -22,33 +24,37 @@ function LogoTile({
         title={
           decorativeDuplicate
             ? undefined
-            : logo.linkTitle ?? (logo.caption ? `${logo.name} — ${logo.caption}` : logo.name)
+            : logo.linkTitle ?? logo.name
         }
         fill
         loading="lazy"
         sizes="(max-width: 768px) 120px, 136px"
-        className="object-contain object-center opacity-90 transition group-hover:opacity-100"
+        className="object-contain object-center grayscale opacity-80 transition-[filter,opacity] duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100"
         quality={70}
       />
     </div>
   );
 
+  const tileClass =
+    'group flex h-10 shrink-0 items-center justify-center rounded-lg px-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue';
+
+  if (decorativeDuplicate || !logo.href) {
+    return (
+      <div key={`${logo.id}${idSuffix}`} className={tileClass}>
+        {image}
+      </div>
+    );
+  }
+
   return (
-    <div
-      key={`${logo.id}${idSuffix}`}
-      className="flex h-10 shrink-0 items-center justify-center px-7"
-    >
-      {decorativeDuplicate ? (
-        image
-      ) : (
-        <ExternalLinkAnchor
-          href={logo.href}
-          title={logo.linkTitle ?? `Site officiel ${logo.name}`}
-          className="group flex items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
-        >
-          {image}
-        </ExternalLinkAnchor>
-      )}
+    <div key={`${logo.id}${idSuffix}`} className="flex h-10 shrink-0 items-center justify-center px-7">
+      <ExternalLinkAnchor
+        href={logo.href}
+        title={logo.linkTitle ?? `Site officiel ${logo.name}`}
+        className={tileClass}
+      >
+        {image}
+      </ExternalLinkAnchor>
     </div>
   );
 }
@@ -62,7 +68,7 @@ function LogoRow({
 }) {
   return (
     <>
-      {CLIENT_LOGOS_MARQUEE.map((logo) => (
+      {clients.map((logo) => (
         <LogoTile
           key={`${logo.id}${idSuffix}`}
           logo={logo}
@@ -80,56 +86,92 @@ type ClientsLogosMarqueeProps = {
 };
 
 /**
- * Bandeau preuve sociale type iavenir :
- * libellé fixe à gauche + logos en défilement infini à droite.
+ * Bandeau logos clients — défilement infini, pause accessible (WCAG 2.2.2).
+ * Masqué tant que `data/clients.ts` est vide.
  */
 export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueeProps) {
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const headingId = useId();
+  const reduceMotion = usePrefersReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduceMotion(mq.matches);
-    const handler = () => setReduceMotion(mq.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+  const isPaused = paused || hoverPaused || reduceMotion;
+
+  const togglePause = useCallback(() => {
+    setPaused((prev) => !prev);
   }, []);
 
-  const inner = (
-    <div className="mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-10">
-      <p
-        id="clients-logos-heading"
-        className="shrink-0 whitespace-nowrap text-center font-mono text-[0.7rem] font-medium uppercase leading-4 tracking-[0.08em] text-slate-500 md:text-left md:text-xs"
-      >
-        Ils nous font confiance
-      </p>
+  if (clients.length === 0) {
+    return null;
+  }
 
-      <div className="clients-logos-marquee relative min-w-0 flex-1 overflow-hidden">
-        {reduceMotion ? (
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-1">
-            {CLIENT_LOGOS_MARQUEE.map((logo) => (
-              <LogoTile key={logo.id} logo={logo} />
-            ))}
-          </div>
-        ) : (
-          <div className="flex w-max animate-marquee-scroll will-change-transform">
-            <div className="flex items-center">
-              <LogoRow idSuffix="-a" />
-            </div>
-            <div className="flex items-center" aria-hidden>
-              <LogoRow idSuffix="-b" decorativeDuplicate />
-            </div>
-          </div>
-        )}
+  const track = reduceMotion ? (
+    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-1">
+      {clients.map((logo) => (
+        <LogoTile key={logo.id} logo={logo} />
+      ))}
+    </div>
+  ) : (
+    <div
+      className="flex w-max animate-marquee-scroll will-change-transform"
+      data-marquee-track=""
+      style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+    >
+      <div className="flex items-center">
+        <LogoRow idSuffix="-a" />
+      </div>
+      <div className="flex items-center" aria-hidden>
+        <LogoRow idSuffix="-b" decorativeDuplicate />
+      </div>
+    </div>
+  );
+
+  const inner = (
+    <div className="mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-8">
+      <div className="flex shrink-0 items-center justify-between gap-3 md:flex-col md:items-start md:justify-center">
+        <p
+          id={headingId}
+          className="whitespace-nowrap text-center text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#0B1220] md:text-left"
+        >
+          Ils nous font confiance
+        </p>
+        {!reduceMotion ? (
+          <button
+            type="button"
+            onClick={togglePause}
+            className="inline-flex h-9 min-h-9 items-center gap-1.5 rounded-full bg-ofc-grey px-3 text-xs font-semibold text-[#0B1220] transition-[background-color,transform] hover:bg-[#E8E8E8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue"
+            aria-pressed={paused}
+            aria-label={paused ? 'Reprendre le défilement des logos' : 'Mettre en pause le défilement des logos'}
+          >
+            {paused ? (
+              <Play className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
+            ) : (
+              <Pause className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
+            )}
+            {paused ? 'Lecture' : 'Pause'}
+          </button>
+        ) : null}
+      </div>
+
+      <div
+        className="clients-logos-marquee relative min-w-0 flex-1 overflow-hidden"
+        onMouseEnter={() => setHoverPaused(true)}
+        onMouseLeave={() => setHoverPaused(false)}
+        onFocusCapture={() => setHoverPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setHoverPaused(false);
+          }
+        }}
+      >
+        {track}
       </div>
     </div>
   );
 
   if (embedded) {
     return (
-      <div
-        className="border-y border-[#E6E5E1] bg-white"
-        aria-labelledby="clients-logos-heading"
-      >
+      <div className="border-y border-[#E6E5E1] bg-white" aria-labelledby={headingId}>
         {inner}
       </div>
     );
@@ -138,7 +180,7 @@ export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueePro
   return (
     <section
       className="scroll-mt-24 border-y border-[#E6E5E1] bg-white"
-      aria-labelledby="clients-logos-heading"
+      aria-labelledby={headingId}
     >
       {inner}
     </section>

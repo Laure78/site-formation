@@ -561,7 +561,7 @@
 }
 
 .animate-marquee-scroll {
-  animation: marquee-scroll 48s linear infinite;
+  animation: marquee-scroll 40s linear infinite;
 }
 
 /* Bandeau logos — fondu latéral (réf. iavenir) */
