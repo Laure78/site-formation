@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
 import { AccueilHeroPreuvesBar } from '@/components/landing/accueil/AccueilHeroPreuvesBar';
 import { HeroWordReveal } from '@/components/motion/HeroWordReveal';
+import { Reveal } from '@/components/motion/Reveal';
 import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -127,40 +128,47 @@ export function AccueilChoixSection() {
         </Link>
       </div>
       {moe ? (
-        <Link
-          href={moe.href}
-          className={styles.featured}
-          aria-labelledby="accueil-moe-featured-title"
-        >
-          <div>
-            <p className={styles.kicker}>{moe.eyebrow}</p>
-            <h3 id="accueil-moe-featured-title">{moe.title}</h3>
-            <p>{moe.lead}</p>
-          </div>
-          <span className={styles.featuredFoot}>
-            <span>{[moe.duree, moe.tarifLine].filter(Boolean).join(' · ')}</span>
-            <span className={styles.featuredCta}>
-              {moe.ctaLabel}
-              <ArrowRight aria-hidden size={18} />
+        <Reveal>
+          <Link
+            href={moe.href}
+            className={styles.featured}
+            aria-labelledby="accueil-moe-featured-title"
+          >
+            <div>
+              <p className={styles.kicker}>{moe.eyebrow}</p>
+              <h3 id="accueil-moe-featured-title">{moe.title}</h3>
+              <p>{moe.lead}</p>
+            </div>
+            <span className={styles.featuredFoot}>
+              <span className={styles.cardPill}>
+                {[moe.duree, moe.tarifLine].filter(Boolean).join(' · ')}
+              </span>
+              <span className={styles.featuredCta}>
+                {moe.ctaLabel}
+                <ArrowRight aria-hidden size={18} />
+              </span>
             </span>
-          </span>
-        </Link>
+          </Link>
+        </Reveal>
       ) : null}
       {choix.length > 0 && (
         <ul className={styles.cards} id="accueil-choix-metier">
-          {choix.map((carte) => (
-            <li key={carte.id}>
-              <Link href={carte.href} className={styles.card}>
-                <span className={styles.kicker}>{carte.theme}</span>
-                <h3>{carte.task}</h3>
-                <p>{exemples[carte.id] ?? carte.theme}</p>
-                <span className={styles.cardFoot}>
-                  <span>{[carte.duree, carte.tarifLine].filter(Boolean).join(' · ')}</span>
-                  <ArrowRight aria-hidden size={19} />
-                </span>
-              </Link>
-            </li>
-          ))}
+          {choix.map((carte, index) => {
+            const meta = [carte.duree, carte.tarifLine].filter(Boolean).join(' · ');
+            return (
+              <Reveal key={carte.id} as="li" delay={0.08 * index}>
+                <Link href={carte.href} className={styles.card}>
+                  <span className={styles.kicker}>{carte.theme}</span>
+                  <h3>{carte.task}</h3>
+                  <p>{exemples[carte.id] ?? carte.theme}</p>
+                  <span className={styles.cardFoot}>
+                    {meta ? <span className={styles.cardPill}>{meta}</span> : null}
+                    <ArrowRight aria-hidden size={19} className={styles.cardArrow} />
+                  </span>
+                </Link>
+              </Reveal>
+            );
+          })}
         </ul>
       )}
       <Link className={styles.textLink} href={LINKS.datesEtLieux}>
