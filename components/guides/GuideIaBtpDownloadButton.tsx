@@ -3,18 +3,24 @@
 import { Download } from 'lucide-react';
 import { GUIDE_IA_BTP } from '@/lib/guide-ia-btp';
 import { trackDownloadGuideIaBtp } from '@/lib/ga4-analytics';
+import styles from './GuideIaBtpLanding.module.css';
 
-const BTN_CLASS =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] bg-[#377CF3] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2f6bd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+const DEFAULT_LABEL = 'Télécharger le guide gratuit';
+const DOWNLOAD_ARIA =
+  'Télécharger le guide IA BTP gratuit (PDF, 27 pages, 1,2 Mo)';
 
 type Props = {
   position: 'haut' | 'bas';
   className?: string;
+  label?: string;
 };
 
-export function GuideIaBtpDownloadButton({ position, className }: Props) {
-  const label = `Télécharger le guide gratuit (PDF, ${GUIDE_IA_BTP.pages} pages)`;
-  const btnClass = className ? `${BTN_CLASS} ${className}` : BTN_CLASS;
+export function GuideIaBtpDownloadButton({
+  position,
+  className,
+  label = DEFAULT_LABEL,
+}: Props) {
+  const btnClass = className ? `${styles.download} ${className}` : styles.download;
 
   return (
     <a
@@ -23,7 +29,7 @@ export function GuideIaBtpDownloadButton({ position, className }: Props) {
       target="_blank"
       rel="noopener"
       className={btnClass}
-      aria-label={label}
+      aria-label={DOWNLOAD_ARIA}
       onClick={() => {
         trackDownloadGuideIaBtp(position);
       }}

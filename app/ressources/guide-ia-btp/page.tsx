@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     openGraphTitle: GUIDE_IA_BTP_META_TITLE,
     openGraphDescription: GUIDE_IA_BTP_META_DESCRIPTION,
     article: {
-      publishedTime: `${GUIDE_IA_BTP.datePublished}T12:00:00.000Z`,
-      modifiedTime: `${GUIDE_IA_BTP.dateModified}T12:00:00.000Z`,
+      publishedTime: GUIDE_IA_BTP.datePublished,
+      modifiedTime: GUIDE_IA_BTP.dateModified,
       author: 'Laure Olivié',
       section: 'Ressources IA BTP',
     },
@@ -41,7 +41,9 @@ export const metadata: Metadata = {
       'guide IA BTP',
       'prompts ChatGPT BTP',
       'IA bâtiment',
-      'formation IA BTP Île-de-France',
+      'Claude',
+      'DCE',
+      'compte rendu de chantier',
     ],
   }),
   alternates: {

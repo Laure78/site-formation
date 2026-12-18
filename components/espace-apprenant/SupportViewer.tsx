@@ -82,7 +82,6 @@ export function SupportViewer({ item }: { item: LmsSupportItem }) {
             src={`${fileUrl}#view=FitH`}
             title={`Aperçu PDF — ${item.title}`}
             className="h-[min(75vh,820px)] w-full min-h-[420px] border-0 bg-white"
-            style={{ height: 'min(75vh, 820px)', minHeight: 420 }}
           />
         ) : error ? (
           <p className="px-5 py-10 text-center text-sm text-slate-600">{error}</p>

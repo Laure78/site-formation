@@ -162,8 +162,8 @@ export function ApprenantFormationsBoard({
 
                     <div className="mt-4">
                       <p className="text-sm text-slate-600">
-                        {f.completedLessons} / {f.lessonCount} leçon
-                        {f.lessonCount === 1 ? '' : 's'} ({pct}%)
+                        {f.completedLessons} / {f.lessonCount}{' '}
+                        {f.lessonCount === 1 ? 'leçon' : 'leçons'} ({pct}%)
                       </p>
                       <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                         <div

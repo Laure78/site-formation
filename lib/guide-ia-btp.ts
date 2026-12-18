@@ -25,8 +25,8 @@ export const GUIDE_IA_BTP = {
   tutoriels: 3,
   pdfSizeLabel: '1,2 Mo',
   datePublished: '2026-12-15',
-  dateModified: '2026-12-15',
-  editionLabel: 'Édition décembre 2026',
+  dateModified: '2026-12-18',
+  editionLabel: 'Guide pratique · Décembre 2026',
   coverAlt:
     "Couverture du guide L'intelligence artificielle dans le BTP par Laure Olivié",
   ogAlt: 'Guide IA BTP gratuit de Laure Olivié',
@@ -35,20 +35,31 @@ export const GUIDE_IA_BTP = {
   ogWidth: 1200,
   ogHeight: 630,
   downloadFileName: 'guide-ia-btp-laure-olivie.pdf',
+  readingMinutes: 25,
   ctaSrc: 'guide-ia-btp',
 } as const;
 
-export const GUIDE_IA_BTP_H1 =
-  'Guide IA BTP gratuit : 9 cas pratiques et 31 prompts ChatGPT et Claude pour vos documents de chantier' as const;
+export const GUIDE_IA_BTP_H1 = 'Guide IA BTP gratuit' as const;
+
+export const GUIDE_IA_BTP_SUBTITLE =
+  '31 prompts ChatGPT et Claude pour vos documents de chantier' as const;
+
+export const GUIDE_IA_BTP_ACCROCHE =
+  'Analysez un DCE, préparez un compte rendu, un mémoire technique ou un DOE. Découvrez des méthodes concrètes, à adapter à vos dossiers et à contrôler avant diffusion.' as const;
 
 export const GUIDE_IA_BTP_META_TITLE =
   'Guide IA BTP gratuit : 31 prompts ChatGPT | Laure Olivié' as const;
 
 export const GUIDE_IA_BTP_META_DESCRIPTION =
-  'Guide gratuit de 27 pages : 9 cas pratiques BTP (DCE, compte rendu, mémoire technique, PPSPS) et 31 prompts ChatGPT et Claude prêts à copier.' as const;
+  'Téléchargez le guide IA BTP gratuit : 9 cas pratiques, 31 prompts ChatGPT et Claude et 3 tutoriels pour vos documents de chantier. PDF sans inscription.' as const;
 
 export const GUIDE_IA_BTP_CHAPO =
   "Appels d'offres, comptes rendus, mémoires techniques, réception, relances : dans une PME du BTP, l'écrit prend des heures. Ce guide gratuit montre, cas par cas, comment un assistant d'IA comme ChatGPT ou Claude prépare une première version de ces documents en quelques minutes, et ce que vous devez vérifier avant de les signer ou de les diffuser." as const;
+
+export const GUIDE_IA_BTP_DOWNLOAD_LABEL = 'Télécharger le guide gratuit' as const;
+
+export const GUIDE_IA_BTP_DOWNLOAD_ARIA =
+  `Télécharger le guide IA BTP gratuit (PDF, ${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.pdfSizeLabel})` as const;
 
 export type GuideIaBtpFaqItem = {
   readonly question: string;
@@ -139,3 +150,136 @@ export const GUIDE_IA_BTP_BODY_LINKS = {
   formationNiv01: LINKS.formationIaBtpNiveau1BatimentTp,
   aPropos: LINKS.aPropos,
 } as const;
+
+export type GuideIaBtpCasPratique = {
+  readonly category: string;
+  readonly title: string;
+  readonly benefit: string;
+  readonly detail: string;
+  readonly href?: string;
+  readonly linkLabel?: string;
+};
+
+/** Neuf cas du PDF, dans l’ordre du guide. Liens uniquement vers des pages vérifiées. */
+export const GUIDE_IA_BTP_CAS: readonly GuideIaBtpCasPratique[] = [
+  {
+    category: 'Appels d’offres',
+    title: 'Analyse de DCE',
+    benefit: 'Une fiche d’une page, avec la page d’origine de chaque information.',
+    detail:
+      'Objet, lot, date limite, visite obligatoire, critères et pondération, pénalités. Dates, pondérations et pénalités se vérifient ensuite sur les pièces.',
+    href: GUIDE_IA_BTP_BODY_LINKS.analyseDce,
+    linkLabel: 'Analyse de DCE avec l’IA',
+  },
+  {
+    category: 'Suivi de chantier',
+    title: 'Compte rendu de chantier',
+    benefit: 'Un tableau par lot, à partir de notes dictées.',
+    detail:
+      'Reprend la trame habituelle, les actions non soldées et la liste des points ambigus. Noms, dates et attribution des actions se relisent avant diffusion.',
+    href: GUIDE_IA_BTP_BODY_LINKS.compteRendu,
+    linkLabel: 'Compte rendu de chantier avec l’IA',
+  },
+  {
+    category: 'Appels d’offres',
+    title: 'Mémoire technique',
+    benefit: 'Un plan calé sur les critères de jugement.',
+    detail:
+      'Rédaction à partir de vos seules références. Moyens, qualifications et références engagent l’entreprise et se vérifient un par un.',
+  },
+  {
+    category: 'Prévention',
+    title: 'PPSPS',
+    benefit: 'Adapter la trame et repérer les exigences encore sans réponse.',
+    detail:
+      'À partir de votre trame, du plan général de coordination et de vos modes opératoires. L’analyse des risques reste de la responsabilité de l’entreprise.',
+  },
+  {
+    category: 'Réception',
+    title: 'DOE et réception',
+    benefit: 'Un suivi pièce par pièce avant la remise du dossier.',
+    detail:
+      'Tableau des pièces exigées, relances et sommaire. La remise du DOE conditionne souvent le solde du marché.',
+  },
+  {
+    category: 'Intervention',
+    title: 'Rapport d’intervention',
+    benefit: 'Constats, travaux réalisés et priorités, pour un gestionnaire d’immeuble.',
+    detail:
+      'Rapport de visite ou d’entretien à partir de vos notes et de vos photos, avec le risque si l’on attend.',
+  },
+  {
+    category: 'Commercial',
+    title: 'Relance de devis',
+    benefit: 'Trois relances progressives, sans engagement non validé.',
+    detail:
+      'Rappel courtois, valeur ajoutée, puis proposition d’échange. Aucune remise ni délai que vous n’avez pas validé.',
+    href: GUIDE_IA_BTP_BODY_LINKS.devisBatiment,
+    linkLabel: 'Devis de bâtiment avec l’IA',
+  },
+  {
+    category: 'Maîtrise d’œuvre',
+    title: 'Ordre de service',
+    benefit: 'Toutes les mentions obligatoires, prêtes à relire.',
+    detail:
+      'Numéro, date d’effet, destinataire, incidence sur le délai et le prix. La décision de prolonger ou de mettre en demeure reste la vôtre.',
+  },
+  {
+    category: 'Clôture',
+    title: 'Rapport de fin de chantier',
+    benefit: 'Écarts de délai et de coût, réserves, enseignements.',
+    detail:
+      'Synthèse pour l’archivage, le retour d’expérience et la relation client. Chaque chiffre se vérifie contre vos documents.',
+  },
+] as const;
+
+export const GUIDE_IA_BTP_CRAFT = [
+  {
+    label: 'Contexte',
+    hint: 'Votre entreprise, le chantier, le document',
+    example: 'Maçonnerie, 12 salariés, réhabilitation d’une école',
+  },
+  {
+    label: 'Rôle',
+    hint: 'Le point de vue à adopter',
+    example: 'Conducteur de travaux expérimenté',
+  },
+  {
+    label: 'Action',
+    hint: 'Ce que vous attendez',
+    example: 'Rédiger le compte rendu de la réunion',
+  },
+  {
+    label: 'Format',
+    hint: 'La forme du résultat',
+    example: 'Tableau par lot : constat, action, responsable, échéance',
+  },
+  {
+    label: 'Ton',
+    hint: 'Le style attendu',
+    example: 'Factuel, phrases courtes',
+  },
+] as const;
+
+/** Consigne DCE extraite du PDF (cas pratique 1). */
+export const GUIDE_IA_BTP_PROMPT_DCE =
+  'Tu es chargé d’études dans une entreprise de [métier] de [nombre] salariés. À partir des pièces jointes du dossier de consultation, rédige une fiche de synthèse d’une page, en tableau information / contenu / pièce et page : objet du marché, lot, date et heure limite de remise, visite obligatoire, critères de jugement et pondération, pièces à remettre, pénalités, exigences techniques inhabituelles. Termine par les 3 points qui pourraient nous faire renoncer. N’invente rien : si une information est absente, écris « non trouvé ».';
+
+export const GUIDE_IA_BTP_PRECAUTIONS = [
+  {
+    title: 'Confidentialité',
+    text: 'Ni données personnelles inutiles, ni documents confidentiels d’un client sans son accord. Vérifiez si vos contenus servent à entraîner l’outil.',
+  },
+  {
+    title: 'Relecture humaine',
+    text: 'Un assistant d’IA peut inventer un chiffre, une date ou une référence. Vous restez responsable du document que vous signez.',
+  },
+  {
+    title: 'Contrôle des sources',
+    text: 'Quantités, prix, délais, références techniques : chaque élément se vérifie sur la pièce d’origine.',
+  },
+  {
+    title: 'Règles internes',
+    text: 'Une page suffit : qui utilise l’IA, pour quels documents, quelles données sont interdites, qui relit.',
+  },
+] as const;
