@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { SITE_BRAND_LOGO_IMAGE_CLASS } from '@/lib/photos';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   Building2,
@@ -53,6 +53,8 @@ export function Header() {
   const pathname = usePathname();
   const headerNav = getHeaderNav();
   const [mobileOpen, setMobileOpen] = useState(false);
+  /** Garde le chunk drawer monté le temps de l’animation de sortie (AnimatePresence). */
+  const [mobileDrawerMounted, setMobileDrawerMounted] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<Record<string, boolean>>({});
   const headerRef = useRef<HTMLElement>(null);
@@ -68,11 +70,20 @@ export function Header() {
     setOpenId(null);
   };
 
-  useEffect(() => {
+  const closeMobileMenu = useCallback(() => {
     setMobileOpen(false);
+    menuButtonRef.current?.focus();
+  }, []);
+
+  /** Reset nav au changement de route (pattern React : ajuster l’état pendant le rendu). */
+  const [navPathname, setNavPathname] = useState(pathname);
+  if (pathname !== navPathname) {
+    setNavPathname(pathname);
+    setMobileOpen(false);
+    setMobileDrawerMounted(false);
     setOpenId(null);
     setMobileExpanded({});
-  }, [pathname]);
+  }
 
   const toggleItem = (id: string) => {
     setOpenId((current) => (current === id ? null : id));
@@ -90,6 +101,7 @@ export function Header() {
       }
     }
     setMobileExpanded(initial);
+    setMobileDrawerMounted(true);
     setMobileOpen(true);
   };
 
@@ -111,14 +123,13 @@ export function Header() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileOpen(false);
-        menuButtonRef.current?.focus();
+        closeMobileMenu();
       }
     };
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
+  }, [mobileOpen, closeMobileMenu]);
 
   useEffect(() => {
     if (!openId) return;
@@ -195,7 +206,7 @@ export function Header() {
       <button
         ref={menuButtonRef}
         type="button"
-        onClick={() => (mobileOpen ? setMobileOpen(false) : openMobileMenu())}
+        onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
         className={`site-header__burger${mobileOpen ? ' site-header__burger--open' : ''}`}
         aria-expanded={mobileOpen}
         aria-controls="header-mobile-drawer"
@@ -299,8 +310,9 @@ export function Header() {
         </div>
       </header>
 
-      {mobileOpen ? (
+      {mobileDrawerMounted ? (
         <HeaderMobileDrawer
+          open={mobileOpen}
           headerNav={headerNav}
           pathname={pathname}
           onBeforeOpenSearch={prepareSearchOpen}
@@ -312,10 +324,8 @@ export function Header() {
               return nextOpen ? { [id]: true } : {};
             })
           }
-          onClose={() => {
-            setMobileOpen(false);
-            menuButtonRef.current?.focus();
-          }}
+          onClose={closeMobileMenu}
+          onExitComplete={() => setMobileDrawerMounted(false)}
           navIcons={MOBILE_NAV_ICON}
           visibleOnLargeScreens={false}
         />

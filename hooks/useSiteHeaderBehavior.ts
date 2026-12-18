@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
-const COMPACT_ON_PX = 80;
-const COMPACT_OFF_PX = 24;
+/** Compact après 40 px de défilement (hystérésis pour éviter le scintillement). */
+const COMPACT_ON_PX = 40;
+const COMPACT_OFF_PX = 16;
 const HIDE_MIN_SCROLL_PX = 160;
 const SCROLL_DELTA_PX = 8;
 

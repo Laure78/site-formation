@@ -13,9 +13,9 @@ import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 const CTA_VISIO_PRIMARY_CLASS =
   'inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#377CF3] px-8 py-3.5 text-base font-semibold text-white shadow-sm transition-[transform,background-color] duration-200 ease-out hover:bg-[#2f6bd4] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
-/** Header / chrome — pilule 52px, 19px/700, blanc sur #377CF3 (WCAG AA grand texte). */
+/** Header / chrome — pilule 52px, ≥18,7px/600, blanc sur #377CF3 (WCAG AA grand texte). */
 const CTA_VISIO_HEADER_CLASS =
-  'site-header__rdv-cta inline-flex h-[52px] min-h-[52px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#377CF3] px-[1.375rem] text-[19px] font-bold leading-none text-white transition-[background-color,transform,box-shadow] duration-200 ease-out hover:bg-[#377CF3] hover:-translate-y-px hover:shadow-[0_6px_16px_rgba(55,124,243,0.3)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100';
+  'site-header__rdv-cta inline-flex h-[52px] min-h-[52px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-ofc-blue px-[1.375rem] text-[19px] font-semibold leading-none text-white transition-[transform,box-shadow,filter] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(55,124,243,0.28)] hover:brightness-[0.92] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:brightness-100 motion-reduce:active:scale-100';
 
 /** Encadrés / fiches — bouton moyen, pas le primary page. */
 const CTA_VISIO_COMPACT_CLASS =
