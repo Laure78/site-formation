@@ -865,49 +865,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
-      // Blog : filtres ?categorie= → URLs canoniques /blog/categorie/*
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'devis' }],
-        destination: '/blog/categorie/devis-chiffrage',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'appels-offres' }],
-        destination: '/blog/categorie/appels-offres',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'financement' }],
-        destination: '/blog/categorie/financement-opco',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'chatgpt' }],
-        destination: '/blog/categorie/chatgpt-bonnes-pratiques',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'metiers' }],
-        destination: '/blog/categorie/ia-par-metier',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'rh' }],
-        destination: '/blog/categorie/rh-recrutement',
-        permanent: true,
-      },
-      {
-        source: '/blog',
-        has: [{ type: 'query', key: 'categorie', value: 'productivite' }],
-        destination: '/blog/categorie/productivite-emails',
-        permanent: true,
-      },
+      // Filtres ?categorie= sur /blog : gérés côté client (liste redesign).
+      // Les pages SEO /blog/categorie/* restent accessibles en URL directe.
 
       // Articles formateurs supprimés — redirection vers /communaute-formateurs
       { source: '/blog/comment-trouver-premiers-clients-formateur', destination: '/communaute-formateurs', statusCode: 301 },

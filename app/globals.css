@@ -121,9 +121,11 @@
     --ofc-blue: var(--ofc-color-accent);
     --ofc-blue-hover: var(--ofc-color-accent-hover);
 
-    /* Fallback avant mesure JS — header compact (logo + menu / nav) */
+    /* Fallback avant mesure JS — pilule sticky top 16px + hauteur CTA 52px */
     --site-header-height: 6rem;
     --header-h: var(--site-header-height);
+    /* Ancres : marge sous la pilule flottante (brief OFC) */
+    --ofc-anchor-scroll-margin: 96px;
 
     /* Conteneur site — aligné BeWork (1280px) */
     --ofc-site-max-width: 80rem;
@@ -164,11 +166,15 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--site-header-height);
+    scroll-padding-top: var(--ofc-anchor-scroll-margin);
     overflow-x: clip;
     max-width: 100%;
     /* Base navigateur 16px — taille homogène partout */
     font-size: 100%;
+  }
+
+  :where([id]) {
+    scroll-margin-top: var(--ofc-anchor-scroll-margin);
   }
 
   body {
@@ -197,7 +203,7 @@
   }
 
   h2 {
-    scroll-margin-top: calc(var(--site-header-height, 4.5rem) + 0.5rem);
+    scroll-margin-top: var(--ofc-anchor-scroll-margin);
   }
 }
 
@@ -1347,24 +1353,13 @@
     @apply rounded-sm outline outline-2 outline-offset-2 outline-[#377CF3];
   }
 
-  /* Header sticky — capsule flottante (réf. IAvenir, charte OFC) */
+  /* Header sticky — pilule flottante (charte OFC maquette) */
   .site-header {
-    @apply sticky top-0 z-50 border-0 bg-transparent;
-    padding: 0.875rem 1rem;
+    @apply sticky z-50 border-0 bg-transparent;
+    top: 16px;
+    padding: 0 24px;
     height: auto;
     @apply transition-[transform] duration-300 ease-out motion-reduce:transition-none;
-  }
-
-  @media (min-width: 640px) {
-    .site-header {
-      padding: 1rem 1.25rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .site-header {
-      padding: 1rem 1.5rem;
-    }
   }
 
   .site-header[data-scroll-hidden='true'] {
@@ -1373,14 +1368,14 @@
 
   .site-header__inner {
     @apply relative mx-auto flex max-w-[75rem] min-w-0 items-center;
-    height: 4rem;
+    min-height: 4rem;
+    height: auto;
+    padding-block: 6px;
     padding-inline: 1rem 0.5rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 999px;
+    border: 1px solid rgba(29, 29, 33, 0.06);
     background-color: rgba(255, 255, 255, 0.94);
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.08),
-      0 18px 40px -14px rgba(15, 23, 42, 0.28);
+    box-shadow: 0 8px 24px rgba(29, 29, 33, 0.06);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     animation: site-header-pill-enter 0.45s var(--ofc-ease-out) both;
@@ -1418,11 +1413,9 @@
   }
 
   .site-header[data-compact='true'] .site-header__inner {
-    height: 3.75rem;
+    min-height: 3.75rem;
     background-color: rgba(255, 255, 255, 0.97);
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.1),
-      0 14px 32px -12px rgba(15, 23, 42, 0.32);
+    box-shadow: 0 8px 24px rgba(29, 29, 33, 0.08);
   }
 
   .site-header__top {
@@ -1502,15 +1495,23 @@
   }
 
   .site-header__rdv-cta {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 10px 24px -10px rgba(55, 124, 243, 0.75);
+    height: 52px;
+    min-height: 52px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: none;
   }
 
   .site-header__rdv-cta:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 12px 28px -10px rgba(55, 124, 243, 0.85);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(55, 124, 243, 0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__rdv-cta:hover {
+      transform: none;
+    }
   }
 
   .site-header__burger {
@@ -1575,7 +1576,20 @@
     }
 
     .site-header__rdv-compact {
-      @apply h-11 max-w-[9.5rem] px-3.5 text-sm sm:max-w-none sm:px-[1.125rem];
+      height: 52px;
+      min-height: 52px;
+      max-width: 9.5rem;
+      padding-inline: 0.875rem;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      .site-header__rdv-compact {
+        max-width: none;
+        padding-inline: 1.125rem;
+        font-size: 19px;
+      }
     }
   }
 
@@ -2165,7 +2179,8 @@
 
   /* ——— Rythme visuel sections OFC ——— */
   .ofc-section {
-    @apply relative scroll-mt-24;
+    @apply relative;
+    scroll-margin-top: var(--ofc-anchor-scroll-margin);
     padding-inline: var(--ofc-gutter-x);
     padding-top: var(--ofc-section-py);
     padding-bottom: var(--ofc-section-py);
@@ -2960,7 +2975,7 @@
   }
 
   .ressources-page #catalogue-ressources {
-    scroll-margin-top: calc(var(--site-header-height, 4.5rem) + 0.75rem);
+    scroll-margin-top: var(--ofc-anchor-scroll-margin);
   }
 
   .ressources-page .ressources-guide-card.ofc-card:hover,
@@ -3135,7 +3150,7 @@
 
 /* Page financement Constructys — ancres + typo hero (padding via utilitaires sur le composant) */
 .financement-constructys-hero {
-  scroll-margin-top: calc(var(--site-header-height) + 0.25rem);
+  scroll-margin-top: var(--ofc-anchor-scroll-margin);
 }
 
 .financement-constructys-hero .ofc-type-hero {

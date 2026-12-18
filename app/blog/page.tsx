@@ -1,6 +1,7 @@
-import { BlogIndexLandingView } from '@/components/blog/BlogIndexLandingView';
-import { computeBlogListing } from '@/lib/blog-index-query';
+import { BlogIndexPage } from '@/components/blog/BlogIndexPage';
 import { getBlogIndexMetadata } from '@/lib/blog-metadata';
+import type { BlogCategoryId } from '@/lib/blog';
+import { BLOG_CATEGORIES } from '@/lib/blog';
 
 export const revalidate = 3600;
 
@@ -9,23 +10,13 @@ export const metadata = getBlogIndexMetadata('/blog', 1);
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; categorie?: string }>;
 }) {
-  const { q } = await searchParams;
-  const { items, totalPages, currentPage } = computeBlogListing({
-    page: 1,
-    categoryId: null,
-    q,
-    excludeFeatured: !q,
-  });
+  const { categorie } = await searchParams;
+  const valid =
+    categorie && categorie in BLOG_CATEGORIES
+      ? (categorie as BlogCategoryId)
+      : undefined;
 
-  return (
-    <BlogIndexLandingView
-      items={items}
-      currentPage={currentPage}
-      totalPages={totalPages}
-      searchQuery={q}
-      canonicalPath="/blog"
-    />
-  );
+  return <BlogIndexPage canonicalPath="/blog" categorie={valid} />;
 }
