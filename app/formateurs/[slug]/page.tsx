@@ -28,13 +28,6 @@ import {
   MARC_DELCOURT_SLUG,
 } from '@/lib/formateurs/marc-delcourt/marc-delcourt-content';
 import { marcDelcourtCanonicalUrl } from '@/lib/formateurs/marc-delcourt/marc-delcourt-schema';
-import { FormateurThomasGarnierPage } from '@/components/formateurs/thomas-garnier/FormateurThomasGarnierPage';
-import {
-  THOMAS_GARNIER_METADATA,
-  THOMAS_GARNIER_PATH,
-  THOMAS_GARNIER_SLUG,
-} from '@/lib/formateurs/thomas-garnier/thomas-garnier-content';
-import { thomasGarnierCanonicalUrl } from '@/lib/formateurs/thomas-garnier/thomas-garnier-schema';
 import { FormateurManuelGomezPage } from '@/components/formateurs/manuel-gomez/FormateurManuelGomezPage';
 import { FormateurLouisNdamPage } from '@/components/formateurs/louis-ndam/FormateurLouisNdamPage';
 import {
@@ -316,56 +309,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  if (slug === THOMAS_GARNIER_SLUG) {
-    const portrait =
-      formateur.portrait.kind === 'photo' ? formateur.portrait : undefined;
-    const canonical = thomasGarnierCanonicalUrl();
-    const base = SITE_CONFIG.url.replace(/\/$/, '');
-    return {
-      ...createPageMetadata({
-        title: THOMAS_GARNIER_METADATA.title,
-        titleAbsolute: THOMAS_GARNIER_METADATA.title,
-        description: THOMAS_GARNIER_METADATA.description,
-        descriptionFinal: true,
-        path: THOMAS_GARNIER_PATH,
-        appendAuthorSuffix: false,
-        keywords: [
-          'Formateur chiffrage et appels d’offres BTP',
-          'Formateur devis BTP',
-          'Formation chiffrage BTP Île-de-France',
-          'Formation mémoire technique BTP',
-          'Formation chargé d’affaires BTP',
-          'Formation appels d’offres bâtiment',
-          'Formation analyse DCE BTP',
-          'Formation commerciale PME BTP',
-          'Thomas G.',
-          'organisme de formation Laure Olivié',
-        ],
-      }),
-      title: { absolute: THOMAS_GARNIER_METADATA.title },
-      alternates: { canonical },
-      openGraph: {
-        type: 'profile',
-        locale: 'fr_FR',
-        url: canonical,
-        title: THOMAS_GARNIER_METADATA.title,
-        description: THOMAS_GARNIER_METADATA.description,
-        ...(portrait
-          ? {
-              images: [
-                {
-                  url: `${base}${portrait.src}`,
-                  width: portrait.width,
-                  height: portrait.height,
-                  alt: portrait.alt,
-                },
-              ],
-            }
-          : {}),
-      },
-    };
-  }
-
   const fullName = `${formateur.prenom} ${formateur.nom}`;
   const path = pagePath(slug);
   const seo = getFormateurProfileSeoBySlug(slug);
@@ -406,10 +349,6 @@ export default async function FormateurProfilPage({ params }: Props) {
 
   if (slug === MARC_DELCOURT_SLUG) {
     return <FormateurMarcDelcourtPage formateur={formateur} />;
-  }
-
-  if (slug === THOMAS_GARNIER_SLUG) {
-    return <FormateurThomasGarnierPage formateur={formateur} />;
   }
 
   if (slug === MANUEL_GOMEZ_SLUG) {

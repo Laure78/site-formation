@@ -26,10 +26,6 @@ import {
   MANUEL_GOMEZ_SLUG,
 } from '../lib/formateurs/manuel-gomez/manuel-gomez-content';
 import {
-  THOMAS_GARNIER_METADATA,
-  THOMAS_GARNIER_SLUG,
-} from '../lib/formateurs/thomas-garnier/thomas-garnier-content';
-import {
   RETOURS_FORMATIONS_HUB_SEO,
   RETOURS_FORMATIONS_HUB_PATH,
   getPublishedRetoursFormations,
@@ -515,7 +511,6 @@ function buildRegistry(): Map<string, RegistryEntry> {
     [LAURE_OLIVIE_SLUG]: LAURE_OLIVIE_METADATA,
     [MARC_DELCOURT_SLUG]: MARC_DELCOURT_METADATA,
     [MANUEL_GOMEZ_SLUG]: MANUEL_GOMEZ_METADATA,
-    [THOMAS_GARNIER_SLUG]: THOMAS_GARNIER_METADATA,
   };
   for (const slug of getFormateurProfileStaticSlugs()) {
     const meta = formateurMeta[slug];

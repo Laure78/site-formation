@@ -32,7 +32,6 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formation-ia-conducteur-de-travaux': '2026-12-01',
   '/formateurs': '2026-12-04',
   '/formateurs/marc-d': '2026-12-14',
-  '/formateurs/thomas-g': '2026-12-14',
   '/formateurs/manuel-g': '2026-12-14',
   '/formateurs/laure-olivie': '2026-12-04',
   '/formateurs/louis-n': '2026-12-14',

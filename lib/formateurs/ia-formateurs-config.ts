@@ -54,7 +54,6 @@ export const IA_HUB_FORMATEUR_ORDER: readonly FormateurId[] = [
 ];
 
 export const METIER_HUB_FORMATEUR_ORDER: readonly FormateurId[] = [
-  'thomas-garnier',
   'marc-delcourt',
 ];
 
@@ -63,7 +62,6 @@ const IA_FORMATION_CODES_BY_ID: Readonly<Record<FormateurId, readonly string[] |
   'manuel-gomez': IA_FORMATION_CODES_NIV_1_2_3,
   'louis-ndam': IA_FORMATION_CODES_NIV_1_2,
   'christophe-delgery': IA_FORMATION_CODES_NIV_1_2_3,
-  'thomas-garnier': undefined,
   'marc-delcourt': undefined,
 };
 
@@ -74,7 +72,6 @@ const IA_INTERVENTION_NIVEAUX_BY_ID: Readonly<
   'manuel-gomez': [1, 2, 3],
   'louis-ndam': [1, 2],
   'christophe-delgery': [1, 2, 3],
-  'thomas-garnier': undefined,
   'marc-delcourt': undefined,
 };
 
@@ -83,7 +80,6 @@ const IA_ZONES_BY_ID: Readonly<Record<FormateurId, readonly FormateurZoneId[] | 
   'manuel-gomez': ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
   'louis-ndam': ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
   'christophe-delgery': ['idf', 'lyon', 'nantes', 'rennes', 'bordeaux'],
-  'thomas-garnier': undefined,
   'marc-delcourt': undefined,
 };
 

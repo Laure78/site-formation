@@ -20,7 +20,7 @@ type Props = {
   cardContentByCode: Record<string, FormateurProfileModuleCardContent | undefined>;
   /** Libellé sous la durée — défaut dérivé du lien module. */
   availabilityNote?: string;
-  /** Sous le H2 — ex. ouverture 2027 (Thomas). */
+  /** Sous le H2 — ex. ouverture 2027. */
   introNote?: string;
   /** Entre durée et disponibilité — ex. modalité / zone. */
   extraMetaLines?: readonly string[];

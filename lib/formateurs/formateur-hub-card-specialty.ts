@@ -25,10 +25,6 @@ const HUB_CARD_EXPERTISE: Readonly<Record<FormateurId, FormateurHubCardExpertise
     casUsage:
       '7 ans d’expérience dans le BTP, ancienne dirigeante d’une entreprise de travaux publics',
   },
-  'thomas-garnier': {
-    savoirFaire: 'Ancien chargé d’affaires BTP',
-    casUsage: 'Devis et mémoires techniques',
-  },
   'marc-delcourt': {
     savoirFaire: 'Ancien dirigeant d’entreprise de travaux publics',
     casUsage: 'Gestion de PME',

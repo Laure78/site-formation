@@ -7,7 +7,6 @@ import type { FormateurId, FormateurProfile } from '@/lib/formateurs/types';
 /** Spécialités courtes — alignées sur /formateurs (specialites / parcours), formulées pour le catalogue. */
 export const FORMATEUR_CATALOGUE_TEASER_SPECIALTY: Record<FormateurId, string> = {
   'laure-olivie': 'Intelligence artificielle appliquée au BTP.',
-  'thomas-garnier': 'Devis et mémoires techniques.',
   'marc-delcourt': 'Gestion, prix de revient et trésorerie.',
   'manuel-gomez': 'Intelligence artificielle appliquée aux métiers du bâtiment et des travaux publics.',
   'christophe-delgery': 'Appels d’offres, conformité et IA sur le terrain.',

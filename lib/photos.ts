@@ -368,13 +368,6 @@ export const PHOTOS = {
     objectPosition: '50% 18%',
   },
   /** Portraits intervenants catalogue — page /formateurs (visuels fournis, usage interne OFC). */
-  formateurThomasGarnier: {
-    src: '/images/formateurs/thomas-garnier.jpg',
-    alt: 'Thomas G., formateur commercial et devis BTP',
-    width: 796,
-    height: 1024,
-    objectPosition: '50% 15%',
-  },
   formateurMarcDelcourt: {
     src: '/images/formateurs/marc-delcourt.jpg',
     alt: 'Marc D., formateur direction et gestion PME BTP',

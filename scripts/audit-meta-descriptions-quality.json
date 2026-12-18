@@ -786,12 +786,6 @@
       "ref": "CHRISTOPHE_DELGERY_METADATA.description"
     },
     {
-      "url": "/formateurs/[slug]",
-      "file": "app/formateurs/[slug]/page.tsx",
-      "status": "ref_unresolved",
-      "ref": "THOMAS_GARNIER_METADATA.description"
-    },
-    {
       "url": "/formation-ia-chef-chantier-tp",
       "file": "app/formation-ia-chef-chantier-tp/page.tsx",
       "status": "ref_unresolved",

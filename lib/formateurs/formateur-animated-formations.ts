@@ -10,7 +10,6 @@ import { LAURE_FORMATIONS_SECTION_ID } from '@/lib/formateurs/laure-olivie/laure
 import { MANUEL_FORMATIONS_SECTION_ID } from '@/lib/formateurs/manuel-gomez/manuel-gomez-content';
 import { LOUIS_NDAM_FORMATIONS_SECTION_ID } from '@/lib/formateurs/louis-ndam/louis-ndam-content';
 import { CHRISTOPHE_FORMATIONS_SECTION_ID } from '@/lib/formateurs/christophe-delgery/christophe-delgery-content';
-import { THOMAS_FORMATIONS_SECTION_ID } from '@/lib/formateurs/thomas-garnier/thomas-garnier-content';
 import { MARC_FORMATIONS_SECTION_ID } from '@/lib/formateurs/marc-delcourt/marc-delcourt-content';
 import type { FormateurModuleLink } from '@/lib/formateurs/types';
 import type { FormateurId, FormateurProfile } from '@/lib/formateurs/types';
@@ -28,7 +27,6 @@ const FORMATIONS_SECTION_ANCHOR: Partial<Record<FormateurId, string>> = {
   'manuel-gomez': MANUEL_FORMATIONS_SECTION_ID,
   'louis-ndam': LOUIS_NDAM_FORMATIONS_SECTION_ID,
   'christophe-delgery': CHRISTOPHE_FORMATIONS_SECTION_ID,
-  'thomas-garnier': THOMAS_FORMATIONS_SECTION_ID,
   'marc-delcourt': MARC_FORMATIONS_SECTION_ID,
 };
 

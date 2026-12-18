@@ -51,12 +51,6 @@ export const MARC_DELCOURT_PROFILE_SEO = {
     `Marc D., formateur spécialisé prix de revient et trésorerie des PME du BTP. Formations en ${ZONE_IDF_META} pour les équipes, Qualiopi.`,
 } as const satisfies FormateurProfileSeoMeta;
 
-export const THOMAS_GARNIER_PROFILE_SEO = {
-  title: 'Thomas G. | Formateur BTP – devis et appels d’offres',
-  description:
-    `Thomas G., formateur spécialisé devis et appels d’offres pour PME du bâtiment. Formations en ${ZONE_IDF_META}, organisme Qualiopi.`,
-} as const satisfies FormateurProfileSeoMeta;
-
 export const FORMATEUR_PROFILE_SEO_BY_ID: Readonly<
   Record<FormateurId, FormateurProfileSeoMeta>
 > = {
@@ -65,7 +59,6 @@ export const FORMATEUR_PROFILE_SEO_BY_ID: Readonly<
   'louis-ndam': LOUIS_NDAM_PROFILE_SEO,
   'christophe-delgery': CHRISTOPHE_DELGERY_PROFILE_SEO,
   'marc-delcourt': MARC_DELCOURT_PROFILE_SEO,
-  'thomas-garnier': THOMAS_GARNIER_PROFILE_SEO,
 };
 
 const FORMATEUR_PROFILE_SEO_BY_SLUG: Readonly<Record<string, FormateurProfileSeoMeta>> = {
@@ -74,7 +67,6 @@ const FORMATEUR_PROFILE_SEO_BY_SLUG: Readonly<Record<string, FormateurProfileSeo
   'louis-ndam': LOUIS_NDAM_PROFILE_SEO,
   'christophe-delgery': CHRISTOPHE_DELGERY_PROFILE_SEO,
   'marc-delcourt': MARC_DELCOURT_PROFILE_SEO,
-  'thomas-garnier': THOMAS_GARNIER_PROFILE_SEO,
 };
 
 export function getFormateurProfileSeoBySlug(

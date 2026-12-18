@@ -119,39 +119,6 @@ const LOUIS_NDAM: FormateurProfile = {
   affichageHub: 'actif',
 };
 
-const THOMAS_GARNIER: FormateurProfile = {
-  id: 'thomas-garnier',
-  slug: 'thomas-g',
-  prenom: 'Thomas',
-  nom: 'G.',
-  intitule: 'Ancien chargé d’affaires BTP',
-  parcours:
-    'Issu de la gestion d’affaires, Thomas intervient sur la préparation des offres et la structuration des réponses commerciales. Il privilégie des exercices fondés sur les devis et les dossiers de consultation.',
-  specialites: ['Devis et chiffrage', 'Mémoires techniques', 'Offres commerciales'],
-  domaineIds: ['commercial'],
-  formationCodes: [],
-  moduleCodes: moduleCodes(['COM-01', 'COM-04']),
-  experiences: [
-    {
-      periode: '12 ans',
-      titre: 'Chargé d’affaires — entreprises du bâtiment',
-      detail: 'Analyse DCE, chiffrage, rédaction de mémoires techniques et suivi client.',
-    },
-    {
-      titre: 'Réponses aux appels d’offres',
-      detail: 'Structuration des dossiers commerciaux et contrôle des pièces obligatoires.',
-    },
-  ] satisfies readonly FormateurExperienceStep[],
-  formationsProfessionnelles: [
-    'Formation chargé d’affaires BTP',
-    'Modules marchés publics et analyse de DCE',
-  ],
-  portrait: photoPortrait(PHOTOS.formateurThomasGarnier),
-  zonesIntervention: ['idf'],
-  status: 'confirmed',
-  publie: true,
-};
-
 const MARC_DELCOURT: FormateurProfile = {
   id: 'marc-delcourt',
   slug: 'marc-d',
@@ -244,7 +211,6 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
 export const CATALOGUE_FORMATEURS: readonly FormateurProfile[] = [
   MANUEL_GOMEZ,
   LOUIS_NDAM,
-  THOMAS_GARNIER,
   MARC_DELCOURT,
   CHRISTOPHE_DELGERY,
 ];
