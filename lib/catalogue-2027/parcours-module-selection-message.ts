@@ -34,7 +34,7 @@ export function buildParcoursDevisMessage(opts: {
     'Modules concernés :',
     ...(lines.length > 0 ? lines : ['• (sélectionnez les modules sur la page ou précisez ici)']),
     '',
-    'Modalité souhaitée : inter ou intra — période : 2027 ou ultérieure (à préciser ci-dessous si besoin).',
+    'Modalité souhaitée : session collective ou intra — période : 2027 ou ultérieure (à préciser ci-dessous si besoin).',
     'Nombre de participants : (à compléter dans le formulaire).',
   ].join('\n');
 }
@@ -58,7 +58,7 @@ export function buildParcoursProgrammeMessage(opts: {
     'Modules concernés :',
     ...(lines.length > 0 ? lines : ['• (précisez les modules souhaités ou indiquez « parcours complet »)']),
     '',
-    'Merci de m’envoyer le programme détaillé (objectifs, durées, tarifs inter) par email après étude de cette demande.',
-    'Modalité souhaitée : inter ou intra — période : 2027 ou ultérieure (à préciser dans le formulaire).',
+    'Merci de m’envoyer le programme détaillé (objectifs, durées, tarifs) par email après étude de cette demande.',
+    'Modalité souhaitée : session collective ou intra — période : 2027 ou ultérieure (à préciser dans le formulaire).',
   ].join('\n');
 }

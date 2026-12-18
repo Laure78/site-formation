@@ -140,7 +140,7 @@ export function getManuelGomezFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Où se déroulent ses formations ?',
-      a: 'Les formations se déroulent en présentiel en Île-de-France, en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise.',
+      a: 'Les formations se déroulent en présentiel en Île-de-France, en sessions collectives et en intra-entreprise dans les locaux de l’entreprise.',
     },
     {
       q: 'Quel est le prix des formations ?',

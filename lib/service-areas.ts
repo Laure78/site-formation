@@ -231,31 +231,31 @@ export function sitePresentationZonesFormation(): string {
 
 /** Modalités pédagogiques commerciales (footer, fiches, GEO). */
 export function siteModalitesPedagogiquesGlobales(): string {
-  return `Formations en présentiel, en inter-entreprises et en intra-entreprise en Île-de-France. Interventions en intra-entreprise à Bordeaux, Lyon, Nantes et Rennes, sur demande.`;
+  return `Formations en présentiel, en sessions collectives et en intra-entreprise en Île-de-France. Interventions en intra-entreprise à Bordeaux, Lyon, Nantes et Rennes, sur demande.`;
 }
 
-/** Encart UI — lieu des sessions catalogue (inter limité à l’IDF). */
+/** Encart UI — lieu des sessions catalogue (sessions collectives limitées à l’IDF). */
 export function siteFormationModaliteEncart(): string {
-  return `Présentiel — inter et intra en Île-de-France · intra sur demande à Bordeaux, Lyon, Nantes et Rennes`;
+  return `Présentiel — sessions collectives et intra en Île-de-France · intra sur demande à Bordeaux, Lyon, Nantes et Rennes`;
 }
 
 export function siteFormationModaliteDetail(): string {
   return (
-    'Les formations sont dispensées en présentiel : en Île-de-France, en inter-entreprises (lieu communiqué pour chaque session) ' +
-    'ou en intra-entreprise dans les locaux de l’entreprise. À Bordeaux, Lyon, Nantes et Rennes, nous intervenons en intra-entreprise sur demande, dans vos locaux ou un lieu convenu avec vous — sans calendrier de sessions inter-entreprises annoncé dans ces métropoles.'
+    'Les formations sont dispensées en présentiel : en Île-de-France, en sessions collectives (lieu communiqué pour chaque session) ' +
+    'ou en intra-entreprise dans les locaux de l’entreprise. À Bordeaux, Lyon, Nantes et Rennes, nous intervenons en intra-entreprise sur demande, dans vos locaux ou un lieu convenu avec vous — sans calendrier de sessions collectives annoncé dans ces métropoles.'
   );
 }
 
 export function siteInterLieuCourt(): string {
-  return 'sessions collectives inter-entreprises en Île-de-France';
+  return 'sessions collectives en Île-de-France';
 }
 
 export function siteInterLieu(): string {
-  return 'Inter-entreprises : sessions collectives en présentiel en Île-de-France uniquement';
+  return 'Sessions collectives en présentiel en Île-de-France uniquement';
 }
 
 export function siteInterLieuPrefix(): string {
-  return `Inter-entreprises : ${siteInterLieuCourt()}`;
+  return 'Sessions collectives en Île-de-France';
 }
 
 /**
@@ -264,32 +264,32 @@ export function siteInterLieuPrefix(): string {
  */
 export function perimetreFormationsCommercialStandard(): string {
   return (
-    `Présentiel : inter-entreprises et intra en Île-de-France (${IDF_ZONE_INTERVENTION}). ` +
-    `Intra-entreprise sur demande à Bordeaux, Lyon, Nantes et Rennes (métropoles concernées, sans session inter publiée hors IDF). ` +
+    `Présentiel : sessions collectives et intra en Île-de-France (${IDF_ZONE_INTERVENTION}). ` +
+    `Intra-entreprise sur demande à Bordeaux, Lyon, Nantes et Rennes (métropoles concernées, sans session collective publiée hors IDF). ` +
     `Aucun accompagnement individuel — groupes en entreprise uniquement. Catalogue IA BTP : pas de formation à distance.`
   );
 }
 
 export function modaliteFormationsPresentielResume(): string {
-  return `Sessions en intra ou inter en Île-de-France — intra sur demande dans les métropoles de Bordeaux, Lyon, Nantes et Rennes.`;
+  return `Sessions en intra ou en dates programmées en Île-de-France — intra sur demande dans les métropoles de Bordeaux, Lyon, Nantes et Rennes.`;
 }
 
 export function modalitePositionnementCourt(): string {
-  return 'présentiel — IDF (inter et intra) · Bordeaux, Lyon, Nantes, Rennes (intra sur demande)';
+  return 'présentiel — IDF (sessions collectives et intra) · Bordeaux, Lyon, Nantes, Rennes (intra sur demande)';
 }
 
 /** CGV art. 6 — modalités de réalisation catalogue (source unique juridique + commercial). */
 export function siteCgvModalitesRealisationCatalogue(): string {
   return (
-    'Présentiel : en Île-de-France (Paris et départements 75, 77, 78, 91, 92, 93, 94, 95), en inter-entreprises (lieu de formation communiqué à l’inscription, convocation au moins 7 jours avant la session) ou en intra-entreprise dans les locaux du client. ' +
-    'À Bordeaux, Lyon, Nantes et Rennes : intra-entreprise sur demande uniquement, dans les locaux du client ou un lieu convenu — sans session inter-entreprises publiée dans ces métropoles. ' +
+    'Présentiel : en Île-de-France (Paris et départements 75, 77, 78, 91, 92, 93, 94, 95), en sessions collectives (lieu de formation communiqué à l’inscription, convocation au moins 7 jours avant la session) ou en intra-entreprise dans les locaux du client. ' +
+    'À Bordeaux, Lyon, Nantes et Rennes : intra-entreprise sur demande uniquement, dans les locaux du client ou un lieu convenu — sans session collective publiée dans ces métropoles. ' +
     'Pas de formation à distance dans le catalogue IA BTP.'
   );
 }
 
 export function libelleModalitePourZone(area: ServiceArea): string {
   if (area.primary) {
-    return 'Inter-entreprises et intra-entreprise en Île-de-France';
+    return 'Sessions collectives et intra-entreprise en Île-de-France';
   }
   return `Intra-entreprise à ${area.villePrincipale} et sur ${area.metropoleLabel} — sur demande`;
 }

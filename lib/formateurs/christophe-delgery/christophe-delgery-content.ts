@@ -373,7 +373,7 @@ export function getChristopheDelgeryFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Où intervient-il ?',
-      a: 'En présentiel en Île-de-France (inter et intra). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes, dans le cadre des partenariats et disponibilités annoncés par l’organisme.',
+      a: 'En présentiel en Île-de-France (session collective et intra). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes, dans le cadre des partenariats et disponibilités annoncés par l’organisme.',
     },
     {
       q: 'Financement des formations ?',
@@ -425,6 +425,6 @@ export const CHRISTOPHE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   zonesHeadingId: 'christophe-zones-heading',
   zonesTitle: 'Interventions en présentiel',
   closingHeadingId: 'christophe-closing-cta',
-  audienceModaliteLine: `Présentiel en Île-de-France (inter ou intra). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ${CHRISTOPHE_FINANCEMENT_MENTION} Qualiopi est la certification de l’organisme de formation Laure Olivié.`,
+  audienceModaliteLine: `Présentiel en Île-de-France (session collective ou intra). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ${CHRISTOPHE_FINANCEMENT_MENTION} Qualiopi est la certification de l’organisme de formation Laure Olivié.`,
   getFaqItems: getChristopheDelgeryFaqItems,
 };

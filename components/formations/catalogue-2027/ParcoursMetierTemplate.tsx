@@ -411,7 +411,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
           <ParcoursSectionGeoLead>{getParcoursGeoIntro(p.id, 'financement')}</ParcoursSectionGeoLead>
           <p className="mt-3 text-slate-600">
             Le parcours peut être adapté en intra : ordre des modules, documents d’entreprise, effectif et calendrier.
-            {' Tarif intra : identique au tarif inter (grille catalogue HT / participant).'}{' '}
+            {' Tarif intra : identique au tarif session collective (grille catalogue HT / participant).'}{' '}
             Prise en charge OPCO selon éligibilité.
           </p>
           <ParcoursMetierPrimaryCtas variant="band" className="mt-6" />
@@ -436,7 +436,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
           <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 md:text-base">
             Recevez le programme détaillé ou demandez un devis : la sélection de modules sur cette page est reprise dans
             le formulaire (parcours complet ou modules à la carte).{' '}
-            Tarif intra : identique à l’inter (grille catalogue HT / participant).
+            Tarif intra : identique à la session collective (grille catalogue HT / participant).
           </p>
           <ParcoursMetierDevisBandCta />
         </section>

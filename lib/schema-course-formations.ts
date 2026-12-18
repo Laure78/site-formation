@@ -176,7 +176,7 @@ function buildCatalogOffer(
   })();
   if (offer.price == null) {
     offer.description =
-      'Session intra ou inter — tarif HT / participant selon grille catalogue (identique en intra et en inter)';
+      'Session intra ou en session collective — tarif HT / participant selon grille catalogue (identique en intra et en session collective)';
     delete offer.price;
   }
   return offer;
@@ -314,7 +314,7 @@ function buildDedicatedFormationCourseObject(opts: {
   if (priceString != null) {
     offer.price = priceString;
   } else {
-    offer.description = 'Session intra — tarif HT / participant identique à l’inter (grille catalogue)';
+    offer.description = 'Session intra — tarif HT / participant identique à la session collective (grille catalogue)';
   }
   return {
     ...buildFormationFicheCourseJsonLd({

@@ -39,7 +39,7 @@ export const GEO_DEPARTMENT_LINKS: (ContextualLinkCard & { slug: string })[] = [
     slug: 'yvelines-78',
     href: LINKS.formationIaBtpYvelines78,
     title: 'Yvelines (78)',
-    description: 'Versailles, SQY, Trappes — intra (dans vos locaux) ou inter-entreprises en Île-de-France.',
+    description: 'Versailles, SQY, Trappes — intra (dans vos locaux) ou sessions collectives en Île-de-France.',
   },
   {
     slug: 'essonne-91',
@@ -69,7 +69,7 @@ export const GEO_DEPARTMENT_LINKS: (ContextualLinkCard & { slug: string })[] = [
     slug: 'seine-et-marne-77',
     href: LINKS.formationIaBtpSeineEtMarne77,
     title: 'Seine-et-Marne (77)',
-    description: 'Melun, Meaux, Marne-la-Vallée — intra (dans vos locaux) ou inter.',
+    description: 'Melun, Meaux, Marne-la-Vallée — intra (dans vos locaux) ou en session collective.',
   },
 ];
 
@@ -168,7 +168,7 @@ export const FORMATION_NIV01_RELATED: ContextualLinkCard[] = [
   {
     href: LINKS.formationIleDeFrance,
     title: 'Formation IA Île-de-France',
-    description: 'Interventions intra (dans vos locaux) ou inter franciliens.',
+    description: 'Interventions intra (dans vos locaux) ou en session collective en Île-de-France.',
   },
   {
     href: LINKS.blogFormationIaBtpGuide2026,
@@ -229,7 +229,7 @@ export const CONDUCTEUR_TRAVAUX_RELATED: ContextualLinkCard[] = [
   {
     href: LINKS.formationIleDeFrance,
     title: 'Formation IA Île-de-France',
-    description: 'Intra ou inter-entreprises — présentiel dans toute l’Île-de-France.',
+    description: 'Intra ou sessions collectives — présentiel dans toute l’Île-de-France.',
   },
 ];
 

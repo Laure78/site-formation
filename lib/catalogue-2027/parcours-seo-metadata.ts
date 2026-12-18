@@ -74,7 +74,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
     keywords:
       'parcours MOE niveaux 1 à 3, progression IA MOE, bureaux d’études, économistes construction, CCTP IA, présentiel Île-de-France',
     schemaDescription:
-      'Parcours MOE : initiation IA, usages documentaires maîtrise d’œuvre et prototype d’application métier. 25 h, 3 modules, présentiel Île-de-France, 1 080 € HT / participant en inter.',
+      'Parcours MOE : initiation IA, usages documentaires maîtrise d’œuvre et prototype d’application métier. 25 h, 3 modules, présentiel Île-de-France, 1 080 € HT / participant en session collective.',
   },
   'amo-btp': {
     titleSegment: 'Parcours IA AMO BTP · Île-de-France',
@@ -83,7 +83,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
     keywords:
       'formation IA AMO, assistance maîtrise d’ouvrage, IA BTP, appels d’offres, MOA, présentiel Île-de-France',
     schemaDescription:
-      'Parcours AMO/MOA : initiation IA (4 h), mission AMO et appels d’offres (7 h + 7 h) — 770 € HT / participant en inter. Présentiel Île-de-France.',
+      'Parcours AMO/MOA : initiation IA (4 h), mission AMO et appels d’offres (7 h + 7 h) — 770 € HT / participant en session collective. Présentiel Île-de-France.',
   },
 };
 

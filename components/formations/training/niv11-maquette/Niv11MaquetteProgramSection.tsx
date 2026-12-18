@@ -64,7 +64,7 @@ export function Niv11MaquetteProgramSection({
             </p>
           ) : null}
           <p className="mt-4 text-sm text-slate-500">
-            Durée totale : 4 h (modules 1 à 4 et clôture inclus) — {tarifLabel} en inter-entreprises, sous
+            Durée totale : 4 h (modules 1 à 4 et clôture inclus) — {tarifLabel} en sessions collectives, sous
             réserve d&apos;une session ouverte.
           </p>
         </div>

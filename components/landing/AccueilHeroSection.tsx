@@ -12,7 +12,6 @@ import {
   getAccueilChoixMetierCards,
   getAccueilMoeFeatured,
 } from '@/lib/accueil-config';
-import { formatAnneesExperienceBTPCourt } from '@/lib/data/indicateurs-resultats';
 import { PHOTOS } from '@/lib/photos';
 import styles from './accueil/AccueilVente.module.css';
 
@@ -38,11 +37,6 @@ export function AccueilHeroSection() {
                 Voir les formations
               </Link>
             </div>
-            <p className={styles.signature}>
-              <Link href="#accueil-experience-terrain">Laure Olivié</Link>
-              {' · '}{formatAnneesExperienceBTPCourt()} dans le BTP
-              {' · '}Ancienne dirigeante d’une entreprise de travaux publics
-            </p>
           </div>
           <div className={styles.heroMedia}>
             <Image
@@ -111,7 +105,7 @@ export function AccueilChoixSection() {
           ))}
         </ul>
       )}
-      <Link className={styles.textLink} href={LINKS.datesEtLieux}>Voir les dates des sessions inter</Link>
+      <Link className={styles.textLink} href={LINKS.datesEtLieux}>Voir les dates des sessions collectives</Link>
     </section>
   );
 }

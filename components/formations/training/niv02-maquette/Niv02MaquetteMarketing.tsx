@@ -185,7 +185,7 @@ export function Niv02MaquetteMarketing({
               { icon: Clock, sub: '4 h' },
               {
                 icon: Coins,
-                sub: `${formatNumberFr(TARIF_PARTICIPANT_NIV02_HT)} € HT / participant — inter-entreprises`,
+                sub: `${formatNumberFr(TARIF_PARTICIPANT_NIV02_HT)} € HT / participant — sessions collectives`,
               },
               { icon: MapPin, sub: SITE_FORMATION_MODALITE_ENCART },
               { icon: Users, sub: `${effectifMin} à ${effectifMax} participants` },
@@ -319,7 +319,7 @@ export function Niv02MaquetteMarketing({
             })}
           </div>
           <p className="mt-4 text-sm text-slate-500">
-            Durée totale : 4 h (accueil, modules 1 à 4 et bilan inclus) — {tarifLabel} en inter-entreprises.
+            Durée totale : 4 h (accueil, modules 1 à 4 et bilan inclus) — {tarifLabel} en sessions collectives.
           </p>
         </section>
 

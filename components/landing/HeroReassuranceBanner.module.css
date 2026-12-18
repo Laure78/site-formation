@@ -4,18 +4,6 @@
   background: #fff;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -41,8 +29,7 @@
 }
 
 .googleLink,
-.logoLink,
-.statLink {
+.logoLink {
   display: flex;
   align-items: center;
   width: 100%;
@@ -63,8 +50,7 @@
 }
 
 .googleBrand,
-.googleMeta,
-.statCopy {
+.googleMeta {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -140,30 +126,6 @@
   font-size: clamp(1.05rem, 0.92rem + 0.5vw, 1.28rem);
 }
 
-.stat,
-.statLink .stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.28rem;
-  margin: 0;
-  min-width: 0;
-}
-
-.statLabel {
-  color: #42526b;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.statDetail {
-  color: #42526b;
-  font-size: 0.68rem;
-  line-height: 1.35;
-}
-
 .qualiopiLogo,
 .franceNumLogo {
   display: block;
@@ -183,14 +145,12 @@
 }
 
 .googleLink:hover .kicker,
-.statLink:hover .statLabel,
 .logoLink:hover {
   color: #081a3d;
 }
 
 .googleLink:focus-visible,
-.logoLink:focus-visible,
-.statLink:focus-visible {
+.logoLink:focus-visible {
   outline: 3px solid #377cf3;
   outline-offset: 3px;
 }
@@ -205,10 +165,6 @@
     width: 6.1rem;
   }
 
-  .statLabel {
-    font-size: 0.9rem;
-  }
-
   .qualiopiLogo {
     max-height: 6.1rem;
   }
@@ -218,9 +174,18 @@
   }
 }
 
+/* 3 cellules : la dernière occupe toute la largeur sous 1024 px. */
+.grid.gridThree > .cell:last-child {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid.gridThree > .cell:last-child {
+    grid-column: auto;
   }
 
   .cell {
@@ -246,10 +211,6 @@
 
   .figureSm {
     font-size: 1.35rem;
-  }
-
-  .statLabel {
-    font-size: 0.95rem;
   }
 
   .kicker {

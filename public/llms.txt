@@ -1,6 +1,6 @@
 # laureolivie.fr — organisme de formation Laure Olivié, IA pour le BTP
 
-> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : inter et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
+> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : sessions collectives et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
 
 ## À propos
 - Laure Olivié : organisme de formation certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, 7 ans d'expérience dans le BTP). Page organisme : https://www.laureolivie.fr/a-propos · équipe : https://www.laureolivie.fr/formateurs
@@ -17,8 +17,8 @@
 - Date de fin de validité : 15/01/2028
 - Page officielle de présentation : https://www.laureolivie.fr/qualiopi
 
-## Tarifs catalogue (inter et intra identiques)
-Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : 310 € HT / participant en inter comme en intra. Niveaux 2 et 3 : 310 € HT par participant et par journée (7 h), sur la base de 5 participants minimum ; avec moins de 5 participants, le tarif de 5 participants s’applique (1 550 € HT la journée). TVA exonérée (art. 261-4-4°-a du CGI).
+## Tarifs catalogue (session collective et intra identiques)
+Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approfondi 14 h : applications métier et agents IA Make). Maîtrise d’œuvre et AMO (7 h) : 310 € HT / participant en session collective comme en intra. Niveaux 2 et 3 : 310 € HT par participant et par journée (7 h), sur la base de 5 participants minimum ; avec moins de 5 participants, le tarif de 5 participants s’applique (1 550 € HT la journée). TVA exonérée (art. 261-4-4°-a du CGI).
 
 ## Formations et parcours
 - Catalogue : https://www.laureolivie.fr/formations
@@ -34,7 +34,7 @@ Inter : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 € HT (approf
 ## Formations par intention
 - [Formation IA BTP et bâtiment](https://www.laureolivie.fr/formation-ia-btp) : page pilier pour la formation IA BTP et la formation IA bâtiment en présentiel.
 - [Formation IA BTP Île-de-France](https://www.laureolivie.fr/formation-ia-btp-ile-de-france) : hub régional formation IA BTP Île-de-France (présentiel).
-- [Formation intelligence artificielle Paris](https://www.laureolivie.fr/formation-ia-paris) : sessions inter au 61 rue de Lyon, Paris 12e.
+- [Formation intelligence artificielle Paris](https://www.laureolivie.fr/formation-ia-paris) : sessions collectives au 61 rue de Lyon, Paris 12e.
 - [Fondamentaux de l'intelligence artificielle](https://www.laureolivie.fr/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](https://www.laureolivie.fr/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](https://www.laureolivie.fr/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).
@@ -90,7 +90,7 @@ Hub : https://www.laureolivie.fr/blog
   - [Méthode ChatGPT devis BTP 2026](https://www.laureolivie.fr/blog/chatgpt-devis-btp-methode-2026)
 - Financement OPCO → https://www.laureolivie.fr/blog/categorie/financement-opco
   - [Financer une formation IA (Constructys / Atlas)](https://www.laureolivie.fr/blog/financer-formation-ia-constructys)
-  - [Formation IA inter ou intra BTP](https://www.laureolivie.fr/blog/formation-ia-inter-intra-btp)
+  - [Formation IA session collective ou intra BTP](https://www.laureolivie.fr/blog/formation-ia-inter-intra-btp)
   - [Subrogation Constructys](https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026)
 - Productivité & emails → https://www.laureolivie.fr/blog/categorie/productivite-emails
   - [Courriers et mails de chantier](https://www.laureolivie.fr/blog/ia-courriers-mails-chantier)

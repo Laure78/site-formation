@@ -28,7 +28,7 @@ export function TrainingPricing({
   durationLabel,
   bullets = [
     'Présentiel — Île-de-France',
-    'Dans les locaux de l’entreprise ou session collective selon calendrier',
+    'Dans les locaux de l’entreprise ou en session collective selon calendrier',
     'Programme adaptable aux besoins de l’équipe',
   ],
   devisHref,

@@ -14,15 +14,15 @@ type Props = {
 };
 
 /**
- * Prochaine session inter MOE — Paris 12e ou fallback visio pour caler une date.
+ * Prochaine session collective MOE — Paris 12e ou fallback visio pour caler une date.
  */
 export async function FormationMoeNextInterSessionBlock({ formationSlug }: Props) {
   const sessions = await getCataloguePublicSessionsForSlug(formationSlug);
   const next = sessions[0];
 
   const sectionTitle = next
-    ? 'Prochaine session inter à Paris 12e'
-    : 'Sessions inter et intra : nous contacter';
+    ? 'Prochaine session collective à Paris 12e'
+    : 'Sessions collectives et intra : nous contacter';
 
   return (
     <TrainingSection
@@ -35,7 +35,7 @@ export async function FormationMoeNextInterSessionBlock({ formationSlug }: Props
         <p className="text-base leading-relaxed text-slate-700">
           Prochaine date ouverte :{' '}
           <strong className="text-slate-900">{formatSessionDateFr(next.sessionEndsOn)}</strong> —{' '}
-          {SITE_SIEGE_LIEU_COURT}, présentiel inter-entreprises. Inscription via la section
+          {SITE_SIEGE_LIEU_COURT}, sessions collectives en présentiel. Inscription via la section
           «&nbsp;Sessions et inscription&nbsp;» ou{' '}
           <Link href="/contact" className="font-medium text-[#377CF3] underline hover:no-underline">
             demande de devis

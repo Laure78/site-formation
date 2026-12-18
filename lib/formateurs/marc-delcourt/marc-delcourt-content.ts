@@ -107,7 +107,7 @@ export function getMarcDelcourtFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Où se déroulent les formations ?',
-      a: 'Les formations sont prévues en présentiel en Île-de-France, en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise.',
+      a: 'Les formations sont prévues en présentiel en Île-de-France, en sessions collectives et en intra-entreprise dans les locaux de l’entreprise.',
     },
     {
       q: 'Quel organisme propose ces formations ?',

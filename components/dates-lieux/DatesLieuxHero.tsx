@@ -24,7 +24,7 @@ export function DatesLieuxHero() {
             Trouvez votre prochaine session de formation IA BTP
           </h1>
           <p className="mt-4 max-w-xl rounded-xl border border-[#E2E8F0] bg-[#FAFBFC] px-4 py-3 text-sm leading-relaxed text-slate-700 md:text-base">
-            Laure Olivié (organisme de formation Laure Olivié) liste ici les sessions inter confirmées en présentiel en
+            Laure Olivié (organisme de formation Laure Olivié) liste ici les sessions collectives confirmées en présentiel en
             Île-de-France — données catalogue Qualiopi, sans date fictive.
           </p>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">

@@ -62,7 +62,7 @@ export const FORMATION_CITIES: Record<string, CityFormationConfig> = {
     zones: [
       { num: '91', nom: 'Longjumeau', contenu: 'Centre-ville et zones d’activités • formation intra en entreprise' },
       { num: '91', nom: 'Morangis', contenu: 'Zone industrielle et PME du bâtiment • regroupement d’équipes possible' },
-      { num: '91', nom: 'Les Ulis', contenu: 'Voisinage direct • inter selon calendrier' },
+      { num: '91', nom: 'Les Ulis', contenu: 'Voisinage direct • session collective selon calendrier' },
       { num: '91', nom: 'Montlhéry', contenu: 'Professionnels du BTP et PME sur la RD20 / accès A6' },
       { num: '91', nom: 'Yerres', contenu: 'Entreprises locales et sous-traitants BTP' },
     ],
@@ -82,10 +82,10 @@ export const ILE_DE_FRANCE = {
     'Devis, emails, appels d’offres et organisation chantier — méthode terrain, sans jargon inutile',
   customHeroIntro: [
     'Vous perdez encore du temps sur vos devis, vos emails clients, vos mémoires techniques ou l’organisation de chantier ? L’intelligence artificielle permet aujourd’hui aux entreprises du BTP de gagner plusieurs heures par semaine sur l’administratif et les dossiers — à condition de savoir l’utiliser concrètement, sur des cas réels.',
-    'Les sessions sont animées en présentiel : inter et intra en Île-de-France. Objectif : repartir avec des prompts, trames et habitudes directement utilisables au bureau comme sur le terrain.',
+    'Les sessions sont animées en présentiel : session collective et intra en Île-de-France. Objectif : repartir avec des prompts, trames et habitudes directement utilisables au bureau comme sur le terrain.',
   ],
   heroBadges: [
-    'Présentiel — IDF inter & intra',
+    'Présentiel — IDF session collective & intra',
     'Cas réels BTP',
     'Qualiopi · OPCO selon éligibilité',
   ],

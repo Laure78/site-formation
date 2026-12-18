@@ -14,7 +14,7 @@ export function AvisClientsFinalCta() {
             Formez vos équipes à l&apos;IA appliquée au BTP
           </h2>
           <p className="mt-4 text-base leading-relaxed text-blue-100 md:text-lg">
-            Formations en présentiel pour les professionnels du BTP — inter et intra-entreprises en
+            Formations en présentiel pour les professionnels du BTP — session collective et intra-entreprise en
             Île-de-France (75, 77, 78, 91, 92, 93, 94, 95).
           </p>
           <p className="mt-3 text-sm leading-relaxed text-blue-100/90">

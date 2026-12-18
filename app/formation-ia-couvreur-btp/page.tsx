@@ -133,7 +133,7 @@ const FAQ_ITEMS = [
   {
     question: 'Quelle durée et quel format ?',
     answer:
-      `${phraseSessionCataloguePresentielIdf()} : intra (dans vos locaux) ou inter. Le contenu s’appuie sur vos documents réels (devis toiture, CR, DTU 40.x, AO).`,
+      `${phraseSessionCataloguePresentielIdf()} : intra (dans vos locaux) ou en session collective. Le contenu s’appuie sur vos documents réels (devis toiture, CR, DTU 40.x, AO).`,
   },
   {
     question: "L'IA sait-elle lire un plan de toiture ?",

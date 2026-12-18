@@ -96,7 +96,7 @@ export const CONSTRUCTION_ZONE_INTERVENTION = {
   zone: IDF_ZONE_INTERVENTION,
   siegeAdministratif: CONTACT.address,
   lieuxSessions:
-    'Sessions intra dans vos locaux ou inter en salle — dates et lieux publiés sur les fiches lorsqu’une session inter est ouverte ; pas de liste de villes fictive.',
+    'Sessions intra dans vos locaux ou en session collective en salle — dates et lieux publiés sur les fiches lorsqu’une session collective est ouverte ; pas de liste de villes fictive.',
 } as const;
 
 export const CONSTRUCTION_PROBLEM_POINTS = [
@@ -188,7 +188,7 @@ Ne invente pas de prix unitaires — indique [PRIX À SAISIR] pour chaque poste.
 export const CONSTRUCTION_FAQ = [
   {
     q: 'Où se déroule la formation IA construction ?',
-    a: `Uniquement en présentiel ${IDF_ZONE_PRESENTIEL} : format intra (dans vos locaux) ou en inter-entreprises en salle selon les sessions ouvertes. Siège administratif OFC : ${CONTACT.address}. Pour une vue régionale du catalogue BTP, voir aussi <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
+    a: `Uniquement en présentiel ${IDF_ZONE_PRESENTIEL} : format intra (dans vos locaux) ou en sessions collectives en salle, selon les dates ouvertes. Siège administratif OFC : ${CONTACT.address}. Pour une vue régionale du catalogue BTP, voir aussi <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
   },
   {
     q: "L'IA va-t-elle remplacer les métiers de la construction ?",
@@ -200,7 +200,7 @@ export const CONSTRUCTION_FAQ = [
   },
   {
     q: 'Quelle durée/format ?',
-    a: `${phraseSessionCataloguePresentielIdf()} — intra (dans vos locaux) ou inter. ${MODALITE_FORMATIONS_STANDARD} Contenu adapté aux équipes études, direction travaux et fonctions support des entreprises de construction.`,
+    a: `${phraseSessionCataloguePresentielIdf()} — intra (dans vos locaux) ou en session collective. ${MODALITE_FORMATIONS_STANDARD} Contenu adapté aux équipes études, direction travaux et fonctions support des entreprises de construction.`,
   },
   {
     q: 'Cette formation convient-elle aux ETI et entreprises générales ?',

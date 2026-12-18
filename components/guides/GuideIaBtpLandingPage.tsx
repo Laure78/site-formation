@@ -415,7 +415,7 @@ export function GuideIaBtpLandingPage() {
                 Le guide donne la méthode ; la pratique s&apos;acquiert sur vos
                 propres documents. Les formations d&apos;OFC Création
                 d&apos;Entreprise se déroulent en présentiel et en groupe : en intra
-                dans vos locaux ou en inter-entreprises en Île-de-France, et en
+                dans vos locaux ou en sessions collectives en Île-de-France, et en
                 intra sur demande à Bordeaux, Lyon, Nantes et Rennes. Trois niveaux
                 sont proposés : Débutant (4 h), Avancé (7 h) et Approfondi (14 h).
                 Consultez le{' '}

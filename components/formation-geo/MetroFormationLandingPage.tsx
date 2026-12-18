@@ -131,7 +131,7 @@ export function MetroFormationLandingPage({ area }: Props) {
               <strong>Localisation :</strong> {area.villePrincipale} et {area.metropoleLabel}.
             </li>
             <li>
-              <strong>Modalités :</strong> {libelleModalitePourZone(area)} — pas de calendrier inter-entreprises
+              <strong>Modalités :</strong> {libelleModalitePourZone(area)} — pas de calendrier de sessions collectives
               publié hors Île-de-France.
             </li>
             <li>
@@ -182,7 +182,7 @@ export function MetroFormationLandingPage({ area }: Props) {
             <Link href={LINKS.formations} className={OFC_LINK}>
               catalogue formations IA BTP
             </Link>
-            — tarifs HT par participant identiques en inter et en intra.
+            — tarifs HT par participant identiques en session collective et en intra.
           </p>
           <div className="mt-8 space-y-10">
             {catalogueBlocks.map((block) => (
@@ -325,7 +325,7 @@ export function MetroFormationLandingPage({ area }: Props) {
           <p className="mt-4 text-slate-700">
             Interventions en présentiel à <strong>{area.villePrincipale}</strong> et sur{' '}
             <strong>{area.metropoleLabel}</strong> ({area.region}), dans vos locaux ou un lieu convenu
-            avec votre entreprise — sans adresse locale fictive et sans session inter-entreprises
+            avec votre entreprise — sans adresse locale fictive et sans session collective
             annoncée dans cette métropole.
           </p>
           <p className="mt-4 text-sm text-slate-600">
@@ -333,7 +333,7 @@ export function MetroFormationLandingPage({ area }: Props) {
             <Link href={LINKS.formationIleDeFrance} className={OFC_LINK}>
               formations en Île-de-France
             </Link>{' '}
-            (inter et intra).
+            (session collective et intra).
           </p>
         </div>
       </section>

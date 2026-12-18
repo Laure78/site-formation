@@ -11,11 +11,6 @@ import {
   GOOGLE_PROFILE_PUBLIC_CONSULTATION,
 } from '@/lib/avis-clients-google-public';
 import { LOGO_ACTIVATEUR_FRANCE_NUM } from '@/lib/client-logos';
-import {
-  formatAnneesExperienceBTPCourt,
-  formatNoteSatisfactionSur5,
-  indicateursResultats,
-} from '@/lib/data/indicateurs-resultats';
 import { formatNumberFr } from '@/lib/format-number-fr';
 import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
@@ -23,7 +18,6 @@ import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 import {
   SITE,
   SITE_FRANCE_NUM_ACTIVATEUR_URL,
-  siteExperienceBtpLong,
 } from '@/lib/site-config';
 
 const QUALIOPI_VALID_UNTIL = SITE.qualiopi.fin;
@@ -60,23 +54,4 @@ export const HERO_REASSURANCE_FRANCE_NUM = {
     width: 360,
     height: 328,
   },
-} as const;
-
-export const HERO_REASSURANCE_EXPERIENCE = {
-  value: formatAnneesExperienceBTPCourt(),
-  label: "d'expérience dans le BTP",
-  accessibleName: siteExperienceBtpLong(),
-} as const;
-
-/** Preuve de modalité — remplace le cumul de personnes formées, non publiable. */
-export const HERO_REASSURANCE_PRESENTIEL = {
-  value: 'Présentiel',
-  label: 'Île-de-France',
-} as const;
-
-export const HERO_REASSURANCE_SATISFACTION = {
-  value: formatNoteSatisfactionSur5(),
-  label: 'de satisfaction à chaud',
-  detail: `${indicateursResultats.nombreRepondants} répondants · ${indicateursResultats.periodeReference}`,
-  href: LINKS.indicateursResultats,
 } as const;

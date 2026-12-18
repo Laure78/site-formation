@@ -3,7 +3,7 @@
  * Ne pas reformuler par département (réutilisation assumée, pas de paraphrase mécanique).
  */
 import type { DepartementTemoignage } from '@/lib/departement-pages/types';
-import { siteAdresseLigne, SITE_INTER_LIEU } from '@/lib/site-config';
+import { siteAdresseLigne, SITE_INTER_LIEU_COURT } from '@/lib/site-config';
 
 export const DEPARTEMENT_CAS_USAGE_STANDARD: readonly string[] = [
   'Structurer devis et relances à partir de notes terrain — chiffrage définitif validé en interne.',
@@ -38,5 +38,5 @@ export const DEPARTEMENT_TEMOIGNAGES_PARTAGES = TEMOIGNAGES_REGION_IDF;
 /** Bloc formatrice — déplacements depuis le siège (Paris 12e). */
 export const DEPARTEMENT_FORMATRICE_SIEGE = {
   title: `Formatrice basée à ${siteAdresseLigne()}`,
-  body: `Laure Olivié forme les équipes BTP à ChatGPT et Claude AI depuis ${siteAdresseLigne()}. Sessions de 4 h en présentiel uniquement, en Île-de-France uniquement — intra-entreprise (dans vos locaux) ou ${SITE_INTER_LIEU}. Déplacements et logistique sont précisés au devis, après un échange découverte de 30 minutes.`,
+  body: `Laure Olivié forme les équipes BTP à ChatGPT et Claude AI depuis ${siteAdresseLigne()}. Sessions de 4 h en présentiel uniquement, en Île-de-France uniquement — intra-entreprise (dans vos locaux) ou ${SITE_INTER_LIEU_COURT}. Déplacements et logistique sont précisés au devis, après un échange découverte de 30 minutes.`,
 } as const;

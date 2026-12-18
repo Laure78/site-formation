@@ -340,7 +340,7 @@ export function FinancementFormationPageView() {
               <li>{SITE_PAYMENT_COPY.subrogationOpco}</li>
               <li>Non éligibles au CPF. Formations pour les salariés d’une entreprise.</li>
               <li>
-                Présentiel exclusivement en Île-de-France : sessions inter-entreprises à Paris 12e
+                Présentiel exclusivement en Île-de-France : sessions collectives à Paris 12e
                 (calendrier sur demande) ; intra-entreprise dans les locaux du client.
               </li>
               <li>
@@ -370,7 +370,7 @@ export function FinancementFormationPageView() {
 
             <div className="rounded-2xl border border-[#D7E5F7] bg-white p-6 md:p-7">
               <h3 className="font-display text-lg font-bold text-[#081943]">
-                Grille inter-entreprises (HT / participant)
+                Grille sessions collectives (HT / participant)
               </h3>
               <dl className="mt-5 space-y-4">
                 <TarifRow label="Niveau 1 — Débutant — 4 h" value={tarifNiv1} />
@@ -413,7 +413,7 @@ export function FinancementFormationPageView() {
               links={[
                 { href: LINKS.financementConstructys, label: 'Guide Constructys — démarches' },
                 { href: LINKS.blogFinancerFormationIaConstructys, label: 'Étapes Constructys ou Atlas (blog)' },
-                { href: LINKS.blogFormationIaInterIntraBtp, label: 'Formation IA inter ou intra BTP' },
+                { href: LINKS.blogFormationIaInterIntraBtp, label: 'Formation IA session collective ou intra BTP' },
                 { href: LINKS.formations, label: 'Catalogue des formations IA BTP' },
                 { href: FINANCEMENT_FORMATION_BLOG_FSE, label: 'Article d’information FSE+ (blog)' },
                 { href: LINKS.contact, label: 'Demander un devis' },

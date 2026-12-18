@@ -133,7 +133,7 @@ const FAQ_ITEMS = [
   {
     question: 'Quelle durée et quel format ?',
     answer:
-      `${phraseSessionCataloguePresentielIdf()} : intra (dans vos locaux) ou inter. On s’appuie sur vos PPSPS, CR, DC4 et suivis de marché réels.`,
+      `${phraseSessionCataloguePresentielIdf()} : intra (dans vos locaux) ou en session collective. On s’appuie sur vos PPSPS, CR, DC4 et suivis de marché réels.`,
   },
   {
     question: 'Quelle différence avec la formation assistante administrative ou de gestion ?',

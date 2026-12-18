@@ -23,7 +23,7 @@ export function ParcoursIndicateursCles({ parcours: p, className = '' }: Props) 
     { icon: Clock, label: 'Durée totale', sub: libelleDureeParcoursHeures(p.dureeHeures) },
     {
       icon: Coins,
-      label: 'Parcours complet (inter)',
+      label: 'Parcours complet (session collective)',
       sub: libelleTarificationParcoursHero(p),
       note: PARCOURS_TARIF_INTER_CALCULE_MENTION,
     },

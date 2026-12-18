@@ -10,7 +10,7 @@ type Props = {
 
 /**
  * Modalités commerciales compactes — une seule occurrence par page recommandée.
- * Présentiel · IDF · Groupe · Intra/inter.
+ * Présentiel · IDF · Groupe · intra / session collective.
  */
 export function TrainingDeliveryInfo({
   className = '',
@@ -25,7 +25,7 @@ export function TrainingDeliveryInfo({
           <li>✓ Présentiel</li>
           <li>✓ Île-de-France</li>
           <li>✓ Formation en groupe</li>
-          <li>✓ Intra ou inter-entreprises</li>
+          <li>✓ Intra ou sessions collectives</li>
         </ul>
       </div>
     );

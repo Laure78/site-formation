@@ -142,11 +142,11 @@ const faqItems = [
   },
   {
     q: 'Où suivre une formation Claude AI BTP en Île-de-France (Paris, Yvelines, Essonne) ?',
-    a: "organisme de formation Laure Olivié anime des formations IA appliquées au bâtiment en présentiel en Île-de-France (Paris, Yvelines, Essonne, Hauts-de-Seine, etc.), en intra-entreprise ou en inter-entreprises selon les sessions.",
+    a: "organisme de formation Laure Olivié anime des formations IA appliquées au bâtiment en présentiel en Île-de-France (Paris, Yvelines, Essonne, Hauts-de-Seine, etc.), en intra-entreprise ou en sessions collectives selon les dates programmées.",
   },
   {
     q: 'Proposez-vous une formation Claude AI BTP à Paris, Saint-Quentin-en-Yvelines ou en Essonne (Les Ulis, Morangis, Longjumeau) ?',
-    a: "Oui : le même programme formation Claude AI BTP (Claude Chat, Cowork, Code, Chrome) s'adapte aux équipes du bâtiment et des travaux publics partout en Île-de-France. Paris et la communauté d'agglomération de Saint-Quentin-en-Yvelines sont des zones d'intervention fréquentes ; en Essonne, les entreprises des Ulis, Morangis, Longjumeau et environs peuvent rejoindre une session inter ou demander une date intra.",
+    a: "Oui : le même programme formation Claude AI BTP (Claude Chat, Cowork, Code, Chrome) s'adapte aux équipes du bâtiment et des travaux publics partout en Île-de-France. Paris et la communauté d'agglomération de Saint-Quentin-en-Yvelines sont des zones d'intervention fréquentes ; en Essonne, les entreprises des Ulis, Morangis, Longjumeau et environs peuvent rejoindre une session collective ou demander une date intra.",
   },
   {
     q: 'Cette page est-elle différente de la formation Claude AI BTP catalogue ?',
@@ -181,7 +181,7 @@ const relatedQuestions = [
   },
   {
     q: 'Combien coûte une formation Claude AI BTP finançable ?',
-    a: `Le coût dépend du nombre de stagiaires, du format (inter / intra) et du financement OPCO. Prise en charge possible selon éligibilité, plafonds Constructys et accord du financeur — barèmes détaillés sur la page <a href="${LINKS.financement}">financement Constructys formation IA pour le BTP</a>. Un devis personnalisé précise le reste à charge.`,
+    a: `Le coût dépend du nombre de stagiaires, du format (session collective / intra) et du financement OPCO. Prise en charge possible selon éligibilité, plafonds Constructys et accord du financeur — barèmes détaillés sur la page <a href="${LINKS.financement}">financement Constructys formation IA pour le BTP</a>. Un devis personnalisé précise le reste à charge.`,
   },
   {
     q: 'Claude AI peut-il remplacer mon logiciel de chiffrage ?',
@@ -542,7 +542,7 @@ export default function ClaudeAiBtpPillarPage() {
                     Formation en Île-de-France
                   </h2>
                   <p className="max-w-md text-sm text-[#64748B]">
-                    Sessions intra (dans vos locaux) ou inter — programme catalogue (organisme certifié Qualiopi), présentiel IDF (devis, DCE, CR, mémoires techniques).
+                    Sessions intra (dans vos locaux) ou en session collective — programme catalogue (organisme certifié Qualiopi), présentiel IDF (devis, DCE, CR, mémoires techniques).
                   </p>
                 </div>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

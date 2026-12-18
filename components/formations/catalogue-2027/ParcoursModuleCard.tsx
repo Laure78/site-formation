@@ -165,7 +165,7 @@ export function ParcoursModuleCard({
           <label htmlFor={selectId} className="cursor-pointer text-sm text-slate-700">
             Inclure ce module dans ma demande de devis
             <span id={`${selectId}-hint`} className="mt-0.5 block text-xs text-slate-500">
-              {libellePrixModuleInter(mod)} — tarif unitaire inter.
+              {libellePrixModuleInter(mod)} — tarif unitaire.
             </span>
           </label>
         </div>

@@ -56,7 +56,7 @@ export type CasClientHubCardView = {
   solution: string;
   /** Premier résultat opérationnel (sans flèche). */
   resultat: string;
-  modalite: 'Intra' | 'Inter';
+  modalite: 'Intra' | 'Session';
   /** Durée confirmée uniquement — absente si non documentée. */
   dureeLabel?: string;
   metiers: readonly CasClientMetierFilter[];
@@ -193,7 +193,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
   'ia-menuiserie-charpente-cpb-ffb': {
     title: 'Menuiserie et charpente — CPB / FFB',
     secteur: 'Métiers du bois',
-    modalite: 'Inter',
+    modalite: 'Session',
     dureeLabel: '2 sessions',
     metiers: ['metiers-bois', 'tous-corps-etat', 'entreprise-btp'],
     usages: ['devis', 'documentation', 'administratif', 'communication'],
@@ -203,7 +203,7 @@ const CARD_BY_SLUG: Record<string, CardPresentation> = {
   'ia-entreprises-batiment-ffb': {
     title: "Tous corps d'état — FFB",
     secteur: "Tous corps d'état",
-    modalite: 'Inter',
+    modalite: 'Session',
     dureeLabel: '4 h',
     metiers: ['tous-corps-etat', 'entreprise-btp'],
     usages: ['devis', 'administratif'],

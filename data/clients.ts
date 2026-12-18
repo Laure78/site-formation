@@ -1,8 +1,11 @@
 /**
- * Logos clients — bandeau accueil « Ils nous font confiance ».
+ * Logos clients — bandeau « Ils nous font confiance ».
  *
- * // À VALIDER PAR LAURE : uniquement des logos dont l'affichage est autorisé
+ * Source : `CLIENT_LOGOS_MARQUEE` (logos déjà publiés sur le site).
+ * Un visuel n’apparaît qu’une fois (évite le doublon FFB).
  */
+
+import { CLIENT_LOGOS_MARQUEE } from '@/lib/client-logos';
 
 export type AccueilClientLogo = {
   id: string;
@@ -15,5 +18,26 @@ export type AccueilClientLogo = {
   linkTitle?: string;
 };
 
-/** Tableau vide = section masquée jusqu’à validation Laure. */
-export const clients: readonly AccueilClientLogo[] = [];
+function uniqueLogosBySrc(): AccueilClientLogo[] {
+  const seenSrc = new Set<string>();
+  const logos: AccueilClientLogo[] = [];
+
+  for (const logo of CLIENT_LOGOS_MARQUEE) {
+    if (seenSrc.has(logo.src)) continue;
+    seenSrc.add(logo.src);
+    logos.push({
+      id: logo.id,
+      name: logo.name,
+      alt: logo.alt,
+      src: logo.src,
+      width: logo.width,
+      height: logo.height,
+      href: logo.href,
+      linkTitle: logo.linkTitle,
+    });
+  }
+
+  return logos;
+}
+
+export const clients: readonly AccueilClientLogo[] = uniqueLogosBySrc();

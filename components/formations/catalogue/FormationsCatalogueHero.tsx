@@ -15,7 +15,7 @@ import { OFC_SEC } from '@/lib/ofc-section-classes';
 const REASSURANCE_POINTS = [
   'Organisme certifié Qualiopi',
   'Présentiel en Île-de-France',
-  'Intra et inter-entreprises',
+  'Intra et sessions collectives',
   'Exercices sur des cas métier BTP',
 ] as const;
 

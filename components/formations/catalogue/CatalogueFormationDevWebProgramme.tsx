@@ -196,7 +196,7 @@ function ParcoursJour1Panel() {
       </div>
       <p className="mt-6 rounded-xl border border-slate-200 bg-[#EFF6FF]/40 px-4 py-3 text-sm text-slate-700">
         Ce contenu correspond au <strong className="font-semibold">Jour 1</strong> du parcours catalogue{' '}
-        <strong className="font-semibold">14 h</strong> — pas de session inter-entreprises réservable sur une
+        <strong className="font-semibold">14 h</strong> — pas de session collective réservable sur une
         seule journée.
       </p>
     </div>

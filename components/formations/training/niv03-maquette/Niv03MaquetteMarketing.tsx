@@ -315,7 +315,7 @@ export function Niv03MaquetteMarketing({
             })}
           </div>
           <p className="mt-4 text-sm text-slate-500">
-            Durée totale : 4 h (accueil, modules 1 à 4 et bilan inclus) — {tarifLabel} en inter-entreprises.
+            Durée totale : 4 h (accueil, modules 1 à 4 et bilan inclus) — {tarifLabel} en sessions collectives.
           </p>
         </section>
 

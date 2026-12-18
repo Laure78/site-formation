@@ -50,7 +50,7 @@ const NIV13_KEY_FACTS = [
   { icon: Users, sub: libelleEffectifFormation(getFormationByCode('NIV-13')!) },
   {
     icon: MapPin,
-    sub: 'Présentiel inter et intra en locaux client — Île-de-France',
+    sub: 'Présentiel en session collective et intra en locaux client — Île-de-France',
   },
 ] as const;
 

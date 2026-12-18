@@ -51,7 +51,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   introParagraphs: [
     'Un conducteur de travaux consacre une part importante de sa semaine à l\'administratif : comptes rendus, courriers, synthèses de documents, préparation de réunions et suivi des réserves. L\'IA ne remplace pas le jugement terrain — elle accélère la formalisation.',
     'En formation, vous travaillez sur des situations réelles : synthèse de CCTP avec renvois aux pages, comptes rendus et tableaux d\'actions, plannings à contrôler, courriers de chantier et organisation documentaire du DOE — sur dossiers anonymisés, avec relecture obligatoire. ChatGPT et Claude sont présentés selon le type de document.',
-    `organisme de formation Laure Olivié, certifié Qualiopi, dispense cette formation en présentiel en Île-de-France (intra ou inter). Programme catalogue ${dureeCatalogueParCode('NIV-03')} — fiche officielle NIV-03.`,
+    `organisme de formation Laure Olivié, certifié Qualiopi, dispense cette formation en présentiel en Île-de-France (intra ou en session collective). Programme catalogue ${dureeCatalogueParCode('NIV-03')} — fiche officielle NIV-03.`,
   ],
   useCasesTitle: 'Usages IA directement liés au métier de conducteur de travaux',
   useCases: [
@@ -97,7 +97,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Peut-on former toute l\'équipe travaux en intra ?',
-      a: 'Oui. Session intra (dans vos locaux) ou inter, contenu adapté à vos trames et process internes.',
+      a: 'Oui. Session intra (dans vos locaux) ou en session collective, contenu adapté à vos trames et process internes.',
     },
     {
       q: 'Quelle durée et quel format ?',
@@ -120,7 +120,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   midCtaTitle: 'Parler de votre besoin conducteur de travaux',
   midCtaSubtitle: 'Identifions ensemble vos priorités : CR, PPSPS, courriers ou analyse documentaire.',
   finalCtaTitle: 'Demander un devis formation intra',
-  finalCtaSubtitle: 'Formation intra ou inter — équipes travaux et conducteurs.',
+  finalCtaSubtitle: 'Formation intra ou en session collective — équipes travaux et conducteurs.',
   campaignSlug: 'formation-ia-conducteur-de-travaux',
   programmeRef: 'NIV-03',
   catalogueHref: LINKS.formationConduiteTravauxSuiviChantier,

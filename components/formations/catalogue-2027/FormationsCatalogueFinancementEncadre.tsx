@@ -8,8 +8,8 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 const CARDS = [
   {
     Icon: Users,
-    title: 'Inter-entreprises',
-    body: 'Sessions collectives réunissant des professionnels de différentes entreprises. Tarif par participant selon la formation (affiché sur chaque fiche).',
+    title: 'Sessions collectives',
+    body: 'Sessions réunissant des professionnels de différentes entreprises. Tarif par participant selon la formation (affiché sur chaque fiche).',
   },
   {
     Icon: Building2,

@@ -24,7 +24,7 @@ export function dureeHeuresPourNiveau(niveau: ModuleNiveau): ModuleDureeHeures {
   return 4;
 }
 
-/** Tarif inter HT / participant par niveau. */
+/** tarif session collective HT / participant par niveau. */
 export function prixInterHtPourNiveau(niveau: ModuleNiveau): number {
   if (niveau === 1) return TARIF_PARTICIPANT_NIV01_HT;
   if (niveau === 3) return TARIF_PARTICIPANT_NIV10_14H_HT;
@@ -106,7 +106,7 @@ export const ARBITRAGES_PEDAGOGIQUES_NIVEAU: readonly {
   },
 ];
 
-/** Tarif inter HT / participant — grille parcours (4 h → 150 €, 7 h → 310 €, 14 h → 620 €). */
+/** tarif session collective HT / participant — grille parcours (4 h → 150 €, 7 h → 310 €, 14 h → 620 €). */
 export function legacyPrixInterParcoursHt(dureeHeuresLegacy: number): number {
   if (dureeHeuresLegacy <= 4) return TARIF_PARTICIPANT_NIV01_HT;
   if (dureeHeuresLegacy <= 7) return TARIF_PARTICIPANT_JOURNEE_7H_HT;

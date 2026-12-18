@@ -18,7 +18,7 @@ export const DEV_WEB_IA_FORMATION_TITRE = 'Créer des applications métier BTP a
 /** Menus et libellés courts (catalogue, navigation, breadcrumb, footer). */
 export { DEV_WEB_IA_FORMATION_TITRE_COURT } from '@/lib/formation-developpement-web-ia-labels';
 
-/** Tarif inter — seul le parcours 14 h (2 × 7 h) est proposé au catalogue IA BTP. */
+/** tarif session collective — seul le parcours 14 h (2 × 7 h) est proposé au catalogue IA BTP. */
 export const TARIF_INTER_DEV_WEB_IA_14H_HT = TARIF_PARTICIPANT_NIV10_14H_HT;
 
 /**
@@ -137,14 +137,14 @@ export const DEV_WEB_IA_INCLUS_TARIF = [
 ] as const;
 
 export const DEV_WEB_IA_FORMATS = [
-  'Présentiel en Île-de-France uniquement (inter-entreprises ou intra dans vos locaux)',
+  'Présentiel en Île-de-France uniquement (sessions collectives ou intra dans vos locaux)',
   `Tarif HT / participant — ${DEV_WEB_IA_EFFECTIF_LABEL}`,
 ] as const;
 
 export const DEV_WEB_IA_MODALITES_SECTION = {
   eyebrow: 'Modalités',
   title: 'Présentiel en Île-de-France uniquement.',
-  lead: `Sessions en inter-entreprises à dates programmées, ou en intra dans vos locaux. ${DEV_WEB_IA_EFFECTIF_LABEL}, accompagnement de proximité tout au long de la pratique.`,
+  lead: `Sessions collectives à dates programmées, ou intra dans vos locaux. ${DEV_WEB_IA_EFFECTIF_LABEL}, accompagnement de proximité tout au long de la pratique.`,
   compareLabel: 'Voir les tarifs',
   compareHref: '#tarifs-modalites',
 } as const;
@@ -154,7 +154,7 @@ export const DEV_WEB_IA_MODALITES = [
     id: 'presentiel',
     title: 'Présentiel',
     badge: 'Île-de-France uniquement',
-    desc: `En inter-entreprises à dates programmées, ou en intra dans vos locaux. ${DEV_WEB_IA_EFFECTIF_LABEL}, accompagnement de proximité tout au long de la pratique.`,
+    desc: `En sessions collectives à dates programmées, ou en intra dans vos locaux. ${DEV_WEB_IA_EFFECTIF_LABEL}, accompagnement de proximité tout au long de la pratique.`,
   },
 ] as const;
 
@@ -183,9 +183,9 @@ export const DEV_WEB_IA_QUALIOPI_ENGAGEMENTS = [
 
 export const DEV_WEB_IA_PARCOURS_INTRO = {
   eyebrow: 'Formation catalogue — 14 h sur 2 jours',
-  titleLine1: 'Un seul parcours inter-entreprises :',
+  titleLine1: 'Un seul parcours sessions collectives :',
   titleLine2: '14 heures sur 2 journées de 7 h',
-  lead: 'L’offre inter-entreprises est le parcours complet 14 h (620 € HT / participant). Chaque journée compte 7 h (9h00 – 12h30 / 13h30 – 17h00) : cadrage et première version le jour 1 ; approfondissement, liaisons entre fonctions et préparation du déploiement le jour 2. Aucune session catalogue autonome sur une seule journée.',
+  lead: 'L’offre en session collective est le parcours complet 14 h (620 € HT / participant). Chaque journée compte 7 h (9h00 – 12h30 / 13h30 – 17h00) : cadrage et première version le jour 1 ; approfondissement, liaisons entre fonctions et préparation du déploiement le jour 2. Aucune session catalogue autonome sur une seule journée.',
 } as const;
 
 export const DEV_WEB_IA_PARCOURS_MARKETING = {
@@ -1049,7 +1049,7 @@ export const DEV_WEB_IA_FAQ = [
   },
   {
     q: 'Où se déroule la formation ?',
-    a: `Uniquement en présentiel en Île-de-France : en inter-entreprises à dates programmées, ou en intra dans vos locaux. Effectif : ${DEV_WEB_IA_EFFECTIF_LABEL}.`,
+    a: `Uniquement en présentiel en Île-de-France : en sessions collectives à dates programmées, ou en intra dans vos locaux. Effectif : ${DEV_WEB_IA_EFFECTIF_LABEL}.`,
   },
   {
     q: 'Peut-on créer un outil de gestion de chantier avec l’IA sans savoir coder ?',
@@ -1057,7 +1057,7 @@ export const DEV_WEB_IA_FAQ = [
   },
   {
     q: 'Quelle est la durée et le format de la formation ?',
-    a: `14 heures sur 2 jours en présentiel Île-de-France (${DEV_WEB_IA_EFFECTIF_LABEL}), inter ou intra. Chaque journée dure 7 h (9h00 – 12h30 / 13h30 – 17h00). Tarif catalogue HT par participant. Prise en charge OPCO/Constructys selon éligibilité.`,
+    a: `14 heures sur 2 jours en présentiel Île-de-France (${DEV_WEB_IA_EFFECTIF_LABEL}), session collective ou intra. Chaque journée dure 7 h (9h00 – 12h30 / 13h30 – 17h00). Tarif catalogue HT par participant. Prise en charge OPCO/Constructys selon éligibilité.`,
   },
   {
     q: 'Dois-je apporter mon ordinateur ?',

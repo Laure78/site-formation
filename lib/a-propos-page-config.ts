@@ -144,7 +144,7 @@ export const A_PROPOS_ZONE_TEXTE = [
 ] as const;
 
 export const A_PROPOS_MODALITES_LIST = [
-  'Formations inter-entreprises en Île-de-France.',
+  'Formations en sessions collectives en Île-de-France.',
   'Formations intra-entreprise en Île-de-France.',
   'Formations intra-entreprise sur demande à Bordeaux, Lyon, Nantes et Rennes.',
 ] as const;
@@ -250,7 +250,7 @@ export const FAQ_A_PROPOS_PAGE: FAQItem[] = [
   },
   {
     q: 'Où intervenons-nous ?',
-    a: `Nous proposons des formations en présentiel en Île-de-France, en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise. <a href="${LINKS.formationIleDeFrance}">Formation IA BTP en Île-de-France</a>.`,
+    a: `Nous proposons des formations en présentiel en Île-de-France, en sessions collectives et en intra-entreprise dans les locaux de l’entreprise. <a href="${LINKS.formationIleDeFrance}">Formation IA BTP en Île-de-France</a>.`,
   },
   {
     q: 'Notre organisme est-il certifié Qualiopi ?',

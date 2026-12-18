@@ -32,7 +32,7 @@ export function ParcoursInfosPratiquesSection({ parcours: p }: Props) {
   const rows: { titre: string; contenu: string }[] = [
     { titre: 'Public visé', contenu: p.publicCible },
     {
-      titre: 'Tarif inter (parcours complet)',
+      titre: 'tarif session collective (parcours complet)',
       contenu: `${libellePrixParcoursCompletInter(p)}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} ${CATALOGUE_2027_INFOS_PRATIQUES.intraTarif}.`,
     },
     { titre: 'Prérequis', contenu: p.prerequis },

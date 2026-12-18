@@ -352,7 +352,7 @@ N'envoie rien sans mon accord.`,
       'On construit ton skill OS sur tes propres marchés et OS reçus',
       'On le calibre : écarts au marché, courrier, chiffrage, date butoir',
       'Tu repars avec une compétence opérationnelle et des courriers prêts à signer',
-      'Format : 4 h · intra-entreprise ou session inter · Organisme certifié Qualiopi',
+      'Format : 4 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
     ],
   },
 };

@@ -24,7 +24,7 @@ export function AccueilFinancementCourtSection() {
         </h2>
         <ul className="mt-4 max-w-3xl space-y-2 text-sm leading-relaxed text-ofc-ink-muted md:text-base">
           <li>
-            <strong className="font-semibold text-ofc-ink">Inter-entreprises</strong> — tarif par
+            <strong className="font-semibold text-ofc-ink">Sessions collectives</strong> — tarif par
             participant selon la formation (détail sur chaque fiche programme).
           </li>
           <li>

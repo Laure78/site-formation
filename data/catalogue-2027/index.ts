@@ -43,6 +43,6 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   modalitesPaiement: SITE_PAYMENT_COPY.acompteSolde,
   subrogation: SITE_PAYMENT_COPY.subrogationOpco,
   intraTarif:
-    'Intra-entreprise : même grille tarifaire qu’en inter (HT / participant), 5 à 12 participants en général (8 à 12 pour NIV-01)',
+    'Intra-entreprise : même grille tarifaire qu’en session collective (HT / participant), 5 à 12 participants en général (8 à 12 pour NIV-01)',
   pasCpf: 'Ces formations ne sont pas éligibles au CPF.',
 } as const;

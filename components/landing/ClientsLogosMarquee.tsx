@@ -5,6 +5,7 @@ import { Pause, Play } from 'lucide-react';
 import { useCallback, useId, useState } from 'react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { clients, type AccueilClientLogo } from '@/data/clients';
+import { IMAGE_SIZES } from '@/lib/image-props';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 function LogoTile({
@@ -17,7 +18,10 @@ function LogoTile({
   decorativeDuplicate?: boolean;
 }) {
   const image = (
-    <div className="relative h-[1.875rem] w-[7.5rem] shrink-0 md:h-8 md:w-[8.5rem]">
+    <div
+      className="relative h-[1.875rem] w-[7.5rem] shrink-0 md:h-8 md:w-[8.5rem]"
+      style={{ position: 'relative', height: 32, width: 120, flexShrink: 0 }}
+    >
       <Image
         src={logo.src}
         alt={decorativeDuplicate ? '' : logo.alt}
@@ -28,15 +32,15 @@ function LogoTile({
         }
         fill
         loading="lazy"
-        sizes="(max-width: 768px) 120px, 136px"
-        className="object-contain object-center grayscale opacity-80 transition-[filter,opacity] duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100"
+        sizes={IMAGE_SIZES.logoMarquee}
+        className="object-contain object-center opacity-90 transition-[filter,opacity] duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         quality={70}
       />
     </div>
   );
 
   const tileClass =
-    'group flex h-10 shrink-0 items-center justify-center rounded-lg px-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue';
+    'group flex h-10 shrink-0 items-center justify-center rounded-lg px-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue';
 
   if (decorativeDuplicate || !logo.href) {
     return (
@@ -47,7 +51,10 @@ function LogoTile({
   }
 
   return (
-    <div key={`${logo.id}${idSuffix}`} className="flex h-10 shrink-0 items-center justify-center px-7">
+    <div
+      key={`${logo.id}${idSuffix}`}
+      className="flex h-10 shrink-0 items-center justify-center px-5"
+    >
       <ExternalLinkAnchor
         href={logo.href}
         title={logo.linkTitle ?? `Site officiel ${logo.name}`}
@@ -83,13 +90,18 @@ function LogoRow({
 type ClientsLogosMarqueeProps = {
   /** Sans wrapper `<section>` — fusion preuve sociale accueil. */
   embedded?: boolean;
+  /** Bandeau compact sous le header site. */
+  placement?: 'default' | 'header';
 };
 
 /**
  * Bandeau logos clients — défilement infini, pause accessible (WCAG 2.2.2).
  * Masqué tant que `data/clients.ts` est vide.
  */
-export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueeProps) {
+export function ClientsLogosMarquee({
+  embedded = false,
+  placement = 'default',
+}: ClientsLogosMarqueeProps) {
   const headingId = useId();
   const reduceMotion = usePrefersReducedMotion();
   const [paused, setPaused] = useState(false);
@@ -104,6 +116,8 @@ export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueePro
   if (clients.length === 0) {
     return null;
   }
+
+  const isHeader = placement === 'header';
 
   const track = reduceMotion ? (
     <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-1">
@@ -127,11 +141,23 @@ export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueePro
   );
 
   const inner = (
-    <div className="mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-8">
-      <div className="flex shrink-0 items-center justify-between gap-3 md:flex-col md:items-start md:justify-center">
+    <div
+      className={
+        isHeader
+          ? 'mx-auto flex max-w-[1360px] flex-col items-stretch gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3'
+          : 'mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-8'
+      }
+    >
+      <div
+        className={
+          isHeader
+            ? 'flex shrink-0 items-center justify-between gap-3 sm:justify-start'
+            : 'flex shrink-0 items-center justify-between gap-3 md:flex-col md:items-start md:justify-center'
+        }
+      >
         <p
           id={headingId}
-          className="whitespace-nowrap text-center text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#0B1220] md:text-left"
+          className="whitespace-nowrap text-center text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#0B1220] sm:text-left"
         >
           Ils nous font confiance
         </p>
@@ -179,7 +205,11 @@ export function ClientsLogosMarquee({ embedded = false }: ClientsLogosMarqueePro
 
   return (
     <section
-      className="scroll-mt-24 border-y border-[#E6E5E1] bg-white"
+      className={
+        isHeader
+          ? 'border-b border-[#E6E5E1] bg-white'
+          : 'scroll-mt-24 border-y border-[#E6E5E1] bg-white'
+      }
       aria-labelledby={headingId}
     >
       {inner}

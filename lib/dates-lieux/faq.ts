@@ -3,16 +3,16 @@ import { LINKS } from '@/lib/internal-links';
 
 export const DATES_LIEUX_FAQ = [
   {
-    q: 'Où ont lieu les formations inter-entreprises ?',
+    q: 'Où ont lieu les sessions collectives ?',
     a: `En présentiel, en Île-de-France uniquement. Le lieu exact est indiqué sur chaque session confirmée ; à défaut, il est communiqué à l’inscription. ${MODALITE_FORMATIONS_PRESENTIEL}`,
   },
   {
-    q: 'Comment m’inscrire à une session inter ?',
+    q: 'Comment m’inscrire à une session collective ?',
     a: `Choisissez une date confirmée et envoyez une demande d’inscription via le formulaire. L’équipe OFC confirme les places et vous adresse la suite (convention, convocation). Cela ne constitue pas une réservation définitive tant que la session n’est pas validée par écrit.`,
   },
   {
     q: 'Aucune date ne convient — que faire ?',
-    a: `Utilisez « Proposer une date » : précisez la formation, votre entreprise, une période souhaitée et le nombre de participants. Nous étudions l’organisation d’une session inter ou d’un format intra dans vos locaux.`,
+    a: `Utilisez « Proposer une date » : précisez la formation, votre entreprise, une période souhaitée et le nombre de participants. Nous étudions l’organisation d’une session collective ou d’un format intra dans vos locaux.`,
   },
   {
     q: 'Peut-on financer via l’OPCO ?',

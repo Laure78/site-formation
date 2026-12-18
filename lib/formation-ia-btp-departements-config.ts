@@ -103,7 +103,7 @@ function faqGeoBase(grammar: DeptGrammar, code: string, villes: string): FAQItem
   const core: FAQItem[] = [
     {
       q: `Intervenez-vous dans tout le département ${d} ?`,
-      a: `Oui. Intra (dans vos locaux) ou inter ${locatif}, selon calendrier. Siège à Paris (75012) — déplacements vers ${villes} courants. Zones éloignées : journée bloquée ou demi-journées.`,
+      a: `Oui. Intra (dans vos locaux) ou en session collective ${locatif}, selon calendrier. Siège à Paris (75012) — déplacements vers ${villes} courants. Zones éloignées : journée bloquée ou demi-journées.`,
     },
     {
       q: 'Comment se déroule une session intra-entreprise pour mon équipe ?',
@@ -111,7 +111,7 @@ function faqGeoBase(grammar: DeptGrammar, code: string, villes: string): FAQItem
     },
     {
       q: 'Les formations ont-elles lieu en présentiel dans le département ?',
-      a: 'Présentiel uniquement · Île-de-France uniquement — intra ou inter. Exercices sur vos documents réels (devis, CCTP, courriers).',
+      a: 'Présentiel uniquement · Île-de-France uniquement — intra ou en session collective. Exercices sur vos documents réels (devis, CCTP, courriers).',
     },
     {
       q: 'Le financement Constructys s’applique-t-il aux entreprises du département ?',
@@ -195,7 +195,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
   ],
   solutionTitle: 'Formation IA BTP Qualiopi, centrée sur vos documents',
   solutionBody: [
-    `Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel intra (dans vos locaux) ou inter IDF. Alternance démo, exercice guidé, pratique sur vos devis, courriers et CR. Siège à Paris (75012) : logistique simple pour Versailles, Poissy, Mantes.`,
+    `Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel en intra (dans vos locaux) ou en session collective IDF. Alternance démo, exercice guidé, pratique sur vos devis, courriers et CR. Siège à Paris (75012) : logistique simple pour Versailles, Poissy, Mantes.`,
     `Financement Constructys possible selon éligibilité — plafonds nationaux, pièces pédagogiques cohérentes Qualiopi fournies pour le dossier OPCO.`,
     `Montée progressive : courriers et relances d'abord, puis DCE et mémoires quand l'équipe maîtrise la relecture humaine.`,
     `Directions multi-chantiers : volet standardisation des consignes — mêmes prompts CR, mêmes grilles de relecture.`,
@@ -218,7 +218,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
   financeTitle: 'Financement et Qualiopi : ce qui s’applique aux entreprises du 78',
   financeBody: [
     `Constructys : prise en charge possible selon éligibilité et plafonds nationaux. Qualiopi facilite la cohérence des pièces attendues.`,
-    `Barèmes et étapes : guide financement sur le site (TVA intra/inter centralisée). Questions de faisabilité avant signature du devis.`,
+    `Barèmes et étapes : guide financement sur le site (TVA intra / session collective centralisée). Questions de faisabilité avant signature du devis.`,
     `Yvelines comme ailleurs : cadre certifié + vos documents + mise en œuvre progressive = adoption sécurisée.`,
   ],
   tissuBtpLocal: [
@@ -290,12 +290,12 @@ function buildDeptConfig(opts: {
     solutionTitle: `Formation IA BTP ${deptCode} : résultats opérationnels`,
     solutionBody: [
       `${MARQUE} pour ${avecArticle} (${deptCode}) : sessions catalogue (${GRILLE_DUREES_CATALOGUE}), vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons mémoires — itérations guidées.`,
-      `Siège à Paris (75012) : déplacements IDF réalistes ${opts.temoignageZone}. Présentiel intra (dans vos locaux) ou inter uniquement.`,
+      `Siège à Paris (75012) : déplacements IDF réalistes ${opts.temoignageZone}. Présentiel en intra (dans vos locaux) ou en session collective uniquement.`,
       `Catalogue NIV-01 (bases), NIV-02 (appels d'offres), NIV-03 (conduite de travaux), NIV-04 (Maîtriser Claude AI) et NIV-05 (maîtres d'œuvre). Programmes PDF sur chaque fiche.`,
       `Repartez avec modèles réutilisables et feuille de route 15 jours — quoi tester, quoi mesurer, comment partager en équipe.`,
     ],
     villesTitle: `Villes et bassins d'emploi ${de} (${deptCode}) (indicatif)`,
-    villesIntro: `Intra en intra (dans vos locaux) ou inter. Villes représentatives ${de} (${deptCode}) — liste non exhaustive. Court échange pour confirmer logistique.`,
+    villesIntro: `Intra dans vos locaux ou en session collective. Villes représentatives ${de} (${deptCode}) — liste non exhaustive. Court échange pour confirmer logistique.`,
     villesFooter: [
       `Enjeux locaux : ${opts.perimetre}. Exemples d'atelier adaptés à votre mix public/privé.`,
       `Vue régionale : page formation IA Île-de-France et catalogue des formations.`,
@@ -313,7 +313,7 @@ function buildDeptConfig(opts: {
     financeBody: [
       `Constructys : prise en charge possible selon règles en vigueur. Qualiopi — programme, objectifs, durée, public.`,
       `Plafonds nationaux — votre OPCO ou RH confirme le montant. Devis et convention clairs avant engagement.`,
-      `Guide financement sur le site : liens utiles et TVA intra/inter.`,
+      `Guide financement sur le site : liens utiles et TVA intra / session collective.`,
     ],
     tissuBtpLocal: opts.tissuBtpLocal,
     casUsageStandard: CAS_USAGE_FORMATION_BTP,
@@ -330,7 +330,7 @@ function faqSeineEtMarne77(): FAQItem[] {
     if (index === 0) {
       return {
         ...item,
-        a: `Oui. Intra en intra (dans vos locaux) ou inter en Seine-et-Marne (77), selon calendrier. Siège à Paris (75012) : l'ouest du 77 (Marne-la-Vallée, Sénart, Melun, Meaux) est en général accessible sous 30 à 45 min ; l'est du département (Provins, Coulommiers, Fontainebleau, Nemours) mobilise plutôt une journée bloquée ou des demi-journées.`,
+        a: `Oui. Intra dans vos locaux ou en session collective en Seine-et-Marne (77), selon calendrier. Siège à Paris (75012) : l'ouest du 77 (Marne-la-Vallée, Sénart, Melun, Meaux) est en général accessible sous 30 à 45 min ; l'est du département (Provins, Coulommiers, Fontainebleau, Nemours) mobilise plutôt une journée bloquée ou des demi-journées.`,
       };
     }
     return item;
@@ -402,13 +402,13 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   solutionTitle: 'Formation IA BTP 77 : résultats opérationnels',
   solutionBody: [
     `${MARQUE} pour la Seine-et-Marne : sessions catalogue (${GRILLE_DUREES_CATALOGUE}), vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons de mémoires — itérations guidées.`,
-    `Siège à Paris (75012) : déplacements réalistes vers l'ouest du 77 (Marne-la-Vallée, Sénart, Melun) ; pour l'est (Provins, Coulommiers, Fontainebleau), journée bloquée ou demi-journées. Présentiel intra (dans vos locaux) ou inter uniquement.`,
+    `Siège à Paris (75012) : déplacements réalistes vers l'ouest du 77 (Marne-la-Vallée, Sénart, Melun) ; pour l'est (Provins, Coulommiers, Fontainebleau), journée bloquée ou demi-journées. Présentiel en intra (dans vos locaux) ou en session collective uniquement.`,
     `Catalogue NIV-01 (bases), NIV-02 (appels d'offres), NIV-03 (conduite de travaux). Programmes PDF sur chaque fiche.`,
     `Repartez avec modèles réutilisables et feuille de route 15 jours — quoi tester, quoi mesurer, comment partager en équipe.`,
   ],
   villesTitle: "Villes et bassins d'emploi de la Seine-et-Marne (77) (indicatif)",
   villesIntro:
-    'Intra en intra (dans vos locaux) ou inter. Villes et bassins fréquents dans le 77 — liste non exhaustive. Échange 30 min pour confirmer faisabilité et logistique.',
+    'Intra dans vos locaux ou en session collective. Villes et bassins fréquents dans le 77 — liste non exhaustive. Échange 30 min pour confirmer faisabilité et logistique.',
   villesFooter: [
     `Enjeux locaux : pôle de Marne-la-Vallée / Val d'Europe, logistique de Sénart, rénovation énergétique, logements collectifs, marchés publics des intercommunalités (Melun Val de Seine, Marne et Gondoire, Paris-Vallée de la Marne, Grand Paris Sud). Ateliers adaptés à votre mix public / privé.`,
     `Vue régionale : page formation IA Île-de-France et catalogue des formations.`,
@@ -426,7 +426,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   financeBody: [
     `Constructys : prise en charge possible selon règles en vigueur. Qualiopi — programme, objectifs, durée, public.`,
     `Plafonds nationaux — votre OPCO ou RH confirme le montant. Devis et convention clairs avant engagement.`,
-    `Guide financement sur le site : liens utiles et TVA intra/inter.`,
+    `Guide financement sur le site : liens utiles et TVA intra / session collective.`,
   ],
   tissuBtpLocal: [
     `Seine-et-Marne : le plus vaste département francilien, à deux visages — ouest urbain dense (Marne-la-Vallée, Sénart, Melun, Meaux) et est plus rural (Provins, Coulommiers, Nemours, Fontainebleau). Neuf, rénovation, logements collectifs, logistique et marchés publics intercommunaux.`,

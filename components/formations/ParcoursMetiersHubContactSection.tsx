@@ -9,7 +9,7 @@ const HUB_PROGRAMME_MESSAGE =
   'Demande : programme d’un ou plusieurs parcours métiers du catalogue 2027.\nMerci de préciser le métier visé (dirigeant, affaires, conduite de travaux, gestion, référent IA) et les modules ou parcours complets concernés.';
 
 const HUB_DEVIS_MESSAGE =
-  'Demande de devis — parcours métiers BTP.\nMerci de préciser le parcours, les modules retenus, l’effectif, le format inter ou intra et la période souhaitée (2027 ou ultérieure).';
+  'Demande de devis — parcours métiers BTP.\nMerci de préciser le parcours, les modules retenus, l’effectif, le format session collective ou intra et la période souhaitée (2027 ou ultérieure).';
 
 export function ParcoursMetiersHubContactSection() {
   const { formIntent, contactObjet } = useParcoursHubContact();

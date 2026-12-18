@@ -269,7 +269,7 @@ export function FormationIaMetierDynamicTemplate({
           </h2>
           <p className="mt-4 text-lg text-blue-100">
             Choisissez un créneau sur la page rendez-vous : nous détaillons le programme, les formats intra /
-            inter et le montage Constructys selon votre structure.
+            le format et le montage Constructys selon votre structure.
           </p>
           <div className="mt-8 flex justify-center">
             <SectionCtaVisio />

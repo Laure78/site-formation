@@ -39,7 +39,7 @@ export const metadata: Metadata = {
       'formation IA BTP',
       'dates formation IA Île-de-France',
       'formation ChatGPT BTP',
-      'sessions inter-entreprises BTP',
+      'sessions collectives BTP',
     ],
   }),
   alternates: {

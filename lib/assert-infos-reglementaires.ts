@@ -84,7 +84,7 @@ export function assertInfosReglementairesCompletes(
   const duree = nonEmptyText(props.duree, 'Durée');
   const modalitesAcces = nonEmptyText(props.modalitesAcces, "Modalités d'accès");
   const delaiAcces = nonEmptyText(props.delaiAcces, "Délais d'accès");
-  const tarifInter = nonEmptyText(props.tarifInter, 'Tarifs (inter)');
+  const tarifInter = nonEmptyText(props.tarifInter, 'Tarifs (session collective)');
   const tarifIntra = nonEmptyText(props.tarifIntra, 'Tarifs (intra)');
   const methodes = nonEmptyList(props.methodes, 'Méthodes pédagogiques mobilisées');
   const evaluation = nonEmptyList(props.evaluation, "Modalités d'évaluation");

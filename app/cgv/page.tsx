@@ -157,7 +157,7 @@ export default function CGVPage() {
           </h2>
           <p className="mt-4">
             Les CGV encadrent la vente des actions de formation professionnelle continue proposées par l&apos;Organisme :
-            formations du catalogue en inter-entreprises, formations intra-entreprise et formations sur mesure.
+            formations du catalogue en sessions collectives, formations intra-entreprise et formations sur mesure.
           </p>
           <p className="mt-4">
             Elles prévalent sur tout autre document du Client, notamment ses conditions générales d&apos;achat, sauf accord
@@ -177,7 +177,7 @@ export default function CGVPage() {
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
-              <strong>Inter-entreprises</strong> : sessions en présentiel en Île-de-France, pour un groupe de 5 à 12
+              <strong>Sessions collectives</strong> : sessions en présentiel en Île-de-France, pour un groupe de 5 à 12
               participants (8 à 12 participants pour la formation de niveau débutant (NIV-01)).
             </li>
             <li>
@@ -224,7 +224,7 @@ export default function CGVPage() {
           </ol>
           <p className="mt-4">
             L&apos;inscription est définitive à réception de la convention signée et du paiement. Les places en
-            inter-entreprises sont attribuées dans l&apos;ordre d&apos;arrivée des inscriptions complètes.
+            sessions collectives sont attribuées dans l&apos;ordre d&apos;arrivée des inscriptions complètes.
           </p>
         </section>
 
@@ -235,7 +235,7 @@ export default function CGVPage() {
             de TVA (art. 261-4-4°-a du CGI). Le tarif applicable est celui du devis ou de la proposition commerciale
             acceptée.
           </p>
-          <p className="mt-4">Tarifs catalogue au 7 décembre 2026, par participant, en inter comme en intra :</p>
+          <p className="mt-4">Tarifs catalogue au 7 décembre 2026, par participant, en session collective comme en intra :</p>
           <CgvTable>
             <thead className="bg-slate-50 text-slate-800">
               <tr>
@@ -366,7 +366,7 @@ export default function CGVPage() {
             Article 9 — Délais d&apos;accès et déroulement
           </h2>
           <p className="mt-4">
-            Le délai moyen d&apos;entrée en formation est de 4 à 6 semaines en intra-entreprise ; en inter-entreprises,
+            Le délai moyen d&apos;entrée en formation est de 4 à 6 semaines en intra-entreprise ; en sessions collectives,
             inscription jusqu&apos;à 15 jours calendaires avant la session, sous réserve des places disponibles. Avec un
             financement OPCO, ce délai dépend de l&apos;accord du financeur. Convocation adressée au moins 7 jours avant
             la session.
@@ -481,7 +481,7 @@ export default function CGVPage() {
           </p>
           <p className="mt-4">
             Un Stagiaire absent pour un motif justifié peut rattraper, sans frais, les heures manquées lors d&apos;une
-            prochaine session inter-entreprises de la même formation, dans la limite des places disponibles.
+            prochaine session collective de la même formation, dans la limite des places disponibles.
           </p>
         </section>
 
@@ -491,7 +491,7 @@ export default function CGVPage() {
           </h2>
           <p className="mt-4">
             L&apos;Organisme peut annuler ou reporter une session en cas de nombre insuffisant de participants (moins de 5
-            inscrits, en inter comme en intra), d&apos;indisponibilité du formateur ou de force majeure. Il en informe le
+            inscrits, en session collective comme en intra), d&apos;indisponibilité du formateur ou de force majeure. Il en informe le
             Client au moins 7 jours avant la session, sauf impossibilité. Le Client choisit alors entre le report sur une
             nouvelle date et le remboursement intégral des sommes versées, sans autre indemnité.
           </p>

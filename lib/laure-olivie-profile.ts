@@ -114,7 +114,7 @@ export const LAURE_OLIVIE_PARCOURS_TIMELINE = [
   {
     period: '2022',
     title: 'Formatrice IA générative · création d\'organisme de formation Laure Olivié (SASU)',
-    body: `Lancement de l'activité **formatrice IA spécialiste BTP** et structuration juridique d'**organisme de formation Laure Olivié** — sessions catalogue (4 h, 7 h ou 14 h selon la fiche), intra ou inter en **présentiel** (Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes). Programmes : « L'IA au service du Bâtiment », appels d'offres, assistants métier. ${LAURE_OLIVIE_PROMPTS_DELIVERY} **Apprentissage clé** : Qualiopi et financement OPCO imposent une pédagogie claire et mesurable.`,
+    body: `Lancement de l'activité **formatrice IA spécialiste BTP** et structuration juridique d'**organisme de formation Laure Olivié** — sessions catalogue (4 h, 7 h ou 14 h selon la fiche), intra ou en session collective en **présentiel** (Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes). Programmes : « L'IA au service du Bâtiment », appels d'offres, assistants métier. ${LAURE_OLIVIE_PROMPTS_DELIVERY} **Apprentissage clé** : Qualiopi et financement OPCO imposent une pédagogie claire et mesurable.`,
   },
   {
     period: '2023',

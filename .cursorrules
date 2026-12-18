@@ -32,13 +32,13 @@ Positionnement : organisme de formation IA spécialisé BTP — PRÉSENTIEL, ÎL
 - Marque : Laure Olivié — marque commerciale d'OFC Création d'Entreprise (SASU) ; organisme avec **équipe** — Laure = fondatrice et formatrice principale.
 - SIRET siège (établissement Paris) : **905 244 281 00028** · NDA 11788515078 (ne vaut pas agrément de l'État) — source `SITE.siretSiege` dans `lib/site-config.ts`. **Ne jamais afficher le SIRET 00010** (ancien établissement).
 - Qualiopi : certificat n° 520911-2, Certifopac, valide du 16/01/2025 au 15/01/2028 (actions de formation)
-- Siège ET lieu des sessions inter : 61 rue de Lyon, 75012 Paris (depuis 27/10/2026 — Guyancourt = ANCIENNE adresse, ne plus afficher)
+- Siège ET lieu des sessions collectives : 61 rue de Lyon, 75012 Paris (depuis 27/10/2026 — Guyancourt = ANCIENNE adresse, ne plus afficher)
 - Contact : contact@laureolivie.fr · 06 95 66 18 18 · recrutement@laureolivie.fr (jamais Yahoo)
 - Satisfaction : 4,45/5 (20 répondants, juillet 2025 – juin 2026) — renvoyer vers `/indicateurs-resultats`
 - Parcours pro : 7 ans dans le BTP, ex-dirigeante d'ALIA BTP (travaux publics, IDF, 2017-2024) ; chargée de formation au CNFPT (2009-2019) ; instructrice LinkedIn Learning (2 cours) ; Activateur France Num.
   NE JAMAIS « conductrice de travaux » ni « 10 ans ».
-- Formats : Débutant = 4 h · avancé catalogue = 7 h (dont conduite de travaux, MOE NIV-05, AMO NIV-11) · approfondi = 14 h (2 × 7 h) · inter (Paris 12e) ou intra (locaux client), Île-de-France (75-77-78-91-92-93-94-95).
-- **Tarifs (27/11/2026 — `SITE_TARIFS` / imports site-config, identique inter et intra)** :
+- Formats : Débutant = 4 h · avancé catalogue = 7 h (dont conduite de travaux, MOE NIV-05, AMO NIV-11) · approfondi = 14 h (2 × 7 h) · session collective (Paris 12e) ou intra (locaux client), Île-de-France (75-77-78-91-92-93-94-95).
+- **Tarifs (27/11/2026 — `SITE_TARIFS` / imports site-config, identique session collective et intra)** :
   - Débutant · 4 h = 150 € HT/participant
   - Avancé · 7 h = 310 € HT/participant (conduite de travaux, maîtrise d'œuvre, AMO, etc.)
   - Approfondi · 14 h = 620 € HT/participant
@@ -74,7 +74,7 @@ assistants travaux / fonctions support.
   (exceptions : visio découverte Calendly ; webinaire d'information, libellé « hors catalogue »)
 
 ## Positionnement géographique (strict)
-Présentiel UNIQUEMENT — pas de formation catalogue à distance. Inter et intra en Île-de-France (75-77-78-91-92-93-94-95). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes (pas de session inter publiée hors IDF). Source : `lib/service-areas.ts`. Ne pas présenter une métropole comme implantation physique OFC.
+Présentiel UNIQUEMENT — pas de formation catalogue à distance. Sessions collectives et intra en Île-de-France (75-77-78-91-92-93-94-95). Intra sur demande à Bordeaux, Lyon, Nantes et Rennes (pas de session collective publiée hors IDF). Source : `lib/service-areas.ts`. Ne pas présenter une métropole comme implantation physique OFC. Libellés publics : « session collective » / « sessions collectives » — ne plus écrire « inter-entreprises » ni « session inter ».
 Rappeler « présentiel » + zone d’intervention (IDF + intra métropoles si pertinent) sur les pages commerciales.
 
 ## Preuves E-E-A-T (formulations exactes)

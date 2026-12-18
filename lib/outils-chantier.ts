@@ -274,7 +274,7 @@ Convention : le jour de début est exclu et le jour de fin inclus ; jours féri�
 // ---------------------------------------------------------------- Catalogue
 export function catalogue(): string {
   return `Formations IA pour les professionnels du BTP — organisme de formation Laure Olivié (organisme certifié Qualiopi)
-Présentiel en Île-de-France, en intra-entreprise ou en inter-entreprises.
+Présentiel en Île-de-France, en intra-entreprise ou en sessions collectives.
 
 Trois niveaux pour monter en compétences :
 • Débutant — 4 h

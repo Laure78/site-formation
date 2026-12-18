@@ -116,12 +116,12 @@ export function TrainingMaquetteMarketing({
   ] as const;
   const indicators = indicatorItems ?? defaultIndicators;
 
-  const footnote7h = `Durée totale : ${formation.duree} — ${tarifLabel} (identique intra et inter).`;
+  const footnote7h = `Durée totale : ${formation.duree} — ${tarifLabel} (identique intra et session collective).`;
   const footnoteResolved = is14h
-    ? `${slice.programmeFootnote14h ?? 'Durée totale : 14 h'} — ${tarifLabel} (identique intra et inter).`
+    ? `${slice.programmeFootnote14h ?? 'Durée totale : 14 h'} — ${tarifLabel} (identique intra et session collective).`
     : formation.duree.includes('7')
       ? footnote7h
-      : `${slice.programmeFootnote4h ?? 'Durée totale : 4 h'} — ${tarifLabel} (identique intra et inter).`;
+      : `${slice.programmeFootnote4h ?? 'Durée totale : 4 h'} — ${tarifLabel} (identique intra et session collective).`;
 
   return (
     <div className={`formation-maquette formation-${programmeRef.toLowerCase()}-maquette overflow-x-hidden bg-white`}>

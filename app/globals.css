@@ -1396,16 +1396,25 @@
 
   /* Header sticky — pilule flottante (charte OFC maquette) */
   .site-header {
-    @apply sticky z-50 border-0 bg-transparent;
+    @apply sticky z-50 flex flex-col items-stretch border-0 bg-transparent;
     top: 16px;
     padding: 0 12px;
     height: auto;
     @apply transition-[transform] duration-300 ease-out motion-reduce:transition-none;
   }
 
+  .site-header__trust {
+    margin-top: 10px;
+    margin-inline: -12px;
+  }
+
   @media (min-width: 640px) {
     .site-header {
       padding-inline: 16px;
+    }
+
+    .site-header__trust {
+      margin-inline: -16px;
     }
   }
 

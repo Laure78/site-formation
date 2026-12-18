@@ -120,7 +120,7 @@ export function DatesLieuxProposeForm({ formationOptions }: DatesLieuxProposeFor
       <label className="block text-xs font-medium text-slate-200">
         Format
         <select name="format" defaultValue="indetermine" className={fieldClass}>
-          <option value="inter">Inter-entreprises</option>
+          <option value="inter">Sessions collectives</option>
           <option value="intra">Intra-entreprise</option>
           <option value="indetermine">À définir</option>
         </select>

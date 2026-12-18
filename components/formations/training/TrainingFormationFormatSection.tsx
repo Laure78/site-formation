@@ -11,7 +11,7 @@ type Props = {
   formationSlug: string;
   effectifMin: number;
   effectifMax: number;
-  /** Masquer le sélecteur inter/intra (ex. offre intra uniquement). */
+  /** Masquer le sélecteur session collective / intra (ex. offre intra uniquement). */
   hideSelector?: boolean;
 };
 
@@ -40,7 +40,7 @@ export async function TrainingFormationFormatSection({
   return (
     <section aria-labelledby={`${programmeRef}-format-modalites-title`} className="scroll-mt-24">
       <h2 id={`${programmeRef}-format-modalites-title`} className="sr-only">
-        Modalités inter-entreprises et intra-entreprise
+        Modalités sessions collectives et intra-entreprise
       </h2>
       <TrainingFormatTabs
         variant="catalogue"

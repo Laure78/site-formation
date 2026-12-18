@@ -67,9 +67,9 @@ export function ParcoursMetierCard({ parcours: p, description }: ParcoursMetierC
             </dd>
           </div>
           <div className="flex items-start gap-2">
-            <dt className="sr-only">Tarif parcours complet inter</dt>
+            <dt className="sr-only">Tarif parcours complet</dt>
             <dd className="text-slate-600">
-              Parcours complet (inter) :{' '}
+              Parcours complet (session collective) :{' '}
               <span className="font-medium text-[#101936]">{libellePrixParcoursCompletInter(p)}</span>
             </dd>
           </div>

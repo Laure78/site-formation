@@ -148,7 +148,7 @@ export function FormateurProfileIaPage({
         audience={content.publicItems}
         modaliteLine={
           content.audienceModaliteLine ??
-          `Formations ${MODALITE_POSITIONNEMENT.toLowerCase()}, inter ou intra — prise en charge OPCO selon éligibilité.`
+          `Formations ${MODALITE_POSITIONNEMENT.toLowerCase()}, session collective ou intra — prise en charge OPCO selon éligibilité.`
         }
       />
 

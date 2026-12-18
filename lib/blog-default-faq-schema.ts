@@ -35,7 +35,7 @@ const DEFAULT_BLOG_FAQ_ITEMS = [
   },
   {
     q: "Laure Olivié intervient-elle en présentiel en Île-de-France ?",
-    a: `Oui pour les sessions OFC : présentiel uniquement · Île-de-France uniquement (${IDF_ZONE_INTERVENTION}), en intra (dans vos locaux) ou inter. L'échange préalable de cadrage (30 min) peut se faire en visio.`,
+    a: `Oui pour les sessions OFC : présentiel uniquement · Île-de-France uniquement (${IDF_ZONE_INTERVENTION}), en intra (dans vos locaux) ou en session collective. L'échange préalable de cadrage (30 min) peut se faire en visio.`,
   },
 ] as const;
 

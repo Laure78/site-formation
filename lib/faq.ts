@@ -247,11 +247,11 @@ export const FAQ_CATALOGUE_PAGE: readonly FAQItem[] = [
   },
   {
     q: 'Où se déroulent les formations ?',
-    a: `${MODALITE_FORMATIONS_PRESENTIEL} Zone d’intervention : ${IDF_ZONE_INTERVENTION}. En intra-entreprise : dans vos locaux. En inter-entreprises : dates convoquées selon calendrier (lieu précisé à l’inscription). Aucune session à distance ou e-learning dans le catalogue IA BTP.`,
+    a: `${MODALITE_FORMATIONS_PRESENTIEL} Zone d’intervention : ${IDF_ZONE_INTERVENTION}. En intra-entreprise : dans vos locaux. En session collective : dates convoquées selon calendrier (lieu précisé à l’inscription). Aucune session à distance ou e-learning dans le catalogue IA BTP.`,
   },
   {
-    q: 'Quelle est la différence entre une formation intra et interentreprises ?',
-    a: `En intra, la session se déroule dans votre entreprise pour une équipe homogène : le programme peut être ajusté à vos documents (devis, DCE, CR). En inter, des participants de plusieurs entreprises se retrouvent sur une date convoquée ; les tarifs catalogue sont en HT par participant (${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} pour les bases 4 h, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} pour une session métier 7 h — voir chaque fiche). Le devis détaille format, effectif et montant total.`,
+    q: 'Quelle est la différence entre une formation intra et une session collective ?',
+    a: `En intra, la session se déroule dans votre entreprise pour une équipe homogène : le programme peut être ajusté à vos documents (devis, DCE, CR). En session collective, des participants de plusieurs entreprises se retrouvent sur une date convoquée ; les tarifs catalogue sont en HT par participant (${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} pour les bases 4 h, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} pour une session métier 7 h — voir chaque fiche). Le devis détaille format, effectif et montant total.`,
   },
   {
     q: 'Les formations sont-elles certifiantes ?',
@@ -285,7 +285,7 @@ export function getFaqCataloguePage(at: Date = new Date()): readonly FAQItem[] {
 export const FAQ_FORMATIONS: FAQItem[] = [
   {
     q: 'Le tarif est-il calculé par participant ou par entreprise ?',
-    a: `Les tarifs catalogue sont toujours exprimés en HT par participant. Le devis précise le format (session collective dans vos locaux ou inter-entreprises), l’effectif, la durée et le montant total. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`,
+    a: `Les tarifs catalogue sont toujours exprimés en HT par participant. Le devis précise le format (intra dans vos locaux ou en session collective), l’effectif, la durée et le montant total. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`,
   },
   {
     q: 'Combien coûte une formation IA pour le BTP ?',
@@ -428,7 +428,7 @@ export const FAQ_FINANCEMENT_IA_BTP: FAQItem[] = [
   },
   {
     q: "Constructys finance-t-il les formations en présentiel ?",
-    a: `Oui. Les formations catalogue OFC se déroulent en présentiel en Île-de-France, en intra-entreprise ou en inter-entreprises selon les sessions. ${FINANCEMENT_FORMULATION_PRUDENTE} Nous vous fournissons le programme détaillé et le devis nécessaires à votre demande de prise en charge — page <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour les pros du BTP</a>.`,
+    a: `Oui. Les formations catalogue OFC se déroulent en présentiel en Île-de-France, en intra-entreprise ou en sessions collectives selon les dates programmées. ${FINANCEMENT_FORMULATION_PRUDENTE} Nous vous fournissons le programme détaillé et le devis nécessaires à votre demande de prise en charge — page <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour les pros du BTP</a>.`,
   },
   {
     q: "Que se passe-t-il si ma demande est déposée en retard ?",
@@ -511,7 +511,7 @@ export const FAQ_PRENDRE_RDV: FAQItem[] = [
 export const FAQ_IA_BTP_YVELINES: FAQItem[] = [
   {
     q: 'La formation se déroule-t-elle en présentiel à Versailles ou dans les Yvelines ?',
-    a: 'Oui. Sessions exclusivement en présentiel, en intra (dans vos locaux) ou inter dans les Yvelines (78). Le siège OFC est à Paris (75012). Voir <a href="/formation-ia-btp-ile-de-france">formation IA appliquée au bâtiment Île-de-France</a> et le <a href="/formations">catalogue</a>.',
+    a: 'Oui. Sessions exclusivement en présentiel, en intra (dans vos locaux) ou en session collective dans les Yvelines (78). Le siège OFC est à Paris (75012). Voir <a href="/formation-ia-btp-ile-de-france">formation IA appliquée au bâtiment Île-de-France</a> et le <a href="/formations">catalogue</a>.',
   },
   {
     q: "Faut-il des compétences informatiques pour suivre cette formation ?",
@@ -542,7 +542,7 @@ export const FAQ_IA_BTP_YVELINES: FAQItem[] = [
 export const FAQ_IA_BTP_SAINT_QUENTIN_YVELINES: FAQItem[] = [
   {
     q: 'Intervenez-vous dans toute la communauté d’agglomération de Saint-Quentin-en-Yvelines ?',
-    a: `Oui. Sessions exclusivement en présentiel, en intra (dans vos locaux — Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux, etc.) ou en inter-entreprises (sessions collectives en Île-de-France, lieu précisé à l’inscription). Le siège OFC est à ${siteSiegeCourt()}. Voir <a href="/formation-ia-btp-yvelines-78">formation IA pour les pros du BTP Yvelines (78)</a> et le <a href="/formations">catalogue formations</a>.`,
+    a: `Oui. Sessions exclusivement en présentiel, en intra (dans vos locaux — Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux, etc.) ou en session collective (Île-de-France, lieu précisé à l’inscription). Le siège OFC est à ${siteSiegeCourt()}. Voir <a href="/formation-ia-btp-yvelines-78">formation IA pour les pros du BTP Yvelines (78)</a> et le <a href="/formations">catalogue formations</a>.`,
   },
   {
     q: "Faut-il des compétences informatiques pour suivre cette formation ?",
@@ -571,7 +571,7 @@ export const FAQ_FORMATION_IA_BTP_YVELINES_LANDING: FAQItem[] = [
   {
     q: 'Vous intervenez à domicile dans le 78 ?',
     a:
-      "Oui. Les sessions se déroulent exclusivement en présentiel, en intra (dans vos locaux) ou inter dans tout le département des Yvelines (78). Je suis basée à Paris (75012). Voir <a href=\"/formation-ia-btp-yvelines\">formation IA pour le BTP Yvelines (78)</a> et le <a href=\"/formations\">catalogue formations</a>.",
+      "Oui. Les sessions se déroulent exclusivement en présentiel, en intra (dans vos locaux) ou en session collective dans tout le département des Yvelines (78). Je suis basée à Paris (75012). Voir <a href=\"/formation-ia-btp-yvelines\">formation IA pour le BTP Yvelines (78)</a> et le <a href=\"/formations\">catalogue formations</a>.",
   },
   {
     q: 'La formation est-elle disponible le samedi ?',
@@ -581,7 +581,7 @@ export const FAQ_FORMATION_IA_BTP_YVELINES_LANDING: FAQItem[] = [
   {
     q: 'Comment se déroule une session intra-entreprise à Versailles ?',
     a:
-      'Les sessions ont lieu en intra (dans vos locaux) ou inter en Île-de-France (Yvelines, Paris, etc.). Format : 4 h sur vos documents réels — devis, CCTP, courriers. ' +
+      'Les sessions ont lieu en intra (dans vos locaux) ou en session collective en Île-de-France (Yvelines, Paris, etc.). Format : 4 h sur vos documents réels — devis, CCTP, courriers. ' +
       MODALITE_FORMATIONS_STANDARD +
       ' Consultez <a href="/formation-ia-btp-ile-de-france">formation IA pour les pros du BTP Île-de-France</a> et le <a href="/formations">catalogue</a>.',
   },
@@ -590,7 +590,7 @@ export const FAQ_FORMATION_IA_BTP_YVELINES_LANDING: FAQItem[] = [
 export const FAQ_IA_BTP_PARIS: FAQItem[] = [
   {
     q: "Où se déroule la formation IA appliquée au bâtiment à Paris ?",
-    a: `La formation se déroule en présentiel — ${IDF_ZONE_INTERVENTION} — en intra-entreprise ou en inter-entreprises selon les sessions. ${MODALITE_FORMATIONS_STANDARD} Voir <a href="/formation-ia-btp-ile-de-france">formation IA appliquée au bâtiment Île-de-France</a> et le <a href="/formations">catalogue</a>.`,
+    a: `La formation se déroule en présentiel — ${IDF_ZONE_INTERVENTION} — en intra-entreprise ou en sessions collectives selon les dates programmées. ${MODALITE_FORMATIONS_STANDARD} Voir <a href="/formation-ia-btp-ile-de-france">formation IA appliquée au bâtiment Île-de-France</a> et le <a href="/formations">catalogue</a>.`,
   },
   {
     q: "La formation IA Paris est-elle finançable ?",
@@ -630,7 +630,7 @@ export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
   },
   {
     q: 'La formation est-elle en présentiel uniquement ?',
-    a: 'Oui — inter-entreprises en Île-de-France ou intra dans vos locaux. Pas de session à distance pour cette action catalogue.',
+    a: 'Oui — sessions collectives en Île-de-France ou intra dans vos locaux. Pas de session à distance pour cette action catalogue.',
   },
   {
     q: 'Une prise en charge OPCO est-elle possible ?',
@@ -654,7 +654,7 @@ export const AUTOMATISER_TACHES_IA_FAQ: FAQItem[] = [
   },
   {
     q: 'Où se déroule la formation ?',
-    a: 'En présentiel en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise, en Île-de-France uniquement.',
+    a: 'En présentiel en sessions collectives et en intra-entreprise dans les locaux de l’entreprise, en Île-de-France uniquement.',
   },
   {
     q: 'Une prise en charge OPCO est-elle possible ?',
@@ -706,7 +706,7 @@ export const FAQ_ASSISTANTS_IA_NIV09: FAQItem[] = [
   },
   {
     q: 'La formation est-elle disponible en intra-entreprise ?',
-    a: 'Oui, en présentiel dans vos locaux en Île-de-France pour l’intra-entreprise. Les sessions inter-entreprises sont des sessions collectives en présentiel en Île-de-France (lieu communiqué à l’inscription).',
+    a: 'Oui, en présentiel dans vos locaux en Île-de-France pour l’intra-entreprise. Les sessions collectives se déroulent en présentiel en Île-de-France (lieu communiqué à l’inscription).',
   },
   {
     q: 'Une prise en charge Constructys est-elle possible ?',
@@ -794,7 +794,7 @@ export const FAQ_APPELS_OFFRE: FAQItem[] = [
   },
   {
     q: 'Quels documents devons-nous préparer ?',
-    a: 'En intra-entreprise : un DCE représentatif, un ancien devis et, si possible, une trame de mémoire technique. Ces documents servent de fil rouge collectif. En interentreprises, des dossiers pédagogiques anonymisés peuvent être utilisés.',
+    a: 'En intra-entreprise : un DCE représentatif, un ancien devis et, si possible, une trame de mémoire technique. Ces documents servent de fil rouge collectif. En sessions collectives, des dossiers pédagogiques anonymisés peuvent être utilisés.',
   },
   {
     q: 'Peut-on travailler sur un DCE confidentiel ?',
@@ -881,8 +881,8 @@ export const FAQ_BATIMENT: FAQItem[] = [
     a: `${FINANCEMENT_FORMULATION_COURTE} Les critères, plafonds et budgets dépendent de votre dossier. Aucun accord OPCO n’est promis à l’avance. Organisme certifié Qualiopi — actions de formation.`,
   },
   {
-    q: 'Quelle différence entre intra et interentreprises ?',
-    a: `Session convoquée, intra ou inter : ${libelleTarifParticipantCatalogue(getFormationByCode('NIV-01')!.tarifParticipantHt!)} — ${SESSION_DUREE_LIBELLE}, ${libelleEffectifFormation(getFormationByCode('NIV-01')!)} (session maintenue à partir de 8 participants). En intra : dans vos locaux, programme adaptable à l’équipe. En inter : dates selon calendrier, session maintenue sous réserve d’un nombre minimum d’inscrits.`,
+    q: 'Quelle différence entre intra et session collective ?',
+    a: `Session collective ou intra : ${libelleTarifParticipantCatalogue(getFormationByCode('NIV-01')!.tarifParticipantHt!)} — ${SESSION_DUREE_LIBELLE}, ${libelleEffectifFormation(getFormationByCode('NIV-01')!)} (session maintenue à partir de 8 participants). En intra : dans vos locaux, programme adaptable à l’équipe. En session collective : dates selon calendrier, session maintenue sous réserve d’un nombre minimum d’inscrits.`,
   },
   {
     q: 'L’IA peut-elle garantir la conformité d’un devis ou d’un DOE ?',
@@ -934,7 +934,7 @@ export const FAQ_TRAVAUX_PUBLICS: FAQItem[] = [
 export const FAQ_FORMATION_VILLE: FAQItem[] = [
   {
     q: "Où se déroule la formation IA pour les pros du BTP ?",
-    a: `En présentiel uniquement, intra (dans vos locaux) ou inter — ${IDF_ZONE_INTERVENTION}. Sessions adaptées à votre équipe — <a href="/formations">catalogue formations IA pour les pros du BTP</a> et <a href="/formation-ia-btp-ile-de-france">Île-de-France</a>.`,
+    a: `En présentiel uniquement, intra (dans vos locaux) ou en session collective — ${IDF_ZONE_INTERVENTION}. Sessions adaptées à votre équipe — <a href="/formations">catalogue formations IA pour les pros du BTP</a> et <a href="/formation-ia-btp-ile-de-france">Île-de-France</a>.`,
   },
   {
     q: "La formation est-elle finançable ?",

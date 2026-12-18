@@ -305,7 +305,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
           <p className="mt-4 text-slate-600 leading-relaxed">
             En <strong>intra-entreprise</strong>, la session se déroule chez vous ou dans un lieu convenu en
             Île-de-France : même programme Qualiopi, contenus adaptés à vos documents et à vos métiers présents dans
-            la salle. En <strong>inter-entreprises</strong>, vos collaborateurs rejoignent une date du catalogue lorsque
+            la salle. En <strong>sessions collectives</strong>, vos collaborateurs rejoignent une date du catalogue lorsque
             les places et le calendrier conviennent.
           </p>
           <p className="mt-4 text-slate-600 leading-relaxed">

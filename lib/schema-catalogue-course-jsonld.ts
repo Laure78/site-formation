@@ -450,7 +450,7 @@ export const FORMATION_RICH_COURSE_NIV14: FormationCatalogueRichCourseConfig = {
 export const CATALOGUE_COURSE_ASSISTANCE_MAITRISE_OUVRAGE_NIV11: CatalogueCourseJsonLdConfig = {
   path: LINKS.formationIaAssistanceMaitriseOuvrage,
   name: getFormationByCode('NIV-11')!.titre,
-  description: `${getFormationByCode('NIV-11')!.accroche} Session ${getFormationByCode('NIV-11')!.duree}, présentiel en Île-de-France (inter et intra), Qualiopi.`,
+  description: `${getFormationByCode('NIV-11')!.accroche} Session ${getFormationByCode('NIV-11')!.duree}, présentiel en Île-de-France (session collective et intra), Qualiopi.`,
   price: prixCatalogue('NIV-11'),
   keywords: ['AMO', 'assistance à maîtrise d’ouvrage', 'analyse des offres', 'rapport d’analyse', 'conduite d’opération', 'ChatGPT', 'Claude'],
   courseCode: 'NIV-11',
@@ -517,7 +517,7 @@ function buildCatalogueOffer(
       description: PRICE_SPEC_DESCRIPTION_BY_REF[catalogueRef] ?? FORMATION_COURSE_OFFER_CATEGORY,
     };
   } else {
-    offer.description = PRICE_SPEC_DESCRIPTION_BY_REF[catalogueRef] ?? 'Session inter sur devis';
+    offer.description = PRICE_SPEC_DESCRIPTION_BY_REF[catalogueRef] ?? 'Session collective sur devis';
   }
 
   return offer;
@@ -712,7 +712,7 @@ export function buildCatalogueCourseAutomatiserTachesIaNiv14JsonLd(): Record<str
     offers: offer14h,
     hasCourseInstance: buildFormationCourseInstances(
       'PT14H',
-      'Session inter-entreprises — présentiel — 14 heures (2 jours)',
+      'Session collective — présentiel — 14 heures (2 jours)',
     ),
   };
 }
@@ -743,7 +743,7 @@ export function buildCatalogueCourseDeveloppementWebIaNiv10JsonLd(): Record<stri
     offers: offer14h,
     hasCourseInstance: buildFormationCourseInstances(
       'PT14H',
-      'Session inter-entreprises — présentiel — 14 heures (2 jours)',
+      'Session collective — présentiel — 14 heures (2 jours)',
     ),
   };
 }

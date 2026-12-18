@@ -11,6 +11,11 @@ import { TUTOS } from '@/lib/tutos';
 import { DEPARTEMENT_PAGES } from '@/lib/departement-pages';
 import { getFormationIaEntry } from '@/lib/seo-formation-ia-hub-data';
 
+/** Libellés fil d’Ariane blog — slug conservé, libellé public sans jargon. */
+const BLOG_CRUMB_LABELS: Record<string, string> = {
+  'formation-ia-inter-intra-btp': 'Formation IA session collective ou intra BTP',
+};
+
 /** Libellés courts fil d’Ariane — sans importer `lib/cas-clients` (bundle client). */
 const CAS_CLIENTS_CRUMB_LABELS: Record<string, string> = {
   'ia-fonctions-support-etancheite': 'Étanchéité',
@@ -247,7 +252,7 @@ function blogTrail(pathNorm: string): BreadcrumbHrefCrumb[] {
     return [
       { label: 'Accueil', href: '/' },
       { label: 'Blog', href: '/blog' },
-      { label: humanizeSegment(slug), href: pathNorm },
+      { label: BLOG_CRUMB_LABELS[slug] ?? humanizeSegment(slug), href: pathNorm },
     ];
   }
   return fromAuto(pathNorm);

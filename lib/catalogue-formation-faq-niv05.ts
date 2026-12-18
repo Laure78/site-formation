@@ -28,7 +28,7 @@ export const FAQ_MOE_NIV05: FAQItem[] = [
   },
   {
     q: 'Quelle formation IA pour un cabinet de maîtrise d’œuvre en Île-de-France ?',
-    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en inter à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié. Satisfaction organisme : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">indicateurs de résultats</a> (ensemble des actions, pas cette fiche seule).`,
+    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en session collective à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié. Satisfaction organisme : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">indicateurs de résultats</a> (ensemble des actions, pas cette fiche seule).`,
   },
   {
     q: 'L’IA peut-elle contrôler une situation de travaux ?',

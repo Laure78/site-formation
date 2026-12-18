@@ -96,7 +96,7 @@ export const NOUS_REJOINDRE_AVANTAGES = [
   },
   {
     title: 'Missions indépendantes en IDF',
-    body: 'Prestations rémunérées en présentiel, intra ou interentreprises, selon vos disponibilités.',
+    body: 'Prestations rémunérées en présentiel, en intra ou en sessions collectives, selon vos disponibilités.',
   },
   {
     title: 'Organisme certifié Qualiopi',
@@ -115,7 +115,7 @@ export const NOUS_REJOINDRE_MODALITES = [
     body: 'Interventions auprès des entreprises du bâtiment et des travaux publics.',
   },
   {
-    title: 'Intra ou interentreprises',
+    title: 'Intra ou sessions collectives',
     body: 'Missions adaptées au calendrier et au périmètre convenus avec l’équipe pédagogique.',
   },
   {
@@ -302,7 +302,7 @@ export const CONSULTANT_ANNONCE_MODALITES = [
     detail:
       'dirigeants, conducteurs de travaux, chargés d’affaires, maîtres d’œuvre et fonctions support',
   },
-  { term: 'Modalité', detail: 'présentiel, en intra ou interentreprises' },
+  { term: 'Modalité', detail: 'présentiel, en intra ou en sessions collectives' },
   { term: 'Statut', detail: 'indépendant, microentreprise ou société' },
   { term: 'Rémunération', detail: 'missions rémunérées' },
 ] as const;
@@ -352,7 +352,7 @@ export const NOUS_REJOINDRE_RECRUTEMENT_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Où se déroulent les formations ?',
-    a: `En présentiel en Île-de-France — ${PERIMETRE_FORMATIONS_COURT}. Les missions sont en intra ou interentreprises.`,
+    a: `En présentiel en Île-de-France — ${PERIMETRE_FORMATIONS_COURT}. Les missions sont en intra ou en sessions collectives.`,
   },
   {
     q: 'Quel statut professionnel faut-il avoir ?',

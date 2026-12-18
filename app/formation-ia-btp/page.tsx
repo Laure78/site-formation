@@ -748,7 +748,7 @@ export default function FormationIaBtpPillarPage() {
           </p>
           <p>
             <strong>Basée à Paris (75012)</strong>, elle intervient sur toute l&apos;Île-de-France (Paris, 78, 91, 92,
-            93, 94, 95) en intra entreprise, et anime des sessions intra (dans vos locaux) ou inter, en Île-de-France.
+            93, 94, 95) en intra entreprise, et anime des sessions intra (dans vos locaux) ou en session collective, en Île-de-France.
           </p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">
             <Link href={LINKS.aPropos} className="font-semibold text-[var(--accent)] hover:underline">

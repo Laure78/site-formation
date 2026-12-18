@@ -1,8 +1,8 @@
 /**
  * Règles commerciales de livraison — catalogue IA BTP (NIV-01 à NIV-09 / fiches métier).
- * Présentiel IDF · groupe · intra & inter. Pas de distanciel / accompagnement individuel / hors IDF.
+ * Présentiel IDF · groupe · intra & sessions collectives. Pas de distanciel / accompagnement individuel / hors IDF.
  * NIV-10 (outils de chantier / création avec l’IA) : présentiel Île-de-France uniquement, comme le reste du catalogue.
- * L’inscription d’une personne à une session collective interentreprises est autorisée.
+ * L’inscription d’une personne à une session collective est autorisée.
  */
 import { IDF_DEPARTEMENTS_LISTE, IDF_ZONE_INTERVENTION, PREUVES } from '@/lib/constants';
 import { FORMATIONS_COUNT } from '@/data/formations';
@@ -14,19 +14,19 @@ export const BUSINESS_DELIVERY = {
   mode: 'Présentiel uniquement',
   location: 'Île-de-France',
   audience: 'Formation en groupe',
-  formats: ['Intra-entreprise', 'Inter-entreprises'] as const,
+  formats: ['Intra-entreprise', 'Sessions collectives'] as const,
   /** Titre / accroche courte. */
   headline: 'Formations IA BTP en présentiel uniquement en Île-de-France',
   /** Phrase complète de cadrage commercial (catalogue IA BTP). */
   body:
-    'Sessions en groupe, en intra-entreprise ou en inter-entreprises. Vous pouvez vous inscrire à une session collective interentreprises. Aucun accompagnement individuel n’est proposé. Le catalogue IA BTP est en présentiel, en Île-de-France.',
+    'Sessions en groupe, en intra-entreprise ou en sessions collectives. Vous pouvez vous inscrire à une session collective. Aucun accompagnement individuel n’est proposé. Le catalogue IA BTP est en présentiel, en Île-de-France.',
   /** Ligne compacte hero / bandeaux. */
-  compact: 'Présentiel uniquement • Île-de-France • Groupe • Intra & inter',
+  compact: 'Présentiel uniquement • Île-de-France • Groupe • Intra & sessions collectives',
   /** Variante avec séparateurs middle dots (UI dense). */
-  compactDots: 'Présentiel uniquement · Île-de-France · Formation en groupe · Intra & inter',
+  compactDots: 'Présentiel uniquement · Île-de-France · Formation en groupe · Intra & sessions collectives',
   /** Phrase longue (fiches, FAQ). */
   standard:
-    'Présentiel uniquement en Île-de-France — en intra-entreprise dans les locaux de l’entreprise ou en inter-entreprises selon les dates programmées et les places disponibles.',
+    'Présentiel uniquement en Île-de-France — en intra-entreprise dans les locaux de l’entreprise ou en sessions collectives selon les dates programmées et les places disponibles.',
   /** Effectif sans minimum inventé. */
   effectifGroupe:
     'Formation en groupe — effectif selon la formation et le format choisi.',
@@ -59,7 +59,7 @@ export const BUSINESS_DELIVERY_FAQ = [
   },
   {
     q: 'Puis-je suivre une formation individuellement ?',
-    a: 'Vous pouvez vous inscrire à une session collective interentreprises. Aucun accompagnement individuel n’est proposé. Les sessions interentreprises sont proposées selon les dates programmées et les places disponibles.',
+    a: 'Vous pouvez vous inscrire à une session collective. Aucun accompagnement individuel n’est proposé. Les sessions collectives sont proposées selon les dates programmées et les places disponibles.',
   },
   {
     q: 'Dans quels départements intervenez-vous ?',
@@ -82,7 +82,7 @@ export const IDF_DEPARTEMENT_OPTIONS = [
 
 export const FORMATION_FORMAT_OPTIONS = [
   { value: 'intra', label: 'Intra-entreprise' },
-  { value: 'inter', label: 'Inter-entreprises' },
+  { value: 'inter', label: 'Session collective' },
   { value: 'indetermine', label: 'Je ne sais pas encore' },
 ] as const;
 

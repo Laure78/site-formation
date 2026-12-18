@@ -29,8 +29,8 @@ export function buildParcoursMoeEnBref(p: ParcoursComputed): string {
     `Le parcours IA maître d’œuvre de Laure Olivié comprend trois modules (initiation, usages MOE et application métier), pour une durée totale de ${duree} réparties sur ${PARCOURS_MOE_JOURS_FORMATION} jours. ` +
     `Il s’adresse aux maîtres d’œuvre, MOE, bureaux d’études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux. ` +
     `Les participants consolident les bases IA, exploitent l’IA sur leurs missions documentaires puis prototypent un outil métier — avec validation humaine à chaque étape. ` +
-    `Le tarif inter-entreprises est de ${prix} € HT par participant (grille identique en intra). ` +
-    `${PARCOURS_MODALITE_GEO} (${IDF_ZONE_INTERVENTION}) : inter-entreprises à Paris 12e ou intra dans vos locaux. ` +
+    `Le tarif sessions collectives est de ${prix} € HT par participant (grille identique en intra). ` +
+    `${PARCOURS_MODALITE_GEO} (${IDF_ZONE_INTERVENTION}) : sessions collectives à Paris 12e ou intra dans vos locaux. ` +
     `${PARCOURS_QUALIOPI_ORGANISME} organisme de formation Laure Olivié.`
   );
 }

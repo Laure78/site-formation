@@ -65,7 +65,7 @@ export function Niv05MaquetteProgramSection({
             </p>
           ) : null}
           <p className="mt-4 text-sm text-slate-500">
-            Durée totale : 4 h (5 modules, 240 min) — {tarifLabel} en inter-entreprises, sous réserve
+            Durée totale : 4 h (5 modules, 240 min) — {tarifLabel} en sessions collectives, sous réserve
             d&apos;une session ouverte.
           </p>
         </div>

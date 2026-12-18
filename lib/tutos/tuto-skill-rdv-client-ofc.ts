@@ -345,7 +345,7 @@ d'une page par rendez-vous. N'envoie aucun mail sans mon accord.`,
       'On construit ton skill « RDV client » sur tes propres dossiers',
       'On le calibre : brief, questions de découverte, arguments, compte rendu',
       'Tu repars avec une compétence opérationnelle dès ton prochain rendez-vous',
-      'Format : 4 h · intra-entreprise ou session inter · Organisme certifié Qualiopi',
+      'Format : 4 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
     ],
   },
 };

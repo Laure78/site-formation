@@ -16,7 +16,7 @@ type TrainingCardProps = {
   ctaLabel?: string;
   /** Libellé accessible du lien CTA (unique hors contexte visuel). */
   ctaAriaLabel?: string;
-  /** Ex. « À partir de 450 € HT / participant (inter) » */
+  /** Ex. « À partir de 450 € HT / participant (session collective) » */
   prixLabel?: string;
   className?: string;
   /** Niveau de titre — défaut h3 ; utiliser h4 sous un H3 de section. */

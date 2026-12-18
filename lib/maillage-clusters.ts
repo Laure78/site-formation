@@ -153,7 +153,7 @@ function buildGeoSatelliteLinks(slug: string): RelatedLinkItem[] {
     {
       href: LINKS.formationIleDeFrance,
       label: pillarLabel,
-      description: 'Pilier géo : formats intra/inter, 8 départements, financement.',
+      description: 'Pilier géo : formats intra / session collective, 8 départements, financement.',
     },
   ];
   if (slug === 'paris') {
@@ -169,7 +169,7 @@ function buildGeoSatelliteLinks(slug: string): RelatedLinkItem[] {
     links.push({
       href: d.href,
       label: d.long,
-      description: `Page locale ${d.short} — intra (dans vos locaux) ou inter.`,
+      description: `Page locale ${d.short} — intra (dans vos locaux) ou en session collective.`,
     });
   }
   const metier = GEO_METIER_BY_DEPT[slug];
@@ -585,7 +585,7 @@ const CATALOGUE_CLUSTER: CatalogueCluster[] = [
     },
     geo: {
       href: LINKS.formationIaBtpYvelines78,
-      label: 'Formation IA BTP Yvelines (78) — inter et intra IDF',
+      label: 'Formation IA BTP Yvelines (78) — session collective et intra IDF',
     },
     blog: {
       href: LINKS.blogCompteRenduChantierIa,
@@ -768,7 +768,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
     {
       href: LINKS.formationIleDeFrance,
       label: 'Formation IA BTP en Île-de-France',
-      description: 'Présentiel uniquement — intra ou inter.',
+      description: 'Présentiel uniquement — intra ou en session collective.',
     },
   ];
 
@@ -979,7 +979,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formationIleDeFrance,
           label: 'Formation IA BTP Île-de-France — vue régionale',
-          description: 'Pilier géo : formats intra/inter, 8 départements.',
+          description: 'Pilier géo : formats intra / session collective, 8 départements.',
         },
         {
           href: LINKS.formationParis,
@@ -989,7 +989,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formationIaBtpHautsDeSeine92,
           label: 'Formation IA BTP Hauts-de-Seine (92)',
-          description: 'Département voisin — intra (dans vos locaux) ou inter.',
+          description: 'Département voisin — intra (dans vos locaux) ou en session collective.',
         },
         {
           href: LINKS.formationIaBtpSeineSaintDenis93,
@@ -1134,7 +1134,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formations,
           label: 'Catalogue complet des formations IA BTP',
-          description: 'Fiches programme, tarifs et sessions inter-entreprises.',
+          description: 'Fiches programme, tarifs et sessions collectives.',
         },
         {
           href: LINKS.parcoursChargeAffairesBtp,
@@ -1179,7 +1179,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
     return {
       cluster: 'moe-amo',
       title: 'Montée en compétences MOE et AMO',
-      subtitle: 'Sessions catalogue et parcours modulaires — présentiel IDF (inter et intra) · intra métropoles sur demande.',
+      subtitle: 'Sessions catalogue et parcours modulaires — présentiel IDF (session collective et intra) · intra métropoles sur demande.',
       links: dedupeLinks([
         {
           href: LINKS.formationIaMaitriseOeuvre,

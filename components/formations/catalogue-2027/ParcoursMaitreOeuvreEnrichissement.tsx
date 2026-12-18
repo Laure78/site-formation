@@ -30,7 +30,7 @@ export function ParcoursMaitreOeuvreIndicateurs({ parcours: p }: Props) {
     { icon: Layers, label: 'Formations', sub: `${p.moduleCount} formations` },
     { icon: Clock, label: 'Durée', sub: libelleDureeParcoursHeures(p.dureeHeures) },
     { icon: Calendar, label: 'Calendrier type', sub: `${PARCOURS_MOE_JOURS_FORMATION} jours` },
-    { icon: Coins, label: 'Tarif inter', sub: `${formatNumberFr(p.prixInterHt)} € HT / participant` },
+    { icon: Coins, label: 'tarif session collective', sub: `${formatNumberFr(p.prixInterHt)} € HT / participant` },
   ];
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-testid="parcours-moe-indicateurs">
@@ -45,7 +45,7 @@ export function ParcoursMaitreOeuvreIndicateurs({ parcours: p }: Props) {
         </div>
       ))}
       <p className="col-span-2 text-sm text-slate-600 lg:col-span-4">
-        Présentiel — inter-entreprises et intra-entreprise. {PARCOURS_MODALITE_GEO}.
+        Présentiel — sessions collectives et intra-entreprise. {PARCOURS_MODALITE_GEO}.
       </p>
     </div>
   );
@@ -289,7 +289,7 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
           Formation IA maîtrise d’œuvre près de votre entreprise
         </h2>
         <p className="mt-3 text-sm text-slate-600">
-          Sessions inter-entreprises en Île-de-France (lieu communiqué à l’inscription) et intra-entreprise
+          Sessions collectives en Île-de-France (lieu communiqué à l’inscription) et intra-entreprise
           dans toute l’Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), ainsi qu’en intra sur demande à
           Bordeaux, Lyon, Nantes et Rennes. Présentiel uniquement — pas de formation catalogue à distance.
         </p>

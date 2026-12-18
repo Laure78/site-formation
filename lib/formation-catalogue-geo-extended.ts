@@ -88,7 +88,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     debutants:
       'Non : bases d’une IA générative et connaissance générale des appels d’offres requises. Abonnement professionnel à l’outil de session obligatoire.',
     propresDossiers:
-      'Oui en intra : un dossier fil rouge collectif (DCE, ancien devis, trame MT) sélectionné avec l’entreprise. En interentreprises : dossiers pédagogiques anonymisés possibles.',
+      'Oui en intra : un dossier fil rouge collectif (DCE, ancien devis, trame MT) sélectionné avec l’entreprise. En sessions collectives : dossiers pédagogiques anonymisés possibles.',
     iaRemplacePro:
       'Non. L’IA n’assure ni chiffrage définitif, ni conformité de l’offre, ni interprétation juridique. Le professionnel valide prix, quantités, moyens et engagements.',
     deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 75 % pratique sur un dossier fil rouge. Accueil, modules métier et bilan — ${CATALOGUE_DUREE_SESSION_METIER} au total.`,
@@ -329,7 +329,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     propresDossiers:
       'Oui — modèles et documents métier (anonymisés si besoin). Vérification humaine obligatoire.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Environ 70 % de pratique — 4 h en présentiel (inter ${SITE_INTER_LIEU_COURT}, intra Île-de-France), 4 modules de 60 minutes de formation effective + atelier cas métier.`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Environ 70 % de pratique — 4 h en présentiel (${SITE_INTER_LIEU_COURT}, intra Île-de-France), 4 modules de 60 minutes de formation effective + atelier cas métier.`,
     clusterMaillage: [
       { href: LINKS.claudeAiBtp, label: 'Guide Claude AI pour le BTP' },
       { href: LINKS.formationMaitriserClaudeAiBtp, label: 'Formation Maîtriser Claude pour le BTP' },

@@ -1,5 +1,5 @@
 /**
- * Grille tarifaire interentreprises — catalogue 2027.
+ * Grille tarifaire sessions collectives — catalogue 2027.
  * Délègue aux constantes de `lib/tarifs-catalogue-participant.ts` (source unique).
  */
 import { SITE_INTRA_TARIF_IDENTIQUE_COPY } from '@/lib/site-config';
@@ -14,7 +14,7 @@ import { prixInterHtPourNiveau } from './module-niveaux';
 
 export { TARIF_JOURNEE_7H_INTER_HT, TARIF_NUM01_4H_INTER_HT };
 
-/** Intra-entreprise — grille alignée sur l’inter (source SITE_TARIFS). */
+/** Intra-entreprise — grille alignée sur la session collective (source SITE_TARIFS). */
 export const TARIF_INTRA_LIBELLE = SITE_INTRA_TARIF_IDENTIQUE_COPY;
 
 /** Prix d’un module catalogue — dérivé du niveau pédagogique. */

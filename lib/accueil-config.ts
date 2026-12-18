@@ -134,7 +134,7 @@ export function getAccueilChoixMetierCards(): readonly AccueilChoixMetierCarte[]
 
 /** Modalités géographiques — premier écran (une seule mention des quatre villes). */
 export const ACCUEIL_HERO_MODALITES_LIGNES = [
-  'Île-de-France → formations en présentiel, en inter-entreprises ou dans vos locaux.',
+  'Île-de-France → formations en présentiel, en sessions collectives ou dans vos locaux.',
   'Rennes, Bordeaux, Lyon et Nantes → formations en présentiel dans vos locaux, sur demande.',
 ] as const;
 
@@ -148,7 +148,7 @@ export function getAccueilDevWebIaEssentialsLine(): string {
   const f = getFormationByCode('NIV-10');
   const tarif = formatTarifHt(f?.tarifParticipantHt ?? TARIF_INTER_DEV_WEB_IA_14H_HT);
   const duree = f?.duree ?? '14 h';
-  return `${duree} · ${tarif} € HT / participant (inter) · Présentiel Île-de-France`;
+  return `${duree} · ${tarif} € HT / participant (session collective) · Présentiel Île-de-France`;
 }
 
 /** Mise en avant accueil — formation NIV-10 (bloc compact). */
@@ -472,7 +472,7 @@ const ACCUEIL_MAQUETTE_FORMATION_CODES = [
 export function getAccueilFormationTarifApartir(code: string): string | null {
   const f = getFormationByCode(code);
   if (!f || isFormationSurDevis(f)) return null;
-  return `À partir de ${libellePrixSessionHt(f)} (inter)`;
+  return `À partir de ${libellePrixSessionHt(f)} (session collective)`;
 }
 
 export function getAccueilFormationsPrioritaires(): readonly AccueilFormationCarte[] {

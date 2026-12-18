@@ -2,7 +2,7 @@ import type { FormationNiveau } from '@/data/formations';
 
 export type DatesLieuxSessionSource = 'training_ops' | 'course_lms';
 
-/** Session inter publiable — données agrégées pour l’UI (aucune invention). */
+/** Session collective publiable — données agrégées pour l’UI (aucune invention). */
 export type DatesLieuxSessionRow = {
   id: string;
   source: DatesLieuxSessionSource;

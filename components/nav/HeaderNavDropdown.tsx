@@ -397,7 +397,9 @@ export function HeaderNavDropdown({
         Math.max(VIEWPORT_MARGIN_PX, left),
         vw - VIEWPORT_MARGIN_PX - widthPx,
       );
-      const top = rect.bottom;
+      const headerBottom =
+        zone.closest('.site-header')?.getBoundingClientRect().bottom ?? rect.bottom;
+      const top = Math.max(rect.bottom, headerBottom);
       setPanelFixedStyle({ top, left, width: widthPx });
     };
 
@@ -490,6 +492,8 @@ export function HeaderNavDropdown({
             left: `${panelFixedStyle.left}px`,
             width: `${panelFixedStyle.width}px`,
           }}
+          onPointerEnter={() => desktopHover?.onZoneEnter(item.id)}
+          onPointerLeave={() => desktopHover?.onZoneLeave(item.id)}
         >
           <div
             className="pointer-events-none absolute inset-x-0 -top-2 h-3"

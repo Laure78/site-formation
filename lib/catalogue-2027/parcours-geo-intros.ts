@@ -33,7 +33,7 @@ const APPRENDRE: Record<ParcoursId, string> = {
 
 const PREREQUIS: Record<ParcoursId, string> = {
   'dirigeant-pme-btp':
-    'Public : dirigeants, associés, repreneurs. Prérequis : responsabilité de direction ou projet de reprise en BTP. Tarif parcours complet et tarifs unitaires par module, selon la grille inter 2027.',
+    'Public : dirigeants, associés, repreneurs. Prérequis : responsabilité de direction ou projet de reprise en BTP. Tarif parcours complet et tarifs unitaires par module, selon la grille catalogue 2027.',
   'charge-affaires-btp':
     'Public : chargés d’affaires, économistes, commerciaux BTP. Prérequis : pratique du chiffrage ou de la consultation. Formation en présentiel Île-de-France — modules de 4 h à 14 h selon le code catalogue.',
   'conducteur-de-travaux':
@@ -45,22 +45,22 @@ const PREREQUIS: Record<ParcoursId, string> = {
   'maitre-oeuvre':
     'Public : MOE, bureaux d’études, économistes, OPC. Prérequis : outils numériques et exposition aux dossiers MOE. Trois modules (4 h + 7 h + 14 h) — parcours complet 1 080 € HT / participant, identique en intra.',
   'amo-btp':
-    'Public : AMO, MOA, pilotage opération. Prérequis : exposition aux dossiers MOA. Trois modules (4 h + 7 h + 7 h) — parcours complet 770 € HT / participant (inter).',
+    'Public : AMO, MOA, pilotage opération. Prérequis : exposition aux dossiers MOA. Trois modules (4 h + 7 h + 7 h) — parcours complet 770 € HT / participant (session collective).',
 };
 
 const FINANCEMENT: Record<ParcoursId, string> = {
   'dirigeant-pme-btp':
-    'Le parcours peut être financé module par module selon l’éligibilité OPCO ; en intra, le tarif HT / participant est identique à l’inter. organisme de formation Laure Olivié, organisme certifié Qualiopi, dispense les sessions en présentiel.',
+    'Le parcours peut être financé module par module selon l’éligibilité OPCO ; en intra, le tarif HT / participant est identique à la session collective. organisme de formation Laure Olivié, organisme certifié Qualiopi, dispense les sessions en présentiel.',
   'charge-affaires-btp':
-    'Inter ou intra en Île-de-France : calendrier confirmé après étude de votre demande. Une prise en charge Constructys peut être étudiée selon vos critères — sans garantie de remboursement.',
+    'session collective ou intra en Île-de-France : calendrier confirmé après étude de votre demande. Une prise en charge Constructys peut être étudiée selon vos critères — sans garantie de remboursement.',
   'conducteur-de-travaux':
-    'Parcours complet ou modules à la carte : tarifs HT / participant sur chaque carte. Adaptation intra possible (ordre des modules, documents d’entreprise, effectif) — tarif intra identique à l’inter.',
+    'Parcours complet ou modules à la carte : tarifs HT / participant sur chaque carte. Adaptation intra possible (ordre des modules, documents d’entreprise, effectif) — tarif intra identique à la session collective.',
   'assistant-de-gestion-btp':
     'Formation non certifiante : attestation de fin de formation et certificat de réalisation. Tarif parcours (somme des modules) et prix unitaires ; pas de session datée affichée sans confirmation écrite.',
   'referent-ia-btp':
     'Le module NUM-04 (14 h) suit les règles tarifaires du niveau 3 du catalogue. Déploiement IA et gouvernance peuvent être regroupés en intra au même tarif HT / participant.',
   'maitre-oeuvre':
-    'Modules initiation (NUM-01), MOE (NUM-08) et application métier (NUM-04) : prise en charge Constructys ou Atlas selon éligibilité ; tarif intra identique à l’inter en Île-de-France.',
+    'Modules initiation (NUM-01), MOE (NUM-08) et application métier (NUM-04) : prise en charge Constructys ou Atlas selon éligibilité ; tarif intra identique à la session collective en Île-de-France.',
   'amo-btp':
     'Modules AMO (NUM-10) et appels d’offres (NUM-02) à la carte ou parcours complet ; prise en charge Constructys possible selon éligibilité, sans garantie.',
 };
@@ -90,11 +90,11 @@ export function getParcoursGeoIntro(
 
 export const PARCOURS_METIERS_HUB_GEO = {
   modularite:
-    'Les parcours regroupent des modules du catalogue : durée totale, tarif inter du parcours complet (somme des modules obligatoires) et prix unitaire par module. Vous pouvez suivre le parcours complet, un module seul ou un programme personnalisé, sous réserve des prérequis. Présentiel en Île-de-France ; ouverture commerciale des parcours en 2027, modules unitaires programmables selon calendrier.',
+    'Les parcours regroupent des modules du catalogue : durée totale, tarif session collective du parcours complet (somme des modules obligatoires) et prix unitaire par module. Vous pouvez suivre le parcours complet, un module seul ou un programme personnalisé, sous réserve des prérequis. Présentiel en Île-de-France ; ouverture commerciale des parcours en 2027, modules unitaires programmables selon calendrier.',
   grid:
-    'Sept parcours métiers couvrent la direction, l’affaires, la conduite de travaux, la maîtrise d’œuvre, l’AMO, la gestion et le référent IA. Chaque fiche affiche la durée totale, le tarif inter du parcours complet (somme des modules obligatoires) et le prix unitaire de chaque module.',
+    'Sept parcours métiers couvrent la direction, l’affaires, la conduite de travaux, la maîtrise d’œuvre, l’AMO, la gestion et le référent IA. Chaque fiche affiche la durée totale, le tarif session collective du parcours complet (somme des modules obligatoires) et le prix unitaire de chaque module.',
   casUsage:
     'Les exercices s’appuient sur des documents BTP courants : DCE, devis, comptes rendus, DOE. L’IA aide à structurer et synthétiser ; la validation métier reste humaine.',
   modalites:
-    'Formations en présentiel en Île-de-France, inter-entreprises ou intra dans vos locaux. Ouverture commerciale des parcours et modules en 2027 ; inscription après devis ou prise de contact.',
+    'Formations en présentiel en Île-de-France, sessions collectives ou intra dans vos locaux. Ouverture commerciale des parcours et modules en 2027 ; inscription après devis ou prise de contact.',
 } as const;

@@ -66,7 +66,7 @@ L’IA générative aide à passer du **brut au structuré** : notes de visite, 
 → [IA devis bâtiment — automatisation](/ia-devis-batiment)  
 → [Blog : 5 cas d’usage ChatGPT BTP](/blog/5-cas-usage-chatgpt-pme-batiment)
 
-En **intra entreprise**, la formation peut s’appuyer sur vos **modèles de devis** et vos **rapports d’intervention** réels (anonymisés pour les exercices collectifs). En **inter**, les cas types restent parlants dès lors qu’on utilise le vocabulaire des **réseaux sanitaires**, du **calorifugeage**, des **pompes à chaleur** ou des **désembouages** selon votre cœur de métier. L’objectif n’est pas d’uniformiser votre prix — chaque entreprise garde ses barèmes — mais d’**aligner la forme** des documents pour que le client et le siège retrouvent vite l’information.
+En **intra entreprise**, la formation peut s’appuyer sur vos **modèles de devis** et vos **rapports d’intervention** réels (anonymisés pour les exercices collectifs). En **session collective**, les cas types restent parlants dès lors qu’on utilise le vocabulaire des **réseaux sanitaires**, du **calorifugeage**, des **pompes à chaleur** ou des **désembouages** selon votre cœur de métier. L’objectif n’est pas d’uniformiser votre prix — chaque entreprise garde ses barèmes — mais d’**aligner la forme** des documents pour que le client et le siège retrouvent vite l’information.
 
 ### Approfondissement — fluidité et garanties
 

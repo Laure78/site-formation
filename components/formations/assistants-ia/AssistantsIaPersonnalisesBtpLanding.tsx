@@ -186,7 +186,7 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
               {[
                 { icon: Clock, label: 'Durée', sub: '4 heures' },
-                { icon: Coins, label: 'Tarif inter', sub: tarifLabel },
+                { icon: Coins, label: 'tarif session collective', sub: tarifLabel },
                 { icon: MapPin, label: 'Format', sub: SITE_FORMATION_MODALITE_ENCART },
                 { icon: Users, label: 'Effectif', sub: effectifLabel },
                 { icon: BarChart3, label: 'Niveau', sub: 'Niveau avancé' },
@@ -377,7 +377,7 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
               Construisons votre assistant sur mesure
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600">
-              Échangez sur vos cas d&apos;usage, le format inter ou intra et les abonnements ChatGPT / Claude requis avant
+              Échangez sur vos cas d&apos;usage, le format session collective ou intra et les abonnements ChatGPT / Claude requis avant
               la session.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

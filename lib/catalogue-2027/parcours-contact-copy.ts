@@ -14,7 +14,7 @@ export const PARCOURS_CONTACT_COPY: Record<ParcoursId, ParcoursContactCopy> = {
   'dirigeant-pme-btp': {
     participantRoleDefault: 'Dirigeant de PME BTP',
     messagePlaceholder:
-      'Ex. : 4 dirigeants — modules marge, trésorerie et pilotage IA en 2027, format inter ou intra…',
+      'Ex. : 4 dirigeants — modules marge, trésorerie et pilotage IA en 2027, format session collective ou intra…',
     needExample:
       'Ex. : 4 dirigeants — pilotage des marges chantier, trésorerie et règles d’usage IA, session à partir de 2027 en Île-de-France.',
   },
@@ -58,7 +58,7 @@ export const PARCOURS_CONTACT_COPY: Record<ParcoursId, ParcoursContactCopy> = {
     messagePlaceholder:
       'Ex. : modules AMO et appels d’offres — 4 participants, parcours ou à la carte, 2027…',
     needExample:
-      'Ex. : 4 profils AMO — assistance maîtrise d’ouvrage et analyse DCE avec l’IA, format inter Paris.',
+      'Ex. : 4 profils AMO — assistance maîtrise d’ouvrage et analyse DCE avec l’IA, format session collective Paris.',
   },
 };
 
@@ -67,5 +67,5 @@ export const PARCOURS_HUB_CONTACT_COPY: ParcoursContactCopy = {
   messagePlaceholder:
     'Indiquez le parcours métier visé, les modules retenus ou un parcours complet, l’effectif et la période (2027 ou ultérieure)…',
   needExample:
-    'Ex. : parcours chargé d’affaires — devis ou programme — 6 participants — inter ou intra — ouverture 2027 — Île-de-France.',
+    'Ex. : parcours chargé d’affaires — devis ou programme — 6 participants — session collective ou intra — ouverture 2027 — Île-de-France.',
 };

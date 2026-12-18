@@ -19,7 +19,7 @@ type Props = {
   formationTitle: string;
   durationLabel: string;
   interPriceLabel: string;
-  /** Tarif intra — par défaut identique à l’inter (grille catalogue). */
+  /** Tarif intra — par défaut identique à la session collective (grille catalogue). */
   intraPriceLabel?: string;
   showTvaAsterisk?: boolean;
   effectifLabel: string;
@@ -27,7 +27,7 @@ type Props = {
   showIntra?: boolean;
   /** Lien d’inscription inter (session publiée). */
   interInscriptionHref?: string;
-  /** Sessions inter publiées — affiche « Voir les dates » vers la section sessions. */
+  /** Sessions collectives publiées — affiche « Voir les dates » vers la section sessions. */
   hasPublishedSessions?: boolean;
   /**
    * `catalogue` : modalités sans CTA (hero porte devis + programme).
@@ -92,7 +92,7 @@ export function TrainingFormatTabs({
                 format === 'inter' ? 'bg-[#377CF3] text-white shadow-sm' : 'text-slate-600'
               }`}
             >
-              Inter
+              Session
             </button>
             <button
               type="button"
@@ -118,7 +118,7 @@ export function TrainingFormatTabs({
           {format === 'inter' ? (
             <>
               <p className="text-sm leading-relaxed text-slate-600">
-                Formation inter-entreprises en présentiel en Île-de-France, selon le lieu communiqué pour la
+                Session collective en présentiel en Île-de-France, selon le lieu communiqué pour la
                 session.
               </p>
               <dl className="mt-4 space-y-3 text-sm">
@@ -225,7 +225,7 @@ export function TrainingFormatTabs({
             >
               <span className="inline-flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#377CF3]" aria-hidden />
-                Voir le format INTER
+                Voir le format session collective
               </span>
               <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
             </button>

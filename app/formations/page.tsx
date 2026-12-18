@@ -68,7 +68,7 @@ export default function FormationsPage() {
       <div className="mx-auto max-w-[80rem] space-y-12 ofc-px pb-10 pt-8 md:space-y-14 lg:pb-12">
         <p className="text-center text-sm text-slate-600">
           <Link href={LINKS.datesEtLieux} className="font-semibold text-[#377CF3] hover:underline">
-            Dates et lieux des sessions inter
+            Dates et lieux des sessions collectives
           </Link>
           {' '}
           — présentiel en Île-de-France.

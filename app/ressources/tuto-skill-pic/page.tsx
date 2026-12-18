@@ -329,7 +329,7 @@ export default function TutoSkillPicPage() {
             rendus, analyse de pièces et assistants réutilisables.
           </p>
           <p className="mt-3 text-sm font-medium text-slate-800 md:text-base">
-            En présentiel en Île-de-France. En groupe, en intra ou en interentreprises.
+            En présentiel en Île-de-France. En groupe, en intra ou en sessions collectives.
           </p>
           <Link href={TUTO_SKILL_PIC_INTERNAL.rdv} className={`${btnPrimary} mt-8`}>
             {TUTO_SKILL_PIC_INTERNAL.rdvLabel}

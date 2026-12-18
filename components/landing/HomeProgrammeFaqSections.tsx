@@ -72,7 +72,7 @@ export function HomeProgrammeFaqSections() {
             relation client — en{' '}
             <strong className="font-semibold text-slate-800">sessions de {SESSION_DUREE_LIBELLE}</strong>
             {' '}
-            (intra {libelleTarifsCarteCatalogue(4).intra} ; inter {libelleTarifsCarteCatalogue(4).inter} — effectifs selon fiche). Téléchargez les{' '}
+            (intra {libelleTarifsCarteCatalogue(4).intra} ; session collective {libelleTarifsCarteCatalogue(4).inter} — effectifs selon fiche). Téléchargez les{' '}
             <strong className="font-semibold text-slate-800">programmes PDF</strong> depuis chaque fiche ou ci-dessous
             sur la page catalogue.
           </p>

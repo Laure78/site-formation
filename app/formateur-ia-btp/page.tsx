@@ -68,7 +68,7 @@ const FAQ_FORMATEUR: FAQItem[] = [
   },
   {
     q: 'Intervenez-vous à Paris intra-muros ?',
-    a: `Oui. Sessions en présentiel à Paris (intra ou inter) pour les entreprises et chantiers parisiens. Pour la petite et grande couronne, voir aussi la couverture ${IDF_ZONE_INTERVENTION}.`,
+    a: `Oui. Sessions en présentiel à Paris (intra ou en session collective) pour les entreprises et chantiers parisiens. Pour la petite et grande couronne, voir aussi la couverture ${IDF_ZONE_INTERVENTION}.`,
   },
   {
     q: 'Formez-vous en construction / travaux publics aussi ?',
@@ -213,7 +213,7 @@ export default function FormateurIaBtpPage() {
                 Échanger 30 min sur votre besoin de formation
               </h2>
               <p className="mt-3 text-blue-100">
-                Visio découverte gratuite — public, format intra/inter, financement OPCO possible selon
+                Visio découverte gratuite — public, format intra / session collective, financement OPCO possible selon
                 éligibilité.
               </p>
             </div>
@@ -237,7 +237,7 @@ export default function FormateurIaBtpPage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
                 {modaliteFormationsPresentielResume()} Sessions <strong>intra</strong> (dans vos locaux) ou{' '}
-                <strong>inter</strong> — lieu communiqué à l’inscription pour les dates collectives.
+                <strong>session collective</strong> — lieu communiqué à l’inscription pour les dates collectives.
               </p>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
                 Pour choisir un programme précis, parcourez les{' '}

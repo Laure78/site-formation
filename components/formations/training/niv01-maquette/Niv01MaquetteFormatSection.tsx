@@ -51,7 +51,7 @@ export function Niv01MaquetteFormatSection({
                 <Users className="h-5 w-5" strokeWidth={ICON_STROKE} aria-hidden />
               </span>
               <div>
-                <h3 className="font-display text-lg font-bold text-[#101936]">Inter</h3>
+                <h3 className="font-display text-lg font-bold text-[#101936]">Session collective</h3>
                 <p className="text-sm text-ofc-ink-muted">Session ouverte à plusieurs entreprises</p>
               </div>
             </div>

@@ -138,11 +138,11 @@ export function getFormationIaPmeBtpFaq(): FAQItem[] {
     },
     {
       q: 'Peut-on former plusieurs collaborateurs d’une même entreprise ?',
-      a: `Oui, en <a href="${LINKS.formationIaIntraEntrepriseBtp}">intra-entreprise</a> (dans vos locaux ou un lieu convenu) ou en inter lorsque les dates du catalogue conviennent. Effectifs typiques : 5 à 12 participants selon la session (8 à 12 pour NIV-01) — voir les fiches Qualiopi ou <a href="${LINKS.contact}">nous écrire</a> pour cadrer un groupe.`,
+      a: `Oui, en <a href="${LINKS.formationIaIntraEntrepriseBtp}">intra-entreprise</a> (dans vos locaux ou un lieu convenu) ou en session collective lorsque les dates du catalogue conviennent. Effectifs typiques : 5 à 12 participants selon la session (8 à 12 pour NIV-01) — voir les fiches Qualiopi ou <a href="${LINKS.contact}">nous écrire</a> pour cadrer un groupe.`,
     },
     {
       q: 'Où se déroulrent les formations ?',
-      a: `Présentiel uniquement · Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra ou inter-entreprises. Pas de distanciel pour les parcours catalogue — seule la visio découverte de cadrage est à distance. Détail : <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
+      a: `Présentiel uniquement · Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra ou sessions collectives. Pas de distanciel pour les parcours catalogue — seule la visio découverte de cadrage est à distance. Détail : <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
     },
     {
       q: 'Comment financer la formation pour mon entreprise ?',

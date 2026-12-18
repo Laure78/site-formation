@@ -120,7 +120,7 @@ const MODALITES_ACCES_NIV01 = MODALITES_ACCES_CATALOGUE;
 const DELAI_ACCES_NIV01 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const MODALITE_PEDAGOGIQUE_NIV02 =
-  'Action de formation — intra ou inter-entreprises — présentiel — 75 % pratique / 25 % théorie';
+  'Action de formation — intra ou sessions collectives — présentiel — 75 % pratique / 25 % théorie';
 
 export const PREREQUIS_NIV02 =
   'Bases d\'une IA générative acquises, ou avoir suivi « Les bases de l\'IA pour les professionnels du BTP » (niveau 1). Connaître le fonctionnement général d\'un appel d\'offres. Abonnement professionnel à l\'outil utilisé (Claude Pro avec Cowork installé) — non inclus dans le tarif. En intra : dossier fil rouge sélectionné avec l\'entreprise (DCE représentatif, ancien devis, trame de mémoire technique), documents anonymisés.';
@@ -141,7 +141,7 @@ export const PREREQUIS_NIV04 =
   'Utilisation régulière de Claude déjà acquise. Abonnement Claude Pro actif (à la charge de l\'entreprise, non inclus dans le tarif) avec l\'option « Exécution de code » activée. Chaque participant apporte ses propres pièces de chantier (CCTP, CCAP, modèles, dossiers), anonymisées.';
 
 export const MODALITE_PEDAGOGIQUE_NIV04 =
-  'Action de formation au sens de l\'art. L6313-1 du Code du travail — 100 % présentiel — intra ou inter — 70 % pratique / 30 % théorie';
+  'Action de formation au sens de l\'art. L6313-1 du Code du travail — 100 % présentiel — intra ou en session collective — 70 % pratique / 30 % théorie';
 
 export const MODALITES_ACCES_NIV04 = MODALITES_ACCES_CATALOGUE;
 
@@ -373,7 +373,7 @@ export function prerequisPourRef(ref: FormationCode): string {
 }
 
 function tarifPourRef(ref: FormationCode): string {
-  const grilleInter4h = `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} — grille catalogue inter pour une session niveau 2 · avancé 7 h (prise en charge sur demande)`;
+  const grilleInter4h = `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} — grille catalogue pour une session niveau 2 · avancé 7 h (prise en charge sur demande)`;
   const formation = getFormationByCode(ref);
   const entry = formation ? getFormationCatalogueByRef(ref) : undefined;
   if (formation?.tarifParticipantHt && entry) {

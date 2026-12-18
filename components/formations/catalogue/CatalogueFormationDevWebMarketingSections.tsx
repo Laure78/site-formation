@@ -280,7 +280,7 @@ export function CatalogueFormationDevWebParcoursTarifsSection() {
         </div>
 
         <p className="mt-6 text-sm text-slate-600">
-          Inter-entreprises : forfait {DEV_WEB_IA_PARCOURS_14H.dureeLabel} à{' '}
+          Sessions collectives : forfait {DEV_WEB_IA_PARCOURS_14H.dureeLabel} à{' '}
           {formatTarifHt(DEV_WEB_IA_PARCOURS_14H.tarifHt)} € HT / participant — les deux journées (2 × 7 h)
           sont incluses. Aucune inscription catalogue sur une seule journée.
         </p>

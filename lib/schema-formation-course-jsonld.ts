@@ -13,8 +13,8 @@ export const FORMATION_COURSE_AREA_IDF = SITE_AREA_SERVED_LABEL;
 export const FORMATION_COURSE_IN_LANGUAGE = 'fr';
 /** Qualiopi — libellé court pour Course.educationalCredentialAwarded. */
 export const FORMATION_COURSE_CREDENTIAL_AWARDED = 'Certificat de réalisation';
-/** Catégorie tarif inter-entreprises (JSON-LD `Offer.category`). */
-export const FORMATION_COURSE_OFFER_CATEGORY = 'Inter-entreprises';
+/** Catégorie tarif sessions collectives (JSON-LD `Offer.category`). */
+export const FORMATION_COURSE_OFFER_CATEGORY = 'Sessions collectives';
 
 const FORBIDDEN_MODE_PATTERNS = [
   /\bBlended\b/i,
@@ -87,7 +87,7 @@ export function buildFormationCourseInstanceLocation(): Record<string, unknown> 
 export function buildFormationCourseInterOffer(
   courseUrl: string,
   priceHt: number,
-  description = 'Tarif inter-entreprises HT par participant',
+  description = 'Tarif sessions collectives HT par participant',
 ): Record<string, unknown> {
   return {
     '@type': 'Offer',
@@ -106,10 +106,10 @@ export function buildFormationCourseInterOffer(
   };
 }
 
-/** Instance CourseInstance — inter-entreprises, présentiel IDF uniquement. */
+/** Instance CourseInstance — sessions collectives, présentiel IDF uniquement. */
 export function buildFormationCourseInstances(
   duration: string = FORMATION_COURSE_DURATION_ISO,
-  instanceName = 'Session inter-entreprises — présentiel',
+  instanceName = 'Session collective — présentiel',
 ): Record<string, unknown>[] {
   return [
     {

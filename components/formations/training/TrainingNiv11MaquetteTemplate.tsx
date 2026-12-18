@@ -78,7 +78,7 @@ export async function TrainingNiv11MaquetteTemplate({
     { icon: Coins, sub: `${formatNumberFr(tarifHt)} € HT / participant` },
     {
       icon: MapPin,
-      sub: 'Présentiel — inter à Paris 12e ou intra dans vos locaux en Île-de-France',
+      sub: 'Présentiel — session collective à Paris 12e ou intra dans vos locaux en Île-de-France',
     },
     { icon: Users, sub: `${formation.effectifMin} à ${formation.effectifMax} participants` },
   ] as const;

@@ -20,7 +20,7 @@ const ROWS = [
   { titre: 'Modularité', contenu: PARCOURS_MODULARITE_DETAIL },
   {
     titre: 'Tarification',
-    contenu: `Tarif inter du parcours complet = somme des modules obligatoires (${parcoursGrilleTarifsNiveauxLabel()} HT / participant selon le niveau). ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Intra : ${TARIF_INTRA_LIBELLE.toLowerCase()}.`,
+    contenu: `tarif session collective du parcours complet = somme des modules obligatoires (${parcoursGrilleTarifsNiveauxLabel()} HT / participant selon le niveau). ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Intra : ${TARIF_INTRA_LIBELLE.toLowerCase()}.`,
   },
   { titre: 'Inscription', contenu: PARCOURS_INSCRIPTION_RESUME },
   { titre: 'Organisme', contenu: PARCOURS_QUALIOPI_ORGANISME },

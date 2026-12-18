@@ -20,7 +20,7 @@ const FORMATIONS_DATES_LIEUX_LINK: HeaderNavLink = {
   href: LINKS.datesEtLieux,
   label: 'Dates et lieux',
   title: 'Dates et lieux des sessions IA BTP en Île-de-France',
-  description: 'Sessions inter-entreprises confirmées et demandes d’inscription',
+  description: 'Sessions collectives confirmées et demandes d’inscription',
 };
 
 /** Desktop — trois colonnes niveau + parcours métiers. */

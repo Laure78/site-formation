@@ -131,7 +131,7 @@ export type CatalogueModule = {
   /** Identifiant référentiel (slug dérivé du code). */
   id: string;
   code: ModuleCode;
-  /** Niveau pédagogique — fixe durée et tarif inter. */
+  /** Niveau pédagogique — fixe durée et tarif session collective. */
   niveau: ModuleNiveau;
   /** Année de disponibilité catalogue parcours (référentiel 2027). */
   anneeDisponibilite: 2027;
@@ -153,7 +153,7 @@ export type CatalogueModule = {
   evaluation: string;
   /** Durée principale (heures) — alignée sur `niveau`. */
   dureeHeures: ModuleDureeHeures;
-  /** Tarif inter HT / participant — aligné sur `niveau`. */
+  /** tarif session collective HT / participant — aligné sur `niveau`. */
   prixInterHt: number;
   /** Parcours métiers qui référencent ce module (dérivé à l’export, voir enrichissement). */
   parcoursIds?: readonly ParcoursId[];

@@ -180,7 +180,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Six modules pour 7 heures de formation effective (420 min) : de l’intégration de l’IA en MOE jusqu’aux réserves et à la réception, sur vos dossiers anonymisés si besoin.',
     finalCtaTitle: 'Vous souhaitez former votre équipe MOE à l’IA ?',
     finalCtaDescription:
-      'Réservez une visio découverte ou demandez un devis pour une session intra ou inter — réponse sous 48 h ouvrées.',
+      'Réservez une visio découverte ou demandez un devis pour une session intra ou une session collective — réponse sous 48 h ouvrées.',
     ctaSrcPrefix: 'fiche-moe',
     programmeTitleDefault: 'Programme — 6 modules (7 h · 420 min)',
     programmeFootnote4h: 'Durée totale : 7 h (6 modules, 420 min)',
@@ -240,7 +240,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     heroLead:
       'Un devis à relancer, des actions de chantier à reporter dans un tableau, une demande d’intervention à enregistrer. Apportez une tâche que votre équipe répète. En deux jours, vous reliez vos outils avec Make, ajoutez une étape IA et testez votre automatisation.',
     heroDescription:
-      'Présentiel en inter-entreprises et en intra-entreprise dans les locaux de l’entreprise — Île-de-France.',
+      'Présentiel en sessions collectives et en intra-entreprise dans les locaux de l’entreprise — Île-de-France.',
     heroRepartezAvec:
       'Un scénario Make testé sur cinq situations, sa grille de tests et une fiche de fonctionnement pour que votre équipe puisse le vérifier, l’arrêter et le reprendre.',
     benefitsTitle: 'Pourquoi automatiser une tâche métier avec Make',
@@ -289,7 +289,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     heroLead:
       'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME. Vous choisissez les actions qui nécessitent votre validation.',
     heroDescription:
-      'Make pour relier vos outils · Claude Code ou Codex selon le prototype · présentiel inter ou intra en Île-de-France.',
+      'Make pour relier vos outils · Claude Code ou Codex selon le prototype · présentiel en session collective ou intra en Île-de-France.',
     heroRepartezAvec:
       'Un prototype testé en atelier, sa fiche de mission et de validation, une grille de tests et un plan de supervision.',
     benefitsTitle: 'Ce que vous construisez en atelier',

@@ -316,7 +316,7 @@ export const EDUBIM_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Comment former les équipes d’une PME du BTP à l’intelligence artificielle ?',
-    a: 'Laure Olivié propose des formations adaptées aux métiers du BTP, en présentiel en Île-de-France, en intra-entreprise et en inter-entreprises.',
+    a: 'Laure Olivié propose des formations adaptées aux métiers du BTP, en présentiel en Île-de-France, en intra-entreprise et en sessions collectives.',
   },
 ];
 

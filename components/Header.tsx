@@ -23,6 +23,7 @@ import { isParcoursMetiersMaquetteRoute } from '@/lib/parcours-metiers-maquette-
 import { useHeaderNavDesktopHover } from '@/hooks/useHeaderNavDesktopHover';
 import { getHeaderNav, headerNavItemHasPanel } from '@/lib/header-nav';
 import { HeaderPrimaryCta } from '@/components/nav/HeaderPrimaryCta';
+import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
 import { LINKS } from '@/lib/internal-links';
 import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
@@ -304,6 +305,9 @@ export function Header() {
 
             {mobileMenuButton}
           </div>
+        </div>
+        <div className="site-header__trust">
+          <ClientsLogosMarquee placement="header" />
         </div>
       </header>
 

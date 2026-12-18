@@ -63,7 +63,7 @@ export function ParcoursModuleProgrammeDetail({ mod, etape }: Props) {
         <ul className="list-disc space-y-1 pl-5">
           <li>{libelleNiveauModule(mod)}</li>
           <li>Durée : {libelleDureeModuleHeures(mod)}</li>
-          <li>Tarif inter : {libellePrixModuleInter(mod)}</li>
+          <li>tarif session collective : {libellePrixModuleInter(mod)}</li>
         </ul>
       </DetailSection>
 

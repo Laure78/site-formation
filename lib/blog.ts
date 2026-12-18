@@ -885,7 +885,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Pour qui est faite cette méthode ?',
         content:
-          'Professionnels du BTP, PME du BTP, conducteurs de travaux, responsables appels d’offres ou direction technique : si vous répondez régulièrement à des marchés publics ou privés, structurer la rédaction avec l’IA est un levier fort — à condition d’imposer une discipline interne (données, confidentialité, relecture). En Île-de-France, les sessions se déroulent en présentiel, intra ou inter. Pour le détail des lieux et modalités, voir la page « Formation IA pour le BTP en Île-de-France ».',
+          'Professionnels du BTP, PME du BTP, conducteurs de travaux, responsables appels d’offres ou direction technique : si vous répondez régulièrement à des marchés publics ou privés, structurer la rédaction avec l’IA est un levier fort — à condition d’imposer une discipline interne (données, confidentialité, relecture). En Île-de-France, les sessions se déroulent en présentiel, intra ou en session collective. Pour le détail des lieux et modalités, voir la page « Formation IA pour le BTP en Île-de-France ».',
       },
       {
         type: 'html',
@@ -895,7 +895,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           '<ul class="mt-4 list-disc pl-6 text-slate-600">' +
           '<li><a href="/blog/ia-memoire-technique-appel-offres-guide-2026">IA mémoire technique appel d’offres — guide complet 2026</a></li>' +
           '<li><a href="/formations/ia-appels-offre-btp">Formation « Répondre aux appels d’offres avec l’IA »</a> (Qualiopi, OPCO Constructys)</li>' +
-          '<li><a href="/formation-ia-btp-ile-de-france">Formation IA pour les pros du BTP en Île-de-France</a> — sessions intra (dans vos locaux) ou inter</li>' +
+          '<li><a href="/formation-ia-btp-ile-de-france">Formation IA pour les pros du BTP en Île-de-France</a> — sessions intra (dans vos locaux) ou en session collective</li>' +
           '</ul>',
       },
       {
@@ -995,7 +995,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Où se déroulent les formations IA pour le BTP en 2026 ?',
         content:
-          'Laure Olivié anime des formations présentiel uniquement · Île-de-France uniquement. Basée à Paris (75012), elle couvre Paris (75), Yvelines (78), Seine-et-Marne (77), Essonne (91), Hauts-de-Seine (92), Val-de-Marne (94), Seine-Saint-Denis (93), Val-d\'Oise (95) — intra ou inter.',
+          'Laure Olivié anime des formations présentiel uniquement · Île-de-France uniquement. Basée à Paris (75012), elle couvre Paris (75), Yvelines (78), Seine-et-Marne (77), Essonne (91), Hauts-de-Seine (92), Val-de-Marne (94), Seine-Saint-Denis (93), Val-d\'Oise (95) — intra ou en session collective.',
       },
       {
         type: 'faq',
@@ -1100,7 +1100,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Formation ChatGPT pour devis BTP : comment aller plus loin ?',
-        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié forme les dirigeants et équipes du BTP à automatiser leurs devis avec ChatGPT. La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (session 4 h), certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO), reprend ces prompts sur vos documents. ${formatProsFormesEtNoteQualiopi()} Présentiel : inter et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. Pour la méthode pilier (5 étapes, logiciels métier), voir <a href="${LINKS.blogIaDevisBatimentChiffrageAutomatise}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment : chiffrage automatisé</a>.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié forme les dirigeants et équipes du BTP à automatiser leurs devis avec ChatGPT. La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (session 4 h), certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO), reprend ces prompts sur vos documents. ${formatProsFormesEtNoteQualiopi()} Présentiel : session collective et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. Pour la méthode pilier (5 étapes, logiciels métier), voir <a href="${LINKS.blogIaDevisBatimentChiffrageAutomatise}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment : chiffrage automatisé</a>.</p>`,
       },
       {
         type: 'faq',
@@ -1418,7 +1418,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Comment se former à l’automatisation des comptes rendus de chantier',
-        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié propose une formation IA conduite de travaux (7 h) ou les bases (4 h), certifiée Qualiopi, avec un module dédié aux comptes rendus : prompts personnalisés, exercices sur vos documents réels, modèles réutilisables et rappels sur la confidentialité. Le cas d'usage dédié est sur la page <a href="${LINKS.iaCompteRenduChantier}" class="text-[var(--accent)] font-medium underline">IA compte-rendu de chantier</a> ; pour le gain de temps côté conduite de travaux, voir aussi comment <a href="${LINKS.blogCommentIaGagne5hConducteursTravaux}" class="text-[var(--accent)] font-medium underline">l'IA fait gagner 5 h aux conducteurs de travaux</a>. Sessions en présentiel en Île-de-France ; formations intra (dans vos locaux) ou inter au même tarif HT / participant. Financement : vos droits à la formation et les dispositifs entreprise (dont Constructys) sont mobilisables selon les barèmes et plafonds en vigueur au moment du dossier. ${formatFinancementConstructysPlafondsRenvoiHtml()}</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié propose une formation IA conduite de travaux (7 h) ou les bases (4 h), certifiée Qualiopi, avec un module dédié aux comptes rendus : prompts personnalisés, exercices sur vos documents réels, modèles réutilisables et rappels sur la confidentialité. Le cas d'usage dédié est sur la page <a href="${LINKS.iaCompteRenduChantier}" class="text-[var(--accent)] font-medium underline">IA compte-rendu de chantier</a> ; pour le gain de temps côté conduite de travaux, voir aussi comment <a href="${LINKS.blogCommentIaGagne5hConducteursTravaux}" class="text-[var(--accent)] font-medium underline">l'IA fait gagner 5 h aux conducteurs de travaux</a>. Sessions en présentiel en Île-de-France ; formations intra (dans vos locaux) ou en session collective au même tarif HT / participant. Financement : vos droits à la formation et les dispositifs entreprise (dont Constructys) sont mobilisables selon les barèmes et plafonds en vigueur au moment du dossier. ${formatFinancementConstructysPlafondsRenvoiHtml()}</p>`,
       },
       {
         type: 'paragraph',
@@ -1828,7 +1828,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Se former à l’analyse de CCTP avec l’IA',
         content:
-          `Laure Olivié propose la formation IA appels d'offres BTP (7 h), certifiée Qualiopi, pour l'analyse de DCE : méthode en cinq étapes sur vos documents, prompts personnalisés selon votre corps de métier, confidentialité et choix d'outil. Sessions en présentiel en Île-de-France ; formations intra ou inter au même tarif HT / participant (grille catalogue). Partenaires et références : FFB Grand Paris, FFB Île-de-France (78, 91, 95), FFB Île-de-France Est, CSFE. ${formatProsFormesEtNoteQualiopi()}`,
+          `Laure Olivié propose la formation IA appels d'offres BTP (7 h), certifiée Qualiopi, pour l'analyse de DCE : méthode en cinq étapes sur vos documents, prompts personnalisés selon votre corps de métier, confidentialité et choix d'outil. Sessions en présentiel en Île-de-France ; formations intra ou en session collective au même tarif HT / participant (grille catalogue). Partenaires et références : FFB Grand Paris, FFB Île-de-France (78, 91, 95), FFB Île-de-France Est, CSFE. ${formatProsFormesEtNoteQualiopi()}`,
       },
       {
         type: 'html',

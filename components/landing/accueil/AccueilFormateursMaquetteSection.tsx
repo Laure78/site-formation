@@ -41,7 +41,7 @@ export function AccueilFormateursMaquetteSection() {
         <AccueilMaquetteHeading
           id="accueil-formateurs-title"
           title="Nos formateurs IA spécialisés BTP"
-          description="Laure Olivié et l’équipe pédagogique animent vos sessions en présentiel — inter en Île-de-France, intra dans vos locaux. Profils, programmes et zones d’intervention par formateur sur la page dédiée."
+          description="Laure Olivié et l’équipe pédagogique animent vos sessions en présentiel — session collective en Île-de-France, intra dans vos locaux. Profils, programmes et zones d’intervention par formateur sur la page dédiée."
         />
       </div>
 

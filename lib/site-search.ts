@@ -107,7 +107,7 @@ function buildStaticPages(): SiteSearchEntry[] {
     {
       id: 'page-idf',
       title: 'Formation IA BTP Île-de-France',
-      description: 'Présentiel intra (dans vos locaux) ou inter — tous départements franciliens.',
+      description: 'Présentiel en intra (dans vos locaux) ou en session collective — tous départements franciliens.',
       href: LINKS.formationIleDeFrance,
       kind: 'page',
       keywords: 'ile de france paris 75 78 91 92 93 94 95 77',

@@ -378,7 +378,7 @@ export function FormationIaBtpDepartementLanding({ config }: { config: Formation
         id={`faq-formation-ia-dept-${config.deptCode}`}
         items={deptFaqItems}
         title={`FAQ — formation IA appliquée au bâtiment ${crumbDept}`}
-        subtitle="Intra ou inter — présentiel, financement et calendrier."
+        subtitle="intra ou en session collective — présentiel, financement et calendrier."
       />
 
       <section className={`${OFC_SEC.whiteCompact} ofc-section--divide-0`}>
@@ -406,7 +406,7 @@ export function FormationIaBtpDepartementLanding({ config }: { config: Formation
           <h2 className="font-display text-2xl font-bold md:text-2xl">Réserver un créneau découverte</h2>
           <p className="mt-4 text-lg text-blue-100 md:text-xl">
             30 minutes pour cadrer votre besoin {locatif} ({config.deptCode}) — en présentiel, intra
-            ou inter selon vos contraintes.
+            ou en session collective selon vos contraintes.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <RdvLink

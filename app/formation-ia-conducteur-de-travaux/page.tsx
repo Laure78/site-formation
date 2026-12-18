@@ -397,7 +397,7 @@ export default function FormationIaConducteurDeTravauxPage() {
               Prenez RDV
             </h2>
             <p className="mt-3 leading-relaxed text-slate-600">
-              Session intra ou inter, équipe travaux ou conducteurs isolés — devis écrit sur demande.
+              Session intra ou en session collective, équipe travaux ou conducteurs isolés — devis écrit sur demande.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <CtaVisio src="landing-conducteur-fin" variant="primary" />

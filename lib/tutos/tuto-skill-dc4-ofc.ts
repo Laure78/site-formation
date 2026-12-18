@@ -358,7 +358,7 @@ Génère :
       'On construit ton skill DC4 sur tes propres marchés et sous-traitants',
       'On le calibre : rubriques, contrôles de cohérence, pièces, paiement direct',
       'Tu repars avec une compétence opérationnelle et des DC4 prêts à signer',
-      'Format : 4 h · intra-entreprise ou session inter · Organisme certifié Qualiopi',
+      'Format : 4 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
     ],
   },
 };

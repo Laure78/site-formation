@@ -51,7 +51,7 @@ const BLOG_CATEGORY_INTROS: Record<BlogCategoryId, string> = {
   'appels-offres':
     'Mémoire technique, CCTP, plans d’exécution et DCE : l’IA prépare, vous validez avant envoi.',
   financement:
-    'Constructys, OPCO Atlas, format inter ou intra : les étapes pour financer une formation IA Qualiopi.',
+    'Constructys, OPCO Atlas, format session collective ou intra : les étapes pour financer une formation IA Qualiopi.',
   productivite:
     'Mails, Excel, relances, DOE et échéances : gagner du temps sur l’administratif chantier et bureau.',
   metiers:

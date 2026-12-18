@@ -56,7 +56,7 @@ export function DatesLieuxSessionDialog({
       ? `Demande d'inscription — ${formationTitle}${sessionDateLabel ? ` — session du ${sessionDateLabel}` : ''}.\nMerci de confirmer les places disponibles et la suite (convention, convocation).`
       : mode === 'waitlist'
         ? `Je souhaite être informé(e) si une place se libère ou pour une prochaine session : ${formationTitle}${sessionDateLabel ? ` (${sessionDateLabel})` : ''}.`
-        : `Proposition de date / période pour la formation : ${formationTitle}.\nMerci de me recontacter pour organiser une session inter ou intra en Île-de-France.`;
+        : `Proposition de date / période pour la formation : ${formationTitle}.\nMerci de me recontacter pour organiser une session collective ou intra en Île-de-France.`;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -185,7 +185,7 @@ export function DatesLieuxSessionDialog({
                     <label className="block text-sm">
                       Format
                       <select name="format" defaultValue="indetermine" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2">
-                        <option value="inter">Inter-entreprises</option>
+                        <option value="inter">Sessions collectives</option>
                         <option value="intra">Intra-entreprise</option>
                         <option value="indetermine">À définir</option>
                       </select>

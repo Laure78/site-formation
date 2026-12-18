@@ -169,7 +169,7 @@ export type CasClientFiche = {
 
 /** Ligne Format — présentiel IDF, siège inter depuis site-config. */
 export function casClientFormatLine(): string {
-  return `formation en présentiel en ${SITE_AREA_SERVED_LABEL}, en inter à ${siteSiegeParis12()} ou en intra dans vos locaux, avec ${SITE.marque} et l'équipe d'${SITE.raisonSociale} (certifié Qualiopi).`;
+  return `formation en présentiel en ${SITE_AREA_SERVED_LABEL}, en session collective à ${siteSiegeParis12()} ou en intra dans vos locaux, avec ${SITE.marque} et l'équipe d'${SITE.raisonSociale} (certifié Qualiopi).`;
 }
 
 export function casClientByline(dateModified: string = CAS_CLIENTS_DATE_MODIFIED): string {
@@ -347,7 +347,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         question: 'Formation possible pour une petite équipe ?',
         answer:
-          'Le minimum est désormais de 5 participants par session ; une petite équipe peut rejoindre une session inter à Paris 12e.',
+          'Le minimum est désormais de 5 participants par session ; une petite équipe peut rejoindre une session collective à Paris 12e.',
       },
     ],
     formationsLiees: [
@@ -435,7 +435,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         question: 'Est-il possible d’organiser une formation dans les locaux de l’entreprise ?',
         answer:
-          'Oui, en intra-entreprise en Île-de-France (présentiel). Les tarifs catalogue sont identiques en inter et en intra. Prise en charge OPCO/Constructys selon éligibilité.',
+          'Oui, en intra-entreprise en Île-de-France (présentiel). Les tarifs catalogue sont identiques en session collective et en intra. Prise en charge OPCO/Constructys selon éligibilité.',
       },
     ],
     formationsLiees: [
@@ -752,12 +752,12 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       "Menuiserie et charpente avec la CPB (FFB) : devis DTU, DOE, PV et communication formés à l’IA. Session présentiel à Paris, organisme Qualiopi.",
     h1: "Métiers du bois : la Chambre des Professionnels du Bois (FFB) forme ses adhérents à l'IA",
     enBref:
-      "En septembre 2026, la CPB · FFB a organisé deux sessions inter-entreprises de 4 h à Paris avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Dirigeants d'entreprises de menuiserie, charpente, agencement et parquets, chargés d'affaires et fonctions support ont appliqué l'IA à leurs devis, documents de chantier et communication.",
+      "En septembre 2026, la CPB · FFB a organisé deux sessions collectives de 4 h à Paris avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Dirigeants d'entreprises de menuiserie, charpente, agencement et parquets, chargés d'affaires et fonctions support ont appliqué l'IA à leurs devis, documents de chantier et communication.",
     sections: [
       {
         title: 'Profil & Contexte',
         paragraphs: [
-          'Chambre des Professionnels du Bois (CPB · FFB) : sessions inter pour adhérents menuiserie, charpente, agencement et parquets, en présentiel à Paris.',
+          'Chambre des Professionnels du Bois (CPB · FFB) : sessions collectives pour adhérents menuiserie, charpente, agencement et parquets, en présentiel à Paris.',
         ],
       },
       {
@@ -770,7 +770,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         title: 'Solution IA déployée',
         bullets: [
-          'Deux sessions inter de 4 h : fondamentaux, RGPD, devis et chiffrage, documents de chantier, communication.',
+          'Deux sessions collectives de 4 h : fondamentaux, RGPD, devis et chiffrage, documents de chantier, communication.',
           'Ateliers sur documents métier (bordereaux, CCTP, notes vocales) avec relecture humaine des références DTU.',
         ],
       },
@@ -812,22 +812,22 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     hub: {
       metier: 'Menuiserie, charpente (CPB · FFB)',
       besoinPrincipal: 'Devis DTU, DOE, communication',
-      format: 'Inter, 2 sessions',
+      format: 'Session collective, 2 sessions',
     },
   },
   {
     slug: 'ia-entreprises-batiment-ffb',
     metaTitle: 'Cas client : IA bâtiment avec la FFB | Laure Olivié',
     metaDescription:
-      "Sessions inter FFB en Île-de-France : dirigeants, chefs de chantier et assistantes formés à l’IA pour devis, DOE, planning et réseaux sociaux.",
-    h1: "Entreprises du bâtiment : des sessions inter avec la FFB pour démarrer avec l'IA",
+      "Sessions collectives FFB en Île-de-France : dirigeants, chefs de chantier et assistantes formés à l’IA pour devis, DOE, planning et réseaux sociaux.",
+    h1: "Entreprises du bâtiment : des sessions collectives avec la FFB pour démarrer avec l'IA",
     enBref:
-      "Avec la FFB, Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) anime en Île-de-France des sessions inter-entreprises de 4 h pour les entreprises du bâtiment de tous corps d'état. Chefs d'entreprise, chefs de chantier, conducteurs de travaux et assistantes y travaillent sur leurs propres devis et documents.",
+      "Avec la FFB, Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi) anime en Île-de-France des sessions collectives de 4 h pour les entreprises du bâtiment de tous corps d'état. Chefs d'entreprise, chefs de chantier, conducteurs de travaux et assistantes y travaillent sur leurs propres devis et documents.",
     sections: [
       {
         title: 'Profil & Contexte',
         paragraphs: [
-          "Sessions inter organisées avec la FFB en Île-de-France : TPE et PME du bâtiment de tous corps d'état (chefs d'entreprise, chefs de chantier, conducteurs de travaux, assistantes).",
+          "Sessions collectives organisées avec la FFB en Île-de-France : TPE et PME du bâtiment de tous corps d'état (chefs d'entreprise, chefs de chantier, conducteurs de travaux, assistantes).",
         ],
       },
       {
@@ -840,7 +840,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         title: 'Solution IA déployée',
         bullets: [
-          'Session inter de 4 h : fondamentaux, méthode de prompt, devis et chiffrage, gestion de chantier, visibilité.',
+          'Session collective de 4 h : fondamentaux, méthode de prompt, devis et chiffrage, gestion de chantier, visibilité.',
           'Travail sur les documents apportés par les participants, avec vérification humaine systématique.',
         ],
       },
@@ -861,7 +861,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     faq: [
       {
         question: 'Une entreprise peut-elle inscrire une seule personne ?',
-        answer: 'Oui, via les sessions inter organisées avec la FFB.',
+        answer: 'Oui, via les sessions collectives organisées avec la FFB.',
       },
       {
         question: "Faut-il être à l'aise en informatique ?",
@@ -883,7 +883,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     hub: {
       metier: "Tous corps d'état (FFB)",
       besoinPrincipal: 'Devis, administratif, visibilité',
-      format: 'Inter, 4 h',
+      format: 'Session collective, 4 h',
     },
   },
 

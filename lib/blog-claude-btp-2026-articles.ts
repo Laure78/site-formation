@@ -224,7 +224,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
       {
         type: 'cta',
         content:
-          'Vous souhaitez une session en présentiel (intra (dans vos locaux) ou inter) pour déployer ces assistants avec vos équipes ?',
+          'Vous souhaitez une session en présentiel (intra (dans vos locaux) ou en session collective) pour déployer ces assistants avec vos équipes ?',
         formationHref: '/formations',
       },
     ],
@@ -399,8 +399,8 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
         type: 'html',
         title: 'Formation pratique et financement',
         content: `<figure class="my-6">
-<img src="${IMG}/guide-claude-btp-formation-ia-btp-cta.webp" alt="Formation IA au service du BTP : 4h pratiques, inter intra, financement OPCO Constructys, Qualiopi, laureolivie.fr" class="w-full rounded-xl border border-slate-200 shadow-sm" loading="lazy" width="1200" height="675" />
-<figcaption class="mt-2 text-center text-sm text-slate-500">« L’IA au service du BTP » — session 4 h, intra (dans vos locaux) ou inter, éligibilité Constructys selon dossier.</figcaption>
+<img src="${IMG}/guide-claude-btp-formation-ia-btp-cta.webp" alt="Formation IA au service du BTP : 4h pratiques, session collective ou intra, financement OPCO Constructys, Qualiopi, laureolivie.fr" class="w-full rounded-xl border border-slate-200 shadow-sm" loading="lazy" width="1200" height="675" />
+<figcaption class="mt-2 text-center text-sm text-slate-500">« L’IA au service du BTP » — session 4 h, intra (dans vos locaux) ou en session collective, éligibilité Constructys selon dossier.</figcaption>
 </figure>`,
       },
       {

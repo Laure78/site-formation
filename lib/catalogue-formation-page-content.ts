@@ -604,9 +604,9 @@ const NIV_05: CatalogueFormationPageContent = {
     `${formationDureeAfficheeParNiveau(2)} (1 journée)`,
     '70 % de pratique',
     '6 modules — conception à réception',
-    `${getFormationByCode('NIV-05')!.effectifMin} à ${getFormationByCode('NIV-05')!.effectifMax} participants en inter`,
+    `${getFormationByCode('NIV-05')!.effectifMin} à ${getFormationByCode('NIV-05')!.effectifMax} participants en session collective`,
     SITE_FORMATION_MODALITE_ENCART,
-    'Intra et inter-entreprises',
+    'Intra et sessions collectives',
   ],
   quickFactsLevel: formationNiveauOfficielLabel(2),
   practiceShare: '70 %',
@@ -718,7 +718,7 @@ const NIV_05: CatalogueFormationPageContent = {
     ...DEFAULT_FINAL_CTA,
     title: 'Vous souhaitez former votre équipe MOE à l’IA ?',
     description:
-      'Réservez une visio découverte ou demandez un devis pour une session intra ou inter — réponse sous 48 h ouvrées.',
+      'Réservez une visio découverte ou demandez un devis pour une session intra ou une session collective — réponse sous 48 h ouvrées.',
   },
 };
 
@@ -775,7 +775,7 @@ const NIV_10: CatalogueFormationPageContent = {
     { iaAide: 'Aider à préparer des exports', validation: 'Valider le format avec le destinataire' },
     { iaAide: 'Aider à sauvegarder et documenter', validation: 'Garder la responsabilité du projet' },
   ],
-  interExtraBullets: [`Session inter — 14 heures — 2 jours, ${DEV_WEB_IA_EFFECTIF_LABEL}`],
+  interExtraBullets: [`Session collective — 14 heures — 2 jours, ${DEV_WEB_IA_EFFECTIF_LABEL}`],
   intraExtraBullets: ['Session intra en présentiel dans vos locaux en Île-de-France'],
   publicPrerequisites: [
     {
@@ -800,10 +800,10 @@ const NIV_13: CatalogueFormationPageContent = {
   parcoursKind: 'usages-ia-btp',
   levelBadgeLabel: 'Niveau 3 · Approfondi',
   heroPublicLine:
-    'Présentiel en inter-entreprises (Paris 12e) ou intra-entreprise dans les locaux de l’entreprise — Île-de-France · 14 h sur 2 jours, dont 10 h de pratique.',
+    'Présentiel en sessions collectives (Paris 12e) ou intra-entreprise dans les locaux de l’entreprise — Île-de-France · 14 h sur 2 jours, dont 10 h de pratique.',
   heroFacts: [
     '14 h sur 2 jours (dont 10 h de pratique)',
-    'Présentiel inter et intra — Île-de-France',
+    'Présentiel en session collective et intra — Île-de-France',
     'Make · Claude Code ou Codex',
     'Prototype testé en atelier',
   ],
@@ -890,7 +890,7 @@ const NIV_14: CatalogueFormationPageContent = {
   parcoursKind: 'usages-ia-btp',
   levelBadgeLabel: 'Niveau 3 · Approfondi',
   heroPublicLine:
-    `Présentiel en inter-entreprises et en intra-entreprise — ${SITE_FORMATION_MODALITE_ENCART}.`,
+    `Présentiel en sessions collectives et en intra-entreprise — ${SITE_FORMATION_MODALITE_ENCART}.`,
   heroFacts: [
     '14 h sur 2 jours',
     'Dont 10 h de pratique',
@@ -1021,12 +1021,12 @@ const NIV_09: CatalogueFormationPageContent = {
   programModules: programmeModulesFromOfc('NIV-09'),
   pdfHref: LINKS.pdfProgrammeAssistantsIaPersonnalisesBtp,
   interExtraBullets: [
-    'Inter-entreprises : sessions collectives en Île-de-France',
+    'Sessions collectives en Île-de-France',
     `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV09_HT)}, sous réserve de validation fiscale (${MENTIONS_TVA_REGIMES_COURT})`,
   ],
   intraExtraBullets: [
     'Intra-entreprise : dans vos locaux en Île-de-France',
-    `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV09_HT)}, même grille qu’en inter (${MENTIONS_TVA_REGIMES_COURT})`,
+    `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV09_HT)}, même grille qu’en session collective (${MENTIONS_TVA_REGIMES_COURT})`,
   ],
   iaLimits: [
     { iaAide: 'Rédiger brouillons (devis, CR, courriers, synthèses DCE)', validation: 'Relire et valider avant envoi client ou marché' },
@@ -1138,7 +1138,7 @@ const NIV_11: CatalogueFormationPageContent = {
     'Journée dans vos locaux en Île-de-France, sur vos consultations',
   ],
   interExtraBullets: [
-    `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}, sous réserve d’une session inter ouverte`,
+    `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}, sous réserve d’une session collective ouverte`,
   ],
   hideHeroEnBref: true,
   programmeHeading: 'Le programme de la formation (7 h)',
@@ -1235,9 +1235,9 @@ const NIV_12: CatalogueFormationPageContent = {
     `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} — exonération de TVA, art. 261-4-4°-a du CGI`,
     'Demi-journée dans vos locaux en Île-de-France, sur les dossiers du cabinet',
   ],
-  interExtraBullets: ['Session inter sur demande — contactez-nous pour connaître les prochaines dates'],
+  interExtraBullets: ['Session collective sur demande — contactez-nous pour connaître les prochaines dates'],
   priceLabelOverride: {
-    inter: 'Session inter sur demande',
+    inter: 'Session collective sur demande',
     intra: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT),
   },
   programIntro: '4 h · 70 % pratique · ateliers sur les dossiers du cabinet (anonymisés si besoin).',

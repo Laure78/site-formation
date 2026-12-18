@@ -27,7 +27,7 @@ export const DEV_WEB_IA_FORMAT_VALUES = ['inter', 'intra', 'indetermine'] as con
 export type DevWebIaFormatValue = (typeof DEV_WEB_IA_FORMAT_VALUES)[number];
 
 export const DEV_WEB_IA_FORMAT_LABELS: Record<DevWebIaFormatValue, string> = {
-  inter: 'Session interentreprises',
+  inter: 'Session collective',
   intra: 'Session intra-entreprise',
   indetermine: 'Je ne sais pas encore',
 };

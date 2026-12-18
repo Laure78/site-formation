@@ -149,13 +149,13 @@ export const SITE_FORMATION_MODALITE_DETAIL = siteFormationModaliteDetail();
 /** Suffixe lieu pour mini-cartes « Format · Présentiel · … ». */
 export const SITE_FORMATION_LOCATION_LABEL = SITE_FORMATION_MODALITE_ENCART;
 
-/** Libellé court sessions inter — sans adresse fixe (lieu communiqué à l’inscription). */
+/** Libellé court sessions collectives — sans adresse fixe (lieu communiqué à l’inscription). */
 export const SITE_INTER_LIEU_COURT = siteInterLieuCourt();
 
-/** Lieu des sessions inter-entreprises (texte complet). */
+/** Lieu des sessions collectives (texte complet). */
 export const SITE_INTER_LIEU = siteInterLieu();
 
-/** Variante « Inter : … » (catalogue Qualiopi). */
+/** Variante « Session collective : … » (catalogue Qualiopi). */
 export const SITE_INTER_LIEU_PREFIX = siteInterLieuPrefix();
 
 /** Déplacement depuis le siège (pages départements). */
@@ -280,7 +280,7 @@ export const SITE_FUNDING_COPY = {
   opcoAtlasEtEpSelonEligibilite:
     'Prise en charge OPCO Atlas ou OPCO EP selon votre convention collective et les critères du financeur.',
   cpfIneligible: 'Non éligible au CPF',
-  pasFormationIndividuelle: 'Pas de formation individuelle : sessions en entreprise (intra ou inter).',
+  pasFormationIndividuelle: 'Pas de formation individuelle : sessions en entreprise (intra ou dates programmées).',
   pasSubrogation: SITE_PAYMENT_COPY.subrogationOpco,
   etudeFinancement:
     'Une prise en charge OPCO peut être étudiée selon votre situation et les critères du financeur.',
@@ -303,7 +303,7 @@ export const SITE_TVA_FORMATION = {
     'https://bofip.impots.gouv.fr/bofip/1436-les-operations-exonerees-de-tva-sans-droit-a-deduction/les-exonerations-legales.html',
 } as const;
 
-/** Libellé intra — grille identique à l’inter (financement, parcours, pages commerciales). */
+/** Libellé intra — grille identique à la session collective (financement, parcours, pages commerciales). */
 export const SITE_INTRA_TARIF_IDENTIQUE_COPY =
   'Tarif identique en intra-entreprise (dans vos locaux, en Île-de-France ou à Bordeaux, Lyon, Nantes, Rennes sur demande).' as const;
 
@@ -339,9 +339,9 @@ export function siteTarifsLlmsGrilleLigne(): string {
   const effectifMinFacturationNiv23 = 5;
   const plancherJournee = formatNumberFr(effectifMinFacturationNiv23 * participant4hNiveau2);
   return (
-    `Inter : ${participant4hNiveau1} € HT (débutant 4 h), ${participant4hNiveau2} € HT (avancé 7 h), ` +
+    `Session collective : ${participant4hNiveau1} € HT (débutant 4 h), ${participant4hNiveau2} € HT (avancé 7 h), ` +
     `${participant14hApprofondi} € HT (approfondi 14 h : applications métier et agents IA Make). ` +
-    `Maîtrise d’œuvre et AMO (7 h) : ${participant4hNiveau2} € HT / participant en inter comme en intra. ` +
+    `Maîtrise d’œuvre et AMO (7 h) : ${participant4hNiveau2} € HT / participant en session collective comme en intra. ` +
     `Niveaux 2 et 3 : ${participant4hNiveau2} € HT par participant et par journée (7 h), sur la base de ${effectifMinFacturationNiv23} participants minimum ; ` +
     `avec moins de ${effectifMinFacturationNiv23} participants, le tarif de ${effectifMinFacturationNiv23} participants s’applique (${plancherJournee} € HT la journée). ` +
     `TVA exonérée (art. 261-4-4°-a du CGI).`

@@ -5,7 +5,7 @@ import { LINKS } from '@/lib/internal-links';
 
 /** Accueil — activité, publics, usages, zone (HTML autorisé dans FAQ ; ici texte brut). */
 export const ACCUEIL_EN_BREF =
-  'Laure Olivié et son équipe forment les PME du bâtiment et des travaux publics en présentiel sur leurs documents BTP : devis, appels d’offres et suivi de chantier avec ChatGPT et Claude. Inter-entreprises ou intra dans vos locaux. Organisme certifié Qualiopi — prise en charge OPCO/Constructys selon éligibilité.';
+  'Laure Olivié et son équipe forment les PME du bâtiment et des travaux publics en présentiel sur leurs documents BTP : devis, appels d’offres et suivi de chantier avec ChatGPT et Claude. Sessions collectives ou intra dans vos locaux. Organisme certifié Qualiopi — prise en charge OPCO/Constructys selon éligibilité.';
 
 /** Six contrôles sur les sorties IA — guide AO BTP (synthèse HTML, alignée PDF 2026). */
 export const GUIDE_AO_CONTROLES_IA = [

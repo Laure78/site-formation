@@ -65,7 +65,7 @@ const ARTICLES: Article[] = [
     body: (
       <p>
         Les formations se déroulent en présentiel, dans les locaux de l&apos;entreprise cliente (intra)
-        ou dans des locaux mis à disposition par un partenaire organisateur (inter). Les règles
+        ou dans des locaux mis à disposition par un partenaire organisateur (session collective). Les règles
         d&apos;hygiène et de sécurité applicables sont celles en vigueur dans l&apos;établissement
         d&apos;accueil. Chaque stagiaire est tenu de prendre connaissance des consignes de sécurité, des
         issues de secours et des consignes d&apos;évacuation qui lui sont présentées en début de session,

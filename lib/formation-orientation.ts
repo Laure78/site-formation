@@ -348,7 +348,7 @@ export function computeOrientationRecommendation(
     effectifNote =
       effectif === 'equipe-6-plus'
         ? 'Pour six personnes ou plus, une session intra-entreprise en présentiel Île-de-France est souvent plus adaptée — à cadrer lors de l’échange.'
-        : 'Pour une petite équipe, le format intra ou inter selon vos calendriers peut être envisagé lors de l’échange.';
+        : 'Pour une petite équipe, le format intra ou en session collective selon vos calendriers peut être envisagé lors de l’échange.';
   }
 
   return { primary, complement, effectifNote };

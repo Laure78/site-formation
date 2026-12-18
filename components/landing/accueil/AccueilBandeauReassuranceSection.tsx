@@ -20,7 +20,7 @@ const ITEMS = [
   {
     icon: MapPin,
     title: '100 % présentiel',
-    detail: 'Inter et intra',
+    detail: 'session collective et intra',
   },
   {
     icon: Coins,

@@ -65,7 +65,7 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
       {
         key: 'zone',
         value: 'Île-de-France',
-        label: 'présentiel inter et intra',
+        label: 'présentiel en session collective et intra',
       },
     ],
     nav: [
@@ -135,7 +135,7 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
       headingId: 'marc-public-heading',
       title: 'À qui s’adressent les formations de Marc D. ?',
       items: MARC_PUBLIC_CIBLE,
-      modaliteLine: `Formations en présentiel, inter ou intra. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
+      modaliteLine: `Formations en présentiel, en session collective ou en intra. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
     },
     faq: {
       title: 'Questions fréquentes sur Marc D. et ses formations BTP',

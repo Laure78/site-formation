@@ -55,7 +55,7 @@ export function FormateurProfileZonesSection({ formateur, headingId, title }: Pr
         <p className={`${OFC_TYPE_BODY} mt-6 flex items-start gap-2 text-ofc-ink-muted`}>
           <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#377CF3]" aria-hidden />
           <span>
-            Formations en présentiel — inter et intra
+            Formations en présentiel — session collective et intra
             {hasMetropoles
               ? ' en Île-de-France, et intra sur demande dans les autres villes listées pour ce formateur.'
               : ' en Île-de-France, selon les programmes et disponibilités.'}

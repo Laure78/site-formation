@@ -24,7 +24,7 @@ export function FormationsCatalogueModalitesBar() {
         })}
       </ul>
       <p className="mt-4 text-center text-xs text-white/70 md:text-sm">
-        Sessions inter-entreprises et intra-entreprises — adaptation sur vos documents autorisés.
+        Sessions collectives et intra-entreprise — adaptation sur vos documents autorisés.
       </p>
     </section>
   );

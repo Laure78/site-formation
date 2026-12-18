@@ -36,7 +36,7 @@ export type TarifDureeHeures = 2 | 4 | 7 | 14;
 
 export const SESSION_DUREE_LIBELLE = FORMATION_NIV01.duree;
 
-/** Grille HT / participant — inter et intra identiques (pages commerciales, intra). */
+/** Grille HT / participant — session collective et intra identiques (pages commerciales, intra). */
 export function libelleGrilleTarifCatalogueHtParticipant(): string {
   return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (niveau 1 · 4 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (niveau 2 · 7 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} (niveau 3 · 14 h) — ${libelleEffectifCatalogueGrille()}. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`;
 }
@@ -61,7 +61,7 @@ export const TARIF_INTRA_7H_HT = TARIF_PARTICIPANT_NIV10_HT;
 /** @deprecated Ancien forfait session 14 h. */
 export const TARIF_INTRA_14H_HT_FROM = 600;
 
-/* ── Alias historiques (inter) — désormais = tarif participant catalogue ── */
+/* ── Alias historiques (session collective) — désormais = tarif participant catalogue ── */
 /** @deprecated Préférer TARIF_PARTICIPANT_NIV10_HT ou la formation concernée. */
 export const TARIF_INTER_4H_HT_FROM = TARIF_PARTICIPANT_NIV01_HT;
 /** @deprecated Préférer TARIF_PARTICIPANT_NIV10_HT. */
@@ -245,7 +245,7 @@ export const LIBELLE_EFFECTIF_GROUPE = `Groupe de ${EFFECTIF_GROUPE_MAX} partici
 export const MODALITE_POSITIONNEMENT = modalitePositionnementCourt();
 
 export const MODALITE_INTRA_ENTREPRISE =
-  'intra (dans vos locaux) ou en inter-entreprises' as const;
+  'intra (dans vos locaux) ou en session collective' as const;
 
 export const PERIMETRE_FORMATIONS_COURT = MODALITE_POSITIONNEMENT;
 

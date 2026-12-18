@@ -61,8 +61,8 @@ export function FormationTarifsModalitesSection({ catalogueRef }: Props) {
               </p>
               <p className="mt-2 text-base font-semibold text-slate-800">{effectifLabel}</p>
               <p className="mt-2 text-sm text-slate-600">
-                Durée : {formation.duree}. Sessions collectives — dans vos locaux ou en
-                inter-entreprises selon les dates.
+                Durée : {formation.duree}. Intra dans vos locaux ou sessions collectives
+                selon les dates.
               </p>
               {isNiveau23 ? (
                 <p className="mt-3 text-sm leading-relaxed text-slate-700">

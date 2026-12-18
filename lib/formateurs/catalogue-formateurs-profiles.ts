@@ -218,7 +218,7 @@ const CHRISTOPHE_DELGERY: FormateurProfile = {
     'Automatisation et agents IA — Millenium (2026, 120 h)',
   ],
   modalite:
-    'Formations en présentiel — Île-de-France (inter et intra) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes, selon les programmes et disponibilités.',
+    'Formations en présentiel — Île-de-France (session collective et intra) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes, selon les programmes et disponibilités.',
   portrait: photoPortrait(PHOTOS.formateurChristopheDelgery),
   status: 'confirmed',
   publie: true,

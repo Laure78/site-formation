@@ -257,6 +257,6 @@ export const LAURE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   zonesTitle: 'Les zones d’intervention de Laure Olivié',
   closingHeadingId: 'laure-closing-cta',
   audienceModaliteLine:
-    'Formations en présentiel en Île-de-France — inter ou intra, prise en charge OPCO selon éligibilité.',
+    'Formations en présentiel en Île-de-France — session collective ou intra, prise en charge OPCO selon éligibilité.',
   getFaqItems: getLaureOlivieFaqItems,
 };

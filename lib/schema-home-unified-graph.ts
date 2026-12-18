@@ -123,7 +123,7 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
           price: priceStr,
           priceCurrency: 'EUR',
           availability: 'https://schema.org/InStock',
-          category: 'Inter-entreprises',
+          category: 'Sessions collectives',
           eligibleRegion: { '@type': 'Country', name: 'France' },
           url: `${base}${LINKS.formationIaBtpNiveau1BatimentTp}`,
         },

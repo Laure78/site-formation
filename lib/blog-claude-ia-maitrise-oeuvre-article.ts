@@ -60,7 +60,7 @@ export const blogArticleClaudeIaMaitriseOeuvre: BlogArticle = {
     {
       question: "Existe-t-il une formation IA dédiée aux maîtres d'œuvre ?",
       answer:
-        "Oui. La formation « L'IA au service des maîtres d'œuvre » dure 4 heures, en présentiel en Île-de-France, en inter à Paris 12e ou dans vos locaux.",
+        "Oui. La formation « L'IA au service des maîtres d'œuvre » dure 4 heures, en présentiel en Île-de-France, en session collective à Paris 12e ou dans vos locaux.",
     },
     {
       question: 'Comment financer cette formation ?',

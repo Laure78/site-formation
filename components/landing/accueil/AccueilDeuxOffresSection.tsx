@@ -57,7 +57,7 @@ export function AccueilDeuxOffresSection() {
         align="start"
         eyebrow="Offre"
         title="Deux façons de faire progresser vos équipes avec l'IA"
-        description="Une formation courte pour démarrer vite, ou un parcours métier complet. Tout en présentiel avec l’équipe pédagogique — inter ou intra selon votre zone."
+        description="Une formation courte pour démarrer vite, ou un parcours métier complet. Tout en présentiel avec l’équipe pédagogique — session collective ou intra selon votre zone."
       />
 
       <RevealGroupShell

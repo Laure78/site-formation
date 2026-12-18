@@ -212,7 +212,7 @@ export const INTRA_PRATIQUE = {
     },
     {
       label: 'Tarif',
-      text: `Grille catalogue identique à l’inter : ${libelleGrilleTarifCatalogueHtParticipant()}`,
+      text: `Grille catalogue identique à la session collective : ${libelleGrilleTarifCatalogueHtParticipant()}`,
     },
     {
       label: 'Accessibilité',
@@ -227,8 +227,8 @@ export const INTRA_PRATIQUE = {
 
 export const INTRA_FAQ = [
   {
-    q: 'Quelle différence entre une formation intra et interentreprises ?',
-    a: 'Intra : une session réservée à une même entreprise. Inter : une session réunissant des participants de plusieurs entreprises.',
+    q: 'Quelle différence entre une formation intra et une session collective ?',
+    a: 'Intra : une session réservée à une même entreprise. Session collective : une session réunissant des participants de plusieurs entreprises.',
   },
   {
     q: 'Peut-on adapter les exercices à notre métier ?',
@@ -248,7 +248,7 @@ export const INTRA_FAQ = [
   },
   {
     q: 'Comment connaître le tarif ?',
-    a: `La grille catalogue est identique en intra et en inter : ${libelleGrilleTarifCatalogueHtParticipant()} Un devis détaille le montant total selon le programme et l’effectif retenus.`,
+    a: `La grille catalogue est identique en intra et en session collective : ${libelleGrilleTarifCatalogueHtParticipant()} Un devis détaille le montant total selon le programme et l’effectif retenus.`,
   },
 ] as const;
 

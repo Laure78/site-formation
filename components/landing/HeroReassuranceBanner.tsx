@@ -3,12 +3,9 @@ import Link from 'next/link';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { GoogleWordmark } from '@/components/landing/GoogleWordmark';
 import {
-  HERO_REASSURANCE_EXPERIENCE,
   HERO_REASSURANCE_FRANCE_NUM,
   HERO_REASSURANCE_GOOGLE,
-  HERO_REASSURANCE_PRESENTIEL,
   HERO_REASSURANCE_QUALIOPI,
-  HERO_REASSURANCE_SATISFACTION,
 } from '@/lib/hero-reassurance-banner';
 import styles from './HeroReassuranceBanner.module.css';
 
@@ -31,18 +28,15 @@ function GoogleStars({ rating }: { rating: number }) {
   );
 }
 
-/** Bandeau de réassurance du hero — grille 3×2, preuves sourcées uniquement. */
+/** Bandeau de réassurance du hero — preuves sourcées uniquement. */
 export function HeroReassuranceBanner() {
   const google = HERO_REASSURANCE_GOOGLE;
   const qualiopi = HERO_REASSURANCE_QUALIOPI;
   const franceNum = HERO_REASSURANCE_FRANCE_NUM;
-  const experience = HERO_REASSURANCE_EXPERIENCE;
-  const presentiel = HERO_REASSURANCE_PRESENTIEL;
-  const satisfaction = HERO_REASSURANCE_SATISFACTION;
 
   return (
     <aside className={styles.banner} aria-label="Preuves et garanties">
-      <ul className={styles.grid}>
+      <ul className={`${styles.grid}${qualiopi.visible ? ` ${styles.gridThree}` : ''}`}>
         <li className={styles.cell}>
           <ExternalLinkAnchor
             href={google.href}
@@ -98,33 +92,6 @@ export function HeroReassuranceBanner() {
               loading="eager"
             />
           </ExternalLinkAnchor>
-        </li>
-
-        <li className={styles.cell}>
-          <p className={styles.stat}>
-            <span className={styles.figure}>{experience.value}</span>
-            <span className={styles.statLabel}>{experience.label}</span>
-            <span className={styles.srOnly}>{experience.accessibleName}</span>
-          </p>
-        </li>
-
-        <li className={styles.cell}>
-          <p className={styles.stat}>
-            <span className={styles.figure}>{presentiel.value}</span>
-            <span className={styles.statLabel}>{presentiel.label}</span>
-          </p>
-        </li>
-
-        <li className={styles.cell}>
-          <Link href={satisfaction.href} className={styles.statLink}>
-            <span className={styles.stat}>
-              <span className={styles.figure}>{satisfaction.value}</span>
-              <span className={styles.statCopy}>
-                <span className={styles.statLabel}>{satisfaction.label}</span>
-                <span className={styles.statDetail}>{satisfaction.detail}</span>
-              </span>
-            </span>
-          </Link>
         </li>
       </ul>
     </aside>

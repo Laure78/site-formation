@@ -343,7 +343,7 @@ d'ouvrage. Ne modifie rien sans mon accord.`,
       'On construit ton skill SOGED sur tes propres chantiers et filières',
       'On le calibre : ratios, réglementation, modèles de tes maîtres d’ouvrage',
       'Tu repars avec une compétence opérationnelle et un SOGED prêt à signer',
-      'Format : 4 h · intra-entreprise ou session inter · Organisme certifié Qualiopi',
+      'Format : 4 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
     ],
   },
 };

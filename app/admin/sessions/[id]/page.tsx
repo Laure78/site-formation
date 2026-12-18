@@ -448,7 +448,7 @@ export default async function SessionDetailPage({
                 )}
               />
               <span className="font-medium text-slate-700">
-                Publier sur /dates-et-lieux (inter, statut « Confirmée »)
+                Publier sur /dates-et-lieux (session collective, statut « Confirmée »)
               </span>
             </label>
             <input type="hidden" name="companyContactName" value={session.company_contact_name ?? ''} />

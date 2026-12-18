@@ -703,7 +703,7 @@ export function RetoursFormationsEstpLandingPage() {
               {[
                 'Organisme de formation certifié Qualiopi',
                 'Formations en présentiel en Île-de-France',
-                'Formations intra et inter-entreprises',
+                'Formations intra et sessions collectives',
                 'Cas pratiques adaptés aux métiers du BTP',
                 'Prise en charge OPCO/Constructys selon éligibilité',
               ].map((item) => (

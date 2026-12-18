@@ -171,7 +171,7 @@ export const PARCOURS_METIERS_FAQ = [
   },
   {
     q: 'Quel est le tarif d’un parcours métier ?',
-    a: `Chaque fiche parcours affiche le tarif inter du parcours complet (somme des modules obligatoires) et le prix HT / participant de chaque module. Grille : ${parcoursGrilleTarifsNiveauxLabel()}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Intra-entreprise : ${TARIF_INTRA_LIBELLE.toLowerCase()}.`,
+    a: `Chaque fiche parcours affiche le tarif session collective du parcours complet (somme des modules obligatoires) et le prix HT / participant de chaque module. Grille : ${parcoursGrilleTarifsNiveauxLabel()}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Intra-entreprise : ${TARIF_INTRA_LIBELLE.toLowerCase()}.`,
   },
   {
     q: 'Qui dispense les formations ?',

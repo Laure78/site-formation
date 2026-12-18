@@ -307,7 +307,7 @@ export default function FormationIATravauxPublicsLandingPage() {
               indiquons les repères à jour sur votre <strong>devis personnalisé</strong>.
             </p>
             <p>
-              Format : <strong>présentiel</strong> intra (dans vos locaux) ou inter en Île-de-France.
+              Format : <strong>présentiel</strong> intra (dans vos locaux) ou en session collective en Île-de-France.
               L&apos;objectif est que les participants repartent avec des modèles réutilisables sur leurs vrais
               dossiers — anonymisés si nécessaire.
             </p>
@@ -319,7 +319,7 @@ export default function FormationIATravauxPublicsLandingPage() {
             </li>
             <li className="flex gap-3 text-slate-700">
               <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={1.5} />
-              Inter / intra possible selon vos effectifs et vos chantiers
+              Session collective / intra possible selon vos effectifs et vos chantiers
             </li>
             <li className="flex gap-3 text-slate-700">
               <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={1.5} />

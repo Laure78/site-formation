@@ -81,7 +81,7 @@ const COURSE_JSON_LD = {
 const FAQ_IDF: FAQItem[] = [
   {
     q: 'Où se déroulent les formations en Île-de-France ?',
-    a: `Inter et intra en présentiel en Île-de-France : ${IDF_ZONE_INTERVENTION}. Siège OFC à Paris (75012). Hors IDF : intra sur demande à Bordeaux, Lyon, Nantes et Rennes — voir les pages métropoles du site.`,
+    a: `session collective et intra en présentiel en Île-de-France : ${IDF_ZONE_INTERVENTION}. Siège OFC à Paris (75012). Hors IDF : intra sur demande à Bordeaux, Lyon, Nantes et Rennes — voir les pages métropoles du site.`,
   },
   {
     q: 'La formation IA construction est-elle finançable par Constructys ?',
@@ -201,7 +201,7 @@ export default function FormationIaBtpIleDeFrancePage() {
                 formations IA pour le BTP
               </Link>
               — effectifs et tarifs à jour (ex. appels d&apos;offres : {LIBELLE_EFFECTIF_GROUPE_NIV02}). Présentiel
-              uniquement, sessions intra ou inter, sur {IDF_ZONE_INTERVENTION}. Le catalogue compte aussi une{' '}
+              uniquement, sessions intra ou en session collective, sur {IDF_ZONE_INTERVENTION}. Le catalogue compte aussi une{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 formation IA pour maîtres d&apos;œuvre
               </Link>{' '}
@@ -248,10 +248,10 @@ export default function FormationIaBtpIleDeFrancePage() {
         <section className={OFC_SEC.muted} aria-labelledby="intra-inter-idf">
           <div className="ofc-section-inner max-w-4xl">
             <h2 id="intra-inter-idf" className="font-display text-2xl font-bold text-slate-900 md:text-2xl">
-              intra ou inter, partout en Île-de-France
+              intra ou en session collective, partout en Île-de-France
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-              Sessions <strong>intra</strong> (dans vos locaux) ou <strong>inter</strong> en salle —{' '}
+              Sessions <strong>intra</strong> (dans vos locaux) ou <strong>session collective</strong> en salle —{' '}
               {IDF_ZONE_INTERVENTION}. Si votre besoin est centré sur la capitale,
               consultez la{' '}
               <Link href={LINKS.formationIaParis} className={OFC_LINK} title="Formation IA à Paris">
@@ -296,7 +296,7 @@ export default function FormationIaBtpIleDeFrancePage() {
               Cadrer votre formation IA en Île-de-France
             </h2>
             <p className="mt-3 text-blue-100">
-              30 min en visio : format intra ou inter, financement Constructys selon éligibilité, sans engagement.
+              30 min en visio : format intra ou en session collective, financement Constructys selon éligibilité, sans engagement.
             </p>
             <div className="mt-6">
               <CalendlyEmbed

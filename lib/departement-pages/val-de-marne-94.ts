@@ -12,7 +12,7 @@ export const DEPARTEMENT_VAL_DE_MARNE_94: DepartementPageData = {
   path: '/formation-ia-btp-val-de-marne-94',
   slug: 'val-de-marne-94',
   accroche:
-    "Sessions IA BTP en présentiel dans le Val-de-Marne (94), intra-entreprise (dans vos locaux) ou inter. Le sud-est francilien est traversé par les nouvelles lignes du Grand Paris Express : beaucoup d'opérations à coordonner, de résidences denses et de marchés mixtes public-privé autour de Créteil, Vitry, Ivry et Vincennes.",
+    "Sessions IA BTP en présentiel dans le Val-de-Marne (94), intra-entreprise (dans vos locaux) ou en session collective. Le sud-est francilien est traversé par les nouvelles lignes du Grand Paris Express : beaucoup d'opérations à coordonner, de résidences denses et de marchés mixtes public-privé autour de Créteil, Vitry, Ivry et Vincennes.",
   villes: [
     'Créteil',
     'Vincennes',
@@ -34,7 +34,7 @@ export const DEPARTEMENT_VAL_DE_MARNE_94: DepartementPageData = {
   faqLocale: [
     {
       q: 'Intervenez-vous à Créteil et alentours ?',
-      a: 'Oui, en intra (dans vos locaux) ou inter, partout dans le Val-de-Marne — Vitry, Ivry, Vincennes, Champigny et Maisons-Alfort inclus. Les délais depuis Paris (75012) se précisent au devis.',
+      a: 'Oui, en intra (dans vos locaux) ou en session collective, partout dans le Val-de-Marne — Vitry, Ivry, Vincennes, Champigny et Maisons-Alfort inclus. Les délais depuis Paris (75012) se précisent au devis.',
     },
     {
       q: "La formation aide-t-elle un conducteur de travaux au quotidien ?",

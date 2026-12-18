@@ -189,7 +189,7 @@ export function buildLaureOliviePageSpec(formateur: FormateurProfile): Formateur
       headingId: 'laure-public-heading',
       title: 'Publics accompagnés',
       items: LAURE_PUBLIC_CIBLE,
-      modaliteLine: `Formations en présentiel en Île-de-France — inter ou intra. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
+      modaliteLine: `Formations en présentiel en Île-de-France — session collective ou intra. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
     },
     faq: {
       title: 'Questions fréquentes sur Laure Olivié',

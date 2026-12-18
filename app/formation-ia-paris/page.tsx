@@ -114,7 +114,7 @@ const COURSE_JSON_LD = {
 const FAQ_PARIS: FAQItem[] = [
   {
     q: 'Intervenez-vous dans Paris intra-muros ?',
-    a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra (dans vos locaux) ou en inter — présentiel uniquement · Île-de-France uniquement. Arrondissements centre, est et ouest se traitent de la même façon. La petite et la grande couronne se cadrent aussi, selon le devis.',
+    a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra (dans vos locaux) ou en session collective — présentiel uniquement · Île-de-France uniquement. Arrondissements centre, est et ouest se traitent de la même façon. La petite et la grande couronne se cadrent aussi, selon le devis.',
   },
   {
     q: 'Comment se passe une session intra à Paris ?',
@@ -201,7 +201,7 @@ export default function FormationIaParisPage() {
 
             <p className="mt-4 text-base leading-relaxed text-slate-700 md:text-lg">
               Laure Olivié, organisme certifié Qualiopi, forme les équipes du bâtiment et de la
-              construction à Paris en présentiel (inter au 61 rue de Lyon, Paris 12e) : sessions de{' '}
+              construction à Paris en présentiel (session collective au 61 rue de Lyon, Paris 12e) : sessions de{' '}
               {DUREE_NIV01} sur vos devis, DCE et comptes rendus. Public : dirigeants, conducteurs de
               travaux, chargés d&apos;affaires, entreprises générales, maîtres d&apos;œuvre et fonctions
               support. Financement OPCO possible selon éligibilité.
@@ -254,7 +254,7 @@ export default function FormationIaParisPage() {
               <Link href={LINKS.formations} className={OFC_LINK} title="Catalogue formations IA pour le BTP">
                 formations IA pour le BTP
               </Link>{' '}
-              décline ces usages en sessions intra ou inter — organisme certifié Qualiopi ({DUREE_NIV01}, NIV-01).
+              décline ces usages en sessions intra ou en session collective — organisme certifié Qualiopi ({DUREE_NIV01}, NIV-01).
               Les équipes{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 maîtres d&apos;œuvre et MOE
@@ -377,7 +377,7 @@ export default function FormationIaParisPage() {
               Cadrer votre session présentielle à Paris
             </h2>
             <p className="mt-3 text-blue-100">
-              30 minutes de visio découverte : format intra ou inter, documents à apporter, financement
+              30 minutes de visio découverte : format intra ou en session collective, documents à apporter, financement
               Constructys selon éligibilité — sans engagement.
             </p>
             <div className="mt-6">
@@ -398,7 +398,7 @@ export default function FormationIaParisPage() {
               Où se déroulent les formations à Paris et en Île-de-France
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-              Les sessions ont lieu en présentiel, intra ou inter — {IDF_ZONE_INTERVENTION}. Basée à Paris
+              Les sessions ont lieu en présentiel, intra ou en session collective — {IDF_ZONE_INTERVENTION}. Basée à Paris
               (75012), Laure Olivié se déplace sur vos sites parisiens — bureaux d&apos;études, bases travaux ou
               locaux de l&apos;entreprise. Les temps de trajet se précisent selon l&apos;arrondissement et le trafic
               (temps indicatifs).
@@ -529,7 +529,7 @@ export default function FormationIaParisPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
               30 minutes pour cadrer une formation IA à Paris adaptée à votre équipe : documents à apporter,
-              format intra ou inter, financement selon éligibilité. Sans engagement.
+              format intra ou en session collective, financement selon éligibilité. Sans engagement.
             </p>
             <div className="mt-8">
               <CalendlyEmbed

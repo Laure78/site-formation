@@ -38,7 +38,7 @@ function SessionRow({ session, formationTitle }: { session: CataloguePublicSessi
 }
 
 /**
- * Sessions inter — dates issues du LMS (`courses.session_ends_on`) lorsqu’elles sont publiées.
+ * Sessions collectives — dates issues du LMS (`courses.session_ends_on`) lorsqu’elles sont publiées.
  */
 export async function TrainingSessionsSection({ formationTitle, formationSlug }: Props) {
   const sessions = await getCataloguePublicSessionsForSlug(formationSlug);
@@ -61,8 +61,8 @@ export async function TrainingSessionsSection({ formationTitle, formationSlug }:
       ) : (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
           <p className="text-base text-slate-700">
-            Aucune date inter-entreprises publiée pour le moment. Demandez un devis pour convenir d&apos;une session
-            inter ou intra dans votre entreprise.
+            Aucune date de session collective publiée pour le moment. Demandez un devis pour convenir
+            d&apos;une session collective ou intra dans votre entreprise.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <CtaDevis href={devisHref} className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 px-5 py-2.5 text-sm`} />

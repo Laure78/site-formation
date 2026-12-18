@@ -56,7 +56,7 @@ export function FormationCityPage({
   const summaryVille = [
     `IA BTP à ${ville} — devis, emails, appels d'offres, admin.`,
     `Session ${SESSION_DUREE_LIBELLE} · ${libelleTarifsDualCourt(4)} · organisme certifié Qualiopi.`,
-    `Présentiel ${regionLabel} — intra-entreprise et interentreprises selon calendrier.`,
+    `Présentiel ${regionLabel} — intra-entreprise et sessions collectives selon calendrier.`,
     'Financement Constructys selon éligibilité.',
   ];
   const voirAussiDept =

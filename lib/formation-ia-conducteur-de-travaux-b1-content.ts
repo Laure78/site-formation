@@ -165,10 +165,10 @@ export const CONDUCTEUR_LANDING_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Peut-on former toute l’équipe travaux en intra ?',
-    a: `Oui. Session intra dans vos locaux en Île-de-France (${IDF_ZONE_INTERVENTION}), contenu adapté à vos trames et process. Inter-entreprises au ${SITE_SIEGE_LIEU_COURT} selon calendrier. Demandez un devis via <a href="${LINKS.contact}">contact</a>.`,
+    a: `Oui. Session intra dans vos locaux en Île-de-France (${IDF_ZONE_INTERVENTION}), contenu adapté à vos trames et process. Sessions collectives au ${SITE_SIEGE_LIEU_COURT} selon calendrier. Demandez un devis via <a href="${LINKS.contact}">contact</a>.`,
   },
 ];
 
 export function conducteurLieuFormationParagraph(): string {
-  return `Sessions inter-entreprises au ${siteAdresseLigne()} (Paris 12e), ou intra dans vos locaux en Île-de-France : départements ${IDF_ZONE_INTERVENTION}. Présentiel uniquement — pas de formation à distance dans le catalogue IA BTP.`;
+  return `Sessions collectives au ${siteAdresseLigne()} (Paris 12e), ou intra dans vos locaux en Île-de-France : départements ${IDF_ZONE_INTERVENTION}. Présentiel uniquement — pas de formation à distance dans le catalogue IA BTP.`;
 }

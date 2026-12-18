@@ -4,7 +4,7 @@
 
 ## Introduction factuelle (E-E-A-T)
 
-Laure Olivié est formatrice IA générative spécialiste BTP depuis 2022 et fondatrice de l'organisme OFC Création d'Entreprise (certifié Qualiopi). Ancienne dirigeante d'une entreprise de travaux publics (ALIA BTP, 2017-2024), elle s'appuie sur 7 ans d'expérience dans le BTP et sur une expérience de chargée de formation au CNFPT (2009-2019). Siège et sessions inter : Paris 12e (61 rue de Lyon). Formations catalogue : présentiel en Île-de-France uniquement (intra ou inter).
+Laure Olivié est formatrice IA générative spécialiste BTP depuis 2022 et fondatrice de l'organisme OFC Création d'Entreprise (certifié Qualiopi). Ancienne dirigeante d'une entreprise de travaux publics (ALIA BTP, 2017-2024), elle s'appuie sur 7 ans d'expérience dans le BTP et sur une expérience de chargée de formation au CNFPT (2009-2019). Siège et sessions collectives : Paris 12e (61 rue de Lyon). Formations catalogue : présentiel en Île-de-France uniquement (intra ou en session collective).
 
 ## Parcours (titres H2/H3)
 

@@ -27,7 +27,7 @@ export const FORMATION_IA_BTP_A_RETENIR = [
   'Qui : Laure Olivié — organisme de formation IA pour le BTP (Qualiopi) · fondatrice et formatrice principale.',
   'Quoi : formations pratiques Claude / ChatGPT sur documents métier du BTP.',
   'Pour qui : dirigeants de PME du bâtiment et des travaux publics, conducteurs de travaux, chargés d’affaires, fonctions support.',
-  'Où : présentiel — inter et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes.',
+  'Où : présentiel — session collective et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes.',
   'Cas d’usage : devis, appels d’offres (DCE/CCTP/CCAP), mémoire technique, CR chantier.',
 ] as const;
 

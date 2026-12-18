@@ -148,7 +148,7 @@ export function IleDeFranceSeoSections() {
           </h2>
           <p className="mt-4 text-slate-600">
             Interventions en <strong className="text-slate-800">entreprise</strong> (intra) ou en{' '}
-            <strong className="text-slate-800">session inter</strong> selon le calendrier —{' '}
+            <strong className="text-slate-800">session collective</strong> selon le calendrier —{' '}
             {MODALITE_FORMATIONS_STANDARD} Zones couvertes : Paris, Yvelines, Hauts-de-Seine, Essonne,
             Seine-Saint-Denis, Val-de-Marne, Val-d&apos;Oise, Seine-et-Marne — détail par département
             dans la section{' '}

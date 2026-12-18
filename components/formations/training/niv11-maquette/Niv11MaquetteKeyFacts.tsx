@@ -37,7 +37,7 @@ export function Niv11MaquetteKeyFacts({ effectifMin, effectifMax }: Props) {
           ))}
         </div>
         <p className="mt-3 text-center text-xs text-slate-500 lg:text-left">
-          Même tarif HT / participant en intra et en inter — TVA exonérée, article 261-4-4°-a du CGI.
+          Même tarif HT / participant en intra et en session collective — TVA exonérée, article 261-4-4°-a du CGI.
         </p>
       </div>
     </section>

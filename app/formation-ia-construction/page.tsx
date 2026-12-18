@@ -138,7 +138,7 @@ export default function FormationIaConstructionPage() {
 
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-600">
             Laure Olivié, organisme certifié Qualiopi, forme les professionnels de la construction à
-            ChatGPT et Claude sur leurs documents réels. Sessions intra ou inter,{' '}
+            ChatGPT et Claude sur leurs documents réels. Sessions intra ou en session collective,{' '}
             {phraseSessionCataloguePresentielIdf()}. {FINANCEMENT_FORMULATION_PRUDENTE} La page{' '}
             <Link href={LINKS.formationIaBtpPillar} className="font-semibold text-[#377CF3] hover:underline">
               formation IA BTP
@@ -294,7 +294,7 @@ export default function FormationIaConstructionPage() {
             ) : (
               <> Le catalogue aide à choisir selon la fonction ;</>
             )}{' '}
-            la visio découverte permet de cadrer une session intra ou une inscription inter.
+            la visio découverte permet de cadrer une session intra ou une inscription en session collective.
           </p>
           <ul className="mt-6 space-y-5">
             {CONSTRUCTION_PROGRAMMES_ORIENTATION.map((item) => (
@@ -423,7 +423,7 @@ export default function FormationIaConstructionPage() {
           <CtaVisioBlock
             id="cta-final"
             title="Prendre RDV — 30 min"
-            subtitle="Cadrons ensemble vos enjeux DCE, chiffrage et coordination : format intra (dans vos locaux) ou inter, éligibilité Constructys, profils à former. Sans engagement."
+            subtitle="Cadrons ensemble vos enjeux DCE, chiffrage et coordination : format intra (dans vos locaux) ou en session collective, éligibilité Constructys, profils à former. Sans engagement."
             campaign="formation-ia-construction-final"
           />
           <p className="mt-6 text-sm text-slate-600">

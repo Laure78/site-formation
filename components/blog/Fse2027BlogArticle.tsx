@@ -428,7 +428,7 @@ export function Fse2027BlogArticle() {
               Avec un formateur (pas d&apos;e-learning ni d&apos;asynchrone) et suffisamment longue : une
               sensibilisation de 2 heures ne passera pas. C&apos;est le format de notre parcours{' '}
               <strong className="text-[#0F172A]">Approfondi (14 h)</strong>, en Île-de-France, en intra dans vos
-              locaux ou en inter.
+              locaux ou en session collective.
             </p>
             <ul className="mt-4 space-y-2">
               {[
@@ -458,7 +458,7 @@ export function Fse2027BlogArticle() {
             {[
               ['Durée', '14 h · 2 jours'],
               ['Format', 'Présentiel IDF'],
-              ['Modalité', 'Intra ou inter'],
+              ['Modalité', 'intra ou en session collective'],
               ['Tarif par participant', '620 € HT'],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between border-t border-[#E2E8F0] py-2 text-base">
@@ -619,7 +619,7 @@ export function Fse2027BlogArticle() {
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-base text-[#0F172A]">
               {[
                 { icon: MapPin, text: 'Présentiel — Île-de-France' },
-                { icon: Home, text: 'Intra et inter' },
+                { icon: Home, text: 'intra et session collective' },
                 { icon: Shield, text: 'Certifié Qualiopi' },
               ].map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-2">

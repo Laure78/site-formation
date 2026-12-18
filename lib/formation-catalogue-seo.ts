@@ -74,7 +74,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Apprenez à extraire les exigences d’un DCE, préparer les points de contrôle du chiffrage et structurer un mémoire technique avec l’aide de l’IA. Atelier pratique sur un dossier réel de l’entreprise.',
     metaDescription:
       `Formation IA appels d'offres BTP (${dureeCatalogueParCode('NIV-02')}) : analyse DCE, CCTP, mémoire technique avec ChatGPT ou Claude. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
-    enBref: `La formation IA appels d’offres BTP (NIV-02, ${dureeCatalogueParCode('NIV-02')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} en inter) construit une méthode guidée pour analyser un DCE (RC, CCTP, CCAP, DPGF), préparer une checklist de chiffrage et structurer un mémoire technique avec ChatGPT ou Claude. Présentiel Île-de-France, dossier fil rouge — ${QUALIOPI_MENTION}. L’IA assiste l’analyse ; le chiffrage et les engagements restent à valider par le professionnel.`,
+    enBref: `La formation IA appels d’offres BTP (NIV-02, ${dureeCatalogueParCode('NIV-02')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} en session collective) construit une méthode guidée pour analyser un DCE (RC, CCTP, CCAP, DPGF), préparer une checklist de chiffrage et structurer un mémoire technique avec ChatGPT ou Claude. Présentiel Île-de-France, dossier fil rouge — ${QUALIOPI_MENTION}. L’IA assiste l’analyse ; le chiffrage et les engagements restent à valider par le professionnel.`,
     publicTargets: [
       'Dirigeants de PME du BTP',
       'Responsables d’affaires et chargés d’études',
@@ -238,7 +238,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Charte IA, analyse des consultations, rapport d’analyse des offres et pilotage des intervenants avec ChatGPT et Claude — présentiel en Île-de-France.',
     metaDescription:
-      'Formation IA pour AMO bâtiment : analyse des offres et reporting au maître d’ouvrage. Présentiel inter et intra en Île-de-France, organisme certifié Qualiopi.',
+      'Formation IA pour AMO bâtiment : analyse des offres et reporting au maître d’ouvrage. Présentiel Île-de-France, Qualiopi. Visio découverte 30 min.',
     enBref: `Cette formation vise l’AMO d’opérations de construction et de programmation immobilière — pas l’AMOA informatique (assistance maîtrise d’ouvrage des systèmes d’information). Laure Olivié, via l’organisme de formation Laure Olivié (${QUALIOPI_MENTION}), forme les professionnels à analyser les consultations, structurer le rapport d’analyse des offres et le reporting au maître d’ouvrage avec ChatGPT et Claude. Session de ${dureeCatalogueParCode('NIV-11')} en présentiel — ${SITE_FORMATION_MODALITE_ENCART}.`,
     publicTargets: [
       'AMO indépendants et sociétés d’AMO',
@@ -260,8 +260,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     h1: 'Créer ses assistants IA pour son entreprise du bâtiment',
     subtitle: 'ChatGPT & Claude : fonctionnalités clés et assistants métier',
     metaDescription:
-      `Formation ${dureeCatalogueParCode('NIV-09')} pour concevoir vos assistants IA BTP avec ChatGPT et Claude. Devis, chantier, appels d’offres. Présentiel inter ou intra en Île-de-France.`,
-    enBref: `Formation NIV-09 (${dureeCatalogueParCode('NIV-09')}, présentiel, niveau 2 · avancé) : concevoir et tester des assistants IA avec ChatGPT et Claude — projets, skills, modèles entreprise. ${SITE_INTER_LIEU}, inter et intra en Île-de-France. Environ 70 % de pratique, bibliothèque de skills BTP, accès plateforme 1 an. Abonnement ChatGPT Plus ou Claude Pro (ou compte entreprise) requis — un des deux suffit. ${QUALIOPI_MENTION}.`,
+      `Formation ${dureeCatalogueParCode('NIV-09')} pour concevoir vos assistants IA BTP avec ChatGPT et Claude. Devis, chantier, appels d’offres. Présentiel Île-de-France, Qualiopi.`,
+    enBref: `Formation NIV-09 (${dureeCatalogueParCode('NIV-09')}, présentiel, niveau 2 · avancé) : concevoir et tester des assistants IA avec ChatGPT et Claude — projets, skills, modèles entreprise. ${SITE_INTER_LIEU}, session collective et intra en Île-de-France. Environ 70 % de pratique, bibliothèque de skills BTP, accès plateforme 1 an. Abonnement ChatGPT Plus ou Claude Pro (ou compte entreprise) requis — un des deux suffit. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants et professionnels du BTP',
       'Conducteurs de travaux et chargés d’affaires',
@@ -281,7 +281,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME.',
     metaDescription:
       'Formation agents IA BTP (14 h, Niveau 3) : prototype Make testé en atelier, fiche de mission, grille de tests. Présentiel IDF, 620 € HT, Qualiopi.',
-    enBref: `Laure Olivié forme les PME du BTP au Niveau 3 · Approfondi (14 h sur 2 jours, dont 10 h de pratique, présentiel Île-de-France) : construire et tester un prototype d’agent IA (Make, Claude Code ou Codex) sur relances de devis, actions de CR ou demandes d’intervention, avec validation humaine. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV13_HT)} en inter comme en intra.`,
+    enBref: `Laure Olivié forme les PME du BTP au Niveau 3 · Approfondi (14 h sur 2 jours, dont 10 h de pratique, présentiel Île-de-France) : construire et tester un prototype d’agent IA (Make, Claude Code ou Codex) sur relances de devis, actions de CR ou demandes d’intervention, avec validation humaine. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV13_HT)} en session collective comme en intra.`,
     publicTargets: [
       'Dirigeants et chargés d’affaires de PME du BTP',
       'Conducteurs de travaux',
@@ -301,7 +301,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Un devis à relancer, des actions de chantier à reporter dans un tableau, une demande d’intervention à enregistrer. Apportez une tâche que votre équipe répète. En deux jours, vous reliez vos outils avec Make, ajoutez une étape IA et testez votre automatisation.',
     metaDescription:
       'Formation IA BTP : scénario Make pour relances devis, CR chantier ou demandes d’intervention. 14 h en présentiel Île-de-France, organisme Qualiopi.',
-    enBref: `Laure Olivié propose une formation IA pour le BTP, niveau 3 approfondi (14 h sur 2 jours, dont 10 h de pratique, ${libelleEffectifFormation(getFormationByCode('NIV-14')!)}, présentiel Île-de-France) : un scénario Make testé sur cinq situations, avec grille de tests et fiche de fonctionnement pour l’équipe. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} en inter comme en intra.`,
+    enBref: `Laure Olivié propose une formation IA pour le BTP, niveau 3 approfondi (14 h sur 2 jours, dont 10 h de pratique, ${libelleEffectifFormation(getFormationByCode('NIV-14')!)}, présentiel Île-de-France) : un scénario Make testé sur cinq situations, avec grille de tests et fiche de fonctionnement pour l’équipe. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} en session collective comme en intra.`,
     publicTargets: [
       'Dirigeants et chargés d’affaires',
       'Conducteurs de travaux',

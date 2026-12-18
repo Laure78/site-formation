@@ -15,7 +15,7 @@ import { TARIF_PARTICIPANT_NIV02_HT } from '@/lib/tarifs-catalogue-participant';
 
 /** Mention légale sous le tarif parcours complet (grille hero / fiche). */
 export const PARCOURS_TARIF_INTER_CALCULE_MENTION =
-  'Tarif inter-entreprises calculé à partir des modules du parcours.' as const;
+  'Tarif sessions collectives calculé à partir des modules du parcours.' as const;
 
 /** Grille HT / participant — niveaux parcours métiers (source `SITE_TARIFS`). */
 export function parcoursGrilleTarifsNiveauxLabel(): string {
@@ -33,7 +33,7 @@ export function parcoursMoeFaqTarifPhrase(
   prixParcoursHt: number,
 ): string {
   const { participant4hNiveau1, participant4hNiveau2, participant14hApprofondi } = SITE_TARIFS;
-  return `Sur ce parcours, le tarif affiché est la somme de trois modules (${participant4hNiveau1} € · 4 h, ${participant4hNiveau2} € · 7 h et ${participant14hApprofondi} € · 14 h HT / participant), soit ${prixParcoursHt} € HT le parcours complet en inter. Tarif intra : identique à l’inter. ${PARCOURS_TARIF_INTER_CALCULE_MENTION}`;
+  return `Sur ce parcours, le tarif affiché est la somme de trois modules (${participant4hNiveau1} € · 4 h, ${participant4hNiveau2} € · 7 h et ${participant14hApprofondi} € · 14 h HT / participant), soit ${prixParcoursHt} € HT le parcours complet en session collective. Tarif intra : identique à la session collective. ${PARCOURS_TARIF_INTER_CALCULE_MENTION}`;
 }
 
 /** FAQ conducteur — 6 modules niveau 2 à 310 € HT. */
@@ -47,7 +47,7 @@ export function parcoursConducteurFaqTarifPhrase(
 
 /** Rappel sur les cartes module : chaque module conserve son prix catalogue. */
 export const PARCOURS_TARIFS_UNITAIRES_RAPPEL =
-  'Chaque module affiche son tarif inter HT / participant.' as const;
+  'Chaque module affiche son tarif session collective HT / participant.' as const;
 
 /** @deprecated Préférer libelleTarificationParcoursHero — conservé pour hub explorateur. */
 export const PARCOURS_TARIFS_PAR_MODULE = PARCOURS_TARIFS_UNITAIRES_RAPPEL;
@@ -65,7 +65,7 @@ export function libellePrixModuleInter(mod: Pick<CatalogueModule, 'prixInterHt'>
   return libellePrixParticipantInter(mod.prixInterHt);
 }
 
-/** Tarif inter du parcours complet (somme des modules obligatoires du référentiel). */
+/** tarif session collective du parcours complet (somme des modules obligatoires du référentiel). */
 export function libellePrixParcoursCompletInter(
   parcours: Pick<ParcoursComputed, 'prixInterHt'>,
 ): string {
@@ -106,7 +106,7 @@ export function texteVarianteSansPrix(parcours: ParcoursComputed): string | null
       prixSans != null
         ? ` Tarif parcours avec ces modules : ${prixBase}. Après retrait : ${prixSans} (hors modules retirés).`
         : '';
-    return `Après positionnement, le ou les modules suivants peuvent être retirés du parcours : ${codes}.${detailPrix} Chaque module conservé reste facturé à son tarif inter unitaire.`;
+    return `Après positionnement, le ou les modules suivants peuvent être retirés du parcours : ${codes}.${detailPrix} Chaque module conservé reste facturé à son tarif session collective unitaire.`;
   }
   return null;
 }

@@ -168,7 +168,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       title: 'Programme de formation sur mesure',
       meta: 'Intra-entreprise • Présentiel • Compétences Claude Pro',
       distinctionCatalogue:
-        'Intervention sur mesure centrée sur les pièces du cabinet (CCTP, DPGF, CR, DOE). Au catalogue, la fiche « IA et maîtrise d’œuvre » couvre un programme standard inter/intra.',
+        'Intervention sur mesure centrée sur les pièces du cabinet (CCTP, DPGF, CR, DOE). Au catalogue, la fiche « IA et maîtrise d’œuvre » couvre un programme standard session collective / intra.',
       modules: [
         {
           title: 'Projet Claude par client / opération',
@@ -277,7 +277,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       title: 'Programme de formation sur mesure',
       meta: '7 heures • En intra-entreprise • En présentiel',
       distinctionCatalogue:
-        'Programme sur mesure pour les fonctions support d’une entreprise d’étanchéité. Au catalogue, « Assistants IA personnalisés » et « Les bases de l’IA » couvrent des formats standards inter/intra.',
+        'Programme sur mesure pour les fonctions support d’une entreprise d’étanchéité. Au catalogue, « Assistants IA personnalisés » et « Les bases de l’IA » couvrent des formats standards session collective / intra.',
       modules: [
         {
           title: 'Littératie IA et cadre AI Act',
@@ -783,7 +783,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     heroPhotoKey: 'casClientMenuiserieCharpente2026',
     heroCaption: 'Illustration',
     chiffresCles: [
-      { value: '4 h', label: 'Par session inter' },
+      { value: '4 h', label: 'Par session collective' },
       { value: '4 modules', label: 'Ateliers métier' },
       { value: '2', label: 'Sessions organisées' },
     ],
@@ -791,11 +791,11 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     enjeux: [
       'Donner aux adhérents un premier niveau opérationnel d’IA.',
       'Accélérer devis (références DTU), documents de chantier et communication.',
-      'Format inter adapté aux TPE qui ne peuvent pas organiser une intra.',
+      'format session collective adapté aux TPE qui ne peuvent pas organiser une intra.',
     ],
     reponseTitle: 'La solution déployée',
     reponse: [
-      'Deux sessions inter de 4 h avec la CPB · FFB à Paris.',
+      'Deux sessions collectives de 4 h avec la CPB · FFB à Paris.',
       'Fondamentaux, devis/chiffrage, documents de chantier, communication.',
       'Ateliers sur documents métier avec relecture humaine des DTU.',
     ],
@@ -806,9 +806,9 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     },
     programme: {
       title: 'Programme de formation sur mesure',
-      meta: '4 heures • En inter-entreprises • En présentiel',
+      meta: '4 heures • En sessions collectives • En présentiel',
       distinctionCatalogue:
-        'Session inter conçue avec la CPB · FFB pour les métiers du bois. Au catalogue, le Niveau 1 « Les bases de l’IA » en est l’équivalent standard.',
+        'Session collective conçue avec la CPB · FFB pour les métiers du bois. Au catalogue, le Niveau 1 « Les bases de l’IA » en est l’équivalent standard.',
       modules: [
         {
           title: 'Fondamentaux pour les métiers du bois',
@@ -874,7 +874,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     ],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:
-      'Chambres syndicales et entreprises du bois : sessions inter ou intra en présentiel.',
+      'Chambres syndicales et entreprises du bois : sessions collectives ou intra en présentiel.',
     relatedCasSlugs: [
       'ia-entreprises-batiment-ffb',
       'ia-niveau-1-entreprise-val-d-oise',
@@ -885,14 +885,14 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
   'ia-entreprises-batiment-ffb': {
     eyebrow: 'CAS CLIENT • FFB',
     lead:
-      'Sessions inter avec la FFB pour démarrer avec l’IA : devis, DOE, planning et visibilité — sur les documents apportés par les participants.',
+      'Sessions collectives avec la FFB pour démarrer avec l’IA : devis, DOE, planning et visibilité — sur les documents apportés par les participants.',
     breadcrumbLabel: 'Entreprises FFB',
     heroPhotoKey: 'casClientsHubHero2026',
     heroCaption: 'Illustration',
     chiffresCles: [
       { value: '4 h', label: 'Formation en présentiel' },
       { value: '4 modules', label: 'Ateliers métier' },
-      { value: 'Inter', label: 'Sessions FFB Île-de-France' },
+      { value: 'Session', label: 'Sessions FFB Île-de-France' },
     ],
     enjeuxTitle: 'Les enjeux métier',
     enjeux: [
@@ -902,7 +902,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     ],
     reponseTitle: 'La solution déployée',
     reponse: [
-      'Session inter de 4 h : fondamentaux, devis, chantier, visibilité.',
+      'Session collective de 4 h : fondamentaux, devis, chantier, visibilité.',
       'Travail sur les documents apportés par les participants.',
       'Vérification humaine systématique des productions.',
     ],
@@ -913,9 +913,9 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     },
     programme: {
       title: 'Programme de formation sur mesure',
-      meta: '4 heures • En inter-entreprises • En présentiel',
+      meta: '4 heures • En sessions collectives • En présentiel',
       distinctionCatalogue:
-        'Session inter organisée avec la FFB. Au catalogue, le Niveau 1 « Les bases de l’IA » est l’équivalent standard ouvert hors partenariat.',
+        'Session collective organisée avec la FFB. Au catalogue, le Niveau 1 « Les bases de l’IA » est l’équivalent standard ouvert hors partenariat.',
       modules: [
         {
           title: 'Les fondamentaux de l’IA dans le BTP',
@@ -981,7 +981,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
     ],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:
-      'Une personne ou toute une équipe : sessions inter FFB ou intra sur mesure, en présentiel.',
+      'Une personne ou toute une équipe : sessions collectives FFB ou intra sur mesure, en présentiel.',
     relatedCasSlugs: [
       'ia-menuiserie-charpente-cpb-ffb',
       'ia-niveau-1-entreprise-val-d-oise',

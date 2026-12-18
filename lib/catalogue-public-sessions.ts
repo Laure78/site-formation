@@ -1,5 +1,5 @@
 /**
- * Sessions inter publiques — source `courses` (LMS) lorsqu’une date est renseignée.
+ * Sessions collectives publiques — source `courses` (LMS) lorsqu’une date est renseignée.
  * Aucune donnée inventée (lieu, places) : uniquement ce qui est en base.
  */
 import { createClient } from '@/lib/supabase/server';

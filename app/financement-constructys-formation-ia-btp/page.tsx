@@ -97,7 +97,7 @@ export default function FinancementConstructysPage() {
                 },
                 {
                   href: LINKS.blogFormationIaInterIntraBtp,
-                  label: 'Article — formation IA inter ou intra BTP',
+                  label: 'Article — formation IA session collective ou intra BTP',
                 },
                 { href: LINKS.formationIleDeFrance, label: 'Formation IA BTP en Île-de-France' },
                 { href: LINKS.prendreRdv, label: 'Prendre RDV' },

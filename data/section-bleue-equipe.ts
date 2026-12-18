@@ -16,7 +16,7 @@ export const SECTION_BLEUE_EQUIPE = {
     {
       id: '02',
       title: 'Former en présentiel',
-      body: 'Session inter à Paris 12e ou intra dans vos locaux en Île-de-France.',
+      body: 'Session collective à Paris 12e ou intra dans vos locaux en Île-de-France.',
     },
     {
       id: '03',

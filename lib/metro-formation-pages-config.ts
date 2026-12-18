@@ -47,8 +47,8 @@ const BORDEAUX: MetroEditorialProfile = {
   ],
   faq: [
     {
-      q: 'Proposez-vous des sessions inter-entreprises à Bordeaux ?',
-      a: 'Non. À Bordeaux et en Gironde, nous intervenons en <strong>intra-entreprise</strong>, dans vos locaux ou un lieu convenu avec vous. Les sessions inter-entreprises restent programmées en <a href="/formation-ia-btp-ile-de-france">Île-de-France</a> uniquement.',
+      q: 'Proposez-vous des sessions collectives à Bordeaux ?',
+      a: 'Non. À Bordeaux et en Gironde, nous intervenons en <strong>intra-entreprise</strong>, dans vos locaux ou un lieu convenu avec vous. Les sessions collectives restent programmées en <a href="/formation-ia-btp-ile-de-france">Île-de-France</a> uniquement.',
     },
     {
       q: 'Qui anime les formations à Bordeaux ?',
@@ -94,8 +94,8 @@ const LYON: MetroEditorialProfile = {
       a: `Oui. Le catalogue inclut notamment la <a href="${LINKS.formationIaMaitriseOeuvre}">formation IA maîtrise d’œuvre</a> et les usages Claude/ChatGPT sur DCE et pièces d’exécution. Intervention en intra à Lyon et sur la métropole.`,
     },
     {
-      q: 'Y a-t-il un calendrier de sessions inter à Lyon ?',
-      a: 'Non. Les dates inter-entreprises publiées concernent l’Île-de-France. À Lyon, l’organisation passe par un devis intra-entreprise adapté à votre effectif.',
+      q: 'Y a-t-il un calendrier de sessions collectives à Lyon ?',
+      a: 'Non. Les dates des sessions collectives publiées concernent l’Île-de-France. À Lyon, l’organisation passe par un devis intra-entreprise adapté à votre effectif.',
     },
     {
       q: 'Quels outils sont enseignés ?',

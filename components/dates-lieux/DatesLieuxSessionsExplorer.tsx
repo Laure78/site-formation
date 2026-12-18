@@ -98,7 +98,7 @@ export function DatesLieuxSessionsExplorer({ confirmed, onDemand, formationOptio
           Les prochaines sessions
         </h2>
         <p className="mt-2 max-w-3xl text-slate-600">
-          Sessions inter-entreprises en présentiel en Île-de-France. Tri par date croissante — sessions passées et
+          Sessions collectives en présentiel en Île-de-France. Tri par date croissante — sessions passées et
           annulées exclues.
         </p>
 
@@ -270,8 +270,8 @@ export function DatesLieuxSessionsExplorer({ confirmed, onDemand, formationOptio
 
         {confirmed.length === 0 ? (
           <p className="mt-6 text-sm text-slate-600">
-            Aucune session inter confirmée n&apos;est publiée pour le moment : les formations ci-dessus restent
-            disponibles sur demande (inter ou intra en Île-de-France).
+            Aucune session collective confirmée n&apos;est publiée pour le moment : les formations ci-dessus restent
+            disponibles sur demande (session collective ou intra en Île-de-France).
           </p>
         ) : null}
       </div>
