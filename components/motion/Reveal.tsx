@@ -111,7 +111,8 @@ export function Reveal({
   ...rest
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
-  const MotionTag = motionTags[as] ?? motion.div;
+  // Union des tags : un seul type d’appel (sinon `as="li"` casse le typecheck Next).
+  const MotionTag = (motionTags[as] ?? motion.div) as typeof motion.div;
   const delaySec = normalizeDelaySeconds(delay);
   const viewportAmount = threshold ?? amount;
 
