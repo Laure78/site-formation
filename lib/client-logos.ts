@@ -114,7 +114,7 @@ export const PARTNER_WEBSITES = {
   arfab: 'https://www.arfab.fr/',
   linkedinLearning: 'https://www.linkedin.com/learning/',
   /** Fiche officielle OFC — réseau Activateurs France Num. */
-  franceNumActivateur: 'https://www.francenum.gouv.fr/activateurs/ofc-creation-dentreprise',
+  franceNumActivateur: 'https://www.francenum.gouv.fr/activateurs/laure-olivie',
   franceNum: 'https://www.francenum.gouv.fr/',
 } as const;
 

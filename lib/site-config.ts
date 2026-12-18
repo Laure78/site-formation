@@ -67,7 +67,7 @@ const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/laure-olivie/' as cons
 const LINKEDIN_LEARNING_INSTRUCTOR_URL =
   'https://www.linkedin.com/learning/instructors/laure-olivie' as const;
 const FRANCE_NUM_ACTIVATEUR_URL =
-  'https://www.francenum.gouv.fr/activateurs/ofc-creation-dentreprise' as const;
+  'https://www.francenum.gouv.fr/activateurs/laure-olivie' as const;
 
 export const SITE = {
   marque: 'Laure Olivié',

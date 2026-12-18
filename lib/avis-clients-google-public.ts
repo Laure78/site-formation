@@ -10,7 +10,7 @@ import { SCHEMA_GOOGLE_REVIEWS_VIEW_URL } from '@/lib/schema-constants';
 export const GOOGLE_PROFILE_PUBLIC_CONSULTATION = {
   rating: 4.9,
   userRatingsTotal: 113,
-  consultedAtIso: '2026-12-05',
+  consultedAtIso: '2026-12-18',
 } as const;
 
 export type GoogleAggregateSource = 'places_api' | 'public_consultation';

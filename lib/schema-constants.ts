@@ -62,7 +62,7 @@ export const SCHEMA_GOOGLE_REVIEWS_VIEW_URL = SCHEMA_GOOGLE_BUSINESS_PROFILE_SHA
  * Absents du Footer : URLs sourcées ici (constantes NAP / EEAT).
  */
 export const SCHEMA_FRANCE_NUM_ACTIVATEUR_URL =
-  'https://www.francenum.gouv.fr/activateurs/ofc-creation-dentreprise' as const;
+  'https://www.francenum.gouv.fr/activateurs/laure-olivie' as const;
 
 export const SCHEMA_PERSON_SAME_AS = [
   SCHEMA_LINKEDIN_PROFILE_URL,

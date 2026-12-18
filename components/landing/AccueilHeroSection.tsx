@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
-import { AccueilHeroPreuvesBar } from '@/components/landing/accueil/AccueilHeroPreuvesBar';
+import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
 import { HeroWordReveal } from '@/components/motion/HeroWordReveal';
 import { Reveal } from '@/components/motion/Reveal';
 import { contactDevisHref } from '@/lib/contact-href';
@@ -83,8 +83,6 @@ export function AccueilHeroSection() {
               </Link>
             </div>
 
-            <AccueilHeroPreuvesBar />
-
             <p className={styles.signature}>
               <Link href="#accueil-experience-terrain">Laure Olivié</Link>
               {' · '}
@@ -107,6 +105,7 @@ export function AccueilHeroSection() {
             />
           </div>
         </div>
+        <HeroReassuranceBanner />
       </div>
     </section>
   );

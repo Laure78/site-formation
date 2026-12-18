@@ -1,3 +1,5 @@
+import { GOOGLE_PROFILE_PUBLIC_CONSULTATION } from '@/lib/avis-clients-google-public';
+
 /**
  * Données hero accueil — textes / chiffres provisoires.
  * // À VALIDER PAR LAURE
@@ -15,16 +17,15 @@ export const ACCUEIL_HERO_METIER_PILLS = [
 
 /**
  * Note Google Business + nombre d’avis.
- * Ne rien inventer — Laure doit fournir les valeurs avant affichage.
+ * Source : consultation publique documentée (`GOOGLE_PROFILE_PUBLIC_CONSULTATION`).
  */
 export const ACCUEIL_HERO_GOOGLE_RATING: {
   note: number | null;
   avisCount: number | null;
 } = {
-  note: null,
-  avisCount: null,
+  note: GOOGLE_PROFILE_PUBLIC_CONSULTATION.rating,
+  avisCount: GOOGLE_PROFILE_PUBLIC_CONSULTATION.userRatingsTotal,
 };
-// À VALIDER PAR LAURE : note Google et nombre d’avis exacts (fiche Google Business)
 
 /**
  * Volume « professionnels formés ».

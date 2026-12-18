@@ -151,7 +151,7 @@ export const EXTERNAL_AUTHORITY_LINKS = {
       "Formation LinkedIn Learning — recrutement PME et TPE du BTP avec l'IA",
   },
   franceNumActivateur: {
-    href: 'https://www.francenum.gouv.fr/activateurs/ofc-creation-dentreprise',
+    href: 'https://www.francenum.gouv.fr/activateurs/laure-olivie',
     label: 'Fiche Activateur France Num — organisme de formation Laure Olivié',
     title: 'organisme de formation Laure Olivié — Activateur France Num sur francenum.gouv.fr',
   },
