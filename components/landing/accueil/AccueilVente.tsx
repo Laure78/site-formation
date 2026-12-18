@@ -25,7 +25,7 @@ export function AccueilExemple() {
       <div className={styles.inner}>
         <p className={styles.kicker}>Exercice de formation · Exemple fictif</p>
         <h2 id="accueil-resultats-title">Des notes de chantier au relevé de décisions</h2>
-        <div className={styles.demo} id="accueil-methode-title">
+        <div className={styles.demo}>
           <div>
             <h3>Notes de réunion</h3>
             <blockquote>
