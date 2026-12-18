@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
@@ -13,12 +14,28 @@ import {
 } from '@/lib/data/indicateurs-resultats';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
+import { getFormateursHubIaProfiles } from '@/lib/formateurs';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
-import { POSITIONNEMENT_TERRAIN_LAURE } from '@/lib/positionnement-experience-btp';
+import {
+  POSITIONNEMENT_EQUIPE_FORMATEURS,
+  POSITIONNEMENT_EQUIPE_SECTION,
+  POSITIONNEMENT_TERRAIN_LAURE,
+} from '@/lib/positionnement-experience-btp';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { SITE } from '@/lib/site-config';
 import styles from './AccueilVente.module.css';
+
+const EXPERTISE_PAR_FORMATEUR = new Map(
+  POSITIONNEMENT_EQUIPE_FORMATEURS.map((formateur) => [formateur.id, formateur.expertise]),
+);
+
+function getAccueilEquipeFormateurs() {
+  const all = getFormateursHubIaProfiles();
+  const laure = all.find((formateur) => formateur.id === 'laure-olivie');
+  const others = all.filter((formateur) => formateur.id !== 'laure-olivie');
+  return laure ? [laure, ...others] : [...all];
+}
 
 export function AccueilExemple() {
   const chantier = getAccueilChoixMetierCards().find((carte) => carte.id === 'chantier');
@@ -62,7 +79,7 @@ export function AccueilTerrain() {
   const laure = POSITIONNEMENT_TERRAIN_LAURE;
   return (
     <section className={styles.inner} id="accueil-experience-terrain" aria-labelledby="accueil-experience-terrain-title">
-      <div className={styles.bio} id="accueil-equipe-btp">
+      <div className={styles.bio}>
         <Image src={laure.photo.src} width={laure.photo.width} height={laure.photo.height}
           alt={laure.photo.alt} sizes="(min-width: 700px) 155px, 85px" />
         <div>
@@ -75,7 +92,6 @@ export function AccueilTerrain() {
           </p>
           <div className={styles.links}>
             <Link href={laure.ctaHref}>Mon parcours</Link>
-            <Link href={LINKS.formateurs}>Découvrir les formateurs</Link>
             <Link href={LINKS.casClients}>Voir les cas clients</Link>
           </div>
         </div>
@@ -107,30 +123,96 @@ export function AccueilTerrain() {
   );
 }
 
+export function AccueilEquipe() {
+  const equipe = getAccueilEquipeFormateurs();
+  if (equipe.length === 0) return null;
+
+  return (
+    <section className={styles.tint} id="accueil-equipe-btp" aria-labelledby="accueil-equipe-btp-title">
+      <div className={styles.inner}>
+        <p className={styles.kicker}>Équipe pédagogique</p>
+        <h2 id="accueil-equipe-btp-title">Une équipe de formateurs experts du BTP</h2>
+        <p className={styles.equipeLead}>
+          {`${POSITIONNEMENT_EQUIPE_SECTION.h2}. Les sessions se déroulent en présentiel, en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes.`}
+        </p>
+        <Link
+          href={LINKS.formateurs}
+          className={`${styles.featured} ${styles.equipeCard}`}
+          aria-label={POSITIONNEMENT_EQUIPE_SECTION.ctaLabel}
+        >
+          <ul className={styles.equipeFaces}>
+            {equipe.map((formateur) => {
+              const portrait = formateur.portrait;
+              const nom = `${formateur.prenom} ${formateur.nom}`;
+              const expertise =
+                EXPERTISE_PAR_FORMATEUR.get(formateur.id) ?? formateur.intitule;
+              return (
+                <li key={formateur.id} className={styles.equipeFace}>
+                  <span className={styles.equipePortrait}>
+                    {portrait.kind === 'photo' ? (
+                      <Image
+                        src={portrait.src}
+                        width={portrait.width}
+                        height={portrait.height}
+                        alt=""
+                        sizes="72px"
+                        style={{
+                          objectPosition: portrait.objectPosition ?? '50% 18%',
+                        }}
+                      />
+                    ) : (
+                      <span className={styles.equipeInitials} aria-hidden>
+                        {portrait.initials}
+                      </span>
+                    )}
+                  </span>
+                  <strong>{nom}</strong>
+                  <span>{expertise}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <span className={styles.featuredFoot}>
+            <span>Profils, programmes et zones d’intervention</span>
+            <span className={styles.featuredCta}>
+              {POSITIONNEMENT_EQUIPE_SECTION.ctaLabel}
+              <ArrowRight aria-hidden size={18} />
+            </span>
+          </span>
+        </Link>
+        <div className={styles.equipeActions}>
+          <CtaVisio src="accueil-equipe" className={styles.mainBtn} />
+          <a className={styles.textLink} href="#accueil-formats">
+            Choisir un format intra ou en session collective
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AccueilFormats() {
   return (
-    <section className={styles.tint} id="accueil-formats" aria-labelledby="titre-formats">
-      <div className={styles.inner}>
-        <h2 id="titre-formats">Quel format convient à votre entreprise ?</h2>
-        <div className={styles.formats}>
-          <div>
-            <h3>Former mon équipe dans nos locaux</h3>
-            <p>En intra, nous adaptons les exercices à vos métiers et à vos dossiers. Nous intervenons
-              en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes.</p>
-            <div className={styles.actions}>
-              <CtaDevis href={contactDevisHref({ src: 'accueil-intra' })} className={styles.mainBtn} />
-              <Link className={styles.textLink} href={LINKS.formationIaIntraEntrepriseBtp}>Les modalités de l’intra</Link>
-            </div>
+    <section className={styles.inner} id="accueil-formats" aria-labelledby="titre-formats">
+      <h2 id="titre-formats">Quel format convient à votre entreprise ?</h2>
+      <div className={styles.formats}>
+        <div>
+          <h3>Former mon équipe dans nos locaux</h3>
+          <p>En intra, nous adaptons les exercices à vos métiers et à vos dossiers. Nous intervenons
+            en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes.</p>
+          <div className={styles.actions}>
+            <CtaDevis href={contactDevisHref({ src: 'accueil-intra' })} className={styles.mainBtn} />
+            <Link className={styles.textLink} href={LINKS.formationIaIntraEntrepriseBtp}>Les modalités de l’intra</Link>
           </div>
-          <div>
-            <h3>Inscrire un collaborateur en session inter</h3>
-            <p>
-              {`Votre collaborateur rejoint un groupe en présentiel en Île-de-France, au ${SITE.adresse.rue}, ${SITE.adresse.cp} ${SITE.adresse.ville}. Des sessions sont aussi organisées avec nos partenaires FFB Artisans et ${CPB_NOM_COMPLET}.`}
-            </p>
-            <div className={styles.actions}>
-              <Link className={styles.outline} href={LINKS.datesEtLieux}>Voir les dates des sessions inter</Link>
-              <Link className={styles.textLink} href={LINKS.financement}>Financement OPCO selon éligibilité</Link>
-            </div>
+        </div>
+        <div>
+          <h3>Inscrire un collaborateur en session collective</h3>
+          <p>
+            {`Votre collaborateur rejoint un groupe en présentiel en Île-de-France, au ${SITE.adresse.rue}, ${SITE.adresse.cp} ${SITE.adresse.ville}. Des sessions sont aussi organisées avec nos partenaires FFB Artisans et ${CPB_NOM_COMPLET}.`}
+          </p>
+          <div className={styles.actions}>
+            <Link className={styles.outline} href={LINKS.datesEtLieux}>Voir les dates des sessions collectives</Link>
+            <Link className={styles.textLink} href={LINKS.financement}>Financement OPCO selon éligibilité</Link>
           </div>
         </div>
       </div>
