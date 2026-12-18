@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase/admin';
+import { ensureEnrollment } from '@/lib/ensure-enrollment';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -36,17 +37,9 @@ export async function POST(request: Request) {
 
   // Service role : le webhook n’a pas de session utilisateur ; RLS bloquerait l’insert.
   const supabase = createAdminClient();
-
-  const { error: enrollErr } = await supabase.from('enrollments').upsert(
-    {
-      user_id: userId,
-      course_id: courseId,
-      progress_percent: 0,
-    },
-    { onConflict: 'user_id,course_id', ignoreDuplicates: true }
-  );
-  if (enrollErr) {
-    console.error('[stripe-webhook] enrollment', enrollErr.message);
+  const enroll = await ensureEnrollment(supabase, userId, courseId);
+  if (!enroll.ok) {
+    console.error('[stripe-webhook] enrollment', enroll.error);
     return NextResponse.json({ error: 'Erreur inscription' }, { status: 500 });
   }
 

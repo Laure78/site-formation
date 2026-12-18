@@ -17,6 +17,8 @@ const resolvedElfsightGoogleReviewsAppId =
   resolveElfsightGoogleReviewsAppId(TURBOPACK_ROOT);
 
 const nextConfig: NextConfig = {
+  /** Réduit la fingerprinting stack (ASVS — ne pas annoncer le framework). */
+  poweredByHeader: false,
   env: {
     NEXT_PUBLIC_ELFSIGHT_GOOGLE_REVIEWS_APP_ID:
       resolvedElfsightGoogleReviewsAppId ||
@@ -190,6 +192,29 @@ const nextConfig: NextConfig = {
           {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
+          },
+          /**
+           * CSP Report-Only — n’bloque rien ; permet d’observer les violations
+           * (GA4, Calendly, Elfsight, Supabase) avant un passage en enforce.
+           * Ne pas basculer en Content-Security-Policy sans validation prod.
+           */
+          {
+            key: 'Content-Security-Policy-Report-Only',
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "form-action 'self'",
+              "frame-ancestors 'self'",
+              "object-src 'none'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com https://static.elfsight.com https://cdn.elfsight.com https://static.cloudflareinsights.com",
+              "style-src 'self' 'unsafe-inline' https://assets.calendly.com https://fonts.googleapis.com https://static.elfsight.com",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data: https://fonts.gstatic.com https://assets.calendly.com",
+              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://calendly.com https://api.calendly.com https://static.elfsight.com https://core.service.elfsight.com https://cloudflareinsights.com",
+              "frame-src 'self' https://calendly.com https://www.google.com https://static.elfsight.com https://elfsightcdn.com",
+              "media-src 'self' blob: https:",
+              "worker-src 'self' blob:",
+            ].join('; '),
           },
         ],
       },
@@ -929,13 +954,15 @@ const nextConfig: NextConfig = {
       { source: '/expert-ia-btp/', destination: '/a-propos', permanent: true },
       { source: '/formateurs/nicolas-perrin', destination: '/formateurs', permanent: true },
       { source: '/formateurs/nicolas-perrin/', destination: '/formateurs', permanent: true },
+      { source: '/formateurs/thomas-g', destination: '/formateurs', permanent: true },
+      { source: '/formateurs/thomas-g/', destination: '/formateurs', permanent: true },
+      { source: '/formateurs/thomas-garnier', destination: '/formateurs', permanent: true },
+      { source: '/formateurs/thomas-garnier/', destination: '/formateurs', permanent: true },
       // Formateurs — anonymisation URL (nom → initiale)
       { source: '/formateurs/manuel-gomez', destination: '/formateurs/manuel-g', permanent: true },
       { source: '/formateurs/manuel-gomez/', destination: '/formateurs/manuel-g', permanent: true },
       { source: '/formateurs/louis-ndam', destination: '/formateurs/louis-n', permanent: true },
       { source: '/formateurs/louis-ndam/', destination: '/formateurs/louis-n', permanent: true },
-      { source: '/formateurs/thomas-garnier', destination: '/formateurs/thomas-g', permanent: true },
-      { source: '/formateurs/thomas-garnier/', destination: '/formateurs/thomas-g', permanent: true },
       { source: '/formateurs/marc-delcourt', destination: '/formateurs/marc-d', permanent: true },
       { source: '/formateurs/marc-delcourt/', destination: '/formateurs/marc-d', permanent: true },
       { source: '/formateurs/christophe-delgery', destination: '/formateurs/christophe-d', permanent: true },

@@ -34,10 +34,10 @@ export async function POST(request: Request) {
 
   const { data: course } = await supabase
     .from('courses')
-    .select('id, title, price, image_url')
+    .select('id, title, price, image_url, published')
     .eq('id', courseId)
-    .single();
-  if (!course || !course.price || course.price <= 0) {
+    .maybeSingle();
+  if (!course || !course.published || !course.price || course.price <= 0) {
     return NextResponse.json({ error: 'Cours invalide ou gratuit' }, { status: 400 });
   }
 

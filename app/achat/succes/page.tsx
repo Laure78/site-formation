@@ -10,54 +10,47 @@ export default async function AchatSuccesPage({
   searchParams: Promise<{ session_id?: string }>;
 }) {
   const { session_id } = await searchParams;
-  if (!session_id) redirect('/formations');
+  if (!session_id || session_id.length > 200) redirect('/formations');
 
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect('/auth/connexion');
 
   let slug = '';
   let title = 'Formation';
 
-  if (process.env.STRIPE_SECRET_KEY) {
-    try {
-      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-      const session = await stripe.checkout.sessions.retrieve(session_id);
-      const courseId = session.metadata?.courseId;
-      if (courseId) {
-        const { data: c } = await supabase.from('courses').select('slug, title').eq('id', courseId).single();
-        if (c) {
-          slug = (c as { slug?: string }).slug ?? '';
-          title = (c as { title?: string }).title ?? 'Formation';
-        }
-      }
-    } catch {
-      const { data: enrollments } = await supabase
-        .from('enrollments')
-        .select('courses(slug, title)')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .limit(1);
-      const last = enrollments?.[0];
-      const course = (last as { courses?: { slug?: string; title?: string } })?.courses;
-      if (course) {
-        slug = course.slug ?? '';
-        title = course.title ?? 'Formation';
+  if (!process.env.STRIPE_SECRET_KEY) {
+    redirect('/espace-apprenant');
+  }
+
+  try {
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+    const session = await stripe.checkout.sessions.retrieve(session_id);
+
+    // Anti-énumération : la session doit appartenir à l’utilisateur connecté
+    if (session.metadata?.userId && session.metadata.userId !== user.id) {
+      redirect('/espace-apprenant');
+    }
+    if (session.payment_status !== 'paid' && session.status !== 'complete') {
+      redirect('/formations');
+    }
+
+    const courseId = session.metadata?.courseId;
+    if (courseId) {
+      const { data: c } = await supabase
+        .from('courses')
+        .select('slug, title')
+        .eq('id', courseId)
+        .maybeSingle();
+      if (c) {
+        slug = c.slug ?? '';
+        title = c.title ?? 'Formation';
       }
     }
-  } else {
-    const { data: enrollments } = await supabase
-      .from('enrollments')
-      .select('courses(slug, title)')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(1);
-    const last = enrollments?.[0];
-    const course = (last as { courses?: { slug?: string; title?: string } })?.courses;
-    if (course) {
-      slug = course.slug ?? '';
-      title = course.title ?? 'Formation';
-    }
+  } catch {
+    redirect('/espace-apprenant');
   }
 
   return (

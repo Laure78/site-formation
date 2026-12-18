@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { ensureEnrollment } from '@/lib/ensure-enrollment';
 
 /** Email du compte formateur / admin à inscrire automatiquement aux formations LMS. */
 export const DEFAULT_LMS_ENROLL_EMAIL = 'contact@laureolivie.fr';
@@ -6,6 +7,7 @@ export const DEFAULT_LMS_ENROLL_EMAIL = 'contact@laureolivie.fr';
 /**
  * Inscrit le compte Laure (ou un email fourni) à un cours.
  * Ne crée pas de compte — l’utilisateur doit déjà exister dans Auth.
+ * N’écrase jamais une progression existante.
  */
 export async function enrollUserByEmail(
   supabase: SupabaseClient,
@@ -25,7 +27,7 @@ export async function enrollUserByEmail(
     return { ok: false, error: profileErr.message };
   }
 
-  let userId = profile?.id as string | undefined;
+  const userId = profile?.id as string | undefined;
 
   if (!userId) {
     // Fallback : profils parfois sans email synchronisé — tenter via auth n’est pas possible côté client ;
@@ -33,12 +35,8 @@ export async function enrollUserByEmail(
     return { ok: false, error: `Aucun profil trouvé pour ${normalized}` };
   }
 
-  const { error } = await supabase.from('enrollments').upsert(
-    { user_id: userId, course_id: courseId, progress_percent: 0 },
-    { onConflict: 'user_id,course_id' },
-  );
-
-  if (error) return { ok: false, error: error.message };
+  const result = await ensureEnrollment(supabase, userId, courseId);
+  if (!result.ok) return { ok: false, error: result.error };
   return { ok: true };
 }
 
@@ -81,24 +79,19 @@ export async function enrollDefaultAdminOnAllCourses(
     return { ok: true, enrolled: 0, totalCourses: 0 };
   }
 
-  const rows = list.map((c) => ({
-    user_id: profile.id,
-    course_id: c.id,
-    progress_percent: 0,
-  }));
-
-  const { error: upsertErr } = await supabase
-    .from('enrollments')
-    .upsert(rows, { onConflict: 'user_id,course_id' });
-
-  if (upsertErr) {
-    return {
-      ok: false,
-      enrolled: 0,
-      totalCourses: list.length,
-      error: upsertErr.message,
-    };
+  let enrolled = 0;
+  for (const c of list) {
+    const result = await ensureEnrollment(supabase, profile.id, c.id);
+    if (!result.ok) {
+      return {
+        ok: false,
+        enrolled,
+        totalCourses: list.length,
+        error: result.error,
+      };
+    }
+    if (result.created) enrolled += 1;
   }
 
-  return { ok: true, enrolled: list.length, totalCourses: list.length };
+  return { ok: true, enrolled, totalCourses: list.length };
 }

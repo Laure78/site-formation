@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { ensureEnrollment } from '@/lib/ensure-enrollment';
 import {
   generateInvitationToken,
   hashInvitationToken,
@@ -196,10 +197,7 @@ async function getAccountStatus(userId: string): Promise<string | null> {
 }
 async function enrollUserInFormation(userId: string, formationId: string): Promise<void> {
   const admin = createAdminClient();
-  await admin.from('enrollments').upsert(
-    { user_id: userId, course_id: formationId, progress_percent: 0 },
-    { onConflict: 'user_id,course_id' }
-  );
+  await ensureEnrollment(admin, userId, formationId);
 }
 
 async function updateApprenantProfileNames(params: {

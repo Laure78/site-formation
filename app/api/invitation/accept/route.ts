@@ -6,6 +6,7 @@ import { getInvitationByToken } from '@/lib/invitation';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 import { generateInvitationToken, hashInvitationToken } from '@/lib/invitation-token';
 import { invitationPasswordSchema } from '@/lib/password-policy';
+import { ensureEnrollment } from '@/lib/ensure-enrollment';
 
 const acceptSchema = z.object({
   token: z.string().min(20).max(200),
@@ -146,10 +147,7 @@ export async function POST(request: NextRequest) {
     .neq('role', 'formateur');
 
   if (invitation.formation_id) {
-    await admin.from('enrollments').upsert(
-      { user_id: userId, course_id: invitation.formation_id, progress_percent: 0 },
-      { onConflict: 'user_id,course_id' }
-    );
+    await ensureEnrollment(admin, userId, invitation.formation_id);
   }
 
   const { error: signInError } = await supabase.auth.signInWithPassword({
