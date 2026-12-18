@@ -306,7 +306,10 @@ export function Header() {
             {mobileMenuButton}
           </div>
         </div>
-        <div className="site-header__trust">
+        <div
+          className="site-header__trust"
+          style={{ marginTop: 10, marginInline: -12 }}
+        >
           <ClientsLogosMarquee placement="header" />
         </div>
       </header>
