@@ -107,8 +107,16 @@ function generate() {
       `[generate-sitemap-dates] ${Object.keys(out).length} fichiers (mtime, sans git) → ${path.relative(root, outFile)}`,
     );
   } else {
+    /** Exclure les chemins supprimés du working tree (ex. ancienne fiche formateur). */
+    const existing = {};
+    for (const [relKey, iso] of Object.entries(out)) {
+      if (existsSync(path.join(root, relKey))) {
+        existing[relKey] = iso;
+      }
+    }
+    out = existing;
     console.log(
-      `[generate-sitemap-dates] ${Object.keys(out).length} fichiers (git) → ${path.relative(root, outFile)}`,
+      `[generate-sitemap-dates] ${Object.keys(out).length} fichiers (git, fichiers présents) → ${path.relative(root, outFile)}`,
     );
   }
 
