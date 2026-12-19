@@ -62,7 +62,7 @@ export function AccueilHeroSection() {
               alt={photo.alt}
               priority
               fetchPriority="high"
-              sizes="(max-width: 899px) 92vw, (max-width: 1250px) 43vw, 538px"
+              sizes="(max-width: 899px) 94vw, (max-width: 1280px) 44vw, 610px"
             />
           </div>
         </div>

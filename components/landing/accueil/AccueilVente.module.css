@@ -27,9 +27,9 @@
 .page h2 { font-size: clamp(1.47rem, 1.1rem + 1.2vw, 2rem); }
 .page h3 { font-size: 1.16rem; }
 .inner {
-  width: min(100% - 2rem, 63rem);
+  width: min(100% - 2rem, var(--ofc-site-max-width, 80rem));
   margin-inline: auto;
-  padding-block: clamp(1.6rem, 4vw, 3rem);
+  padding-block: clamp(1.35rem, 3.2vw, 2.35rem);
 }
 .tint { background: #f5f9ff; }
 .hero { background: linear-gradient(110deg, #eaf3ff, #f8faff); }
@@ -305,12 +305,15 @@
 .extra { margin-top: 1.1rem; align-items: center; }
 .extra :is(a,button) { font-size: .82rem; }
 @media (min-width: 700px) {
-  .inner { width: min(100% - 4rem, 63rem); }
+  .inner { width: min(100% - 2.25rem, var(--ofc-site-max-width, 80rem)); }
   .bio { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: 1.8rem; }
   .bio img { width: 100%; }
   .formats, .proof { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .formats > div + div { border-left: 1px solid var(--line); padding-left: 2rem; }
   .close { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media (min-width: 1024px) {
+  .inner { width: min(100% - 3rem, var(--ofc-site-max-width, 80rem)); }
 }
 @media (min-width: 900px) {
   .heroGrid { grid-template-columns: 1.08fr 1fr; gap: 2.2rem; align-items: center; }
