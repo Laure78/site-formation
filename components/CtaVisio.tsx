@@ -40,6 +40,8 @@ export type CtaVisioProps = Omit<
   origin?: string;
   /** Icône ou élément affiché avant le libellé (ex. calendrier maquette). */
   leadingAdornment?: ReactNode;
+  /** Libellé visible — défaut {@link CTA_RDV_LABEL}. Réservé aux exceptions validées (ex. hero accueil). */
+  label?: string;
 };
 
 /**
@@ -51,6 +53,7 @@ export function CtaVisio({
   variant = 'primary',
   className = '',
   leadingAdornment,
+  label,
   onClick,
   onPointerEnter,
   onFocus,
@@ -61,6 +64,8 @@ export function CtaVisio({
   const href = buildPrendreRdvHref(trackingSrc);
   const styleClass = VARIANT_CLASS[variant];
   const mergedClassName = [styleClass, className].filter(Boolean).join(' ');
+  const visibleLabel = label?.trim() || CTA_RDV_LABEL;
+  const accessibleName = label?.trim() ? visibleLabel : CTA_RDV_ARIA_LABEL;
 
   const handleClick: ComponentPropsWithoutRef<'a'>['onClick'] = (event) => {
     const pagePath =
@@ -88,11 +93,11 @@ export function CtaVisio({
         onFocus?.(event);
       }}
       prefetch
-      aria-label={CTA_RDV_ARIA_LABEL}
+      aria-label={accessibleName}
       {...rest}
     >
       {leadingAdornment}
-      {CTA_RDV_LABEL}
+      {visibleLabel}
     </Link>
   );
 }

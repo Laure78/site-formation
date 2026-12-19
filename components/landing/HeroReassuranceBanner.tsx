@@ -1,11 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
+import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { GoogleWordmark } from '@/components/landing/GoogleWordmark';
 import {
   HERO_REASSURANCE_FRANCE_NUM,
   HERO_REASSURANCE_GOOGLE,
+  HERO_REASSURANCE_LINKS,
   HERO_REASSURANCE_QUALIOPI,
+  HERO_REASSURANCE_SATISFACTION,
 } from '@/lib/hero-reassurance-banner';
 import styles from './HeroReassuranceBanner.module.css';
 
@@ -28,58 +31,45 @@ function GoogleStars({ rating }: { rating: number }) {
   );
 }
 
-/** Bandeau de réassurance du hero — preuves sourcées uniquement. */
+/** Bande compacte de réassurance sous le hero — preuves sourcées uniquement. */
 export function HeroReassuranceBanner() {
   const google = HERO_REASSURANCE_GOOGLE;
+  const satisfaction = HERO_REASSURANCE_SATISFACTION;
   const qualiopi = HERO_REASSURANCE_QUALIOPI;
   const franceNum = HERO_REASSURANCE_FRANCE_NUM;
+  const links = HERO_REASSURANCE_LINKS;
 
   return (
     <aside className={styles.banner} aria-label="Preuves et garanties">
-      <ul className={`${styles.grid}${qualiopi.visible ? ` ${styles.gridThree}` : ''}`}>
-        <li className={styles.cell}>
-          <ExternalLinkAnchor
-            href={google.href}
-            className={styles.googleLink}
-            title="Consulter les avis Google de l’organisme Laure Olivié"
-          >
-            <span className={styles.googleBrand}>
-              <GoogleWordmark className={styles.googleWordmark} />
-              <span className={styles.kicker}>Avis clients</span>
-            </span>
-            <span className={styles.googleMeta}>
-              <span className={styles.figure}>{google.ratingLabel}</span>
-              <GoogleStars rating={google.rating} />
-              <span className={styles.figureSm}>{google.avisLabel}</span>
-              <span className={styles.kicker}>Google</span>
-            </span>
-          </ExternalLinkAnchor>
-        </li>
+      <div className={styles.band}>
+        <ExternalLinkAnchor
+          href={google.href}
+          className={styles.googleLink}
+          aria-label={google.ariaLabel}
+          title="Consulter les avis Google de l’organisme Laure Olivié"
+        >
+          <GoogleWordmark className={styles.googleWordmark} />
+          <GoogleStars rating={google.rating} />
+          <span className={styles.line}>{google.lineLabel}</span>
+        </ExternalLinkAnchor>
 
-        {qualiopi.visible ? (
-          <li className={`${styles.cell} ${styles.cellCenter}`}>
+        <Link href={satisfaction.href} className={styles.satisfactionLink}>
+          {satisfaction.lineLabel}
+        </Link>
+
+        <div className={styles.badges}>
+          {qualiopi.visible ? (
             <Link
               href={qualiopi.href}
-              className={styles.logoLink}
+              className={styles.badgeLink}
               title="Certification Qualiopi — actions de formation"
             >
-              <Image
-                src={qualiopi.logo.src}
-                alt={qualiopi.logo.alt}
-                width={qualiopi.logo.width}
-                height={qualiopi.logo.height}
-                className={styles.qualiopiLogo}
-                sizes="(max-width: 767px) 46vw, (max-width: 1023px) 42vw, 240px"
-                loading="eager"
-              />
+              <QualiopiBadge className={styles.qualiopiBadge} />
             </Link>
-          </li>
-        ) : null}
-
-        <li className={`${styles.cell} ${styles.cellCenter}`}>
+          ) : null}
           <ExternalLinkAnchor
             href={franceNum.href}
-            className={styles.logoLink}
+            className={styles.badgeLink}
             title="Fiche Activateur France Num — Laure Olivié"
           >
             <Image
@@ -88,12 +78,17 @@ export function HeroReassuranceBanner() {
               width={franceNum.logo.width}
               height={franceNum.logo.height}
               className={styles.franceNumLogo}
-              sizes="(max-width: 767px) 30vw, 128px"
-              loading="eager"
+              sizes="48px"
+              loading="lazy"
             />
           </ExternalLinkAnchor>
-        </li>
-      </ul>
+        </div>
+      </div>
+
+      <p className={styles.links}>
+        <Link href={links.avisClients.href}>{links.avisClients.label}</Link>
+        <Link href={links.certificatQualiopi.href}>{links.certificatQualiopi.label}</Link>
+      </p>
     </aside>
   );
 }

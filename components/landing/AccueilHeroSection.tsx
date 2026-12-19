@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
+import { CtaVisio } from '@/components/CtaVisio';
 import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
 import { contactDevisHref } from '@/lib/contact-href';
@@ -35,11 +36,22 @@ export function AccueilHeroSection() {
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
             <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
             <div className={styles.actions}>
-              <CtaDevis className={styles.mainBtn} href={contactDevisHref({ src: 'accueil-hero' })} />
-              <Link className={styles.outline} href="#accueil-formations-ia" data-cta="voir-formations">
+              <CtaVisio
+                src="accueil-hero"
+                className={styles.mainBtn}
+                label="Prendre RDV (visio 30 min)"
+              />
+              <Link className={styles.outline} href={LINKS.formations} data-cta="voir-formations">
                 Découvrir nos formations
               </Link>
             </div>
+            <CtaDevis
+              variant="inline"
+              className={styles.textLink}
+              href={contactDevisHref({ src: 'accueil-hero' })}
+            >
+              ou demander un devis →
+            </CtaDevis>
           </div>
           <div className={styles.heroMedia}>
             <Image

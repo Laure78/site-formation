@@ -8,10 +8,6 @@ import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlert
 import { ACCUEIL_LOGOS_PARTENAIRES, getAccueilChoixMetierCards } from '@/lib/accueil-config';
 import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { contactDevisHref } from '@/lib/contact-href';
-import {
-  formatNoteSatisfactionAffichageComplet,
-  formatPeriodeReferenceAffichage,
-} from '@/lib/data/indicateurs-resultats';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { getFormateursHubIaProfiles } from '@/lib/formateurs';
@@ -23,7 +19,6 @@ import {
   POSITIONNEMENT_EQUIPE_SECTION,
   POSITIONNEMENT_TERRAIN_LAURE,
 } from '@/lib/positionnement-experience-btp';
-import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { SITE } from '@/lib/site-config';
 import styles from './AccueilVente.module.css';
 
@@ -98,17 +93,6 @@ export function AccueilTerrain() {
         </div>
       </div>
       <div className={styles.proof}>
-        <div>
-          <h3 id="accueil-preuves-title">Satisfaction à chaud</h3>
-          <Link className={styles.textLink} href={LINKS.indicateursResultats}>
-            {formatNoteSatisfactionAffichageComplet()}
-          </Link>
-          <p>{formatPeriodeReferenceAffichage()}</p>
-          <div className={styles.links}>
-            <Link href={LINKS.avisClients}>Lire les avis clients</Link>
-            <Link href={QUALIOPI_LEGAL.certificatPdfHref}>Certificat Qualiopi (PDF)</Link>
-          </div>
-        </div>
         <ul className={styles.logos} aria-label="Références et partenaires">
           {ACCUEIL_LOGOS_PARTENAIRES.map((logo) => (
             <li key={logo.id}>

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { contactDevisHref } from '@/lib/contact-href';
 import { CTA_DEVIS_LABEL } from '@/lib/cta-devis-label';
 import { trackContactCtaClick } from '@/lib/ga4-analytics';
@@ -17,6 +17,8 @@ export type CtaDevisProps = Omit<ComponentPropsWithoutRef<'a'>, 'href' | 'childr
   /** URL contact (défaut devis générique + ancre formulaire). Peut inclure `formation`. */
   href?: string;
   variant?: 'primary' | 'secondary' | 'inline';
+  /** Contenu visible — défaut {@link CTA_DEVIS_LABEL}. */
+  children?: ReactNode;
 };
 
 /** CTA devis écrit — libellé unique « Demander un devis ». */
@@ -24,6 +26,7 @@ export function CtaDevis({
   href = contactDevisHref(),
   variant = 'primary',
   className = '',
+  children,
   onClick,
   ...rest
 }: CtaDevisProps) {
@@ -41,7 +44,7 @@ export function CtaDevis({
       aria-label={CTA_DEVIS_LABEL}
       {...rest}
     >
-      {CTA_DEVIS_LABEL}
+      {children ?? CTA_DEVIS_LABEL}
     </Link>
   );
 }
