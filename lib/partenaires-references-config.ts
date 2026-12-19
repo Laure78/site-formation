@@ -397,7 +397,7 @@ export const PARTENAIRES_REFERENCES: readonly PartenaireReference[] = [
       alt: ALT_LOGO_LINKEDIN_LEARNING,
       width: LOGO_LINKEDIN_LEARNING.width,
       height: LOGO_LINKEDIN_LEARNING.height,
-      imageClassName: 'max-h-[4.5rem] scale-[1.85]',
+      imageClassName: 'max-h-14',
     },
     officialUrl: SCHEMA_LINKEDIN_LEARNING_INSTRUCTOR_URL,
     interventionSummary:

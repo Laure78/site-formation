@@ -183,7 +183,6 @@ export const PARTENAIRES_LOGO_BAND: PartenaireLogoBandItem[] = [
       alt: ALT_LOGO_LINKEDIN_LEARNING,
       width: LOGO_LINKEDIN_LEARNING.width,
       height: LOGO_LINKEDIN_LEARNING.height,
-      imageClassName: 'scale-[2.35]',
     },
   },
   {

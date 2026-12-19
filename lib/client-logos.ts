@@ -31,12 +31,12 @@ export const LOGO_CSFE_PARTENAIRE = {
 
 export const ALT_LOGO_LINKEDIN_LEARNING = 'Logo LinkedIn Learning' as const;
 
-/** Logo officiel LinkedIn Learning (bandeaux partenaires, EEAT, hubs). */
+/** Logo officiel LinkedIn Learning (bandeaux partenaires, EEAT, hubs). Recadré sur le wordmark. */
 export const LOGO_LINKEDIN_LEARNING = {
   src: '/images/partenaires/logo-linkedin-learning.webp',
   alt: ALT_LOGO_LINKEDIN_LEARNING,
-  width: 600,
-  height: 600,
+  width: 578,
+  height: 110,
 } as const;
 
 /** Logo officiel Activateur France Num (programme gouvernemental TPE/PME). */
