@@ -18,6 +18,7 @@ import {
 } from '@/lib/charte-ia-btp-ressource';
 import { OFC_EDITORIAL, OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const SOMMAIRE = [
   { label: 'Pourquoi une charte IA ?', anchor: 'pourquoi-charte' },
@@ -184,6 +185,8 @@ export function CharteIaBtpGuidePage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <div className="ofc-section-inner max-w-6xl py-10 md:py-12">
         <div className="lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:gap-10 xl:gap-12">

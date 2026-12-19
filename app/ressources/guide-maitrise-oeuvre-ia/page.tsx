@@ -27,6 +27,7 @@ import { createPageMetadata } from '@/lib/seo';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { FormationAssocieeMoeLigne } from '@/components/FormationAssocieeMoeLigne';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const THUMB = RESSOURCES_MINIATURES.guideMoeIa;
 
@@ -124,6 +125,8 @@ export default function GuideMaitriseOeuvreIaPage() {
           </figure>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="py-10 md:py-12" aria-labelledby="pourquoi-guide-moe">
         <div className="ofc-section-inner max-w-3xl">

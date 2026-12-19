@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { ArrowRight, HardHat, Landmark, PencilRuler } from 'lucide-react';
 import { Fragment } from 'react';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { FormationsFaqSection } from '@/components/formations/FormationsFaqSection';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
+import { FinancementBaremesSections } from '@/components/financement/formation/FinancementBaremesSections';
 import { FinancementFormationRdvCta } from '@/components/financement/formation/FinancementFormationRdvCta';
 import { OpcoFranceCompetencesEmbed } from '@/components/financement/formation/OpcoFranceCompetencesEmbed';
 import { LINKS } from '@/lib/internal-links';
@@ -97,13 +99,14 @@ export function FinancementFormationPageView() {
                 className="mt-5 text-sm text-[#64748B]"
               />
               <p className="mt-1 text-xs text-[#64748B]">
-                Informations financement vérifiées le 1<sup>er</sup> décembre 2026 (sources OPCO
-                officielles).
+                Informations financement vérifiées le 19 décembre 2026 (sources OPCO officielles).
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {/* OPCO — tableau + cartes */}
       <section className={FF_SECTION} aria-labelledby="opco-heading">
@@ -155,11 +158,11 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoBtp.nom}
               subtitle="Bâtiment et travaux publics"
               href={SITE_FINANCEMENT.opcoBtp.url}
-              body={`Financement au titre du plan de développement des compétences, selon éligibilité. Dossier via eGestion au moins ${joursConstructys} jours calendaires avant la formation (conditions 2026 — à confirmer sur le site officiel).`}
+              body={`Plan de développement des compétences, selon éligibilité. Modalités 2027 publiées. Dossier via eGestion au moins ${joursConstructys} jours calendaires avant la formation.`}
               link={{ href: LINKS.formationIaBtpNiveau1BatimentTp, label: 'Formation IA BTP Niveau 1' }}
               foot={
                 <Link href={LINKS.financementConstructys} className="text-[#377CF3] hover:underline">
-                  Guide Constructys (démarches, sans barèmes ici)
+                  Guide Constructys — démarches et barèmes
                 </Link>
               }
             />
@@ -168,7 +171,7 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoMoe.nom}
               subtitle="BET, ingénierie, économistes"
               href={SITE_FINANCEMENT.opcoMoe.url}
-              body="Deux branches : bureaux d’études techniques, ingénierie et conseil ; économistes de la construction. Financement selon effectif, branche et fonds disponibles."
+              body="Bureaux d’études et économistes de la construction. Critères 2027 non publiés au 19 décembre 2026 ; les critères 2026 restent affichés sur le site Atlas."
               link={{ href: LINKS.formationIaMaitriseOeuvre, label: 'Formation IA maîtrise d’œuvre' }}
               foot={
                 <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoMoe.criteresFinancementUrl}>
@@ -181,11 +184,11 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoEp.nom}
               subtitle="Cabinets d’architecture"
               href={SITE_FINANCEMENT.opcoEp.url}
-              body="Les formations des salariés peuvent faire l’objet d’une demande de prise en charge selon les critères applicables à la branche architecture (IDCC 2332), selon éligibilité."
+              body="Salariés des cabinets d’architecture (IDCC 2332). Critères 2026 encore affichés ; critères 2027 non publiés au 19 décembre 2026. Demande selon éligibilité."
               link={{ href: LINKS.contact, label: 'Demander un devis' }}
               foot={
-                <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoEp.url}>
-                  Site officiel {SITE_FINANCEMENT.opcoEp.nom}
+                <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoEp.criteresArchitectureUrl}>
+                  Critères architecture {SITE_FINANCEMENT.opcoEp.nom}
                 </ExternalLinkAnchor>
               }
             />
@@ -195,43 +198,7 @@ export function FinancementFormationPageView() {
 
       <FinancementFormationCtaBand id="financement-cta-milieu" />
 
-      {/* Constructys */}
-      <section className={`${FF_SECTION} bg-white`} aria-labelledby="constructys-detail-heading">
-        <div className={`${FF_SECTION_INNER} max-w-3xl`}>
-          <h2 id="constructys-detail-heading" className={`${FF_H2} !text-left`}>
-            {SITE_FINANCEMENT.opcoBtp.nom} — entreprises du BTP
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#64748B]">
-            La prise en charge relève du plan de développement des compétences. Pour les conditions
-            en vigueur, consultez les{' '}
-            <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoBtp.conditionsPriseEnChargeUrl}>
-              conditions officielles de prise en charge
-            </ExternalLinkAnchor>
-            . Nous ne publions pas les plafonds horaires sur cette page.
-          </p>
-        </div>
-      </section>
-
-      {/* Atlas */}
-      <section className="bg-[#F2F2F2] py-10 md:py-12" aria-labelledby="atlas-detail-heading">
-        <div className={`${FF_SECTION_INNER} max-w-3xl`}>
-          <h2 id="atlas-detail-heading" className={`${FF_H2} !text-left`}>
-            {SITE_FINANCEMENT.opcoMoe.nom} — bureaux d’études et économistes
-          </h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-[#475569]">
-            <li>Bureaux d’études techniques, ingénierie et conseil.</li>
-            <li>Économistes de la construction.</li>
-          </ul>
-          <p className="mt-4 text-base leading-relaxed text-[#64748B]">
-            Les possibilités de financement dépendent notamment de l’effectif, de la branche
-            professionnelle et des fonds disponibles — critères mis à jour chaque année.{' '}
-            <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoMoe.planDevCompetencesUrl}>
-              Plan de développement des compétences Atlas
-            </ExternalLinkAnchor>
-            .
-          </p>
-        </div>
-      </section>
+      <FinancementBaremesSections />
 
       {/* FSE+ */}
       <section className={FF_SECTION} aria-labelledby="fse-heading">

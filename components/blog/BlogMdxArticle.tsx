@@ -30,10 +30,11 @@ import {
   OFC_PAGE_ARTICLE_NARROW,
   OFC_PAGE_ARTICLE_WIDE,
 } from '@/lib/ofc-page-classes';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
-type Props = { slug: string };
+type Props = { slug: string; showTrustLogosBand?: boolean };
 
-export async function BlogMdxArticle({ slug }: Props) {
+export async function BlogMdxArticle({ slug, showTrustLogosBand = false }: Props) {
   const compiled = await compileMdxBlogPostCached(slug);
   if (!compiled) return null;
   const { content, frontmatter, toc, wordCount } = compiled;
@@ -172,6 +173,12 @@ export async function BlogMdxArticle({ slug }: Props) {
 
         {shouldShowMdxInlineCover(slug) ? (
           <BlogMdxCover src={frontmatter.cover} alt={frontmatter.coverAlt} priority />
+        ) : null}
+
+        {showTrustLogosBand ? (
+          <div className="relative left-1/2 mt-8 w-screen -translate-x-1/2">
+            <TrustLogosBand />
+          </div>
         ) : null}
 
         <div className="article-mdx mt-8 max-w-none">{content}</div>

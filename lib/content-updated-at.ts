@@ -17,7 +17,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formation-ia-paris': '2026-12-19',
   '/formation-ia-travaux-publics': '2026-12-18',
   '/claude-ai-btp': '2026-04-18',
-  '/financement-constructys-formation-ia-btp': '2026-09-26',
+  '/financement-constructys-formation-ia-btp': '2026-12-19',
   '/prendre-rdv': '2026-12-19',
   '/prendre-rendez-vous': '2026-09-16',
   '/a-propos': '2026-12-19',

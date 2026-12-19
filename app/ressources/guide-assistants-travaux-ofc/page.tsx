@@ -13,6 +13,7 @@ import {
   type MissionAssistantTag,
 } from '@/lib/guide-assistants-travaux-content';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { createPageMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 
@@ -154,6 +155,8 @@ export default function GuideAssistantsTravauxOfcPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="border-b border-slate-200 bg-[#F8FAFC] py-10" aria-labelledby="ce-que-vous-trouvez">
         <div className="ofc-section-inner">

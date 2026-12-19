@@ -5,6 +5,7 @@ import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import { LINKS } from '@/lib/internal-links';
 import { RdvLink } from '@/components/RdvLink';
 import { MerciSkillIaDownload } from '@/components/ressources/MerciSkillIaDownload';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 export const metadata = createPageMetadata({
   title: 'Merci — votre guide Skill IA est prêt',
@@ -17,6 +18,7 @@ export const metadata = createPageMetadata({
 
 export default function MerciSkillIaPage() {
   return (
+    <>
     <div className="ofc-page-article ofc-page-article--narrow text-center">
       <h1 className="font-display text-2xl font-bold text-slate-900 md:text-[1.75rem]">
         Merci ! Votre guide est prêt.
@@ -27,7 +29,11 @@ export default function MerciSkillIaPage() {
       <div className="mt-10 flex justify-center">
         <MerciSkillIaDownload />
       </div>
+    </div>
 
+      <TrustLogosBand />
+
+    <div className="ofc-page-article ofc-page-article--narrow text-center">
       <section className="mt-16 rounded-2xl border border-slate-200 bg-[#F2F2F2] p-8 text-left">
         <h2 className="font-display text-xl font-bold text-slate-900">La prochaine étape</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -60,5 +66,6 @@ export default function MerciSkillIaPage() {
         </Link>
       </p>
     </div>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PATH = LINKS.bibliothequePromptsBtpParMetier;
 const FILE_HREF = LINKS.xlsxBibliothequePromptsBtpParMetier;
@@ -145,6 +146,8 @@ export default function BibliothequePromptsBtpParMetierPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="contenu-excel">
         <h2 id="contenu-excel" className="font-display text-2xl font-bold text-slate-900">

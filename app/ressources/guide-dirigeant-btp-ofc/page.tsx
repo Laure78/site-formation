@@ -8,6 +8,7 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PATH = LINKS.guideDirigeantBtpOfc;
 const FILE_HREF = LINKS.pdfGuideDirigeantBtpOfc;
@@ -161,6 +162,8 @@ export default function GuideDirigeantBtpOfcPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="six-leviers">
         <h2 id="six-leviers" className="font-display text-2xl font-bold text-slate-900">

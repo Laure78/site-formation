@@ -7,6 +7,7 @@ import {
   OFC_SEC,
   OFC_SECTION_INNER_WIDE,
 } from '@/lib/ofc-section-classes';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 export const metadata = createPageMetadata({
   title: 'Ressources IA BTP — guides pratiques',
@@ -52,6 +53,8 @@ export default function RessourcesIABTPPage() {
           </p>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className={`${OFC_SEC.mutedCompact} ofc-section--divide-0`}>
         <div className={OFC_SECTION_INNER_WIDE}>

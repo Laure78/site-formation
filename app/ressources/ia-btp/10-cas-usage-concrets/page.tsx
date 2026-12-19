@@ -1,4 +1,5 @@
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import Link from 'next/link';
 import {
   Check,
@@ -239,6 +240,8 @@ export default function CasUsageIABTPPage() {
           </p>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {/* Introduction */}
       <section className="border-b border-slate-200 bg-white ofc-band">

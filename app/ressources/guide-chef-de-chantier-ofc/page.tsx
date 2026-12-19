@@ -8,6 +8,7 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PATH = LINKS.guideChefDeChantierOfc;
 const FILE_HREF = LINKS.pdfGuideChefDeChantierOfc;
@@ -164,6 +165,8 @@ export default function GuideChefDeChantierOfcPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="six-skills">
         <h2 id="six-skills" className="font-display text-2xl font-bold text-slate-900">

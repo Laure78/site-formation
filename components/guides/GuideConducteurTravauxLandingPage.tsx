@@ -28,6 +28,7 @@ import {
   AccueilMaquetteSection,
 } from '@/components/landing/accueil/AccueilMaquetteSection';
 import { AccueilFaqMaquetteList } from '@/components/landing/accueil/AccueilFaqMaquetteList';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import { RdvLink } from '@/components/RdvLink';
 import {
@@ -156,6 +157,8 @@ export function GuideConducteurTravauxLandingPage() {
           </ul>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {/* Sommaire page */}
       <AccueilMaquetteSection tone="white" aria-labelledby="guide-sommaire-web">

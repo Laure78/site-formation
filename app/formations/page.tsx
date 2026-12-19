@@ -20,6 +20,7 @@ import Link from 'next/link';
 import { LINKS } from '@/lib/internal-links';
 import { FormationsCatalogueMobileBarDeferred } from '@/components/formations/catalogue-2027/FormationsCatalogueMobileBarDeferred';
 import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
 
@@ -64,6 +65,7 @@ export default function FormationsPage() {
     <>
       <JsonLd id="schema-formations-page-graph" schema={buildFormationsPageUnifiedGraphJsonLd()} />
       <FormationsCatalogueMaquetteHero />
+      <TrustLogosBand />
 
       <div className="mx-auto max-w-[80rem] space-y-12 ofc-px pb-10 pt-8 md:space-y-14 lg:pb-12">
         <p className="text-center text-sm text-slate-600">

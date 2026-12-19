@@ -36,6 +36,7 @@ import {
 } from '@/components/landing/accueil/AccueilMaquetteSection';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import { GUIDE_CONDUCTEUR_PROMPTS } from '@/lib/guides-conducteur-btp-prompts';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import type { FAQItem } from '@/lib/faq';
 import {
   GUIDE_CHATGPT_BTP_AVANT_APRES,
@@ -221,6 +222,8 @@ export function GuideChatgptBtpLandingPage() {
           </RevealGroupShell>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <AccueilMaquetteSection
         id="nouveautes-v9"

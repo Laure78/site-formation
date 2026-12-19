@@ -18,5 +18,5 @@ export function generateMetadata(): Metadata {
 
 export default function CreerSkillChatgptClaudeBtpArticlePage() {
   if (!hasMdxBlogFile(ARTICLE_SLUG)) notFound();
-  return <BlogMdxArticle slug={ARTICLE_SLUG} />;
+  return <BlogMdxArticle slug={ARTICLE_SLUG} showTrustLogosBand />;
 }

@@ -18,7 +18,7 @@ export function FinancementConstructysHero() {
       <div className="relative mx-auto grid max-w-[80rem] min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.39fr)_minmax(0,0.61fr)] lg:gap-10">
         <div className="min-w-0 text-center lg:text-left">
           <p className="inline-flex rounded-full bg-[#EAF3FF] px-3.5 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-[#2563EB] sm:text-[0.7rem]">
-            Financement OPCO · Constructys · 2026
+            Financement OPCO · Constructys · 2027
           </p>
           <h1
             id="financement-hero-title"

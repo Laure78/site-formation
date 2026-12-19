@@ -95,7 +95,7 @@ function LogoRow({
 type ClientsLogosMarqueeProps = {
   /** Sans wrapper `<section>` — fusion preuve sociale accueil. */
   embedded?: boolean;
-  /** Bandeau compact sous le header site, ou sous le bandeau avis Google. */
+  /** Bandeau compact sous le header site, ou sous le hero / avis Google. */
   placement?: 'default' | 'header' | 'hero';
 };
 

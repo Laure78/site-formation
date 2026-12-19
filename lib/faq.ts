@@ -468,7 +468,7 @@ export const FAQ_FINANCEMENT_CONSTRUCTYS_PAGE: FAQItem[] = [
   },
   {
     q: 'Quel montant peut être pris en charge ?',
-    a: 'Montants indicatifs selon l’effectif : 24 € HT/h/stagiaire (moins de 11 salariés, plafond journalier groupe intra 840 € HT) ou 19 € HT/h/stagiaire (11 salariés et plus en Bâtiment, plafond journalier 665 € HT). La prise en charge retenue est le minimum entre plafond horaire × durée × stagiaires, plafond de groupe et coût pédagogique facturé. Reste à charge possible.',
+    a: 'Pour une action démarrant en 2027, montants indicatifs Bâtiment : 24 € HT/h/stagiaire sous 11 salariés (plafond intra 120 € HT/h/groupe) ou 19 € HT/h/stagiaire de 11 à moins de 50 salariés (plafond intra 95 € HT/h/groupe). La prise en charge retenue est le minimum entre plafond horaire × durée × stagiaires, plafond intra × durée et coût pédagogique facturé. Reste à charge possible.',
   },
   {
     q: 'Qui règle la formation dans le circuit transitoire ?',

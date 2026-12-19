@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata } from '@/lib/seo';
 import { RessourcesHubHero } from '@/components/ressources/RessourcesHubHero';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { RessourcesHubValueSections } from '@/components/ressources/RessourcesHubValueSections';
 import { RessourcesHubBtpBanner } from '@/components/ressources/RessourcesHubBtpBanner';
 import { RessourcesHubMain } from '@/components/ressources/RessourcesHubMain';
@@ -81,6 +82,7 @@ export default async function RessourcesIndexPage({ searchParams }: PageProps) {
         <JsonLd id="schema-ressources-hub" data={hubJsonLd} />
 
         <RessourcesHubHero />
+        <TrustLogosBand />
         <RessourcesHubValueSections />
 
         <div

@@ -39,6 +39,7 @@ import {
 } from '@/components/landing/accueil/AccueilMaquetteSection';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import { GUIDE_CONDUCTEUR_PROMPTS } from '@/lib/guides-conducteur-btp-prompts';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import {
   GUIDE_CLAUDE_BTP_AVANT_APRES,
   GUIDE_CLAUDE_BTP_CHAPTERS,
@@ -227,6 +228,8 @@ export function GuideClaudeBtpLandingPage() {
           </RevealGroupShell>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {/* Valeurs — 4 pastilles */}
       <AccueilMaquetteSection tone="white" aria-label="Points forts du guide">

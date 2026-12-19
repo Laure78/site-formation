@@ -34,6 +34,7 @@ const TUTO_RESSOURCE_FORMATION_MOE_SLUGS = new Set([
 import { formatNoteSatisfactionSur5 } from '@/lib/data/indicateurs-resultats';
 import { getTutoEnBref } from '@/lib/tutos/en-bref';
 import { OFC_CTA_PRIMARY } from '@/lib/ofc-interaction-classes';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 function pdfUrlFor(tuto: TutoData): string {
   return `/ressources/pdf/${tuto.pdfFile}`;
@@ -479,6 +480,8 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {tuto.sommaireTable ? (
         <SommaireTableSection table={tuto.sommaireTable} pdfUrl={pdfUrl} />

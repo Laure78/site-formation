@@ -38,6 +38,7 @@ import {
   DoeWorkflowStrip,
 } from '@/components/ressources/doe/DoeMaquetteSections';
 import { TutoContentBlock, TutoSommaireTableSection } from '@/components/ressources/tuto-pedagogy-sections';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { formationHref, getFormationByCode, libelleDureeFormation, libelleEffectifFormation } from '@/data/formations';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import {
@@ -186,6 +187,8 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
           </ul>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {/* Bloc 3 — Sommaire (mobile / tablette) */}
       <AccueilMaquetteSection tone="white" className="lg:hidden" aria-labelledby="doe-sommaire-web">

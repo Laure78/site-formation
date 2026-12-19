@@ -8,6 +8,7 @@ import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibi
 import { TUTOS, TUTO_CATEGORY_META, TUTO_CATEGORY_ORDER } from '@/lib/tutos';
 import { TutosGroupedByCategory } from '@/components/ressources/TutosGroupedByCategory';
 import { RelatedLinks } from '@/components/RelatedLinks';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PATH = LINKS.ressourcesTutos;
 const BASE = SITE_CONFIG.url.replace(/\/$/, '');
@@ -90,6 +91,8 @@ export default function RessourcesTutosIndexPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section id="liste-tutos" className="scroll-mt-24 py-6 md:py-8">
         <div className="ofc-section-inner">

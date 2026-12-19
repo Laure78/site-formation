@@ -1,8 +1,13 @@
 /**
  * Page hub `/financement-formation` — métadonnées, FAQ, étapes (SSR).
- * Dernière vérification des sources officielles : 1er décembre 2026.
+ * Dernière vérification des sources officielles : 19 décembre 2026.
  */
 import type { FAQItem } from '@/lib/faq';
+import {
+  ATLAS_CRITERES_AFFICHES,
+  CONSTRUCTYS_2027,
+  OPCO_EP_ARCHITECTURE_2026,
+} from '@/lib/financement-formation-baremes';
 import { LINKS } from '@/lib/internal-links';
 import { SITE, SITE_FINANCEMENT } from '@/lib/site-config';
 
@@ -15,7 +20,7 @@ export const FINANCEMENT_FORMATION_PAGE_H1 =
 export const FINANCEMENT_FORMATION_META_TITLE = 'Financement formation IA BTP : OPCO';
 
 export const FINANCEMENT_FORMATION_META_DESCRIPTION =
-  'Formation IA BTP et maîtrise d’œuvre : financement Constructys, Atlas ou OPCO EP selon éligibilité. Organisme Qualiopi, présentiel en Île-de-France.';
+  'Plafonds Constructys 2027, critères Atlas et OPCO EP, process de dépôt. Prise en charge selon éligibilité. Formation IA BTP en présentiel, organisme Qualiopi.';
 
 /** Date de dernière vérification des informations (affichage + sitemap). */
 export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-19';
@@ -101,19 +106,19 @@ const jours = SITE_FINANCEMENT.constructysDepotJoursCalendairesAvant;
 export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   {
     q: 'Quel OPCO finance les formations IA dans le BTP ?',
-    a: `Les entreprises du bâtiment et des travaux publics relèvent en principe de <a href="${btp.url}">${btp.nom}</a>, au titre du plan de développement des compétences, selon éligibilité et convention collective. Conditions à jour : <a href="${btp.conditionsPriseEnChargeUrl}">conditions de prise en charge ${btp.nom}</a>. Dossier complet via eGestion au moins ${jours} jours calendaires avant la formation (règle 2026 — à confirmer sur le site officiel).`,
+    a: `Les entreprises du bâtiment et des travaux publics relèvent en principe de <a href="${btp.url}">${btp.nom}</a>, au titre du plan de développement des compétences, selon éligibilité et convention collective. Pour une formation qui démarre en 2027, le Bâtiment publie un plafond de ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire sous 11 salariés et de ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire de 11 à moins de 50 salariés. Les Travaux Publics publient ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, dans la limite d’un budget annuel. <a href="${btp.modalites2027Url}">Modalités Constructys 2027</a>. Dossier complet via eGestion au moins ${jours} jours calendaires avant la formation.`,
   },
   {
     q: 'Quel financement pour les bureaux d’études ?',
-    a: `Les bureaux d’études techniques et l’ingénierie (IDCC 1486) relèvent en général de l’<a href="${atlas.url}">${atlas.nom}</a>. Les possibilités dépendent de l’effectif, de la branche professionnelle et des fonds disponibles — <a href="${atlas.criteresFinancementUrl}">critères de financement Atlas</a> · <a href="${atlas.planDevCompetencesUrl}">plan de développement des compétences</a>.`,
+    a: `Les bureaux d’études techniques et l’ingénierie (IDCC 1486) relèvent en général de l’<a href="${atlas.url}">${atlas.nom}</a>. Au 19 décembre 2026, les critères 2027 ne sont pas publiés. Les critères 2026 encore affichés indiquent, pour le plan de développement des compétences des moins de 50 salariés, ${ATLAS_CRITERES_AFFICHES.bureauxEtudes.moins11PlafondAnnuelHt} € HT/an sous 11 salariés et ${ATLAS_CRITERES_AFFICHES.bureauxEtudes.de11a49PlafondAnnuelHt} € HT/an de 11 à 49 salariés. <a href="${atlas.criteresBureauxEtudesUrl}">Critères bureaux d’études</a> · <a href="${atlas.planDevCompetencesUrl}">plan de développement des compétences</a>.`,
   },
   {
     q: 'Quel financement pour les cabinets d’architecture ?',
-    a: `Les cabinets d’architecture (IDCC 2332) relèvent en principe de l’<a href="${ep.url}">${ep.nom}</a>. Une demande de prise en charge peut être étudiée selon les critères de leur branche — sans garantie. Le rattachement dépend de votre convention collective et de votre activité réelle.`,
+    a: `Les salariés d’un cabinet d’architecture (IDCC ${OPCO_EP_ARCHITECTURE_2026.idcc}) relèvent en principe de l’<a href="${ep.url}">${ep.nom}</a>. Au 19 décembre 2026, la fiche architecture affiche encore les critères 2026 : plafond annuel de ${OPCO_EP_ARCHITECTURE_2026.plafondAnnuelMoins11Ht} € HT sous 11 salariés et de ${OPCO_EP_ARCHITECTURE_2026.plafondAnnuel11a49Ht} € HT de 11 à 49 salariés, avec un coût horaire selon le type d’action. Les critères 2027 ne sont pas publiés. <a href="${ep.criteresArchitectureUrl}">Critères entreprises d’architecture</a>.`,
   },
   {
     q: 'Une formation IA de 4 heures peut-elle être prise en charge ?',
-    a: `Cela dépend de votre OPCO, de votre branche et des règles en vigueur : certaines campagnes ou branches imposent une durée minimale ou des plafonds. Aucune prise en charge n’est garantie. Cadrage possible en rendez-vous découverte — catalogue niveau 1 : 4 h selon éligibilité.`,
+    a: `Cela dépend de votre OPCO, de votre branche et des règles en vigueur. La fiche OPCO EP architecture 2026 indique une durée minimale de ${OPCO_EP_ARCHITECTURE_2026.dureeMinimaleHeures} h. Les critères économistes Atlas 2026 excluent les formations de moins de 3,5 h. Aucune prise en charge n’est garantie. Catalogue niveau 1 : 4 h, selon éligibilité.`,
   },
   {
     q: 'Le FSE+ peut-il financer une formation IA ?',
@@ -121,7 +126,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: `Quel est le délai de dépôt d’un dossier ${btp.nom} ?`,
-    a: `Pour les conditions 2026, le dossier complet doit en principe être transmis via eGestion au moins ${jours} jours calendaires avant le début de la formation. Vérifiez les <a href="${btp.conditionsPriseEnChargeUrl}">conditions officielles actualisées</a> et l’accord de votre conseiller avant engagement.`,
+    a: `Pour les actions qui démarrent à partir du 1er janvier 2027, le dossier complet doit parvenir à Constructys au moins ${jours} jours calendaires avant le début de la formation, via eGestion. Un dossier hors délai n’est pas financé. <a href="${btp.conditionsPriseEnChargeUrl}">Conditions officielles</a>.`,
   },
   {
     q: 'Quels documents fournissez-vous ?',
@@ -137,7 +142,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Comment connaître le reste à charge de mon entreprise ?',
-    a: `Le reste à charge dépend des plafonds et critères de votre OPCO, de votre effectif et de votre dossier — nous ne communiquons pas de barème de prise en charge sur cette page. Votre conseiller ${btp.nom}, ${atlas.nom} ou ${ep.nom} est référent ; nous préparons le devis et les pièces pédagogiques selon éligibilité.`,
+    a: `Le reste à charge dépend des plafonds publiés, de votre effectif, du tarif de la formation et de l’accord du financeur. Les montants Constructys 2027 et les critères Atlas et OPCO EP encore affichés sont détaillés plus haut sur cette page. Votre conseiller ${btp.nom}, ${atlas.nom} ou ${ep.nom} reste référent. Nous préparons le devis et les pièces pédagogiques.`,
   },
 ];
 

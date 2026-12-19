@@ -7,6 +7,7 @@ import {
 } from '@/components/cas-clients/CasClientHubIcons';
 import { CasClientsFilterGrid } from '@/components/cas-clients/CasClientsFilterGrid';
 import { CtaVisio } from '@/components/CtaVisio';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { EtudeCasHubCard } from '@/components/etudes-de-cas/EtudeCasHubCard';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import {
@@ -153,6 +154,8 @@ export function CasClientsHubContent() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       {/* ——— Filtres + grille ——— */}
       <section

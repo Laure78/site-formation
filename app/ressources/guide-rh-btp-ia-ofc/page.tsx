@@ -7,6 +7,7 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PATH = LINKS.guideRhBtpIaOfc;
 const FILE_HREF = LINKS.pdfGuideRhBtpIaOfc;
@@ -166,6 +167,8 @@ export default function GuideRhBtpIaOfcPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="border-y border-slate-200 bg-[#F8FAFC] ofc-band" aria-labelledby="quatre-parties">
         <div className="ofc-section-inner">

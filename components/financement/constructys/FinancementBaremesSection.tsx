@@ -52,13 +52,13 @@ export function FinancementBaremesSection() {
                 </span>
               </p>
               <p className="mt-2 text-xs text-[#64748B] md:text-sm">
-                Plafond journalier intra-groupe :{' '}
+                Plafond intra-groupe :{' '}
                 <strong className="text-[#081943]">
-                  {formatMontantHt(barème.plafondGroupeJourHt)}
+                  {formatMontantHt(barème.plafondGroupeHeureHt)} / h
                 </strong>
               </p>
               <p className="mt-4 border-t border-[#EAF3FF] pt-4 text-xs font-medium text-[#64748B]">
-                Barème 2026
+                Barème 2027
               </p>
             </article>
           );

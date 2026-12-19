@@ -1,6 +1,6 @@
 /**
- * Page `/financement-constructys-formation-ia-btp` — données UX (barèmes officiels Constructys 2026).
- * Sources : constructys.fr (modalités PDC juin 2026 + dispositif transitoire de paiement).
+ * Page `/financement-constructys-formation-ia-btp` — données UX (barèmes officiels Constructys 2027).
+ * Sources : constructys.fr (modalités PDC décembre 2026, applicables aux actions démarrant en 2027).
  */
 import {
   SESSION_DUREE_LIBELLE,
@@ -30,12 +30,12 @@ export const FINANCEMENT_PAGE_META_DESCRIPTION =
 export const CONSTRUCTYS_SOURCES = {
   conditionsPriseEnCharge2026: {
     href: 'https://www.constructys.fr/conditions-de-prise-en-charge-2/',
-    title: 'Conditions de prise en charge 2026 — Constructys',
+    title: 'Conditions de prise en charge — Constructys',
     org: 'Constructys',
   },
   modalites2026: {
-    href: 'https://www.constructys.fr/decouvrez-les-modalites-de-participation-financiere-2026/',
-    title: 'Modalités de participation financière 2026 — Constructys',
+    href: 'https://www.constructys.fr/decouvrez-les-modalites-de-participation-financiere-2027/',
+    title: 'Modalités de participation financière 2027 — Constructys',
     org: 'Constructys',
   },
   dispositifTransitoirePaiement: {
@@ -50,28 +50,30 @@ export const CONSTRUCTYS_SOURCES = {
   },
 } as const;
 
-/** Plafonds pédagogiques PDC Bâtiment — barèmes en vigueur sur le site (juin 2026). */
+/** Plafonds pédagogiques PDC Bâtiment — modalités 2027 (actions démarrant à partir du 1er janvier 2027). */
 export const CONSTRUCTYS_PLAFOND_TPE = {
   label: 'Entreprise de moins de 11 salariés',
   labelCarte: 'Moins de 11 salariés',
   sousTitreCarte: 'Bâtiment',
   plafondHoraireHt: 24,
-  plafondGroupeJourHt: 840,
+  /** Plafond intra 2027 : 120 € HT / heure / groupe. */
+  plafondGroupeHeureHt: 120,
   trancheEffectif: 'moins de 11 salariés',
 } as const;
 
-/** Plafond horaire 19 € : entreprises du Bâtiment de 11 salariés et plus (demandes reçues à partir du 1er juin 2026). */
+/** Plafond horaire 19 € : entreprises du Bâtiment de 11 à moins de 50 salariés (modalités 2027). */
 export const CONSTRUCTYS_PLAFOND_PME = {
-  label: 'Entreprise de 11 à moins de 300 salariés (Bâtiment)',
-  labelCarte: '11 à moins de 300 salariés',
+  label: 'Entreprise de 11 à moins de 50 salariés (Bâtiment)',
+  labelCarte: '11 à moins de 50 salariés',
   sousTitreCarte: 'Bâtiment',
   plafondHoraireHt: 19,
-  plafondGroupeJourHt: 665,
-  trancheEffectif: '11 salariés et plus',
+  /** Plafond intra 2027 : 95 € HT / heure / groupe. */
+  plafondGroupeHeureHt: 95,
+  trancheEffectif: '11 à moins de 50 salariés',
 } as const;
 
 export const CONSTRUCTYS_BAREMES_MENTION =
-  'Barèmes 2026 — selon effectif, branche, dispositif, plafonds et validation Constructys.' as const;
+  'Barèmes 2027 — selon effectif, branche, dispositif, plafonds et validation Constructys.' as const;
 
 export const CONSTRUCTYS_DUREE_SESSION_H = parseDureeHeures(SESSION_DUREE_LIBELLE);
 export const CONSTRUCTYS_DELAI_DEPOT_JOURS = 15;
@@ -89,21 +91,18 @@ export const FINANCEMENT_ESTIMATION_INTRA_4H = {
 export const FINANCEMENT_BAREMES_NOTE =
   'Les barèmes peuvent évoluer. Seul l’accord de prise en charge de Constructys confirme le montant.' as const;
 
-/** Prise en charge indicative = min(horaire × durée × stagiaires, plafond groupe/jour, coût pédagogique facturé). */
+/** Prise en charge indicative = min(horaire × durée × stagiaires, plafond intra horaire × durée, coût pédagogique facturé). */
 export function calculPriseEnChargeIndicative(params: {
   plafondHoraireHt: number;
   dureeHeures: number;
   participants: number;
-  plafondGroupeJourHt: number;
+  plafondGroupeHeureHt: number;
   coutPedagogiqueFactureHt: number;
 }): number {
   const horaire =
     params.plafondHoraireHt * params.dureeHeures * params.participants;
-  return Math.min(
-    horaire,
-    params.plafondGroupeJourHt,
-    params.coutPedagogiqueFactureHt,
-  );
+  const plafondIntra = params.plafondGroupeHeureHt * params.dureeHeures;
+  return Math.min(horaire, plafondIntra, params.coutPedagogiqueFactureHt);
 }
 
 export type FinancementEstimationExemple = {
@@ -111,7 +110,7 @@ export type FinancementEstimationExemple = {
   tranche: string;
   participants: number;
   plafondHoraireHt: number;
-  plafondGroupeJourHt: number;
+  plafondGroupeHeureHt: number;
   priseEnChargeHt: number;
   tarifFactureHt: number;
   resteAChargeHt: number;
@@ -134,7 +133,7 @@ export function getFinancementEstimationExemples(): FinancementEstimationExemple
       plafondHoraireHt: c.plafondHoraireHt,
       dureeHeures: duree,
       participants: c.participants,
-      plafondGroupeJourHt: c.plafondGroupeJourHt,
+      plafondGroupeHeureHt: c.plafondGroupeHeureHt,
       coutPedagogiqueFactureHt: tarifFactureHt,
     });
     return {
@@ -142,7 +141,7 @@ export function getFinancementEstimationExemples(): FinancementEstimationExemple
       tranche: c.tranche,
       participants: c.participants,
       plafondHoraireHt: c.plafondHoraireHt,
-      plafondGroupeJourHt: c.plafondGroupeJourHt,
+      plafondGroupeHeureHt: c.plafondGroupeHeureHt,
       priseEnChargeHt,
       tarifFactureHt,
       resteAChargeHt: Math.max(0, tarifFactureHt - priseEnChargeHt),
@@ -163,7 +162,7 @@ export function getFinancementEstimationExemplesIntra4h(): FinancementEstimation
       plafondHoraireHt: c.plafondHoraireHt,
       dureeHeures,
       participants,
-      plafondGroupeJourHt: c.plafondGroupeJourHt,
+      plafondGroupeHeureHt: c.plafondGroupeHeureHt,
       coutPedagogiqueFactureHt,
     });
     return {
@@ -171,7 +170,7 @@ export function getFinancementEstimationExemplesIntra4h(): FinancementEstimation
       tranche: c.tranche,
       participants,
       plafondHoraireHt: c.plafondHoraireHt,
-      plafondGroupeJourHt: c.plafondGroupeJourHt,
+      plafondGroupeHeureHt: c.plafondGroupeHeureHt,
       priseEnChargeHt,
       tarifFactureHt: coutPedagogiqueFactureHt,
       resteAChargeHt: Math.max(0, coutPedagogiqueFactureHt - priseEnChargeHt),

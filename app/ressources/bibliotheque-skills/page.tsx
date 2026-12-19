@@ -8,6 +8,7 @@ import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { SKILL_INSTALL_TUTORIAL } from '@/lib/bibliotheque-skills/tutorial';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import {
   BIBLIOTHEQUE_BEWORK_COUNT,
   BIBLIOTHEQUE_SKILLS,
@@ -86,7 +87,7 @@ export default function BibliothequeSkillsPage() {
     <div className="min-h-screen bg-[#F8FAFC]">
       <JsonLd id="schema-bibliotheque-skills" schema={collectionJsonLd} />
 
-      <main className="mx-auto max-w-6xl px-4 py-10 md:py-12">
+      <div className="mx-auto max-w-6xl px-4 pt-10 md:pt-12">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
             Ressource gratuite · OFC
@@ -115,7 +116,11 @@ export default function BibliothequeSkillsPage() {
             ))}
           </ul>
         </div>
+      </div>
 
+      <TrustLogosBand />
+
+      <main className="mx-auto max-w-6xl px-4 pb-10 md:pb-12">
         <div className="mt-8">
           <BibliothequeSkillsContent />
         </div>

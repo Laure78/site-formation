@@ -7,6 +7,7 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PATH = LINKS.guideChargeAffairesOfc;
 const FILE_HREF = LINKS.pdfGuideChargeAffairesOfc;
@@ -157,6 +158,8 @@ export default function GuideChargeAffairesOfcPage() {
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="border-y border-slate-200 bg-[#F8FAFC] ofc-band" aria-labelledby="trois-parties">
         <div className="ofc-section-inner">

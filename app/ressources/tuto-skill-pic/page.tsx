@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { CopyPromptButton } from '@/components/CopyPromptButton';
 import { JsonLd } from '@/components/JsonLd';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -87,6 +88,8 @@ export default function TutoSkillPicPage() {
           </p>
         </div>
       </header>
+
+      <TrustLogosBand />
 
       <main className="ofc-page-article ofc-page-article--narrow ofc-editorial">
         {/* Comprendre le principe */}

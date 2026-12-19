@@ -9,6 +9,7 @@ import {
   FormateursTrustStripSection,
 } from '@/components/formateurs/FormateursLandingSections';
 import { JsonLd } from '@/components/JsonLd';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { getFormateursHubProfiles } from '@/lib/formateurs';
 import { formateurPublicProfileAbsoluteUrl } from '@/lib/formateurs/formateur-profile-href';
@@ -98,6 +99,7 @@ export default async function FormateursPage() {
 
       <FormateursHeroSection />
       <FormateursTrustStripSection />
+      <TrustLogosBand />
       <FormateursDirectorySection formateurs={formateurs} />
       <FormateursNavyCtaSection />
       <FormateursRecrutementBandSection />

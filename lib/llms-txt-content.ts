@@ -107,6 +107,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : ${BASE}/financement-formation
+- Constructys, actions démarrant en 2027 : Bâtiment 24 € HT/h/stagiaire (moins de 11 salariés) ou 19 € HT/h/stagiaire (11 à moins de 50) ; Travaux Publics 32 € HT/h/stagiaire, budget annuel 3 500 € HT sous 50 salariés. Dossier eGestion au moins 15 jours calendaires avant. Atlas et OPCO EP : critères 2027 non publiés au 19 décembre 2026.
 - Identifier l’OPCO d’un établissement (outil officiel France compétences, SIRET ou IDCC) : ${SITE_FINANCEMENT.franceCompetencesOpcoRechercheUrl}
 - Modalités de paiement : ${SITE_PAYMENT_COPY.acompteSolde} ${SITE_PAYMENT_COPY.subrogationOpco}
 

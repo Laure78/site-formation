@@ -22,6 +22,7 @@ import {
 } from '@/lib/guide-ia-btp';
 import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { PHOTOS } from '@/lib/photos';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import styles from './GuideIaBtpLanding.module.css';
 
 const PROSE =
@@ -123,6 +124,8 @@ export function GuideIaBtpLandingPage() {
           </p>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <div className={`ofc-px py-10 lg:py-14 ${styles.shell}`}>
         <div className={styles.contentGrid}>

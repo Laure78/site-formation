@@ -7,6 +7,7 @@ import { ContactPathCards } from '@/components/contact/ContactPathCards';
 import { ContactFormSectionFromUrl } from '@/components/contact/ContactFormSectionFromUrl';
 import { ContactAfterSendInfo } from '@/components/contact/ContactAfterSendInfo';
 import { ContactPageCalendlyAside } from '@/components/contact/ContactPageCalendlyAside';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import {
   CONTACT_FOOTER_LINKS,
   CONTACT_PAGE_META_DESCRIPTION,
@@ -33,7 +34,7 @@ export default function ContactPage() {
     <>
       <JsonLd id="schema-contact-page" schema={getContactPageJsonLd()} />
 
-      <div className="mx-auto max-w-[80rem] ofc-px pb-16 pt-3">
+      <div className="mx-auto max-w-[80rem] ofc-px pt-3">
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
           <header className="min-w-0 space-y-4" aria-labelledby="contact-hero-title">
             <ContactPageIntroHeader />
@@ -46,7 +47,11 @@ export default function ContactPage() {
             <ContactPageCalendlyAside />
           </div>
         </div>
+      </div>
 
+      <TrustLogosBand />
+
+      <div className="mx-auto max-w-[80rem] ofc-px pb-16">
         <section
           id="contact-form"
           aria-labelledby="contact-form-section-title"

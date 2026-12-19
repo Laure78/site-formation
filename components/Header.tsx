@@ -27,6 +27,7 @@ import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
 import { LINKS } from '@/lib/internal-links';
 import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
+import { shouldShowHeaderTrustLogos } from '@/lib/trust-logos-placement';
 import {
   HeaderNavDropdown,
   HeaderNavSimpleLink,
@@ -306,7 +307,7 @@ export function Header() {
             {mobileMenuButton}
           </div>
         </div>
-        {pathname !== '/' ? (
+        {shouldShowHeaderTrustLogos(pathname) ? (
           <div
             className="site-header__trust"
             style={{ marginTop: 10, marginInline: -12 }}

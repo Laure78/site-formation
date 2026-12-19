@@ -8,6 +8,7 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import {
   GUIDE_AO_CONTROLES_IA,
   GUIDE_AO_ETUDE_CAS_RELATED,
@@ -231,6 +232,8 @@ export default function GuideRepondreAoBtpOfc2026Page() {
           </figure>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <section className="ofc-section-inner py-10 md:py-12" aria-labelledby="methode-dce-ia">
         <h2 id="methode-dce-ia" className="font-display text-2xl font-bold text-slate-900 md:text-3xl">
