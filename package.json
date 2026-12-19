@@ -31,6 +31,7 @@
     "audit:faq": "node scripts/audit-faq-pages.mjs",
     "check:training-satisfaction": "node scripts/assert-training-satisfaction-workflow.mjs",
     "skills:build": "node scripts/build-bibliotheque-skills.mjs",
+    "kits:formateurs": "python3 scripts/build-kits-formateurs.py",
     "brand:icons": "node scripts/generate-site-brand-icons.mjs",
     "start": "next start",
     "lint": "eslint",

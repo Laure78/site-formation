@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/api/lms-supports/[id]': ['./content/lms-supports/**/*'],
     '/api/lms-supports/[id]/preview': ['./content/lms-supports/**/*'],
+    '/api/kits-formateurs/[id]': ['./content/kits-formateurs/**/*'],
+    '/api/kits-formateurs/[id]/preview': ['./content/kits-formateurs/**/*'],
+    '/api/kits-formateurs/kit/[kitId]': ['./content/kits-formateurs/**/*'],
   },
   turbopack: {
     root: TURBOPACK_ROOT,

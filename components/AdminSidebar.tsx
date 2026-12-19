@@ -21,6 +21,7 @@ import {
   Star,
   UserPlus,
   UserSearch,
+  Library,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { adminSignOutAction } from '@/app/admin/actions';
@@ -42,6 +43,7 @@ const NAV_PLATFORM = [
   { href: '/admin/apprenants', label: 'Apprenants', icon: Users },
   { href: '/admin/progression', label: 'Progression', icon: TrendingUp },
   { href: '/admin/qualite', label: 'Qualiopi / Qualité', icon: ShieldCheck },
+  { href: LINKS.adminKitsFormateurs, label: 'Kits formateurs', icon: Library },
 ] as const;
 
 function isActive(pathname: string, href: string, exact?: boolean) {

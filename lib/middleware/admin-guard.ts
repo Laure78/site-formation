@@ -3,6 +3,7 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
 import { canAccessAdmin } from '@/lib/admin-access';
 import { isAdmin, type UserRole } from '@/lib/auth';
+import { requestHeadersWithPathname } from '@/lib/middleware/pathname-header';
 
 function isAdminApiPath(pathname: string): boolean {
   return pathname.startsWith('/api/admin');
@@ -47,7 +48,9 @@ async function resolveRole(
  * Rafraîchit aussi la session Supabase (cookies).
  */
 export async function enforceAdminAccess(request: NextRequest): Promise<NextResponse | null> {
-  const response = NextResponse.next({ request });
+  const response = NextResponse.next({
+    request: { headers: requestHeadersWithPathname(request) },
+  });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

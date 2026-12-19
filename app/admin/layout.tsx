@@ -1,6 +1,8 @@
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { AdminSidebar } from '@/components/AdminSidebar';
 import { canAccessOrganisation, requireAdminAccess } from '@/lib/admin-access';
+import { PATHNAME_HEADER } from '@/lib/middleware/pathname-header';
 
 export default async function AdminLayout({
   children,
@@ -8,7 +10,10 @@ export default async function AdminLayout({
   const access = await requireAdminAccess();
   if (!access.ok) {
     if (access.reason === 'unauthenticated') {
-      redirect('/auth/connexion?next=/admin');
+      const headerStore = await headers();
+      const pathname = headerStore.get(PATHNAME_HEADER) || '/admin';
+      const next = pathname.startsWith('/admin') ? pathname : '/admin';
+      redirect(`/auth/connexion?next=${encodeURIComponent(next)}`);
     }
     redirect('/espace-apprenant?admin=denied');
   }

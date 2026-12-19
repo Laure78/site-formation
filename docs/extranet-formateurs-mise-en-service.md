@@ -71,6 +71,7 @@ Migration : `072_extranet_formateurs_phase2.sql`
 |-------|-----------|
 | `/admin/formateurs/programmes` — créer programme + version courante | `/espace-formateurs/programmes` — liste + fiche |
 | `/admin/formateurs/supports` — publier / archiver supports | `/espace-formateurs/supports` — téléchargement si droit |
+| `/admin/kits-formateurs` — kits métiers anonymisés | `/espace-formateurs/kits` — kits par métier, tous les formateurs |
 | `/admin/formateurs/planning` — créer mission | `/espace-formateurs/interventions` — détail, préparation, CR, pièces |
 | Fiche formateur — boutons **Attribuer** programme / support | |
 

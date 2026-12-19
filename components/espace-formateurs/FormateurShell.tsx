@@ -8,6 +8,7 @@ import {
   ScrollText,
   ShieldCheck,
   FolderOpen,
+  Library,
   LogOut,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
@@ -18,6 +19,7 @@ const NAV = [
   { href: LINKS.espaceFormateursDocuments, label: 'Mes documents', icon: FileText },
   { href: LINKS.espaceFormateursCharte, label: 'Charte du formateur', icon: ScrollText },
   { href: LINKS.espaceFormateursConformite, label: 'Conformité Qualiopi', icon: ShieldCheck },
+  { href: LINKS.espaceFormateursKits, label: 'Kits métiers', icon: Library },
   { href: LINKS.espaceFormateursSupports, label: 'Supports', icon: FolderOpen },
 ] as const;
 
@@ -120,7 +122,7 @@ export function FormateurShell({
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E5E5] bg-white lg:hidden"
         aria-label="Navigation mobile espace formateurs"
       >
-        <ul className="mx-auto grid max-w-[960px] grid-cols-5">
+        <ul className="mx-auto grid max-w-[960px] grid-cols-6">
           {NAV.map((item) => {
             const { href, label, icon: Icon } = item;
             const active = navActive(pathname, href);
@@ -144,7 +146,9 @@ export function FormateurShell({
                           ? 'Interventions'
                           : label === 'Mes documents'
                             ? 'Documents'
-                            : label}
+                            : label === 'Kits métiers'
+                              ? 'Kits'
+                              : label}
                   </span>
                 </Link>
               </li>

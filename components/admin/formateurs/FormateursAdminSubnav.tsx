@@ -5,6 +5,7 @@ const ITEMS = [
   { href: LINKS.adminFormateurs, label: 'Dossiers' },
   { href: LINKS.adminFormateursProgrammes, label: 'Programmes' },
   { href: LINKS.adminFormateursSupports, label: 'Supports' },
+  { href: LINKS.adminKitsFormateurs, label: 'Kits métiers' },
   { href: LINKS.adminFormateursPlanning, label: 'Planning' },
   { href: LINKS.adminFormateursQualite, label: 'Qualité' },
   { href: LINKS.adminFormateursCharte, label: 'Charte' },

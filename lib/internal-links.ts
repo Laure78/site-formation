@@ -406,6 +406,7 @@ export const LINKS = {
   /** @deprecated → supports (redirect 308) */
   espaceFormateursProgrammes: '/espace-formateurs/programmes',
   espaceFormateursSupports: '/espace-formateurs/supports',
+  espaceFormateursKits: '/espace-formateurs/kits',
   espaceFormateursInterventions: '/espace-formateurs/interventions',
   /** @deprecated → interventions (redirect 308) */
   espaceFormateursAgenda: '/espace-formateurs/agenda',
@@ -438,6 +439,7 @@ export const LINKS = {
   adminFormateursCharte: '/admin/formateurs/charte',
   adminFormateursProgrammes: '/admin/formateurs/programmes',
   adminFormateursSupports: '/admin/formateurs/supports',
+  adminKitsFormateurs: '/admin/kits-formateurs',
   adminFormateursPlanning: '/admin/formateurs/planning',
   adminFormateursQualite: '/admin/formateurs/qualite',
   adminMonEspace: '/admin/mon-espace',
