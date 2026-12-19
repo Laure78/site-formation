@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/AccueilHeroSection';
 import {
-  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilFormats, AccueilQuestions, AccueilContact,
+  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
@@ -14,7 +14,7 @@ import { buildHomeUnifiedGraphJsonLd } from '@/lib/schema-home-unified-graph';
 const HOME_META_TITLE_ABSOLUTE =
   'Laure Olivié | Organisme de formation IA BTP Qualiopi';
 const HOME_META_DESCRIPTION =
-  'Formez vos équipes du bâtiment, des travaux publics et de la maîtrise d’œuvre à ChatGPT et Claude. Formations pratiques en présentiel Île-de-France, Qualiopi.';
+  'Formez vos équipes BTP à l’IA dans vos locaux à Paris, Rennes, Nantes, Lyon et Bordeaux. Formations intra-entreprise Qualiopi, ChatGPT et Claude.';
 
 const HOME_FAQ_PAGE_JSON_LD = buildHomeFAQPageJsonLd();
 
@@ -86,6 +86,7 @@ export default function HomePage() {
       <AccueilExemple />
       <AccueilTerrain />
       <AccueilEquipe />
+      <AccueilZones />
       <AccueilFormats />
       <AccueilQuestions />
       <AccueilContact />

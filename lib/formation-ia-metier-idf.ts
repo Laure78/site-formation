@@ -8,7 +8,7 @@ import {
 
 /** Ligne d’ancrage modalité / zone — pages métier BTP */
 export const METIER_IDF_PRESENTIEL_LINE =
-  'Interventions en présentiel · Île-de-France uniquement';
+  'Interventions en présentiel · Île-de-France';
 
 const IDF_TITLE_SUFFIX = ' en Île-de-France';
 

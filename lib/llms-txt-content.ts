@@ -50,7 +50,7 @@ export function buildLlmsTxtContent(): string {
     : '';
   return `# laureolivie.fr — organisme de formation Laure Olivié, IA pour le BTP
 
-> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : sessions collectives et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
+> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : sessions collectives et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Rennes, Nantes, Lyon et Bordeaux. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
 
 ## À propos
 - ${SITE.marque} : organisme de formation certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, ${siteExperienceBtpLong()}). Page organisme : ${BASE}/a-propos · équipe : ${BASE}/formateurs
@@ -82,6 +82,11 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Formation IA BTP et bâtiment](${BASE}/formation-ia-btp) : page pilier pour la formation IA BTP et la formation IA bâtiment en présentiel.
 - [Formation IA BTP Île-de-France](${BASE}/formation-ia-btp-ile-de-france) : hub régional formation IA BTP Île-de-France (présentiel).
 - [Formation intelligence artificielle Paris](${BASE}/formation-ia-paris) : sessions collectives au 61 rue de Lyon, Paris 12e.
+- [Formation IA BTP Rennes](${BASE}/formation-ia-btp-rennes) : intra-entreprise sur demande, présentiel dans vos locaux.
+- [Formation IA BTP Nantes](${BASE}/formation-ia-btp-nantes) : intra-entreprise sur demande, présentiel dans vos locaux.
+- [Formation IA BTP Lyon](${BASE}/formation-ia-btp-lyon) : intra-entreprise sur demande, présentiel dans vos locaux.
+- [Formation IA BTP Bordeaux](${BASE}/formation-ia-btp-bordeaux) : intra-entreprise sur demande, présentiel dans vos locaux.
+- [Formation IA intra-entreprise BTP](${BASE}/formation-ia-intra-entreprise-btp) : organisation d’une session dédiée à une même entreprise.
 - [Fondamentaux de l'intelligence artificielle](${BASE}/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](${BASE}/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](${BASE}/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).

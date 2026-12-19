@@ -27,11 +27,8 @@ import {
   trackContactCtaClick,
 } from '@/lib/ga4-analytics';
 import { ContactFormationHint } from '@/components/landing/ContactFormationHint';
-import {
-  FORMATION_FORMAT_OPTIONS,
-  HORS_IDF_MESSAGE,
-  IDF_DEPARTEMENT_OPTIONS,
-} from '@/lib/business-delivery';
+import { FORMATION_FORMAT_OPTIONS } from '@/lib/business-delivery';
+import { FORMATION_LOCATION_OPTIONS } from '@/lib/service-areas';
 
 const fieldClassBase =
   'mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-4 text-[#0F172A] focus:border-[#377CF3] focus:outline-none focus:ring-2 focus:ring-[#377CF3]/30';
@@ -419,7 +416,7 @@ export function ContactForm({
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor={`${formId}-location`} className="block text-sm font-medium text-[#0F172A]">
-              Localisation de la formation
+              Lieu de formation souhaité
             </label>
             <select
               id={`${formId}-location`}
@@ -429,15 +426,12 @@ export function ContactForm({
               className={fieldClass}
             >
               <option value="">Choisir…</option>
-              {IDF_DEPARTEMENT_OPTIONS.map((opt) => (
+              {FORMATION_LOCATION_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.label}>
                   {opt.label}
                 </option>
               ))}
             </select>
-            {locationDept.includes('Hors') ? (
-              <p className="mt-2 text-sm text-amber-800">{HORS_IDF_MESSAGE}</p>
-            ) : null}
           </div>
           <div>
             <label htmlFor={`${formId}-participants`} className="block text-sm font-medium text-[#0F172A]">

@@ -42,7 +42,7 @@ const FORMATIONS_DATA = [
 ];
 
 const PAGES_DATA: { path: string; title: string; content: string }[] = [
-  { path: '/', title: 'Accueil', content: `Formation IA pour le BTP. Devis, DCE, appels d'offres et suivi de chantier avec ChatGPT et Claude. ${SITE_FORMATION_MODALITE_ENCART} · documents réels · Qualiopi. financement possible selon éligibilité (Constructys, OPCO). Laure Olivié, formatrice IA, ${formatAnneesExperienceBTP()}. Siège : ${siteAdresseLigne()}. Création avec l'IA : présentiel Île-de-France uniquement.` },
+  { path: '/', title: 'Accueil', content: `Formation IA pour le BTP. Devis, DCE, appels d'offres et suivi de chantier avec ChatGPT et Claude. ${SITE_FORMATION_MODALITE_ENCART} · documents réels · Qualiopi. financement possible selon éligibilité (Constructys, OPCO). Laure Olivié, formatrice IA, ${formatAnneesExperienceBTP()}. Siège : ${siteAdresseLigne()}. Création avec l'IA : présentiel Île-de-France.` },
   { path: '/a-propos', title: 'À propos', content: 'Laure Olivié — Formatrice IA spécialisée BTP. organisme de formation Laure Olivié, certification Qualiopi. Partenaires : FFB, CSFE, LinkedIn Learning, Constructys.' },
   {
     path: '/etudes-de-cas/ffb-csfe',

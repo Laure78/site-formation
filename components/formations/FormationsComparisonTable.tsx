@@ -30,7 +30,7 @@ export function FormationsComparisonTable({
         </h2>
         <p className="mt-3 text-base text-[#64748B] sm:text-lg">
           Toutes — organisme certifié Qualiopi, toutes {SESSION_DUREE_LIBELLE}, intra (dans vos locaux) ou en session collective,
-          exclusivement en présentiel en Île-de-France. Financement partiel possible selon éligibilité.
+          exclusivement en présentiel. Sessions collectives en Île-de-France ; intra dans vos locaux. Financement partiel possible selon éligibilité.
         </p>
       </div>
 

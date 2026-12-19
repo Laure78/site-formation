@@ -10,8 +10,7 @@ export function AProposZoneSection() {
         id="zone-title"
         className="font-display text-2xl font-bold tracking-tight text-[#0F172A] md:text-3xl"
       >
-        Des formations IA BTP en présentiel en{' '}
-        <span className="text-ofc-accent">Île-de-France</span>
+        Des formations IA BTP en présentiel dans votre entreprise
       </h2>
       <div className="mt-4 max-w-3xl space-y-3 text-[0.9375rem] leading-relaxed text-ofc-ink-muted sm:text-base">
         {A_PROPOS_ZONE_TEXTE.map((p) => (

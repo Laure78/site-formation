@@ -7,7 +7,7 @@ import { LINKS } from '@/lib/internal-links';
 import { MODALITE_FORMATIONS_STANDARD } from '@/lib/tarifs-sessions';
 
 /**
- * Bloc SEO / conversion — page Formation IA pour les pros du BTP Île-de-France uniquement.
+ * Bloc SEO / conversion — page Formation IA pour les pros du BTP Île-de-France.
  */
 export function IleDeFranceSeoSections() {
   const mailProgramme = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(

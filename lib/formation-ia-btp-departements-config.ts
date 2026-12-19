@@ -111,7 +111,7 @@ function faqGeoBase(grammar: DeptGrammar, code: string, villes: string): FAQItem
     },
     {
       q: 'Les formations ont-elles lieu en présentiel dans le département ?',
-      a: 'Présentiel uniquement · Île-de-France uniquement — intra ou en session collective. Exercices sur vos documents réels (devis, CCTP, courriers).',
+      a: 'Présentiel en Île-de-France — intra ou en session collective. Exercices sur vos documents réels (devis, CCTP, courriers).',
     },
     {
       q: 'Le financement Constructys s’applique-t-il aux entreprises du département ?',
@@ -173,7 +173,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
     'Saint-Germain-en-Laye',
   ],
   courseName: 'Formation IA pour le BTP Yvelines (78) — Qualiopi, financement possible selon éligibilité',
-  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP dans les Yvelines (78). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France uniquement. Organisme certifié Qualiopi, financement possible selon éligibilité. Versailles, Mantes, SQY, Trappes.`,
+  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP dans les Yvelines (78). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France. Organisme certifié Qualiopi, financement possible selon éligibilité. Versailles, Mantes, SQY, Trappes.`,
   serviceName: `Accompagnement formation IA pour les pros du BTP — département des Yvelines (78)`,
   serviceDescription: `Prestation de formation professionnelle en intelligence artificielle appliquée au bâtiment et aux travaux publics pour les entreprises implantées dans le département des Yvelines (78) : interventions intra-entreprise, calendrier Île-de-France, organisme certifié Qualiopi.`,
   areaServedCourse: [
@@ -275,7 +275,7 @@ function buildDeptConfig(opts: {
     badgeLine: opts.badgeLine,
     cities: opts.cities,
     courseName,
-    courseDescription: `${MARQUE} : formation IA et ChatGPT pour le BTP ${locatif} (${deptCode}). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France uniquement. Qualiopi, financement possible selon éligibilité. ${opts.perimetre}`,
+    courseDescription: `${MARQUE} : formation IA et ChatGPT pour le BTP ${locatif} (${deptCode}). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France. Qualiopi, financement possible selon éligibilité. ${opts.perimetre}`,
     serviceName: `Accompagnement formation IA appliquée au bâtiment — département ${d}`,
     serviceDescription: `Formation professionnelle en intelligence artificielle appliquée au bâtiment et aux travaux publics pour les entreprises ${de} (${deptCode}) : intra-entreprise, calendrier Île-de-France, organisme certifié Qualiopi.`,
     areaServedCourse: [grammar.nom, opts.chefLieu, 'Île-de-France', 'France'],
@@ -379,7 +379,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   ],
   courseName:
     'Formation IA pour le BTP Seine-et-Marne (77) — Qualiopi, financement possible selon éligibilité',
-  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP en Seine-et-Marne (77). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France uniquement. Melun, Meaux, Marne-la-Vallée, Sénart. Qualiopi, financement possible selon éligibilité.`,
+  courseDescription: `${MARQUE} : formation IA et ChatGPT pour entreprises du BTP en Seine-et-Marne (77). Catalogue ${GRILLE_DUREES_CATALOGUE} — présentiel Île-de-France. Melun, Meaux, Marne-la-Vallée, Sénart. Qualiopi, financement possible selon éligibilité.`,
   serviceName: 'Accompagnement formation IA appliquée au bâtiment — département Seine-et-Marne (77)',
   serviceDescription:
     'Formation professionnelle en intelligence artificielle appliquée au bâtiment et aux travaux publics pour les entreprises de la Seine-et-Marne (77) : intra-entreprise, calendrier Île-de-France, organisme certifié Qualiopi.',
@@ -430,7 +430,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   ],
   tissuBtpLocal: [
     `Seine-et-Marne : le plus vaste département francilien, à deux visages — ouest urbain dense (Marne-la-Vallée, Sénart, Melun, Meaux) et est plus rural (Provins, Coulommiers, Nemours, Fontainebleau). Neuf, rénovation, logements collectifs, logistique et marchés publics intercommunaux.`,
-    `Sessions ${MARQUE} : catalogue ${GRILLE_DUREES_CATALOGUE}, Qualiopi, ChatGPT / Claude AI — validation humaine systématique, présentiel uniquement en Île-de-France.`,
+    `Sessions ${MARQUE} : catalogue ${GRILLE_DUREES_CATALOGUE}, Qualiopi, ChatGPT / Claude AI — validation humaine systématique, présentiel en Île-de-France.`,
   ],
   casUsageStandard: CAS_USAGE_FORMATION_BTP,
   deplacementDepuisSiege: DEPLACEMENT_DEPUIS_SIEGE_77,

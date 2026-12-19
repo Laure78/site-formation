@@ -12,7 +12,7 @@ const REASSURANCE = [
   },
   {
     id: 'idf',
-    label: 'Présentiel en Île-de-France',
+    label: 'Présentiel · intra en entreprise',
     Icon: MapPin,
   },
   {

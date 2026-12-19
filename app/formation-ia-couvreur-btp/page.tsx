@@ -431,7 +431,7 @@ export default function FormationIaCouvreurBtpPage() {
           <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Apportez un devis toiture, un CR ou un extrait de CCTP : on cadre la session sur votre
-            entreprise de couverture. Présentiel uniquement · Île-de-France uniquement.
+            entreprise de couverture. Présentiel en Île-de-France.
           </p>
           <div className="mt-8 flex flex-wrap gap-4" id="cta-calendly">
             <RdvLink
@@ -450,7 +450,7 @@ export default function FormationIaCouvreurBtpPage() {
 
         <section className="mt-14">
           <h2 className="font-display text-lg font-bold text-slate-900">
-            Formation IA couvreur-zingueur — présentiel en Île-de-France uniquement
+            Formation IA couvreur-zingueur — présentiel en Île-de-France
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
             Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}

@@ -41,7 +41,7 @@ export const carrouselAFormationArticle: BlogArticle = {
       type: 'paragraph',
       title: 'Modalité : présentiel uniquement',
       content:
-        'Les formations OFC (NIV-01, NIV-02) : présentiel uniquement · Île-de-France uniquement — intra (dans vos locaux) ou en session collective. Les modalités définitives figurent sur votre proposition de formation et la convention signée.',
+        'Les formations OFC (NIV-01, NIV-02) : présentiel en Île-de-France — intra (dans vos locaux) ou en session collective. Les modalités définitives figurent sur votre proposition de formation et la convention signée.',
     },
     {
       type: 'html',

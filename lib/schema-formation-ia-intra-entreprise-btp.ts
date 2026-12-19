@@ -8,6 +8,7 @@ import {
   INTRA_PATH,
 } from '@/lib/formation-ia-intra-entreprise-btp-content';
 import { getBreadcrumbSchema, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
+import { buildIntraEntrepriseAreaServedSchemaEntities } from '@/lib/service-areas';
 
 const BASE = SITE_CONFIG.url.replace(/\/$/, '');
 const CANONICAL = `${BASE}${INTRA_PATH}`;
@@ -40,10 +41,7 @@ export function getFormationIaIntraEntrepriseBtpJsonLd(): Record<string, unknown
         name: 'Formation IA intra-entreprise pour le BTP',
         description: INTRA_META.description,
         provider: { '@id': ORG_ID },
-        areaServed: {
-          '@type': 'AdministrativeArea',
-          name: 'Île-de-France',
-        },
+        areaServed: buildIntraEntrepriseAreaServedSchemaEntities(),
         audience: {
           '@type': 'Audience',
           audienceType:

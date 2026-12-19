@@ -1,32 +1,35 @@
 /**
- * Règles commerciales de livraison — catalogue IA BTP (NIV-01 à NIV-09 / fiches métier).
- * Présentiel IDF · groupe · intra & sessions collectives. Pas de distanciel / accompagnement individuel / hors IDF.
- * NIV-10 (outils de chantier / création avec l’IA) : présentiel Île-de-France uniquement, comme le reste du catalogue.
+ * Règles commerciales de livraison — catalogue IA BTP.
+ * Présentiel · groupe · intra & sessions collectives.
+ * Sessions collectives : Île-de-France. Intra : IDF + métropoles listées dans `lib/service-areas.ts`.
  * L’inscription d’une personne à une session collective est autorisée.
  */
 import { IDF_DEPARTEMENTS_LISTE, IDF_ZONE_INTERVENTION, PREUVES } from '@/lib/constants';
 import { FORMATIONS_COUNT } from '@/data/formations';
+import {
+  siteFormationModaliteEncart,
+  siteMetropolesIntraListe,
+  siteModalitesPedagogiquesGlobales,
+} from '@/lib/service-areas';
 
 /** Email commercial public — alias de CONTACT (voir `lib/constants.ts`). */
 export { CONTACT as BUSINESS_CONTACT } from '@/lib/constants';
 
 export const BUSINESS_DELIVERY = {
   mode: 'Présentiel uniquement',
-  location: 'Île-de-France',
+  location: 'Île-de-France et métropoles intra',
   audience: 'Formation en groupe',
   formats: ['Intra-entreprise', 'Sessions collectives'] as const,
   /** Titre / accroche courte. */
-  headline: 'Formations IA BTP en présentiel uniquement en Île-de-France',
+  headline: 'Formations IA BTP en présentiel dans votre entreprise',
   /** Phrase complète de cadrage commercial (catalogue IA BTP). */
-  body:
-    'Sessions en groupe, en intra-entreprise ou en sessions collectives. Vous pouvez vous inscrire à une session collective. Aucun accompagnement individuel n’est proposé. Le catalogue IA BTP est en présentiel, en Île-de-France.',
+  body: `Sessions en groupe, en intra-entreprise ou en sessions collectives. Vous pouvez vous inscrire à une session collective. Aucun accompagnement individuel n’est proposé. ${siteModalitesPedagogiquesGlobales()}`,
   /** Ligne compacte hero / bandeaux. */
-  compact: 'Présentiel uniquement • Île-de-France • Groupe • Intra & sessions collectives',
+  compact: siteFormationModaliteEncart(),
   /** Variante avec séparateurs middle dots (UI dense). */
-  compactDots: 'Présentiel uniquement · Île-de-France · Formation en groupe · Intra & sessions collectives',
+  compactDots: siteFormationModaliteEncart(),
   /** Phrase longue (fiches, FAQ). */
-  standard:
-    'Présentiel uniquement en Île-de-France — en intra-entreprise dans les locaux de l’entreprise ou en sessions collectives selon les dates programmées et les places disponibles.',
+  standard: siteModalitesPedagogiquesGlobales(),
   /** Effectif sans minimum inventé. */
   effectifGroupe:
     'Formation en groupe — effectif selon la formation et le format choisi.',
@@ -51,23 +54,23 @@ export const catalogStats = {
 export const BUSINESS_DELIVERY_FAQ = [
   {
     q: 'Intervenez-vous partout en France ?',
-    a: 'Non. Le catalogue IA BTP est réalisé exclusivement en présentiel en Île-de-France.',
+    a: `Non. Le catalogue IA BTP est en présentiel : sessions collectives en Île-de-France, intra-entreprise en Île-de-France et, sur demande, à ${siteMetropolesIntraListe()}.`,
   },
   {
     q: 'Proposez-vous des formations à distance ?',
-    a: 'Non. Le catalogue IA BTP est en présentiel, en Île-de-France.',
+    a: 'Non. Le catalogue IA BTP est dispensé en présentiel.',
   },
   {
     q: 'Puis-je suivre une formation individuellement ?',
     a: 'Vous pouvez vous inscrire à une session collective. Aucun accompagnement individuel n’est proposé. Les sessions collectives sont proposées selon les dates programmées et les places disponibles.',
   },
   {
-    q: 'Dans quels départements intervenez-vous ?',
-    a: `Paris (75), Seine-et-Marne (77), Yvelines (78), Essonne (91), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94) et Val-d’Oise (95).`,
+    q: 'Dans quelles zones intervenez-vous ?',
+    a: `Paris et les départements d’Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) pour les sessions collectives et l’intra. Intra-entreprise sur demande à ${siteMetropolesIntraListe()}.`,
   },
 ] as const;
 
-/** Départements IDF pour filtres formulaires. */
+/** Départements IDF pour filtres des sessions collectives (dates et lieux). */
 export const IDF_DEPARTEMENT_OPTIONS = [
   { value: '75', label: '75 — Paris' },
   { value: '77', label: '77 — Seine-et-Marne' },
@@ -87,4 +90,4 @@ export const FORMATION_FORMAT_OPTIONS = [
 ] as const;
 
 export const HORS_IDF_MESSAGE =
-  'Le catalogue IA BTP est en présentiel, en Île-de-France.' as const;
+  `Les sessions collectives sont en Île-de-France. En intra-entreprise, nous intervenons aussi à ${siteMetropolesIntraListe()}, sur demande.` as const;

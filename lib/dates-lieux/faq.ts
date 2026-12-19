@@ -4,7 +4,7 @@ import { LINKS } from '@/lib/internal-links';
 export const DATES_LIEUX_FAQ = [
   {
     q: 'Où ont lieu les sessions collectives ?',
-    a: `En présentiel, en Île-de-France uniquement. Le lieu exact est indiqué sur chaque session confirmée ; à défaut, il est communiqué à l’inscription. ${MODALITE_FORMATIONS_PRESENTIEL}`,
+    a: `Les sessions collectives ont lieu en présentiel, en Île-de-France. Le lieu exact est indiqué sur chaque session confirmée ; à défaut, il est communiqué à l’inscription. ${MODALITE_FORMATIONS_PRESENTIEL}`,
   },
   {
     q: 'Comment m’inscrire à une session collective ?',

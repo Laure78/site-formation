@@ -25,6 +25,7 @@ import {
 } from '@/lib/client-logos';
 import { CPB_NOM_COMPLET, CPB_NOM_COURT } from '@/lib/cpb';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import { siteMentionGeographiqueIntra } from '@/lib/service-areas';
 
 const FORMATION_HREF_BY_CODE = {
   'NIV-01': LINKS.formationIaBtpNiveau1BatimentTp,
@@ -43,7 +44,9 @@ const ACCUEIL_FORMAT_FORMATION = SITE_FORMATION_MODALITE_ENCART;
 export const ACCUEIL_HERO_LEAD =
   'À partir de leurs propres dossiers, vos équipes apprennent à analyser un DCE, à préparer un devis et à rédiger un compte rendu de chantier.' as const;
 
-export const ACCUEIL_HERO_EYEBROW = 'En présentiel · Île-de-France' as const;
+export const ACCUEIL_HERO_EYEBROW = 'En présentiel · BTP et maîtrise d’œuvre' as const;
+
+export const ACCUEIL_HERO_GEO = siteMentionGeographiqueIntra();
 
 export const ACCUEIL_HERO_H1 = 'Laure Olivié — formation IA spécialisée BTP' as const;
 

@@ -8,6 +8,7 @@ import {
   SCHEMA_PUBLIC_SITE_URL,
   buildIdfAreaServedSchemaEntities,
 } from '@/lib/schema-constants';
+import { buildIntraEntrepriseAreaServedSchemaEntities } from '@/lib/service-areas';
 import { CONTACT_PRIMARY_EMAIL, CONTACT_PHONE, CONTACT_PAGE_META_DESCRIPTION, CONTACT_PAGE_META_TITLE } from '@/lib/contact-page-config';
 import { LINKS } from '@/lib/internal-links';
 
@@ -43,7 +44,10 @@ export function getContactPageJsonLd(): Record<string, unknown> {
           addressRegion: SCHEMA_GEO.addressRegion,
           addressCountry: SCHEMA_GEO.addressCountry,
         },
-        areaServed: buildIdfAreaServedSchemaEntities(),
+        areaServed: [
+          ...buildIdfAreaServedSchemaEntities(),
+          ...buildIntraEntrepriseAreaServedSchemaEntities().filter((e) => e.name !== 'Île-de-France'),
+        ],
         contactPoint: [
           {
             '@type': 'ContactPoint',

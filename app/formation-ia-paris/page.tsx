@@ -114,7 +114,7 @@ const COURSE_JSON_LD = {
 const FAQ_PARIS: FAQItem[] = [
   {
     q: 'Intervenez-vous dans Paris intra-muros ?',
-    a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra (dans vos locaux) ou en session collective — présentiel uniquement · Île-de-France uniquement. Arrondissements centre, est et ouest se traitent de la même façon. La petite et la grande couronne se cadrent aussi, selon le devis.',
+    a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra (dans vos locaux) ou en session collective — présentiel en Île-de-France. Arrondissements centre, est et ouest se traitent de la même façon. La petite et la grande couronne se cadrent aussi, selon le devis.',
   },
   {
     q: 'Comment se passe une session intra à Paris ?',

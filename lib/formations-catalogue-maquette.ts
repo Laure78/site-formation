@@ -89,13 +89,13 @@ export const CATALOGUE_MAQUETTE_METHODE = [
 ] as const;
 
 export const CATALOGUE_MAQUETTE_MODALITES = [
-  { id: 'presentiel', label: 'Présentiel en Île-de-France' },
+  { id: 'presentiel', label: 'Présentiel · intra dans vos locaux' },
   { id: 'cas', label: 'Cas concrets BTP' },
   { id: 'opco', label: 'Financement OPCO selon éligibilité' },
 ] as const;
 
 export const CATALOGUE_MAQUETTE_HERO_CHECKS = [
   'Organisme de formation certifié Qualiopi',
-  'Présentiel en Île-de-France',
+  'Présentiel, intra dans vos locaux',
   'Exercices sur vos documents et cas réels',
 ] as const;

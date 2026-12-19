@@ -10,7 +10,7 @@ export const IMAGE_SIZES = {
   logoHeaderMobile: '36px',
   logoInline: '48px',
   logoLinkedInLearning: '160px',
-  logoMarquee: '(max-width: 768px) 152px, 168px',
+  logoMarquee: '(max-width: 768px) 144px, 160px',
   logoPartnerBand: '(max-width: 768px) 168px, 184px',
   logoPartnerCard: '(max-width: 768px) 140px, 160px',
   avatarXs: '36px',

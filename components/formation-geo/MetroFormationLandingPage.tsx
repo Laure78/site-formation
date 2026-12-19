@@ -5,7 +5,6 @@ import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
-import { EnBref } from '@/app/components/EnBref';
 import { FormateurShowcaseCard } from '@/components/formateurs/FormateurShowcaseCard';
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
@@ -27,7 +26,6 @@ import {
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import type { ServiceArea } from '@/lib/service-areas';
 import {
-  enBrefFormationIntraVille,
   libelleModalitePourZone,
   serviceAreaIdToFormateurZone,
 } from '@/lib/service-areas';
@@ -69,7 +67,6 @@ export function MetroFormationLandingPage({ area }: Props) {
   const catalogueBlocks = getMetroCatalogueParNiveau();
   const h1 = `Formation IA BTP à ${area.villePrincipale}`;
   const campaign = `metro-${area.slug}`;
-  const enBref = `${MENTION_MARQUE_EXPLOITANTE} ${enBrefFormationIntraVille(area.villePrincipale)} ${libelleModalitePourZone(area)}. ${QUALIOPI_MENTION}.`;
   const courseJson = buildFormationIaCourseJsonLd({ areaServed: [...area.areaServedSchema] });
   const serviceJson = buildFormationIaServiceJsonLd({
     name: `Formation IA BTP à ${area.villePrincipale}`,
@@ -102,9 +99,6 @@ export function MetroFormationLandingPage({ area }: Props) {
           <h1 className="font-display mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-3xl">
             {h1}
           </h1>
-          <EnBref className="mt-5">
-            <p>{enBref}</p>
-          </EnBref>
           <ContentUpdatedLine date={updatedAt} className="mt-3" />
           <p className="mt-6 text-lg leading-relaxed text-slate-700">{editorial.editorialAngle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

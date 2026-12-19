@@ -230,7 +230,7 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
             </h2>
             <p className="mt-3 text-base text-slate-700 md:text-lg">
               30 minutes pour cadrer votre besoin {locatif} : devis, CR, AO, financement Constructys.
-              Présentiel uniquement · Île-de-France uniquement.
+              Présentiel en Île-de-France.
             </p>
             <RdvLink
               campaign={campaign}

@@ -55,7 +55,8 @@ export function DatesLieuxModalityCards() {
             <h3 className="font-display text-xl font-bold text-[#101936]">Intra-entreprise</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Une formation sur mesure dans vos locaux, adaptée à vos métiers et à vos documents (devis, DCE,
-              comptes rendus). Présentiel en Île-de-France uniquement.
+              comptes rendus). Présentiel dans vos locaux en Île-de-France et, sur demande, à Rennes,
+              Nantes, Lyon et Bordeaux.
             </p>
             <CtaDevis
               href={LINKS.contact}

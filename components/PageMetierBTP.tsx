@@ -142,7 +142,7 @@ export function PageMetierBTP({
 
         <EnBref className="mt-8">
           <p>
-            Formation IA pour {metier} du BTP, en présentiel en Île-de-France uniquement.
+            Formation IA pour {metier} du BTP, en présentiel en Île-de-France.
             Référentiel {norme}. {QUALIOPI_FINANCEMENT_FORMULATION}
           </p>
           <p>
@@ -287,7 +287,7 @@ export function PageMetierBTP({
 
         <LaureOlivieFormationPortrait
           id="qui-est-laure-olivie"
-          contextLine="Sessions en présentiel en Île-de-France uniquement."
+          contextLine="Sessions en présentiel en Île-de-France."
         />
 
         <section

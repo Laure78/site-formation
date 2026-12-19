@@ -81,7 +81,7 @@ const COURSE_JSON_LD = {
 const FAQ_IDF: FAQItem[] = [
   {
     q: 'Où se déroulent les formations en Île-de-France ?',
-    a: `session collective et intra en présentiel en Île-de-France : ${IDF_ZONE_INTERVENTION}. Siège OFC à Paris (75012). Hors IDF : intra sur demande à Bordeaux, Lyon, Nantes et Rennes — voir les pages métropoles du site.`,
+    a: `session collective et intra en présentiel en Île-de-France : ${IDF_ZONE_INTERVENTION}. Siège OFC à Paris (75012). Hors IDF : intra sur demande à Rennes, Nantes, Lyon et Bordeaux — voir les pages métropoles du site.`,
   },
   {
     q: 'La formation IA construction est-elle finançable par Constructys ?',

@@ -139,7 +139,7 @@ Ne pas inventer de décisions absentes des notes : marquer [à confirmer] si bes
       a: 'BTP-01 pose le socle commun (prompts, limites, financement). Cette page hub plâtrerie approfondit le vocabulaire cloisons, faux plafonds et coordination lots pour des ateliers plus immédiats.',
     },
     {
-      q: 'Intervention en Île-de-France uniquement ?',
+      q: 'Intervention en Île-de-France ?',
       a: 'Oui pour le présentiel intra ou en session collective : déplacements depuis Paris (75012). Visio découverte pour cadrer le besoin avant devis de session.',
     },
   ],

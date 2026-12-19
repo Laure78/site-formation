@@ -39,7 +39,7 @@ function buildNotificationHtml(data: ContactFormInput, meta: { pageUrl: string; 
     ['Téléphone', data.phone],
     ['Participants (approx.)', data.participants],
     ['Fonctions des participants', data.participantRole],
-    ['Lieu / département', data.location],
+    ['Lieu de formation souhaité', data.location],
     ['Format (intra / session collective)', data.format],
     ['Période envisagée', data.period],
     ['Formation / thème', data.formationTheme],

@@ -1198,7 +1198,7 @@ export const PHOTOS = {
     src: '/images/formation-developpement-web-ia-sans-coder/05-formats-flexibles.webp',
     alt: 'Formats formation ERP BTP : présentiel en session collective et intra en Île-de-France',
     description:
-      'Infographie des formats de la formation « Créer son ERP BTP avec l’IA » : présentiel en Île-de-France uniquement, sessions collectives à dates programmées, intra-entreprise sur devis. organisme de formation Laure Olivié.',
+      'Infographie des formats de la formation « Créer son ERP BTP avec l’IA » : présentiel en Île-de-France, sessions collectives à dates programmées, intra-entreprise sur devis. organisme de formation Laure Olivié.',
     title: 'Présentiel Île-de-France — session collective ou intra',
     width: 819,
     height: 1024,

@@ -472,7 +472,7 @@ export default function FormationIaAssistanteTravauxPage() {
           <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Apportez un PPSPS, un CR ou une checklist DC4 : on cadre la session sur votre poste.
-            Présentiel uniquement · Île-de-France uniquement.
+            Présentiel en Île-de-France.
           </p>
           <div className="mt-8 flex flex-wrap gap-4" id="cta-calendly">
             <RdvLink
@@ -491,7 +491,7 @@ export default function FormationIaAssistanteTravauxPage() {
 
         <section className="mt-14">
           <h2 className="font-display text-lg font-bold text-slate-900">
-            Formation IA assistante travaux — présentiel en Île-de-France uniquement
+            Formation IA assistante travaux — présentiel en Île-de-France
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
             Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi}

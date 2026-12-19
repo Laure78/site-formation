@@ -20,7 +20,7 @@ export type AuthorBioProps = {
 const BIO_LINES: readonly string[] = [
   `Ancienne dirigeante d’une entreprise de travaux publics (ALIA BTP), ${formatAnneesExperienceBTP()}.`,
   'Instructrice officielle LinkedIn Learning — cours IA appliqués au bâtiment.',
-  `${formatOrganismeQualiopiCourt()} — formations en présentiel, Île-de-France uniquement.`,
+  `${formatOrganismeQualiopiCourt()} — formations en présentiel, Île-de-France.`,
 ];
 
 /**

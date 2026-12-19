@@ -519,7 +519,7 @@ export default function FormationIaEtancheurPage() {
 
         <section className="mt-14">
           <h2 className="font-display text-lg font-bold text-slate-900">
-            Formation IA pour étancheur — présentiel en Île-de-France uniquement
+            Formation IA pour étancheur — présentiel en Île-de-France
           </h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
             Laure Olivié · {SITE_CONFIG.blocFooterOrganismeQualiopi} ·{' '}

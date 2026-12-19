@@ -7,7 +7,7 @@ export function DatesLieuxFaqSection() {
       <FAQAccordion
         id="dates-lieux-faq"
         title="Inscription et modalités"
-        subtitle="Présentiel en Île-de-France uniquement — pas de date fictive sur cette page."
+        subtitle="Sessions collectives en présentiel en Île-de-France — pas de date fictive sur cette page."
         items={DATES_LIEUX_FAQ.map((f) => ({ q: f.q, a: f.a }))}
         framedList
       />

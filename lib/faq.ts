@@ -119,6 +119,14 @@ export const FAQ_ITEMS_HOME: readonly FAQItem[] = [
     a: 'Votre équipe retrouve chaque information dans la pièce d’origine. Pour un appel d’offres, elle contrôle par exemple les délais dans le règlement de consultation. Toute information absente reste à confirmer avant diffusion.',
   },
   {
+    q: 'Où proposez-vous vos formations IA BTP ?',
+    a: 'Nos formations intra-entreprise sont proposées en présentiel à Paris, en Île-de-France, à Rennes, Nantes, Lyon et Bordeaux. Les sessions collectives restent programmées en Île-de-France.',
+  },
+  {
+    q: 'Pouvez-vous intervenir directement dans notre entreprise ?',
+    a: 'Oui. Les formations intra-entreprise sont organisées dans vos locaux, avec des contenus adaptés aux métiers et aux besoins de vos équipes.',
+  },
+  {
     q: 'Une prise en charge par notre OPCO est-elle possible ?',
     a: `${FINANCEMENT_FORMULATION_COURTE} La décision revient à votre OPCO. <a href="${LINKS.financement}">Consulter les modalités de financement</a>.`,
   },
@@ -654,7 +662,7 @@ export const AUTOMATISER_TACHES_IA_FAQ: FAQItem[] = [
   },
   {
     q: 'Où se déroule la formation ?',
-    a: 'En présentiel en sessions collectives et en intra-entreprise dans les locaux de l’entreprise, en Île-de-France uniquement.',
+    a: 'En présentiel, en sessions collectives en Île-de-France et en intra-entreprise dans les locaux de l’entreprise (Île-de-France, et sur demande à Rennes, Nantes, Lyon et Bordeaux).',
   },
   {
     q: 'Une prise en charge OPCO est-elle possible ?',

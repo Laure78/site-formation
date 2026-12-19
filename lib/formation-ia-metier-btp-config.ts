@@ -339,7 +339,7 @@ export const FORMATION_IA_METIER_CHARPENTIER_MENUISIER: FormationIaMetierBtpConf
     'Charpente, ossature bois, agencement, menuiserie extérieure et intérieure — DTU 31.1 / 31.2, CCTP lot bois, calepinage, débit, quincaillerie.',
     'Cas d’usage alignés sur le terrain : devis, mémoires lot bois et comptes rendus — méthode Qualiopi en présentiel.',
     `Session catalogue ${CATALOGUE_DUREE_SESSION_METIER} (bases ${CATALOGUE_DUREE_BASES_IA_ONLY}) — Qualiopi : brouillons de devis d’agencement, mémoires et CR — relecture humaine obligatoire.`,
-    'Financement Constructys selon éligibilité — présentiel Île-de-France uniquement, ateliers sur vos dossiers anonymisés.',
+    'Financement Constructys selon éligibilité — présentiel Île-de-France, ateliers sur vos dossiers anonymisés.',
   ],
   problemParagraphs: [
     `Les entreprises de charpente et de menuiserie bois enchaînent ossature, fermes, agencement intérieur, menuiseries extérieures et lots mixtes : chaque dossier mobilise le ${'`'}DTU 31.1${'`'} (charpente bois) et le ${'`'}DTU 31.2${'`'} (construction à ossature bois), le CCTP lot bois, les plans de calepinage et de débit, la quincaillerie et les interfaces avec couverture, gros œuvre ou second œuvre.`,

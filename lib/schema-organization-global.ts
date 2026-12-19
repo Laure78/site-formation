@@ -6,6 +6,7 @@ import {
   SCHEMA_PUBLIC_SITE_URL,
   buildIdfAreaServedSchemaEntities,
 } from '@/lib/schema-constants';
+import { buildIntraEntrepriseAreaServedSchemaEntities } from '@/lib/service-areas';
 import { QUALIOPI_LEGAL, buildQualiopiCredentialSchema } from '@/lib/qualiopi-info';
 import {
   SCHEMA_SITE_ORG,
@@ -65,7 +66,10 @@ export function buildOrganizationOfcSchemaNode(
       latitude: SCHEMA_GEO.latitude,
       longitude: SCHEMA_GEO.longitude,
     },
-    areaServed: buildIdfAreaServedSchemaEntities(),
+    areaServed: [
+      ...buildIdfAreaServedSchemaEntities(),
+      ...buildIntraEntrepriseAreaServedSchemaEntities().filter((e) => e.name !== 'Île-de-France'),
+    ],
     identifier: [
       (() => {
         const id = siteProviderIdentifierSchema();

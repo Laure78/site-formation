@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { FORMATION_LOCATION_OPTIONS } from '@/lib/service-areas';
 
 export const CONTACT_SUBJECT_VALUES = [
   'devis',
@@ -45,7 +46,21 @@ export const contactFormSchema = z.object({
   phone: z.string().trim().max(30, 'Numéro trop long.').optional().or(z.literal('')),
   participants: z.string().trim().max(80, 'Valeur trop longue.').optional().or(z.literal('')),
   participantRole: z.string().trim().max(120, 'Valeur trop longue.').optional().or(z.literal('')),
-  location: z.string().trim().max(120, 'Valeur trop longue.').optional().or(z.literal('')),
+  location: z
+    .string()
+    .trim()
+    .max(120, 'Valeur trop longue.')
+    .optional()
+    .or(z.literal(''))
+    .refine(
+      (v) =>
+        !v ||
+        FORMATION_LOCATION_OPTIONS.some((opt) => opt.value === v || opt.label === v) ||
+        // Compatibilité : anciennes demandes avec département IDF.
+        /^(75|77|78|91|92|93|94|95)\b/.test(v) ||
+        v === 'Hors Île-de-France',
+      'Lieu de formation invalide.',
+    ),
   format: z
     .string()
     .trim()

@@ -305,7 +305,7 @@ export const SITE_TVA_FORMATION = {
 
 /** Libellé intra — grille identique à la session collective (financement, parcours, pages commerciales). */
 export const SITE_INTRA_TARIF_IDENTIQUE_COPY =
-  'Tarif identique en intra-entreprise (dans vos locaux, en Île-de-France ou à Bordeaux, Lyon, Nantes, Rennes sur demande).' as const;
+  'Tarif identique en intra-entreprise (dans vos locaux, en Île-de-France ou à Rennes, Nantes, Lyon, Bordeaux sur demande).' as const;
 
 export const SITE_TARIFS = {
   /** Niveau 1 — Les bases de l’IA (4 h). */

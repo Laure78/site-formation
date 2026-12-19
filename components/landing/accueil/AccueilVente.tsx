@@ -16,6 +16,7 @@ import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { getFormateursHubIaProfiles } from '@/lib/formateurs';
 import { LINKS } from '@/lib/internal-links';
+import { getAccueilZonesInterventionCartes } from '@/lib/service-areas';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import {
   POSITIONNEMENT_EQUIPE_FORMATEURS,
@@ -133,7 +134,7 @@ export function AccueilEquipe() {
         <p className={styles.kicker}>Équipe pédagogique</p>
         <h2 id="accueil-equipe-btp-title">Une équipe de formateurs experts du BTP</h2>
         <p className={styles.equipeLead}>
-          {`${POSITIONNEMENT_EQUIPE_SECTION.h2}. Les sessions se déroulent en présentiel, en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes.`}
+          {`${POSITIONNEMENT_EQUIPE_SECTION.h2}. Les sessions se déroulent en présentiel, en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.`}
         </p>
         <Link
           href={LINKS.formateurs}
@@ -191,6 +192,34 @@ export function AccueilEquipe() {
   );
 }
 
+export function AccueilZones() {
+  const zones = getAccueilZonesInterventionCartes();
+  return (
+    <section className={styles.inner} id="accueil-zones-intervention" aria-labelledby="accueil-zones-title">
+      <h2 id="accueil-zones-title">Nous intervenons directement dans votre entreprise</h2>
+      <p className={styles.zonesLead}>
+        Nos formations en intelligence artificielle sont dispensées en présentiel dans vos locaux, avec des
+        programmes adaptés aux besoins des entreprises du bâtiment, des travaux publics et de la maîtrise d’œuvre.
+      </p>
+      <ul className={styles.zones}>
+        {zones.map((zone) => (
+          <li key={zone.id}>
+            <Link className={styles.zoneCard} href={zone.href}>
+              <strong>{zone.title}</strong>
+              <span>{zone.regionHint}</span>
+              <em>{zone.modalite}</em>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.links}>
+        <Link href={LINKS.formationIaIntraEntrepriseBtp}>Organiser une formation intra-entreprise</Link>
+        <Link href={LINKS.formationIleDeFrance}>Formation IA BTP en Île-de-France</Link>
+      </p>
+    </section>
+  );
+}
+
 export function AccueilFormats() {
   return (
     <section className={styles.inner} id="accueil-formats" aria-labelledby="titre-formats">
@@ -199,7 +228,7 @@ export function AccueilFormats() {
         <div>
           <h3>Former mon équipe dans nos locaux</h3>
           <p>En intra, nous adaptons les exercices à vos métiers et à vos dossiers. Nous intervenons
-            en Île-de-France et, sur demande, à Bordeaux, Lyon, Nantes et Rennes.</p>
+            en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.</p>
           <div className={styles.actions}>
             <CtaDevis href={contactDevisHref({ src: 'accueil-intra' })} className={styles.mainBtn} />
             <Link className={styles.textLink} href={LINKS.formationIaIntraEntrepriseBtp}>Les modalités de l’intra</Link>

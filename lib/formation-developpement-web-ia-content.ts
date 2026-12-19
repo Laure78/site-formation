@@ -137,13 +137,13 @@ export const DEV_WEB_IA_INCLUS_TARIF = [
 ] as const;
 
 export const DEV_WEB_IA_FORMATS = [
-  'Présentiel en Île-de-France uniquement (sessions collectives ou intra dans vos locaux)',
+  'Présentiel en Île-de-France (sessions collectives ou intra dans vos locaux)',
   `Tarif HT / participant — ${DEV_WEB_IA_EFFECTIF_LABEL}`,
 ] as const;
 
 export const DEV_WEB_IA_MODALITES_SECTION = {
   eyebrow: 'Modalités',
-  title: 'Présentiel en Île-de-France uniquement.',
+  title: 'Présentiel en Île-de-France.',
   lead: `Sessions collectives à dates programmées, ou intra dans vos locaux. ${DEV_WEB_IA_EFFECTIF_LABEL}, accompagnement de proximité tout au long de la pratique.`,
   compareLabel: 'Voir les tarifs',
   compareHref: '#tarifs-modalites',
@@ -153,7 +153,7 @@ export const DEV_WEB_IA_MODALITES = [
   {
     id: 'presentiel',
     title: 'Présentiel',
-    badge: 'Île-de-France uniquement',
+    badge: 'Île-de-France',
     desc: `En sessions collectives à dates programmées, ou en intra dans vos locaux. ${DEV_WEB_IA_EFFECTIF_LABEL}, accompagnement de proximité tout au long de la pratique.`,
   },
 ] as const;

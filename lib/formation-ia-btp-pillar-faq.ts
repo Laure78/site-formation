@@ -90,7 +90,7 @@ export function getFaqFormationIaBtpPillar(at: Date = new Date()): FAQItem[] {
     {
       q: 'Où se déroulent les sessions ?',
       a:
-        `Sessions intra (dans vos locaux) ou en session collective — présentiel uniquement · Île-de-France uniquement. Détail par département sur <a href="${LINKS.formationIleDeFrance}">formation IA pour le BTP en Île-de-France</a>.`,
+        `Sessions intra dans vos locaux (Île-de-France, et sur demande à Rennes, Nantes, Lyon et Bordeaux) ou en session collective en Île-de-France. Détail francilien : <a href="${LINKS.formationIleDeFrance}">formation IA pour le BTP en Île-de-France</a>.`,
     },
     {
       q: 'Combien coûte une formation IA BTP en Île-de-France ?',

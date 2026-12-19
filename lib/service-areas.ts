@@ -43,12 +43,13 @@ export type ServiceArea = {
   readonly seo: ServiceAreaSeo;
 };
 
+/** Ordre d’affichage commercial — Paris / IDF puis métropoles intra. */
 const METRO_AREAS_ORDER: readonly ServiceAreaId[] = [
   'ile-de-france',
-  'bordeaux',
-  'lyon',
-  'nantes',
   'rennes',
+  'nantes',
+  'lyon',
+  'bordeaux',
 ];
 
 export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
@@ -98,7 +99,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     intraSurDemande: true,
     primary: false,
     active: true,
-    areaServedSchema: ['Bordeaux', 'Bordeaux Métropole', 'Gironde', 'Nouvelle-Aquitaine'],
+    areaServedSchema: ['Bordeaux', 'Bordeaux Métropole'],
     seo: {
       metaTitle: 'IA BTP Bordeaux (intra) | ChatGPT et Claude',
       metaDescription:
@@ -127,7 +128,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     intraSurDemande: true,
     primary: false,
     active: true,
-    areaServedSchema: ['Lyon', 'Métropole de Lyon', 'Rhône', 'Auvergne-Rhône-Alpes'],
+    areaServedSchema: ['Lyon', 'Métropole de Lyon'],
     seo: {
       metaTitle: 'IA BTP Lyon (intra) | ChatGPT et Claude',
       metaDescription:
@@ -156,7 +157,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     intraSurDemande: true,
     primary: false,
     active: true,
-    areaServedSchema: ['Nantes', 'Nantes Métropole', 'Loire-Atlantique', 'Pays de la Loire'],
+    areaServedSchema: ['Nantes', 'Nantes Métropole'],
     seo: {
       metaTitle: 'IA BTP Nantes (intra) | ChatGPT et Claude',
       metaDescription:
@@ -185,7 +186,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     intraSurDemande: true,
     primary: false,
     active: true,
-    areaServedSchema: ['Rennes', 'Rennes Métropole', 'Ille-et-Vilaine', 'Bretagne'],
+    areaServedSchema: ['Rennes', 'Rennes Métropole'],
     seo: {
       metaTitle: 'IA BTP Rennes (intra) | ChatGPT et Claude',
       metaDescription:
@@ -219,30 +220,56 @@ export function getServiceAreaByPath(path: string): ServiceArea | undefined {
   return ACTIVE_SERVICE_AREAS.find((z) => z.path === path);
 }
 
-/** Liste courte pour encarts — « Paris, Bordeaux, Lyon, Nantes et Rennes ». */
+/** Métropoles intra hors IDF, dans l’ordre d’affichage. */
+export function siteMetropolesIntraLabels(): readonly string[] {
+  return SECONDARY_SERVICE_AREAS.map((z) => z.villePrincipale);
+}
+
+/** « Rennes, Nantes, Lyon et Bordeaux » */
+export function siteMetropolesIntraListe(): string {
+  const labels = siteMetropolesIntraLabels();
+  if (labels.length === 0) return '';
+  if (labels.length === 1) return labels[0] ?? '';
+  return `${labels.slice(0, -1).join(', ')} et ${labels[labels.length - 1]}`;
+}
+
+/** Liste courte pour encarts — « Paris, Rennes, Nantes, Lyon et Bordeaux ». */
 export function siteZonesInterventionCourte(): string {
-  return 'Paris, Bordeaux, Lyon, Nantes et Rennes';
+  return `Paris, ${siteMetropolesIntraListe()}`;
+}
+
+/** Mention géographique hero / pages commerciales. */
+export function siteMentionGeographiqueIntra(): string {
+  return `Formations intra-entreprise en présentiel à Paris, en Île-de-France, à ${siteMetropolesIntraListe()}.`;
+}
+
+/** Formulation commerciale de référence (pages pertinentes). */
+export function siteFormulationCommercialePresentielEntreprise(): string {
+  const labels = siteMetropolesIntraLabels();
+  const last = labels.at(-1) ?? '';
+  const head = labels.slice(0, -1).join(', ');
+  return `Formation en présentiel directement dans votre entreprise à Paris, en Île-de-France, à ${head} ou ${last}.`;
 }
 
 /** Phrase catalogue — zone principale + extensions intra. */
 export function sitePresentationZonesFormation(): string {
-  return `Formations IA spécialisées BTP en présentiel à Paris, en Île-de-France, à Bordeaux, Lyon, Nantes et Rennes.`;
+  return `Formations IA spécialisées BTP en présentiel à Paris, en Île-de-France, à ${siteMetropolesIntraListe()}.`;
 }
 
 /** Modalités pédagogiques commerciales (footer, fiches, GEO). */
 export function siteModalitesPedagogiquesGlobales(): string {
-  return `Formations en présentiel, en sessions collectives et en intra-entreprise en Île-de-France. Interventions en intra-entreprise à Bordeaux, Lyon, Nantes et Rennes, sur demande.`;
+  return `Formations en présentiel, en sessions collectives et en intra-entreprise en Île-de-France. Interventions en intra-entreprise à ${siteMetropolesIntraListe()}, sur demande.`;
 }
 
 /** Encart UI — lieu des sessions catalogue (sessions collectives limitées à l’IDF). */
 export function siteFormationModaliteEncart(): string {
-  return `Présentiel — sessions collectives et intra en Île-de-France · intra sur demande à Bordeaux, Lyon, Nantes et Rennes`;
+  return `Présentiel — sessions collectives et intra en Île-de-France · intra sur demande à ${siteMetropolesIntraListe()}`;
 }
 
 export function siteFormationModaliteDetail(): string {
   return (
     'Les formations sont dispensées en présentiel : en Île-de-France, en sessions collectives (lieu communiqué pour chaque session) ' +
-    'ou en intra-entreprise dans les locaux de l’entreprise. À Bordeaux, Lyon, Nantes et Rennes, nous intervenons en intra-entreprise sur demande, dans vos locaux ou un lieu convenu avec vous — sans calendrier de sessions collectives annoncé dans ces métropoles.'
+    `ou en intra-entreprise dans les locaux de l’entreprise. À ${siteMetropolesIntraListe()}, nous intervenons en intra-entreprise sur demande, dans vos locaux ou un lieu convenu avec vous — sans calendrier de sessions collectives annoncé dans ces métropoles.`
   );
 }
 
@@ -265,24 +292,24 @@ export function siteInterLieuPrefix(): string {
 export function perimetreFormationsCommercialStandard(): string {
   return (
     `Présentiel : sessions collectives et intra en Île-de-France (${IDF_ZONE_INTERVENTION}). ` +
-    `Intra-entreprise sur demande à Bordeaux, Lyon, Nantes et Rennes (métropoles concernées, sans session collective publiée hors IDF). ` +
+    `Intra-entreprise sur demande à ${siteMetropolesIntraListe()} (métropoles concernées, sans session collective publiée hors IDF). ` +
     `Aucun accompagnement individuel — groupes en entreprise uniquement. Catalogue IA BTP : pas de formation à distance.`
   );
 }
 
 export function modaliteFormationsPresentielResume(): string {
-  return `Sessions en intra ou en dates programmées en Île-de-France — intra sur demande dans les métropoles de Bordeaux, Lyon, Nantes et Rennes.`;
+  return `Sessions en intra ou en dates programmées en Île-de-France — intra sur demande dans les métropoles de ${siteMetropolesIntraListe()}.`;
 }
 
 export function modalitePositionnementCourt(): string {
-  return 'présentiel — IDF (sessions collectives et intra) · Bordeaux, Lyon, Nantes, Rennes (intra sur demande)';
+  return `présentiel — IDF (sessions collectives et intra) · ${siteMetropolesIntraLabels().join(', ')} (intra sur demande)`;
 }
 
 /** CGV art. 6 — modalités de réalisation catalogue (source unique juridique + commercial). */
 export function siteCgvModalitesRealisationCatalogue(): string {
   return (
     'Présentiel : en Île-de-France (Paris et départements 75, 77, 78, 91, 92, 93, 94, 95), en sessions collectives (lieu de formation communiqué à l’inscription, convocation au moins 7 jours avant la session) ou en intra-entreprise dans les locaux du client. ' +
-    'À Bordeaux, Lyon, Nantes et Rennes : intra-entreprise sur demande uniquement, dans les locaux du client ou un lieu convenu — sans session collective publiée dans ces métropoles. ' +
+    `À ${siteMetropolesIntraListe()} : intra-entreprise sur demande uniquement, dans les locaux du client ou un lieu convenu — sans session collective publiée dans ces métropoles. ` +
     'Pas de formation à distance dans le catalogue IA BTP.'
   );
 }
@@ -307,4 +334,50 @@ export function serviceAreaIdToFormateurZone(id: ServiceAreaId): FormateurZoneId
 export function formateurZoneToServiceAreaPath(zone: FormateurZoneId): string {
   if (zone === 'idf') return SERVICE_AREAS['ile-de-france'].path;
   return SERVICE_AREAS[zone].path;
+}
+
+/** Options formulaire — lieu de formation souhaité (une seule liste, sans doublon IDF). */
+export const FORMATION_LOCATION_OPTIONS = [
+  { value: 'paris-idf', label: 'Paris / Île-de-France' },
+  ...SECONDARY_SERVICE_AREAS.map((z) => ({
+    value: z.id,
+    label: z.villePrincipale,
+  })),
+] as const;
+
+export type FormationLocationValue = (typeof FORMATION_LOCATION_OPTIONS)[number]['value'];
+
+export const FORMATION_LOCATION_VALUES = FORMATION_LOCATION_OPTIONS.map((o) => o.value);
+
+export function formationLocationLabel(value: string): string | undefined {
+  return FORMATION_LOCATION_OPTIONS.find((o) => o.value === value || o.label === value)?.label;
+}
+
+/** Schema.org areaServed — formations intra-entreprise (pas d’implantation locale). */
+export function buildIntraEntrepriseAreaServedSchemaEntities(): Array<Record<string, string>> {
+  return [
+    { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+    ...SECONDARY_SERVICE_AREAS.map((z) => ({ '@type': 'City', name: z.villePrincipale })),
+  ];
+}
+
+export type AccueilZoneCarte = {
+  readonly id: ServiceAreaId;
+  readonly title: string;
+  readonly regionHint: string;
+  readonly href: string;
+  readonly modalite: string;
+};
+
+/** Cartes zones d’intervention — href vers pages locales existantes. */
+export function getAccueilZonesInterventionCartes(): readonly AccueilZoneCarte[] {
+  return ACTIVE_SERVICE_AREAS.map((area) => ({
+    id: area.id,
+    title: area.primary ? 'Paris et Île-de-France' : area.villePrincipale,
+    regionHint: area.primary ? 'Siège et sessions collectives à Paris 12e' : area.region,
+    href: area.path,
+    modalite: area.primary
+      ? 'Sessions collectives et intra-entreprise'
+      : 'Intra-entreprise dans vos locaux, sur demande',
+  }));
 }

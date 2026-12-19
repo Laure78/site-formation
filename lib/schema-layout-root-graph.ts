@@ -7,6 +7,7 @@ import {
   buildIdfAreaServedSchemaEntities,
   schemaLogoUrl,
 } from '@/lib/schema-constants';
+import { buildIntraEntrepriseAreaServedSchemaEntities } from '@/lib/service-areas';
 import {
   buildSiteAProposPersonSchemaNode,
   buildSiteLayoutEducationalOrganizationNode,
@@ -19,7 +20,10 @@ export function buildLayoutEducationalOrganizationJsonLdNode(
   const base = siteUrl.replace(/\/$/, '');
   return {
     ...buildSiteLayoutEducationalOrganizationNode(base, schemaLogoUrl()),
-    areaServed: buildIdfAreaServedSchemaEntities(),
+    areaServed: [
+      ...buildIdfAreaServedSchemaEntities(),
+      ...buildIntraEntrepriseAreaServedSchemaEntities().filter((e) => e.name !== 'Île-de-France'),
+    ],
   };
 }
 

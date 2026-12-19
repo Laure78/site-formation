@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Pause, Play } from 'lucide-react';
-import { useCallback, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { clients, type AccueilClientLogo } from '@/data/clients';
 import { IMAGE_SIZES } from '@/lib/image-props';
@@ -19,8 +18,8 @@ function LogoTile({
 }) {
   const image = (
     <div
-      className="relative h-[1.875rem] w-[7.5rem] shrink-0 md:h-8 md:w-[8.5rem]"
-      style={{ position: 'relative', height: 32, width: 120, flexShrink: 0 }}
+      className="relative h-9 w-36 shrink-0 md:h-10 md:w-40"
+      style={{ position: 'relative', height: 36, width: 144, flexShrink: 0 }}
     >
       <Image
         src={logo.src}
@@ -40,7 +39,7 @@ function LogoTile({
   );
 
   const tileClass =
-    'group flex h-10 shrink-0 items-center justify-center rounded-lg px-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue';
+    'group flex h-12 shrink-0 items-center justify-center rounded-lg px-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue';
 
   if (decorativeDuplicate || !logo.href) {
     return (
@@ -53,7 +52,7 @@ function LogoTile({
   return (
     <div
       key={`${logo.id}${idSuffix}`}
-      className="flex h-10 shrink-0 items-center justify-center px-5"
+      className="flex h-12 shrink-0 items-center justify-center px-5"
     >
       <ExternalLinkAnchor
         href={logo.href}
@@ -90,12 +89,13 @@ function LogoRow({
 type ClientsLogosMarqueeProps = {
   /** Sans wrapper `<section>` — fusion preuve sociale accueil. */
   embedded?: boolean;
-  /** Bandeau compact sous le header site. */
-  placement?: 'default' | 'header';
+  /** Bandeau compact sous le header site, ou sous le bandeau avis Google. */
+  placement?: 'default' | 'header' | 'hero';
 };
 
 /**
- * Bandeau logos clients — défilement infini, pause accessible (WCAG 2.2.2).
+ * Bandeau logos clients — défilement infini.
+ * Le survol et le focus mettent le défilement en pause ; `prefers-reduced-motion` le coupe.
  * Masqué tant que `data/clients.ts` est vide.
  */
 export function ClientsLogosMarquee({
@@ -104,20 +104,15 @@ export function ClientsLogosMarquee({
 }: ClientsLogosMarqueeProps) {
   const headingId = useId();
   const reduceMotion = usePrefersReducedMotion();
-  const [paused, setPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
 
-  const isPaused = paused || hoverPaused || reduceMotion;
-
-  const togglePause = useCallback(() => {
-    setPaused((prev) => !prev);
-  }, []);
+  const isPaused = hoverPaused || reduceMotion;
 
   if (clients.length === 0) {
     return null;
   }
 
-  const isHeader = placement === 'header';
+  const isCompact = placement === 'header' || placement === 'hero';
 
   const track = reduceMotion ? (
     <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-1">
@@ -143,41 +138,17 @@ export function ClientsLogosMarquee({
   const inner = (
     <div
       className={
-        isHeader
-          ? 'mx-auto flex max-w-[1360px] flex-col items-stretch gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3'
+        isCompact
+          ? 'mx-auto flex max-w-[1360px] flex-col items-stretch gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3.5'
           : 'mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-8'
       }
     >
-      <div
-        className={
-          isHeader
-            ? 'flex shrink-0 items-center justify-between gap-3 sm:justify-start'
-            : 'flex shrink-0 items-center justify-between gap-3 md:flex-col md:items-start md:justify-center'
-        }
+      <p
+        id={headingId}
+        className="shrink-0 whitespace-nowrap text-center text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#0B1220] sm:text-left"
       >
-        <p
-          id={headingId}
-          className="whitespace-nowrap text-center text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#0B1220] sm:text-left"
-        >
-          Ils nous font confiance
-        </p>
-        {!reduceMotion ? (
-          <button
-            type="button"
-            onClick={togglePause}
-            className="inline-flex h-9 min-h-9 items-center gap-1.5 rounded-full bg-ofc-grey px-3 text-xs font-semibold text-[#0B1220] transition-[background-color,transform] hover:bg-[#E8E8E8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-blue"
-            aria-pressed={paused}
-            aria-label={paused ? 'Reprendre le défilement des logos' : 'Mettre en pause le défilement des logos'}
-          >
-            {paused ? (
-              <Play className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
-            ) : (
-              <Pause className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
-            )}
-            {paused ? 'Lecture' : 'Pause'}
-          </button>
-        ) : null}
-      </div>
+        Ils nous font confiance
+      </p>
 
       <div
         className="clients-logos-marquee relative min-w-0 flex-1 overflow-hidden"
@@ -206,9 +177,11 @@ export function ClientsLogosMarquee({
   return (
     <section
       className={
-        isHeader
+        placement === 'header'
           ? 'border-b border-[#E6E5E1] bg-white'
-          : 'scroll-mt-24 border-y border-[#E6E5E1] bg-white'
+          : placement === 'hero'
+            ? 'border-y border-[#E6E5E1] bg-white'
+            : 'scroll-mt-24 border-y border-[#E6E5E1] bg-white'
       }
       aria-labelledby={headingId}
     >

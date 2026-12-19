@@ -53,10 +53,10 @@ const FOOTER_ZONE_PILLS: readonly { href: string; label: string }[] = [
   { href: LINKS.formationIaBtpValDeMarne94, label: 'Val-de-Marne' },
   { href: LINKS.formationIaBtpValDoise95, label: "Val-d'Oise" },
   { href: LINKS.formationIleDeFrance, label: 'Île-de-France' },
-  { href: LINKS.formationIaBtpBordeaux, label: 'Bordeaux' },
-  { href: LINKS.formationIaBtpLyon, label: 'Lyon' },
-  { href: LINKS.formationIaBtpNantes, label: 'Nantes' },
   { href: LINKS.formationIaBtpRennes, label: 'Rennes' },
+  { href: LINKS.formationIaBtpNantes, label: 'Nantes' },
+  { href: LINKS.formationIaBtpLyon, label: 'Lyon' },
+  { href: LINKS.formationIaBtpBordeaux, label: 'Bordeaux' },
 ];
 
 const FOOTER_ACTIVITES: readonly { href: string; label: string; title: string }[] = [
@@ -312,7 +312,7 @@ export function Footer() {
           <p className={FOOTER_SECTION_HEADING_CLASS}>Nos zones d&apos;intervention</p>
           <div className="mx-auto mt-2.5 h-0.5 w-7 rounded-full bg-ofc-accent" aria-hidden />
           <p className="mx-auto mt-3 max-w-xl text-center text-xs text-ofc-ink-muted">
-            Présentiel Île-de-France · intra sur demande à Bordeaux, Lyon, Nantes et Rennes
+            Sessions collectives en Île-de-France · intra à Paris, Rennes, Nantes, Lyon et Bordeaux
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             {FOOTER_ZONE_PILLS.map((item) => (

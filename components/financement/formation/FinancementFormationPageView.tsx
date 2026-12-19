@@ -340,8 +340,8 @@ export function FinancementFormationPageView() {
               <li>{SITE_PAYMENT_COPY.subrogationOpco}</li>
               <li>Non éligibles au CPF. Formations pour les salariés d’une entreprise.</li>
               <li>
-                Présentiel exclusivement en Île-de-France : sessions collectives à Paris 12e
-                (calendrier sur demande) ; intra-entreprise dans les locaux du client.
+                Présentiel : sessions collectives à Paris 12e ; intra-entreprise dans les locaux du
+                client en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
               </li>
               <li>
                 {SITE.raisonSociale} dispose d’une attestation d’exonération de TVA en vigueur

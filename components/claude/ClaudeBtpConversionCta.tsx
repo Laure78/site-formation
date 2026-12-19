@@ -14,7 +14,7 @@ export function ClaudeBtpConversionCta() {
       description={
         <>
           4 h — Qualiopi — financement possible selon éligibilité. Chat, Projets, Cowork, Code, Chrome : intra (dans vos locaux) ou en session collective,
-          exclusivement en présentiel, en Île-de-France.
+          exclusivement en présentiel, en session collective ou dans vos locaux.
         </>
       }
       bullets={[

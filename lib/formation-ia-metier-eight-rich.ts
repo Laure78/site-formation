@@ -63,7 +63,7 @@ export const FORMATION_IA_METIER_MACON: FormationIaMetierBtpConfig = {
     'Métier maçon : devis, métrés béton/parpaing, ferraillage et DTU 20.1 — pas le pilotage DCE / planning multi-lots.',
     `Session catalogue ${CATALOGUE_DUREE_SESSION_METIER} (bases ${CATALOGUE_DUREE_BASES_IA_ONLY}) — organisme certifié Qualiopi : devis maçonnerie, métré assisté ([à valider par le métré]), CR de coulage — relecture humaine obligatoire.`,
     'L’IA structure brouillons et tableaux ; elle ne remplace ni le métré ni la conformité normative.',
-    'Financement Constructys selon éligibilité — présentiel Île-de-France uniquement, ateliers sur vos dossiers anonymisés.',
+    'Financement Constructys selon éligibilité — présentiel Île-de-France, ateliers sur vos dossiers anonymisés.',
   ],
   problemParagraphs: [
     `Les maçons et entreprises de maçonnerie enchaînent élévations, parpaing, béton, coffrage et ferraillage : chaque devis et chaque métré doit coller au ${'`'}DTU 20.1${'`'} et aux cotes relevées — sans confondre avec le lot gros œuvre (DCE, planning, coordination des lots).`,

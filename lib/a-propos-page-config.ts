@@ -139,14 +139,14 @@ export const A_PROPOS_METHODE_ETAPES = [
 ] as const;
 
 export const A_PROPOS_ZONE_TEXTE = [
-  'Nous intervenons auprès des PME du bâtiment et des travaux publics à Paris et dans l’ensemble des départements franciliens.',
+  'Nous intervenons auprès des PME du bâtiment et des travaux publics à Paris, en Île-de-France, et en intra-entreprise à Rennes, Nantes, Lyon et Bordeaux.',
   siteModalitesPedagogiquesGlobales(),
 ] as const;
 
 export const A_PROPOS_MODALITES_LIST = [
   'Formations en sessions collectives en Île-de-France.',
   'Formations intra-entreprise en Île-de-France.',
-  'Formations intra-entreprise sur demande à Bordeaux, Lyon, Nantes et Rennes.',
+  'Formations intra-entreprise sur demande à Rennes, Nantes, Lyon et Bordeaux.',
 ] as const;
 
 export type AProposEngagementItem = {

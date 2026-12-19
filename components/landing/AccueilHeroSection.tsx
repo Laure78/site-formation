@@ -2,11 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
+import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
 import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
 import {
   ACCUEIL_HERO_EYEBROW,
+  ACCUEIL_HERO_GEO,
   ACCUEIL_HERO_H1,
   ACCUEIL_HERO_LEAD,
   getAccueilChoixMetierCards,
@@ -31,10 +33,11 @@ export function AccueilHeroSection() {
             <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
             <h1 id="titre-accueil">{ACCUEIL_HERO_H1}</h1>
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
+            <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
             <div className={styles.actions}>
               <CtaDevis className={styles.mainBtn} href={contactDevisHref({ src: 'accueil-hero' })} />
               <Link className={styles.outline} href="#accueil-formations-ia" data-cta="voir-formations">
-                Voir les formations
+                Découvrir nos formations
               </Link>
             </div>
           </div>
@@ -53,6 +56,7 @@ export function AccueilHeroSection() {
         </div>
         <HeroReassuranceBanner />
       </div>
+      <ClientsLogosMarquee placement="hero" />
     </section>
   );
 }

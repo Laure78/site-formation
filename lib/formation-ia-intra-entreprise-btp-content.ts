@@ -14,15 +14,15 @@ export const INTRA_PATH = LINKS.formationIaIntraEntrepriseBtp;
 export const INTRA_META = {
   title: 'Formation IA intra-entreprise BTP | Laure Olivié',
   description:
-    'Formation IA intra-entreprise BTP en présentiel Île-de-France : catalogue ou parcours sur mesure, cas métier et devis. Qualiopi.',
+    'Formation IA intra-entreprise BTP en présentiel dans vos locaux : catalogue ou parcours sur mesure, cas métier et devis. Qualiopi.',
   h1: 'Formation IA intra-entreprise : faites progresser vos équipes BTP',
-  eyebrow: 'Formation IA en entreprise · BTP · Île-de-France',
+  eyebrow: 'Formation IA en entreprise · BTP · présentiel',
   intro:
     'Formez vos collaborateurs ensemble, à partir de leurs besoins et de leurs documents métier. Choisissez une formation du catalogue ou construisons un parcours adapté à votre entreprise.',
 } as const;
 
 export const INTRA_HERO_FACTS = [
-  'Présentiel en Île-de-France',
+  'Présentiel dans vos locaux',
   'Session dédiée à votre équipe',
   'Cas pratiques BTP',
   'Programme et devis personnalisés',
@@ -200,7 +200,7 @@ export const INTRA_PRATIQUE = {
   items: [
     {
       label: 'Lieu',
-      text: 'Présentiel en Île-de-France, dans des locaux adaptés convenus ensemble.',
+      text: 'Présentiel dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     },
     {
       label: 'Participants',

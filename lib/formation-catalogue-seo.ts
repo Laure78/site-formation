@@ -321,7 +321,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Concevez une application adaptée à votre entreprise, sans savoir coder.',
     metaDescription:
       "Créer une application métier BTP sur mesure avec l'IA, sans coder. Formation 14 h — 2 jours, présentiel Île-de-France, organisme Qualiopi.",
-    enBref: `Formation IA pour le BTP : concevoir, construire et tester une application métier avec l’IA générative, sans compétence en programmation. 14 heures — 2 jours, ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}, présentiel Île-de-France uniquement. Qualiopi — Laure Olivié.`,
+    enBref: `Formation IA pour le BTP : concevoir, construire et tester une application métier avec l’IA générative, sans compétence en programmation. 14 heures — 2 jours, ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}, présentiel Île-de-France. Qualiopi — Laure Olivié.`,
     publicTargets: [
       'Dirigeants de TPE et PME du BTP',
       'Conducteurs de travaux et chargés d’affaires',

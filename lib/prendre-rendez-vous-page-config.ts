@@ -160,7 +160,7 @@ export const PRENDRE_RDV_SECOURS_ANCHOR = 'rdv-apres';
 
 /** GEO discret (bas de page) — Laure, BTP, siège Paris 12e / IDF. */
 export const PRENDRE_RDV_GEO_NOTE =
-  `Laure Olivié — formatrice IA appliquée au BTP (organisme de formation Laure Olivié, ${siteAdresseLigne()}). Catalogue IA BTP exclusivement en présentiel en Île-de-France, en groupe (intra ou sessions collectives). Vous pouvez vous inscrire à une session collective ; aucun accompagnement individuel n’est proposé. Le catalogue IA BTP est en présentiel, en Île-de-France. L’échange découverte (30 minutes) peut se faire en visioconférence. Satisfaction ${PREUVES.satisfaction}.`;
+  `Laure Olivié — formatrice IA appliquée au BTP (organisme de formation Laure Olivié, ${siteAdresseLigne()}). Catalogue IA BTP en présentiel, en groupe (intra dans vos locaux ou sessions collectives en Île-de-France). Intra sur demande à Rennes, Nantes, Lyon et Bordeaux. Aucun accompagnement individuel n’est proposé. L’échange découverte (30 minutes) peut se faire en visioconférence. Satisfaction ${PREUVES.satisfaction}.`;
 
 /** FAQ visible — sous le formulaire. */
 export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
@@ -170,11 +170,11 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'Comment se déroule l’échange ?',
-    a: `Vous choisissez un créneau sur Calendly (ou via le formulaire du site), puis nous échangeons en visioconférence (${PRENDRE_RDV_DUREE_MINUTES} minutes) ou par téléphone. Le catalogue IA BTP est en présentiel, en Île-de-France. Aucun document confidentiel n’est nécessaire.`,
+    a: `Vous choisissez un créneau sur Calendly (ou via le formulaire du site), puis nous échangeons en visioconférence (${PRENDRE_RDV_DUREE_MINUTES} minutes) ou par téléphone. Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
   },
   {
     q: 'Proposez-vous des formations hors Île-de-France ou à distance ?',
-    a: `Non. Le catalogue IA BTP est en présentiel, en Île-de-France, en groupe, en intra ou en sessions collectives. Vous pouvez vous inscrire à une session collective ; aucun accompagnement individuel n’est proposé.`,
+    a: `Le catalogue IA BTP est en présentiel, jamais à distance. Les sessions collectives sont en Île-de-France. L’intra-entreprise est possible en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Aucun accompagnement individuel n’est proposé.`,
   },
   {
     q: 'Combien coûte une formation ?',

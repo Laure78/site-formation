@@ -450,7 +450,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
           <Link href={GUIDE_AO_FORMATION_RELATED.href} className="font-medium text-[#377CF3] underline">
             {GUIDE_AO_FORMATION_RELATED.label}
           </Link>
-          . Financement OPCO possible selon éligibilité — Qualiopi, présentiel Île-de-France uniquement.
+          . Financement OPCO possible selon éligibilité — Qualiopi, présentiel Île-de-France.
         </p>
         <CtaButton origin="ressources-guide-repondre-ao-btp-ofc-2026-final" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-6 py-3.5 text-base font-semibold text-white transition hover:bg-[#2d66d6]" />
       </section>

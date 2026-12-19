@@ -182,7 +182,7 @@ export default function CGVPage() {
             </li>
             <li>
               <strong>Intra-entreprise</strong> : en présentiel dans les locaux du Client en Île-de-France, et sur demande
-              à Bordeaux, Lyon, Nantes et Rennes, pour un groupe de 5 à 12 participants (8 à 12 participants pour la
+              à Rennes, Nantes, Lyon et Bordeaux, pour un groupe de 5 à 12 participants (8 à 12 participants pour la
               formation de niveau débutant (NIV-01)).
             </li>
             <li>

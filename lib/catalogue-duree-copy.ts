@@ -36,7 +36,7 @@ export function dureeCatalogueParCode(code: FormationCode): string {
 
 /** Phrase FAQ / blog — durées du catalogue sans valeurs codées en dur. */
 export function faqDureesCatalogueSentence(): string {
-  return `Les formations du catalogue IA BTP durent ${CATALOGUE_DUREE_STANDARD} au niveau 1, ${CATALOGUE_DUREE_SESSION_METIER} au niveau 2 · avancé, et ${CATALOGUE_DUREE_NIV10} sur 2 jours au niveau 3 · approfondi (agents IA autonomes Make : ${CATALOGUE_DUREE_NIV13}). Format intra (dans vos locaux) ou en session collective, exclusivement en présentiel en Île-de-France.`;
+  return `Les formations du catalogue IA BTP durent ${CATALOGUE_DUREE_STANDARD} au niveau 1, ${CATALOGUE_DUREE_SESSION_METIER} au niveau 2 · avancé, et ${CATALOGUE_DUREE_NIV10} sur 2 jours au niveau 3 · approfondi (agents IA autonomes Make : ${CATALOGUE_DUREE_NIV13}). Format intra (dans vos locaux) ou en session collective, en présentiel.`;
 }
 
 export function phraseSessionCatalogueMetierQualiopi(): string {
@@ -44,7 +44,7 @@ export function phraseSessionCatalogueMetierQualiopi(): string {
 }
 
 export function phraseSessionCataloguePresentielIdf(): string {
-  return `Session catalogue ${CATALOGUE_DUREE_SESSION_METIER}, en présentiel uniquement, en Île-de-France uniquement`;
+  return `Session catalogue ${CATALOGUE_DUREE_SESSION_METIER}, en présentiel uniquement`;
 }
 
 /** Résumé grille durées — pages géo, encarts catalogue. */

@@ -35,7 +35,7 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
           </h2>
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-ofc-ink-muted">
             Apprenez à analyser votre DCE et à préparer votre réponse avec l’intelligence artificielle —
-            toujours avec validation humaine. Présentiel en Île-de-France.
+            toujours avec validation humaine. Présentiel dans vos locaux ou en session collective.
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>

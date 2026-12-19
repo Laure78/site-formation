@@ -25,7 +25,7 @@ const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
 
 const CATALOGUE_TITLE = 'Catalogue des formations IA BTP | Laure Olivié';
 const CATALOGUE_DESCRIPTION =
-  'Catalogue IA BTP : devis, AO et chantier, présentiel IDF. Qualiopi. Prise en charge OPCO/Constructys selon éligibilité. Réservez une visio gratuite.';
+  'Catalogue IA BTP : devis, AO et chantier en présentiel. Intra dans vos locaux, sessions collectives en Île-de-France. Qualiopi. Visio découverte.';
 
 export const revalidate = 3600;
 

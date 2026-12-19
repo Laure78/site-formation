@@ -945,7 +945,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'definition',
         title: 'En bref',
         content:
-          `La formation IA appliquée au bâtiment proposée par Laure Olivié permet aux dirigeants de TPE et PME du bâtiment et des travaux publics, ainsi qu'aux conducteurs de travaux et équipes support, d'intégrer ChatGPT et l'IA dans leurs tâches quotidiennes. ${formatProsFormesEtNoteQualiopi()} Certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO). Basée à Paris (75012), sessions présentiel uniquement · Île-de-France uniquement.`,
+          `La formation IA appliquée au bâtiment proposée par Laure Olivié permet aux dirigeants de TPE et PME du bâtiment et des travaux publics, ainsi qu'aux conducteurs de travaux et équipes support, d'intégrer ChatGPT et l'IA dans leurs tâches quotidiennes. ${formatProsFormesEtNoteQualiopi()} Certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO). Basée à Paris (75012), sessions présentiel en Île-de-France.`,
       },
       {
         type: 'paragraph',
@@ -957,7 +957,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'html',
         title: 'Quelles formations IA appliquées au bâtiment sont proposées en 2026 ?',
         content:
-          `<p class="text-slate-600 leading-relaxed">Le catalogue propose des sessions de 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) — présentiel uniquement · Île-de-France uniquement : bases IA pour devis, emails et CR ; appels d&apos;offres et analyse DCE/CCTP (7 h) ; conduite de travaux ; maîtrise d&apos;œuvre et AMO. Côté Claude AI, la fiche catalogue est <a href="${LINKS.formationMaitriserClaudeAiBtp}" class="text-[var(--accent)] font-medium underline">Maîtriser Claude AI pour le BTP</a> (NIV-04, 7 h).</p>`,
+          `<p class="text-slate-600 leading-relaxed">Le catalogue propose des sessions de 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) — présentiel en Île-de-France : bases IA pour devis, emails et CR ; appels d&apos;offres et analyse DCE/CCTP (7 h) ; conduite de travaux ; maîtrise d&apos;œuvre et AMO. Côté Claude AI, la fiche catalogue est <a href="${LINKS.formationMaitriserClaudeAiBtp}" class="text-[var(--accent)] font-medium underline">Maîtriser Claude AI pour le BTP</a> (NIV-04, 7 h).</p>`,
       },
       {
         type: 'list',
@@ -995,7 +995,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Où se déroulent les formations IA pour le BTP en 2026 ?',
         content:
-          'Laure Olivié anime des formations présentiel uniquement · Île-de-France uniquement. Basée à Paris (75012), elle couvre Paris (75), Yvelines (78), Seine-et-Marne (77), Essonne (91), Hauts-de-Seine (92), Val-de-Marne (94), Seine-Saint-Denis (93), Val-d\'Oise (95) — intra ou en session collective.',
+          'Laure Olivié anime des formations présentiel en Île-de-France. Basée à Paris (75012), elle couvre Paris (75), Yvelines (78), Seine-et-Marne (77), Essonne (91), Hauts-de-Seine (92), Val-de-Marne (94), Seine-Saint-Denis (93), Val-d\'Oise (95) — intra ou en session collective.',
       },
       {
         type: 'faq',

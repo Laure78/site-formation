@@ -58,7 +58,7 @@ export const CATALOGUE_HERO_REASSURANCE =
 
 /** Modalités communes — une seule fois au-dessus de la grille catalogue. */
 export const CATALOGUE_GRILLE_MODALITES_LIGNE =
-  'Tarifs HT par participant · sessions collectives ou intra · présentiel Île-de-France uniquement' as const;
+  'Tarifs HT par participant · sessions collectives en Île-de-France · intra dans vos locaux' as const;
 
 export function getCataloguePageHeroReassurance(): string {
   return CATALOGUE_HERO_REASSURANCE;

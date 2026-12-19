@@ -48,7 +48,7 @@ const BORDEAUX: MetroEditorialProfile = {
   faq: [
     {
       q: 'Proposez-vous des sessions collectives à Bordeaux ?',
-      a: 'Non. À Bordeaux et en Gironde, nous intervenons en <strong>intra-entreprise</strong>, dans vos locaux ou un lieu convenu avec vous. Les sessions collectives restent programmées en <a href="/formation-ia-btp-ile-de-france">Île-de-France</a> uniquement.',
+      a: 'Non. À Bordeaux Métropole, nous intervenons en <strong>intra-entreprise</strong>, dans vos locaux ou un lieu convenu avec vous. Les sessions collectives restent programmées en <a href="/formation-ia-btp-ile-de-france">Île-de-France</a>.',
     },
     {
       q: 'Qui anime les formations à Bordeaux ?',

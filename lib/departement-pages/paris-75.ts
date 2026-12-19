@@ -30,7 +30,7 @@ export const DEPARTEMENT_PARIS_75: DepartementPageData = {
   faqLocale: [
     {
       q: 'Intervenez-vous dans Paris intra-muros ?',
-      a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra (dans vos locaux) ou en session collective — présentiel uniquement · Île-de-France uniquement. Arrondissements centre, est et ouest se traitent de la même façon.',
+      a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra (dans vos locaux) ou en session collective — présentiel en Île-de-France. Arrondissements centre, est et ouest se traitent de la même façon.',
     },
     {
       q: 'Comment se passe une session intra à Paris ?',

@@ -138,7 +138,7 @@ OFC est certifié Qualiopi ; l’éligibilité dépend de votre entreprise et du
 4. **Faut-il savoir coder ?**  
 Non. L’objectif est opérationnel : prompts, relecture critique, confidentialité.
 
-5. **Intervention en Île-de-France uniquement ?**  
+5. **Intervention en Île-de-France ?**  
 Priorité IDF ; formations intra possibles sur devis.
 
 6. **Différence avec le catalogue général BTP-01 ?**  

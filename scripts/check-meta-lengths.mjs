@@ -16,7 +16,7 @@ const PAGES = [
     titleSegment: 'Laure Olivié | Organisme de formation IA BTP Qualiopi',
     titleAbsolute: true,
     description:
-      'Formez vos équipes du bâtiment, des travaux publics et de la maîtrise d’œuvre à ChatGPT et Claude. Formations pratiques en présentiel Île-de-France, Qualiopi.',
+      'Formez vos équipes BTP à l’IA dans vos locaux à Paris, Rennes, Nantes, Lyon et Bordeaux. Formations intra-entreprise Qualiopi, ChatGPT et Claude.',
   },
   {
     path: '/formation-ia-btp',

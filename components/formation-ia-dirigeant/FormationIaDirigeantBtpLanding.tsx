@@ -191,7 +191,7 @@ export function FormationIaDirigeantBtpLanding() {
                 </strong>{' '}
                 (vision, ROI, risques) avec des{' '}
                 <strong className="text-slate-900">sessions métier</strong> sur le catalogue — organisme certifié Qualiopi — le tout cohérent
-                avec votre organisation réelle (intra vs session collective, exclusivement en présentiel en Île-de-France).
+                avec votre organisation réelle (intra vs session collective, exclusivement en présentiel).
               </p>
             </div>
           </section>

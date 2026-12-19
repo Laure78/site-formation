@@ -71,7 +71,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_TRAVAUX: FormationIaMarchePublicConfig =
     'Angle commande publique : RC, CCAG-Travaux, BPU/DPGF, dématérialisation, pénalités, DGD.',
     'Méthode en 5 étapes + prompts — relecture humaine obligatoire avant dépôt.',
     'Conversion catalogue : fiche NIV-02 appels d’offres (tarif et programme sur la fiche).',
-    'Présentiel Île-de-France uniquement · Qualiopi · Constructys selon éligibilité.',
+    'Présentiel Île-de-France · Qualiopi · Constructys selon éligibilité.',
   ],
   problemTitle: 'Le problème : répondre et gérer un marché public de travaux sous contrainte',
   problemParagraphs: [
@@ -195,7 +195,7 @@ Propose une structure de courrier ou de DGD (titres uniquement) : faits, pièces
     },
     {
       q: 'Où se déroule la formation ?',
-      a: 'Catalogue OFC : présentiel uniquement · Île-de-France uniquement (intra (dans vos locaux) ou en session collective en Île-de-France).',
+      a: 'Catalogue OFC : présentiel en Île-de-France (intra (dans vos locaux) ou en session collective en Île-de-France).',
     },
   ],
   inlineLinkHrefs: [

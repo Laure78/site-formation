@@ -33,6 +33,7 @@
 }
 .tint { background: #f5f9ff; }
 .hero { background: linear-gradient(110deg, #eaf3ff, #f8faff); }
+.hero .inner { padding-bottom: clamp(1.15rem, 2.4vw, 1.75rem); }
 .heroGrid, .demo, .bio, .proof, .formats, .close, .cards, .logos { display: grid; gap: 1.25rem; }
 .heroGrid > *, .demo > *, .bio > *, .formats > *, .cards > *, .close > * { min-width: 0; }
 .heroGrid, .proof, .close { align-items: center; }
@@ -54,6 +55,45 @@
   margin: 0 0 .65rem;
 }
 .lead { font-size: 1.055rem; margin-top: .9rem; max-width: 51ch; }
+.heroGeo {
+  margin: .7rem 0 0;
+  max-width: 54ch;
+  font-size: .92rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.zonesLead { margin: .75rem 0 0; max-width: 68ch; }
+.zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: .8rem;
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+}
+.zoneCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 8.5rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: white;
+  text-decoration: none;
+  color: inherit;
+}
+.zoneCard:hover { border-color: var(--action); background: #f5f9ff; }
+.zoneCard strong { color: var(--ink); font-size: 1.02rem; }
+.zoneCard span { margin-top: .35rem; font-size: .82rem; }
+.zoneCard em {
+  margin-top: auto;
+  padding-top: .7rem;
+  font-style: normal;
+  font-size: .8rem;
+  font-weight: 650;
+  color: var(--action);
+}
 .actions, .links, .heading, .extra, .textLink, .alert, .cardFoot {
   display: flex;
   align-items: center;
@@ -283,6 +323,7 @@
   }
   .demo { grid-template-columns: .8fr 1.2fr; gap: 2.1rem; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .zones { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .equipeFaces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 699px) {

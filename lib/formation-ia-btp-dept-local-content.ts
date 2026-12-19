@@ -43,7 +43,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
     faq: [
       {
         q: 'Intervenez-vous dans Paris intra-muros ?',
-        a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra dans vos locaux ou en session collective — présentiel uniquement · Île-de-France uniquement.',
+        a: 'Oui. Les sessions ont lieu en présentiel à Paris, en intra dans vos locaux ou en session collective — présentiel en Île-de-France.',
       },
       {
         q: 'Comment se passe une session intra à Paris ?',
@@ -391,7 +391,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
 
 export const IDF_CHAPEAU_LOCAL = {
   intro:
-    "Laure Olivié forme les équipes BTP à l'IA en présentiel dans toute l'Île-de-France — Paris (75), Seine-et-Marne (77), Yvelines (78), Essonne (91), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Val-d'Oise (95). Intra dans vos locaux ou en session collective — présentiel uniquement · Île-de-France uniquement.",
+    "Laure Olivié forme les équipes BTP à l'IA en présentiel dans toute l'Île-de-France — Paris (75), Seine-et-Marne (77), Yvelines (78), Essonne (91), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Val-d'Oise (95). Intra dans vos locaux ou en session collective — présentiel en Île-de-France.",
   positionnement:
     `Basée à ${siteSiegeCourt()}, elle intervient sur l'ensemble du territoire francilien sur vos documents réels : devis, comptes rendus, DCE, mémoires techniques, administratif chantier — toujours avec validation métier de vos équipes.`,
   faq: [
@@ -401,7 +401,7 @@ export const IDF_CHAPEAU_LOCAL = {
     },
     {
       q: 'Quelle est la zone d’intervention ?',
-      a: "Présentiel uniquement · Île-de-France uniquement (8 départements franciliens).",
+      a: "Présentiel en Île-de-France (8 départements franciliens).",
     },
     {
       q: 'Où êtes-vous basée ?',
