@@ -1,68 +1,95 @@
-/* Bande compacte sous le hero — une ligne desktop, empilée sur mobile. */
+/* Bandeau hero — grille filets 1 px, fond blanc, sans cartes. */
 .banner {
-  margin-top: clamp(1.1rem, 2.4vw, 1.55rem);
-  padding: 0.85rem 0 0;
-  border-top: 1px solid #dae3f0;
+  margin-top: clamp(1.35rem, 3vw, 2rem);
+  background: #fff;
 }
 
-.band {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #d5deea;
+  border: 1px solid #d5deea;
+}
+
+.cell {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.7rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 6.25rem;
+  padding: 1.05rem 0.9rem;
+  background: #fff;
+}
+
+.cellCenter {
+  justify-content: center;
 }
 
 .googleLink,
-.satisfactionLink,
-.badgeLink,
-.links a {
-  color: #081a3d;
+.logoLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
   text-decoration: none;
 }
 
-.googleLink,
-.satisfactionLink {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.45rem;
+.logoLink {
+  justify-content: center;
+}
+
+.googleLink {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.googleBrand,
+.googleMeta {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  font-size: 0.84rem;
-  line-height: 1.35;
 }
 
-.googleLink:hover,
-.satisfactionLink:hover,
-.links a:hover {
-  color: #155edd;
+.googleBrand {
+  gap: 0.28rem;
 }
 
-.googleLink:focus-visible,
-.satisfactionLink:focus-visible,
-.badgeLink:focus-visible,
-.links a:focus-visible {
-  outline: 3px solid #377cf3;
-  outline-offset: 3px;
+.googleMeta {
+  align-items: flex-start;
+  gap: 0.14rem;
 }
 
 .googleWordmark {
   display: block;
-  width: 4.35rem;
+  width: 5.4rem;
   height: auto;
+}
+
+.kicker {
+  color: #42526b;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .stars {
   display: inline-flex;
-  gap: 0.04rem;
+  gap: 0.05rem;
 }
 
 .star {
   position: relative;
   display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
-  font-size: 0.7rem;
-  line-height: 0.7rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  font-size: 0.72rem;
+  line-height: 0.72rem;
 }
 
 .starBase,
@@ -80,82 +107,127 @@
   color: #f4b400;
 }
 
-.line {
-  font-weight: 650;
-  letter-spacing: -0.01em;
+.figure,
+.figureSm {
+  margin: 0;
+  color: #0b2a6b;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.satisfactionLink {
-  color: #42526b;
-  font-weight: 500;
+.figure {
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 1.9rem);
 }
 
-.badges {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+.figureSm {
+  font-size: clamp(1.05rem, 0.92rem + 0.5vw, 1.28rem);
 }
 
-.badgeLink {
-  display: inline-flex;
-  align-items: center;
-}
-
-.qualiopiBadge {
-  width: 4.85rem;
-  padding: 0.1rem;
-}
-
+.qualiopiLogo,
 .franceNumLogo {
   display: block;
-  width: 2.05rem;
+  width: auto;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin: 0.55rem 0 0;
-  font-size: 0.8rem;
+.qualiopiLogo {
+  width: 100%;
+  max-height: 5.4rem;
 }
 
-.links a {
-  color: #155edd;
-  font-weight: 600;
-  text-underline-offset: 0.18rem;
+.franceNumLogo {
+  max-height: 4.85rem;
 }
 
-.links a:hover {
-  text-decoration: underline;
+.googleLink:hover .kicker,
+.logoLink:hover {
+  color: #081a3d;
+}
+
+.googleLink:focus-visible,
+.logoLink:focus-visible {
+  outline: 3px solid #377cf3;
+  outline-offset: 3px;
 }
 
 @media (min-width: 768px) {
-  .band {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem 0.85rem;
-  }
-
-  .band > * + * {
-    border-left: 1px solid #dae3f0;
-    padding-left: 0.85rem;
+  .cell {
+    min-height: 7rem;
+    padding: 1.35rem 1.25rem;
   }
 
   .googleWordmark {
-    width: 4.5rem;
+    width: 6.1rem;
+  }
+
+  .qualiopiLogo {
+    max-height: 6.1rem;
+  }
+
+  .franceNumLogo {
+    max-height: 5.35rem;
   }
 }
 
-@media (min-width: 1100px) {
-  .band {
-    flex-wrap: nowrap;
+/* 3 cellules : la dernière occupe toute la largeur sous 1024 px. */
+.grid.gridThree > .cell:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .satisfactionLink {
-    white-space: nowrap;
+  .grid.gridThree > .cell:last-child {
+    grid-column: auto;
+  }
+
+  .cell {
+    min-height: 7.6rem;
+    padding: 1.55rem 1.45rem;
+  }
+
+  .googleLink {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .googleMeta {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .figure {
+    font-size: 2.05rem;
+  }
+
+  .figureSm {
+    font-size: 1.35rem;
+  }
+
+  .kicker {
+    font-size: 0.8rem;
+  }
+
+  .qualiopiLogo {
+    max-height: 6.4rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .cell {
+    padding: 0.9rem 0.7rem;
+  }
+
+  .figure {
+    font-size: 1.28rem;
   }
 }

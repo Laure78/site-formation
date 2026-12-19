@@ -308,7 +308,7 @@
   .inner { width: min(100% - 4rem, 63rem); }
   .bio { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: 1.8rem; }
   .bio img { width: 100%; }
-  .formats { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .formats, .proof { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .formats > div + div { border-left: 1px solid var(--line); padding-left: 2rem; }
   .close { grid-template-columns: minmax(0, 1fr) auto; }
 }
