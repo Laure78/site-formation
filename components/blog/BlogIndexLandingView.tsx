@@ -49,6 +49,7 @@ import { buildBlogListingJsonLd, getBlogIndexLastModifiedIso } from '@/lib/blog-
 import { blogCategoryListingHref, blogIndexListingHref } from '@/lib/blog-index-urls';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { getRessourcesCounts } from '@/lib/ressources-catalog';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const LISTING_SECTION_ID = 'liste-articles';
 
@@ -328,6 +329,8 @@ export function BlogIndexLandingView({
           </figure>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16 lg:py-4">
         {showLandingExtras ? (

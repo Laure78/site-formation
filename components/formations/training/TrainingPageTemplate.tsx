@@ -23,6 +23,7 @@ import { TrainingContinueSection } from '@/components/formations/training/Traini
 import { FormateurIntervenantBlock } from '@/components/formateurs/FormateurIntervenantBlock';
 import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
 import { FormationIaApplicationsSection } from '@/components/formations/ia/FormationIaApplicationsSection';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import type { CatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
 import { getFormationByCode, isFormationSurDevis } from '@/data/formations';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
@@ -214,6 +215,8 @@ export async function TrainingPageTemplate({
           showQualiopiInfoLink={false}
         />
       )}
+
+      <TrustLogosBand />
 
       {content.showTrustBar !== false ? (
         <TrainingTrustBar

@@ -1,32 +1,21 @@
 /**
- * Pages où le bandeau « Ils nous font confiance » suit le hero,
- * comme sur l’accueil — plus dans le header sticky.
+ * Bandeau « Ils nous font confiance » : sous le hero des pages publiques,
+ * plus dans le header sticky.
  */
 
-const TRUST_LOGOS_AFTER_HERO_HUBS = new Set([
-  '/cas-clients',
-  '/financement-formation',
-  '/formations',
-  '/formateurs',
-  '/ressources',
-  '/contact',
-]);
+import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 
 export function normalizeTrustLogosPath(pathname: string | null | undefined): string {
   if (!pathname) return '/';
   return pathname.replace(/\/$/, '') || '/';
 }
 
-/** Hub listé, ou sous-page `/ressources/*`. */
+/** Pages publiques : le bandeau suit le hero. */
 export function isTrustLogosAfterHeroRoute(pathname: string | null | undefined): boolean {
-  const path = normalizeTrustLogosPath(pathname);
-  if (TRUST_LOGOS_AFTER_HERO_HUBS.has(path)) return true;
-  return path.startsWith('/ressources/');
+  return shouldShowPublicSiteChrome(pathname);
 }
 
-/** Header sticky : bandeau seulement hors accueil et hors pages déplacées. */
-export function shouldShowHeaderTrustLogos(pathname: string | null | undefined): boolean {
-  const path = normalizeTrustLogosPath(pathname);
-  if (path === '/') return false;
-  return !isTrustLogosAfterHeroRoute(path);
+/** Header sticky : plus de bandeau logos. */
+export function shouldShowHeaderTrustLogos(_pathname: string | null | undefined): boolean {
+  return false;
 }

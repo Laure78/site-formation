@@ -17,6 +17,7 @@ import { BlogCard } from '@/components/blog/BlogCard';
 import { BlogCta } from '@/components/blog/BlogCta';
 import { BlogHero } from '@/components/blog/BlogHero';
 import { Marquee } from '@/components/blog/Marquee';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 const PAGE_SIZE = 12;
 const CTA_AFTER_INDEX = 3; // après la 4e carte (0-based)
@@ -135,6 +136,8 @@ export function BlogListingClient({
       <BlogHero>
         <CategoryChips options={categories} activeId={activeId} onChange={setCategory} />
       </BlogHero>
+
+      <TrustLogosBand />
 
       <Marquee />
 

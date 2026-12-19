@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { TrainingFormationBreadcrumb } from '@/components/formations/training/TrainingFormationBreadcrumb';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { TrainingFormationHeroActions } from '@/components/formations/training/TrainingFormationHeroActions';
 import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
 import { CtaVisio } from '@/components/CtaVisio';
@@ -182,6 +183,8 @@ export function TrainingMaquetteMarketing({
           </div>
         </div>
       </section>
+
+      <TrustLogosBand />
 
       <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16">
         <section aria-labelledby={`${programmeRef}-indicateurs-title`} className="-mt-4 scroll-mt-24 pt-2 sm:pt-4">

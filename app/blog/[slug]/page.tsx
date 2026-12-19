@@ -46,6 +46,7 @@ import { BlogArticleSchemas } from '@/components/blog/BlogArticleSchemas';
 import { getBlogArticleContentUpdatedAt, formatContentUpdatedLabel } from '@/lib/content-updated-at';
 import { Check, ExternalLink } from 'lucide-react';
 import { OFC_CARD, OFC_EDITORIAL, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import {
   OFC_PAGE_ARTICLE_NARROW,
   OFC_PAGE_ARTICLE_WIDE,
@@ -294,6 +295,10 @@ export default async function BlogArticlePage({ params }: Props) {
           {article.title}
         </h1>
         <p className="mt-4 text-lg text-slate-600">{article.description}</p>
+
+        <div className="relative left-1/2 mt-8 w-screen -translate-x-1/2">
+          <TrustLogosBand />
+        </div>
 
         {/* Bloc liens commerciaux contextuels — au moins 2-3 pages commerciales par article */}
         <section className="mt-8 rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-6">

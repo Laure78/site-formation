@@ -38,6 +38,7 @@ import {
 } from '@/lib/formation-ia-btp-pillar-social-proof';
 import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { PHOTOS } from '@/lib/photos';
 import { QUALIOPI_CERTIFICAT_REALISATION } from '@/config/qualiopi';
 import { MENTIONS_TVA_INTRA_COURTE } from '@/lib/tarifs-sessions';
@@ -302,6 +303,8 @@ export default function FormationIaBtpPillarPage() {
           </div>
         </div>
       </header>
+
+      <TrustLogosBand />
 
       <article
         className={`${OFC_PAGE_ARTICLE_NARROW} prose prose-slate max-w-none prose-headings:font-display prose-a:text-[var(--accent)] prose-p:text-pretty sm:prose-p:text-justify sm:prose-p:hyphens-auto`}

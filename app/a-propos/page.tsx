@@ -8,6 +8,7 @@ import {
   getFaqAProposPage,
 } from '@/lib/a-propos-page-config';
 import { AProposPageHero } from '@/components/a-propos/page/AProposPageHero';
+import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { AProposReperesBandeau } from '@/components/a-propos/page/AProposReperesBandeau';
 import { AProposExpertiseMetierSection } from '@/components/a-propos/page/AProposExpertiseMetierSection';
 import { AProposEquipeSection } from '@/components/a-propos/page/AProposEquipeSection';
@@ -68,6 +69,7 @@ export default function AProposPage() {
       <JsonLd id="schema-a-propos-unified-graph" schema={getAProposUnifiedJsonLd()} />
 
       <AProposPageHero />
+      <TrustLogosBand />
       <AProposReperesBandeau />
 
       <div className="mx-auto max-w-[80rem] space-y-12 ofc-px py-10 md:space-y-14 md:py-12">

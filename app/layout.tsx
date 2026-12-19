@@ -4,6 +4,7 @@ import { Poppins } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { TrustLogosAfterHero } from '@/components/landing/TrustLogosAfterHero';
 import { GlobalRecruitmentBanner } from '@/components/layout/GlobalRecruitmentBanner';
 import { DeferredLayoutWidgets } from '@/components/layout/DeferredLayoutWidgets';
 // Banner réactivé ci-dessous (contenu inline, sans import campagne lourde).
@@ -182,6 +183,7 @@ export default function RootLayout({
         <main className="min-w-0 w-full flex-1" id="main-content">
           <GlobalBreadcrumbs />
           {children}
+          <TrustLogosAfterHero />
           <FormationCalendlyInlineGate />
         </main>
         <Footer />

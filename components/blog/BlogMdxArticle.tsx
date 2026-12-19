@@ -34,7 +34,7 @@ import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
 type Props = { slug: string; showTrustLogosBand?: boolean };
 
-export async function BlogMdxArticle({ slug, showTrustLogosBand = false }: Props) {
+export async function BlogMdxArticle({ slug, showTrustLogosBand = true }: Props) {
   const compiled = await compileMdxBlogPostCached(slug);
   if (!compiled) return null;
   const { content, frontmatter, toc, wordCount } = compiled;
