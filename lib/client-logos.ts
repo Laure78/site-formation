@@ -60,6 +60,14 @@ export const ALT_LOGO_IFRB =
   'Logo IFRB 77 — Institut de Formation Régional du Bâtiment, Seine-et-Marne' as const;
 export const ALT_LOGO_ESTP =
   'Logo ESTP — École Spéciale des Travaux Publics, formation ingénieurs construction' as const;
+
+/** Logo officiel ESTP recadré pour les bandeaux partenaires. */
+export const LOGO_ESTP = {
+  src: '/images/partenaires/logo-estp-formation-btp.webp',
+  alt: ALT_LOGO_ESTP,
+  width: 970,
+  height: 627,
+} as const;
 export const ALT_LOGO_AFORTECH =
   'Logo Afortech — centre de formation professionnelle BTP Île-de-France' as const;
 /** @deprecated Alias — préférer `ALT_LOGO_IFRB`. */
@@ -184,6 +192,16 @@ export const CLIENT_LOGOS_MARQUEE: ClientLogoItem[] = [
     href: PARTNER_WEBSITES.ifrb,
     linkTitle: 'Site officiel IFRB 77 — ifrbtp77.fr',
     caption: 'IFRB 77',
+  },
+  {
+    id: 'estp',
+    name: 'ESTP',
+    alt: ALT_LOGO_ESTP,
+    src: LOGO_ESTP.src,
+    width: LOGO_ESTP.width,
+    height: LOGO_ESTP.height,
+    href: PARTNER_WEBSITES.estp,
+    linkTitle: 'Site officiel ESTP — École Spéciale des Travaux Publics',
   },
   {
     id: 'linkedin-learning',

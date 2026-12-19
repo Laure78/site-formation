@@ -17,13 +17,16 @@ function LogoTile({
   decorativeDuplicate?: boolean;
 }) {
   const isLinkedInLearning = logo.id === 'linkedin-learning';
+  const isEstp = logo.id === 'estp';
+  const logoHeight = isLinkedInLearning ? 40 : isEstp ? 46 : 36;
+  const logoWidth = isLinkedInLearning ? 188 : isEstp ? 76 : 144;
   const image = (
     <div
       className="relative shrink-0"
       style={{
         position: 'relative',
-        height: isLinkedInLearning ? 40 : 36,
-        width: isLinkedInLearning ? 188 : 144,
+        height: logoHeight,
+        width: logoWidth,
         flexShrink: 0,
       }}
     >
@@ -37,7 +40,7 @@ function LogoTile({
         }
         fill
         loading="lazy"
-        sizes={isLinkedInLearning ? '188px' : IMAGE_SIZES.logoMarquee}
+        sizes={isLinkedInLearning ? '188px' : isEstp ? '76px' : IMAGE_SIZES.logoMarquee}
         className="object-contain object-center opacity-90 transition-[filter,opacity] duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         quality={70}
       />
