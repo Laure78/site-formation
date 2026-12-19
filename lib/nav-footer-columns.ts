@@ -122,16 +122,29 @@ export function getNavFooterColFormations(at: Date = new Date()): readonly NavFo
   ]);
 }
 
+const FOOTER_FORMATIONS_PRIMARY_HREFS = new Set<string>([
+  LINKS.formationIaBtp,
+  LINKS.formationConduiteTravauxSuiviChantier,
+  LINKS.formationIaMaitriseOeuvre,
+  LINKS.formationIaAssistanceMaitriseOuvrage,
+  LINKS.formationAO,
+  LINKS.formationIaIntraEntrepriseBtp,
+]);
+
+/** Colonne compacte — hubs métiers + catalogue (les autres fiches restent dans le détail HTML). */
+export function getNavFooterColFormationsPrimary(at: Date = new Date()): readonly NavFooterItem[] {
+  return getNavFooterColFormations(at).filter((item) => FOOTER_FORMATIONS_PRIMARY_HREFS.has(item.href));
+}
+
+export function getNavFooterColFormationsMore(at: Date = new Date()): readonly NavFooterItem[] {
+  return getNavFooterColFormations(at).filter((item) => !FOOTER_FORMATIONS_PRIMARY_HREFS.has(item.href));
+}
+
 /** Footer maquette 2026 — colonne Ressources (alignée menu header). */
 export const NAV_FOOTER_COL_RESSOURCES: readonly NavFooterItem[] = [
   {
-    href: LINKS.appelsOffres,
-    label: 'Appels d’offres BTP',
-    title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
-  },
-  {
     href: `${LINKS.ressources}#guides-pdf`,
-    label: 'Guides pratiques',
+    label: 'Guides et PDF',
     title: 'Guides PDF IA BTP',
   },
   {
@@ -140,14 +153,24 @@ export const NAV_FOOTER_COL_RESSOURCES: readonly NavFooterItem[] = [
     title: 'Guide IA BTP — 27 pages, 31 prompts ChatGPT et Claude',
   },
   {
-    href: `${LINKS.ressources}#bibliotheque-ressources`,
-    label: 'Tutoriels et Skills IA',
+    href: LINKS.ressourcesTutos,
+    label: 'Tutoriels et skills',
     title: 'Tutoriels et skills pour le BTP',
   },
   {
     href: LINKS.bibliothequePromptsBtpParMetier,
     label: 'Modèles et prompts',
     title: 'Bibliothèque prompts IA BTP',
+  },
+  {
+    href: LINKS.blog,
+    label: 'Blog',
+    title: 'Articles IA BTP',
+  },
+  {
+    href: LINKS.appelsOffres,
+    label: 'Veille des appels d’offres',
+    title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
   },
   {
     href: LINKS.diagnostic,

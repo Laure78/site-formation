@@ -1423,7 +1423,7 @@
   }
 
   .site-header__inner {
-    @apply relative mx-auto flex min-w-0 items-center;
+    @apply relative mx-auto flex w-full min-w-0 items-center;
     max-width: 1360px;
     min-height: 4rem;
     height: auto;
@@ -1548,8 +1548,8 @@
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3];
   }
 
-  /* Tablette large : garder logo, rubriques, recherche et RDV dans la capsule */
-  @media (min-width: 1024px) and (max-width: 1279px) {
+  /* Laptop : garder logo, rubriques, recherche et RDV ; Contact et Compte dès 1440 px */
+  @media (max-width: 1439px) {
     .site-header__tool-link {
       display: none;
     }
@@ -1557,6 +1557,42 @@
     .site-header__rdv-cta {
       padding-inline: 1rem;
     }
+  }
+
+  /* Largeur intermédiaire : resserrer la pilule avant de passer au hamburger */
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    .site-header {
+      padding-inline: 10px;
+    }
+
+    .site-header__inner {
+      padding-inline: 0.85rem 0.4rem;
+    }
+
+    .site-header[data-header-mode='desktop'] .header-nav-trigger__link,
+    .site-header:not([data-header-mode]) .header-nav-trigger__link {
+      padding-left: 0.45rem;
+      padding-right: 0.15rem;
+    }
+
+    .site-header[data-header-mode='desktop'] .header-nav-trigger--simple .header-nav-trigger__link,
+    .site-header:not([data-header-mode]) .header-nav-trigger--simple .header-nav-trigger__link {
+      padding-inline: 0.45rem;
+    }
+
+    .site-header[data-header-mode='desktop'] .header-nav-trigger__toggle,
+    .site-header:not([data-header-mode]) .header-nav-trigger__toggle {
+      padding-right: 0.4rem;
+    }
+  }
+
+  .site-header[data-header-mode='desktop'] .header-nav-trigger__link {
+    padding-left: 0.55rem;
+    padding-right: 0.2rem;
+  }
+
+  .site-header[data-header-mode='desktop'] .header-nav-trigger--simple .header-nav-trigger__link {
+    padding-inline: 0.55rem;
   }
 
   .site-header__tool-link--active {
@@ -1678,6 +1714,41 @@
         font-size: 19px;
       }
     }
+  }
+
+  /* Mode mesuré : desktop dès que la rangée tient, hamburger seulement en cas de débordement. */
+  .site-header[data-header-mode='desktop'] .site-header__main-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .site-header[data-header-mode='desktop'] .site-header__nav-slot,
+  .site-header[data-header-mode='desktop'] .site-header__nav,
+  .site-header[data-header-mode='desktop'] .site-header__desktop-only-actions,
+  .site-header[data-header-mode='desktop'] .site-header__tools {
+    display: flex !important;
+  }
+
+  .site-header[data-header-mode='desktop'] .site-header__menu-toggle {
+    display: none !important;
+  }
+
+  .site-header[data-header-mode='compact'] .site-header__nav-slot,
+  .site-header[data-header-mode='compact'] .site-header__nav,
+  .site-header[data-header-mode='compact'] .site-header__desktop-only-actions,
+  .site-header[data-header-mode='compact'] .site-header__tools {
+    display: none !important;
+  }
+
+  .site-header[data-header-mode='compact'] .site-header__menu-toggle {
+    display: flex !important;
+  }
+
+  .site-header[data-header-mode='compact'] .site-header__main-row {
+    justify-content: space-between;
   }
 
   .site-header__nav > *,

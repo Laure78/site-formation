@@ -32,7 +32,8 @@ const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
 
 const breadcrumbJsonLd = getBreadcrumbSchema([
   { name: 'Accueil', path: '/' },
-  { name: 'Diagnostic IA BTP', path: '/diagnostic-ia-btp' },
+  { name: 'Ressources', path: LINKS.ressources },
+  { name: 'Diagnostic IA BTP', path: LINKS.diagnostic },
 ]);
 
 const quizJsonLd = {
@@ -51,7 +52,7 @@ export default function DiagnosticIABTPPage() {
       <JsonLd id="schema-diagnostic-faq" schema={faqSchema} />
       <JsonLd id="schema-diagnostic-breadcrumb" schema={breadcrumbJsonLd} />
       <JsonLd id="schema-diagnostic-quiz" schema={quizJsonLd} />
-      <div className="mx-auto max-w-3xl px-4 pb-16">
+      <div className="mx-auto max-w-5xl px-4 pb-16">
         <DiagnosticIABTPWizard />
 
         <section className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">

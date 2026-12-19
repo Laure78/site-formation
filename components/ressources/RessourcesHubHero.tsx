@@ -16,24 +16,6 @@ export function RessourcesHubHero() {
       className="ressources-hub-hero border-b border-slate-100 bg-white"
       aria-labelledby="ressources-hero-title"
     >
-      <div className="mx-auto max-w-[80rem] ofc-px pt-4">
-        <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
-          <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
-            <li>
-              <Link href="/" className="underline decoration-slate-300 underline-offset-2 hover:text-[#377CF3]">
-                Accueil
-              </Link>
-            </li>
-            <li className="text-slate-400" aria-hidden>
-              /
-            </li>
-            <li className="font-medium text-[#101936]" aria-current="page">
-              Ressources
-            </li>
-          </ol>
-        </nav>
-      </div>
-
       <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">

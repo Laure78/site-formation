@@ -42,7 +42,7 @@ const ACCUEIL_FORMAT_FORMATION = SITE_FORMATION_MODALITE_ENCART;
 
 /** Chapô hero accueil — tâche concrète, documents réels. */
 export const ACCUEIL_HERO_LEAD =
-  'À partir de leurs propres dossiers, vos équipes apprennent à analyser un DCE, à préparer un devis et à rédiger un compte rendu de chantier.' as const;
+  'L’intelligence artificielle au service des équipes du BTP et de la maîtrise d’œuvre. À partir de leurs propres dossiers, vos équipes apprennent à analyser un DCE, à préparer un devis et à rédiger un compte rendu de chantier.' as const;
 
 export const ACCUEIL_HERO_EYEBROW = 'En présentiel · BTP et maîtrise d’œuvre' as const;
 

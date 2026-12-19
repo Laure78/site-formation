@@ -30,6 +30,31 @@ import type { DiagnosticAnswers, DiagnosticTaskId } from '@/lib/diagnostic-ia-bt
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { LINKS } from '@/lib/internal-links';
 
+const ROLE_GROUPS: readonly { id: string; label: string; roleIds: readonly string[] }[] = [
+  { id: 'direction', label: 'Direction', roleIds: ['dirigeant', 'artisan_tpe'] },
+  {
+    id: 'chantier',
+    label: 'Chantier et travaux',
+    roleIds: ['conducteur_travaux', 'chef_chantier', 'assistant_travaux'],
+  },
+  {
+    id: 'etudes',
+    label: 'Études et maîtrise d’œuvre',
+    roleIds: ['etudes_prix', 'moe_moex_opc'],
+  },
+  {
+    id: 'commercial',
+    label: 'Affaires et commercial',
+    roleIds: ['charge_affaires', 'resp_commercial'],
+  },
+  {
+    id: 'support',
+    label: 'Support et organisation',
+    roleIds: ['assistant_admin', 'resp_admin_fin', 'referent_ia'],
+  },
+  { id: 'autre', label: 'Autre', roleIds: ['autre'] },
+];
+
 const STEP_QUESTIONS = [
   { key: 'role', label: 'Quel est votre rôle principal dans l\'entreprise ?' },
   { key: 'tasks', label: 'Sur quelles tâches perdez-vous le plus de temps chaque semaine ?' },
@@ -78,16 +103,11 @@ export function DiagnosticIABTPWizard() {
   const [phase, setPhase] = useState<'questions' | 'results' | 'submitted'>('questions');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [startedTracked, setStartedTracked] = useState(false);
-
   const result = useMemo(() => computeDiagnosticResult(answers), [answers]);
 
   useEffect(() => {
-    if (!startedTracked) {
-      trackDiagnosticStarted();
-      setStartedTracked(true);
-    }
-  }, [startedTracked]);
+    trackDiagnosticStarted();
+  }, []);
 
   const progressPct = phase === 'questions' ? ((step + 1) / DIAGNOSTIC_TOTAL_STEPS) * 100 : 100;
   const canContinue = isStepValid(step, answers);
@@ -159,156 +179,202 @@ export function DiagnosticIABTPWizard() {
   const inputClass =
     'w-full rounded-xl border border-slate-200 px-4 py-3 text-base focus:border-[#377CF3] focus:outline-none focus:ring-1 focus:ring-[#377CF3]';
   const labelClass = 'block text-sm font-medium text-slate-700';
-  const optionBtnClass = (selected: boolean) =>
+  const optionLabelClass = (selected: boolean) =>
     [
-      'flex w-full items-center justify-between rounded-xl border-2 px-4 py-3.5 text-left text-sm font-medium transition-colors sm:px-5 sm:py-4 sm:text-base',
+      'flex min-h-12 w-full cursor-pointer items-center justify-between rounded-xl border-2 px-4 py-3.5 text-left text-sm font-medium transition-colors sm:px-5 sm:py-4 sm:text-base',
+      'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#377CF3]',
       selected
         ? 'border-[#377CF3] bg-[#EFF6FF] text-slate-900'
         : 'border-slate-200 text-slate-800 hover:border-[#377CF3]/60 hover:bg-[#EFF6FF]/50',
     ].join(' ');
 
+  const renderRadioOptions = <T extends string | number>(
+    name: string,
+    options: readonly { id: T; label: string }[],
+    selected: T | undefined,
+    onSelect: (id: T) => void,
+    grid = false,
+  ) => (
+    <div className={grid ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'}>
+      {options.map((opt) => {
+        const isSelected = selected === opt.id;
+        return (
+          <label key={String(opt.id)} className={optionLabelClass(isSelected)}>
+            <span className="flex min-w-0 items-center gap-3">
+              <input
+                type="radio"
+                name={name}
+                value={String(opt.id)}
+                checked={isSelected}
+                onChange={() => onSelect(opt.id)}
+                className="h-4 w-4 shrink-0 accent-[#377CF3]"
+              />
+              <span>{opt.label}</span>
+            </span>
+            {isSelected ? <ClipboardCheck size={18} className="text-[#377CF3]" aria-hidden /> : null}
+          </label>
+        );
+      })}
+    </div>
+  );
+
   const renderStepContent = (key: StepKey) => {
     switch (key) {
       case 'role':
-        return DIAGNOSTIC_ROLES.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, role: opt.id }))}
-            className={optionBtnClass(answers.role === opt.id)}
-          >
-            <span>{opt.label}</span>
-            {answers.role === opt.id ? <ClipboardCheck size={18} className="text-[#377CF3]" /> : null}
-          </button>
-        ));
+        return (
+          <div className="space-y-5">
+            {ROLE_GROUPS.map((group) => {
+              const options = DIAGNOSTIC_ROLES.filter((role) => group.roleIds.includes(role.id));
+              return (
+                <fieldset key={group.id} className="min-w-0">
+                  <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {group.label}
+                  </legend>
+                  {renderRadioOptions(
+                    'diagnostic-role',
+                    options,
+                    answers.role,
+                    (id) => setAnswers((p) => ({ ...p, role: id })),
+                    true,
+                  )}
+                </fieldset>
+              );
+            })}
+          </div>
+        );
 
       case 'tasks': {
         const categories = sortCategoriesForRole(answers.role);
         const selectedCount = answers.tasks?.length ?? 0;
         return (
-          <div className="space-y-4">
+          <fieldset className="space-y-4">
+            <legend className="sr-only">Tâches chronophages</legend>
             <p className="text-sm text-slate-600">
               Sélectionnez jusqu&apos;à {MAX_TASK_SELECTIONS} tâches ({selectedCount}/{MAX_TASK_SELECTIONS}).
             </p>
             {categories.map((category) => (
-              <div key={category.id} className="rounded-xl border border-slate-200 overflow-hidden">
+              <div key={category.id} className="overflow-hidden rounded-xl border border-slate-200">
                 <p className="bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800">{category.label}</p>
                 <div className="divide-y divide-slate-100">
                   {sortTasksInCategory(category, answers.role).map((task) => {
                     const selected = answers.tasks?.includes(task.id) ?? false;
                     const disabled = !selected && selectedCount >= MAX_TASK_SELECTIONS;
                     return (
-                      <button
+                      <label
                         key={task.id}
-                        type="button"
-                        disabled={disabled}
-                        onClick={() => toggleTask(task.id)}
-                        className={`flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition ${
+                        className={`flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left text-sm transition ${
                           selected ? 'bg-[#EFF6FF]' : 'bg-white hover:bg-slate-50'
-                        } ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
+                        } ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#377CF3]`}
                       >
-                        <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
-                            selected ? 'border-[#377CF3] bg-[#377CF3] text-white' : 'border-slate-300'
-                          }`}
-                          aria-hidden
-                        >
-                          {selected ? '✓' : ''}
-                        </span>
+                        <input
+                          type="checkbox"
+                          checked={selected}
+                          disabled={disabled}
+                          onChange={() => toggleTask(task.id)}
+                          className="h-5 w-5 shrink-0 rounded border-slate-300 text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                        />
                         <span>{task.label}</span>
-                      </button>
+                      </label>
                     );
                   })}
                 </div>
               </div>
             ))}
-          </div>
+          </fieldset>
         );
       }
 
       case 'timeWeekly':
-        return TIME_WEEKLY_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, timeWeekly: opt.id }))}
-            className={optionBtnClass(answers.timeWeekly === opt.id)}
-          >
-            {opt.label}
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[2].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-time',
+              TIME_WEEKLY_OPTIONS,
+              answers.timeWeekly,
+              (id) => setAnswers((p) => ({ ...p, timeWeekly: id })),
+            )}
+          </fieldset>
+        );
 
       case 'frequency':
-        return FREQUENCY_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, frequency: opt.id }))}
-            className={optionBtnClass(answers.frequency === opt.id)}
-          >
-            {opt.label}
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[3].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-frequency',
+              FREQUENCY_OPTIONS,
+              answers.frequency,
+              (id) => setAnswers((p) => ({ ...p, frequency: id })),
+            )}
+          </fieldset>
+        );
 
       case 'maturity':
-        return MATURITY_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, maturity: opt.id }))}
-            className={optionBtnClass(answers.maturity === opt.id)}
-          >
-            <span>{opt.label}</span>
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[4].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-maturity',
+              MATURITY_OPTIONS,
+              answers.maturity,
+              (id) => setAnswers((p) => ({ ...p, maturity: id })),
+              true,
+            )}
+          </fieldset>
+        );
 
       case 'organisation':
-        return ORGANISATION_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, organisation: opt.id }))}
-            className={optionBtnClass(answers.organisation === opt.id)}
-          >
-            {opt.label}
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[5].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-organisation',
+              ORGANISATION_OPTIONS,
+              answers.organisation,
+              (id) => setAnswers((p) => ({ ...p, organisation: id })),
+            )}
+          </fieldset>
+        );
 
       case 'dataUsage':
-        return DATA_USAGE_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, dataUsage: opt.id }))}
-            className={optionBtnClass(answers.dataUsage === opt.id)}
-          >
-            {opt.label}
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[6].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-data-usage',
+              DATA_USAGE_OPTIONS,
+              answers.dataUsage,
+              (id) => setAnswers((p) => ({ ...p, dataUsage: id })),
+            )}
+          </fieldset>
+        );
 
       case 'companySize':
-        return COMPANY_SIZE_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, companySize: opt.id }))}
-            className={optionBtnClass(answers.companySize === opt.id)}
-          >
-            {opt.label}
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[7].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-company-size',
+              COMPANY_SIZE_OPTIONS,
+              answers.companySize,
+              (id) => setAnswers((p) => ({ ...p, companySize: id })),
+            )}
+          </fieldset>
+        );
 
       case 'constructys':
-        return CONSTRUCTYS_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setAnswers((p) => ({ ...p, constructys: opt.id }))}
-            className={optionBtnClass(answers.constructys === opt.id)}
-          >
-            {opt.label}
-          </button>
-        ));
+        return (
+          <fieldset>
+            <legend className="sr-only">{STEP_QUESTIONS[8].label}</legend>
+            {renderRadioOptions(
+              'diagnostic-constructys',
+              CONSTRUCTYS_OPTIONS,
+              answers.constructys,
+              (id) => setAnswers((p) => ({ ...p, constructys: id })),
+            )}
+          </fieldset>
+        );
 
       default:
         return null;
@@ -320,8 +386,8 @@ export function DiagnosticIABTPWizard() {
       <div>
         <h3 className="font-display text-lg font-bold text-slate-900">Recevoir mon diagnostic complet</h3>
         <p className="mt-1 text-sm text-slate-600">
-          Optionnel — recevez une copie par email et permettez à Laure Olivié de vous recontacter pour
-          approfondir vos usages IA.
+          Optionnel — recevez une copie de cette synthèse par e-mail. Les données servent à cet envoi
+          et, si vous le souhaitez, à un recontact sur vos usages IA. Aucune case n’est précochée.
         </p>
         {phase === 'submitted' ? (
           <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800" role="status">
@@ -413,30 +479,18 @@ export function DiagnosticIABTPWizard() {
         </h1>
         {phase === 'questions' ? (
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 md:text-base">
-            Identifiez en 2 minutes les tâches à fort potentiel dans votre entreprise : devis, DCE, chantier,
-            administratif, appels d&apos;offres et pilotage.
+            Neuf questions pour identifier les tâches à fort potentiel : devis, DCE, chantier,
+            administratif et appels d&apos;offres. Résultat immédiat, sans e-mail obligatoire.
           </p>
-        ) : null}
-        {phase === 'questions' ? (
-          <ul className="mx-auto mt-4 flex max-w-lg flex-col gap-1 text-sm text-slate-600 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-4">
-            <li>Votre score de maturité IA</li>
-            <li>Vos 3 priorités</li>
-            <li>Votre potentiel de gain de temps</li>
-          </ul>
         ) : null}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-slate-600 sm:text-sm">
-        <span>
+      {phase === 'questions' ? (
+        <p className="mt-4 text-center text-xs font-medium text-slate-600 sm:text-sm">
+          Gratuit · sans engagement ·{' '}
           <strong className="text-slate-900">{formatNoteSatisfactionAffichageComplet()}</strong>
-        </span>
-        <span className="text-slate-300">·</span>
-        <span>
-          Certifié <strong className="text-slate-900">Qualiopi</strong>
-        </span>
-        <span className="text-slate-300">·</span>
-        <span>100 % gratuit · sans engagement</span>
-      </div>
+        </p>
+      ) : null}
 
       <div className="mt-8 overflow-hidden rounded-2xl border-2 border-slate-200 bg-white shadow-sm">
         {phase === 'questions' ? (
@@ -448,18 +502,27 @@ export function DiagnosticIABTPWizard() {
                 </span>
                 <span>{Math.round(progressPct)} %</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-2 overflow-hidden rounded-full bg-slate-100"
+                role="progressbar"
+                aria-valuemin={1}
+                aria-valuemax={DIAGNOSTIC_TOTAL_STEPS}
+                aria-valuenow={step + 1}
+                aria-label={`Question ${step + 1} sur ${DIAGNOSTIC_TOTAL_STEPS}`}
+              >
                 <div
-                  className="h-full rounded-full bg-[#377CF3] transition-[width] duration-300"
+                  className="h-full rounded-full bg-[#377CF3] transition-[width] duration-300 motion-reduce:transition-none"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
             </div>
             <div className="p-4 md:p-8">
-              <h2 className="font-display text-lg font-bold text-slate-900 md:text-xl">
+              <h2 className="font-display text-lg font-bold text-slate-900 md:text-xl" id="diagnostic-step-title">
                 {STEP_QUESTIONS[step]?.label}
               </h2>
-              <div className="mt-5 space-y-3">{renderStepContent(STEP_QUESTIONS[step]?.key)}</div>
+              <div className="mt-5" aria-labelledby="diagnostic-step-title">
+                {renderStepContent(STEP_QUESTIONS[step]?.key)}
+              </div>
               <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
@@ -489,14 +552,26 @@ export function DiagnosticIABTPWizard() {
               showLeadForm
               leadForm={leadForm}
             />
-            <div className="mt-6 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex flex-wrap gap-4 border-t border-slate-100 pt-4">
               <button
                 type="button"
                 onClick={goBack}
-                className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-[#377CF3]"
+                className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-slate-600 hover:text-[#377CF3]"
               >
                 <ChevronLeft size={16} aria-hidden />
                 Modifier mes réponses
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAnswers({ tasks: [] });
+                  setStep(0);
+                  setPhase('questions');
+                  setError(null);
+                }}
+                className="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 hover:text-[#377CF3]"
+              >
+                Recommencer le diagnostic
               </button>
             </div>
           </div>

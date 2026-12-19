@@ -1,6 +1,6 @@
 /**
  * Navigation du header — source unique des rubriques et sous-menus.
- * Rubriques : Formations · Financement · Cas clients · Ressources · L’équipe.
+ * Rubriques : Formations · Cas clients · Financement · Ressources · L’équipe.
  */
 import { catalogueFormationNavContainsPath } from '@/lib/catalogue-formations-nav';
 import {
@@ -145,9 +145,13 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       megaColumns: buildFormationsIaNavMegaColumns(at),
       children: buildFormationsIaMobileNavGroups(at),
       hideDropdownHeading: true,
-      hideMegaColumnTitles: true,
       dropdownPanelFormations: true,
-      dropdownPanelFormationsDual: true,
+    },
+    {
+      id: 'cas-clients',
+      label: 'Cas clients',
+      href: LINKS.casClients,
+      isActive: casClientsNavActive,
     },
     {
       id: 'financement',
@@ -157,12 +161,6 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       children: FINANCEMENT_NAV_CHILDREN,
       hideDropdownHeading: true,
       dropdownAlign: 'start',
-    },
-    {
-      id: 'cas-clients',
-      label: 'Cas clients',
-      href: LINKS.casClients,
-      isActive: casClientsNavActive,
     },
     {
       id: 'ressources',

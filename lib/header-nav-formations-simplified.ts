@@ -1,5 +1,5 @@
 /**
- * Menu « Formations » — fiches catalogue nommées, intra et parcours métiers.
+ * Menu « Formations » — métiers, usages du catalogue et formats.
  */
 import { getCatalogueFormationsNavLinks } from '@/lib/catalogue-formations-nav';
 import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
@@ -15,22 +15,55 @@ function buildCatalogueFormationLinks(at: Date = new Date()): readonly HeaderNav
   }));
 }
 
-function buildFormationsCatalogueColumnLinks(at: Date = new Date()): readonly HeaderNavLink[] {
-  return [
-    {
-      href: LINKS.formations,
-      label: 'Toutes les formations IA BTP',
-      title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
-    },
-    ...buildCatalogueFormationLinks(at),
-  ];
-}
+/** Landings métier — URLs distinctes des fiches catalogue. */
+const FORMATIONS_METIER_LINKS: readonly HeaderNavLink[] = [
+  {
+    href: LINKS.formationConducteurTravaux,
+    label: 'Conducteur de travaux',
+    title: 'IA conducteur de travaux : usages, prompts et formation',
+  },
+  {
+    href: LINKS.formationChargeAffairesBtp,
+    label: "Chargé d'affaires",
+    title: "Formation IA chargé d'affaires BTP",
+  },
+  {
+    href: LINKS.formationIaDirigeantPmeBtp,
+    label: 'Dirigeant PME BTP',
+    title: 'Formation IA dirigeant PME du bâtiment',
+  },
+  {
+    href: LINKS.formationIaAssistanteTravaux,
+    label: 'Assistante travaux',
+    title: 'Formation IA assistante travaux BTP',
+  },
+  {
+    href: LINKS.guideMaitriseOeuvreIa,
+    label: 'Maîtrise d’œuvre — usages IA',
+    title: 'Guide des usages IA pour la maîtrise d’œuvre',
+  },
+];
 
-const FORMATIONS_MODALITES_LINKS: readonly HeaderNavLink[] = [
+const FORMATIONS_FORMAT_LINKS: readonly HeaderNavLink[] = [
+  {
+    href: LINKS.formations,
+    label: 'Toutes les formations IA BTP',
+    title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
+  },
   {
     href: `${LINKS.formations}#plan-formation-entreprise`,
     label: 'Formations intra-entreprise',
     title: 'Former votre équipe BTP à l’IA — sur site ou en présentiel',
+  },
+  {
+    href: LINKS.formationIaIntraEntrepriseBtp,
+    label: 'Intra-entreprise BTP',
+    title: 'Formation IA intra-entreprise BTP',
+  },
+  {
+    href: LINKS.datesEtLieux,
+    label: 'Dates et lieux',
+    title: 'Dates des sessions collectives — présentiel Île-de-France',
   },
 ] as const;
 
@@ -39,37 +72,36 @@ function formationsParcoursLinks(): readonly HeaderNavLink[] {
   return buildParcoursNavChildren();
 }
 
-/** Desktop — fiches catalogue nommées, puis intra et parcours. */
+/** Desktop — métiers, catalogue et formats. */
 export function buildFormationsIaNavMegaColumns(
   at: Date = new Date(),
 ): readonly HeaderMegaColumn[] {
   const parcours = formationsParcoursLinks();
   return [
-    { title: 'Catalogue de formations', links: buildFormationsCatalogueColumnLinks(at) },
     {
-      title: 'Intra et parcours métiers',
-      links: [...FORMATIONS_MODALITES_LINKS, ...parcours],
+      title: 'Par métier',
+      links: FORMATIONS_METIER_LINKS,
+    },
+    {
+      title: 'Par usage',
+      links: buildCatalogueFormationLinks(at),
+    },
+    {
+      title: 'Par format',
+      links: [...FORMATIONS_FORMAT_LINKS, ...parcours],
     },
   ];
 }
 
-/** Mobile — groupes accordéon. */
+/** Mobile — groupes dépliés (pas de second accordéon). */
 export function buildFormationsIaMobileNavGroups(
   at: Date = new Date(),
 ): readonly HeaderNavLink[] {
-  const parcours = formationsParcoursLinks();
-  return [
-    {
-      href: LINKS.formations,
-      label: 'Catalogue de formations',
-      title: 'Catalogue des formations IA BTP',
-      children: buildFormationsCatalogueColumnLinks(at),
-    },
-    {
-      href: `${LINKS.formations}#plan-formation-entreprise`,
-      label: 'Intra et parcours métiers',
-      title: 'Intra-entreprise et parcours métiers',
-      children: [...FORMATIONS_MODALITES_LINKS, ...parcours],
-    },
-  ];
+  const columns = buildFormationsIaNavMegaColumns(at);
+  return columns.map((column) => ({
+    href: column.links[0]?.href ?? LINKS.formations,
+    label: column.title,
+    title: column.title,
+    children: column.links,
+  }));
 }

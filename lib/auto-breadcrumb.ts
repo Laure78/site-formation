@@ -35,6 +35,11 @@ export function autoBreadcrumbFromPathname(pathname: string): AutoBreadcrumbCrum
   if (!pathname || pathname === '/') return [];
 
   const items: AutoBreadcrumbCrumb[] = [{ name: 'Accueil', path: '/' }];
+  if (pathname === '/diagnostic-ia-btp') {
+    items.push({ name: 'Ressources', path: '/ressources' });
+    items.push({ name: 'Diagnostic IA BTP', path: '/diagnostic-ia-btp' });
+    return items;
+  }
   const parts = pathname.split('/').filter(Boolean);
 
   let acc = '';

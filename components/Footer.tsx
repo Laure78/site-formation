@@ -21,7 +21,8 @@ import {
   SITE_LOGO_TITLE,
 } from '@/lib/photos';
 import {
-  getNavFooterColFormations,
+  getNavFooterColFormationsMore,
+  getNavFooterColFormationsPrimary,
   NAV_FOOTER_COL_FINANCEMENT_CONTACT,
   NAV_FOOTER_COL_ORGANISME,
   NAV_FOOTER_COL_QUALITE,
@@ -183,7 +184,8 @@ export function Footer() {
   }
 
   const year = new Date().getFullYear();
-  const footerFormations = getNavFooterColFormations();
+  const footerFormationsPrimary = getNavFooterColFormationsPrimary();
+  const footerFormationsMore = getNavFooterColFormationsMore();
 
   return (
     <footer className="relative border-t border-ofc-border bg-gradient-to-b from-ofc-accent-soft via-ofc-canvas to-white text-ofc-ink">
@@ -228,26 +230,47 @@ export function Footer() {
             </div>
           </div>
 
-          <FooterNavColumn
-            ariaLabel="Formations"
-            heading="Formations"
-            items={[
-              ...footerFormations,
-              {
-                href: LINKS.formations,
-                label: 'Toutes les formations',
-                title: 'Catalogue des formations IA BTP',
-              },
-            ]}
-          />
+          <nav aria-label="Formations" className="min-w-0">
+            <FooterColumnHeading>Formations</FooterColumnHeading>
+            <ul className="mt-3 space-y-0.5">
+              {footerFormationsPrimary.map((item) => (
+                <li key={`${item.href}-${item.label}`}>
+                  <FooterNavLink item={item} />
+                </li>
+              ))}
+              <li>
+                <FooterNavLink
+                  item={{
+                    href: LINKS.formations,
+                    label: 'Toutes les formations',
+                    title: 'Catalogue des formations IA BTP',
+                  }}
+                />
+              </li>
+            </ul>
+            {footerFormationsMore.length > 0 ? (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-sm font-semibold text-ofc-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent">
+                  Autres fiches du catalogue
+                </summary>
+                <ul className="mt-2 space-y-0.5">
+                  {footerFormationsMore.map((item) => (
+                    <li key={`${item.href}-${item.label}`}>
+                      <FooterNavLink item={item} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+          </nav>
           <FooterNavColumn
             ariaLabel="Ressources"
             heading="Ressources"
             items={NAV_FOOTER_COL_RESSOURCES}
           />
           <FooterNavColumn
-            ariaLabel="Qualité et accessibilité"
-            heading="Qualité et accessibilité"
+            ariaLabel="Organisme et qualité"
+            heading="Organisme et qualité"
             items={[
               ...NAV_FOOTER_COL_QUALITE,
               ...NAV_FOOTER_COL_ORGANISME.filter(
@@ -255,11 +278,11 @@ export function Footer() {
                   item.href !== LINKS.qualiopi &&
                   item.href !== LINKS.indicateursResultats &&
                   item.href !== LINKS.accessibiliteHandicap,
-              ).slice(0, 3),
+              ),
             ]}
           />
-          <nav aria-label="Contact" className="min-w-0">
-            <FooterColumnHeading>Contact</FooterColumnHeading>
+          <nav aria-label="Contact et financement" className="min-w-0">
+            <FooterColumnHeading>Contact et financement</FooterColumnHeading>
             <ul className="mt-3 space-y-0.5">
               {NAV_FOOTER_COL_FINANCEMENT_CONTACT.map((item) => (
                 <li key={`${item.href}-${item.label}`}>
@@ -354,6 +377,9 @@ export function Footer() {
               </Link>
               <Link href={LINKS.accessibiliteHandicap} className={FOOTER_LEGAL_LINK_CLASS}>
                 Accessibilité
+              </Link>
+              <Link href={LINKS.reclamations} className={FOOTER_LEGAL_LINK_CLASS}>
+                Réclamations
               </Link>
               <button
                 type="button"

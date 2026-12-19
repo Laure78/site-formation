@@ -185,7 +185,7 @@ export function DiagnosticResult({ result, showLeadForm, leadForm }: Props) {
             onClick={() => trackDiagnosticTrainingClicked(training.href, training.code)}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#377CF3] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#2d66d6]"
           >
-            Voir le programme
+            Voir ma formation recommandée
             <ArrowRight size={16} aria-hidden />
           </Link>
           <DiagnosticRdvLink

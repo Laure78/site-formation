@@ -2,6 +2,7 @@
 
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { CtaVisio } from '@/components/CtaVisio';
+import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 
 export type HeaderPrimaryCtaProps = Omit<
   ComponentPropsWithoutRef<'a'>,
@@ -30,6 +31,7 @@ export function HeaderPrimaryCta({
       variant="header"
       className={className || undefined}
       leadingAdornment={leadingAdornment}
+      aria-label={CTA_RDV_LABEL}
       {...rest}
     />
   );

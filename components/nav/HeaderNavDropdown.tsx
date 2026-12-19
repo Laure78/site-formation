@@ -704,7 +704,9 @@ export function HeaderMobileNavSection({
               aria-expanded={expanded}
               aria-controls={panelId}
               aria-haspopup="true"
-              aria-label={`Ouvrir le menu ${item.label}`}
+              aria-label={
+                expanded ? `Fermer le menu ${item.label}` : `Ouvrir le menu ${item.label}`
+              }
               className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             >
               <ChevronDown

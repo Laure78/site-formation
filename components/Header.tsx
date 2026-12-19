@@ -17,6 +17,7 @@ import {
   GraduationCap,
   Layers,
   Wallet,
+  ClipboardCheck,
 } from 'lucide-react';
 import { SITE } from '@/lib/site';
 import { isParcoursMetiersMaquetteRoute } from '@/lib/parcours-metiers-maquette-route';
@@ -33,6 +34,7 @@ import {
   HeaderNavSimpleLink,
 } from '@/components/nav/HeaderNavDropdown';
 import { useSiteHeaderBehavior } from '@/hooks/useSiteHeaderBehavior';
+import { useHeaderNavMode } from '@/hooks/useHeaderNavMode';
 import type { LucideIcon } from 'lucide-react';
 
 const HeaderMobileDrawer = dynamic(
@@ -48,6 +50,7 @@ const MOBILE_NAV_ICON: Record<string, LucideIcon> = {
   financement: Wallet,
   'cas-clients': Briefcase,
   ressources: Layers,
+  diagnostic: ClipboardCheck,
   equipe: Building2,
 };
 
@@ -63,6 +66,7 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
   const { compact, scrollHidden } = useSiteHeaderBehavior(headerRef);
+  const headerNavMode = useHeaderNavMode(headerRef, desktopNavRef, pathname);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const desktopHover = useHeaderNavDesktopHover(openId, setOpenId);
   const desktopHoverHandlers = desktopHover.enabled ? desktopHover : undefined;
@@ -108,14 +112,16 @@ export function Header() {
     setMobileOpen(true);
   };
 
+  const drawerOpen = mobileOpen && headerNavMode !== 'desktop';
+
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!drawerOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [mobileOpen]);
+  }, [drawerOpen]);
 
   useEffect(() => {
     if (mobileOpen && isSearchOpen) closeSearch();
@@ -205,13 +211,13 @@ export function Header() {
       <button
         ref={menuButtonRef}
         type="button"
-        onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
-        className={`site-header__burger${mobileOpen ? ' site-header__burger--open' : ''}`}
-        aria-expanded={mobileOpen}
+        onClick={() => (drawerOpen ? closeMobileMenu() : openMobileMenu())}
+        className={`site-header__burger${drawerOpen ? ' site-header__burger--open' : ''}`}
+        aria-expanded={drawerOpen}
         aria-controls="header-mobile-drawer"
-        aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+        aria-label={drawerOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
       >
-        {mobileOpen ? <X size={18} strokeWidth={2.25} /> : <Menu size={18} strokeWidth={2.25} />}
+        {drawerOpen ? <X size={18} strokeWidth={2.25} /> : <Menu size={18} strokeWidth={2.25} />}
       </button>
     </div>
   );
@@ -276,7 +282,8 @@ export function Header() {
         data-variant={parcoursMaquetteHeader ? 'parcours-maquette' : undefined}
         data-compact={compact ? 'true' : 'false'}
         data-scroll-hidden={scrollHidden ? 'true' : 'false'}
-        data-nav-overflow="false"
+        data-nav-overflow={headerNavMode === 'compact' ? 'true' : 'false'}
+        data-header-mode={headerNavMode ?? undefined}
       >
         <div
           className={`site-header__inner ${
@@ -319,7 +326,7 @@ export function Header() {
 
       {mobileDrawerMounted ? (
         <HeaderMobileDrawer
-          open={mobileOpen}
+          open={drawerOpen}
           headerNav={headerNav}
           pathname={pathname}
           onBeforeOpenSearch={prepareSearchOpen}
@@ -334,7 +341,7 @@ export function Header() {
           onClose={closeMobileMenu}
           onExitComplete={() => setMobileDrawerMounted(false)}
           navIcons={MOBILE_NAV_ICON}
-          visibleOnLargeScreens={false}
+          visibleOnLargeScreens={headerNavMode === 'compact'}
         />
       ) : null}
     </>

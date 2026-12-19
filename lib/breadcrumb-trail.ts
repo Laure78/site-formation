@@ -513,6 +513,14 @@ export function buildBreadcrumbTrail(pathname: string): BreadcrumbHrefCrumb[] {
     return ressourcesTrail(pathNorm);
   }
 
+  if (pathNorm === LINKS.diagnostic) {
+    return [
+      { label: 'Accueil', href: '/' },
+      { label: 'Ressources', href: LINKS.ressources },
+      { label: 'Diagnostic IA BTP', href: LINKS.diagnostic },
+    ];
+  }
+
   const appelsOffres = appelsOffresTrail(pathNorm);
   if (appelsOffres) return appelsOffres;
 

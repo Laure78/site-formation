@@ -65,7 +65,7 @@ const ALL_CATALOGUE_FORMATIONS_NAV_LINKS: CatalogueFormationNavLink[] = [
   },
   {
     href: LINKS.formationIaMaitriseOeuvre,
-    label: "IA et maîtrise d'œuvre : CCTP, DPGF, chantier (4 h)",
+    label: "IA et maîtrise d'œuvre : CCTP, DPGF, chantier",
     icon: Landmark,
   },
   {
@@ -75,13 +75,23 @@ const ALL_CATALOGUE_FORMATIONS_NAV_LINKS: CatalogueFormationNavLink[] = [
   },
   {
     href: LINKS.formationAssistantsIaPersonnalisesBtp,
-    label: 'Assistants IA BTP (4 h)',
+    label: 'Assistants IA BTP',
     icon: Cpu,
   },
   {
     href: LINKS.formationDeveloppementWebIaSansCoder,
     label: DEV_WEB_IA_FORMATION_TITRE_COURT,
     icon: Code2,
+  },
+  {
+    href: LINKS.formationAgentsIaAutonomesBtp,
+    label: 'Construire ses agents IA pour le BTP',
+    icon: Cpu,
+  },
+  {
+    href: LINKS.formationAutomatiserTachesIaBtp,
+    label: 'Automatiser ses tâches avec l’IA dans le BTP',
+    icon: Cpu,
   },
 ];
 

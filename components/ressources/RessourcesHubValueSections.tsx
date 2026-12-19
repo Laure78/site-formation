@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BarChart3, Layers, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, BarChart3, ClipboardCheck, Layers, Shield, Sparkles } from 'lucide-react';
 import { OFC_CTA_PRIMARY } from '@/lib/ofc-interaction-classes';
 import { RessourcesMaquetteSectionTitle } from '@/components/ressources/RessourcesMaquetteSectionTitle';
 import { LINKS } from '@/lib/internal-links';
@@ -64,6 +64,31 @@ export function RessourcesHubValueSections() {
           className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 shrink-0 items-center justify-center gap-2 px-6 py-3`}
         >
           Voir les retours
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+        </Link>
+      </section>
+
+      <section
+        aria-labelledby="ressources-diagnostic-title"
+        className="flex flex-col gap-5 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 md:flex-row md:items-center md:justify-between md:gap-8"
+      >
+        <div className="flex min-w-0 gap-4 md:max-w-[62%]">
+          <ClipboardCheck className="mt-0.5 h-8 w-8 shrink-0 text-[#1D4ED8]" aria-hidden />
+          <div>
+            <h2 id="ressources-diagnostic-title" className="font-display text-lg font-semibold text-[#101936]">
+              Diagnostic IA BTP gratuit
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              En quelques minutes, identifiez les tâches à fort potentiel dans votre entreprise : devis, DCE,
+              chantier et administratif. Synthèse indicative, sans engagement.
+            </p>
+          </div>
+        </div>
+        <Link
+          href={LINKS.diagnostic}
+          className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start px-6 py-3 md:self-center`}
+        >
+          Faire le diagnostic IA
           <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
         </Link>
       </section>

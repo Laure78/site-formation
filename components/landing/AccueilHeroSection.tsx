@@ -36,22 +36,20 @@ export function AccueilHeroSection() {
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
             <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
             <div className={styles.actions}>
-              <CtaVisio
-                src="accueil-hero"
-                className={styles.mainBtn}
-                label="Prendre RDV (visio 30 min)"
-              />
-              <Link className={styles.outline} href={LINKS.formations} data-cta="voir-formations">
-                Découvrir nos formations
+              <Link className={styles.mainBtn} href={LINKS.formations} data-cta="voir-formations">
+                Découvrir les formations
               </Link>
+              <CtaDevis
+                variant="secondary"
+                className={styles.outline}
+                href={contactDevisHref({ src: 'accueil-hero' })}
+              />
             </div>
-            <CtaDevis
+            <CtaVisio
+              src="accueil-hero"
               variant="inline"
               className={styles.textLink}
-              href={contactDevisHref({ src: 'accueil-hero' })}
-            >
-              ou demander un devis →
-            </CtaDevis>
+            />
           </div>
           <div className={styles.heroMedia}>
             <Image
