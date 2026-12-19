@@ -8,6 +8,7 @@ import { FormationsFaqSection } from '@/components/formations/FormationsFaqSecti
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { FinancementFormationRdvCta } from '@/components/financement/formation/FinancementFormationRdvCta';
+import { OpcoFranceCompetencesEmbed } from '@/components/financement/formation/OpcoFranceCompetencesEmbed';
 import { LINKS } from '@/lib/internal-links';
 import {
   FAQ_FINANCEMENT_FORMATION_PAGE,
@@ -113,14 +114,13 @@ export function FinancementFormationPageView() {
           <p className={FC_SUBTITLE}>
             Le rattachement dépend de la <strong>convention collective applicable</strong> et de
             l’activité réelle de l’entreprise — pas du seul code APE. Vérifiez vos bulletins de paie
-            ou votre expert-comptable. Vous pouvez aussi{' '}
-            <ExternalLinkAnchor href={SITE_FINANCEMENT.franceCompetencesOpcoRechercheUrl}>
-              identifier votre OPCO sur France compétences
-            </ExternalLinkAnchor>
-            .
+            ou votre expert-comptable. Pour connaître l’OPCO d’un établissement, utilisez l’outil
+            officiel ci-dessous.
           </p>
 
-          <div className="mt-8 overflow-x-auto rounded-xl border border-[#D7E5F7]">
+          <OpcoFranceCompetencesEmbed />
+
+          <div className="mt-10 overflow-x-auto rounded-xl border border-[#D7E5F7]">
             <table className="min-w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-[#D7E5F7] bg-[#F2F2F2]">

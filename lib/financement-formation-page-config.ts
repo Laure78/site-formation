@@ -18,7 +18,7 @@ export const FINANCEMENT_FORMATION_META_DESCRIPTION =
   'Formation IA BTP et maîtrise d’œuvre : financement Constructys, Atlas ou OPCO EP selon éligibilité. Organisme Qualiopi, présentiel en Île-de-France.';
 
 /** Date de dernière vérification des informations (affichage + sitemap). */
-export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-18';
+export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-19';
 
 export const FINANCEMENT_FORMATION_HERO_SUBTITLE =
   'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie et bureaux d’études : nous vous aidons à préparer votre dossier selon éligibilité — sans garantie de prise en charge.';

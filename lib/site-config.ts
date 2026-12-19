@@ -250,8 +250,11 @@ export const SITE_FINANCEMENT = {
     nom: 'OPCO EP',
     url: 'https://www.opcoep.fr/',
   },
-  /** Outil public — identifier son OPCO (France compétences). */
-  franceCompetencesOpcoRechercheUrl: 'https://www.francecompetences.fr/app/we-research',
+  /** Outil public — identifier son OPCO par SIRET ou IDCC (France compétences). */
+  franceCompetencesOpcoRechercheUrl: 'https://quel-est-mon-opco.francecompetences.fr/',
+  /** Recherche avancée DSN (département, APE, IDCC) — même outil officiel. */
+  franceCompetencesOpcoRechercheAvanceeUrl:
+    'https://quel-est-mon-opco.francecompetences.fr/recherche-avancee',
   fse: { nom: 'FSE+', label: 'Fonds social européen Plus' },
   /** Délai indicatif Constructys — dossier complet via eGestion (vérifier conditions en vigueur). */
   constructysDepotJoursCalendairesAvant: 15,
