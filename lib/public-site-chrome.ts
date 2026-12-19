@@ -5,6 +5,7 @@ const HIDDEN_CHROME_PREFIXES = [
   '/admin',
   '/mon-espace',
   '/espace-apprenant',
+  '/espace-formateurs',
   '/auth/',
   '/cours/',
   '/demo/',

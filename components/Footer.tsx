@@ -36,48 +36,6 @@ const FOOTER_LINK_CLASS =
 const FOOTER_LEGAL_LINK_CLASS =
   'text-ofc-ink-muted underline decoration-ofc-border-strong underline-offset-[3px] transition-colors hover:text-ofc-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent';
 
-/** Pastilles zones / activités — hover lift + remplissage accent (motion-safe). */
-const FOOTER_PILL_CLASS =
-  'inline-flex min-h-9 items-center justify-center rounded-ofc-pill border border-ofc-border-strong bg-white px-5 py-1.5 text-sm font-semibold text-ofc-ink shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out hover:border-ofc-accent hover:bg-ofc-accent hover:text-white hover:shadow-[0_8px_20px_-8px_rgba(55,124,243,0.45)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ofc-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0';
-
-const FOOTER_SECTION_HEADING_CLASS =
-  'text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-ofc-ink';
-
-/** Zones d’intervention — pastilles (pages locales + intra métropoles). */
-const FOOTER_ZONE_PILLS: readonly { href: string; label: string }[] = [
-  { href: LINKS.formationParis, label: 'Paris' },
-  { href: LINKS.formationIaBtpSeineEtMarne77, label: 'Seine-et-Marne' },
-  { href: LINKS.formationIaBtpYvelines78, label: 'Yvelines' },
-  { href: LINKS.formationIaBtpEssonne91, label: 'Essonne' },
-  { href: LINKS.formationIaBtpHautsDeSeine92, label: 'Hauts-de-Seine' },
-  { href: LINKS.formationIaBtpSeineSaintDenis93, label: 'Seine-Saint-Denis' },
-  { href: LINKS.formationIaBtpValDeMarne94, label: 'Val-de-Marne' },
-  { href: LINKS.formationIaBtpValDoise95, label: "Val-d'Oise" },
-  { href: LINKS.formationIleDeFrance, label: 'Île-de-France' },
-  { href: LINKS.formationIaBtpRennes, label: 'Rennes' },
-  { href: LINKS.formationIaBtpNantes, label: 'Nantes' },
-  { href: LINKS.formationIaBtpLyon, label: 'Lyon' },
-  { href: LINKS.formationIaBtpBordeaux, label: 'Bordeaux' },
-];
-
-const FOOTER_ACTIVITES: readonly { href: string; label: string; title: string }[] = [
-  {
-    href: LINKS.formationIaTravauxPublics,
-    label: 'Travaux publics',
-    title: 'Formation IA travaux publics',
-  },
-  {
-    href: LINKS.formationIaMaitriseOeuvre,
-    label: "Maîtrise d'œuvre",
-    title: "Formation IA maîtrise d'œuvre",
-  },
-  {
-    href: LINKS.formationIaConstruction,
-    label: 'Construction',
-    title: 'Formation IA construction',
-  },
-];
-
 function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
@@ -157,24 +115,8 @@ function LinkedInMark() {
   );
 }
 
-function FooterPillLink({
-  href,
-  label,
-  title,
-}: {
-  href: string;
-  label: string;
-  title?: string;
-}) {
-  return (
-    <Link href={href} className={FOOTER_PILL_CLASS} title={title ?? label}>
-      {label}
-    </Link>
-  );
-}
-
 /**
- * Footer site unique — structure type maquette (colonnes · pastilles · légal),
+ * Footer site unique — structure type maquette (colonnes · légal),
  * rendu en charte OFC (canvas, accent #377CF3, soulignement colonnes).
  */
 export function Footer() {
@@ -317,31 +259,6 @@ export function Footer() {
               </li>
             </ul>
           </nav>
-        </div>
-
-        {/* ——— Activités ——— */}
-        <div className="border-t border-ofc-border py-10">
-          <p className={FOOTER_SECTION_HEADING_CLASS}>Nos activités</p>
-          <div className="mx-auto mt-2.5 h-0.5 w-7 rounded-full bg-ofc-accent" aria-hidden />
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            {FOOTER_ACTIVITES.map((item) => (
-              <FooterPillLink key={item.href} {...item} />
-            ))}
-          </div>
-        </div>
-
-        {/* ——— Zones d’intervention ——— */}
-        <div className="border-t border-ofc-border py-10">
-          <p className={FOOTER_SECTION_HEADING_CLASS}>Nos zones d&apos;intervention</p>
-          <div className="mx-auto mt-2.5 h-0.5 w-7 rounded-full bg-ofc-accent" aria-hidden />
-          <p className="mx-auto mt-3 max-w-xl text-center text-xs text-ofc-ink-muted">
-            Sessions collectives en Île-de-France · intra à Paris, Rennes, Nantes, Lyon et Bordeaux
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            {FOOTER_ZONE_PILLS.map((item) => (
-              <FooterPillLink key={`${item.href}-${item.label}`} href={item.href} label={item.label} />
-            ))}
-          </div>
         </div>
 
         {/* ——— Mentions Qualiopi ——— */}

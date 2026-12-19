@@ -52,7 +52,7 @@ export function GlobalBreadcrumbs() {
       <div
         className={cn(
           'ofc-px mx-auto max-w-[80rem]',
-          isCompactHubBreadcrumb && 'pb-1 pt-2',
+          isCompactHubBreadcrumb && 'pb-2 pt-3',
           isFinancementConstructys && 'pb-0 pt-1.5',
           !isCompactHubBreadcrumb && !isFinancementConstructys && 'py-3',
         )}
