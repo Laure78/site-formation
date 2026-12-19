@@ -4,9 +4,13 @@
  * Constructys : modalités 2027 publiées. Atlas et OPCO EP : critères 2027 non publiés ;
  * les montants ci-dessous sont ceux encore affichés pour 2026.
  */
-import { SITE_FINANCEMENT, SITE_TARIFS } from '@/lib/site-config';
+import { formatSiteGuideDateFr, SITE_FINANCEMENT, SITE_TARIFS } from '@/lib/site-config';
 
 export const FINANCEMENT_FORMATION_DATE_VERIFICATION = '2026-12-19' as const;
+
+export const FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL = formatSiteGuideDateFr(
+  FINANCEMENT_FORMATION_DATE_VERIFICATION,
+);
 
 export const FINANCEMENT_BAREMES_DISCLAIMER =
   'Montants publiés par les OPCO, dans la limite des fonds disponibles. Ils peuvent évoluer en cours d’année. Seul l’accord écrit du financeur fixe la prise en charge. Aucune prise en charge n’est garantie. Un reste à charge peut s’appliquer.' as const;

@@ -2,14 +2,13 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, HardHat, Landmark, PencilRuler } from 'lucide-react';
 import { Fragment } from 'react';
-import { Breadcrumb } from '@/components/Breadcrumb';
+import { CtaVisio } from '@/components/CtaVisio';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { FormationsFaqSection } from '@/components/formations/FormationsFaqSection';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { FinancementBaremesSections } from '@/components/financement/formation/FinancementBaremesSections';
-import { FinancementFormationRdvCta } from '@/components/financement/formation/FinancementFormationRdvCta';
 import { OpcoFranceCompetencesEmbed } from '@/components/financement/formation/OpcoFranceCompetencesEmbed';
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -23,7 +22,6 @@ import {
   FINANCEMENT_FORMATION_OPCO_ROWS,
   FINANCEMENT_FORMATION_PAGE_H1,
   FINANCEMENT_FORMATION_PARCOURS_ACCRORD,
-  FINANCEMENT_FORMATION_PATH,
   financementFormationNdaMention,
 } from '@/lib/financement-formation-page-config';
 import {
@@ -45,6 +43,7 @@ import {
   siteAdresseLigne,
   siteSiegeParis12,
 } from '@/lib/site-config';
+import { FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL } from '@/lib/financement-formation-baremes';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
 
 function FinancementFormationCtaBand({ id }: { id: string }) {
@@ -55,7 +54,7 @@ function FinancementFormationCtaBand({ id }: { id: string }) {
           Préparez votre dossier OPCO avec un rendez-vous découverte — sans engagement sur la prise
           en charge.
         </p>
-        <FinancementFormationRdvCta className="w-full shrink-0 sm:w-auto" />
+        <CtaVisio src="financement" className="w-full shrink-0 sm:w-auto" />
       </div>
     </section>
   );
@@ -70,16 +69,8 @@ export function FinancementFormationPageView() {
   return (
     <div className={FF_PAGE}>
       {/* Hero */}
-      <section className="border-b border-[#D7E5F7] bg-gradient-to-b from-[#EAF3FF]/35 to-white pt-3 pb-10 md:pb-14">
+      <section className="border-b border-[#D7E5F7] bg-gradient-to-b from-[#EAF3FF]/35 to-white pt-6 pb-10 md:pb-14">
         <div className={FF_SECTION_INNER}>
-          <Breadcrumb
-            className="mb-4 text-sm"
-            items={[
-              { label: 'Accueil', href: LINKS.home },
-              { label: 'Financement', href: FINANCEMENT_FORMATION_PATH },
-            ]}
-          />
-
           <div className="max-w-3xl">
             <div className="min-w-0">
               <h1 className="font-display text-[clamp(1.5rem,1rem+1.5vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-[#081943]">
@@ -89,7 +80,7 @@ export function FinancementFormationPageView() {
                 {FINANCEMENT_FORMATION_HERO_SUBTITLE}
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <FinancementFormationRdvCta className="w-full sm:w-auto" />
+                <CtaVisio src="financement" className="w-full sm:w-auto" />
                 <Link href={LINKS.formations} className={`${FC_CTA_SECONDARY} w-full sm:w-auto`}>
                   Voir le catalogue
                 </Link>
@@ -99,7 +90,8 @@ export function FinancementFormationPageView() {
                 className="mt-5 text-sm text-[#64748B]"
               />
               <p className="mt-1 text-xs text-[#64748B]">
-                Informations financement vérifiées le 19 décembre 2026 (sources OPCO officielles).
+                Informations financement vérifiées le {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}{' '}
+                (sources OPCO officielles).
               </p>
             </div>
           </div>
@@ -171,7 +163,7 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoMoe.nom}
               subtitle="BET, ingénierie, économistes"
               href={SITE_FINANCEMENT.opcoMoe.url}
-              body="Bureaux d’études et économistes de la construction. Critères 2027 non publiés au 19 décembre 2026 ; les critères 2026 restent affichés sur le site Atlas."
+              body={`Bureaux d’études et économistes de la construction. Critères 2027 non publiés au ${FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL} ; les critères 2026 restent affichés sur le site Atlas.`}
               link={{ href: LINKS.formationIaMaitriseOeuvre, label: 'Formation IA maîtrise d’œuvre' }}
               foot={
                 <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoMoe.criteresFinancementUrl}>
@@ -184,8 +176,8 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoEp.nom}
               subtitle="Cabinets d’architecture"
               href={SITE_FINANCEMENT.opcoEp.url}
-              body="Salariés des cabinets d’architecture (IDCC 2332). Critères 2026 encore affichés ; critères 2027 non publiés au 19 décembre 2026. Demande selon éligibilité."
-              link={{ href: LINKS.contact, label: 'Demander un devis' }}
+              body={`Salariés des cabinets d’architecture (IDCC 2332). Critères 2026 encore affichés ; critères 2027 non publiés au ${FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}. Demande selon éligibilité.`}
+              link={{ href: '#opco-ep-detail-heading', label: 'Voir les critères architecture' }}
               foot={
                 <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoEp.criteresArchitectureUrl}>
                   Critères architecture {SITE_FINANCEMENT.opcoEp.nom}
@@ -371,19 +363,19 @@ export function FinancementFormationPageView() {
                   On regarde ensemble votre OPCO et votre dossier en 30 minutes.
                 </p>
               </div>
-              <FinancementFormationRdvCta className="min-w-[12rem] border-0 bg-white text-[#377CF3] shadow-none hover:bg-white/95" />
+              <CtaVisio
+                src="financement"
+                className="min-w-[12rem] !border-2 !border-white !bg-white !text-[#377CF3] hover:!bg-[#F2F2F2]"
+              />
             </div>
           </div>
 
           <div className="mt-10 border-t border-ofc-border pt-8">
             <AllerPlusLoin
               links={[
-                { href: LINKS.financementConstructys, label: 'Guide Constructys — démarches' },
                 { href: LINKS.blogFinancerFormationIaConstructys, label: 'Étapes Constructys ou Atlas (blog)' },
                 { href: LINKS.blogFormationIaInterIntraBtp, label: 'Formation IA session collective ou intra BTP' },
-                { href: LINKS.formations, label: 'Catalogue des formations IA BTP' },
                 { href: FINANCEMENT_FORMATION_BLOG_FSE, label: 'Article d’information FSE+ (blog)' },
-                { href: LINKS.contact, label: 'Demander un devis' },
               ]}
             />
           </div>

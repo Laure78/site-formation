@@ -26,7 +26,7 @@ export const FINANCEMENT_FORMATION_META_DESCRIPTION =
 export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-19';
 
 export const FINANCEMENT_FORMATION_HERO_SUBTITLE =
-  'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie et bureaux d’études : nous vous aidons à préparer votre dossier selon éligibilité — sans garantie de prise en charge.';
+  'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie, bureaux d’études et cabinets d’architecture : nous vous aidons à préparer votre dossier selon éligibilité — sans garantie de prise en charge.';
 
 /** Formulation éditoriale unique — pages financement, FSE+ et FAQ associées. */
 export const FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION =
@@ -134,7 +134,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Pratiquez-vous la subrogation ?',
-    a: 'Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte à la signature de la convention, solde après la formation) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur. Voir aussi les <a href="/cgv">CGV</a>.',
+    a: `Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte à la signature de la convention, solde après la formation) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur. Voir aussi les <a href="${LINKS.cgv}">CGV</a>.`,
   },
   {
     q: 'Vos formations sont-elles éligibles au CPF ?',

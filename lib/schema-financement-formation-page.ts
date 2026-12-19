@@ -3,6 +3,7 @@
  */
 import {
   FAQ_FINANCEMENT_FORMATION_PAGE,
+  FINANCEMENT_FORMATION_DATE_MODIFIED,
   FINANCEMENT_FORMATION_META_DESCRIPTION,
   FINANCEMENT_FORMATION_META_TITLE,
   FINANCEMENT_FORMATION_PATH,
@@ -27,6 +28,7 @@ export function getFinancementFormationPageJsonLd(): Record<string, unknown> {
       name: `${FINANCEMENT_FORMATION_META_TITLE} | Laure Olivié`,
       description: FINANCEMENT_FORMATION_META_DESCRIPTION,
       inLanguage: 'fr-FR',
+      dateModified: FINANCEMENT_FORMATION_DATE_MODIFIED,
       isPartOf: { '@id': `${BASE}/#website` },
       about: [
         { '@type': 'Thing', name: 'Financement formation professionnelle' },

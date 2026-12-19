@@ -5,6 +5,7 @@ import {
   CATALOGUE_TARIFS_HORAIRES,
   CONSTRUCTYS_2027,
   FINANCEMENT_BAREMES_DISCLAIMER,
+  FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL,
   FINANCEMENT_SOURCES,
   OPCO_EP_ARCHITECTURE_2026,
 } from '@/lib/financement-formation-baremes';
@@ -32,6 +33,34 @@ export function FinancementBaremesSections() {
 
   return (
     <>
+      <nav
+        className="border-b border-[#D7E5F7] bg-white py-4"
+        aria-label="Sommaire des montants et du process OPCO"
+      >
+        <ul className={`${FF_SECTION_INNER} flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium`}>
+          <li>
+            <a href="#constructys-detail-heading" className="text-[#377CF3] hover:underline">
+              Constructys 2027
+            </a>
+          </li>
+          <li>
+            <a href="#atlas-detail-heading" className="text-[#377CF3] hover:underline">
+              OPCO Atlas
+            </a>
+          </li>
+          <li>
+            <a href="#opco-ep-detail-heading" className="text-[#377CF3] hover:underline">
+              OPCO EP
+            </a>
+          </li>
+          <li>
+            <a href="#process-opco-heading" className="text-[#377CF3] hover:underline">
+              Processus de demande
+            </a>
+          </li>
+        </ul>
+      </nav>
+
       <section className={`${FF_SECTION} bg-white`} aria-labelledby="constructys-detail-heading">
         <div className={FF_SECTION_INNER}>
           <h2 id="constructys-detail-heading" className={`${FF_H2} !text-left`}>
@@ -177,9 +206,9 @@ export function FinancementBaremesSections() {
             Repère catalogue, hors accord OPCO : {euro(SITE_TARIFS.participant4hNiveau1)} HT pour 4 h,
             soit {euro(CATALOGUE_TARIFS_HORAIRES.debutant4h, 2)} HT / h ;{' '}
             {euro(SITE_TARIFS.participant4hNiveau2)} HT pour 7 h, soit{' '}
-            {euro(CATALOGUE_TARIFS_HORAIRES.avance7h, 2)} HT / h. Ces montants horaires catalogue sont
-            supérieurs aux plafonds horaires Bâtiment 2027. Un reste à charge est donc possible, même
-            lorsque le plafond est appliqué.
+            {euro(CATALOGUE_TARIFS_HORAIRES.avance7h, 2)} HT / h. Ces montants horaires catalogue
+            dépassent les plafonds horaires 2027 du Bâtiment, des Travaux publics et du Négoce. Un
+            reste à charge est donc possible, même lorsque le plafond est appliqué.
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#64748B]">
             {FINANCEMENT_BAREMES_DISCLAIMER}
@@ -193,7 +222,8 @@ export function FinancementBaremesSections() {
             {SITE_FINANCEMENT.opcoMoe.nom} — montants affichés et modalités
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#64748B]">
-            Au 19 décembre 2026, Atlas n’a pas encore publié ses critères 2027. L’agenda officiel
+            Au {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}, Atlas n’a pas encore publié ses
+            critères 2027. L’agenda officiel
             annonce la présentation des critères 2027 des bureaux d’études en janvier 2027. Les
             montants ci-dessous sont ceux encore affichés pour 2026, mis à jour le{' '}
             {atlasBet.miseAJour}. Ils ne doivent pas être lus comme des barèmes 2027.{' '}
@@ -281,7 +311,8 @@ export function FinancementBaremesSections() {
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#64748B]">
             Les salariés d’une entreprise d’architecture (IDCC {ep.idcc}) relèvent en principe de
-            l’{SITE_FINANCEMENT.opcoEp.nom}. Au 19 décembre 2026, la fiche officielle affiche encore
+            l’{SITE_FINANCEMENT.opcoEp.nom}. Au {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}, la
+            fiche officielle affiche encore
             les critères 2026, mis à jour le {ep.miseAJour}. Les critères 2027 ne sont pas publiés.
             Un architecte non salarié relève en général d’un autre fonds que l’OPCO des salariés.
           </p>
@@ -393,7 +424,11 @@ export function FinancementBaremesSections() {
                   <SourceLink href={FINANCEMENT_SOURCES.constructysConditions}>
                     conditions de prise en charge
                   </SourceLink>{' '}
-                  et les modalités 2027.
+                  et les{' '}
+                  <SourceLink href={FINANCEMENT_SOURCES.constructysModalites2027}>
+                    modalités 2027
+                  </SourceLink>
+                  .
                 </li>
                 <li>
                   Déposer le dossier complet sur{' '}
