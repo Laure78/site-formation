@@ -34,9 +34,9 @@
 .tint { background: #f5f9ff; }
 .hero { background: linear-gradient(110deg, #eaf3ff, #f8faff); }
 .hero .inner { padding-bottom: clamp(1.15rem, 2.4vw, 1.75rem); }
-.heroGrid, .demo, .bio, .proof, .formats, .close, .cards, .logos { display: grid; gap: 1.25rem; }
+.heroGrid, .demo, .bio, .formats, .close, .cards { display: grid; gap: 1.25rem; }
 .heroGrid > *, .demo > *, .bio > *, .formats > *, .cards > *, .close > * { min-width: 0; }
-.heroGrid, .proof, .close { align-items: center; }
+.heroGrid, .close { align-items: center; }
 .heroMedia { min-width: 0; }
 .heroImage {
   display: block;
@@ -130,7 +130,7 @@
 .textLink, .alert { display: inline-flex; gap: .35rem; min-height: 2.45rem; }
 .links a { display: inline-flex; align-items: center; min-height: 2rem; }
 .page :is(.textLink, .links a, .signature a, .alert):hover { text-decoration: underline; text-underline-offset: .2em; }
-.cards, .logos { list-style: none; padding: 0; }
+.cards { list-style: none; padding: 0; }
 .cards {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
   gap: .8rem;
@@ -278,11 +278,6 @@
 .bio img { width: 4.5rem; border-radius: .65rem; }
 .bio h2 { font-size: clamp(1.35rem, 1.02rem + 1vw, 1.75rem); max-width: 46ch; }
 .bio h2 + p { max-width: 74ch; margin-block: .7rem .4rem; }
-.proof { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.6rem; }
-.proof p { font-size: .83rem; }
-.proof .links { margin-top: .25rem; }
-.logos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); margin: 0; gap: .75rem; align-items: center; }
-.logos img { width: 100%; height: 3rem; object-fit: contain; }
 .formats > div { display: flex; flex-direction: column; }
 .formats p { margin: .75rem 0 1rem; }
 .formats .actions { margin-top: auto; }
@@ -308,7 +303,7 @@
   .inner { width: min(100% - 2.25rem, var(--ofc-site-max-width, 80rem)); }
   .bio { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: 1.8rem; }
   .bio img { width: 100%; }
-  .formats, .proof { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .formats { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .formats > div + div { border-left: 1px solid var(--line); padding-left: 2rem; }
   .close { grid-template-columns: minmax(0, 1fr) auto; }
 }
