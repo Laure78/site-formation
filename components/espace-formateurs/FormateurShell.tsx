@@ -117,7 +117,7 @@ export function FormateurShell({
         </div>
       </div>
 
-      {/* Barre inférieure mobile — 5 entrées */}
+      {/* Barre inférieure mobile — 6 entrées */}
       <nav
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E5E5] bg-white lg:hidden"
         aria-label="Navigation mobile espace formateurs"

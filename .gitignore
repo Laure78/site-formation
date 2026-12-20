@@ -2,6 +2,7 @@
 
 # scratch / artefacts locaux
 /.private/
+/scripts/.ocr-kit-text
 /.tmp
 /tmp/
 .playwright-check-footer-before/

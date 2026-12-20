@@ -3,6 +3,11 @@ import { KitFormateurDetail } from '@/components/kits-formateurs/KitFormateurDet
 import { getKitFormateurById, getKitFormateurItems } from '@/lib/kits-formateurs';
 import { LINKS } from '@/lib/internal-links';
 
+export const metadata = {
+  title: 'Kit formateur | Admin',
+  robots: { index: false, follow: false },
+};
+
 export default async function AdminKitFormateurDetailPage({
   params,
 }: {

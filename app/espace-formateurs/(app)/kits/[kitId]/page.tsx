@@ -4,6 +4,11 @@ import { requireExtranetTrainerAccess } from '@/lib/extranet-formateurs/access';
 import { getKitFormateurById, getKitFormateurItems } from '@/lib/kits-formateurs';
 import { LINKS } from '@/lib/internal-links';
 
+export const metadata = {
+  title: 'Kit métier | Espace formateurs',
+  robots: { index: false, follow: false },
+};
+
 export default async function EspaceFormateursKitDetailPage({
   params,
 }: {

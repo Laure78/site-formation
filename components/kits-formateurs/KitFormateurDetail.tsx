@@ -36,6 +36,9 @@ export function KitFormateurDetail({
         <p className="mt-1 text-sm text-slate-500">
           {kit.duree} · {kit.format}
         </p>
+        <p className="mt-1 text-sm font-medium text-slate-500">
+          {items.length} fichier{items.length > 1 ? 's' : ''} dans ce kit
+        </p>
         <a
           href={`/api/kits-formateurs/kit/${kit.id}`}
           className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2A6BD9]"

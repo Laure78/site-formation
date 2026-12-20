@@ -20,7 +20,10 @@ const KIT_ID_RE = /^[a-z0-9-]{2,64}$/;
 const KITS_DIR = path.join(process.cwd(), 'content', 'kits-formateurs');
 
 export function getKitsFormateursCatalog(): KitsFormateursCatalog {
-  return CATALOG;
+  return {
+    kits: [...CATALOG.kits].sort((a, b) => a.order - b.order),
+    items: CATALOG.items,
+  };
 }
 
 export function getKitFormateurById(id: string): KitFormateur | null {

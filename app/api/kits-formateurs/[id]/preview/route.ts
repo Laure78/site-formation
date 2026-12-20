@@ -41,6 +41,12 @@ export async function GET(
       mime: item.mime,
     };
     const preview = await buildSupportPreview(previewItem, buffer);
+    if (preview.kind === 'archive') {
+      preview.files = preview.files.map((file) => ({
+        ...file,
+        name: file.name.replace(/\b(etdn|edn|capron|ascco|g[ée]cape|promotech|balas)\b/gi, 'metier'),
+      }));
+    }
     return NextResponse.json(
       { ok: true, preview },
       { headers: { 'Cache-Control': 'private, no-store' } }

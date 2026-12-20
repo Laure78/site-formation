@@ -8,6 +8,7 @@ const SUPABASE_SESSION_PREFIXES = [
   '/acces-admin',
   '/espace-apprenant',
   '/espace-formateurs',
+  '/api/kits-formateurs',
   '/mon-espace',
   '/messages',
   '/cours/',

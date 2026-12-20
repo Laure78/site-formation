@@ -29,6 +29,9 @@ export function KitsFormateursHub({
               <p className="mt-2 text-xs text-slate-500">
                 {kit.duree} · {kit.format}
               </p>
+              <p className="mt-1 text-xs font-medium text-slate-500">
+                {kit.itemIds.length} fichier{kit.itemIds.length > 1 ? 's' : ''}
+              </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   href={`${basePath}/${kit.id}`}
