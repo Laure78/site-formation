@@ -70,7 +70,7 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const desktopHover = useHeaderNavDesktopHover(openId, setOpenId);
   const desktopHoverHandlers = desktopHover.enabled ? desktopHover : undefined;
-  const { closeSearch, isSearchOpen, openSearch } = useSiteSearch();
+  const { closeSearch, isSearchOpen, openSearch, prefetchSearch } = useSiteSearch();
 
   const prepareSearchOpen = () => {
     setMobileOpen(false);
@@ -202,7 +202,20 @@ export function Header() {
   const calendarIcon = <Calendar className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden />;
 
   const mobileMenuButton = (
-    <div className="site-header__menu-toggle flex shrink-0 items-center gap-2 lg:hidden">
+    <div className="site-header__menu-toggle flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
+      <button
+        type="button"
+        onClick={(event) => {
+          prepareSearchOpen();
+          openSearch(event.currentTarget);
+        }}
+        onPointerEnter={prefetchSearch}
+        onFocus={prefetchSearch}
+        className="site-header__search-mobile"
+        aria-label="Rechercher sur le site"
+      >
+        <Search className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
+      </button>
       <HeaderPrimaryCta
         src="header-mobile-bar"
         leadingAdornment={calendarIcon}
@@ -230,8 +243,10 @@ export function Header() {
           prepareSearchOpen();
           openSearch(event.currentTarget);
         }}
+        onPointerEnter={prefetchSearch}
+        onFocus={prefetchSearch}
         className="site-header__tool-btn"
-        aria-label="Rechercher"
+        aria-label="Rechercher sur le site"
       >
         <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden />
       </button>

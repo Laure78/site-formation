@@ -3,17 +3,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, Search } from 'lucide-react';
-import type { SiteSearchKind, SiteSearchScope } from '@/lib/site-search-labels';
+import type { SiteSearchScope } from '@/lib/site-search-labels';
 import { siteSearchKindLabel } from '@/lib/site-search-labels';
 import { LINKS } from '@/lib/internal-links';
-
-type SearchResult = {
-  id: string;
-  title: string;
-  description: string;
-  href: string;
-  kind: SiteSearchKind;
-};
+import { loadSiteSearchEngine } from '@/lib/site-search/load-client';
+import { clampSearchQuery, SITE_SEARCH_MIN_QUERY_LENGTH } from '@/lib/site-search/normalize';
+import type { SiteSearchHit } from '@/lib/site-search/types';
 
 type SiteSearchBarProps = {
   scope?: SiteSearchScope;
@@ -29,38 +24,35 @@ export function SiteSearchBar({
   const inputId = useId();
   const listId = `${inputId}-results`;
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<SiteSearchHit[]>([]);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const q = query.trim();
-    if (q.length < 2) {
-      setResults([]);
-      setLoading(false);
+    const { query: clamped } = clampSearchQuery(query);
+    if (clamped.length < SITE_SEARCH_MIN_QUERY_LENGTH) {
       return;
     }
 
-    const controller = new AbortController();
+    let cancelled = false;
     const timer = window.setTimeout(async () => {
       setLoading(true);
       try {
-        const params = new URLSearchParams({ q, scope, limit: '8' });
-        const res = await fetch(`/api/search?${params}`, { signal: controller.signal });
-        if (!res.ok) throw new Error('search failed');
-        const data = (await res.json()) as { results: SearchResult[] };
-        setResults(data.results);
+        const { engine } = await loadSiteSearchEngine();
+        if (cancelled) return;
+        const outcome = engine.search(clamped, { scope, limit: 8 });
+        setResults(outcome.results);
         setOpen(true);
-      } catch (err) {
-        if ((err as Error).name !== 'AbortError') setResults([]);
+      } catch {
+        if (!cancelled) setResults([]);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
-    }, 220);
+    }, 80);
 
     return () => {
-      controller.abort();
+      cancelled = true;
       window.clearTimeout(timer);
     };
   }, [query, scope]);
@@ -73,7 +65,9 @@ export function SiteSearchBar({
     return () => document.removeEventListener('mousedown', onPointerDown);
   }, []);
 
-  const showPanel = open && query.trim().length >= 2;
+  const showPanel = open && query.trim().length >= SITE_SEARCH_MIN_QUERY_LENGTH;
+  const visibleResults =
+    query.trim().length >= SITE_SEARCH_MIN_QUERY_LENGTH ? results : [];
 
   return (
     <div ref={wrapRef} className={`relative ${className}`}>
@@ -91,7 +85,7 @@ export function SiteSearchBar({
             setOpen(true);
           }}
           onFocus={() => {
-            if (query.trim().length >= 2) setOpen(true);
+            if (query.trim().length >= SITE_SEARCH_MIN_QUERY_LENGTH) setOpen(true);
           }}
           placeholder={placeholder}
           autoComplete="off"
@@ -109,10 +103,10 @@ export function SiteSearchBar({
           role="listbox"
           className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
         >
-          {results.length === 0 && !loading ? (
+          {visibleResults.length === 0 && !loading ? (
             <div className="px-4 py-5 text-center">
               <p className="text-sm text-slate-500">
-                Aucun résultat pour « {query.trim()} ». Essayez « DCE », « chantier », « Claude »…
+                Aucun résultat pour « {clampSearchQuery(query).query} ». Essayez un autre mot-clé.
               </p>
               <Link
                 href={LINKS.formations}
@@ -124,7 +118,7 @@ export function SiteSearchBar({
             </div>
           ) : (
             <ul className="max-h-72 overflow-y-auto p-2">
-              {results.map((item) => (
+              {visibleResults.map((item) => (
                 <li key={item.id} role="option" aria-selected={false}>
                   <Link
                     href={item.href}

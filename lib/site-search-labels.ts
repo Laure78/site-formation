@@ -6,19 +6,23 @@ export type SiteSearchKind =
   | 'page'
   | 'parcours'
   | 'evenement'
-  | 'formateur';
+  | 'formateur'
+  | 'cas-client'
+  | 'financement';
 
 export type SiteSearchScope = 'all' | 'ressources';
 
 const KIND_LABEL: Record<SiteSearchKind, string> = {
-  tuto: 'Tuto PDF',
-  guide: 'Guide',
+  tuto: 'Ressource',
+  guide: 'Ressource',
   formation: 'Formation',
-  article: 'Article blog',
+  article: 'Article',
   page: 'Page',
   parcours: 'Parcours métier',
   evenement: 'Événement',
   formateur: 'Formateur',
+  'cas-client': 'Cas client',
+  financement: 'Financement',
 };
 
 export function siteSearchKindLabel(kind: SiteSearchKind): string {

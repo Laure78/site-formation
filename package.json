@@ -6,8 +6,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/generate-sitemap-dates.mjs && node scripts/build-bibliotheque-skills.mjs && NODE_OPTIONS=--max-old-space-size=4096 next build",
+    "dev": "npx tsx scripts/generate-site-search-index.ts && next dev",
+    "build": "node scripts/generate-sitemap-dates.mjs && node scripts/build-bibliotheque-skills.mjs && npx tsx scripts/generate-site-search-index.ts && NODE_OPTIONS=--max-old-space-size=4096 next build",
     "build:railway": "npm run build",
     "sitemap:dates": "node scripts/generate-sitemap-dates.mjs",
     "validate:sitemap-dates": "node scripts/generate-sitemap-dates.mjs && node scripts/validate-sitemap-dates.mjs",
@@ -84,6 +84,7 @@
     "import:ao": "npx tsx --env-file=.env.local scripts/import-ao/run-incremental.ts",
     "import:ao:repair-ted-titres": "npx tsx --env-file=.env.local scripts/import-ao/repair-ted-titres.ts",
     "test:ao": "node --import tsx scripts/assert-ao-text-search.ts",
+    "test:site-search": "npx tsx scripts/assert-site-search.ts",
     "test:ao:smoke": "node scripts/playwright-ao-smoke.mjs",
     "db:verify:extranet": "node scripts/verify-extranet-supabase.mjs",
     "setup:career-supabase": "node scripts/setup-career-supabase.mjs",
@@ -125,6 +126,7 @@
     "lucide-react": "^0.577.0",
     "mammoth": "^1.12.2",
     "mcp-handler": "^2.4.0",
+    "minisearch": "^7.2.0",
     "next": "16.5.3",
     "next-mdx-remote": "^6.0.0",
     "openai": "^6.27.0",

@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { prefetchSiteSearchEngine } from '@/lib/site-search/load-client';
 
 const SiteSearchDialog = dynamic(
   () =>
@@ -24,6 +25,7 @@ type SiteSearchContextValue = {
   openSearch: (trigger?: HTMLElement | null) => void;
   closeSearch: () => void;
   isSearchOpen: boolean;
+  prefetchSearch: () => void;
 };
 
 const SiteSearchContext = createContext<SiteSearchContextValue | null>(null);
@@ -31,7 +33,12 @@ const SiteSearchContext = createContext<SiteSearchContextValue | null>(null);
 export function useSiteSearch(): SiteSearchContextValue {
   const ctx = useContext(SiteSearchContext);
   if (!ctx) {
-    return { openSearch: () => {}, closeSearch: () => {}, isSearchOpen: false };
+    return {
+      openSearch: () => {},
+      closeSearch: () => {},
+      isSearchOpen: false,
+      prefetchSearch: () => {},
+    };
   }
   return ctx;
 }
@@ -40,8 +47,13 @@ export function SiteSearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
 
+  const prefetchSearch = useCallback(() => {
+    prefetchSiteSearchEngine();
+  }, []);
+
   const openSearch = useCallback((trigger?: HTMLElement | null) => {
     triggerRef.current = trigger ?? null;
+    prefetchSiteSearchEngine();
     setOpen(true);
   }, []);
 
@@ -69,8 +81,8 @@ export function SiteSearchProvider({ children }: { children: ReactNode }) {
   const closeSearch = useCallback(() => handleOpenChange(false), [handleOpenChange]);
 
   const value = useMemo(
-    () => ({ openSearch, closeSearch, isSearchOpen: open }),
-    [openSearch, closeSearch, open],
+    () => ({ openSearch, closeSearch, isSearchOpen: open, prefetchSearch }),
+    [openSearch, closeSearch, open, prefetchSearch],
   );
 
   return (

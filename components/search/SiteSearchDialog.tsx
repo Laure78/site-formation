@@ -1,29 +1,32 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
-  CalendarDays,
+  ArrowUpRight,
+  Briefcase,
   FileText,
   GraduationCap,
   Loader2,
+  MapPin,
   Newspaper,
   Route,
   Search,
   UserRound,
+  Wallet,
   X,
 } from 'lucide-react';
 import type { SiteSearchKind, SiteSearchScope } from '@/lib/site-search-labels';
 import { siteSearchKindLabel } from '@/lib/site-search-labels';
-import { LINKS } from '@/lib/internal-links';
-
-type SearchResult = {
-  id: string;
-  title: string;
-  description: string;
-  href: string;
-  kind: SiteSearchKind;
-};
+import { loadSiteSearchEngine } from '@/lib/site-search/load-client';
+import {
+  clampSearchQuery,
+  SITE_SEARCH_MAX_QUERY_LENGTH,
+  SITE_SEARCH_MIN_QUERY_LENGTH,
+} from '@/lib/site-search/normalize';
+import { SITE_SEARCH_SUGGESTIONS } from '@/lib/site-search/suggestions';
+import type { SiteSearchEngine } from '@/lib/site-search/engine';
 
 const KIND_ICON: Record<SiteSearchKind, typeof Search> = {
   tuto: FileText,
@@ -32,12 +35,14 @@ const KIND_ICON: Record<SiteSearchKind, typeof Search> = {
   article: Newspaper,
   page: Search,
   parcours: Route,
-  evenement: CalendarDays,
+  evenement: FileText,
   formateur: UserRound,
+  'cas-client': Briefcase,
+  financement: Wallet,
 };
 
-const SEARCH_PLACEHOLDER = 'Formation, parcours métier, ressource, événement…';
-const SEARCH_LIMIT = 6;
+const PAGE_SIZE = 8;
+const SEARCH_PLACEHOLDER = 'Rechercher une formation, un métier, un outil IA...';
 
 type SiteSearchDialogProps = {
   open: boolean;
@@ -53,120 +58,169 @@ export function SiteSearchDialog({
   initialQuery = '',
 }: SiteSearchDialogProps) {
   const titleId = useId();
+  const statusId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+  const openedPathRef = useRef(pathname);
+
   const [query, setQuery] = useState(initialQuery);
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [loadingIndex, setLoadingIndex] = useState(true);
+  const [indexError, setIndexError] = useState(false);
+  const [engine, setEngine] = useState<SiteSearchEngine | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [reloadToken, setReloadToken] = useState(0);
 
   const close = useCallback(() => onOpenChange(false), [onOpenChange]);
+  const trimmed = query.trim();
+  const showSuggestions = trimmed.length < SITE_SEARCH_MIN_QUERY_LENGTH;
 
-  useEffect(() => {
-    if (!open) return;
-    setQuery(initialQuery);
-    setResults([]);
-    setActiveIndex(-1);
-    const t = window.setTimeout(() => inputRef.current?.focus(), 50);
-    return () => window.clearTimeout(t);
-  }, [open, initialQuery]);
-
-  useEffect(() => {
-    if (!open) return;
-    const q = query.trim();
-    if (q.length < 2) {
-      setResults([]);
-      setLoading(false);
-      return;
+  const outcome = useMemo(() => {
+    if (!engine || showSuggestions) {
+      return { results: [], total: 0, suggestions: [] as string[] };
     }
+    return engine.search(clampSearchQuery(query).query, { scope, limit: 48 });
+  }, [engine, query, scope, showSuggestions]);
 
-    const controller = new AbortController();
-    const timer = window.setTimeout(async () => {
-      setLoading(true);
-      try {
-        const params = new URLSearchParams({ q, scope, limit: String(SEARCH_LIMIT) });
-        const res = await fetch(`/api/search?${params}`, { signal: controller.signal });
-        if (!res.ok) throw new Error('search failed');
-        const data = (await res.json()) as { results: SearchResult[] };
-        setResults(data.results);
-        setActiveIndex(data.results.length > 0 ? 0 : -1);
-      } catch (err) {
-        if ((err as Error).name !== 'AbortError') setResults([]);
-      } finally {
-        setLoading(false);
-      }
-    }, 220);
-
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-    };
-  }, [open, query, scope]);
+  const visibleResults = outcome.results.slice(0, visibleCount);
 
   useEffect(() => {
     if (!open) return;
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 40);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    if (pathname !== openedPathRef.current) close();
+  }, [open, pathname, close]);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    loadSiteSearchEngine()
+      .then(({ engine: loaded }) => {
+        if (cancelled) return;
+        setEngine(loaded);
+        setLoadingIndex(false);
+        setIndexError(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setLoadingIndex(false);
+        setIndexError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, reloadToken]);
+
+  useEffect(() => {
+    if (!open) return;
+    const node = dialogRef.current;
+    if (!node) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
         close();
         return;
       }
-      if (results.length === 0) return;
+
+      if (event.key === 'Tab') {
+        const focusableSelector =
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        const focusable = Array.from(node.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+          (el) => !el.hasAttribute('disabled') && el.offsetParent !== null,
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+
+      const listLength = showSuggestions ? SITE_SEARCH_SUGGESTIONS.length : visibleResults.length;
+      if (listLength === 0) return;
+
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        setActiveIndex((i) => (i + 1) % results.length);
+        setActiveIndex((index) => (index + 1) % listLength);
       }
       if (event.key === 'ArrowUp') {
         event.preventDefault();
-        setActiveIndex((i) => (i <= 0 ? results.length - 1 : i - 1));
+        setActiveIndex((index) => (index <= 0 ? listLength - 1 : index - 1));
       }
       if (event.key === 'Enter' && activeIndex >= 0) {
-        const target = results[activeIndex];
+        event.preventDefault();
+        if (showSuggestions) {
+          const suggestion = SITE_SEARCH_SUGGESTIONS[activeIndex];
+          if (suggestion) {
+            setQuery(suggestion);
+            setVisibleCount(PAGE_SIZE);
+            setActiveIndex(0);
+          }
+          return;
+        }
+        const target = visibleResults[activeIndex];
         if (target) {
-          window.location.href = target.href;
+          close();
+          router.push(target.href);
         }
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, results, activeIndex, close]);
+  }, [open, close, showSuggestions, visibleResults, activeIndex, router]);
 
   useEffect(() => {
-    if (!open || !dialogRef.current) return;
+    if (!open) return;
+    const viewport = window.visualViewport;
     const node = dialogRef.current;
-    const focusableSelector =
-      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(node.querySelectorAll<HTMLElement>(focusableSelector)).filter(
-        (el) => !el.hasAttribute('disabled') && el.offsetParent !== null,
-      );
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+    if (!viewport || !node) return;
+    const sync = () => {
+      node.style.maxHeight = `${Math.max(280, viewport.height - 24)}px`;
     };
-    node.addEventListener('keydown', onKeyDown);
-    return () => node.removeEventListener('keydown', onKeyDown);
+    sync();
+    viewport.addEventListener('resize', sync);
+    viewport.addEventListener('scroll', sync);
+    return () => {
+      viewport.removeEventListener('resize', sync);
+      viewport.removeEventListener('scroll', sync);
+    };
   }, [open]);
+
+  const statusText = useMemo(() => {
+    if (loadingIndex) return 'Chargement de la recherche.';
+    if (indexError) return 'La recherche est indisponible pour le moment.';
+    if (showSuggestions) return 'Suggestions de recherche.';
+    if (outcome.total === 0) return 'Aucun résultat.';
+    if (outcome.total === 1) return '1 résultat.';
+    return `${outcome.total} résultats.`;
+  }, [loadingIndex, indexError, showSuggestions, outcome.total]);
 
   if (!open) return null;
 
-  const trimmed = query.trim();
-
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-start justify-center bg-slate-900/50 p-4 pt-[10vh] backdrop-blur-[2px] lg:pt-[12vh]"
+      className="fixed inset-0 z-[200] flex items-start justify-center bg-[#0B1220]/55 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4 sm:pt-[10vh]"
       role="presentation"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) close();
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) close();
       }}
     >
       <div
@@ -174,101 +228,199 @@ export function SiteSearchDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="flex max-h-[min(92dvh,44rem)] w-full max-w-[720px] flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-[0_16px_40px_rgba(15,23,42,0.16)]"
       >
-        <div className="border-b border-slate-100 px-4 pt-4 pb-2">
-          <div className="flex items-start justify-between gap-2">
-            <h2 id={titleId} className="font-display text-base font-bold text-slate-900">
-              Rechercher sur le site
-            </h2>
-            <button
-              type="button"
-              onClick={close}
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
-              aria-label="Fermer la recherche"
-            >
-              <X className="h-5 w-5" aria-hidden />
-            </button>
-          </div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#E8EEF6] px-4 py-3 sm:px-5">
+          <h2 id={titleId} className="font-display text-lg font-semibold text-[#0B1220]">
+            Que recherchez-vous ?
+          </h2>
+          <button
+            type="button"
+            onClick={close}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#42526B] transition-colors hover:bg-[#EFF6FF] hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] motion-reduce:transition-none"
+            aria-label="Fermer la recherche"
+          >
+            <X className="h-5 w-5" aria-hidden />
+          </button>
         </div>
 
-        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
+        <div className="flex items-center gap-2 border-b border-[#E8EEF6] px-4 py-3 sm:px-5">
           <Search className="h-5 w-5 shrink-0 text-[#377CF3]" aria-hidden />
           <label htmlFor={`${titleId}-input`} className="sr-only">
-            Rechercher sur le site
+            Rechercher une formation, un métier, un outil IA
           </label>
           <input
             ref={inputRef}
             id={`${titleId}-input`}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            maxLength={SITE_SEARCH_MAX_QUERY_LENGTH}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setVisibleCount(PAGE_SIZE);
+              setActiveIndex(0);
+            }}
             placeholder={SEARCH_PLACEHOLDER}
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            className="min-w-0 flex-1 bg-transparent text-base text-[#0B1220] outline-none placeholder:text-[#8190A8]"
           />
-          {loading ? (
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-slate-400" aria-hidden />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setVisibleCount(PAGE_SIZE);
+                setActiveIndex(-1);
+                inputRef.current?.focus();
+              }}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#42526B] hover:bg-[#F2F2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+              aria-label="Effacer la saisie"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          ) : null}
+          {loadingIndex ? (
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#8190A8] motion-reduce:animate-none" aria-hidden />
           ) : null}
         </div>
 
-        <div className="max-h-[min(50vh,24rem)] overflow-y-auto p-2">
-          {trimmed.length < 2 ? (
-            <p className="px-3 py-6 text-center text-sm leading-relaxed text-slate-500">
-              Formations Qualiopi, parcours métiers et ressources PDF — saisissez
-              au moins 2 caractères.
-            </p>
-          ) : results.length === 0 && !loading ? (
-            <div className="px-3 py-6 text-center">
-              <p className="text-sm text-slate-600">
-                Aucun résultat. Essayez un autre mot-clé ou{' '}
-                <Link
-                  href={LINKS.contact}
-                  onClick={close}
-                  className="font-semibold text-[#377CF3] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
-                >
-                  contactez-nous
-                </Link>
-                .
+        <p id={statusId} className="sr-only" aria-live="polite">
+          {statusText}
+        </p>
+
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-2 sm:px-3">
+          {indexError ? (
+            <div className="px-3 py-8 text-center">
+              <p className="text-sm text-[#42526B]">
+                La recherche n’a pas pu être chargée. Vérifiez votre connexion puis réessayez.
               </p>
+              <button
+                type="button"
+                className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#377CF3] px-4 text-sm font-semibold text-white hover:bg-[#2D66D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                onClick={() => {
+                  setIndexError(false);
+                  setLoadingIndex(true);
+                  setReloadToken((token) => token + 1);
+                }}
+              >
+                Réessayer
+              </button>
+            </div>
+          ) : showSuggestions ? (
+            <div className="px-2 py-2">
+              <p className="px-2 pb-2 text-xs font-medium uppercase tracking-wide text-[#8190A8]">
+                Suggestions
+              </p>
+              <ul className="space-y-1">
+                {SITE_SEARCH_SUGGESTIONS.map((suggestion, index) => {
+                  const active = index === activeIndex;
+                  return (
+                    <li key={suggestion}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuery(suggestion);
+                          setVisibleCount(PAGE_SIZE);
+                          setActiveIndex(0);
+                        }}
+                        className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2 text-left text-sm transition-colors motion-reduce:transition-none ${
+                          active ? 'bg-[#EFF6FF] text-[#377CF3]' : 'text-[#0B1220] hover:bg-[#F7F9FC]'
+                        }`}
+                      >
+                        {suggestion}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : loadingIndex ? (
+            <p className="px-3 py-8 text-center text-sm text-[#42526B]">Chargement de l’index…</p>
+          ) : outcome.total === 0 ? (
+            <div className="px-3 py-8 text-center">
+              <p className="text-sm leading-relaxed text-[#42526B]">
+                Aucun résultat ne correspond à votre recherche. Essayez un autre mot-clé ou une
+                expression plus courte.
+              </p>
+              {outcome.suggestions.length > 0 ? (
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  {outcome.suggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => {
+                        setQuery(suggestion);
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="rounded-full border border-[#DAE3F0] px-3 py-1.5 text-sm text-[#0B1220] hover:border-[#377CF3] hover:text-[#377CF3]"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ) : (
-            <ul className="space-y-1">
-              {results.map((item, index) => {
-                const Icon = KIND_ICON[item.kind];
-                const active = index === activeIndex;
-                return (
-                  <li key={item.id}>
-                    <Link
-                      href={item.href}
-                      onClick={close}
-                      className={`flex gap-3 rounded-xl px-3 py-2.5 transition-colors ${
-                        active ? 'bg-[#EFF6FF] text-[#377CF3]' : 'text-slate-800 hover:bg-slate-50'
-                      }`}
-                    >
-                      <Icon
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${active ? 'text-[#377CF3]' : 'text-slate-400'}`}
-                        aria-hidden
-                      />
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold leading-snug">{item.title}</span>
-                        <span className="mt-0.5 block text-xs text-slate-500 line-clamp-2">
-                          {siteSearchKindLabel(item.kind)} · {item.description}
+            <>
+              <p className="px-3 pb-2 text-xs text-[#42526B]">
+                {outcome.total} résultat{outcome.total > 1 ? 's' : ''}
+              </p>
+              <ul className="space-y-1" role="listbox" aria-label="Résultats de recherche">
+                {visibleResults.map((item, index) => {
+                  const Icon = KIND_ICON[item.kind];
+                  const active = index === activeIndex;
+                  return (
+                    <li key={item.id} role="option" aria-selected={active}>
+                      <Link
+                        href={item.href}
+                        className={`flex gap-3 rounded-xl px-3 py-2.5 transition-colors motion-reduce:transition-none ${
+                          active ? 'bg-[#EFF6FF]' : 'hover:bg-[#F7F9FC]'
+                        }`}
+                      >
+                        <Icon
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${active ? 'text-[#377CF3]' : 'text-[#8190A8]'}`}
+                          aria-hidden
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold leading-snug text-[#0B1220]">
+                            {item.title}
+                          </span>
+                          <span className="mt-0.5 block text-xs leading-relaxed text-[#42526B] line-clamp-2">
+                            {item.description}
+                          </span>
+                          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.7rem] font-medium text-[#377CF3]">
+                            <span>{siteSearchKindLabel(item.kind)}</span>
+                            {item.geo ? (
+                              <span className="inline-flex items-center gap-1 text-[#42526B]">
+                                <MapPin className="h-3 w-3" aria-hidden />
+                                {item.geo}
+                              </span>
+                            ) : null}
+                          </span>
                         </span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+                        <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#8190A8]" aria-hidden />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              {visibleCount < outcome.total ? (
+                <div className="px-3 py-3 text-center">
+                  <button
+                    type="button"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-[#DAE3F0] px-4 text-sm font-semibold text-[#0B1220] hover:border-[#377CF3] hover:text-[#377CF3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                    onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  >
+                    Afficher plus de résultats
+                  </button>
+                </div>
+              ) : null}
+            </>
           )}
         </div>
-
-        <p className="border-t border-slate-100 px-4 py-2 text-center text-[0.65rem] text-slate-400">
-          <kbd className="rounded border border-slate-200 bg-slate-50 px-1">↑↓</kbd> naviguer ·{' '}
-          <kbd className="rounded border border-slate-200 bg-slate-50 px-1">Entrée</kbd> ouvrir ·{' '}
-          <kbd className="rounded border border-slate-200 bg-slate-50 px-1">Échap</kbd> fermer
-        </p>
       </div>
     </div>
   );

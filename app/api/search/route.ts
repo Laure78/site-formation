@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { searchSite, type SiteSearchScope } from '@/lib/site-search';
+import { clampSearchQuery, SITE_SEARCH_MIN_QUERY_LENGTH } from '@/lib/site-search/normalize';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,19 +10,26 @@ function parseScope(value: string | null): SiteSearchScope {
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const q = searchParams.get('q')?.trim() ?? '';
+  const { query, truncated } = clampSearchQuery(searchParams.get('q') ?? '');
   const scope = parseScope(searchParams.get('scope'));
   const limitRaw = Number(searchParams.get('limit') ?? '12');
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 24) : 12;
 
-  if (q.length < 2) {
-    return NextResponse.json({ results: [], query: q, scope });
+  if (query.length < SITE_SEARCH_MIN_QUERY_LENGTH) {
+    return NextResponse.json({ results: [], query, scope, truncated });
   }
 
-  const results = searchSite(q, scope, limit).map(({ score: _score, keywords: _kw, ...rest }) => rest);
+  const results = searchSite(query, scope, limit).map((hit) => ({
+    id: hit.id,
+    title: hit.title,
+    description: hit.description,
+    href: hit.href,
+    kind: hit.kind,
+    geo: hit.geo,
+  }));
 
   return NextResponse.json(
-    { results, query: q, scope },
+    { results, query, scope, truncated },
     {
       headers: {
         'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
