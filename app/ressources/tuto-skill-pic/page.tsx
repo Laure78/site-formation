@@ -9,6 +9,13 @@ import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { buildTutoSkillPicJsonLd } from '@/lib/schema-tuto-skill-pic-jsonld';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import {
   TUTO_SKILL_PIC_CHECKLIST,
   TUTO_SKILL_PIC_EXEMPLE,
@@ -60,15 +67,15 @@ export default function TutoSkillPicPage() {
       <JsonLd id="schema-tuto-skill-pic" data={graph} />
 
       {/* Introduction — fil d’Ariane visuel via GlobalBreadcrumbs ; JSON-LD BreadcrumbList dans le schéma page */}
-      <header className="border-b border-slate-200 bg-[#F2F2F2]">
-        <div className="ofc-page-article ofc-page-article--narrow">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">
+      <PublicHeroFrame as="header">
+        <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             {TUTO_SKILL_PIC_META.eyebrow}
           </p>
-          <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+          <h1 className={PUBLIC_HERO_H1}>
             {TUTO_SKILL_PIC_META.h1}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-700 md:text-lg">
+          <p className={PUBLIC_HERO_LEAD}>
             {TUTO_SKILL_PIC_META.intro}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -87,7 +94,7 @@ export default function TutoSkillPicPage() {
             {TUTO_SKILL_PIC_META.disclaimer}
           </p>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

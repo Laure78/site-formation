@@ -24,6 +24,8 @@ import { LINKS } from '@/lib/internal-links';
 import { buildPrendreRdvHref } from '@/lib/prendre-rdv-href';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import { FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION } from '@/lib/financement-formation-page-config';
 import {
   FSE_2027_ACTION_STEPS,
@@ -110,15 +112,17 @@ export function Fse2027BlogArticle() {
       </nav>
 
       {/* Hero */}
-      <div className="grid items-center gap-10 pb-7 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="relative left-1/2 w-screen -translate-x-1/2">
+      <PublicHeroFrame>
+      <div className={`${PUBLIC_HERO_INNER} grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10`}>
         <div>
           <span className="inline-block rounded-[7px] bg-[#EEF4FF] px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[#0B1B3F]">
             Financement · BTP
           </span>
-          <h1 className="mt-4 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-[46px]">
+          <h1 className={PUBLIC_HERO_H1}>
             FSE+ 2026-2027 : comment financer une formation IA quand on est une entreprise du BTP
           </h1>
-          <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-[#334155] sm:text-xl">
+          <p className={PUBLIC_HERO_LEAD}>
             OPCO EP a publié son calendrier FSE+ 2026-2027 ; les plafonds dépendent de l&apos;effectif et de
             l&apos;éligibilité du dossier. Dans le bâtiment et les travaux publics, ce n&apos;est en principe
             pas OPCO EP qui finance vos formations : c&apos;est Constructys.
@@ -183,6 +187,8 @@ export function Fse2027BlogArticle() {
             </div>
           </div>
         </div>
+      </div>
+      </PublicHeroFrame>
       </div>
 
       {/* Stats */}

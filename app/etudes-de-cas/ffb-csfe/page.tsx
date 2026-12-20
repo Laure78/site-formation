@@ -13,6 +13,8 @@ import { CaseStudyYoutubeThumbnails } from '@/components/landing/CaseStudyYoutub
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { PHOTOS } from '@/lib/photos';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_EYEBROW, PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 const ETUDE_CAS_THUMBNAILS = [
   {
@@ -115,7 +117,7 @@ export default function EtudeDeCasFfbCsfePage() {
       />
 
       {/* Hero — Références */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-[#f8fbff] via-white to-white ofc-band md:py-14">
+      <PublicHeroFrame>
         <div className="pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden>
           <svg
             className="absolute left-1/2 top-0 h-[min(480px,70vh)] w-full max-w-3xl -translate-x-1/2"
@@ -138,15 +140,15 @@ export default function EtudeDeCasFfbCsfePage() {
             ))}
           </svg>
         </div>
-        <div className="relative mx-auto max-w-3xl text-center">
-          <p className="inline-flex rounded-full border border-blue-100 bg-white/90 px-4 py-1.5 text-sm font-medium text-[var(--accent)] shadow-sm">
+        <div className={`${PUBLIC_HERO_INNER} max-w-3xl text-center`}>
+          <p className={`${PUBLIC_HERO_EYEBROW} justify-center`}>
             Références
           </p>
-          <h1 className="mt-6 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
+          <h1 className={`${PUBLIC_HERO_H1} mx-auto`}>
             Étude de cas clients —{' '}
             <span className="font-serif italic text-slate-800">FFB &amp; CSFE</span>
           </h1>
-          <p className="mt-5 text-lg text-slate-600">
+          <p className={`${PUBLIC_HERO_LEAD} mx-auto max-w-3xl`}>
             Comment des structures du bâtiment et de l&apos;étanchéité ont structuré une montée
             en compétences sur l&apos;IA : périmètre, modules, résultats — avec la{' '}
             <strong>Fédération Française du Bâtiment</strong> et la{' '}
@@ -158,7 +160,7 @@ export default function EtudeDeCasFfbCsfePage() {
             <span className="rounded-full bg-slate-100 px-3 py-1">Interventions réseau FFB</span>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* Intro */}
       <section className="border-b border-slate-200 bg-white px-4 py-12">

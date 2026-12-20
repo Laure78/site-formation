@@ -11,6 +11,8 @@ import { LiensConnexes } from '@/components/LiensConnexes';
 import { PreuveSociale } from '@/components/PreuveSociale';
 import { TARIF_FORFAIT_DEBUTANT_HT } from '@/lib/tarifs-sessions';
 import { FormationCharteIaBtpRessourceAside } from '@/components/formations/FormationCharteIaBtpRessourceAside';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 function SectionCtaVisio({ className = '' }: { className?: string }) {
   return (
@@ -62,15 +64,15 @@ export function FormationIaMetierDynamicTemplate({
       />
 
       {/* Hero */}
-      <section className="border-b border-slate-200 bg-white px-4 py-10 md:py-12">
-        <div className="mx-auto max-w-4xl">
+      <PublicHeroFrame>
+        <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
           <MetierIdfPresentielLine className="mb-4" />
-          <h1 className="font-display text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
+          <h1 className={PUBLIC_HERO_H1}>
             {config.h1Override ??
               `Formation IA pour ${config.h1MetierPluriel} — Gagnez du temps sur devis, admin et chantier`}
           </h1>
           <PreuveSociale className="mt-6" />
-          <p className="mt-6 text-lg leading-relaxed text-slate-600">
+          <p className={PUBLIC_HERO_LEAD}>
             Sessions en présentiel en Île-de-France — {config.heroIntro}{' '}
             <strong className="font-semibold text-slate-800">
               </strong>{' '}
@@ -78,7 +80,7 @@ export function FormationIaMetierDynamicTemplate({
           </p>
           <SectionCtaVisio className="mt-10" />
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* Problème */}
       <section className="border-b border-slate-200 bg-[#F2F2F2] px-4 py-10 md:py-12">

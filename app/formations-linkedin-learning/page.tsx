@@ -18,6 +18,8 @@ import {
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 const PATH = '/formations-linkedin-learning';
 const PAGE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
@@ -258,8 +260,8 @@ export default function FormationsLinkedInLearningPage() {
     <div className="min-h-screen bg-white font-sans">
       <JsonLd id="schema-formations-linkedin-learning" schema={buildPageJsonLd()} />
 
-      <header className="border-b border-slate-200 bg-gradient-to-br from-[#F2F2F2] via-white to-[#F2F2F2]">
-        <div className="mx-auto max-w-4xl px-4 py-10 md:py-14">
+      <PublicHeroFrame as="header">
+        <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
           <div>
             <Image
               src={LOGO_LINKEDIN_LEARNING.src}
@@ -273,10 +275,10 @@ export default function FormationsLinkedInLearningPage() {
             />
           </div>
 
-          <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+          <h1 className={PUBLIC_HERO_H1}>
             Formations LinkedIn Learning — l&apos;IA appliquée au BTP par Laure Olivié
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 md:text-lg">
+          <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             Découvre les bases sur LinkedIn Learning, approfondis en présentiel sur tes propres documents. Deux cours à la
             demande sur LinkedIn Learning, puis formation OFC — {IDF_ZONE_INTERVENTION}.
           </p>
@@ -294,7 +296,7 @@ export default function FormationsLinkedInLearningPage() {
             </ol>
           </nav>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <main>
         <section id="instructrice" className="scroll-mt-28 py-12 md:py-16" aria-labelledby="instructrice-heading">

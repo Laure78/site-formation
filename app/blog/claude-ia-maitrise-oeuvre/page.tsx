@@ -13,6 +13,8 @@ import { ARTICLE_SECTION_GEO, createPageMetadata, SITE_CONFIG, siteAbsoluteUrl }
 import { buildBlogArticleOgImageAlt } from '@/lib/image-alt';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER } from '@/lib/public-hero-frame';
 import { SITE } from '@/lib/site-config';
 
 const META_TITLE = "Claude pour la maîtrise d'œuvre : 12 usages | Laure Olivié";
@@ -56,8 +58,8 @@ export default function BlogClaudeIaMaitriseOeuvrePage() {
       <JsonLd id="schema-claude-moe-faq" schema={BLOG_CLAUDE_MOE_FAQ_JSON_LD} />
       <BreadcrumbJsonLd id="schema-claude-moe-breadcrumb" items={breadcrumbItems} />
 
-      <header className="bg-[#F2F2F2]">
-        <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 md:py-10">
+      <PublicHeroFrame as="header">
+        <div className={PUBLIC_HERO_INNER}>
           <nav aria-label="Fil d'Ariane" className="text-sm text-[#555F6D]">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
@@ -83,7 +85,7 @@ export default function BlogClaudeIaMaitriseOeuvrePage() {
               Claude
             </span>
           </div>
-          <h1 className="mt-6 max-w-4xl font-display text-[2rem] font-extrabold leading-tight tracking-tight text-[#1A1A1A] md:text-[3rem]">
+          <h1 className={`${PUBLIC_HERO_H1} max-w-4xl`}>
             IA et maîtrise d&apos;œuvre : 12 usages concrets de{' '}
             <span className="text-[#377CF3]">Claude</span>, de la conception à la réception
           </h1>
@@ -103,7 +105,7 @@ export default function BlogClaudeIaMaitriseOeuvrePage() {
             </div>
           </div>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">

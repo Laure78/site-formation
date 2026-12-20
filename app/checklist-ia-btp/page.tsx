@@ -15,6 +15,8 @@ import {
   SITE_CONFIG,
 } from '@/lib/seo';
 import { SOCIAL_PROOF } from '@/lib/constants';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_INNER } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -106,8 +108,8 @@ export default function ChecklistIABTPPage() {
       <JsonLd id="schema-checklist-webpage" schema={pageJsonLd} />
       <JsonLd id="schema-checklist-faq" schema={faqSchema} />
 
-      <section className="ofc-px py-10 md:py-14" aria-labelledby="checklist-ia-btp-h1">
-        <div className="mx-auto max-w-5xl space-y-10">
+      <PublicHeroFrame labelledBy="checklist-ia-btp-h1">
+        <div className={`${PUBLIC_HERO_INNER} max-w-5xl space-y-10`}>
           <ShortAnswerBlock>
             Oui — cette checklist gratuite regroupe <strong>10 prompts ChatGPT</strong> calibrés BTP
             (devis, emails, CR chantier, avis Google). Téléchargez-la, puis approfondissez avec une{' '}
@@ -115,7 +117,11 @@ export default function ChecklistIABTPPage() {
           </ShortAnswerBlock>
 
           <ChecklistLeadMagnet asPageHero />
+        </div>
+      </PublicHeroFrame>
 
+      <section className="ofc-px py-10 md:py-14">
+        <div className="mx-auto max-w-5xl space-y-10">
           <section aria-labelledby="checklist-themes-h2">
             <h2 id="checklist-themes-h2" className="font-display text-2xl font-bold text-slate-900">
               Ce que couvrent les 10 prompts

@@ -9,6 +9,13 @@ import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { SKILL_INSTALL_TUTORIAL } from '@/lib/bibliotheque-skills/tutorial';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import {
   BIBLIOTHEQUE_BEWORK_COUNT,
   BIBLIOTHEQUE_SKILLS,
@@ -87,15 +94,15 @@ export default function BibliothequeSkillsPage() {
     <div className="min-h-screen bg-[#F8FAFC]">
       <JsonLd id="schema-bibliotheque-skills" schema={collectionJsonLd} />
 
-      <div className="mx-auto max-w-6xl px-4 pt-10 md:pt-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             Ressource gratuite · OFC
           </p>
-          <h1 className="font-display mt-2 text-2xl font-bold text-slate-900 md:text-[1.75rem]">
+          <h1 className={PUBLIC_HERO_H1}>
             Bibliothèque skills Claude BTP
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+          <p className={`${PUBLIC_HERO_LEAD} max-w-2xl`}>
             Skills métier prêts à importer et tutos pas à pas pour le BTP. Gratuit, sans inscription.
           </p>
 
@@ -116,7 +123,7 @@ export default function BibliothequeSkillsPage() {
             ))}
           </ul>
         </div>
-      </div>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

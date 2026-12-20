@@ -337,7 +337,7 @@
     max-width: none;
     margin-inline: 0;
     aspect-ratio: 1.74;
-    border-radius: .9rem;
+    border-radius: 12px;
   }
   .demo { grid-template-columns: .8fr 1.2fr; gap: 2.1rem; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }

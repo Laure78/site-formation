@@ -9,6 +9,14 @@ import { PreuveSociale } from '@/components/PreuveSociale';
 import { ProfilePhoto } from '@/components/landing/ProfilePhoto';
 import { CTASection } from '@/components/ui/CTASection';
 import { Section } from '@/components/ui/Section';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import {
   IA_DEVIS_ALLER_PLUS_LOIN,
   IA_DEVIS_AVANT,
@@ -77,19 +85,19 @@ export default function IADevisBatimentPage() {
       <JsonLd id="schema-breadcrumb-ia-devis" schema={breadcrumbSchema} />
 
       {/* 1. Hero */}
-      <Section tone="soft" aria-labelledby="ia-devis-h1" className="!pt-10 md:!pt-14">
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+      <PublicHeroFrame labelledBy="ia-devis-h1">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID} items-start`}>
           <div className="min-w-0">
-            <p className="inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)] ring-1 ring-[var(--accent)]/20">
+            <p className={PUBLIC_HERO_EYEBROW}>
               Formation IA BTP • Devis &amp; chiffrage
             </p>
             <h1
               id="ia-devis-h1"
-              className="mt-5 font-display text-2xl font-extrabold tracking-tight text-slate-900 text-balance md:text-2xl lg:text-2xl lg:leading-[1.15]"
+              className={PUBLIC_HERO_H1}
             >
               {IA_DEVIS_SEO.h1}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+            <p className={PUBLIC_HERO_LEAD}>
               Apprenez à utiliser ChatGPT et l’IA pour préparer vos descriptifs, structurer vos
               postes, créer des variantes et accélérer la rédaction de vos devis — tout en gardant
               la maîtrise de vos prix et de vos marges.
@@ -122,7 +130,7 @@ export default function IADevisBatimentPage() {
             <IaDevisHeroDemo />
           </div>
         </div>
-      </Section>
+      </PublicHeroFrame>
 
       {/* 2. Barre de preuves */}
       <section

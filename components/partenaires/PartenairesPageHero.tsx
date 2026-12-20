@@ -10,7 +10,9 @@ import {
 } from '@/lib/partenaires-references-config';
 import { LINKS } from '@/lib/internal-links';
 import {
+  PUBLIC_HERO_H1,
   PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
   PUBLIC_HERO_MESH_CLASS,
   PUBLIC_HERO_MESH_STYLE,
   PUBLIC_HERO_SECTION,
@@ -30,11 +32,11 @@ export function PartenairesPageHero() {
       <div className={`${PUBLIC_HERO_INNER} text-center`}>
         <h1
           id="partenaires-hero-title"
-          className="font-display text-2xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-[1.75rem]"
+          className={`${PUBLIC_HERO_H1} mx-auto`}
         >
           {PARTENAIRES_PAGE_H1}
         </h1>
-        <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg">
+        <p className={`${PUBLIC_HERO_LEAD} mx-auto max-w-3xl`}>
           {PARTENAIRES_PAGE_SUBTITLE}
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-[#64748B]">{PARTENAIRES_PAGE_CLARIFICATION}</p>

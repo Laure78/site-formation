@@ -10,6 +10,15 @@ import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { LINKS } from '@/lib/internal-links';
 import { SCHEMA_ORGANIZATION_OFC, SCHEMA_PERSON_LAURE } from '@/lib/schema-constants';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import {
   OPENAI_SKILLS_DOCS,
   SKILLS_CHATGPT_BENEFICES,
@@ -140,16 +149,16 @@ export default function SkillsChatgptBtpPage() {
         steps={SKILLS_CHATGPT_STEPS.map((s) => ({ name: s.name, text: s.text }))}
       />
 
-      <header className="border-b border-slate-200 bg-[#F2F2F2]">
-        <div className="mx-auto grid max-w-5xl gap-8 ofc-px py-10 md:grid-cols-[1.2fr_0.8fr] md:items-start md:py-14">
+      <PublicHeroFrame as="header">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID} items-start`}>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">
+            <p className={PUBLIC_HERO_EYEBROW}>
               {SKILLS_CHATGPT_BTP_META.eyebrow}
             </p>
-            <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+            <h1 className={PUBLIC_HERO_H1}>
               {SKILLS_CHATGPT_BTP_META.h1}
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-slate-800 md:text-lg">
+            <p className={PUBLIC_HERO_LEAD}>
               {SKILLS_CHATGPT_BTP_INTRO.lead}
             </p>
             <p className="mt-3 text-sm font-medium text-slate-600">
@@ -168,7 +177,7 @@ export default function SkillsChatgptBtpPage() {
               </a>
             </div>
           </div>
-          <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <figure className={`${PUBLIC_HERO_IMAGE_FRAME} bg-white`}>
             <Image
               src={SKILLS_CHATGPT_BTP_IMAGE.src}
               alt={SKILLS_CHATGPT_BTP_IMAGE.alt}
@@ -183,7 +192,7 @@ export default function SkillsChatgptBtpPage() {
             </figcaption>
           </figure>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <nav
         className="border-b border-slate-200 bg-white"

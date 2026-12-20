@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { EnBref } from '@/app/components/EnBref';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait';
@@ -15,7 +14,6 @@ import {
   getFormateurProfileStaticSlugs,
   getHubFormateurProfileBySlug,
 } from '@/lib/formateurs/get-formateurs';
-import { formateurProfileEnBref } from '@/lib/formateurs/formateur-page-copy';
 import {
   formatFormateurZonesLabel,
   getFormateurZonesIntervention,
@@ -63,6 +61,15 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 import { getFormateurProfileSeoBySlug } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { clampMetaDescription } from '@/lib/meta-description';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -394,11 +401,8 @@ export default async function FormateurProfilPage({ params }: Props) {
         ]}
       />
 
-      <section
-        className={ofcSectionClasses({ tone: 'white', size: 'compact' })}
-        aria-labelledby="formateur-profil-h1"
-      >
-        <div className={`${OFC_SECTION_INNER} max-w-3xl`}>
+      <PublicHeroFrame labelledBy="formateur-profil-h1">
+        <div className={PUBLIC_HERO_INNER}>
           <nav aria-label="Fil d’Ariane" className="text-sm text-ofc-ink-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
@@ -419,21 +423,18 @@ export default async function FormateurProfilPage({ params }: Props) {
 
           <ContentUpdatedLine className="mt-4" date={FORMATEUR_PROFILE_CONTENT_UPDATED_AT} />
 
-          <EnBref className="mt-6">{formateurProfileEnBref(formateur)}</EnBref>
-
-          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
-            <FormateurPortraitView portrait={formateur.portrait} shape="portrait" priority />
-            <div className="min-w-0 flex-1">
+          <div className={`mt-8 ${PUBLIC_HERO_GRID}`}>
+            <div className="min-w-0">
               <h1
                 id="formateur-profil-h1"
-                className="font-display text-2xl font-bold text-ofc-ink text-pretty sm:text-3xl"
+                className={PUBLIC_HERO_H1}
               >
                 {fullName}
               </h1>
-              <p className="mt-2 text-base font-medium text-ofc-accent text-pretty">
+              <p className="mt-2 text-base font-medium text-[#377CF3] text-pretty">
                 {formateur.intitule}
               </p>
-              <p className="mt-4 text-base leading-relaxed text-ofc-ink-muted text-pretty">
+              <p className={PUBLIC_HERO_LEAD}>
                 {formateur.parcours}
               </p>
               {isIaHubFormateurId(formateur.id) ? (
@@ -446,9 +447,14 @@ export default async function FormateurProfilPage({ params }: Props) {
                 <p className="mt-3 text-sm text-ofc-ink-muted">{formateur.modalite}</p>
               ) : null}
             </div>
+            <div className={`${PUBLIC_HERO_MEDIA} max-w-[280px]`}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-white p-1.5`}>
+                <FormateurPortraitView portrait={formateur.portrait} shape="portrait" priority />
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {isIaHubFormateurId(formateur.id) ? (
         <FormateurProfileAnimatedFormationsSection

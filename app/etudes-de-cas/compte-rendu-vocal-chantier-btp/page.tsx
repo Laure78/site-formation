@@ -6,7 +6,14 @@ import { JsonLd } from '@/components/JsonLd';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { LINKS } from '@/lib/internal-links';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
-import { OFC_SEC, OFC_SECTION_INNER_ARTICLE } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 const PATH = LINKS.etudesCasCrVocalChantier;
 
@@ -83,21 +90,19 @@ export default function EtudeDeCasCrVocalChantierPage() {
     <div className="ofc-editorial">
       <JsonLd id="schema-article-cr-vocal" schema={articleSchema} />
 
-      <section
-        className={`${OFC_SEC.heroWhite} border-b border-slate-200 ofc-section--divide-0 bg-gradient-to-b from-[#f8fbff] via-white to-white`}
-      >
-        <div className={OFC_SECTION_INNER_ARTICLE}>
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--accent)]">
+      <PublicHeroFrame>
+        <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             Étude de cas · Conduite de travaux
           </p>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
+          <h1 className={PUBLIC_HERO_H1}>
             Compte rendu vocal de chantier avec l&apos;IA
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-slate-600">
+          <p className={PUBLIC_HERO_LEAD}>
             Comment une PME gros œuvre en Île-de-France structure ses CR à partir d&apos;une dictée
             et de l&apos;IA — sans sacrifier la validation métier.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className={PUBLIC_HERO_ACTIONS}>
             <RdvLink className="rounded-xl bg-[var(--accent)] px-6 py-3 font-semibold text-white hover:bg-blue-600" />
             <Link
               href={LINKS.formationConduiteTravauxSuiviChantier}
@@ -107,7 +112,7 @@ export default function EtudeDeCasCrVocalChantierPage() {
             </Link>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <div className="ofc-page-article ofc-editorial">
         <section>

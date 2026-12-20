@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Download, Package } from 'lucide-react';
-import { EnBref } from '@/app/components/EnBref';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
@@ -10,13 +9,19 @@ import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { SchemaHowTo } from '@/components/seo/SchemaHowTo';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import {
   ANTHROPIC_SKILLS_DOCS,
   buildSkillsClaudeBtpPageJsonLd,
   SKILLS_CLAUDE_BTP_CARDS,
   SKILLS_CLAUDE_BTP_CONTROLES,
   SKILLS_CLAUDE_BTP_CONTENT_UPDATED_AT,
-  SKILLS_CLAUDE_BTP_EN_BREF,
   SKILLS_CLAUDE_BTP_FAQ,
   SKILLS_CLAUDE_BTP_IMAGE,
   SKILLS_CLAUDE_BTP_INSTALL_STEPS,
@@ -77,17 +82,16 @@ export default function SkillsClaudeBtpPage() {
         steps={[...SKILLS_CLAUDE_BTP_INSTALL_STEPS]}
       />
 
-      <header className="border-b border-slate-200 bg-[#F2F2F2]">
-        <div className="mx-auto max-w-5xl ofc-px py-10 md:py-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">
+      <PublicHeroFrame as="header">
+        <div className={PUBLIC_HERO_INNER}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             {SKILLS_CLAUDE_BTP_META.eyebrow}
           </p>
-          <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+          <h1 className={PUBLIC_HERO_H1}>
             {SKILLS_CLAUDE_BTP_META.h1}
           </h1>
-          <EnBref text={SKILLS_CLAUDE_BTP_EN_BREF} className="max-w-3xl" />
           <ContentUpdatedLine date={SKILLS_CLAUDE_BTP_CONTENT_UPDATED_AT} className="mt-3 max-w-3xl text-xs text-slate-500" />
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-800 md:text-lg">
+          <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             {SKILLS_CLAUDE_BTP_INTRO.definition}
           </p>
           <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-slate-700">
@@ -109,7 +113,7 @@ export default function SkillsClaudeBtpPage() {
             </a>
           </div>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <main>
         <section

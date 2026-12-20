@@ -51,7 +51,7 @@ export function BlogArticleSplitHero({
           <p className="text-xs text-slate-500">{pdfHint}</p>
         ) : null}
       </div>
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80">
         <Image
           src={imageSrc}
           alt={imageAlt}
