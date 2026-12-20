@@ -9,6 +9,8 @@ import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
@@ -133,12 +135,12 @@ export default function IaAnalyseDceBtpPage() {
       {faqSchema ? <JsonLd id="schema-ia-analyse-dce-faq" schema={faqSchema} /> : null}
 
       <article className="ofc-editorial">
-        <section className={`${OFC_SEC.white} border-b border-slate-200`}>
-          <div className="ofc-section-inner max-w-4xl">
-            <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+        <PublicHeroFrame>
+          <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+            <h1 className={PUBLIC_HERO_H1}>
               Analyser un DCE avec l&apos;IA : la méthode pour le BTP
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            <p className={PUBLIC_HERO_LEAD}>
               Un DCE, c&apos;est souvent des heures de lecture — et le risque de rater une clause
               éliminatoire. L&apos;IA ne décide pas à votre place : elle structure l&apos;analyse pour
               que vous alliez plus vite, sans déléguer le GO / NO GO. Les cabinets de maîtrise
@@ -149,7 +151,7 @@ export default function IaAnalyseDceBtpPage() {
               (CCTP, DPGF, consultation).
             </p>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         <section className={OFC_SEC.muted} aria-labelledby="pieces-dce-ia">
           <div className="ofc-section-inner max-w-4xl">

@@ -9,6 +9,8 @@ import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -120,12 +122,12 @@ export default function IaAnalyseOffresMoePage() {
       {faqSchema ? <JsonLd id="schema-ia-analyse-offres-moe-faq" schema={faqSchema} /> : null}
 
       <article className="ofc-editorial">
-        <section className={`${OFC_SEC.white} border-b border-slate-200`}>
-          <div className="ofc-section-inner max-w-4xl">
-            <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+        <PublicHeroFrame>
+          <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+            <h1 className={PUBLIC_HERO_H1}>
               Analyser et comparer les offres avec l&apos;IA : méthode maîtrise d&apos;œuvre
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            <p className={PUBLIC_HERO_LEAD}>
               Après réception des offres, le goulot d&apos;étranglement est souvent le même : DPGF à
               contrôler, écarts à expliquer, mémoires à croiser avec le RC, puis rapport à rédiger.
               L&apos;IA prépare les tableaux et les brouillons ; le MOE ou l&apos;AMO valide chaque
@@ -152,7 +154,7 @@ export default function IaAnalyseOffresMoePage() {
               {' '}— présentiel en Île-de-France.
             </p>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         <section className={OFC_SEC.muted} aria-labelledby="offres-moe-roles">
           <div className="ofc-section-inner max-w-4xl">

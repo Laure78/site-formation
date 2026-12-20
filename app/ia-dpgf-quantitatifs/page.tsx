@@ -9,6 +9,8 @@ import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -120,12 +122,12 @@ export default function IaDpgfQuantitatifsPage() {
       {faqSchema ? <JsonLd id="schema-ia-dpgf-quantitatifs-faq" schema={faqSchema} /> : null}
 
       <article className="ofc-editorial">
-        <section className={`${OFC_SEC.white} border-b border-slate-200`}>
-          <div className="ofc-section-inner max-w-4xl">
-            <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+        <PublicHeroFrame>
+          <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+            <h1 className={PUBLIC_HERO_H1}>
               DPGF et quantitatifs avec l&apos;IA : méthode MOE et métré
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            <p className={PUBLIC_HERO_LEAD}>
               Un quantitatif mal calé bloque la consultation entière : postes oubliés, unités
               incohérentes, prix forfaitaires incompréhensibles. L&apos;IA accélère la structuration
               et le contrôle croisé — pas le visa des quantités ni le chiffrage. Enchaînements :{' '}
@@ -147,7 +149,7 @@ export default function IaDpgfQuantitatifsPage() {
               .
             </p>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         <section className={OFC_SEC.muted} aria-labelledby="dpgf-types">
           <div className="ofc-section-inner max-w-4xl">
