@@ -1380,6 +1380,42 @@ export const PHOTOS = {
     height: 864,
   },
 
+  /** Pages géo — hero Île-de-France (session présentiel, documents BTP). */
+  geoLandingHeroIdf2026: {
+    src: '/images/cas-clients/cas-client-hub-hero.webp',
+    alt: 'Équipe BTP en atelier autour d’ordinateurs, casques et plans — formation IA',
+    width: 1152,
+    height: 864,
+  },
+  /** Pages géo — hero Nantes (chantier / travaux publics, sans implantation locale). */
+  geoLandingHeroNantes2026: {
+    src: '/images/appels-offres/veille-ao-travaux-v2.webp',
+    alt: 'Chantier de construction avec grue — formation IA BTP en intra-entreprise',
+    width: 1280,
+    height: 720,
+  },
+  /** Pages géo — hero Rennes (PME du bâtiment, documents et IA). */
+  geoLandingHeroRennes2026: {
+    src: '/images/accueil/02-formation-ia-ordinateur-plans.webp',
+    alt: 'Ordinateur, casque et plans — formation IA pour PME du bâtiment',
+    width: 1152,
+    height: 864,
+  },
+  /** Pages géo — hero Bordeaux (conduite de travaux / chantier). */
+  geoLandingHeroBordeaux2026: {
+    src: '/images/cas-clients/cas-client-moex-logements.webp',
+    alt: 'Conducteur de travaux consulte une tablette sur un chantier de logements',
+    width: 1152,
+    height: 864,
+  },
+  /** Pages géo — hero Lyon (bureau d’études / maîtrise d’œuvre). */
+  geoLandingHeroLyon2026: {
+    src: '/images/cas-clients/cas-client-moe-plans-bureau.webp',
+    alt: 'Professionnels examinent des plans de bâtiment au bureau — maîtrise d’œuvre',
+    width: 1152,
+    height: 864,
+  },
+
 };
 
 export type PhotoKey = keyof typeof PHOTOS;

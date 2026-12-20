@@ -9,12 +9,14 @@ function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }
   const initialObjet = searchParams.get('objet');
   const formationHint = searchParams.get('formation');
   const initialMetier = searchParams.get('metier');
+  const initialLocation = searchParams.get('location');
 
   return (
     <ContactFormSection
       initialObjet={initialObjet}
       formationHint={formationHint}
       initialMetier={initialMetier}
+      initialLocation={initialLocation}
       density={density}
     />
   );

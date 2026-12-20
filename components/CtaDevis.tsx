@@ -41,7 +41,7 @@ export function CtaDevis({
         trackContactCtaClick('devis');
         onClick?.(event);
       }}
-      aria-label={CTA_DEVIS_LABEL}
+      aria-label={typeof children === 'string' && children.trim() ? children : CTA_DEVIS_LABEL}
       {...rest}
     >
       {children ?? CTA_DEVIS_LABEL}

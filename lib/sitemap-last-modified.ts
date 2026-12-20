@@ -183,6 +183,32 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/formation-ia-btp-ile-de-france': [
     'app/formation-ia-btp-ile-de-france/page.tsx',
     'lib/departement-pages/index.ts',
+    'lib/geo-landing-config.ts',
+    'components/formation-geo/GeoFormationLandingPage.tsx',
+  ],
+  '/formation-ia-btp-nantes': [
+    'app/formation-ia-btp-nantes/page.tsx',
+    'lib/geo-landing-config.ts',
+    'lib/metro-formation-pages-config.ts',
+    'components/formation-geo/GeoFormationLandingPage.tsx',
+  ],
+  '/formation-ia-btp-rennes': [
+    'app/formation-ia-btp-rennes/page.tsx',
+    'lib/geo-landing-config.ts',
+    'lib/metro-formation-pages-config.ts',
+    'components/formation-geo/GeoFormationLandingPage.tsx',
+  ],
+  '/formation-ia-btp-bordeaux': [
+    'app/formation-ia-btp-bordeaux/page.tsx',
+    'lib/geo-landing-config.ts',
+    'lib/metro-formation-pages-config.ts',
+    'components/formation-geo/GeoFormationLandingPage.tsx',
+  ],
+  '/formation-ia-btp-lyon': [
+    'app/formation-ia-btp-lyon/page.tsx',
+    'lib/geo-landing-config.ts',
+    'lib/metro-formation-pages-config.ts',
+    'components/formation-geo/GeoFormationLandingPage.tsx',
   ],
   '/formation-ia-paris': ['app/formation-ia-paris/page.tsx'],
   '/formation-ia-btp-seine-et-marne-77': [

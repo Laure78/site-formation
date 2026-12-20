@@ -12,7 +12,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formation-ia-btp': '2026-12-19',
   '/formations': '2026-12-19',
   '/formations/ia-batiment-travaux-publics': '2026-12-18',
-  '/formation-ia-btp-ile-de-france': '2026-12-19',
+  '/formation-ia-btp-ile-de-france': '2026-12-20',
   '/formation-ia-construction': '2026-12-18',
   '/formation-ia-paris': '2026-12-19',
   '/formation-ia-travaux-publics': '2026-12-18',
@@ -38,10 +38,10 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formateurs/laure-olivie': '2026-12-18',
   '/formateurs/louis-n': '2026-12-18',
   '/formateurs/christophe-d': '2026-12-18',
-  '/formation-ia-btp-bordeaux': '2026-12-19',
-  '/formation-ia-btp-lyon': '2026-12-19',
-  '/formation-ia-btp-nantes': '2026-12-19',
-  '/formation-ia-btp-rennes': '2026-12-19',
+  '/formation-ia-btp-bordeaux': '2026-12-20',
+  '/formation-ia-btp-lyon': '2026-12-20',
+  '/formation-ia-btp-nantes': '2026-12-20',
+  '/formation-ia-btp-rennes': '2026-12-20',
 } as const satisfies Record<string, ContentUpdatedDate>;
 
 /** Fiches `/formateurs/[slug]` — alignées sur la source profils. */

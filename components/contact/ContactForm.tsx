@@ -28,7 +28,10 @@ import {
 } from '@/lib/ga4-analytics';
 import { ContactFormationHint } from '@/components/landing/ContactFormationHint';
 import { FORMATION_FORMAT_OPTIONS } from '@/lib/business-delivery';
-import { FORMATION_LOCATION_OPTIONS } from '@/lib/service-areas';
+import {
+  FORMATION_LOCATION_OPTIONS,
+  formationLocationLabel,
+} from '@/lib/service-areas';
 
 const fieldClassBase =
   'mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-4 text-[#0F172A] focus:border-[#377CF3] focus:outline-none focus:ring-2 focus:ring-[#377CF3]/30';
@@ -43,6 +46,8 @@ type ContactFormProps = {
   formationHint?: string | null;
   /** Métier concerné — préremplit le champ participantRole. */
   initialMetier?: string | null;
+  /** Lieu de formation — valeur `FORMATION_LOCATION_OPTIONS` ou libellé. */
+  initialLocation?: string | null;
   /** Message prérempli (sélection modules parcours). */
   initialMessage?: string | null;
   messagePlaceholder?: string | null;
@@ -56,6 +61,7 @@ export function ContactForm({
   initialObjet,
   formationHint,
   initialMetier,
+  initialLocation,
   initialMessage,
   messagePlaceholder,
   needExample,
@@ -75,7 +81,9 @@ export function ContactForm({
   const [subject, setSubject] = useState<ContactSubjectValue>(
     isValidSubject(initialObjet) ? initialObjet : 'devis',
   );
-  const [locationDept, setLocationDept] = useState('');
+  const [locationDept, setLocationDept] = useState(
+    () => formationLocationLabel(initialLocation ?? '') ?? '',
+  );
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);

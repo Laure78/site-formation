@@ -90,6 +90,10 @@ const RESSOURCES_TITLES: Record<string, string> = {
 
 const GEO_BTP_REGIONAL_TITLES: Record<string, string> = {
   '/formation-ia-btp-ile-de-france': 'Formation IA BTP Île-de-France',
+  '/formation-ia-btp-nantes': 'Formation IA BTP Nantes',
+  '/formation-ia-btp-rennes': 'Formation IA BTP Rennes',
+  '/formation-ia-btp-bordeaux': 'Formation IA BTP Bordeaux',
+  '/formation-ia-btp-lyon': 'Formation IA BTP Lyon',
 };
 
 /** Pages hors catalogues / géo / métier — libellés pour le fil global. */
