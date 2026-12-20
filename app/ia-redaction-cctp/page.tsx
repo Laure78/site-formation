@@ -9,6 +9,8 @@ import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -120,12 +122,12 @@ export default function IaRedactionCctpPage() {
       {faqSchema ? <JsonLd id="schema-ia-redaction-cctp-faq" schema={faqSchema} /> : null}
 
       <article className="ofc-editorial">
-        <section className={`${OFC_SEC.white} border-b border-slate-200`}>
-          <div className="ofc-section-inner max-w-4xl">
-            <h1 className="mt-6 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+        <PublicHeroFrame>
+          <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+            <h1 className={PUBLIC_HERO_H1}>
               Rédiger un CCTP avec l&apos;IA : méthode pour la maîtrise d&apos;œuvre
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            <p className={PUBLIC_HERO_LEAD}>
               Rédiger un CCTP, c&apos;est prescrire sans ambiguïté ce que les entreprises doivent exécuter.
               L&apos;IA ne signe pas le document : elle vous aide à structurer, reformuler et contrôler — vous
               validez chaque article avant diffusion. En présentiel en Île-de-France, la{' '}
@@ -139,7 +141,7 @@ export default function IaRedactionCctpPage() {
               reprennent cette méthode sur vos trames réelles.
             </p>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         <section className={OFC_SEC.muted} aria-labelledby="cctp-moe-ia">
           <div className="ofc-section-inner max-w-4xl">
