@@ -16,6 +16,8 @@ import {
 import { getContactPageJsonLd } from '@/lib/schema-contact-page';
 import { createPageMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_INNER } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -34,8 +36,9 @@ export default function ContactPage() {
     <>
       <JsonLd id="schema-contact-page" schema={getContactPageJsonLd()} />
 
-      <div className="mx-auto max-w-[80rem] ofc-px pt-3">
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
           <header className="min-w-0 space-y-4" aria-labelledby="contact-hero-title">
             <ContactPageIntroHeader />
             <Suspense fallback={null}>
@@ -47,7 +50,8 @@ export default function ContactPage() {
             <ContactPageCalendlyAside />
           </div>
         </div>
-      </div>
+        </div>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

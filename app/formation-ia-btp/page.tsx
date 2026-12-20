@@ -47,6 +47,13 @@ import { Reveal, RevealGroup } from '@/components/motion/Reveal';
 import { OFC_EDITORIAL } from '@/lib/ofc-interaction-classes';
 import { OFC_PAGE_ARTICLE_NARROW } from '@/lib/ofc-page-classes';
 import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 export const revalidate = 3600;
 const PATH = FORMATION_IA_BTP_PILLAR_PATH;
 
@@ -200,13 +207,13 @@ export default function FormationIaBtpPillarPage() {
       <JsonLd id="schema-formation-ia-btp-breadcrumb" schema={breadcrumbJsonLd} />
       <JsonLd id="schema-formation-ia-btp-webpage" schema={webPageJsonLd} />
 
-      <header className={`${OFC_SEC.hero} border-b border-slate-200 ofc-section--divide-0`}>
-        <div className={`${OFC_SECTION_INNER} max-w-4xl`}>
+      <PublicHeroFrame as="header">
+        <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
           <div className="text-center md:text-left">
-            <p className="text-sm font-medium uppercase tracking-wide text-[var(--accent)]">
+            <p className={PUBLIC_HERO_EYEBROW}>
               Laure Olivié · Organisme certifié Qualiopi · Constructys
             </p>
-            <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
+            <h1 className={PUBLIC_HERO_H1}>
               {FORMATION_IA_BTP_PILLAR_H1}
             </h1>
             <ContentUpdatedLine
@@ -302,7 +309,7 @@ export default function FormationIaBtpPillarPage() {
             </div>
           </div>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

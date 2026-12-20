@@ -1,5 +1,7 @@
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import Link from 'next/link';
 import {
   Check,
@@ -220,26 +222,26 @@ export default function CasUsageIABTPPage() {
       <JsonLd id="schema-faq-page" schema={faqSchema} />
 
       {/* Hero Article */}
-      <section className="border-b border-slate-200 bg-gradient-to-br from-[var(--accent)] to-blue-800 ofc-band">
-        <div className="ofc-section-inner max-w-4xl">
-          <div className="mb-4 flex flex-wrap items-center gap-4 text-sm text-blue-100">
-            <span className="rounded-full bg-white/20 px-4 py-1 backdrop-blur-sm">Guide 2026</span>
+      <PublicHeroFrame>
+        <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+          <div className="mb-4 flex flex-wrap items-center gap-4 text-sm text-[#475569]">
+            <span className="rounded-full bg-white/90 px-4 py-1 ring-1 ring-[#DCE4EF]/80">Guide 2026</span>
             <span>Par Laure Olivié</span>
             <span>•</span>
             <span>17 mars 2026</span>
             <span>•</span>
             <span>Lecture : 12 min</span>
           </div>
-          <h1 className="font-display text-2xl font-bold text-white md:text-2xl">
+          <h1 className={PUBLIC_HERO_H1}>
             IA dans le BTP : 10 cas d'usage concrets (2026)
           </h1>
-          <p className="mt-6 text-xl leading-relaxed text-blue-50">
+          <p className={PUBLIC_HERO_LEAD}>
             Découvrez 10 applications pratiques de l&apos;intelligence artificielle
             dans les entreprises du bâtiment et des travaux publics.
             Exemples concrets, cas terrain, priorisation pour décider.
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 
