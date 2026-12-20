@@ -22,6 +22,19 @@ import {
   guideRepondreAoPdfPublicSummary,
   guideRepondreAoRegulatoryVerifiedLabel,
 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_LEAD_WIDE,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const GUIDE = GUIDE_REPONDRE_AO_BTP_OFC_2026;
 const PATH = GUIDE.path;
@@ -185,22 +198,22 @@ export default function GuideRepondreAoBtpOfc2026Page() {
       <JsonLd id="schema-guide-repondre-ao-learning" schema={learningResourceJsonLd} />
       {faqSchema ? <JsonLd id="schema-guide-repondre-ao-faq" schema={faqSchema} /> : null}
 
-      <section className="bg-[#377CF3] text-white" aria-labelledby="hero-guide-repondre-ao">
-        <div className="ofc-section-inner grid gap-10 py-10 md:items-center md:gap-12 md:py-12 lg:grid-cols-2">
-          <div className="min-w-0">
-            <p className="text-base font-semibold uppercase tracking-[0.12em] text-white/80 md:text-lg">
+      <PublicHeroFrame labelledBy="hero-guide-repondre-ao">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className="text-base font-semibold uppercase tracking-[0.12em] text-[#377CF3] md:text-lg">
               Ressource gratuite · PDF
             </p>
             <h1
               id="hero-guide-repondre-ao"
-              className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight md:text-4xl"
+              className={`${PUBLIC_HERO_H1} max-w-3xl`}
             >
               Répondre à un appel d&apos;offres dans le BTP
             </h1>
-            <p className="mt-3 max-w-2xl text-lg font-medium leading-relaxed text-white/95 md:text-xl">
+            <p className={`${PUBLIC_HERO_LEAD_WIDE} font-medium text-[#0B1220]`}>
               {GUIDE.heroSubtitle}
             </p>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl">
+            <p className={PUBLIC_HERO_LEAD_WIDE}>
               La méthode en 5 étapes pour remettre une offre solide, les fonctions de chaque outil pour
               analyser le DCE et rédiger le mémoire technique, et les tutos Projets et Skills pas à pas.
             </p>
@@ -208,16 +221,16 @@ export default function GuideRepondreAoBtpOfc2026Page() {
               <a
                 href={FILE_HREF}
                 download
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-base font-semibold text-[#377CF3] transition hover:bg-slate-100"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-6 py-3.5 text-base font-semibold text-white"
               >
                 <Download className="h-5 w-5" aria-hidden />
                 Télécharger le PDF
               </a>
-              <CtaButton origin="ressources-guide-repondre-ao-btp-ofc-2026-hero" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10" />
+              <CtaButton origin="ressources-guide-repondre-ao-btp-ofc-2026-hero" className="inline-flex items-center gap-2 rounded-lg border border-[#377CF3] bg-white px-6 py-3.5 text-base font-semibold text-[#377CF3] transition hover:bg-[#EFF6FF]" />
             </div>
           </div>
-          <figure className="mx-auto w-full max-w-xl lg:mx-0 lg:justify-self-end">
-            <div className="overflow-hidden rounded-2xl bg-white/95 p-1 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.25)] ring-4 ring-white/30">
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={PUBLIC_HERO_IMAGE_FRAME}>
               <Image
                 src={THUMB.src}
                 alt={THUMB.alt}
@@ -231,7 +244,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
             </div>
           </figure>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

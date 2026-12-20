@@ -18,6 +18,13 @@ import { buildAoCollectionJsonLd } from '@/lib/ao/schema';
 import { getFAQSchema } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { SITE } from '@/lib/site-config';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 export async function AoFamillePage({ famille }: { famille: AoFamille }) {
   const avis = await listAvis({
@@ -50,29 +57,25 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
       <JsonLd data={jsonLd} />
       <JsonLd data={getFAQSchema(faq)} />
 
-      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-12">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
             </Link>
           </p>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
+          <p className={`mt-4 ${PUBLIC_HERO_EYEBROW}`}>
             CPV {cpv} · avis en cours
           </p>
-          <h1 className="font-display mt-3 max-w-3xl text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.25rem] md:leading-tight">
+          <h1 className={`${PUBLIC_HERO_H1} max-w-3xl`}>
             {AO_FAMILLE_H1[famille]}
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-ofc-ink-muted">
+          <p className={PUBLIC_HERO_LEAD}>
             {avis.length} avis en cours · mise à jour {formatDateFr(maj)}.
           </p>
           <AoSourceBadges />
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="mx-auto max-w-6xl px-4 py-8 md:py-12">
         <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">

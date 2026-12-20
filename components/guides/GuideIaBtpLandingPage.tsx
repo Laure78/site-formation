@@ -24,6 +24,17 @@ import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { PHOTOS } from '@/lib/photos';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import styles from './GuideIaBtpLanding.module.css';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const PROSE =
   'max-w-[42rem] text-base leading-relaxed text-[#42526B] [&_strong]:font-semibold [&_strong]:text-[#0B1220]';
@@ -42,20 +53,20 @@ export function GuideIaBtpLandingPage() {
 
   return (
     <div className="bg-white [&_a]:scroll-mt-28 [&_button]:scroll-mt-28 [&_summary]:scroll-mt-28">
-      <section className="border-b border-[#DAE3F0] bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white">
-        <div className={`ofc-px py-5 sm:py-8 md:py-12 ${styles.shell}`}>
-          <div className={styles.heroGrid}>
-            <div className="min-w-0">
-              <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${styles.accent}`}>
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
+          <div className={PUBLIC_HERO_GRID}>
+            <div className={PUBLIC_HERO_COPY}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {GUIDE_IA_BTP.editionLabel}
               </p>
-              <h1 className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-[#0B1220] sm:mt-3 sm:text-[2rem] md:text-5xl">
+              <h1 className={PUBLIC_HERO_H1}>
                 {GUIDE_IA_BTP_H1}
               </h1>
-              <p className="mt-2 max-w-2xl text-base font-semibold leading-snug text-[#0B1220] sm:mt-3 sm:text-lg md:text-xl">
+              <p className="mt-3 max-w-lg text-base font-semibold leading-snug text-[#0B1220] md:text-[1.05rem]">
                 {GUIDE_IA_BTP_SUBTITLE}
               </p>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#42526B] sm:mt-4">
+              <p className={PUBLIC_HERO_LEAD}>
                 {GUIDE_IA_BTP_ACCROCHE}
               </p>
               <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center">
@@ -80,8 +91,8 @@ export function GuideIaBtpLandingPage() {
               </p>
             </div>
 
-            <figure className="mx-auto w-full max-w-[220px] lg:mx-0 lg:max-w-[260px]">
-              <div className="overflow-hidden rounded-xl border border-[#DAE3F0] bg-[#F7F9FC] p-3 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
+            <figure className={`${PUBLIC_HERO_MEDIA} max-w-[260px]`}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-[#F7F9FC] p-3`}>
                 <Image
                   src={GUIDE_IA_BTP.coverPath}
                   alt={GUIDE_IA_BTP.coverAlt}
@@ -123,7 +134,7 @@ export function GuideIaBtpLandingPage() {
             Lecture du guide : {GUIDE_IA_BTP.readingMinutes} min
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

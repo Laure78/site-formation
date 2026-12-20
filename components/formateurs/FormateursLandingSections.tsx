@@ -30,6 +30,19 @@ import {
 } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const ACCENT = 'text-[#377CF3]';
 const INK = 'text-[#101936]';
@@ -59,30 +72,28 @@ export function FormateursHeroSection() {
   const H = FORMATEURS_PAGE_HERO;
 
   return (
-    <section
-      className="formateurs-page-hero formateurs-hub-hero relative overflow-x-hidden border-b border-[#DAE3F0]/80 bg-gradient-to-b from-[#F5F9FF] via-white to-white"
-      aria-labelledby="formateurs-h1"
+    <PublicHeroFrame
+      labelledBy="formateurs-h1"
+      className="formateurs-page-hero formateurs-hub-hero"
     >
-      <div className={`${OFC_SECTION_INNER} formateurs-hub-hero__inner pt-2`}>
-        <div className="grid min-w-0 gap-10 py-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-12">
-          <RevealShell className="min-w-0 order-1" as="div">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">
+      <div className={`${PUBLIC_HERO_INNER} formateurs-hub-hero__inner`}>
+        <div className={PUBLIC_HERO_GRID}>
+          <RevealShell className={`${PUBLIC_HERO_COPY} order-1`} as="div">
+            <p className={PUBLIC_HERO_EYEBROW}>
               Équipe pédagogique · IA BTP
             </p>
             <h1
               id="formateurs-h1"
-              className={`formateurs-hub-hero__title mt-3 ${OFC_TYPE_HERO} text-pretty ${INK}`}
+              className={`formateurs-hub-hero__title ${PUBLIC_HERO_H1}`}
             >
               {H.titleBefore}
               <span className={ACCENT}>{H.titleHighlight}</span>
               {H.titleAfter}
             </h1>
-            <p
-              className={`formateurs-hub-hero__lead mt-4 ${OFC_TYPE_BODY} max-w-xl text-ofc-ink-muted text-pretty`}
-            >
+            <p className={`formateurs-hub-hero__lead ${PUBLIC_HERO_LEAD}`}>
               {H.intro}
             </p>
-            <div className="formateurs-hub-hero__actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className={`formateurs-hub-hero__actions ${PUBLIC_HERO_ACTIONS}`}>
               <Link
                 href="#formateurs-profiles"
                 className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
@@ -112,22 +123,20 @@ export function FormateursHeroSection() {
             delay={60}
             as="figure"
           >
-            <div className="relative w-full max-w-[min(100%,32rem)] overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-sm ring-1 ring-[#377CF3]/8 lg:max-w-none">
-              <div className="relative aspect-[5/4] w-full sm:aspect-[16/11]">
-                <Image
-                  src={HERO_IMAGE.src}
-                  alt={HERO_IMAGE.alt}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  priority
-                />
-              </div>
+            <div className={`${PUBLIC_HERO_MEDIA} ${PUBLIC_HERO_IMAGE_FRAME} aspect-[5/4] sm:aspect-[16/11]`}>
+              <Image
+                src={HERO_IMAGE.src}
+                alt={HERO_IMAGE.alt}
+                fill
+                className={PUBLIC_HERO_IMAGE}
+                sizes="(max-width: 1024px) 90vw, 480px"
+                priority
+              />
             </div>
           </RevealShell>
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }
 

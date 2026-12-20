@@ -4,6 +4,19 @@ import { BadgeCheck } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { PHOTOS } from '@/lib/photos';
 import { FC_CTA_PRIMARY, FC_CTA_SECONDARY } from '@/lib/financement-constructys-ui';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const ANCHOR_ETAPES = '#etapes-financement';
 
@@ -11,27 +24,21 @@ export function FinancementConstructysHero() {
   const photo = PHOTOS.financementConstructysHero2026;
 
   return (
-    <section
-      className="financement-constructys-hero relative overflow-hidden bg-gradient-to-b from-[#EAF3FF]/45 via-white to-white ofc-px pt-8 pb-10 lg:pt-10 lg:pb-12"
-      aria-labelledby="financement-hero-title"
-    >
-      <div className="relative mx-auto grid max-w-[80rem] min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.39fr)_minmax(0,0.61fr)] lg:gap-10">
-        <div className="min-w-0 text-center lg:text-left">
-          <p className="inline-flex rounded-full bg-[#EAF3FF] px-3.5 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-[#2563EB] sm:text-[0.7rem]">
+    <PublicHeroFrame labelledBy="financement-hero-title" className="financement-constructys-hero">
+      <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+        <div className={PUBLIC_HERO_COPY}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             Financement OPCO · Constructys · 2027
           </p>
-          <h1
-            id="financement-hero-title"
-            className="mt-4 font-display text-[clamp(1.625rem,1.1rem+1.55vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-[#081943]"
-          >
+          <h1 id="financement-hero-title" className={PUBLIC_HERO_H1}>
             Financer votre formation{' '}
             <span className="text-[#377CF3]">IA BTP</span> avec Constructys
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-[#64748B] lg:mx-0 lg:text-base">
+          <p className={PUBLIC_HERO_LEAD}>
             Conditions, plafonds et démarches pour les entreprises du bâtiment et des travaux
             publics.
           </p>
-          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+          <div className={PUBLIC_HERO_ACTIONS}>
             <CtaVisio src="financement-constructys-hero" className={`${FC_CTA_PRIMARY} w-full sm:w-auto`} />
             <Link href={ANCHOR_ETAPES} className={`${FC_CTA_SECONDARY} w-full sm:w-auto`}>
               Voir les démarches
@@ -39,16 +46,16 @@ export function FinancementConstructysHero() {
           </div>
         </div>
 
-        <figure className="financement-constructys-hero__figure relative mx-auto w-full min-w-0 lg:mx-0">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EAF3FF] shadow-[0_16px_48px_-20px_rgba(8,25,67,0.22)] ring-1 ring-[#D7E5F7]">
+        <figure className={`financement-constructys-hero__figure ${PUBLIC_HERO_MEDIA}`}>
+          <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[4/3] w-full bg-[#EAF3FF]`}>
             <Image
               src={photo.src}
               alt={photo.alt}
               title={photo.title}
               fill
               priority
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 61vw"
+              className={PUBLIC_HERO_IMAGE}
+              sizes="(max-width: 1024px) 90vw, 480px"
               quality={82}
             />
           </div>
@@ -61,7 +68,7 @@ export function FinancementConstructysHero() {
           </p>
         </figure>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }
 

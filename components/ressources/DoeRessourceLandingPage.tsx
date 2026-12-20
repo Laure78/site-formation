@@ -67,6 +67,17 @@ import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import type { TutoData } from '@/lib/tutos/types';
 import { MapPin, Timer, Users } from 'lucide-react';
@@ -94,22 +105,20 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
   return (
     <div className="accueil-maquette min-h-screen bg-white">
       {/* Bloc 1 — Hero */}
-      <section id="doe-hero" className="relative overflow-hidden bg-white" aria-labelledby="doe-h1">
-        <div
-          className={`${OFC_SECTION_INNER} accueil-maquette__inner relative py-8 md:py-10`}
-        >
-          <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] lg:gap-10">
-            <div className="min-w-0">
-              <p className="inline-block rounded-full bg-[#EAF3FF] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#081A3D] sm:text-[11px]">
+      <PublicHeroFrame labelledBy="doe-h1">
+        <div className={PUBLIC_HERO_INNER}>
+          <div className={`${PUBLIC_HERO_GRID} items-start`}>
+            <div className={PUBLIC_HERO_COPY}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {DOE_HERO_LABEL}
               </p>
               <h1
                 id="doe-h1"
-                className="mt-3 font-display text-[clamp(1.35rem,1rem+1.2vw,2rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance"
+                className={PUBLIC_HERO_H1}
               >
                 {DOE_H1}
               </h1>
-              <p className="mt-3 max-w-xl text-[0.875rem] leading-[1.55] text-ofc-ink-muted md:text-[0.9375rem]">
+              <p className={PUBLIC_HERO_LEAD}>
                 {tuto.subtitle}
               </p>
               <p className="mt-3 text-xs leading-relaxed text-ofc-ink-muted md:text-sm">{DOE_EN_BREF}</p>
@@ -148,8 +157,8 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
                 </p>
               </div>
             </div>
-            <figure className="mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-[340px]">
-              <div className="overflow-hidden rounded-2xl bg-[#F5F9FF] shadow-ofc-md ring-1 ring-[#DAE3F0]">
+            <figure className={PUBLIC_HERO_MEDIA}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-[#F5F9FF]`}>
                 <Image
                   src={hero.src}
                   alt={hero.alt}
@@ -164,7 +173,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
             </figure>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* Bloc 2 — Chiffres clés */}
       <section className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-4 md:py-5" aria-label="Le tutoriel en un coup d’œil">

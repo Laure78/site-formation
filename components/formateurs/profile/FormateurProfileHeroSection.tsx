@@ -12,7 +12,16 @@ import type { FormateurProfile } from '@/lib/formateurs';
 import { formateurPrimarySpecialty } from '@/lib/formateurs';
 import { FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME } from '@/components/formateurs/profile/formateur-profile-section-styles';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY, OFC_TYPE_BODY } from '@/lib/ofc-interaction-classes';
-import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 type Props = {
   formateur: FormateurProfile;
@@ -54,21 +63,18 @@ export function FormateurProfileHeroSection({
       : `Portrait de ${fullName}, ${specialty}`;
 
   return (
-    <section
-      className="relative overflow-hidden border-b border-[#DAE3F0]/80 bg-gradient-to-b from-[#F5F9FF] via-white to-white"
-      aria-labelledby={h1Id}
-    >
-      <div className={`${OFC_SECTION_INNER} relative max-w-6xl py-8 md:py-10`}>
+    <PublicHeroFrame labelledBy={h1Id}>
+      <div className={PUBLIC_HERO_INNER}>
         <FormateurProfileBreadcrumb currentName={fullName} />
         <ContentUpdatedLine className="mt-3" date={FORMATEUR_PROFILE_CONTENT_UPDATED_AT} />
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)] lg:items-start lg:gap-12">
-          <div className="min-w-0 order-2 lg:order-1">
-            <p className="inline-flex rounded-full bg-[#EAF3FF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#377CF3] ring-1 ring-[#377CF3]/15">
+        <div className={`mt-6 ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>
               {badge}
             </p>
             <h1
               id={h1Id}
-              className="mt-3 font-display text-3xl font-bold leading-tight text-[#101936] text-pretty sm:text-4xl"
+              className={PUBLIC_HERO_H1}
             >
               {h1}
             </h1>
@@ -84,7 +90,7 @@ export function FormateurProfileHeroSection({
               </p>
             ))}
             {afterPresentation ? <div className="mt-5">{afterPresentation}</div> : null}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className={PUBLIC_HERO_ACTIONS}>
               {conversion === 'custom' && primaryCta ? (
                 <>
                   <Link
@@ -111,7 +117,7 @@ export function FormateurProfileHeroSection({
             </div>
           </div>
           <div
-            className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} order-1 mx-auto w-full max-w-[260px] lg:order-2 lg:mx-0`}
+            className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} ${PUBLIC_HERO_MEDIA} max-w-[260px]`}
           >
             <FormateurPortraitView
               portrait={
@@ -127,6 +133,6 @@ export function FormateurProfileHeroSection({
           </div>
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

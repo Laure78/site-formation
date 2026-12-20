@@ -8,6 +8,13 @@ import {
   RETOURS_FORMATIONS_HUB_LINKS,
 } from '@/lib/retours-formations';
 import { LINKS } from '@/lib/internal-links';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 export function RetoursFormationsHubPageContent() {
   const interventions = getPublishedRetoursFormations();
@@ -15,30 +22,27 @@ export function RetoursFormationsHubPageContent() {
 
   return (
     <div className="accueil-maquette min-h-screen bg-white">
-      <section
-        className="relative overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white"
-        aria-labelledby="retours-formations-h1"
-      >
-        <div className={`${OFC_SECTION_INNER} relative py-10 md:py-14`}>
-          <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
+      <PublicHeroFrame labelledBy="retours-formations-h1">
+        <div className={PUBLIC_HERO_INNER}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             Formations IA BTP · Interventions professionnelles
           </p>
           <h1
             id="retours-formations-h1"
-            className="mt-4 max-w-3xl font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.35rem)] font-extrabold leading-[1.12] tracking-tight text-[#081A3D] text-balance"
+            className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
             Retours de formation et interventions IA BTP
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ofc-ink-muted">
+          <p className={`${PUBLIC_HERO_LEAD} max-w-2xl`}>
             Laure Olivié accompagne les PME du bâtiment et des travaux publics dans l’intégration de l’intelligence
             artificielle à leurs pratiques professionnelles. Organisme de formation certifié Qualiopi, organisme de formation Laure Olivié propose des formations IA en présentiel en Île-de-France.
           </p>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ofc-ink-muted">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
             Cette rubrique présente les retours de formation, ateliers et interventions professionnelles autour de
             ChatGPT, Claude et des usages métier de l’intelligence artificielle dans la construction.
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="border-t border-slate-100 bg-white py-10 md:py-14" aria-labelledby="grille-interventions">
         <div className={`${OFC_SECTION_INNER}`}>

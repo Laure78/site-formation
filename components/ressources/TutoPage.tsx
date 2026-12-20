@@ -24,6 +24,18 @@ import type {
 import { tutoDownloadLabel } from '@/lib/tutos/types';
 import { computeHeroLearnAnchorIds } from '@/lib/tutos/hero-anchors';
 import { FormationAssocieeMoeLigne } from '@/components/FormationAssocieeMoeLigne';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 /** Tutos ressources reliés au cluster MOE — ligne « Formation associée ». */
 const TUTO_RESSOURCE_FORMATION_MOE_SLUGS = new Set([
@@ -363,16 +375,16 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
       <JsonLd id={`schema-tuto-${tuto.slug}`} data={graph} />
 
       {/* Hero */}
-      <section className="border-b border-slate-200 bg-[#F2F2F2]" aria-labelledby={`hero-${tuto.slug}`}>
-        <div className="ofc-section-inner pb-8 pt-8 md:pb-10 md:pt-10">
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(240px,320px)] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_360px]">
-            <div className="order-2 min-w-0 lg:order-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#377CF3]">
+      <PublicHeroFrame labelledBy={`hero-${tuto.slug}`}>
+        <div className={PUBLIC_HERO_INNER}>
+          <div className={`${PUBLIC_HERO_GRID} items-start`}>
+            <div className={PUBLIC_HERO_COPY}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {tuto.eyebrow}
               </p>
               <h1
                 id={`hero-${tuto.slug}`}
-                className="mt-3 font-display text-2xl font-bold leading-tight text-[#377CF3] md:text-[1.75rem] lg:text-2xl"
+                className={PUBLIC_HERO_H1}
               >
                 {tuto.title}
               </h1>
@@ -383,7 +395,7 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
                   ))}
                 </EnBref>
               ) : null}
-              <p className="mt-4 italic text-slate-700 md:text-lg">{tuto.subtitle}</p>
+              <p className={`${PUBLIC_HERO_LEAD} italic`}>{tuto.subtitle}</p>
 
               {/* Encadré bleu plein "CE QUE TU VAS APPRENDRE" */}
               <div className="mt-8 rounded-2xl bg-[#377CF3] p-6 text-white shadow-lg md:p-8">
@@ -413,7 +425,7 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
                 </ul>
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap">
+              <div className={`${PUBLIC_HERO_ACTIONS} sm:items-center`}>
                 <DownloadButton href={pdfUrl} variant="primary" label={downloadLabel} />
                 <p className="text-sm text-slate-600">
                   Tutoriel gratuit — sans inscription
@@ -456,12 +468,12 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
             </div>
 
             {tuto.heroImage ? (
-              <figure className="order-1 mx-auto w-full max-w-xs sm:max-w-sm lg:order-2 lg:mx-0 lg:max-w-none lg:sticky lg:top-28">
+              <figure className={`${PUBLIC_HERO_MEDIA} lg:sticky lg:top-28`}>
                 <div
                   className={
                     tuto.heroImage.width > tuto.heroImage.height
-                      ? 'overflow-hidden rounded-2xl shadow-[0_20px_48px_-16px_rgba(55,124,243,0.22)] ring-1 ring-slate-200'
-                      : 'overflow-hidden rounded-full shadow-[0_20px_48px_-16px_rgba(55,124,243,0.22)] ring-4 ring-white'
+                      ? PUBLIC_HERO_IMAGE_FRAME
+                      : 'overflow-hidden rounded-full shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80'
                   }
                 >
                   <Image
@@ -479,7 +491,7 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
             ) : null}
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

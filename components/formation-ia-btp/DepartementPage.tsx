@@ -13,6 +13,7 @@ import { ContextualLinksSection } from '@/components/layout/ContextualLinksSecti
 import { VoirAussi } from '@/components/VoirAussi';
 import { DepartementFormatriceSiege } from '@/components/formation-ia-btp/DepartementFormatriceSiege';
 import { DepartementCasUsageStandard } from '@/components/formation-ia-btp/DepartementCasUsageStandard';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import { TemoignagesRegion } from '@/components/formation-ia-btp/TemoignagesRegion';
 import type { DepartementPageData } from '@/lib/departement-pages/types';
 import { deptLocatif } from '@/lib/formation-ia-btp-dept-grammar';
@@ -34,6 +35,12 @@ import {
   OFC_SEC,
   OFC_SECTION_INNER_ARTICLE,
 } from '@/lib/ofc-section-classes';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD_WIDE,
+} from '@/lib/public-hero-frame';
 import { buildDeptMetaDescription } from '@/lib/meta-description';
 import { buildIdfDeptPageTitle } from '@/lib/seo-geo-keywords';
 
@@ -128,8 +135,8 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
       <JsonLd id={`schema-dept-${data.code}-faq`} schema={faqSchema} />
 
       {/* 1. Breadcrumb + H1 */}
-      <section className={OFC_SEC.white}>
-        <div className="mx-auto max-w-4xl">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <Breadcrumb
             items={[
               { label: 'Accueil', href: LINKS.home },
@@ -138,14 +145,13 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
             ]}
             jsonLdId={`breadcrumb-dept-${data.code}`}
           />
-          <h1 className="font-display mt-6 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-            {h1}
-          </h1>
-
-          {/* 2. Chapô */}
-          <p className="mt-6 text-lg leading-relaxed text-slate-700 md:text-xl">{data.accroche}</p>
+          <div className={`${PUBLIC_HERO_COPY} mt-6`}>
+            <h1 className={`${PUBLIC_HERO_H1} mt-0`}>{h1}</h1>
+            {/* 2. Chapô */}
+            <p className={PUBLIC_HERO_LEAD_WIDE}>{data.accroche}</p>
+          </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* 3. Villes & secteurs */}
       <section className={OFC_SEC.muted}>

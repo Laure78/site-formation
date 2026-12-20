@@ -6,6 +6,13 @@ import { AO_CTA_SRC, aoPathHub, aoPathSources } from '@/lib/ao';
 import { buildAoSourcesDatasetJsonLd } from '@/lib/ao/schema';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 export const revalidate = 43200; // 12 h ISR
 
@@ -23,29 +30,25 @@ export default async function SourcesPage() {
   return (
     <main className="bg-ofc-canvas">
       <JsonLd data={buildAoSourcesDatasetJsonLd({ dateModified: maj })} />
-      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-3xl px-4 py-10 md:py-12">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
             </Link>
           </p>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
+          <p className={`mt-4 ${PUBLIC_HERO_EYEBROW}`}>
             BOAMP · TED · DECP
           </p>
-          <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.25rem] md:leading-tight">
+          <h1 className={PUBLIC_HERO_H1}>
             Sources et licences de la veille
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-ofc-ink-muted">
+          <p className={PUBLIC_HERO_LEAD}>
             Dernière mise à jour des données importées : {formatDateFr(maj)}. Informations
             indicatives : seul l’avis officiel fait foi. Aucun scraping de plateforme acheteur.
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
       <section className="mx-auto max-w-3xl px-4 py-8 md:py-10">
           <h2 className="font-display text-xl font-semibold text-ofc-ink">BOAMP (DILA)</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">

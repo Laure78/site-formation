@@ -16,6 +16,19 @@ import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { createPageMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_LEAD_WIDE,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const PATH = GUIDE_ASSISTANTS_TRAVAUX_PATH;
 const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
@@ -127,17 +140,17 @@ export default function GuideAssistantsTravauxOfcPage() {
       <JsonLd id="schema-guide-assistants-howto" schema={howToJsonLd} />
       {faqSchema ? <JsonLd id="schema-guide-assistants-faq" schema={faqSchema} /> : null}
 
-      <section className="bg-[#377CF3] text-white" aria-labelledby="hero-guide-assistants">
-        <div className="ofc-section-inner py-10 md:py-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/85">
+      <PublicHeroFrame labelledBy="hero-guide-assistants">
+        <div className={PUBLIC_HERO_INNER}>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#377CF3]">
             PDF gratuit · OFC Qualiopi · </p>
           <h1
             id="hero-guide-assistants"
-            className="mt-4 max-w-4xl font-display text-2xl font-bold leading-tight md:text-2xl lg:text-2xl"
+            className={`${PUBLIC_HERO_H1} max-w-4xl`}
           >
             {GUIDE_ASSISTANTS_TRAVAUX_H1}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/95">
+          <p className={PUBLIC_HERO_LEAD_WIDE}>
             Là où se gagne la marge de vos marchés : les 12 missions administratives d&apos;un marché de travaux, tous
             corps d&apos;état — et comment construire, avec l&apos;IA, les skills qui allègent votre bureau.
           </p>
@@ -145,16 +158,16 @@ export default function GuideAssistantsTravauxOfcPage() {
             <a
               href={GUIDE_ASSISTANTS_TRAVAUX_PDF_PATH}
               download
-              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white bg-white/10 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#377CF3] bg-white px-6 py-3.5 text-base font-semibold text-[#377CF3] transition hover:bg-[#EFF6FF]"
             >
               <Download className="h-5 w-5 shrink-0" aria-hidden />
               Télécharger le guide (PDF)
             </a>
             <CtaButton origin="ressources-guide-assistants-travaux-hero"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-base font-semibold text-[#377CF3] transition hover:bg-[#EFF6FF]" />
+              className="inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-6 py-3.5 text-base font-semibold text-white" />
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

@@ -32,8 +32,26 @@
   padding-block: clamp(1.35rem, 3.2vw, 2.35rem);
 }
 .tint { background: #f5f9ff; }
-.hero { background: linear-gradient(110deg, #eaf3ff, #f8faff); }
-.hero .inner { padding-bottom: clamp(1.35rem, 2.8vw, 2rem); }
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom right, #eaf3ff, #f5f9ff, #fff);
+}
+.hero::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background-image: radial-gradient(ellipse 80% 60% at 85% 20%, rgba(55, 124, 243, 0.14), transparent 55%);
+}
+.hero .inner { position: relative; padding-block: 2rem 2.5rem; }
+@media (min-width: 768px) {
+  .hero .inner { padding-block: 2.5rem 2.75rem; }
+}
+@media (min-width: 1024px) {
+  .hero .inner { padding-block: 3rem; }
+}
 .heroGrid, .demo, .bio, .formats, .close, .cards { display: grid; gap: 1.25rem; }
 .heroGrid > *, .demo > *, .bio > *, .formats > *, .cards > *, .close > * { min-width: 0; }
 .heroGrid, .close { align-items: center; }
@@ -43,7 +61,9 @@
   width: 100%;
   aspect-ratio: 1.74;
   object-fit: cover;
-  border-radius: .9rem;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px -24px rgba(9, 35, 77, 0.35);
+  outline: 1px solid rgba(220, 228, 239, 0.8);
 }
 .kicker {
   color: var(--action);

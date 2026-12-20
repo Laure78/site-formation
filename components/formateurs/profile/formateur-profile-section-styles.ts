@@ -21,7 +21,7 @@ export const FORMATEUR_PROFILE_ACCENT_CTA =
   'bg-white py-8 md:py-10';
 
 export const FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME =
-  'relative aspect-[7/9] w-full overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-sm ring-1 ring-[#377CF3]/10';
+  'relative aspect-[7/9] w-full overflow-hidden rounded-[12px] bg-[#F5F9FF] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80';
 
 /** Boutons CTA final (bandeau bleu) — partagés toutes fiches. */
 export const FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY =

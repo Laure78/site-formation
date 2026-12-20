@@ -10,6 +10,18 @@ import { FAQSchema } from '@/components/seo/FAQSchema';
 import { getParcoursMetiersPublicsOrdered } from '@/lib/parcours-metiers-public';
 import { LINKS } from '@/lib/internal-links';
 import { cn } from '@/lib/cn';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 import {
   PARCOURS_METIERS_AVANTAGES_SECTION,
   PARCOURS_METIERS_FAQ,
@@ -48,8 +60,8 @@ export function ParcoursMetiersPage() {
     <ParcoursHubContactProvider>
       <div className="overflow-x-hidden bg-white pb-12 text-[#101936]">
         {/* Hero + fil d'Ariane (aligné fiche parcours) */}
-        <section className="border-b border-slate-100 bg-white" aria-labelledby="parcours-metiers-hero-title">
-          <div className="mx-auto max-w-[80rem] ofc-px pt-4">
+        <PublicHeroFrame labelledBy="parcours-metiers-hero-title">
+          <div className={`${PUBLIC_HERO_INNER} !pb-0`}>
             <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
               <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
                 <li>
@@ -67,34 +79,32 @@ export function ParcoursMetiersPage() {
             </nav>
           </div>
 
-          <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#377CF3]">
+          <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+            <div className={PUBLIC_HERO_COPY}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {PARCOURS_METIERS_HERO.badge}
               </p>
-              <h1 id="parcours-metiers-hero-title" className="ofc-type-hero mt-4 text-balance text-[#101936]">
+              <h1 id="parcours-metiers-hero-title" className={PUBLIC_HERO_H1}>
                 {PARCOURS_METIERS_HERO.h1}
               </h1>
-              <p className="ofc-type-lead mt-4 text-balance text-[#101936]">{PARCOURS_METIERS_HERO.lead}</p>
+              <p className={PUBLIC_HERO_LEAD}>{PARCOURS_METIERS_HERO.lead}</p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">{PARCOURS_METIERS_HERO.intro}</p>
               <ParcoursMetiersHubHeroActions className="mt-8" />
             </div>
-            <div className="relative min-h-0 w-full">
-              <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
-                <div className="relative aspect-[16/10] w-full">
-                  <Image
-                    src={PARCOURS_METIERS_HERO.imageSrc}
-                    alt={PARCOURS_METIERS_HERO.imageAlt}
-                    fill
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    priority
-                  />
-                </div>
-              </figure>
-            </div>
+            <figure className={PUBLIC_HERO_MEDIA}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+                <Image
+                  src={PARCOURS_METIERS_HERO.imageSrc}
+                  alt={PARCOURS_METIERS_HERO.imageAlt}
+                  fill
+                  className={PUBLIC_HERO_IMAGE}
+                  sizes="(max-width: 1024px) 90vw, 480px"
+                  priority
+                />
+              </div>
+            </figure>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         {/* Bandeau d'informations */}
         <section

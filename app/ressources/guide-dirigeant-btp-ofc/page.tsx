@@ -9,6 +9,19 @@ import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_LEAD_WIDE,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const PATH = LINKS.guideDirigeantBtpOfc;
 const FILE_HREF = LINKS.pdfGuideDirigeantBtpOfc;
@@ -133,18 +146,18 @@ export default function GuideDirigeantBtpOfcPage() {
       <JsonLd id="schema-guide-dirigeant-btp-learning" schema={learningResourceJsonLd} />
       {faqSchema ? <JsonLd id="schema-guide-dirigeant-btp-faq" schema={faqSchema} /> : null}
 
-      <section className="bg-[#377CF3] text-white" aria-labelledby="hero-guide-dirigeant">
-        <div className="ofc-section-inner py-10 md:py-12">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/80">
+      <PublicHeroFrame labelledBy="hero-guide-dirigeant">
+        <div className={PUBLIC_HERO_INNER}>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#377CF3]">
             Ressource gratuite · PDF
           </p>
           <h1
             id="hero-guide-dirigeant"
-            className="mt-3 max-w-3xl font-display text-2xl font-bold leading-tight md:text-2xl"
+            className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
             Le Guide du dirigeant BTP
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
+          <p className={PUBLIC_HERO_LEAD_WIDE}>
             Là où se joue la rentabilité de vos chantiers : 6 leviers de pilotage — du tri des appels
             d’offres au recrutement — et comment construire, avec Claude, vos propres skills de
             direction. Par Laure Olivié (OFC), formation IA pour le BTP.
@@ -153,15 +166,15 @@ export default function GuideDirigeantBtpOfcPage() {
             <a
               href={FILE_HREF}
               download
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#377CF3] transition hover:bg-slate-100"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white"
             >
               <Download className="h-4 w-4" aria-hidden />
               Télécharger le PDF
             </a>
-            <CtaButton origin="ressources-guide-dirigeant-btp-ofc-hero" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10" />
+            <CtaButton origin="ressources-guide-dirigeant-btp-ofc-hero" className="inline-flex items-center gap-2 rounded-lg border border-[#377CF3] bg-white px-5 py-3 text-sm font-semibold text-[#377CF3] transition hover:bg-[#EFF6FF]" />
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

@@ -59,6 +59,16 @@ import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import { SITE } from '@/lib/site-config';
 import { QualiopiBadge } from '@/components/QualiopiLogo';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 const BTN_PRIMARY =
   'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#377CF3] px-5 py-2.5 text-sm font-semibold text-white motion-safe:transition-[transform,background-color] motion-safe:duration-200 motion-safe:hover:-translate-y-px motion-safe:hover:bg-[#2868d9] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] sm:w-auto';
@@ -81,20 +91,16 @@ export function RetoursFormationsEstpLandingPage() {
   return (
     <div className="accueil-maquette min-h-screen bg-white">
       {/* Hero */}
-      <section
-        id="presentation"
-        className="relative scroll-mt-[calc(var(--site-header-height,4.5rem)+0.5rem)] overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white"
-        aria-labelledby="hero-edubim"
-      >
-        <div className={`${OFC_SECTION_INNER} relative py-10 md:py-14 lg:py-16`}>
-          <div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)] lg:gap-12">
-            <RevealShell className="min-w-0">
-              <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
+      <PublicHeroFrame labelledBy="hero-edubim">
+        <div className={PUBLIC_HERO_INNER}>
+          <div className={PUBLIC_HERO_GRID}>
+            <RevealShell className={PUBLIC_HERO_COPY}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {EDUBIM_HERO.badge}
               </p>
               <h1
                 id="hero-edubim"
-                className="mt-4 font-display text-[clamp(1.35rem,1rem+1.2vw,2.1rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance"
+                className={PUBLIC_HERO_H1}
               >
                 {EDUBIM_HERO.h1}
               </h1>
@@ -132,7 +138,7 @@ export function RetoursFormationsEstpLandingPage() {
               <p className="mt-3 text-xs text-ofc-ink-muted">{EDUBIM_HERO.micro}</p>
             </RevealShell>
             <RevealShell className="flex flex-col items-center gap-4" delay={80}>
-              <figure className="w-full max-w-[280px] rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
+              <figure className={`${PUBLIC_HERO_IMAGE_FRAME} w-full max-w-[280px] bg-white p-4`}>
                 <Image
                   src="/images/retours-formations/edubim-2026/logo-estp.webp"
                   alt={logoAlt}
@@ -143,7 +149,7 @@ export function RetoursFormationsEstpLandingPage() {
                   priority
                 />
               </figure>
-              <figure className="w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#DAE3F0] bg-[#F5F9FF] shadow-ofc-md ring-1 ring-[#DAE3F0]">
+              <figure className={`${PUBLIC_HERO_IMAGE_FRAME} w-full max-w-[300px] bg-[#F5F9FF]`}>
                 <Image
                   src="/images/retours-formations/edubim-2026/carrousel-cover.webp"
                   alt={coverAlt}
@@ -156,7 +162,7 @@ export function RetoursFormationsEstpLandingPage() {
             </RevealShell>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-5 md:py-6" aria-label="Chiffres clés de l’atelier">
         <div className={`${OFC_SECTION_INNER}`}>

@@ -6,6 +6,8 @@ import { AoAvisFormationCta } from '@/components/appels-offres/AoAvisFormationCt
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
 import { AoSourcesMention } from '@/components/appels-offres/AoSourcesMention';
 import { AoUrgenceBadge } from '@/components/appels-offres/AoUrgenceBadge';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER } from '@/lib/public-hero-frame';
 import { getAvisByPublicId } from '@/lib/ao/queries';
 import {
   aoSourceLabel,
@@ -133,12 +135,8 @@ export default async function AvisPage({ params }: Props) {
     <main className="bg-ofc-canvas">
       <JsonLd data={jsonLd} />
 
-      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-3xl px-4 py-10 md:py-12">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
@@ -164,14 +162,14 @@ export default async function AvisPage({ params }: Props) {
               </span>
             ) : null}
           </div>
-          <h1 className="font-display mt-4 text-2xl font-bold tracking-tight text-ofc-ink md:text-3xl md:leading-snug">
+          <h1 className={PUBLIC_HERO_H1}>
             {titre}
           </h1>
           {avis.acheteur ? (
             <p className="mt-2 text-base text-ofc-ink-muted">{avis.acheteur}</p>
           ) : null}
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="mx-auto max-w-3xl space-y-6 px-4 py-8 md:py-10">
         <div className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-sm">

@@ -17,7 +17,12 @@ import {
   OFC_CTA_SECONDARY,
   OFC_TYPE_H3,
 } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
+import {
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_MESH_CLASS,
+  PUBLIC_HERO_MESH_STYLE,
+  PUBLIC_HERO_SECTION,
+} from '@/lib/public-hero-frame';
 import { RelatedLinks } from '@/components/RelatedLinks';
 
 const USAGES_IA_FALLBACK_GENERIC = 'Usages IA alignés sur les modules du parcours';
@@ -44,8 +49,13 @@ export function ParcoursMetiersOrientation() {
 
   return (
     <>
-      <section className={`${OFC_SEC.hero} relative overflow-hidden !py-10 md:!py-12`}>
-        <div className="relative mx-auto max-w-[80rem] ofc-px">
+      <section className={PUBLIC_HERO_SECTION}>
+        <div
+          className={PUBLIC_HERO_MESH_CLASS}
+          aria-hidden
+          style={PUBLIC_HERO_MESH_STYLE}
+        />
+        <div className={PUBLIC_HERO_INNER}>
           <p className="ofc-badge bg-ofc-accent-soft text-ofc-accent">Orientation · Parcours métiers</p>
           <h1 className="ofc-type-hero mt-5 max-w-3xl text-balance text-ofc-ink">
             {PARCOURS_METIERS_PAGE.h1}

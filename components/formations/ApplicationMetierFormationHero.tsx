@@ -18,6 +18,8 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import type { ApplicationMetierNiveauConfig } from '@/lib/parcours-applications-metier-btp-content';
 import { FormationHeroOutilsNote } from '@/components/formations/FormationHeroOutilsNote';
 import { TrainingFormationBreadcrumb } from '@/components/formations/training/TrainingFormationBreadcrumb';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_INNER } from '@/lib/public-hero-frame';
 
 type Props = {
   config: ApplicationMetierNiveauConfig;
@@ -31,8 +33,8 @@ export function ApplicationMetierFormationHero({ config, stepBadge }: Props) {
   const facts = config.ux?.heroFacts ?? `${config.duree} · Intra-entreprise · Île-de-France`;
 
   return (
-    <header className="border-b border-slate-200 bg-white px-4 pb-10 pt-8 md:pb-12 md:pt-10">
-      <div className="mx-auto max-w-3xl">
+    <PublicHeroFrame as="header">
+      <div className={`${PUBLIC_HERO_INNER} max-w-3xl`}>
         <TrainingFormationBreadcrumb
           formationTitle={config.h1}
           formationPath={config.path}
@@ -88,6 +90,6 @@ export function ApplicationMetierFormationHero({ config, stepBadge }: Props) {
         </div>
         <p className="sr-only">{stepBadge}</p>
       </div>
-    </header>
+    </PublicHeroFrame>
   );
 }

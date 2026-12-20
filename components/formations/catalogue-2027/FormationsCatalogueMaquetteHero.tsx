@@ -3,6 +3,19 @@ import { ArrowRight, BarChart3, CalendarDays, MapPin, ShieldCheck } from 'lucide
 import { PHOTOS } from '@/lib/photos';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { CtaVisio } from '@/components/CtaVisio';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const REASSURANCE = [
   {
@@ -25,27 +38,18 @@ const REASSURANCE = [
 export function FormationsCatalogueMaquetteHero() {
   const visual = PHOTOS.formationsCatalogueHero2026;
   return (
-    <section
-      id="formations-catalogue-hero"
-      className="relative overflow-hidden bg-white"
-      aria-labelledby="formations-catalogue-hero-h1"
-    >
-      <div className="mx-auto grid max-w-[80rem] min-h-[min(28rem,80svh)] grid-cols-1 items-stretch lg:min-h-[min(32rem,85svh)] lg:grid-cols-[minmax(0,1fr)_minmax(0,52%)]">
-        <div className="relative z-10 flex flex-col justify-center ofc-px py-10 lg:py-14 xl:pr-10">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#377CF3] sm:text-xs">
-            Formations IA pour le BTP
-          </p>
-          <h1
-            id="formations-catalogue-hero-h1"
-            className="mt-3 font-display text-[clamp(1.75rem,1.2rem+2.2vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-[#101936] text-balance"
-          >
+    <PublicHeroFrame labelledBy="formations-catalogue-hero-h1">
+      <div id="formations-catalogue-hero" className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+        <div className={PUBLIC_HERO_COPY}>
+          <p className={PUBLIC_HERO_EYEBROW}>Formations IA pour le BTP</p>
+          <h1 id="formations-catalogue-hero-h1" className={PUBLIC_HERO_H1}>
             Catalogue des formations IA pour les métiers du BTP
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+          <p className={PUBLIC_HERO_LEAD}>
             Devis, appels d&apos;offres, conduite de travaux : des formations concrètes et directement
             applicables.
           </p>
-          <div className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className={PUBLIC_HERO_ACTIONS}>
             <a
               href="#catalogue-formations"
               className={`${OFC_CTA_PRIMARY} motion-safe:transition-transform motion-safe:duration-200 motion-safe:active:scale-[0.98] inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] px-6 py-3 text-sm font-semibold md:text-base`}
@@ -76,23 +80,21 @@ export function FormationsCatalogueMaquetteHero() {
           </ul>
         </div>
 
-        <div className="relative min-h-[14rem] bg-[#F2F2F2] lg:m-6 lg:min-h-0 lg:overflow-hidden lg:rounded-2xl">
-          <Image
-            src={visual.src}
-            alt={visual.alt}
-            width={visual.width}
-            height={visual.height}
-            className="h-full w-full object-cover object-[center_35%] motion-reduce:object-[center_30%] max-lg:max-h-[22rem] max-lg:min-h-[16rem] lg:aspect-[16/10] lg:object-[center_32%]"
-            sizes="(max-width: 1024px) 100vw, 45vw"
-            priority
-            fetchPriority="high"
-          />
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[min(100%,4.5rem)] bg-gradient-to-r from-white via-white/85 to-transparent max-lg:h-24 max-lg:w-full max-lg:bg-gradient-to-b max-lg:from-white max-lg:via-white/90 max-lg:to-transparent lg:w-[42%]"
-            aria-hidden
-          />
+        <div className={PUBLIC_HERO_MEDIA}>
+          <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+            <Image
+              src={visual.src}
+              alt={visual.alt}
+              width={visual.width}
+              height={visual.height}
+              className={`${PUBLIC_HERO_IMAGE} object-[center_35%]`}
+              sizes="(max-width: 1024px) 90vw, 480px"
+              priority
+              fetchPriority="high"
+            />
+          </div>
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

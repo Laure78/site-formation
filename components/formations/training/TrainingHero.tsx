@@ -8,6 +8,14 @@ import { FormationHeroOutilsNote } from '@/components/formations/FormationHeroOu
 import { getFormationCatalogueByRef } from '@/lib/formations-catalogue-display';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { cn } from '@/lib/cn';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 export type TrainingHeroBadge = {
   label: string;
@@ -107,8 +115,8 @@ export function TrainingHero({
     ) : null);
 
   return (
-    <section className={cn('border-b border-slate-200 bg-white px-4 py-10 md:py-14', className)}>
-      <div className="mx-auto max-w-[78rem]">
+    <PublicHeroFrame labelledBy={titleId} className={className}>
+      <div className={PUBLIC_HERO_INNER}>
         <Link href={backHref} className={`${OFC_LINK} text-sm`}>
           {backLabel}
         </Link>
@@ -123,7 +131,7 @@ export function TrainingHero({
                 : undefined,
           )}
         >
-          <div className="min-w-0">
+          <div className={PUBLIC_HERO_COPY}>
             {badges && badges.length > 0 ? (
               <ul className="flex flex-wrap gap-2" aria-label="Catégorie et niveau">
                 {badges.map((b) => (
@@ -145,10 +153,7 @@ export function TrainingHero({
               </ul>
             ) : null}
 
-            <h1
-              id={titleId}
-              className="mt-4 font-display text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.2] tracking-tight text-slate-900 text-balance"
-            >
+            <h1 id={titleId} className={PUBLIC_HERO_H1}>
               {title}
             </h1>
             {textLink ? (
@@ -162,7 +167,7 @@ export function TrainingHero({
               <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-slate-700">{subtitle}</p>
             ) : null}
             {lead ? (
-              <div className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 [&_a]:font-medium [&_a]:text-[#377CF3] [&_a]:hover:underline [&_strong]:font-semibold">
+              <div className={`${PUBLIC_HERO_LEAD} [&_a]:font-medium [&_a]:text-[#377CF3] [&_a]:hover:underline [&_strong]:font-semibold`}>
                 {lead}
               </div>
             ) : null}
@@ -209,7 +214,7 @@ export function TrainingHero({
             {(primaryCta || secondaryCta) && (
               <div
                 className={cn(
-                  'mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap',
+                  PUBLIC_HERO_ACTIONS,
                   hideHeroCtasFromLg && commercialAside ? 'lg:hidden' : undefined,
                 )}
               >
@@ -302,6 +307,6 @@ export function TrainingHero({
           )}
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

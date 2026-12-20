@@ -58,6 +58,15 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import { siteGuidePdfFileName } from '@/lib/schema/guide';
@@ -128,28 +137,16 @@ export function GuideChatgptBtpLandingPage() {
 
   return (
     <div className="accueil-maquette min-h-screen bg-white">
-      <section
-        id="guide-chatgpt-hero"
-        className="relative overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white"
-        aria-labelledby="hero-guide-chatgpt-btp"
-      >
-        <div
-          aria-hidden
-          className="guide-hero-orb pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#377CF3]/12 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="guide-hero-orb guide-hero-orb--delay pointer-events-none absolute -right-10 bottom-4 h-56 w-56 rounded-full bg-[#377CF3]/10 blur-3xl"
-        />
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative py-10 md:py-14 lg:py-16`}>
-          <div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32rem)] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1.08fr)_minmax(20rem,36rem)]">
-            <RevealShell className="min-w-0" distance={14}>
-              <p className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#377CF3] shadow-sm ring-1 ring-[#377CF3]/15 sm:text-[11px]">
+      <PublicHeroFrame labelledBy="hero-guide-chatgpt-btp">
+        <div className={PUBLIC_HERO_INNER}>
+          <div className={PUBLIC_HERO_GRID}>
+            <RevealShell className={PUBLIC_HERO_COPY} distance={14}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {GUIDE_CHATGPT_BTP_HERO_LABEL}
               </p>
               <h1
                 id="hero-guide-chatgpt-btp"
-                className="mt-4 font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.35rem)] font-extrabold leading-[1.12] tracking-tight text-[#081A3D] text-balance"
+                className={PUBLIC_HERO_H1}
               >
                 <span className="block">{GUIDE_CHATGPT_BTP_H1.split('—')[0]?.trim()}</span>
                 <span className="mt-1 block text-[#377CF3]">
@@ -158,7 +155,7 @@ export function GuideChatgptBtpLandingPage() {
                     : null}
                 </span>
               </h1>
-              <p className="mt-3 max-w-xl text-[0.9375rem] leading-[1.65] text-ofc-ink-muted md:text-base">
+              <p className={PUBLIC_HERO_LEAD}>
                 {GUIDE_CHATGPT_BTP_INTRO}
               </p>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-ofc-ink-muted">{GUIDE_CHATGPT_BTP_INTRO_SECOND}</p>
@@ -191,7 +188,7 @@ export function GuideChatgptBtpLandingPage() {
             </RevealShell>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="border-y border-[#377CF3]/10 bg-[#EAF3FF] py-5 md:py-6" aria-label="Le guide en un coup d’œil">
         <div className={`${OFC_SECTION_INNER} accueil-maquette__inner`}>

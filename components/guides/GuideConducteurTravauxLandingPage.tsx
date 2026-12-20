@@ -59,6 +59,17 @@ import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 import { SCHEMA_LINKEDIN_PROFILE_URL } from '@/lib/schema-constants';
 import { LINKS } from '@/lib/internal-links';
 
@@ -78,20 +89,20 @@ export function GuideConducteurTravauxLandingPage() {
   return (
     <div className="accueil-maquette min-h-screen bg-white">
       {/* Hero */}
-      <section id="guide-cdt-hero" className="relative overflow-hidden bg-white" aria-labelledby="hero-skill-ia">
-        <div className={`${OFC_SECTION_INNER} accueil-maquette__inner relative py-8 md:py-10`}>
-          <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:gap-10">
-            <div className="min-w-0">
-              <p className="inline-block rounded-full bg-[#EAF3FF] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#081A3D] sm:text-[11px]">
+      <PublicHeroFrame labelledBy="hero-skill-ia">
+        <div className={PUBLIC_HERO_INNER}>
+          <div className={PUBLIC_HERO_GRID}>
+            <div className={PUBLIC_HERO_COPY}>
+              <p className={PUBLIC_HERO_EYEBROW}>
                 Ressource gratuite · BTP
               </p>
               <h1
                 id="hero-skill-ia"
-                className="mt-3 font-display text-[clamp(1.35rem,1rem+1.2vw,2rem)] font-extrabold leading-[1.14] tracking-tight text-[#081A3D] text-balance"
+                className={PUBLIC_HERO_H1}
               >
                 {GUIDE_CDT_H1}
               </h1>
-              <p className="mt-3 max-w-xl text-[0.875rem] leading-[1.55] text-ofc-ink-muted md:text-[0.9375rem]">
+              <p className={PUBLIC_HERO_LEAD}>
                 {GUIDE_CDT_INTRO}
               </p>
               <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
@@ -114,8 +125,8 @@ export function GuideConducteurTravauxLandingPage() {
               </p>
             </div>
 
-            <figure className="mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-[340px]">
-              <div className="overflow-hidden rounded-2xl bg-[#F5F9FF] shadow-ofc-md ring-1 ring-[#DAE3F0]">
+            <figure className={PUBLIC_HERO_MEDIA}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-[#F5F9FF]`}>
                 <Image
                   src={cover.src}
                   alt={cover.alt}
@@ -131,7 +142,7 @@ export function GuideConducteurTravauxLandingPage() {
             </figure>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* Bandeau stats */}
       <section

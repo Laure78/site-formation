@@ -34,12 +34,22 @@ import { LINKS } from '@/lib/internal-links';
 import {
   OFC_CTA_PRIMARY,
   OFC_CTA_SECONDARY,
-  OFC_TYPE_BODY,
   OFC_TYPE_H2,
-  OFC_TYPE_HERO,
 } from '@/lib/ofc-interaction-classes';
 import { PHOTOS } from '@/lib/photos';
 import { ofcSectionClasses } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 const H = NOUS_REJOINDRE_FORMATEUR_HERO;
 const HERO_IMAGE = PHOTOS.recrutementFormateursIaBtpHero2027;
 const PARCOURS_CARD_IMAGE = PHOTOS.recrutementParcoursMetiersCarte2027;
@@ -91,21 +101,15 @@ function SectionTitleUnderline({ children, id }: { children: ReactNode; id?: str
 
 export function NousRejoindreHeroSection() {
   return (
-    <section
-      className={ofcSectionClasses({ tone: 'white', size: 'compact', mesh: true })}
-      aria-labelledby="nous-rejoindre-formateur-h1"
-    >
-      <div className={RECRUITMENT_PAGE_INNER}>
-        <div className="grid min-w-0 gap-8 lg:grid-cols-2 lg:items-center lg:gap-10 xl:gap-14">
-          <div className="min-w-0">
-            <p
-              className={`inline-block rounded-md ${RECRUITMENT_SOFT_BG} px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#101936]`}
-            >
+    <PublicHeroFrame labelledBy="nous-rejoindre-formateur-h1">
+      <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>
               {H.eyebrow}
             </p>
             <h1
               id="nous-rejoindre-formateur-h1"
-              className={`${OFC_TYPE_HERO} mt-4 text-pretty ${RECRUITMENT_INK}`}
+              className={PUBLIC_HERO_H1}
             >
               {H.h1Line1}
               <br />
@@ -113,14 +117,14 @@ export function NousRejoindreHeroSection() {
               <br />
               <span className={RECRUITMENT_ACCENT}>{H.h1Line3}</span>
             </h1>
-            <p className={`${OFC_TYPE_BODY} mt-4 max-w-none text-ofc-ink-muted text-pretty`}>
+            <p className={PUBLIC_HERO_LEAD}>
               {H.intro}
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className={PUBLIC_HERO_ACTIONS}>
               <Link
                 href={LINKS.nousRejoindreCandidatureFormateur}
-                className={`${OFC_CTA_PRIMARY} motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-[1.02] inline-flex min-h-11 items-center justify-center rounded-lg px-6 py-2.5 text-base font-semibold`}
+                className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 items-center justify-center rounded-lg px-6 py-2.5 text-base font-semibold`}
               >
                 {H.primaryCtaLabel}
               </Link>
@@ -133,20 +137,21 @@ export function NousRejoindreHeroSection() {
             </div>
           </div>
 
-          <figure className="relative min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50 shadow-lg shadow-slate-200/40">
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={PUBLIC_HERO_IMAGE_FRAME}>
             <Image
               src={HERO_IMAGE.src}
               alt={HERO_IMAGE.alt}
               width={HERO_IMAGE.width}
               height={HERO_IMAGE.height}
-              className="aspect-[4/3] h-auto w-full object-cover lg:aspect-auto lg:min-h-[320px]"
-              sizes="(max-width: 1024px) 100vw, 560px"
+              className="h-auto w-full object-cover"
+              sizes="(max-width: 1024px) 90vw, 480px"
               priority
             />
+            </div>
           </figure>
-        </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }
 

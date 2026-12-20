@@ -50,6 +50,19 @@ import { blogCategoryListingHref, blogIndexListingHref } from '@/lib/blog-index-
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { getRessourcesCounts } from '@/lib/ressources-catalog';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const LISTING_SECTION_ID = 'liste-articles';
 
@@ -265,8 +278,8 @@ export function BlogIndexLandingView({
       <JsonLd id="schema-blog-listing" schema={listingLd} />
       {faqSchema ? <JsonLd id="schema-blog-faq" schema={faqSchema} /> : null}
 
-      <section className="border-b border-slate-100 bg-white" aria-labelledby="blog-hero-title">
-        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
+      <PublicHeroFrame labelledBy="blog-hero-title">
+        <div className={`${PUBLIC_HERO_INNER} !pb-0`}>
           <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
             <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
               <li>
@@ -284,20 +297,20 @@ export function BlogIndexLandingView({
           </nav>
         </div>
 
-        <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-8 lg:grid-cols-2 lg:gap-12 lg:py-12">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">Blog IA BTP</p>
-            <h1 id="blog-hero-title" className="ofc-type-hero mt-3 text-balance text-[#101936]">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>Blog IA BTP</p>
+            <h1 id="blog-hero-title" className={PUBLIC_HERO_H1}>
               Le blog IA au service des métiers du BTP
             </h1>
-            <p className="ofc-type-lead mt-4 text-balance font-semibold text-[#101936]">
+            <p className={`${PUBLIC_HERO_LEAD} font-semibold text-[#0B1220]`}>
               Conseils, méthodes et retours d&apos;expérience pour les PME du BTP en Île-de-France.
             </p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className={PUBLIC_HERO_LEAD}>
               Articles concrets sur les appels d&apos;offres, le chiffrage, la conduite de travaux, ChatGPT, Claude et le
               financement OPCO — applicables dès le bureau ou le chantier.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className={PUBLIC_HERO_ACTIONS}>
               <Link
                 href={`#${LISTING_SECTION_ID}`}
                 className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
@@ -315,20 +328,20 @@ export function BlogIndexLandingView({
             </div>
           </div>
 
-          <figure className="relative min-h-0 w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
-            <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[4/3] w-full sm:aspect-[16/10]`}>
               <Image
                 src={BLOG_LANDING_HERO_IMAGE}
                 alt={BLOG_LANDING_HERO_ALT}
                 fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                className={PUBLIC_HERO_IMAGE}
+                sizes="(max-width: 1024px) 90vw, 480px"
                 priority
               />
             </div>
           </figure>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

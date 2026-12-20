@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -15,22 +13,32 @@ import {
 import { PHOTOS } from '@/lib/photos';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 export function AProposPageHero() {
   const photo = PHOTOS.aProposFormationGroupe;
 
   return (
-    <section className={`${OFC_SEC.hero} relative overflow-hidden`} aria-labelledby="a-propos-hero-title">
-      <div className="relative mx-auto grid max-w-[80rem] items-center gap-8 ofc-px lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10">
-        <div className="min-w-0">
-          <p className="inline-flex rounded-full border border-ofc-accent/25 bg-ofc-accent-soft px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ofc-accent">
+    <PublicHeroFrame labelledBy="a-propos-hero-title">
+      <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+        <div className={PUBLIC_HERO_COPY}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             {A_PROPOS_PAGE_HERO_EYEBROW}
           </p>
           <h1
             id="a-propos-hero-title"
-            className="mt-4 font-display text-[clamp(1.65rem,4.2vw,2.5rem)] font-extrabold leading-[1.14] tracking-tight text-[#101936]"
+            className={PUBLIC_HERO_H1}
           >
             {A_PROPOS_PAGE_H1}
           </h1>
@@ -44,7 +52,7 @@ export function AProposPageHero() {
             <p>{A_PROPOS_PAGE_EN_BREF}</p>
           </EnBref>
           <ContentUpdatedLine date={A_PROPOS_PAGE_UPDATED_AT} className="mt-3" />
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className={PUBLIC_HERO_ACTIONS}>
             <Link
               href={LINKS.formations}
               className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3`}
@@ -60,21 +68,21 @@ export function AProposPageHero() {
             </Link>
           </div>
         </div>
-        <figure className="relative min-w-0">
-          <div className="overflow-hidden rounded-2xl border border-ofc-border bg-[#F2F2F2] shadow-sm">
+        <figure className={PUBLIC_HERO_MEDIA}>
+          <div className={PUBLIC_HERO_IMAGE_FRAME}>
             <Image
               src={photo.src}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
               className="h-auto w-full object-cover"
-              sizes="(max-width: 1024px) 100vw, 46vw"
+              sizes="(max-width: 1024px) 90vw, 480px"
               priority
               quality={85}
             />
           </div>
         </figure>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

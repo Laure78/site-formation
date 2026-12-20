@@ -3,28 +3,36 @@ import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
 import { RessourcesHubSearchField } from '@/components/ressources/RessourcesHubSearchField';
 import { RessourcesHubSearchLoupe } from '@/components/ressources/RessourcesHubSearchLoupe';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import { RESSOURCES_HUB_HERO_PHOTO } from '@/lib/ressources-hub-photos';
 import { RESSOURCES_HUB_H1, RESSOURCES_HUB_INTRO } from '@/lib/ressources-catalog';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
-/** Hero hub ressources — deux colonnes, charte parcours métiers (maquette 2026). */
+/** Hero hub ressources — deux colonnes, cadre graphique `/cas-clients`. */
 export function RessourcesHubHero() {
   const photo = RESSOURCES_HUB_HERO_PHOTO;
 
   return (
-    <section
-      className="ressources-hub-hero border-b border-slate-100 bg-white"
-      aria-labelledby="ressources-hero-title"
-    >
-      <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">
-            Ressources gratuites · IA BTP
-          </p>
-          <h1 id="ressources-hero-title" className="ofc-type-hero mt-4 text-balance text-[#101936]">
+    <PublicHeroFrame labelledBy="ressources-hero-title" className="ressources-hub-hero">
+      <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+        <div className={PUBLIC_HERO_COPY}>
+          <p className={PUBLIC_HERO_EYEBROW}>Ressources gratuites · IA BTP</p>
+          <h1 id="ressources-hero-title" className={PUBLIC_HERO_H1}>
             {RESSOURCES_HUB_H1}
           </h1>
-          <p className="ofc-type-lead mt-4 text-balance text-[#101936]">{RESSOURCES_HUB_INTRO}</p>
+          <p className={PUBLIC_HERO_LEAD}>{RESSOURCES_HUB_INTRO}</p>
           <div className="mt-6 flex items-start gap-2">
             <div className="min-w-0 flex-1">
               <RessourcesHubSearchField variant="hero" />
@@ -34,7 +42,7 @@ export function RessourcesHubHero() {
           <p className="mt-2 text-xs text-slate-500">
             Filtre guides PDF et tutoriels en direct — tapez un mot-clé métier ou livrable.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className={PUBLIC_HERO_ACTIONS}>
             <Link
               href="#guides-pdf"
               className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
@@ -52,21 +60,19 @@ export function RessourcesHubHero() {
           </div>
         </div>
 
-        <div className="relative min-h-0 w-full">
-          <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
+        <div className={PUBLIC_HERO_MEDIA}>
+          <figure className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              className={PUBLIC_HERO_IMAGE}
+              sizes="(max-width: 1024px) 90vw, 480px"
+              priority
+            />
           </figure>
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

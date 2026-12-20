@@ -30,6 +30,18 @@ import { ParcoursSectionGeoLead } from './ParcoursSectionGeoLead';
 import { getParcoursGeoIntro } from '@/lib/catalogue-2027/parcours-geo-intros';
 import { parcoursMetierPageH1 } from '@/lib/catalogue-2027/parcours-seo-metadata';
 import { ParcoursInfosPratiquesSection } from './ParcoursInfosPratiquesSection';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 import {
   moduleEstRetirableApresPositionnement,
   libellePrixModuleInter,
@@ -59,8 +71,8 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
   return (
     <div className="overflow-x-hidden bg-white pb-24 lg:pb-20">
       {/* 01–02 Hero + fil d'Ariane */}
-      <section className="border-b border-slate-100 bg-white" aria-labelledby={heroTitleId}>
-        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
+      <PublicHeroFrame labelledBy={heroTitleId}>
+        <div className={`${PUBLIC_HERO_INNER} !pb-0`}>
           <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
             <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
               <li>
@@ -100,15 +112,15 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
           </nav>
         </div>
 
-        <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#377CF3]">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>
               {isMoe ? PARCOURS_MOE_HERO_EYEBROW : `Parcours métier · ${PARCOURS_DISPONIBILITE_LIBELLE}`}
             </p>
-            <h1 id={heroTitleId} className="ofc-type-hero mt-4 text-balance text-[#101936]">
+            <h1 id={heroTitleId} className={PUBLIC_HERO_H1}>
               {parcoursMetierPageH1(p.id)}
             </h1>
-            <p className="ofc-type-lead mt-4 text-balance text-[#101936]">
+            <p className={PUBLIC_HERO_LEAD}>
               {isMoe ? PARCOURS_MOE_HERO_LEAD : p.benefice}
             </p>
             {!isMoe ? (
@@ -122,15 +134,15 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
             {isMoe ? <ParcoursMaitreOeuvreHeroExtras parcours={p} /> : <ParcoursMetierHeroCtas />}
           </div>
 
-          <div className="relative min-h-0 w-full">
-            <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={PUBLIC_HERO_IMAGE_FRAME}>
               <div className="relative aspect-[16/10] w-full">
                 <Image
                   src={content.heroImage.src}
                   alt={content.heroImage.alt}
                   fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={PUBLIC_HERO_IMAGE}
+                  sizes="(max-width: 1024px) 90vw, 480px"
                   priority
                 />
               </div>
@@ -139,10 +151,10 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
                   {content.heroFigcaption}
                 </figcaption>
               ) : null}
-            </figure>
-          </div>
+            </div>
+          </figure>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16">
         {isMoe ? <ParcoursMaitreOeuvreEnBref parcours={p} /> : null}

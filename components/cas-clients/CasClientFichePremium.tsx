@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { HomeFaqDetailsList } from '@/components/landing/HomeFaqDetailsList';
 import {
@@ -14,13 +15,24 @@ import {
 import { LINKS } from '@/lib/internal-links';
 import {
   OFC_CTA_SECONDARY,
-  OFC_EYEBROW,
   OFC_LINK,
   OFC_TYPE_H2,
   OFC_TYPE_H3,
-  OFC_TYPE_HERO,
 } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC, OFC_SECTION_INNER, OFC_SECTION_INNER_WIDE } from '@/lib/ofc-section-classes';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+  PUBLIC_HERO_META,
+} from '@/lib/public-hero-frame';
 import { PHOTOS } from '@/lib/photos';
 
 type Props = {
@@ -241,52 +253,42 @@ export function CasClientFichePremium({ fiche }: Props) {
   return (
     <article>
       {/* —— 1. Hero —— */}
-      <section
-        className={`${OFC_SEC.heroWhite} scroll-mt-[var(--site-header-height)]`}
-        aria-labelledby={`cas-client-${fiche.slug}-h1`}
-      >
-        <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <p className={`${OFC_EYEBROW} text-[#377CF3]`}>{premium.eyebrow}</p>
-              <h1
-                id={`cas-client-${fiche.slug}-h1`}
-                className={`${OFC_TYPE_HERO} mt-4 max-w-xl text-[#081A3D]`}
-              >
-                {fiche.h1}
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-ofc-ink-muted md:text-lg">
-                {premium.lead}
-              </p>
-              <p className="mt-3 text-sm text-ofc-ink-subtle">{casClientByline(fiche.dateModified)}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <CtaVisio src={fiche.ctaSrc} variant="primary" />
-                <a href={programmeHref} className={OFC_CTA_SECONDARY}>
-                  Voir le programme sur mesure
-                </a>
-              </div>
+      <PublicHeroFrame labelledBy={`cas-client-${fiche.slug}-h1`}>
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>{premium.eyebrow}</p>
+            <h1 id={`cas-client-${fiche.slug}-h1`} className={PUBLIC_HERO_H1}>
+              {fiche.h1}
+            </h1>
+            <p className={PUBLIC_HERO_LEAD}>{premium.lead}</p>
+            <p className={PUBLIC_HERO_META}>{casClientByline(fiche.dateModified)}</p>
+            <div className={PUBLIC_HERO_ACTIONS}>
+              <CtaVisio src={fiche.ctaSrc} variant="primary" />
+              <a href={programmeHref} className={OFC_CTA_SECONDARY}>
+                Voir le programme sur mesure
+              </a>
             </div>
-            <figure className="relative">
-              <div className="overflow-hidden rounded-[12px] border border-[#DAE3F0] bg-[#F2F2F2] shadow-[0_12px_40px_-24px_rgba(8,26,61,0.35)]">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width ?? 1152}
-                  height={photo.height ?? 864}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="aspect-[4/3] h-auto w-full object-cover"
-                />
-              </div>
-              {premium.heroCaption ? (
-                <figcaption className="mt-2 text-center text-sm italic text-ofc-ink-subtle">
-                  {premium.heroCaption}
-                </figcaption>
-              ) : null}
-            </figure>
           </div>
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[4/3]`}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width ?? 1152}
+                height={photo.height ?? 864}
+                priority
+                sizes="(max-width: 1024px) 90vw, 480px"
+                className={`${PUBLIC_HERO_IMAGE} aspect-[4/3]`}
+              />
+            </div>
+            {premium.heroCaption ? (
+              <figcaption className="mt-2 text-center text-sm italic text-ofc-ink-subtle">
+                {premium.heroCaption}
+              </figcaption>
+            ) : null}
+          </figure>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* —— 2. Informations clés —— */}
       {premium.chiffresCles && premium.chiffresCles.length > 0 ? (

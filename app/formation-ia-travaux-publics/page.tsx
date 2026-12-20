@@ -22,6 +22,15 @@ import {
 import { FAQ_FORMATION_IA_TRAVAUX_PUBLICS_LANDING } from '@/lib/faq';
 import { JsonLd } from '@/components/JsonLd';
 import { LINKS } from '@/lib/internal-links';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
+import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 
 export const revalidate = 3600;
 export const metadata = createPageMetadata({
@@ -115,34 +124,34 @@ export default function FormationIATravauxPublicsLandingPage() {
     <div>
       <JsonLd id="schema-faq-page" schema={faqSchema} />
 
-      <section className="border-b border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-4 py-16 text-white md:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-[var(--accent)]">
+      <PublicHeroFrame>
+        <div className={`${PUBLIC_HERO_INNER} text-center`}>
+          <p className={`${PUBLIC_HERO_EYEBROW} inline-flex items-center justify-center gap-2`}>
             <Sparkles size={18} strokeWidth={1.5} aria-hidden />
             Formation IA travaux publics · Laure Olivié
           </p>
-          <h1 className="mt-6 font-display text-2xl font-bold leading-tight md:text-2xl lg:text-2xl">
+          <h1 className={`${PUBLIC_HERO_H1} mx-auto max-w-3xl`}>
             Formation IA travaux publics — terrassement, VRD et génie civil
           </h1>
-          <p className="mt-6 text-lg text-slate-300 md:text-xl">
+          <p className={`${PUBLIC_HERO_LEAD} mx-auto max-w-3xl`}>
             L&apos;intelligence artificielle entre dans les bureaux d&apos;études, les directions
             travaux et les chantiers{' '}
-            <strong className="text-white">routes, terrassement, VRD et réseaux</strong>. Cette page
-            présente une <strong className="text-white">formation IA travaux publics</strong>{' '}
+            <strong className="text-[#0B1220]">routes, terrassement, VRD et réseaux</strong>. Cette page
+            présente une <strong className="text-[#0B1220]">formation IA travaux publics</strong>{' '}
             orientée préparation, consultations, reporting et DOE — avec contrôle métier obligatoire.
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className={`${PUBLIC_HERO_ACTIONS} justify-center`}>
             <a
               href="#contact-tp"
-              className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--accent)] px-8 py-4 font-semibold text-white transition-colors hover:bg-blue-600 sm:w-auto"
+              className={`${OFC_CTA_PRIMARY} inline-flex w-full items-center justify-center px-8 py-4 sm:w-auto`}
             >
               Contacter OFC — devis formation IA TP
               <ArrowRight className="ml-2 h-5 w-5" strokeWidth={1.5} aria-hidden />
             </a>
-            <RdvLink className="inline-flex w-full items-center justify-center rounded-xl border-2 border-white/70 px-8 py-4 font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto" />
+            <RdvLink className={`${OFC_CTA_SECONDARY} inline-flex w-full items-center justify-center px-8 py-4 sm:w-auto`} />
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="border-b border-slate-200 bg-white px-4 py-14">
         <div className="mx-auto max-w-3xl">

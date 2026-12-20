@@ -9,14 +9,25 @@ import {
   PARTENAIRES_PAGE_SUBTITLE,
 } from '@/lib/partenaires-references-config';
 import { LINKS } from '@/lib/internal-links';
+import {
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_MESH_CLASS,
+  PUBLIC_HERO_MESH_STYLE,
+  PUBLIC_HERO_SECTION,
+} from '@/lib/public-hero-frame';
 
 export function PartenairesPageHero() {
   return (
     <section
-      className="bg-gradient-to-b from-[#EFF6FF] via-white to-white ofc-px pb-12 pt-10 lg:pb-14 lg:pt-12"
+      className={PUBLIC_HERO_SECTION}
       aria-labelledby="partenaires-hero-title"
     >
-      <div className="mx-auto max-w-6xl text-center">
+      <div
+        className={PUBLIC_HERO_MESH_CLASS}
+        aria-hidden
+        style={PUBLIC_HERO_MESH_STYLE}
+      />
+      <div className={`${PUBLIC_HERO_INNER} text-center`}>
         <h1
           id="partenaires-hero-title"
           className="font-display text-2xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-[1.75rem]"

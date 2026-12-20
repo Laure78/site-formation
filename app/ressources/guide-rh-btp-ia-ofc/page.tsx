@@ -8,6 +8,19 @@ import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { buildMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_LEAD_WIDE,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const PATH = LINKS.guideRhBtpIaOfc;
 const FILE_HREF = LINKS.pdfGuideRhBtpIaOfc;
@@ -138,18 +151,18 @@ export default function GuideRhBtpIaOfcPage() {
       <JsonLd id="schema-guide-rh-btp-ia-learning" schema={learningResourceJsonLd} />
       {faqSchema ? <JsonLd id="schema-guide-rh-btp-ia-faq" schema={faqSchema} /> : null}
 
-      <section className="bg-[#377CF3] text-white" aria-labelledby="hero-guide-rh-btp">
-        <div className="ofc-section-inner py-10 md:py-12">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/80">
+      <PublicHeroFrame labelledBy="hero-guide-rh-btp">
+        <div className={PUBLIC_HERO_INNER}>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#377CF3]">
             Ressource gratuite · PDF
           </p>
           <h1
             id="hero-guide-rh-btp"
-            className="mt-3 max-w-3xl font-display text-2xl font-bold leading-tight md:text-2xl"
+            className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
             Le Guide RH du BTP × IA
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
+          <p className={PUBLIC_HERO_LEAD_WIDE}>
             18 cas d’usage Claude et ChatGPT pour le service RH d’une PME du BTP — de la fiche de
             poste au bilan social. L’IA propose, vous validez. Par Laure Olivié (OFC), formation IA
             pour le BTP.
@@ -158,15 +171,15 @@ export default function GuideRhBtpIaOfcPage() {
             <a
               href={FILE_HREF}
               download
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#377CF3] transition hover:bg-slate-100"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white"
             >
               <Download className="h-4 w-4" aria-hidden />
               Télécharger le PDF
             </a>
-            <CtaButton origin="ressources-guide-rh-btp-ia-ofc-hero" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10" />
+            <CtaButton origin="ressources-guide-rh-btp-ia-ofc-hero" className="inline-flex items-center gap-2 rounded-lg border border-[#377CF3] bg-white px-5 py-3 text-sm font-semibold text-[#377CF3] transition hover:bg-[#EFF6FF]" />
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

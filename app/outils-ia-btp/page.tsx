@@ -11,6 +11,8 @@ import {
 } from '@/lib/ia-outils-btp-selection';
 import { createPageMetadata } from '@/lib/seo';
 import { OFC_CARD, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/outils-ia-btp';
@@ -70,27 +72,27 @@ const ARTICLES_OUTILS = [
 export default function OutilsIABTPPage() {
   return (
     <div>
-      <section className="border-b border-slate-200 bg-gradient-to-br from-[var(--accent)] to-blue-800 px-4 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h1 className="font-display text-2xl font-bold text-white md:text-2xl">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
+          <h1 className={`${PUBLIC_HERO_H1} max-w-3xl`}>
             Une sélection d&apos;outils d&apos;IA pour les professionnels du BTP
           </h1>
           <EnBref className="mt-6 max-w-3xl border-white/20 bg-white/95">
             <p>{EN_BREF}</p>
           </EnBref>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-blue-50">
+          <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             {IA_OUTILS_FORMATION_OFC_COPY}{' '}
-            <Link href={LINKS.claudeAiBtp} className="font-semibold text-white underline decoration-white/80 hover:no-underline">
+            <Link href={LINKS.claudeAiBtp} className="font-semibold text-[#377CF3] underline decoration-[#377CF3]/50 hover:no-underline">
               Guide Claude AI BTP
             </Link>{' '}
             ·{' '}
-            <Link href={LINKS.formationChatgptBtp} className="font-semibold text-white underline decoration-white/80 hover:no-underline">
+            <Link href={LINKS.formationChatgptBtp} className="font-semibold text-[#377CF3] underline decoration-[#377CF3]/50 hover:no-underline">
               Formation ChatGPT BTP
             </Link>
             .
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="border-b border-slate-200 bg-white px-4 py-12">
         <div className="mx-auto max-w-5xl">

@@ -5,8 +5,15 @@ import type { ReactNode } from 'react';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { IndicateursResultatsLink } from '@/components/formation/IndicateursResultatsLink';
 import { Badge } from '@/components/ui/Badge';
-import { OFC_TYPE_HERO, OFC_TYPE_LEAD } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 export type MarketingLightHeroStat = {
   icon: LucideIcon;
@@ -76,7 +83,7 @@ function HeroVisualBlock({
       className={
         shape === 'circle'
           ? 'h-auto w-full object-contain'
-          : 'h-auto w-full rounded-[1.05rem] object-cover'
+          : 'h-auto w-full object-cover'
       }
       sizes="(max-width: 1024px) 90vw, 380px"
       quality={75}
@@ -89,7 +96,7 @@ function HeroVisualBlock({
         {image}
       </div>
     ) : (
-      <div className="ofc-card overflow-hidden bg-white/95 p-1.5">
+      <div className="relative overflow-hidden rounded-[12px] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80">
         {image}
       </div>
     );
@@ -131,16 +138,16 @@ export function MarketingLightHero({
   extraVisual,
 }: MarketingLightHeroProps) {
   return (
-    <section className={`${OFC_SEC.hero} relative overflow-hidden`}>
-      <div className="relative mx-auto max-w-[80rem]">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,380px)] lg:gap-14">
-          <div className="min-w-0">
+    <PublicHeroFrame labelledBy={titleId}>
+      <div className={PUBLIC_HERO_INNER}>
+        <div className={PUBLIC_HERO_GRID}>
+          <div className={PUBLIC_HERO_COPY}>
             <Badge>{eyebrow}</Badge>
-            <h1 id={titleId} className={`${OFC_TYPE_HERO} mt-5 max-w-[18ch]`}>
+            <h1 id={titleId} className={PUBLIC_HERO_H1}>
               {title}
             </h1>
             {contentUpdatedAt ? <ContentUpdatedLine date={contentUpdatedAt} /> : null}
-            <div className={`${OFC_TYPE_LEAD} mt-5 max-w-2xl text-ofc-ink-muted`}>{description}</div>
+            <div className={PUBLIC_HERO_LEAD}>{description}</div>
 
             {stats && stats.length > 0 ? (
               <>
@@ -211,7 +218,7 @@ export function MarketingLightHero({
             ) : null}
           </div>
 
-          <aside className="mx-auto flex w-full max-w-[300px] shrink-0 flex-col gap-5 lg:mx-0 lg:max-w-none">
+          <aside className={`${PUBLIC_HERO_MEDIA} flex flex-col gap-5`}>
             <HeroVisualBlock
               visual={heroVisual}
               shape={visualShape}
@@ -223,6 +230,6 @@ export function MarketingLightHero({
           </aside>
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

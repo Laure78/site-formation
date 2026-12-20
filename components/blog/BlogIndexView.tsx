@@ -18,6 +18,13 @@ import { getBlogArticleCanonicalPath } from '@/lib/blog-article-path';
 import { SITE_CONFIG } from '@/lib/seo';
 import { getFAQSchema } from '@/lib/seo';
 import { SOCIAL_PROOF } from '@/lib/constants';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import { BlogArticleCard } from '@/components/blog/BlogArticleCard';
 import { buildBlogListingJsonLd, getBlogIndexLastModifiedIso } from '@/lib/blog-index-schema';
 import { formatNoteSatisfactionSur5 , formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats'
@@ -104,15 +111,15 @@ export function BlogIndexView({
       <JsonLd id="schema-blog-listing" schema={listingLd} />
       {faqSchema ? <JsonLd id="schema-blog-faq" schema={faqSchema} /> : null}
 
-      <section className="border-b border-slate-200 bg-white px-4 py-16 md:py-20">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">Blog expert IA BTP</p>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
+          <p className={PUBLIC_HERO_EYEBROW}>Blog expert IA BTP</p>
+          <h1 className={PUBLIC_HERO_H1}>
             {mode === 'category' && categoryId
               ? `Articles IA BTP — ${BLOG_CATEGORIES[categoryId]}`
               : 'Blog Formation IA pour le BTP : ressources et articles'}
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-slate-600 md:text-xl">
+          <p className={PUBLIC_HERO_LEAD}>
             {mode === 'category' && categoryId
               ? BLOG_CATEGORY_INTROS[categoryId]
               : "Guides pratiques sur l'IA pour le BTP, le financement des formations et les gains de productivité."}
@@ -153,7 +160,7 @@ export function BlogIndexView({
             </a>
           </nav>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 md:pb-28 md:pt-12">
 

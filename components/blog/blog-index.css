@@ -48,14 +48,24 @@
 }
 
 .blog-index__h1 {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   max-width: 720px;
   font-family: var(--blog-font-sans);
-  font-size: clamp(32px, 5vw, 44px);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--blog-ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #0b1220;
+}
+@media (min-width: 640px) {
+  .blog-index__h1 {
+    font-size: 2.25rem;
+  }
+}
+@media (min-width: 768px) {
+  .blog-index__h1 {
+    font-size: 2.45rem;
+  }
 }
 
 .blog-index__h1-dot {
@@ -63,24 +73,35 @@
 }
 
 .blog-index__lead {
-  margin: 16px 0 0;
-  max-width: 720px;
-  color: var(--blog-body);
+  margin: 12px 0 0;
+  max-width: 32rem;
+  color: #475569;
   font-size: 16px;
   line-height: 1.6;
 }
 
 .blog-index__hero {
-  background-color: var(--blog-white);
+  position: relative;
+  overflow: hidden;
+  background-color: #eaf3ff;
   background-image:
-    linear-gradient(rgba(29, 29, 33, 0.043) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 29, 33, 0.043) 1px, transparent 1px);
-  background-size: 48px 48px;
-  padding: 48px 24px 40px;
+    radial-gradient(ellipse 80% 60% at 85% 20%, rgba(55, 124, 243, 0.14), transparent 55%),
+    linear-gradient(to bottom right, #eaf3ff, #f5f9ff, #ffffff);
+  padding: 2rem 1.25rem 2.5rem;
+}
+@media (min-width: 768px) {
+  .blog-index__hero {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-index__hero {
+    padding: 3rem 1.5rem;
+  }
 }
 
 .blog-index__hero-inner {
-  max-width: 1120px;
+  max-width: 80rem;
   margin: 0 auto;
 }
 

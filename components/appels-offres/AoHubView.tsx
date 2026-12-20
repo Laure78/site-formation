@@ -21,6 +21,17 @@ import { buildAoCollectionJsonLd } from '@/lib/ao/schema';
 import { getFAQSchema } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { SITE } from '@/lib/site-config';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 export const AO_HUB_H1 =
   "Appels d'offres BTP et maîtrise d'œuvre" as const;
@@ -97,20 +108,16 @@ export function AoHubView({
       <JsonLd data={jsonLd} />
       <JsonLd data={getFAQSchema(faq)} />
 
-      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.09),transparent_55%),linear-gradient(180deg,#ffffff_0%,#f7f9fc_100%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:gap-10 md:py-10">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
+      <PublicHeroFrame>
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>
               Veille marchés publics
             </p>
-            <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.2rem] md:leading-[1.15]">
+            <h1 className={PUBLIC_HERO_H1}>
               {AO_HUB_H1}
             </h1>
-            <p className="mt-2 max-w-xl text-base text-ofc-ink-muted md:text-lg">
+            <p className={PUBLIC_HERO_LEAD}>
               Identifiez les marchés publics adaptés à votre entreprise, en Île-de-France et
               partout en France.
             </p>
@@ -129,9 +136,8 @@ export function AoHubView({
               </p>
             ) : null}
           </div>
-          <figure className="relative mx-auto hidden w-full max-w-lg md:block md:max-w-none">
-            <div className="absolute -inset-3 rounded-ofc-card bg-ofc-accent/10 blur-2xl" aria-hidden />
-            <div className="relative overflow-hidden rounded-ofc-lg shadow-ofc-lg ring-1 ring-ofc-border">
+          <figure className={`${PUBLIC_HERO_MEDIA} hidden md:block`}>
+            <div className={PUBLIC_HERO_IMAGE_FRAME}>
               <Image
                 src={heroPhoto.src}
                 alt={heroPhoto.alt}
@@ -165,7 +171,7 @@ export function AoHubView({
             ))}
           </dl>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="mx-auto max-w-6xl px-4 py-8 md:py-12">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

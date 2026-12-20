@@ -2,6 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Users, MapPin, Award } from 'lucide-react';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const TRUST = [
   { Icon: MapPin, label: 'Présentiel en Île-de-France' },
@@ -11,26 +24,21 @@ const TRUST = [
 
 export function DatesLieuxHero() {
   return (
-    <section className="relative overflow-hidden bg-white" aria-labelledby="dates-lieux-h1">
-      <div className="mx-auto grid max-w-[80rem] min-h-[min(28rem,80svh)] grid-cols-1 items-stretch lg:min-h-[min(32rem,85svh)] lg:grid-cols-[minmax(0,1fr)_minmax(0,52%)]">
-        <div className="relative z-10 flex flex-col justify-center ofc-px py-10 lg:py-14 xl:pr-10">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#377CF3] sm:text-xs">
-            Formations IA BTP · Île-de-France
-          </p>
-          <h1
-            id="dates-lieux-h1"
-            className="mt-3 font-display text-[clamp(1.75rem,1.2rem+2.2vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-[#101936] text-balance"
-          >
+    <PublicHeroFrame labelledBy="dates-lieux-h1">
+      <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+        <div className={PUBLIC_HERO_COPY}>
+          <p className={PUBLIC_HERO_EYEBROW}>Formations IA BTP · Île-de-France</p>
+          <h1 id="dates-lieux-h1" className={PUBLIC_HERO_H1}>
             Trouvez votre prochaine session de formation IA BTP
           </h1>
-          <p className="mt-4 max-w-xl rounded-xl border border-[#E2E8F0] bg-[#FAFBFC] px-4 py-3 text-sm leading-relaxed text-slate-700 md:text-base">
+          <p className="mt-4 max-w-xl rounded-xl border border-[#E2E8F0] bg-white/90 px-4 py-3 text-sm leading-relaxed text-slate-700 md:text-base">
             Laure Olivié (organisme de formation Laure Olivié) liste ici les sessions collectives confirmées en présentiel en
             Île-de-France — données catalogue Qualiopi, sans date fictive.
           </p>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+          <p className={PUBLIC_HERO_LEAD}>
             Des formations pratiques pour les équipes des PME du bâtiment et des travaux publics.
           </p>
-          <div className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className={PUBLIC_HERO_ACTIONS}>
             <a
               href="#prochaines-sessions"
               className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] px-6 py-3 text-sm font-semibold md:text-base`}
@@ -48,16 +56,18 @@ export function DatesLieuxHero() {
           </div>
         </div>
 
-        <div className="relative min-h-[14rem] bg-[#F2F2F2] lg:m-6 lg:min-h-0 lg:overflow-hidden lg:rounded-2xl">
-          <Image
-            src="/images/dates-lieux/formation-ia-btp-hero.webp"
-            alt="Professionnels du BTP en formation IA autour d’un ordinateur portable et de plans — présentiel Île-de-France"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="(max-width: 1024px) 100vw, 52vw"
-          />
-        </div>
+        <figure className={PUBLIC_HERO_MEDIA}>
+          <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+            <Image
+              src="/images/dates-lieux/formation-ia-btp-hero.webp"
+              alt="Professionnels du BTP en formation IA autour d’un ordinateur portable et de plans — présentiel Île-de-France"
+              fill
+              priority
+              className={PUBLIC_HERO_IMAGE}
+              sizes="(max-width: 1024px) 90vw, 480px"
+            />
+          </div>
+        </figure>
       </div>
 
       <div className="border-y border-[#E2E8F0] bg-[#F0F6FF]">
@@ -70,6 +80,6 @@ export function DatesLieuxHero() {
           ))}
         </ul>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

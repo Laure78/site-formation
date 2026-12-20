@@ -11,7 +11,14 @@ import {
 import { formatRating } from '@/lib/google-reviews';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_PRIMARY } from '@/lib/ofc-interaction-classes';
-import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
 import { OFC_IDENTITE } from '@/lib/ofc-identite';
 
@@ -26,10 +33,8 @@ export function AvisClientsHero({ aggregate, aggregateSource, googleUrl }: AvisC
     aggregate.lastUpdated != null ? formatGoogleConsultationDateFr(aggregate.lastUpdated) : null;
 
   return (
-    <section
-      className={`${OFC_SEC.hero} border-b border-slate-200/80 bg-gradient-to-br from-[#eef5ff] via-white to-white`}
-    >
-      <div className={OFC_SECTION_INNER}>
+    <PublicHeroFrame>
+      <div className={PUBLIC_HERO_INNER}>
         <Reveal>
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-500">
             <Link href={LINKS.home} className="hover:text-[var(--accent)]">
@@ -42,16 +47,16 @@ export function AvisClientsHero({ aggregate, aggregateSource, googleUrl }: AvisC
           </nav>
         </Reveal>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-          <Reveal>
-            <h1 className="font-display text-2xl font-bold leading-tight text-slate-900 md:text-3xl">
+        <div className={`mt-8 ${PUBLIC_HERO_GRID}`}>
+          <Reveal className={PUBLIC_HERO_COPY}>
+            <h1 className={`${PUBLIC_HERO_H1} mt-0`}>
               Avis clients sur nos formations IA BTP
             </h1>
             <p className="mt-4 font-display text-3xl font-bold tracking-tight text-[#1e3a5f] md:text-4xl lg:text-[2.5rem] lg:leading-tight">
               Ils nous font confiance
             </p>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+            <p className={PUBLIC_HERO_LEAD}>
               Découvrez les retours des professionnels accompagnés dans l&apos;intégration de
               l&apos;intelligence artificielle à leurs pratiques métiers.
             </p>
@@ -91,6 +96,6 @@ export function AvisClientsHero({ aggregate, aggregateSource, googleUrl }: AvisC
           </Reveal>
         </div>
       </div>
-    </section>
+    </PublicHeroFrame>
   );
 }

@@ -15,6 +15,19 @@ import {
 import { TrainingFormationBreadcrumb } from '@/components/formations/training/TrainingFormationBreadcrumb';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { TrainingFormationHeroActions } from '@/components/formations/training/TrainingFormationHeroActions';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CtaDevis } from '@/components/CtaDevis';
@@ -126,22 +139,21 @@ export function TrainingMaquetteMarketing({
 
   return (
     <div className={`formation-maquette formation-${programmeRef.toLowerCase()}-maquette overflow-x-hidden bg-white`}>
-      <section className="border-b border-slate-100 bg-white" aria-labelledby={h1Id}>
-        <div className="mx-auto max-w-[80rem] ofc-px pt-4">
+      <PublicHeroFrame labelledBy={h1Id}>
+        <div className={PUBLIC_HERO_INNER}>
           <TrainingFormationBreadcrumb
             formationTitle={formationTitle}
             formationPath={formationPath}
             jsonLdId={`schema-breadcrumb-${programmeRef.toLowerCase()}`}
           />
-        </div>
 
-        <div className="mx-auto grid max-w-[80rem] items-center gap-10 ofc-px py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">{heroBadge}</p>
-            <h1 id={h1Id} className="ofc-type-hero mt-4 text-balance text-[#101936]">
+        <div className={`${PUBLIC_HERO_GRID} mt-6`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>{heroBadge}</p>
+            <h1 id={h1Id} className={PUBLIC_HERO_H1}>
               {heroH1}
             </h1>
-            <p className="ofc-type-lead mt-4 text-balance text-[#101936]">{slice.heroLead}</p>
+            <p className={`${PUBLIC_HERO_LEAD} text-balance`}>{slice.heroLead}</p>
             {ctaMode === 'devis-programme' ? (
               <p className="mt-3 text-sm font-semibold text-slate-800">
                 {durationKeyFact} · {tarifKeyFact}
@@ -150,14 +162,14 @@ export function TrainingMaquetteMarketing({
                 </span>
               </p>
             ) : (
-              <p className="mt-3 text-base text-slate-600">{slice.heroDescription}</p>
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-[#475569]">{slice.heroDescription}</p>
             )}
             <TrainingFormationHeroActions
               formationTitle={formationTitle}
               pdfHref={pdfHref}
               ctaSrc={`${slice.ctaSrcPrefix}-hero`}
               ctaMode={ctaMode}
-              className="mt-8"
+              className={PUBLIC_HERO_ACTIONS}
             />
             {slice.heroRepartezAvec ? (
               <p className="mt-5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm leading-relaxed text-slate-700 md:text-base">
@@ -167,22 +179,21 @@ export function TrainingMaquetteMarketing({
             ) : null}
           </div>
 
-          <div className="relative min-h-0 w-full">
-            <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
-              <div className="relative aspect-video w-full">
-                <Image
-                  src={assets.hero.src}
-                  alt={assets.hero.alt}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-              </div>
+          <div className={PUBLIC_HERO_MEDIA}>
+            <figure className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-video w-full`}>
+              <Image
+                src={assets.hero.src}
+                alt={assets.hero.alt}
+                fill
+                className={PUBLIC_HERO_IMAGE}
+                sizes="(max-width: 1024px) 90vw, 480px"
+                priority
+              />
             </figure>
           </div>
         </div>
-      </section>
+        </div>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

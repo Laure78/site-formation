@@ -34,6 +34,19 @@ import {
 } from '@/lib/tarifs-catalogue-participant';
 import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const HERO_IMAGE = '/images/formations/assistants-ia-btp.webp';
 const PEDAGOGY_BG = '/images/formation-ia-chantier-conducteur-travaux.webp';
@@ -98,8 +111,8 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
   return (
     <div className="overflow-x-hidden bg-white">
       {/* Hero */}
-      <section className="border-b border-slate-100 bg-white" aria-labelledby={h1Id}>
-        <div className="mx-auto max-w-[75rem] ofc-px pt-4">
+      <PublicHeroFrame labelledBy={h1Id}>
+        <div className={`${PUBLIC_HERO_INNER} !pb-0`}>
           <nav className="text-sm text-slate-600" aria-label="Fil d'Ariane">
             <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
               <li>
@@ -128,21 +141,21 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
           </nav>
         </div>
 
-        <div className="mx-auto grid max-w-[75rem] items-center gap-10 ofc-px py-10 lg:grid-cols-[45fr_55fr] lg:gap-12 lg:py-12">
-          <div className="min-w-0">
-            <p className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#377CF3]">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <p className={PUBLIC_HERO_EYEBROW}>
               Formation IA BTP · Niveau avancé
             </p>
-            <h1 id={h1Id} className="ofc-type-hero mt-4 text-balance text-[#101936]">
+            <h1 id={h1Id} className={PUBLIC_HERO_H1}>
               {seo.h1}
             </h1>
-            <p className="ofc-type-lead mt-4 text-balance font-semibold text-[#101936]">
+            <p className={`${PUBLIC_HERO_LEAD} font-semibold text-[#0B1220]`}>
               Créez des assistants IA utiles pour vos devis, comptes rendus, relances et appels d&apos;offres.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className={PUBLIC_HERO_LEAD}>
               {ASSISTANTS_IA_PROPOSITION_VALEUR.split('. ').slice(0, 2).join('. ')}.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className={PUBLIC_HERO_ACTIONS}>
               <Link
                 href={sessionsHref}
                 className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
@@ -160,22 +173,20 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
             </div>
           </div>
 
-          <div className="relative min-h-0 w-full">
-            <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src={HERO_IMAGE}
-                  alt="Professionnelle du BTP configure un assistant IA sur ordinateur portable, plans et chantier en arrière-plan"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  priority
-                />
-              </div>
-            </figure>
-          </div>
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+              <Image
+                src={HERO_IMAGE}
+                alt="Professionnelle du BTP configure un assistant IA sur ordinateur portable, plans et chantier en arrière-plan"
+                fill
+                className={PUBLIC_HERO_IMAGE}
+                sizes="(max-width: 1024px) 90vw, 480px"
+                priority
+              />
+            </div>
+          </figure>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <div className="mx-auto max-w-[75rem] space-y-14 ofc-px pb-12 sm:space-y-16">
         {/* Indicateurs */}

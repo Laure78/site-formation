@@ -17,7 +17,7 @@ export function FormationHeroPhoto({
   title?: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50">
+    <div className="overflow-hidden rounded-[12px] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80">
       <Image
         src={src}
         alt={alt}

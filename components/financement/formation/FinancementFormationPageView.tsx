@@ -45,6 +45,13 @@ import {
 } from '@/lib/site-config';
 import { FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL } from '@/lib/financement-formation-baremes';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 function FinancementFormationCtaBand({ id }: { id: string }) {
   return (
@@ -69,17 +76,17 @@ export function FinancementFormationPageView() {
   return (
     <div className={FF_PAGE}>
       {/* Hero */}
-      <section className="border-b border-[#D7E5F7] bg-gradient-to-b from-[#EAF3FF]/35 to-white pt-6 pb-10 md:pb-14">
-        <div className={FF_SECTION_INNER}>
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <div className="max-w-3xl">
             <div className="min-w-0">
-              <h1 className="font-display text-[clamp(1.5rem,1rem+1.5vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-[#081943]">
+              <h1 className={PUBLIC_HERO_H1}>
                 {FINANCEMENT_FORMATION_PAGE_H1}
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#64748B]">
+              <p className={PUBLIC_HERO_LEAD}>
                 {FINANCEMENT_FORMATION_HERO_SUBTITLE}
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className={PUBLIC_HERO_ACTIONS}>
                 <CtaVisio src="financement" className="w-full sm:w-auto" />
                 <Link href={LINKS.formations} className={`${FC_CTA_SECONDARY} w-full sm:w-auto`}>
                   Voir le catalogue
@@ -96,7 +103,7 @@ export function FinancementFormationPageView() {
             </div>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 

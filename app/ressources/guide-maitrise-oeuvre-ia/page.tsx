@@ -28,6 +28,19 @@ import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource'
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { FormationAssocieeMoeLigne } from '@/components/FormationAssocieeMoeLigne';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_LEAD_WIDE,
+  PUBLIC_HERO_MEDIA,
+} from '@/lib/public-hero-frame';
 
 const THUMB = RESSOURCES_MINIATURES.guideMoeIa;
 
@@ -70,7 +83,7 @@ function GuidePageActionLink({
   const styles =
     variant === 'primary'
       ? 'bg-[#377CF3] text-white hover:bg-[#2a63d4] focus-visible:outline-[#377CF3]'
-      : 'border-2 border-white bg-white/10 text-white hover:bg-white/20 focus-visible:outline-white';
+      : 'border border-[#377CF3] bg-white text-[#377CF3] hover:bg-[#EFF6FF] focus-visible:outline-[#377CF3]';
   return (
     <a
       href={href}
@@ -89,13 +102,13 @@ export default function GuideMaitriseOeuvreIaPage() {
     <div className="ofc-editorial min-h-screen bg-white font-sans" style={{ color: '#1A1A1A' }}>
       <JsonLd id="schema-guide-moe-ia-unified" schema={unifiedGraph} />
 
-      <section className="bg-[#377CF3] text-white" aria-labelledby="hero-guide-moe">
-        <div className="ofc-section-inner grid gap-10 py-10 md:items-center md:gap-12 md:py-12 lg:grid-cols-2">
-          <div className="min-w-0">
-            <h1 id="hero-guide-moe" className="font-display text-2xl font-bold leading-tight md:text-2xl lg:text-2xl">
+      <PublicHeroFrame labelledBy="hero-guide-moe">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <h1 id="hero-guide-moe" className={PUBLIC_HERO_H1}>
               {GUIDE_MOE_IA_H1}
             </h1>
-            <p className="mt-5 max-w-none text-lg leading-relaxed text-white/95">
+            <p className={PUBLIC_HERO_LEAD}>
               Gagne 2 week-ends par mois en confiant à l&apos;IA les bonnes tâches — et seulement celles-là.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
@@ -109,8 +122,8 @@ export default function GuideMaitriseOeuvreIaPage() {
               />
             </div>
           </div>
-          <figure className="mx-auto w-full max-w-[320px] lg:mx-0 lg:justify-self-end">
-            <div className="overflow-hidden rounded-2xl shadow-[0_20px_48px_-16px_rgba(0,0,0,0.25)] ring-4 ring-white/30">
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={PUBLIC_HERO_IMAGE_FRAME}>
               <Image
                 src={THUMB.src}
                 alt={THUMB.alt}
@@ -124,7 +137,7 @@ export default function GuideMaitriseOeuvreIaPage() {
             </div>
           </figure>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 
@@ -339,7 +352,7 @@ export default function GuideMaitriseOeuvreIaPage() {
           <h2 id="cta-final-moe" className="font-display text-2xl font-bold md:text-2xl">
             Prendre RDV
           </h2>
-          <p className="mt-4 text-lg text-white/95">
+          <p className="mt-4 text-lg text-[#475569]">
             30&nbsp;minutes pour cartographier vos missions MOE et valider la prochaine étape — guide PDF ou formation
             présentielle Qualiopi en Île-de-France.
           </p>

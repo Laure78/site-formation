@@ -7,6 +7,13 @@ import { formatDateFr } from '@/lib/ao/display';
 import { AO_IDF_LABELS, type AoIdfDepartement } from '@/lib/ao/constants';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 
 export const revalidate = 43200; // 12 h ISR
 
@@ -32,30 +39,26 @@ export default async function BarometrePage() {
 
   return (
     <main className="bg-ofc-canvas">
-      <section className="relative overflow-hidden border-b border-ofc-border bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(55,124,243,0.08),transparent_55%)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-3xl px-4 py-10 md:py-12">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <p className="text-sm text-ofc-ink-subtle">
             <Link href={aoPathHub()} className={OFC_LINK}>
               Appels d&apos;offres
             </Link>
           </p>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ofc-accent">
+          <p className={`mt-4 ${PUBLIC_HERO_EYEBROW}`}>
             DECP · Île-de-France
           </p>
-          <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-ofc-ink md:text-[2.25rem] md:leading-tight">
+          <h1 className={PUBLIC_HERO_H1}>
             Baromètre des marchés publics BTP en Île-de-France
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ofc-ink-muted">
+          <p className={PUBLIC_HERO_LEAD}>
             Statistiques calculées uniquement à partir des marchés attribués (DECP). Ce n’est pas un
             compteur de consultations ouvertes. Page en noindex tant que la publication éditoriale
             n’est pas validée.
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <section className="mx-auto max-w-3xl px-4 py-8 md:py-10 space-y-8">
         <dl className="grid gap-4 sm:grid-cols-2">
