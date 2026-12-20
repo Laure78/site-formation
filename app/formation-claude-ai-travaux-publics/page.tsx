@@ -72,7 +72,7 @@ export default function FormationClaudeAiTravauxPublicsPage() {
             <RdvLink origin="formation-claude-ai-travaux-publics" />
           </div>
         </div>
-      </header>
+      </PublicHeroFrame>
       <section className={OFC_SEC.muted} aria-labelledby="exemples-tp">
         <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-16`}>
           <h2 id="exemples-tp" className="font-display text-2xl font-bold text-slate-900">

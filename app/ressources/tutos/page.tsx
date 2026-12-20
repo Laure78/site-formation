@@ -92,7 +92,7 @@ export default function RessourcesTutosIndexPage() {
             </div>
           </div>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 
