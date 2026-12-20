@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
+import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { GoogleWordmark } from '@/components/landing/GoogleWordmark';
 import {
   HERO_REASSURANCE_FRANCE_NUM,
@@ -94,6 +95,7 @@ export function HeroReassuranceBanner() {
           </ExternalLinkAnchor>
         </li>
       </ul>
+      <ClientsLogosMarquee placement="block" />
     </aside>
   );
 }

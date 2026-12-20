@@ -33,7 +33,7 @@
 }
 .tint { background: #f5f9ff; }
 .hero { background: linear-gradient(110deg, #eaf3ff, #f8faff); }
-.hero .inner { padding-bottom: clamp(1.15rem, 2.4vw, 1.75rem); }
+.hero .inner { padding-bottom: clamp(1.35rem, 2.8vw, 2rem); }
 .heroGrid, .demo, .bio, .formats, .close, .cards { display: grid; gap: 1.25rem; }
 .heroGrid > *, .demo > *, .bio > *, .formats > *, .cards > *, .close > * { min-width: 0; }
 .heroGrid, .close { align-items: center; }

@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
-import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
 import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
@@ -66,7 +65,6 @@ export function AccueilHeroSection() {
         </div>
         <HeroReassuranceBanner />
       </div>
-      <ClientsLogosMarquee placement="hero" />
     </section>
   );
 }

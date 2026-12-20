@@ -98,8 +98,8 @@ function LogoRow({
 type ClientsLogosMarqueeProps = {
   /** Sans wrapper `<section>` — fusion preuve sociale accueil. */
   embedded?: boolean;
-  /** Bandeau compact sous le header site, ou sous le hero / avis Google. */
-  placement?: 'default' | 'header' | 'hero';
+  /** Bandeau compact sous le header site, sous le hero, ou dans le bloc preuves. */
+  placement?: 'default' | 'header' | 'hero' | 'block';
 };
 
 /**
@@ -121,7 +121,8 @@ export function ClientsLogosMarquee({
     return null;
   }
 
-  const isCompact = placement === 'header' || placement === 'hero';
+  const isCompact = placement === 'header' || placement === 'hero' || placement === 'block';
+  const isBlock = placement === 'block';
 
   const track = reduceMotion ? (
     <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-1">
@@ -147,9 +148,11 @@ export function ClientsLogosMarquee({
   const inner = (
     <div
       className={
-        isCompact
-          ? 'mx-auto flex max-w-[1360px] flex-col items-stretch gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3.5'
-          : 'mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-8'
+        isBlock
+          ? 'flex flex-col items-stretch gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3.5'
+          : isCompact
+            ? 'mx-auto flex max-w-[1360px] flex-col items-stretch gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3.5'
+            : 'mx-auto flex max-w-6xl flex-col items-stretch gap-4 px-4 py-6 sm:px-8 sm:py-7 md:flex-row md:items-center md:gap-8'
       }
     >
       <p
@@ -175,9 +178,16 @@ export function ClientsLogosMarquee({
     </div>
   );
 
-  if (embedded) {
+  if (embedded || isBlock) {
     return (
-      <div className="border-y border-[#E6E5E1] bg-white" aria-labelledby={headingId}>
+      <div
+        className={
+          isBlock
+            ? 'border-t border-[#d5deea] bg-white'
+            : 'border-y border-[#E6E5E1] bg-white'
+        }
+        aria-labelledby={headingId}
+      >
         {inner}
       </div>
     );
