@@ -4,6 +4,8 @@ import { createPageMetadata } from '@/lib/seo';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { RdvLink } from '@/components/RdvLink';
 import { LINKS } from '@/lib/internal-links';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const FACEBOOK_GROUP_URL = 'https://www.facebook.com/groups/prospectionfacile/';
@@ -27,18 +29,18 @@ export default function CommunauteFormateursPage() {
   return (
     <div className="ofc-editorial">
       {/* Hero */}
-      <section className="border-b border-slate-200 bg-white ofc-band">
-        <div className="ofc-section-inner max-w-3xl text-center">
-          <h1 className="font-display text-2xl font-bold text-slate-900 md:text-[1.75rem]">
+      <PublicHeroFrame>
+        <div className={`${PUBLIC_HERO_INNER} max-w-3xl text-center`}>
+          <h1 className={`${PUBLIC_HERO_H1} mx-auto`}>
             Communauté de formateurs — Trouver vos premiers clients
           </h1>
-          <p className="mt-4 text-lg text-slate-600">
+          <p className={`${PUBLIC_HERO_LEAD} mx-auto`}>
             Une communauté active de plus de 4 200 formateurs et consultants qui
             partagent leurs retours, bonnes pratiques et astuces pour vivre à
             100% de leur activité.
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       {/* Bloc 4 200+ formateurs + CTA */}
       <section className="border-b border-slate-200 bg-gradient-to-b from-[var(--accent-soft)] to-white ofc-band">

@@ -12,6 +12,14 @@ import { LINKS } from '@/lib/internal-links';
 import { CSFE_NOM_COMPLET } from '@/lib/csfe';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import {
+  PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
+  PUBLIC_HERO_H1,
+  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_LEAD,
+} from '@/lib/public-hero-frame';
 import { FINANCEMENT_FORMULATION_PRUDENTE } from '@/lib/financement-copy';
 import { formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
 
@@ -98,18 +106,16 @@ export default function FormateurIaBtpPage() {
       {faqSchema ? <JsonLd id="schema-formateur-ia-btp-faq" schema={faqSchema} /> : null}
 
       <article>
-        <section className={`${OFC_SEC.white} border-b border-slate-200`}>
-          <div
-            className={`${PAGE_INNER} lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,22rem)] lg:items-start lg:gap-10 xl:gap-12`}
-          >
+        <PublicHeroFrame>
+          <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID} items-start`}>
             <div className="min-w-0">
-              <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
+              <p className={PUBLIC_HERO_EYEBROW}>
                 {SITE_CONFIG.name} · Formatrice Qualiopi · Présentiel Île-de-France
               </p>
-              <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl lg:text-2xl">
+              <h1 className={PUBLIC_HERO_H1}>
                 Choisir un formateur IA BTP : sessions sur vos documents
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">
+              <p className={PUBLIC_HERO_LEAD}>
                 Cette page aide à choisir un prestataire formateur IA pour le BTP et à comprendre le
                 déroulement d&apos;une session. L&apos;identité de l&apos;organisme, l&apos;équipe et
                 l&apos;historique sont dans la section « Références et preuves ».
@@ -147,7 +153,7 @@ export default function FormateurIaBtpPage() {
               </div>
             </aside>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         <section className={OFC_SEC.muted} aria-labelledby="profil-rare">
           <div className={`${PAGE_INNER} lg:grid lg:grid-cols-2 lg:items-start lg:gap-10 xl:gap-14`}>

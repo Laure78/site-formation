@@ -12,6 +12,8 @@ import { LINKS } from '@/lib/internal-links';
 import { CSFE_NOM_COMPLET } from '@/lib/csfe';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_EYEBROW, PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 import { voirAussiIdfProps } from '@/lib/voir-aussi';
 
 import { formatNoteSatisfactionAffichageComplet, formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
@@ -190,16 +192,16 @@ export default function FormationIaParisPage() {
       <JsonLd id="schema-formation-ia-paris-breadcrumb" schema={BREADCRUMB_JSON_LD} />
 
       <article>
-        <section className={`${OFC_SEC.white} border-b border-slate-200`}>
-          <div className="mx-auto max-w-4xl">
-            <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
+        <PublicHeroFrame>
+          <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
+            <p className={PUBLIC_HERO_EYEBROW}>
               Présentiel · organisme certifié Qualiopi · Paris &amp; Île-de-France
             </p>
-            <h1 className="mt-4 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl lg:text-2xl">
+            <h1 className={PUBLIC_HERO_H1}>
               Formation intelligence artificielle à Paris — présentiel pour le BTP
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-slate-700 md:text-lg">
+            <p className={PUBLIC_HERO_LEAD}>
               Laure Olivié, organisme certifié Qualiopi, forme les équipes du bâtiment et de la
               construction à Paris en présentiel (session collective au 61 rue de Lyon, Paris 12e) : sessions de{' '}
               {DUREE_NIV01} sur vos devis, DCE et comptes rendus. Public : dirigeants, conducteurs de
@@ -221,7 +223,7 @@ export default function FormationIaParisPage() {
               votre responsabilité métier.
             </p>
           </div>
-        </section>
+        </PublicHeroFrame>
 
         <section className={OFC_SEC.muted} aria-labelledby="pourquoi-paris-btp">
           <div className="mx-auto max-w-4xl">

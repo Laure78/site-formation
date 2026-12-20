@@ -3,6 +3,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { SelecteurMetier } from '@/components/SelecteurMetier/SelecteurMetier';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = LINKS.casUsageIaMetierBtp;
@@ -79,14 +81,14 @@ export default function CasUsageIaMetierBtpPage() {
       <JsonLd id="schema-cas-usage-webpage" schema={webPageJsonLd} />
       <JsonLd id="schema-cas-usage-faq" schema={faqSchema} />
 
-      <header className="border-b border-slate-200/80 bg-white px-4 py-10 md:py-14">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="font-display text-2xl font-bold leading-tight tracking-tight text-[#1A1A1A] md:text-2xl">
+      <PublicHeroFrame as="header">
+        <div className={PUBLIC_HERO_INNER}>
+          <h1 className={PUBLIC_HERO_H1}>
             Que peut faire l&apos;IA pour votre métier dans le BTP ?
           </h1>
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#5A5A5A] md:text-lg">{INTRO_COPY}</p>
+          <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>{INTRO_COPY}</p>
         </div>
-      </header>
+      </PublicHeroFrame>
 
       <main className="mx-auto max-w-6xl px-4 py-12 md:py-16">
         <SelecteurMetier />

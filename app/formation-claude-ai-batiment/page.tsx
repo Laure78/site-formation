@@ -5,6 +5,8 @@ import { createPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_EYEBROW, PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -45,13 +47,13 @@ export default function FormationClaudeAiBatimentPage() {
   return (
     <main>
       <JsonLd id="breadcrumb-claude-batiment" data={breadcrumb} />
-      <header className={`${OFC_SEC.white} border-b border-slate-100`}>
-        <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-16`}>
-          <p className="text-sm font-medium text-[var(--accent)]">Bâtiment · présentiel IDF</p>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
+      <PublicHeroFrame as="header">
+        <div className={`${PUBLIC_HERO_INNER} max-w-3xl`}>
+          <p className={PUBLIC_HERO_EYEBROW}>Bâtiment · présentiel IDF</p>
+          <h1 className={PUBLIC_HERO_H1}>
             Formation Claude AI pour le bâtiment
           </h1>
-          <p className="mt-4 text-lg text-slate-600">
+          <p className={PUBLIC_HERO_LEAD}>
             Cas concrets bâtiment : devis, CR de chantier et DOE — distincts des usages travaux publics
             (DCE, CCTP, PPSPS).
           </p>
@@ -70,7 +72,7 @@ export default function FormationClaudeAiBatimentPage() {
             <RdvLink origin="formation-claude-ai-batiment" />
           </div>
         </div>
-      </header>
+      </PublicHeroFrame>
       <section className={OFC_SEC.muted} aria-labelledby="exemples-batiment">
         <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-16`}>
           <h2 id="exemples-batiment" className="font-display text-2xl font-bold text-slate-900">

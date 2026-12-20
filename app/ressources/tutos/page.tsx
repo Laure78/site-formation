@@ -9,6 +9,8 @@ import { TUTOS, TUTO_CATEGORY_META, TUTO_CATEGORY_ORDER } from '@/lib/tutos';
 import { TutosGroupedByCategory } from '@/components/ressources/TutosGroupedByCategory';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_EYEBROW, PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 const PATH = LINKS.ressourcesTutos;
 const BASE = SITE_CONFIG.url.replace(/\/$/, '');
@@ -59,17 +61,17 @@ export default function RessourcesTutosIndexPage() {
     <div className="ofc-editorial min-h-screen bg-white">
       <JsonLd id="schema-tutos-index-collection" schema={collectionJsonLd} />
 
-      <section className="border-b border-slate-200 bg-[#F8FAFC]">
-        <div className="ofc-section-inner py-4 md:py-5">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#377CF3]">
+              <p className={PUBLIC_HERO_EYEBROW}>
                 Index des parcours gratuits · {TUTOS.length} tutos
               </p>
-              <h1 className="mt-1.5 font-display text-2xl font-bold leading-tight text-slate-900 md:text-2xl">
+              <h1 className={PUBLIC_HERO_H1}>
                 Tous les tutos PDF IA BTP (Claude et ChatGPT)
               </h1>
-              <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600 md:text-base">
+              <p className={PUBLIC_HERO_LEAD}>
                 Page web ou PDF direct — sans inscription.
               </p>
             </div>

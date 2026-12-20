@@ -8,6 +8,8 @@ import {
   OFC_SECTION_INNER_WIDE,
 } from '@/lib/ofc-section-classes';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
+import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PUBLIC_HERO_EYEBROW, PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
 
 export const metadata = createPageMetadata({
   title: 'Ressources IA BTP — guides pratiques',
@@ -39,20 +41,20 @@ const ARTICLES = [
 export default function RessourcesIABTPPage() {
   return (
     <div className={`${OFC_EDITORIAL} min-h-screen bg-[#F8FAFC]`}>
-      <section className={`${OFC_SEC.white} border-b border-slate-200 ofc-section--divide-0`}>
-        <div className={OFC_SECTION_INNER_WIDE}>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#377CF3]">
+      <PublicHeroFrame>
+        <div className={PUBLIC_HERO_INNER}>
+          <p className={PUBLIC_HERO_EYEBROW}>
             Bibliothèque IA BTP
           </p>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
+          <h1 className={PUBLIC_HERO_H1}>
             Ressources IA BTP
           </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-700 md:text-xl">
+          <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             Guides pratiques, cas d&apos;usage, et articles pour maîtriser l&apos;intelligence
             artificielle dans le bâtiment et les travaux publics.
           </p>
         </div>
-      </section>
+      </PublicHeroFrame>
 
       <TrustLogosBand />
 
