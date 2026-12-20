@@ -93,11 +93,6 @@ export type FormationIaBtpDeptLandingConfig = {
 };
 
 export function formationIaBtpDeptMetadata(config: FormationIaBtpDeptLandingConfig) {
-  const grammar = {
-    nom: config.nom,
-    article: config.article,
-    prepositionLocative: config.prepositionLocative,
-  };
   return createPageMetadata({
     title: config.metaTitle,
     titleAbsolute: config.metaTitle,
@@ -111,7 +106,7 @@ export function formationIaBtpDeptMetadata(config: FormationIaBtpDeptLandingConf
       url: '/images/laure-olivie-formatrice-ia-btp-qualiopi.webp',
       width: 1200,
       height: 630,
-      alt: `Session formation IA ${deptLocatif(grammar)} (${config.deptCode}) — Laure Olivié — organisme certifié Qualiopi`,
+      alt: 'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     },
   });
 }

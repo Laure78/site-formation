@@ -18,7 +18,7 @@ export const CONTACT_PAGE_PROOF_LINE =
 export const CONTACT_PAGE_META_TITLE = 'Contact et devis formation IA BTP | Laure Olivié' as const;
 
 export const CONTACT_PAGE_META_DESCRIPTION =
-  'Contactez Laure Olivié pour un devis : formations IA BTP en présentiel dans vos locaux à Paris, Rennes, Nantes, Lyon ou Bordeaux. Qualiopi, visio.' as const;
+  'Demandez un devis de formation IA BTP en présentiel : sessions collectives en Île-de-France, intra à Rennes, Nantes, Lyon ou Bordeaux. Qualiopi.' as const;
 
 export const CONTACT_FORM_TITLE = 'Décrivez votre projet' as const;
 

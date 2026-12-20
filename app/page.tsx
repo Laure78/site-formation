@@ -14,7 +14,7 @@ import { buildHomeUnifiedGraphJsonLd } from '@/lib/schema-home-unified-graph';
 const HOME_META_TITLE_ABSOLUTE =
   'Laure Olivié | Organisme de formation IA BTP Qualiopi';
 const HOME_META_DESCRIPTION =
-  'Formez vos équipes BTP à l’IA dans vos locaux à Paris, Rennes, Nantes, Lyon et Bordeaux. Formations intra-entreprise Qualiopi, ChatGPT et Claude.';
+  'Formez vos équipes BTP à ChatGPT et Claude en présentiel. Sessions collectives en Île-de-France, intra à Paris, Rennes, Nantes, Lyon et Bordeaux.';
 
 const HOME_FAQ_PAGE_JSON_LD = buildHomeFAQPageJsonLd();
 

@@ -1,6 +1,6 @@
 # Audit métadescriptions SEO & GEO — laureolivie.fr
 
-Généré le 2026-12-18. Notes SEO/GEO : grille interne (non officielle Google).
+Généré le 2026-12-20. Notes SEO/GEO : grille interne (non officielle Google).
 
 ## Synthèse
 
@@ -9,11 +9,11 @@ Généré le 2026-12-18. Notes SEO/GEO : grille interne (non officielle Google).
 | URL analysées | 436 | 436 |
 | Indexables (sitemap) | 436 | 436 |
 | Métadescriptions absentes | 0 | 0 |
-| Non optimisées (rouge/orange) | 227 | 227 |
+| Non optimisées (rouge/orange) | 220 | 220 |
 | Dupliquées | 1 | 1 |
-| Satisfaisantes (vert) | 207 | 69 |
-| Note moyenne SEO /10 | 7.14 | 7.15 |
-| Note moyenne GEO /10 | 5.15 | 5.15 |
+| Satisfaisantes (vert) | 214 | 65 |
+| Note moyenne SEO /10 | 7.16 | 7.17 |
+| Note moyenne GEO /10 | 5.11 | 5.11 |
 
 Pages corrigées dans le code (cette session) : métadescriptions trop longues sur conducteur de travaux, assistante travaux, conditions plugin, infos réglementaires.
 
@@ -27,7 +27,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 
 | N° | URL | Type | Statut | Avant (car.) | SEO | GEO | Après (car.) |
 |---:|---|---|---|---:|---:|---:|---:|
-| 1 | https://www.laureolivie.fr | Accueil | conservée | 158 | 10 | 5 | 158 |
+| 1 | https://www.laureolivie.fr | Accueil | conservée | 145 | 10 | 5 | 145 |
 | 2 | https://www.laureolivie.fr/a-propos | À propos | conservée | 157 | 9 | 7 | 157 |
 | 3 | https://www.laureolivie.fr/accessibilite-handicap | Autre | conservée | 157 | 9 | 7 | 157 |
 | 4 | https://www.laureolivie.fr/annuaire-handicap | Autre | conservée | 160 | 9 | 7 | 160 |
@@ -223,7 +223,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 194 | https://www.laureolivie.fr/blog/categorie/appels-offres | Blog | conservée | 145 | 9 | 7 | 145 |
 | 195 | https://www.laureolivie.fr/blog/categorie/chatgpt-bonnes-pratiques | Blog | conservée | 153 | 9 | 7 | 153 |
 | 196 | https://www.laureolivie.fr/blog/categorie/devis-chiffrage | Blog | conservée | 150 | 9 | 7 | 150 |
-| 197 | https://www.laureolivie.fr/blog/categorie/financement-opco | Blog | corrigée (code ou proposition) | 132 | 8 | 5 | 107 |
+| 197 | https://www.laureolivie.fr/blog/categorie/financement-opco | Blog | conservée | 145 | 9 | 5 | 145 |
 | 198 | https://www.laureolivie.fr/blog/categorie/ia-par-metier | Blog | conservée | 141 | 9 | 7 | 141 |
 | 199 | https://www.laureolivie.fr/blog/categorie/productivite-emails | Blog | conservée | 149 | 9 | 7 | 149 |
 | 200 | https://www.laureolivie.fr/blog/categorie/rh-recrutement | Blog | conservée | 150 | 9 | 7 | 150 |
@@ -248,7 +248,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 219 | https://www.laureolivie.fr/blog/dossier-constructys-2026-etapes | Blog | conservée | 159 | 9 | 8 | 159 |
 | 220 | https://www.laureolivie.fr/blog/financer-formation-ia-constructys | Blog | conservée | 141 | 9 | 5 | 141 |
 | 221 | https://www.laureolivie.fr/blog/formation-ia-btp-guide-complet-2026 | Blog | conservée | 154 | 9 | 8 | 154 |
-| 222 | https://www.laureolivie.fr/blog/formation-ia-inter-intra-btp | Blog | conservée | 145 | 9 | 5 | 145 |
+| 222 | https://www.laureolivie.fr/blog/formation-ia-inter-intra-btp | Blog | conservée | 158 | 9 | 5 | 158 |
 | 223 | https://www.laureolivie.fr/blog/formation-ia-intra-btp-constructys-2026 | Blog | conservée | 151 | 9 | 6 | 151 |
 | 224 | https://www.laureolivie.fr/blog/formation-ia-paris-choisir | Blog | conservée | 140 | 9 | 8 | 140 |
 | 225 | https://www.laureolivie.fr/blog/formation-ia-pme-batiment-programme-objectifs-livrables | Blog | conservée | 153 | 9 | 7 | 153 |
@@ -297,16 +297,16 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 268 | https://www.laureolivie.fr/blog/repondre-avis-google-ia | Blog | conservée | 155 | 8 | 5 | 155 |
 | 269 | https://www.laureolivie.fr/blog/securite-donnees-chatgpt-btp | Blog | conservée | 153 | 9 | 7 | 153 |
 | 270 | https://www.laureolivie.fr/blog/situation-travaux-ia-btp | Blog | améliorable | 125 | 7 | 7 | 125 |
-| 271 | https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026 | Blog | améliorable | 140 | 7 | 6 | 140 |
+| 271 | https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026 | Blog | améliorable | 159 | 7 | 6 | 159 |
 | 272 | https://www.laureolivie.fr/blog/tuto-avenant-ordre-de-service-ia | Blog | conservée | 147 | 8 | 5 | 147 |
 | 273 | https://www.laureolivie.fr/blog/tuto-controle-situation-travaux-ia | Blog | conservée | 144 | 8 | 5 | 144 |
 | 274 | https://www.laureolivie.fr/blog/tuto-depouillement-offres-ia | Blog | conservée | 149 | 8 | 5 | 149 |
 | 275 | https://www.laureolivie.fr/blog/tuto-skill-claude-maitrise-oeuvre | Blog | conservée | 152 | 8 | 6 | 152 |
-| 276 | https://www.laureolivie.fr/cas-clients | Autre | améliorable | 132 | 8 | 5 | 132 |
+| 276 | https://www.laureolivie.fr/cas-clients | Autre | conservée | 148 | 9 | 5 | 148 |
 | 277 | https://www.laureolivie.fr/cas-clients/ia-administratif-chantier-essonne | Autre | conservée | 145 | 9 | 7 | 145 |
 | 278 | https://www.laureolivie.fr/cas-clients/ia-appels-offres-monument-historique | Autre | conservée | 145 | 9 | 7 | 145 |
 | 279 | https://www.laureolivie.fr/cas-clients/ia-entreprise-maconnerie-essonne | Autre | conservée | 149 | 9 | 5 | 149 |
-| 280 | https://www.laureolivie.fr/cas-clients/ia-entreprises-batiment-ffb | Autre | améliorable | 142 | 7 | 5 | 142 |
+| 280 | https://www.laureolivie.fr/cas-clients/ia-entreprises-batiment-ffb | Autre | améliorable | 148 | 7 | 5 | 148 |
 | 281 | https://www.laureolivie.fr/cas-clients/ia-fonctions-support-etancheite | Autre | conservée | 150 | 9 | 5 | 150 |
 | 282 | https://www.laureolivie.fr/cas-clients/ia-maitrise-oeuvre-tce-agencement | Autre | conservée | 153 | 9 | 8 | 153 |
 | 283 | https://www.laureolivie.fr/cas-clients/ia-menuiserie-charpente-cpb-ffb | Autre | conservée | 142 | 9 | 7 | 142 |
@@ -314,14 +314,14 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 285 | https://www.laureolivie.fr/cas-clients/ia-niveau-1-entreprise-val-d-oise | Autre | conservée | 147 | 9 | 7 | 147 |
 | 286 | https://www.laureolivie.fr/checklist-ia-btp | Autre | conservée | 153 | 9 | 7 | 153 |
 | 287 | https://www.laureolivie.fr/claude-ai-btp | Autre | conservée | 154 | 9 | 5 | 154 |
-| 288 | https://www.laureolivie.fr/contact | Contact | conservée | 157 | 9 | 8 | 157 |
+| 288 | https://www.laureolivie.fr/contact | Contact | conservée | 144 | 9 | 7 | 144 |
 | 289 | https://www.laureolivie.fr/dates-et-lieux | Autre | conservée | 156 | 9 | 5 | 156 |
 | 290 | https://www.laureolivie.fr/diagnostic-ia-btp | Autre | conservée | 140 | 8 | 7 | 140 |
 | 291 | https://www.laureolivie.fr/etudes-de-cas/compte-rendu-vocal-chantier-btp | Autre | conservée | 151 | 9 | 7 | 151 |
 | 292 | https://www.laureolivie.fr/etudes-de-cas/ffb-csfe | Autre | conservée | 152 | 9 | 5 | 152 |
 | 293 | https://www.laureolivie.fr/financement-constructys-formation-ia-btp | Financement | conservée | 155 | 10 | 8 | 155 |
-| 294 | https://www.laureolivie.fr/financement-formation | Financement | conservée | 148 | 10 | 8 | 148 |
-| 295 | https://www.laureolivie.fr/formateur-ia-btp | Autre | conservée | 144 | 9 | 7 | 144 |
+| 294 | https://www.laureolivie.fr/financement-formation | Financement | conservée | 158 | 10 | 8 | 158 |
+| 295 | https://www.laureolivie.fr/formateur-ia-btp | Autre | conservée | 149 | 9 | 7 | 149 |
 | 296 | https://www.laureolivie.fr/formateurs | Autre | conservée | 151 | 9 | 5 | 151 |
 | 297 | https://www.laureolivie.fr/formateurs/christophe-d | Formateur | améliorable | 133 | 7 | 5 | 133 |
 | 298 | https://www.laureolivie.fr/formateurs/laure-olivie | Formateur | conservée | 141 | 9 | 5 | 141 |
@@ -333,18 +333,18 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 304 | https://www.laureolivie.fr/formation-ia-assistante-administrative-btp | Landing métier | conservée | 152 | 9 | 8 | 152 |
 | 305 | https://www.laureolivie.fr/formation-ia-assistante-travaux | Landing métier | conservée | 152 | 9 | 6 | 152 |
 | 306 | https://www.laureolivie.fr/formation-ia-btp | Landing métier | conservée | 147 | 10 | 7 | 147 |
-| 307 | https://www.laureolivie.fr/formation-ia-btp-bordeaux | Landing métier | améliorable | 137 | 8 | 7 | 137 |
-| 308 | https://www.laureolivie.fr/formation-ia-btp-essonne-91 | Landing métier | améliorable | 133 | 8 | 7 | 133 |
-| 309 | https://www.laureolivie.fr/formation-ia-btp-hauts-de-seine-92 | Landing métier | conservée | 145 | 9 | 8 | 145 |
+| 307 | https://www.laureolivie.fr/formation-ia-btp-bordeaux | Landing métier | conservée | 151 | 9 | 5 | 151 |
+| 308 | https://www.laureolivie.fr/formation-ia-btp-essonne-91 | Landing métier | conservée | 145 | 9 | 5 | 145 |
+| 309 | https://www.laureolivie.fr/formation-ia-btp-hauts-de-seine-92 | Landing métier | conservée | 153 | 9 | 5 | 153 |
 | 310 | https://www.laureolivie.fr/formation-ia-btp-ile-de-france | Landing métier | conservée | 155 | 9 | 8 | 155 |
-| 311 | https://www.laureolivie.fr/formation-ia-btp-lyon | Landing métier | améliorable | 138 | 7 | 5 | 138 |
-| 312 | https://www.laureolivie.fr/formation-ia-btp-nantes | Landing métier | conservée | 141 | 9 | 5 | 141 |
-| 313 | https://www.laureolivie.fr/formation-ia-btp-rennes | Landing métier | conservée | 143 | 8 | 5 | 143 |
-| 314 | https://www.laureolivie.fr/formation-ia-btp-seine-et-marne-77 | Landing métier | conservée | 140 | 9 | 7 | 140 |
-| 315 | https://www.laureolivie.fr/formation-ia-btp-seine-saint-denis-93 | Landing métier | conservée | 145 | 9 | 8 | 145 |
-| 316 | https://www.laureolivie.fr/formation-ia-btp-val-de-marne-94 | Landing métier | conservée | 143 | 9 | 7 | 143 |
-| 317 | https://www.laureolivie.fr/formation-ia-btp-val-doise-95 | Landing métier | conservée | 141 | 9 | 7 | 141 |
-| 318 | https://www.laureolivie.fr/formation-ia-btp-yvelines-78 | Landing métier | conservée | 140 | 9 | 7 | 140 |
+| 311 | https://www.laureolivie.fr/formation-ia-btp-lyon | Landing métier | conservée | 141 | 8 | 5 | 141 |
+| 312 | https://www.laureolivie.fr/formation-ia-btp-nantes | Landing métier | conservée | 148 | 9 | 5 | 148 |
+| 313 | https://www.laureolivie.fr/formation-ia-btp-rennes | Landing métier | conservée | 147 | 8 | 5 | 147 |
+| 314 | https://www.laureolivie.fr/formation-ia-btp-seine-et-marne-77 | Landing métier | conservée | 144 | 9 | 5 | 144 |
+| 315 | https://www.laureolivie.fr/formation-ia-btp-seine-saint-denis-93 | Landing métier | conservée | 148 | 9 | 5 | 148 |
+| 316 | https://www.laureolivie.fr/formation-ia-btp-val-de-marne-94 | Landing métier | conservée | 144 | 8 | 5 | 144 |
+| 317 | https://www.laureolivie.fr/formation-ia-btp-val-doise-95 | Landing métier | conservée | 142 | 9 | 5 | 142 |
+| 318 | https://www.laureolivie.fr/formation-ia-btp-yvelines-78 | Landing métier | conservée | 146 | 9 | 5 | 146 |
 | 319 | https://www.laureolivie.fr/formation-ia-bureau-etudes-btp | Landing métier | corrigée (code ou proposition) | 163 | 8 | 8 | 139 |
 | 320 | https://www.laureolivie.fr/formation-ia-canalisateur-tp | Landing métier | conservée | 156 | 9 | 8 | 156 |
 | 321 | https://www.laureolivie.fr/formation-ia-carreleur-btp | Landing métier | corrigée (code ou proposition) | 165 | 8 | 8 | 141 |
@@ -352,8 +352,8 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 323 | https://www.laureolivie.fr/formation-ia-charpentier-btp | Landing métier | conservée | 160 | 9 | 8 | 160 |
 | 324 | https://www.laureolivie.fr/formation-ia-chef-chantier-tp | Landing métier | conservée | 155 | 9 | 8 | 155 |
 | 325 | https://www.laureolivie.fr/formation-ia-cloturiste-btp | Landing métier | conservée | 153 | 9 | 8 | 153 |
-| 326 | https://www.laureolivie.fr/formation-ia-conducteur-de-travaux | Landing métier | améliorable | 136 | 6 | 5 | 136 |
-| 327 | https://www.laureolivie.fr/formation-ia-construction | Landing métier | conservée | 153 | 9 | 7 | 153 |
+| 326 | https://www.laureolivie.fr/formation-ia-conducteur-de-travaux | Landing métier | conservée | 146 | 9 | 7 | 146 |
+| 327 | https://www.laureolivie.fr/formation-ia-construction | Landing métier | conservée | 156 | 9 | 7 | 156 |
 | 328 | https://www.laureolivie.fr/formation-ia-couvreur-btp | Landing métier | corrigée (code ou proposition) | 166 | 7 | 8 | 142 |
 | 329 | https://www.laureolivie.fr/formation-ia-dirigeant-pme-btp | Landing métier | conservée | 149 | 9 | 5 | 149 |
 | 330 | https://www.laureolivie.fr/formation-ia-electricien-btp | Landing métier | conservée | 160 | 9 | 8 | 160 |
@@ -362,7 +362,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 333 | https://www.laureolivie.fr/formation-ia-genie-climatique-btp | Landing métier | corrigée (code ou proposition) | 163 | 8 | 8 | 139 |
 | 334 | https://www.laureolivie.fr/formation-ia-geometre-tp | Landing métier | conservée | 146 | 9 | 8 | 146 |
 | 335 | https://www.laureolivie.fr/formation-ia-gros-oeuvre-btp | Landing métier | conservée | 150 | 9 | 7 | 150 |
-| 336 | https://www.laureolivie.fr/formation-ia-intra-entreprise-btp | Landing métier | conservée | 152 | 9 | 5 | 152 |
+| 336 | https://www.laureolivie.fr/formation-ia-intra-entreprise-btp | Landing métier | conservée | 157 | 9 | 5 | 157 |
 | 337 | https://www.laureolivie.fr/formation-ia-isolation-btp | Landing métier | conservée | 160 | 9 | 6 | 160 |
 | 338 | https://www.laureolivie.fr/formation-ia-macon-btp | Landing métier | améliorable | 130 | 8 | 7 | 130 |
 | 339 | https://www.laureolivie.fr/formation-ia-macon-paysagiste-btp | Landing métier | corrigée (code ou proposition) | 161 | 8 | 8 | 137 |
@@ -380,16 +380,16 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 351 | https://www.laureolivie.fr/formation-ia-qse-prevention-btp | Landing métier | conservée | 159 | 9 | 8 | 159 |
 | 352 | https://www.laureolivie.fr/formation-ia-travaux-publics | Landing métier | conservée | 143 | 9 | 8 | 143 |
 | 353 | https://www.laureolivie.fr/formation-ia-vitrier-btp | Landing métier | conservée | 154 | 9 | 8 | 154 |
-| 354 | https://www.laureolivie.fr/formations | Formation | conservée | 148 | 10 | 8 | 148 |
+| 354 | https://www.laureolivie.fr/formations | Formation | conservée | 145 | 10 | 7 | 145 |
 | 355 | https://www.laureolivie.fr/formations-linkedin-learning | Autre | conservée | 152 | 9 | 7 | 152 |
 | 356 | https://www.laureolivie.fr/formations/agents-ia-autonomes-btp | Formation | conservée | 146 | 9 | 7 | 146 |
-| 357 | https://www.laureolivie.fr/formations/assistants-ia-personnalises-btp | Formation | conservée | 152 | 9 | 5 | 152 |
+| 357 | https://www.laureolivie.fr/formations/assistants-ia-personnalises-btp | Formation | conservée | 144 | 9 | 7 | 144 |
 | 358 | https://www.laureolivie.fr/formations/automatiser-ses-taches-ia-btp | Formation | conservée | 147 | 9 | 7 | 147 |
 | 359 | https://www.laureolivie.fr/formations/developpement-web-ia-sans-coder | Formation | améliorable | 138 | 8 | 7 | 138 |
 | 360 | https://www.laureolivie.fr/formations/ia-appels-offre-btp | Formation | corrigée (code ou proposition) | 161 | 9 | 8 | 137 |
-| 361 | https://www.laureolivie.fr/formations/ia-assistance-maitrise-ouvrage | Formation | conservée | 158 | 10 | 7 | 158 |
-| 362 | https://www.laureolivie.fr/formations/ia-batiment-travaux-publics | Formation | conservée | 150 | 9 | 8 | 150 |
-| 363 | https://www.laureolivie.fr/formations/ia-conduite-travaux-suivi-chantier | Formation | améliorable | 137 | 8 | 8 | 137 |
+| 361 | https://www.laureolivie.fr/formations/ia-assistance-maitrise-ouvrage | Formation | conservée | 146 | 10 | 7 | 146 |
+| 362 | https://www.laureolivie.fr/formations/ia-batiment-travaux-publics | Formation | conservée | 149 | 9 | 8 | 149 |
+| 363 | https://www.laureolivie.fr/formations/ia-conduite-travaux-suivi-chantier | Formation | conservée | 147 | 9 | 8 | 147 |
 | 364 | https://www.laureolivie.fr/formations/ia-etudes-prix-chiffrage-btp | Formation | conservée | 154 | 9 | 8 | 154 |
 | 365 | https://www.laureolivie.fr/formations/ia-maitrise-oeuvre | Formation | conservée | 145 | 10 | 7 | 145 |
 | 366 | https://www.laureolivie.fr/formations/maitriser-claude-ai-btp | Formation | conservée | 148 | 10 | 8 | 148 |
@@ -428,7 +428,7 @@ Pages corrigées dans le code (cette session) : métadescriptions trop longues s
 | 399 | https://www.laureolivie.fr/ressources/guide-claude-btp-ofc | Tutoriel / ressource | conservée | 155 | 9 | 8 | 155 |
 | 400 | https://www.laureolivie.fr/ressources/guide-conducteur-de-travaux | Tutoriel / ressource | conservée | 152 | 8 | 6 | 152 |
 | 401 | https://www.laureolivie.fr/ressources/guide-dirigeant-btp-ofc | Tutoriel / ressource | améliorable | 120 | 7 | 8 | 120 |
-| 402 | https://www.laureolivie.fr/ressources/guide-ia-btp | Tutoriel / ressource | conservée | 141 | 8 | 6 | 141 |
+| 402 | https://www.laureolivie.fr/ressources/guide-ia-btp | Tutoriel / ressource | conservée | 152 | 8 | 6 | 152 |
 | 403 | https://www.laureolivie.fr/ressources/guide-maitrise-oeuvre-ia | Tutoriel / ressource | conservée | 157 | 9 | 8 | 157 |
 | 404 | https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026 | Tutoriel / ressource | conservée | 150 | 8 | 6 | 150 |
 | 405 | https://www.laureolivie.fr/ressources/guide-rh-btp-ia-ofc | Tutoriel / ressource | conservée | 156 | 9 | 8 | 156 |

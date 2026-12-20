@@ -77,7 +77,7 @@ export const metadata = buildMetadata({
     url: '/images/laure-olivie-formatrice-ia-btp-qualiopi.webp',
     width: 1200,
     height: 630,
-    alt: 'Laure Olivié, formatrice IA BTP Qualiopi — formation IA à Paris en présentiel',
+    alt: 'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
   },
 });
 

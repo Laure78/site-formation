@@ -83,7 +83,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
         'Qualiopi Constructys',
       ],
       ogAlt:
-        'Formation IA bâtiment et construction en Île-de-France — Laure Olivié, Qualiopi',
+        'Affiche Formation IA pour le BTP : portrait de Laure Olivié, devis, chantier et appels d’offres',
     },
   },
   bordeaux: {
@@ -101,9 +101,9 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Bordeaux', 'Bordeaux Métropole'],
     seo: {
-      metaTitle: 'IA BTP Bordeaux (intra) | ChatGPT et Claude',
+      metaTitle: 'Formation IA BTP à Bordeaux',
       metaDescription:
-        'Formez vos équipes du BTP à ChatGPT et Claude à Bordeaux. Formation IA en présentiel, dans votre entreprise. Organisme certifié Qualiopi.',
+        'Formation IA BTP à Bordeaux, en présentiel dans votre entreprise : devis, comptes rendus et dossiers marchés avec ChatGPT et Claude. Intra sur demande.',
       keywords: [
         'formation IA BTP Bordeaux',
         'formation ChatGPT BTP Bordeaux',
@@ -112,7 +112,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
         'formation intra-entreprise BTP Bordeaux',
       ],
       ogAlt:
-        'Formation IA BTP à Bordeaux — intra-entreprise, ChatGPT et Claude — Laure Olivié Qualiopi',
+        'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     },
   },
   lyon: {
@@ -130,9 +130,9 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Lyon', 'Métropole de Lyon'],
     seo: {
-      metaTitle: 'IA BTP Lyon (intra) | ChatGPT et Claude',
+      metaTitle: 'Formation IA BTP à Lyon',
       metaDescription:
-        'Formation IA à Lyon pour les PME du BTP, bureaux d’études et maîtres d’œuvre. ChatGPT, Claude et applications métiers en intra-entreprise.',
+        'Formation IA BTP à Lyon pour bureaux d’études et maîtrise d’œuvre : pièces de marché, quantitatifs et suivi de chantier, en intra-entreprise.',
       keywords: [
         'formation IA BTP Lyon',
         'formation IA maîtrise d’œuvre Lyon',
@@ -141,7 +141,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
         'formation entreprise construction Lyon',
       ],
       ogAlt:
-        'Formation IA BTP à Lyon — PME construction, MOE et bureaux d’études — Laure Olivié',
+        'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     },
   },
   nantes: {
@@ -159,9 +159,9 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Nantes', 'Nantes Métropole'],
     seo: {
-      metaTitle: 'IA BTP Nantes (intra) | ChatGPT et Claude',
+      metaTitle: 'Formation IA BTP à Nantes',
       metaDescription:
-        'Formation IA BTP à Nantes : devis, appels d’offres, études de prix et gestion de chantier. Interventions en présentiel dans votre entreprise.',
+        'Formation IA BTP à Nantes, en intra-entreprise : devis, études de prix et dossiers de travaux publics sur vos documents. Présentiel dans vos locaux.',
       keywords: [
         'formation IA BTP Nantes',
         'formation IA travaux publics Nantes',
@@ -170,7 +170,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
         'formation intra-entreprise BTP Nantes',
       ],
       ogAlt:
-        'Formation IA BTP à Nantes — travaux publics, études de prix et chantier — Laure Olivié',
+        'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     },
   },
   rennes: {
@@ -188,9 +188,9 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     active: true,
     areaServedSchema: ['Rennes', 'Rennes Métropole'],
     seo: {
-      metaTitle: 'IA BTP Rennes (intra) | ChatGPT et Claude',
+      metaTitle: 'Formation IA BTP à Rennes',
       metaDescription:
-        'Développez les usages de l’IA dans votre PME du BTP à Rennes. ChatGPT, Claude et assistants métiers. Formation en intra-entreprise sur demande.',
+        'Formation IA BTP à Rennes pour les PME du bâtiment : gestion documentaire, échanges clients et assistants IA métiers. Intra-entreprise sur demande.',
       keywords: [
         'formation IA BTP Rennes',
         'formation IA PME bâtiment Rennes',
@@ -199,7 +199,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
         'formation intra-entreprise BTP Rennes',
       ],
       ogAlt:
-        'Formation IA BTP à Rennes — PME du BTP, assistants IA métiers — Laure Olivié Qualiopi',
+        'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     },
   },
 };

@@ -1,5 +1,7 @@
 import { LINKS } from '@/lib/internal-links';
 import type { DepartementPageData } from '@/lib/departement-pages/types';
+import { buildDeptMetaDescription } from '@/lib/meta-description';
+import { buildIdfDeptPageTitle } from '@/lib/seo-geo-keywords';
 import { SITE_DEPUIS_SIEGE_TRAJET } from '@/lib/site-config';
 
 export const DEPARTEMENT_HAUTS_DE_SEINE_92: DepartementPageData = {
@@ -46,9 +48,8 @@ export const DEPARTEMENT_HAUTS_DE_SEINE_92: DepartementPageData = {
     label: "L'IA au service des maîtres d'œuvre",
     description: 'DCE, CR chantier, réserves — cœur de métier du 92 tertiaire.',
   },
-  metaTitle: 'IA BTP Hauts-de-Seine (92) — présentiel',
-  metaDescription:
-    'Sessions IA BTP en présentiel dans le 92 : intra ou en session collective en Île-de-France. Qualiopi, prise en charge OPCO/Constructys selon éligibilité.',
+  metaTitle: buildIdfDeptPageTitle('Hauts-de-Seine', '92'),
+  metaDescription: buildDeptMetaDescription('Hauts-de-Seine', '92', 'Nanterre, Boulogne'),
   keywords: [
     'formation IA pour les pros du BTP 92',
     'formation ChatGPT Hauts-de-Seine',

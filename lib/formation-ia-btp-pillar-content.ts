@@ -11,7 +11,7 @@ export const FORMATION_IA_BTP_PILLAR_TITLE =
 
 /** Meta description ~140–160 car. — mot-clé principal + présentiel IDF + Qualiopi. */
 export const FORMATION_IA_BTP_PILLAR_DESCRIPTION =
-  'Formation IA BTP : analyse de DCE, devis, CCTP et comptes rendus. Présentiel en entreprise, Qualiopi. ChatGPT et Claude pour PME du bâtiment et TP.';
+  'Formation IA BTP : analyse de DCE, devis, CCTP et comptes rendus. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude pour PME du bâtiment et TP.';
 
 export const FORMATION_IA_BTP_PILLAR_H1 =
   'Formation IA BTP : l’intelligence artificielle appliquée à vos métiers';

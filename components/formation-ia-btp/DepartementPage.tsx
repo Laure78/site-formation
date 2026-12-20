@@ -45,12 +45,6 @@ import { buildDeptMetaDescription } from '@/lib/meta-description';
 import { buildIdfDeptPageTitle } from '@/lib/seo-geo-keywords';
 
 export function departementPageMetadata(data: DepartementPageData) {
-  const grammar = {
-    nom: data.nom,
-    article: data.article,
-    prepositionLocative: data.prepositionLocative,
-  };
-  const locatif = deptLocatif(grammar);
   const metaTitle = data.metaTitle ?? buildIdfDeptPageTitle(data.nom, data.code);
   const metaDescription =
     data.metaDescription ??
@@ -69,7 +63,7 @@ export function departementPageMetadata(data: DepartementPageData) {
       url: '/images/laure-olivie-formatrice-ia-btp-qualiopi.webp',
       width: 1200,
       height: 630,
-      alt: `Session formation IA ${locatif} (${data.code}) — Laure Olivié — organisme certifié Qualiopi`,
+      alt: 'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP',
     },
   });
 }

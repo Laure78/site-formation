@@ -1104,7 +1104,7 @@ export const PHOTOS = {
   },
   formationNiv02IaAppelsOffreBtp2026: {
     src: '/images/formation-appels-offres-btp-dce-memoire.webp',
-    alt: 'Formation appels d’offres BTP : analyse DCE et mémoire technique avec l’IA',
+    alt: 'Deux professionnels examinent un dossier DCE, affiche Appels d’offres BTP et mémoire technique',
     description:
       'Affiche formation IA appels d’offres BTP : DCE, analyse et mémoire technique — collaboration bureau et terrain. Session présentiel Île-de-France, OFC Qualiopi.',
     title: 'Appels d’offres BTP — DCE, analyse et mémoire technique',
@@ -1113,7 +1113,7 @@ export const PHOTOS = {
   },
   formationNiv03IaConduiteTravaux2026: {
     src: '/images/formation-conducteur-travaux-suivi-doe.webp',
-    alt: 'Formation conducteur de travaux : suivi chantier, compte rendu et DOE avec l’IA',
+    alt: 'Deux professionnels consultent une tablette, affiche Conducteur de travaux, suivi chantier et DOE',
     description:
       'Affiche formation IA conducteur de travaux : suivi chantier, compte rendu et DOE sur tablette et plans. Méthode terrain en présentiel Île-de-France, OFC Qualiopi.',
     title: 'Conducteur de travaux — suivi chantier, CR et DOE',
@@ -1132,7 +1132,7 @@ export const PHOTOS = {
   },
   formationNiv05IaMaitriseOeuvre2026: {
     src: '/images/formation-maitrise-oeuvre-cr-reception.webp',
-    alt: 'Formation maîtrise d’œuvre BTP : CR, ordres de service et réception chantier',
+    alt: 'Deux professionnels examinent un dossier de réception chantier, affiche maîtrise d’œuvre',
     description:
       'Affiche formation IA maîtrise d’œuvre : comptes rendus, ordres de service et réception chantier. Du projet à la réception — présentiel Île-de-France, OFC Qualiopi.',
     title: 'Maîtrise d’œuvre — CR, OS et réception chantier',
@@ -1279,7 +1279,7 @@ export const PHOTOS = {
   /** Accueil maquette — hero équipe BTP autour d’un portable. */
   accueilHeroEquipeBtp: {
     src: '/images/accueil/01-hero-equipe-btp.webp',
-    alt: 'Équipe BTP en formation IA — collaboration autour d’un ordinateur portable',
+    alt: 'Trois professionnels du BTP examinent des plans et un ordinateur portable, chantier en arrière-plan',
     width: 1280,
     height: 720,
   },
@@ -1383,35 +1383,35 @@ export const PHOTOS = {
   /** Pages géo — hero Île-de-France (session présentiel, documents BTP). */
   geoLandingHeroIdf2026: {
     src: '/images/cas-clients/cas-client-hub-hero.webp',
-    alt: 'Équipe BTP en atelier autour d’ordinateurs, casques et plans — formation IA',
+    alt: 'Équipe du bâtiment autour d’une table, ordinateurs affichant des maquettes, casques et plans',
     width: 1152,
     height: 864,
   },
   /** Pages géo — hero Nantes (chantier / travaux publics, sans implantation locale). */
   geoLandingHeroNantes2026: {
     src: '/images/appels-offres/veille-ao-travaux-v2.webp',
-    alt: 'Chantier de construction avec grue — formation IA BTP en intra-entreprise',
+    alt: 'Chantier de gros œuvre avec grue à tour et structure en béton',
     width: 1280,
     height: 720,
   },
   /** Pages géo — hero Rennes (PME du bâtiment, documents et IA). */
   geoLandingHeroRennes2026: {
     src: '/images/accueil/02-formation-ia-ordinateur-plans.webp',
-    alt: 'Ordinateur, casque et plans — formation IA pour PME du bâtiment',
+    alt: 'Ordinateur portable ouvert sur un document, casque jaune, plans et tablette près d’une baie de chantier',
     width: 1152,
     height: 864,
   },
   /** Pages géo — hero Bordeaux (conduite de travaux / chantier). */
   geoLandingHeroBordeaux2026: {
     src: '/images/cas-clients/cas-client-moex-logements.webp',
-    alt: 'Conducteur de travaux consulte une tablette sur un chantier de logements',
+    alt: 'Professionnel casqué consultant une tablette devant un immeuble de logements en construction',
     width: 1152,
     height: 864,
   },
   /** Pages géo — hero Lyon (bureau d’études / maîtrise d’œuvre). */
   geoLandingHeroLyon2026: {
     src: '/images/cas-clients/cas-client-moe-plans-bureau.webp',
-    alt: 'Professionnels examinent des plans de bâtiment au bureau — maîtrise d’œuvre',
+    alt: 'Deux professionnels examinent des plans et un dossier dans un bureau donnant sur un chantier',
     width: 1152,
     height: 864,
   },

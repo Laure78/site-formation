@@ -35,7 +35,7 @@ export const metadata = buildMetadata({
     url: '/images/formation-ia-btp-laure-olivie-ile-de-france.webp',
     width: 1024,
     height: 682,
-    alt: 'Formation IA bâtiment et construction en Île-de-France — Laure Olivié, Qualiopi',
+    alt: 'Affiche Formation IA pour le BTP : portrait de Laure Olivié, devis, chantier et appels d’offres',
   },
 });
 

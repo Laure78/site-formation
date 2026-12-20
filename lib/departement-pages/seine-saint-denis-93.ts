@@ -1,5 +1,7 @@
 import { LINKS } from '@/lib/internal-links';
 import type { DepartementPageData } from '@/lib/departement-pages/types';
+import { buildDeptMetaDescription } from '@/lib/meta-description';
+import { buildIdfDeptPageTitle } from '@/lib/seo-geo-keywords';
 import { SITE_DEPUIS_SIEGE_TRAJET } from '@/lib/site-config';
 
 export const DEPARTEMENT_SEINE_SAINT_DENIS_93: DepartementPageData = {
@@ -48,9 +50,8 @@ export const DEPARTEMENT_SEINE_SAINT_DENIS_93: DepartementPageData = {
     label: 'Formation IA maçon BTP',
     description: 'Gros œuvre et marchés structurants — enjeu fort en Seine-Saint-Denis.',
   },
-  metaTitle: 'IA BTP Seine-Saint-Denis (93) — présentiel',
-  metaDescription:
-    'Sessions IA BTP en présentiel dans le 93 : intra ou en session collective en Île-de-France. Qualiopi, prise en charge OPCO/Constructys selon éligibilité.',
+  metaTitle: buildIdfDeptPageTitle('Seine-Saint-Denis', '93'),
+  metaDescription: buildDeptMetaDescription('Seine-Saint-Denis', '93', 'Saint-Denis, Montreuil'),
   keywords: [
     'formation IA appliquée au bâtiment 93',
     'formation ChatGPT Seine-Saint-Denis',

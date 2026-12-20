@@ -143,49 +143,41 @@ export function buildPhotoTitleFromAlt(alt: string, _context?: string): string {
 /** Meta descriptions départements IDF — générées via {@link buildFormationIaBtpDeptMetaDescription}. */
 export const IDF_DEPT_META_CODES = ['75', '77', '78', '91', '92', '93', '94', '95'] as const;
 
-/** Noms longs — « Qualiopi » au lieu de « organisme Qualiopi » (≤ 160 car.). */
-const DEPT_META_SHORT_QUALIOPI_NOM = new Set([
-  'Seine-Saint-Denis',
-  'Seine-et-Marne',
-  'Hauts-de-Seine',
-  'Val-de-Marne',
-]);
-
-/** Locatifs longs — même raccourci Qualiopi. */
-const DEPT_META_SHORT_QUALIOPI_EXTRA = new Set(['Yvelines', 'Essonne', "Val-d'Oise"]);
+/**
+ * Meta descriptions uniques par département IDF — pas un gabarit où seul le nom change.
+ * Chaque texte s’appuie sur le tissu local déjà décrit sur la page.
+ */
+const DEPT_META_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  '75':
+    'Sessions IA BTP à Paris : devis, DCE et comptes rendus pour les entreprises du bâtiment intra-muros. Intra ou session collective en Île-de-France.',
+  '77':
+    'Sessions IA BTP en Seine-et-Marne : devis et dossiers pour des équipes parfois dispersées entre Melun, Meaux et Marne-la-Vallée. Présentiel IDF.',
+  '78':
+    'Sessions IA BTP dans les Yvelines : devis, CCTP et comptes rendus pour les PME de Versailles, Saint-Quentin-en-Yvelines et Mantes. Présentiel IDF.',
+  '91':
+    'Sessions IA BTP en Essonne : marchés publics, tertiaire et PME autour de Massy, Évry-Courcouronnes et Palaiseau. Intra ou session collective IDF.',
+  '92':
+    'Sessions IA BTP dans les Hauts-de-Seine : écrits contractuels, mémoires et conduite de travaux pour le tertiaire, de Nanterre à Boulogne. Présentiel IDF.',
+  '93':
+    'Sessions IA BTP en Seine-Saint-Denis : réponse aux marchés, gros œuvre et documents de chantier à Saint-Denis, Montreuil et Bobigny. Présentiel IDF.',
+  '94':
+    'Sessions IA BTP dans le Val-de-Marne : coordination, comptes rendus et réserves sur des opérations denses autour de Créteil, Vitry et Vincennes.',
+  '95':
+    'Sessions IA BTP dans le Val-d’Oise : devis, relances et documents de chantier pour les PME entre Cergy-Pontoise et Argenteuil. Présentiel IDF.',
+};
 
 /**
- * Meta description pages `/formation-ia-btp-*` — patron 150–160 car., phrase complète.
- * Patron : « IA BTP [locatif] : devis, DCE et comptes rendus sur vos documents.
- * Présentiel, intra ou en session collective, [organisme ]Qualiopi. Visio découverte [de] 30 min. »
+ * Meta description pages `/formation-ia-btp-*`.
  */
 export function buildFormationIaBtpDeptMetaDescription(
   deptCode: string,
   departementNom?: string,
 ): string {
+  const curated = DEPT_META_DESCRIPTIONS[deptCode];
+  if (curated) return curated;
   const grammar = getDeptGrammar(deptCode, departementNom);
   const locatif = deptLocatif(grammar);
-  const useShortQualiopi =
-    DEPT_META_SHORT_QUALIOPI_NOM.has(grammar.nom) ||
-    DEPT_META_SHORT_QUALIOPI_EXTRA.has(grammar.nom);
-
-  let qualiopi = useShortQualiopi ? 'Qualiopi' : 'organisme Qualiopi';
-  let presentiel = 'Présentiel, intra ou en session collective';
-  let visio = 'Visio découverte de 30 min.';
-
-  const compose = () =>
-    `IA BTP ${locatif} : devis, DCE et comptes rendus sur vos documents. ${presentiel}, ${qualiopi}. ${visio}`;
-
-  let text = compose();
-  if (text.length > 160) {
-    visio = 'Visio découverte 30 min.';
-    text = compose();
-  }
-  if (text.length > 160) {
-    presentiel = 'Présentiel intra / session collective';
-    text = compose();
-  }
-  return text;
+  return `Sessions IA BTP ${locatif} : devis, DCE et comptes rendus sur vos documents. Présentiel en Île-de-France.`;
 }
 
 /** @deprecated Préférer {@link buildFormationIaBtpDeptMetaDescription} — conservé pour scripts d'audit. */
@@ -209,14 +201,11 @@ export function buildIdfDeptMetaDescription(
 }
 
 /** Segment title (≤ budget segment) — suffixe « | Laure Olivié » ajouté par buildMetadata.
- * Anti-cannibalisation : ne pas reprendre « Formation IA BTP » (propriétaire = `/formation-ia-btp`).
+ * Intention locale distincte du pilier `/formation-ia-btp`.
  */
 export function buildIdfDeptPageTitle(departementNom: string, deptCode: string): string {
-  const full = `IA BTP ${departementNom} (${deptCode}) — présentiel`;
-  if (full.length <= 40) return full;
-  const short = `IA BTP (${deptCode}) — ${departementNom}`;
-  if (short.length <= 40) return short;
-  return `IA BTP ${departementNom} (${deptCode})`.slice(0, 40).replace(/\s+\S*$/, '').trim();
+  const locatif = deptLocatif(getDeptGrammar(deptCode, departementNom));
+  return `Sessions IA BTP ${locatif}`;
 }
 
 export function buildIdfRegionalMetaDescription(): string {

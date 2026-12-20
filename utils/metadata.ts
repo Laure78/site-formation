@@ -263,7 +263,7 @@ export function resolveOgImage(
   image?: { url: string; width?: number; height?: number; alt?: string }
 ) {
   const defaultAlt =
-    'Laure Olivié — formation IA BTP et formation IA bâtiment, Paris Île-de-France, Qualiopi';
+    'Portrait de Laure Olivié, formatrice en intelligence artificielle appliquée au BTP';
   if (!image?.url) {
     return {
       url: `${baseUrl}/images/laure-olivie-formatrice-ia-btp-qualiopi.webp`,
