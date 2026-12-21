@@ -4,6 +4,8 @@ import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { requireAdminAccess } from '@/lib/admin-access';
 import { inviteApprenantSchema, inviteOrResendApprenant } from '@/lib/invitation';
+import { csvSafeCell } from '@/lib/csv-safe';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { parseApprenantsCsv } from '@/lib/parse-apprenants-csv';
 import { namesFromEmail, parseApprenantEmails } from '@/lib/parse-apprenant-emails';
 import { checkRateLimit } from '@/lib/rate-limit';
@@ -184,6 +186,84 @@ export async function inviteApprenantsBatchAction(
   };
 }
 
+export type ImportPreviewRow = {
+  line: number;
+  email: string;
+  firstName: string;
+  lastName: string;
+  status: 'ok' | 'error' | 'duplicate';
+  message?: string;
+};
+
+export async function previewApprenantsImportAction(
+  csvText: string,
+  courseId: string
+): Promise<{ rows: ImportPreviewRow[]; errors: string[] } | null> {
+  const admin = await requireAdminAccess();
+  if (!admin.ok) return null;
+
+  const courseParsed = z.string().uuid().safeParse(courseId);
+  if (!courseParsed.success) {
+    return { rows: [], errors: ['Identifiant de formation invalide'] };
+  }
+
+  let parsedRows: Record<string, string>[];
+  try {
+    if (csvText.length > 200_000) {
+      return { rows: [], errors: ['Fichier CSV trop volumineux (max 200 Ko)'] };
+    }
+    parsedRows = parseApprenantsCsv(csvText);
+  } catch (e) {
+    return { rows: [], errors: [e instanceof Error ? e.message : 'CSV invalide'] };
+  }
+
+  if (parsedRows.length === 0) {
+    return {
+      rows: [],
+      errors: ['Aucune ligne de données. Le fichier doit contenir une ligne d’en-tête + au moins 1 apprenant.'],
+    };
+  }
+
+  const seen = new Set<string>();
+  const rows: ImportPreviewRow[] = [];
+  for (let i = 0; i < parsedRows.length; i++) {
+    const line = i + 2;
+    const email = (parsedRows[i].email ?? parsedRows[i].mail ?? '').trim().toLowerCase();
+    const firstName = (parsedRows[i].prenom ?? parsedRows[i].first_name ?? parsedRows[i].firstname ?? '').trim();
+    const lastName = (parsedRows[i].nom ?? parsedRows[i].last_name ?? parsedRows[i].lastname ?? '').trim();
+    if (!email) {
+      rows.push({ line, email, firstName, lastName, status: 'error', message: 'E-mail manquant' });
+      continue;
+    }
+    if (seen.has(email)) {
+      rows.push({ line, email, firstName, lastName, status: 'duplicate', message: 'Doublon dans le fichier' });
+      continue;
+    }
+    seen.add(email);
+    const parsed = inviteApprenantSchema.safeParse({
+      email,
+      firstName: firstName || 'Apprenant',
+      lastName: lastName || '—',
+      formationId: courseParsed.data,
+      action: 'create',
+    });
+    if (!parsed.success) {
+      rows.push({
+        line,
+        email,
+        firstName,
+        lastName,
+        status: 'error',
+        message: parsed.error.issues[0]?.message ?? 'Données invalides',
+      });
+      continue;
+    }
+    rows.push({ line, email, firstName, lastName, status: 'ok' });
+  }
+
+  return { rows, errors: [] };
+}
+
 export async function importApprenantsAction(
   csvText: string,
   courseId: string
@@ -298,6 +378,14 @@ export async function importApprenantsAction(
   return { invited, skipped, errors };
 }
 
+/** Confirmation après aperçu : envoi uniquement à cette étape. */
+export async function confirmApprenantsImportAction(
+  csvText: string,
+  courseId: string
+): Promise<{ invited: number; skipped: number; errors: string[] } | null> {
+  return importApprenantsAction(csvText, courseId);
+}
+
 /** Server action — renvoi d’invitation (équivalent API action=resend). */
 export async function resendInvitationAction(input: {
   email: string;
@@ -349,10 +437,7 @@ export async function getApprenantsCsv(): Promise<string | null> {
   if (!admin.ok) return null;
 
   function csvEscape(val: string | number | null | undefined): string {
-    if (val == null) return '';
-    const s = String(val);
-    if (s.includes(',') || s.includes('"') || s.includes('\n')) return `"${s.replace(/"/g, '""')}"`;
-    return s;
+    return csvSafeCell(val);
   }
 
   const [{ data: profiles }, { data: enrollments }, { data: lastSessions }] = await Promise.all([
@@ -485,4 +570,28 @@ export async function supprimerInscriptionAction(userId: string, courseId: strin
   }
   await supabase.from('enrollments').delete().eq('user_id', ids.data.userId).eq('course_id', ids.data.courseId);
   return true;
+}
+
+export async function revokeLearnerInvitationAction(
+  invitationId: string
+): Promise<{ ok: boolean; error?: string }> {
+  const adminAccess = await requireAdminAccess();
+  if (!adminAccess.ok) return { ok: false, error: 'Non autorisé.' };
+
+  const parsed = z.string().uuid().safeParse(invitationId);
+  if (!parsed.success) return { ok: false, error: 'Invitation introuvable.' };
+
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from('invitations')
+    .update({ status: 'revoked' })
+    .eq('id', parsed.data)
+    .in('status', ['pending', 'expired'])
+    .select('id')
+    .maybeSingle();
+
+  if (error || !data) return { ok: false, error: 'Révocation impossible.' };
+  revalidatePath('/admin/invitations');
+  revalidatePath('/admin/apprenants');
+  return { ok: true };
 }

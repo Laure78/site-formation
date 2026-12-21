@@ -1,5 +1,8 @@
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { invitationDisplayStatus, invitationDisplayLabel } from '@/lib/invitation-status';
+import { LINKS } from '@/lib/internal-links';
 import {
   AdminApprenantsActionsPanel,
   AdminApprenantsAdvancedToggle,
@@ -23,7 +26,7 @@ export default async function AdminApprenantsPage() {
     { data: courses },
     { data: enrollments },
     { data: lastSessions },
-    { data: invitations },
+    { data: invitations, error: invitationsError, count: invitationsCount },
   ] = await Promise.all([
     supabase
       .from('profiles')
@@ -35,10 +38,13 @@ export default async function AdminApprenantsPage() {
     supabase.from('session_logs').select('user_id, started_at').order('started_at', { ascending: false }),
     adminDb
       .from('invitations')
-      .select('id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at')
+      .select(
+        'id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at, last_sent_at, user_id',
+        { count: 'exact' }
+      )
       .in('status', ['pending', 'expired', 'accepted'])
       .order('created_at', { ascending: false })
-      .limit(100),
+      .range(0, 24),
   ]);
 
   const formationIds = [...new Set((invitations ?? []).map((i) => i.formation_id).filter(Boolean))] as string[];
@@ -62,14 +68,27 @@ export default async function AdminApprenantsPage() {
   }
 
   type PendingInvitationRow = NonNullable<typeof invitations>[number];
-  const pendingInviteByEmail: Record<string, PendingInvitationRow> = {};
+  const pendingInviteByUserId: Record<string, PendingInvitationRow> = {};
   for (const inv of invitations ?? []) {
-    if (inv.status === 'accepted') continue;
-    const key = inv.email.toLowerCase();
-    if (!pendingInviteByEmail[key]) pendingInviteByEmail[key] = inv;
+    const display = invitationDisplayStatus({
+      status: inv.status,
+      expiresAt: inv.expires_at,
+      deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+    });
+    if (display === 'accepted' || display === 'revoked') continue;
+    if (inv.user_id && !pendingInviteByUserId[inv.user_id]) {
+      pendingInviteByUserId[inv.user_id] = inv;
+    }
   }
 
-  const pendingInvitations = (invitations ?? []).filter((inv) => inv.status !== 'accepted');
+  const pendingInvitations = (invitations ?? []).filter((inv) => {
+    const display = invitationDisplayStatus({
+      status: inv.status,
+      expiresAt: inv.expires_at,
+      deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+    });
+    return display === 'pending' || display === 'expired' || display === 'send_failed';
+  });
 
   const rows: ApprenantListRow[] = (profiles ?? []).map((p) => {
     const accountStatus = (p as { account_status?: string }).account_status;
@@ -79,7 +98,7 @@ export default async function AdminApprenantsPage() {
         .join(' ') ||
       (p as { full_name?: string }).full_name ||
       '—';
-    const pending = p.email ? pendingInviteByEmail[p.email.toLowerCase()] : undefined;
+    const pending = pendingInviteByUserId[p.id];
     const formationTitle = pending?.formation_id
       ? courseTitleById[pending.formation_id] ?? '—'
       : '—';
@@ -122,7 +141,11 @@ export default async function AdminApprenantsPage() {
         <StatCard label="Total" value={total} />
         <StatCard label="Comptes actifs" value={activeCount} tone="emerald" />
         <StatCard label="En attente" value={invitedCount} tone="amber" />
-        <StatCard label="Invitations ouvertes" value={pendingInvitations.length} tone={pendingInvitations.length > 0 ? 'amber' : 'neutral'} />
+        <StatCard
+          label="Invitations ouvertes"
+          value={invitationsError ? '—' : pendingInvitations.length}
+          tone={pendingInvitations.length > 0 ? 'amber' : 'neutral'}
+        />
       </div>
 
       <div className="mt-6">
@@ -139,7 +162,20 @@ export default async function AdminApprenantsPage() {
         <ApprenantsListTable rows={rows} />
       </section>
 
-      {pendingInvitations.length > 0 ? (
+      {invitationsError ? (
+        <p className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950" role="status">
+          Donnée indisponible. Les invitations n’ont pas pu être chargées.
+        </p>
+      ) : null}
+
+      <p className="mt-6 text-sm">
+        <Link href={LINKS.adminInvitations} className="font-medium text-[#377CF3] hover:underline">
+          Ouvrir le centre des invitations
+          {typeof invitationsCount === 'number' ? ` (${invitationsCount})` : ''}
+        </Link>
+      </p>
+
+      {!invitationsError && pendingInvitations.length > 0 ? (
         <section
           className="mt-6 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3"
           aria-labelledby="invitations-relance"
@@ -163,6 +199,15 @@ export default async function AdminApprenantsPage() {
                     <span className="font-medium text-slate-900">{name}</span>
                     <span className="block truncate text-slate-600">{inv.email}</span>
                     <span className="text-slate-500">{title}</span>
+                    <span className="block text-xs text-amber-900">
+                      {invitationDisplayLabel(
+                        invitationDisplayStatus({
+                          status: inv.status,
+                          expiresAt: inv.expires_at,
+                          deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+                        })
+                      )}
+                    </span>
                   </div>
                   <RenvoyerInvitationButton
                     variant="primary"
@@ -197,7 +242,7 @@ function StatCard({
   tone = 'neutral',
 }: {
   label: string;
-  value: number;
+  value: number | string;
   tone?: 'neutral' | 'emerald' | 'amber' | 'rose';
 }) {
   const toneClass =

@@ -435,6 +435,8 @@ export const LINKS = {
   adminRecrutementPlanning: '/admin/recrutement/candidats',
   adminRecrutementCandidats: '/admin/recrutement/candidats',
   /** Extranet formateurs — pilotage admin */
+  adminInvitations: '/admin/invitations',
+  adminInvitationsHistorique: '/admin/invitations/historique',
   adminFormateurs: '/admin/formateurs',
   adminFormateursCharte: '/admin/formateurs/charte',
   adminFormateursProgrammes: '/admin/formateurs/programmes',

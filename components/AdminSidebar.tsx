@@ -22,6 +22,7 @@ import {
   UserPlus,
   UserSearch,
   Library,
+  Mail,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { adminSignOutAction } from '@/app/admin/actions';
@@ -41,6 +42,7 @@ const NAV_PLATFORM = [
   { href: LINKS.adminSessions, label: 'Sessions de formation', icon: ClipboardList },
   { href: LINKS.adminSatisfaction, label: 'Satisfaction & Avis', icon: Star },
   { href: '/admin/apprenants', label: 'Apprenants', icon: Users },
+  { href: LINKS.adminInvitations, label: 'Invitations', icon: Mail },
   { href: '/admin/progression', label: 'Progression', icon: TrendingUp },
   { href: '/admin/qualite', label: 'Qualiopi / Qualité', icon: ShieldCheck },
   { href: LINKS.adminKitsFormateurs, label: 'Kits formateurs', icon: Library },
