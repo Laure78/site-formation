@@ -223,6 +223,11 @@ assert.equal(mig093.includes('access_token_hash'), true);
 assert.equal(read('lib/training-ops/satisfaction/token.ts').includes('access_token_hash'), true);
 assert.equal(read('app/api/satisfaction/formation/[token]/complete/route.ts').includes('findSatisfactionByAccessToken'), true);
 
+const mig094 = read('supabase/migrations/094_lessons_enrollment_read.sql');
+assert.equal(mig094.includes('lessons_catalogue'), true);
+assert.equal(mig094.includes('enrollments'), true);
+assert.equal(read('app/cours/[slug]/page.tsx').includes('lessons_catalogue'), true);
+
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");
 assert.equal(csvSafeCell('+cmd'), "'+cmd");

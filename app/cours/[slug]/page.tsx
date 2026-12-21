@@ -89,11 +89,30 @@ export default async function CoursDetailPage({ params }: PageProps) {
     enrolled = !!e;
   }
 
-  const { data: modules } = await supabase
+  const { data: modulesRaw } = await supabase
     .from('modules')
     .select('id, title, order_index, lessons(id, title, type, order_index, duration_minutes)')
     .eq('course_id', course.id)
     .order('order_index');
+
+  const moduleIds = (modulesRaw ?? []).map((m) => m.id);
+  const catalogue = moduleIds.length
+    ? await supabase
+        .from('lessons_catalogue')
+        .select('id, module_id, title, type, order_index, duration_minutes')
+        .in('module_id', moduleIds)
+        .order('order_index')
+    : { data: null, error: null };
+
+  const modules = (modulesRaw ?? []).map((m) => {
+    if (!catalogue.error && catalogue.data) {
+      return {
+        ...m,
+        lessons: catalogue.data.filter((l) => l.module_id === m.id),
+      };
+    }
+    return m;
+  });
 
   return (
     <div className="ofc-page-article ofc-editorial">
