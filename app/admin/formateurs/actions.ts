@@ -3,48 +3,64 @@
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { requireAdminAccess } from '@/lib/admin-access';
+import { inviteOrResendTrainer, inviteTrainerSchema } from '@/lib/trainer-invitation';
+import { checkRateLimit } from '@/lib/rate-limit';
 import type { ExtranetDocStatus } from '@/lib/extranet-formateurs/document-types';
 import type { ExtranetNdaStatus } from '@/lib/extranet-formateurs/document-types';
 import type { ExtranetAdminValidationStatus } from '@/lib/extranet-formateurs/types';
 
 const BUCKET = 'extranet-formateurs';
 
-export async function inviteExtranetTrainerAction(formData: FormData): Promise<{ ok: boolean; error?: string }> {
+export async function inviteExtranetTrainerAction(formData: FormData): Promise<{
+  ok: boolean;
+  error?: string;
+  inviteUrl?: string;
+  emailSent?: boolean;
+  emailMode?: string;
+  message?: string;
+}> {
   const access = await requireAdminAccess();
   if (!access.ok) return { ok: false, error: 'Non autorisé.' };
 
-  const email = String(formData.get('email') ?? '').trim().toLowerCase();
-  const firstName = String(formData.get('first_name') ?? '').trim();
-  const lastName = String(formData.get('last_name') ?? '').trim();
-  const specialty = String(formData.get('specialty') ?? '').trim();
+  const rl = checkRateLimit(`admin-invite-trainer:${access.userId}`, 20, 10 * 60_000);
+  if (!rl.ok) return { ok: false, error: 'Trop d’invitations récentes. Réessayez plus tard.' };
 
-  if (!email || !email.includes('@')) {
-    return { ok: false, error: 'E-mail invalide.' };
+  const parsed = inviteTrainerSchema.safeParse({
+    email: String(formData.get('email') ?? ''),
+    firstName: String(formData.get('first_name') ?? ''),
+    lastName: String(formData.get('last_name') ?? ''),
+    specialty: String(formData.get('specialty') ?? ''),
+    trainerId: String(formData.get('trainer_id') ?? '') || undefined,
+    action: String(formData.get('action') ?? 'create'),
+  });
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? 'Données invalides.' };
   }
 
-  const admin = createAdminClient();
-  const { error } = await admin.from('extranet_trainers').insert({
-    email,
-    first_name: firstName || null,
-    last_name: lastName || null,
-    specialty: specialty || null,
-    status: 'invited',
-  });
-
-  if (error) {
-    if (error.code === '23505') return { ok: false, error: 'Un dossier existe déjà pour cet e-mail.' };
-    console.error('[inviteExtranetTrainer]', error.message);
-    return { ok: false, error: 'Création impossible.' };
-  }
-
-  await admin.from('extranet_audit_log').insert({
-    actor_id: access.userId,
-    action: 'trainer_invited',
-    details: { email, first_name: firstName, last_name: lastName },
-  });
+  const result = await inviteOrResendTrainer(parsed.data, access.userId);
+  if (!result.ok) return result;
 
   revalidatePath('/admin/formateurs');
-  return { ok: true };
+  revalidatePath('/admin/invitations');
+
+  if (result.status === 'revoque') {
+    return { ok: true, message: 'Invitation révoquée. L’ancien lien n’est plus utilisable.' };
+  }
+
+  const simulated = result.emailMode === 'simulate';
+  const message = result.emailSent
+    ? simulated
+      ? 'Invitation préparée. Envoi simulé : aucun e-mail réel n’a été transmis.'
+      : 'Invitation préparée. L’e-mail a été accepté par le prestataire ; la livraison n’est pas encore prouvée.'
+    : 'Invitation enregistrée, mais l’e-mail n’a pas pu partir. Copiez le lien ou renvoyez plus tard.';
+
+  return {
+    ok: true,
+    inviteUrl: result.inviteUrl,
+    emailSent: result.emailSent,
+    emailMode: result.emailMode,
+    message,
+  };
 }
 
 export async function updateExtranetTrainerAdminAction(

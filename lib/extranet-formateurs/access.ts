@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getProfileForAccessCheck, requireAdminAccess } from '@/lib/admin-access';
 import { isAccountActive } from '@/lib/auth';
+import { trainerHasPendingInvitation } from '@/lib/trainer-invitation';
 import type { ExtranetTrainerRow } from './types';
 
 export type ExtranetAccessDeniedReason = 'unauthenticated' | 'forbidden' | 'no_trainer';
@@ -23,6 +24,9 @@ export async function linkExtranetTrainerByEmail(userId: string, email: string):
 
   if (!row || row.user_id) return;
   if (row.status === 'archived' || row.status === 'suspended') return;
+
+  // Une invitation en cours doit être acceptée explicitement (POST), pas liée à la connexion.
+  if (await trainerHasPendingInvitation(row.id)) return;
 
   await admin
     .from('extranet_trainers')

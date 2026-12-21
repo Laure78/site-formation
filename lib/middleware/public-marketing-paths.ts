@@ -13,6 +13,7 @@ const SUPABASE_SESSION_PREFIXES = [
   '/messages',
   '/cours/',
   '/invitation/',
+  '/invitation-formateur/',
   '/questionnaire/',
 ] as const;
 
