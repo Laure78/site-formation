@@ -255,6 +255,7 @@ async function deliverInvitationCredentials(params: {
   userId: string;
   accountStatus: string | null;
   sessionDateLabel?: string | null;
+  expiresAt?: string | null;
 }): Promise<
   | { ok: true; inviteUrl: string | null; emailSent: boolean }
   | { ok: false; error: string; code?: 'email' | 'auth' }
@@ -270,6 +271,7 @@ async function deliverInvitationCredentials(params: {
     lastName: params.lastName,
     accountAlreadyActive: isActive,
     sessionDateLabel: params.sessionDateLabel ?? null,
+    expiresAt: params.expiresAt ?? null,
   });
 
   const admin = createAdminClient();
@@ -317,7 +319,7 @@ async function createInvitationRow(params: {
   lastName: string;
   userId: string;
   sentCount: number;
-}): Promise<{ id: string; token: string } | { error: string }> {
+}): Promise<{ id: string; token: string; expiresAt: string } | { error: string }> {
   const admin = createAdminClient();
   const token = generateInvitationToken();
   const tokenHash = hashInvitationToken(token);
@@ -344,7 +346,7 @@ async function createInvitationRow(params: {
     console.error('[createInvitationRow] insert failed', insertError?.message ?? insertError);
     return { error: insertError?.message ?? 'insert_failed' };
   }
-  return { id: inserted.id, token };
+  return { id: inserted.id, token, expiresAt: expiresAt.toISOString() };
 }
 
 /**
@@ -454,6 +456,7 @@ export async function inviteOrResendApprenant(
       userId,
       accountStatus: (await getAccountStatus(userId)) ?? accountStatus,
       sessionDateLabel: input.sessionDateLabel,
+      expiresAt: created.expiresAt,
     });
     if (!delivered.ok) {
       return { ok: false, error: delivered.error, code: delivered.code };
@@ -531,6 +534,7 @@ export async function inviteOrResendApprenant(
     userId,
     accountStatus: (await getAccountStatus(userId)) ?? accountStatus,
     sessionDateLabel: input.sessionDateLabel,
+    expiresAt: created.expiresAt,
   });
   if (!delivered.ok) {
     return { ok: false, error: delivered.error, code: delivered.code };

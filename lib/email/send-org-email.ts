@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { CONTACT } from '@/lib/constants';
+import { resolveCampaignRecipient } from '@/lib/email/campaign-redirect';
 import { assertEmailReadyToSend } from '@/lib/email/unreplaced-vars';
 import { resolveEmailMode, type EmailMode } from '@/lib/email/mode';
 import { recordOrgEmailSend } from '@/lib/email/send-history';
@@ -31,8 +32,10 @@ export async function sendOrgEmail(params: {
   subject: string;
   html: string;
   text: string;
+  idempotencyKey?: string;
 }): Promise<OrgEmailSendResult> {
   const mode = resolveEmailMode();
+  const to = resolveCampaignRecipient(params.to);
 
   try {
     assertEmailReadyToSend(params);
@@ -42,7 +45,7 @@ export async function sendOrgEmail(params: {
 
   if (mode === 'simulate') {
     recordOrgEmailSend({
-      to: params.to,
+      to,
       subject: params.subject,
       mode,
       ok: true,
@@ -54,7 +57,7 @@ export async function sendOrgEmail(params: {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     recordOrgEmailSend({
-      to: params.to,
+      to,
       subject: params.subject,
       mode,
       ok: false,
@@ -65,17 +68,20 @@ export async function sendOrgEmail(params: {
 
   try {
     const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
-      from: resolveFromAddress(),
-      replyTo: CONTACT.email,
-      to: params.to,
-      subject: params.subject,
-      html: params.html,
-      text: params.text,
-    });
+    const { data, error } = await resend.emails.send(
+      {
+        from: resolveFromAddress(),
+        replyTo: CONTACT.email,
+        to,
+        subject: params.subject,
+        html: params.html,
+        text: params.text,
+      },
+      params.idempotencyKey ? { idempotencyKey: params.idempotencyKey } : undefined
+    );
     if (error) {
       recordOrgEmailSend({
-        to: params.to,
+        to,
         subject: params.subject,
         mode,
         ok: false,
@@ -84,7 +90,7 @@ export async function sendOrgEmail(params: {
       return { ok: false, mode, error: 'Le prestataire a refusé l’envoi.' };
     }
     recordOrgEmailSend({
-      to: params.to,
+      to,
       subject: params.subject,
       mode,
       ok: true,
@@ -94,7 +100,7 @@ export async function sendOrgEmail(params: {
   } catch {
     console.error('[sendOrgEmail] échec prestataire');
     recordOrgEmailSend({
-      to: params.to,
+      to,
       subject: params.subject,
       mode,
       ok: false,

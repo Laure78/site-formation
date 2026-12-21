@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolveEmailMode } from '../lib/email/mode';
 import { sendOrgEmail } from '../lib/email/send-org-email';
+import { resolveCampaignRecipient } from '../lib/email/campaign-redirect';
 import { listOrgEmailHistory, resetOrgEmailHistoryForTests } from '../lib/email/send-history';
 import { findUnreplacedEmailVars, assertEmailReadyToSend } from '../lib/email/unreplaced-vars';
 import { csvSafeCell } from '../lib/csv-safe';
@@ -23,6 +24,18 @@ assert.equal(resolveEmailMode({ EMAIL_MODE: 'live', NODE_ENV: 'development' }), 
 assert.equal(resolveEmailMode({ NODE_ENV: 'development' }), 'simulate');
 assert.equal(resolveEmailMode({ NODE_ENV: 'production' }), 'simulate');
 assert.equal(resolveEmailMode({}), 'simulate');
+
+assert.equal(resolveCampaignRecipient('a@example.com'), 'a@example.com');
+process.env.INVITATION_CAMPAIGN_REDIRECT_TO = 'contact@example.test';
+process.env.INVITATION_CAMPAIGN_SOURCE_EMAILS = 'isole.apprenant@example.test';
+assert.equal(
+  resolveCampaignRecipient('isole.apprenant@example.test'),
+  'contact@example.test'
+);
+assert.equal(resolveCampaignRecipient('autre@example.test'), 'autre@example.test');
+delete process.env.INVITATION_CAMPAIGN_REDIRECT_TO;
+delete process.env.INVITATION_CAMPAIGN_SOURCE_EMAILS;
+assert.equal(resolveCampaignRecipient('isole.apprenant@example.test'), 'isole.apprenant@example.test');
 
 assert.ok(findUnreplacedEmailVars('Bonjour [Prénom]').length > 0);
 assert.ok(findUnreplacedEmailVars('Hello {{name}}').length > 0);
@@ -75,8 +88,10 @@ const learnerText = invitationEmailText({
   email: 'marie@example.test',
   firstName: 'Marie',
 });
-assert.match(learnerText, /Accéder|espace personnel|mot de passe/i);
+assert.match(learnerText, /Activer mon espace apprenant|espace apprenant|mot de passe/i);
+assert.match(learnerText, /Votre formation/);
 assert.doesNotMatch(learnerText, /mot de passe temporaire/i);
+assert.doesNotMatch(learnerText, /localhost|127\.0\.0\.1/);
 assert.match(invitationEmailLegalFooter(), new RegExp(orgEmailIdentity().siret));
 assert.match(invitationEmailLegalFooter(), /61 rue de Lyon/);
 assert.doesNotMatch(invitationEmailLegalFooter(), /Guyancourt/);
@@ -89,7 +104,9 @@ const trainerText = invitationFormateurEmailText({
   expiresAtLabel: '28 décembre 2026 à 10:00',
 });
 assert.match(trainerText, /Activer mon espace formateur|invitation-formateur\/tokentest/);
+assert.match(trainerText, /Bienvenue dans votre espace formateur/);
 assert.match(trainerText, /Alex/);
+assert.doesNotMatch(trainerText, /localhost|127\.0\.0\.1/);
 assert.doesNotMatch(trainerText, /mot de passe temporaire/i);
 assert.doesNotMatch(trainerText, /\[Prénom\]/);
 

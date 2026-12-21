@@ -27,7 +27,7 @@ const textNew = invitationEmailText({
 });
 
 assert.match(textNew, /prenom\.nom@email\.fr/);
-assert.match(textNew, /Créer|créer votre mot de passe|créer/i);
+assert.match(textNew, /Activer mon espace apprenant|mot de passe/i);
 assert.match(textNew, /invitation\/tokentest/);
 assert.doesNotMatch(textNew, /mot de passe temporaire/i);
 assert.doesNotMatch(textNew, /temporaryPassword/i);

@@ -103,6 +103,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: GENERIC_INVALID }, { status: 400 });
   }
 
+  const {
+    data: { user: sessionUser },
+  } = await supabase.auth.getUser();
+  if (sessionUser?.email && sessionUser.email.toLowerCase() !== invitation.email.toLowerCase()) {
+    return NextResponse.json(
+      {
+        error:
+          'Vous êtes connecté avec une autre adresse. Déconnectez-vous, puis rouvrez le lien d’invitation.',
+      },
+      { status: 400 }
+    );
+  }
+
   // Consommer le token EN PREMIER (usage unique) pour éviter les courses concurrentes.
   const consumedHash = hashInvitationToken(generateInvitationToken());
   const { data: consumed, error: consumeError } = await admin

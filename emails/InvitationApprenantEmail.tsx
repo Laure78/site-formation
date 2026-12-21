@@ -5,6 +5,13 @@ import {
   QUESTIONNAIRE_POSITIONNEMENT_LABEL,
   QUESTIONNAIRE_POSITIONNEMENT_URL,
 } from '@/lib/questionnaire-positionnement';
+import {
+  INVITATION_EMAIL_ACCENT,
+  InvitationEmailLayout,
+  invitationEmailButtonStyle,
+  invitationEmailGreeting,
+  invitationEmailSignature,
+} from '@/emails/invitation-email-layout';
 
 export type InvitationApprenantEmailProps = {
   formationTitle: string;
@@ -16,9 +23,9 @@ export type InvitationApprenantEmailProps = {
   firstName?: string | null;
   lastName?: string | null;
   sessionDateLabel?: string | null;
+  expiresAtLabel?: string | null;
+  preheader?: string | null;
 };
-
-const ACCENT = '#377CF3';
 
 /** Mentions légales pied de page email (source SITE / paramétrage organisme). */
 export function invitationEmailLegalFooter(): string {
@@ -36,14 +43,17 @@ export function invitationEmailSubjectNewFormation(formationTitle: string): stri
   return `Nouvelle formation disponible : ${formationTitle}`;
 }
 
-function greeting(firstName?: string | null): string {
-  const clean = firstName?.trim();
-  return clean ? `Bonjour ${clean},` : 'Bonjour,';
+export function invitationApprenantPreheader(): string {
+  return 'Activez votre accès et retrouvez vos ressources pédagogiques.';
 }
 
 export function invitationEmailText(props: InvitationApprenantEmailProps): string {
-  const hello = greeting(props.firstName);
+  const hello = invitationEmailGreeting(props.firstName);
   const legal = invitationEmailLegalFooter();
+  const org = orgEmailIdentity();
+  const validity = props.expiresAtLabel
+    ? `Ce lien personnel est valable jusqu’au ${props.expiresAtLabel} (${INVITATION_TTL_DAYS_LABEL} jours, usage unique).`
+    : `Ce lien personnel est valable ${INVITATION_TTL_DAYS_LABEL} jours et ne peut être utilisé qu’une seule fois.`;
 
   if (props.accountAlreadyActive) {
     return [
@@ -60,11 +70,13 @@ export function invitationEmailText(props: InvitationApprenantEmailProps): strin
       'Avant la session, merci de remplir le questionnaire de positionnement (≈ 2 min) :',
       QUESTIONNAIRE_POSITIONNEMENT_URL,
       '',
+      `Assistance : ${org.email}`,
+      '',
       'Bien cordialement,',
       '',
       'Laure Olivié',
       'Formatrice IA pour le BTP',
-      orgEmailIdentity().raisonSociale,
+      org.raisonSociale,
       'https://www.laureolivie.fr/',
       '',
       legal,
@@ -74,49 +86,40 @@ export function invitationEmailText(props: InvitationApprenantEmailProps): strin
   return [
     hello,
     '',
-    'Votre espace personnel est disponible.',
+    'Votre espace apprenant est prêt.',
     '',
-    `Formation : « ${props.formationTitle || 'Formation'} ».`,
+    'Vous pouvez désormais accéder aux informations et aux ressources de votre formation.',
+    '',
+    'Votre formation',
+    props.formationTitle || 'Formation',
     props.sessionDateLabel ? `Date de session : ${props.sessionDateLabel}.` : '',
     '',
-    'Votre identifiant',
-    props.email,
+    'Depuis votre espace personnel, vous pouvez :',
+    '- Consulter le programme de votre formation.',
+    '- Retrouver vos supports de formation.',
+    '- Accéder aux ressources pédagogiques autorisées.',
+    '- Ouvrir le questionnaire de positionnement.',
     '',
-    'Votre identifiant correspond à l’adresse email utilisée lors de votre inscription.',
-    '',
-    'Première connexion',
-    `Pour créer votre mot de passe (lien valable ${INVITATION_TTL_DAYS_LABEL} jours), ouvrez :`,
+    'Activer mon espace apprenant :',
     props.inviteUrl,
     '',
-    'Une fois votre mot de passe créé, connectez-vous sur :',
-    'https://www.laureolivie.fr/auth/connexion',
+    'Première connexion',
+    'Ouvrez le lien, choisissez un mot de passe, puis connectez-vous avec l’identifiant ci-dessous.',
+    `Identifiant : ${props.email}`,
+    validity,
     '',
-    `Conservez votre identifiant : ${props.email}`,
-    '',
-    'Avant la session, merci de remplir le questionnaire de positionnement (≈ 2 min) :',
-    QUESTIONNAIRE_POSITIONNEMENT_URL,
+    `Assistance : ${org.email}`,
     '',
     'Bien cordialement,',
     '',
     'Laure Olivié',
     'Formatrice IA pour le BTP',
-    orgEmailIdentity().raisonSociale,
+    org.raisonSociale,
     'https://www.laureolivie.fr/',
     '',
     legal,
   ].join('\n');
 }
-
-const btnPrimary = {
-  display: 'inline-block',
-  backgroundColor: ACCENT,
-  color: '#FFFFFF',
-  textDecoration: 'none',
-  fontWeight: 600,
-  fontSize: 16,
-  padding: '14px 28px',
-  borderRadius: 10,
-} as const;
 
 /** Template React Email — jamais de mot de passe en clair. */
 export function InvitationApprenantEmail({
@@ -127,209 +130,135 @@ export function InvitationApprenantEmail({
   accountAlreadyActive,
   firstName,
   sessionDateLabel,
+  expiresAtLabel,
+  preheader,
 }: InvitationApprenantEmailProps) {
-  const hello = greeting(firstName);
-  const legal = invitationEmailLegalFooter();
+  const hello = invitationEmailGreeting(firstName);
+  const org = orgEmailIdentity();
+  const preview = preheader?.trim() || invitationApprenantPreheader();
+  const validity = expiresAtLabel
+    ? `Ce lien personnel est valable jusqu’au ${expiresAtLabel} (${INVITATION_TTL_DAYS_LABEL} jours, usage unique).`
+    : `Ce lien personnel est valable ${INVITATION_TTL_DAYS_LABEL} jours et ne peut être utilisé qu’une seule fois.`;
 
   return (
-    <html lang="fr">
-      <body
-        style={{
-          margin: 0,
-          padding: 0,
-          backgroundColor: '#F2F2F2',
-          fontFamily: 'Poppins, Century Gothic, Arial, sans-serif',
-          color: '#0f172a',
-        }}
-      >
-        <table width="100%" cellPadding={0} cellSpacing={0} role="presentation">
-          <tbody>
-            <tr>
-              <td align="center" style={{ padding: '32px 16px' }}>
-                <table
-                  width="100%"
-                  style={{ maxWidth: 560, backgroundColor: '#FFFFFF', borderRadius: 12 }}
-                  cellPadding={0}
-                  cellSpacing={0}
-                  role="presentation"
-                >
-                  <tbody>
-                    <tr>
-                      <td style={{ padding: '32px 28px' }}>
-                        <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>{hello}</p>
+    <InvitationEmailLayout preheader={preview} profileLabel="Espace apprenant">
+      <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>{hello}</p>
 
-                        {accountAlreadyActive ? (
-                          <>
-                            <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>
-                              Une nouvelle formation est disponible dans votre espace :{' '}
-                              <strong>« {formationTitle} »</strong>.
-                            </p>
-                            {sessionDateLabel ? (
-                              <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: '22px', color: '#64748b' }}>
-                                Date de session : {sessionDateLabel}.
-                              </p>
-                            ) : null}
-                            <p style={{ margin: '0 0 8px', fontSize: 14, color: '#64748b' }}>
-                              Identifiant
-                            </p>
-                            <p
-                              style={{
-                                margin: '0 0 24px',
-                                fontSize: 16,
-                                fontWeight: 600,
-                                wordBreak: 'break-all',
-                              }}
-                            >
-                              {email}
-                            </p>
-                            <p style={{ margin: '0 0 24px', textAlign: 'center' }}>
-                              <a href={loginUrl} style={btnPrimary}>
-                                Accéder à mon espace
-                              </a>
-                            </p>
-                            <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: '22px', color: '#475569' }}>
-                              Connectez-vous avec votre mot de passe habituel. En cas d&apos;oubli,
-                              utilisez « Mot de passe oublié » sur la page de connexion.
-                            </p>
-                            <p style={{ margin: '0 0 8px', fontSize: 14, lineHeight: '22px', color: '#475569' }}>
-                              Avant la session, merci de remplir le{' '}
-                              <a href={QUESTIONNAIRE_POSITIONNEMENT_URL} style={{ color: ACCENT }}>
-                                {QUESTIONNAIRE_POSITIONNEMENT_LABEL}
-                              </a>{' '}
-                              (≈ 2 min).
-                            </p>
-                          </>
-                        ) : (
-                          <>
-                            <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>
-                              Votre espace personnel est disponible.
-                            </p>
-                            <p style={{ margin: '0 0 20px', fontSize: 16, lineHeight: '24px' }}>
-                              Vous y retrouverez votre programme, vos informations pratiques et vos
-                              ressources pédagogiques liées à votre formation
-                              {formationTitle ? (
-                                <>
-                                  {' '}
-                                  <strong>« {formationTitle} »</strong>
-                                </>
-                              ) : null}
-                              .
-                            </p>
-                            {sessionDateLabel ? (
-                              <p style={{ margin: '0 0 20px', fontSize: 14, lineHeight: '22px', color: '#64748b' }}>
-                                Date de session : {sessionDateLabel}.
-                              </p>
-                            ) : null}
+      {accountAlreadyActive ? (
+        <>
+          <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>
+            Une nouvelle formation est disponible dans votre espace :{' '}
+            <strong>{formationTitle}</strong>.
+          </p>
+          {sessionDateLabel ? (
+            <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: '22px', color: '#64748b' }}>
+              Date de session : {sessionDateLabel}.
+            </p>
+          ) : null}
+          <p style={{ margin: '0 0 8px', fontSize: 14, color: '#64748b' }}>Identifiant</p>
+          <p style={{ margin: '0 0 24px', fontSize: 16, fontWeight: 600, wordBreak: 'break-all' }}>
+            {email}
+          </p>
+          <p style={{ margin: '0 0 24px', textAlign: 'center' }}>
+            <a href={loginUrl} style={invitationEmailButtonStyle}>
+              Accéder à mon espace
+            </a>
+          </p>
+          <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: '22px', color: '#475569' }}>
+            Connectez-vous avec votre mot de passe habituel. En cas d&apos;oubli, utilisez « Mot de
+            passe oublié » sur la page de connexion.
+          </p>
+        </>
+      ) : (
+        <>
+          <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>
+            Votre espace apprenant est prêt.
+          </p>
+          <p style={{ margin: '0 0 20px', fontSize: 16, lineHeight: '24px' }}>
+            Vous pouvez désormais accéder aux informations et aux ressources de votre formation.
+          </p>
 
-                            <p
-                              style={{
-                                margin: '0 0 8px',
-                                fontSize: 13,
-                                fontWeight: 600,
-                                letterSpacing: '0.06em',
-                                textTransform: 'uppercase',
-                                color: ACCENT,
-                              }}
-                            >
-                              Votre identifiant
-                            </p>
-                            <p
-                              style={{
-                                margin: '0 0 8px',
-                                fontSize: 18,
-                                fontWeight: 700,
-                                wordBreak: 'break-all',
-                              }}
-                            >
-                              {email}
-                            </p>
-                            <p style={{ margin: '0 0 24px', fontSize: 14, lineHeight: '22px', color: '#64748b' }}>
-                              Votre identifiant correspond à l&apos;adresse email utilisée lors de votre
-                              inscription.
-                            </p>
+          <p
+            style={{
+              margin: '0 0 8px',
+              fontSize: 13,
+              fontWeight: 600,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              color: INVITATION_EMAIL_ACCENT,
+            }}
+          >
+            Votre formation
+          </p>
+          <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px', fontWeight: 600 }}>
+            {formationTitle || 'Formation'}
+          </p>
+          {sessionDateLabel ? (
+            <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: '22px', color: '#64748b' }}>
+              Date de session : {sessionDateLabel}.
+            </p>
+          ) : null}
 
-                            <p
-                              style={{
-                                margin: '0 0 8px',
-                                fontSize: 13,
-                                fontWeight: 600,
-                                letterSpacing: '0.06em',
-                                textTransform: 'uppercase',
-                                color: ACCENT,
-                              }}
-                            >
-                              Première connexion
-                            </p>
-                            <p style={{ margin: '0 0 20px', fontSize: 16, lineHeight: '24px' }}>
-                              Cliquez sur le bouton ci-dessous afin de créer votre mot de passe (lien
-                              valable {INVITATION_TTL_DAYS_LABEL} jours, usage unique).
-                            </p>
-                            <p style={{ margin: '0 0 20px', textAlign: 'center' }}>
-                              <a href={inviteUrl} style={btnPrimary}>
-                                Accéder à ma formation
-                              </a>
-                            </p>
-                            <p style={{ margin: '0 0 16px', fontSize: 13, lineHeight: '20px', color: '#64748b' }}>
-                              Si le bouton ne fonctionne pas, copiez ce lien :
-                              <br />
-                              <span style={{ wordBreak: 'break-all' }}>{inviteUrl}</span>
-                            </p>
-                            <p style={{ margin: '0 0 16px', fontSize: 15, lineHeight: '22px' }}>
-                              Une fois votre mot de passe créé, connectez-vous sur{' '}
-                              <a href={loginUrl} style={{ color: ACCENT }}>
-                                laureolivie.fr
-                              </a>
-                              .
-                            </p>
-                            <p style={{ margin: '0 0 16px', fontSize: 15, lineHeight: '22px' }}>
-                              Conservez votre identifiant : <strong>{email}</strong>
-                            </p>
-                            <p style={{ margin: 0, fontSize: 15, lineHeight: '22px' }}>
-                              Avant la session, merci de remplir le{' '}
-                              <a href={QUESTIONNAIRE_POSITIONNEMENT_URL} style={{ color: ACCENT }}>
-                                {QUESTIONNAIRE_POSITIONNEMENT_LABEL}
-                              </a>{' '}
-                              (≈ 2 min).
-                            </p>
-                          </>
-                        )}
+          <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: '22px' }}>
+            Depuis votre espace personnel, vous pouvez :
+          </p>
+          <ul style={{ margin: '0 0 20px', paddingLeft: 20, fontSize: 15, lineHeight: '24px' }}>
+            <li>Consulter le programme de votre formation.</li>
+            <li>Retrouver vos supports de formation.</li>
+            <li>Accéder aux ressources pédagogiques autorisées.</li>
+            <li>Ouvrir le questionnaire de positionnement.</li>
+          </ul>
 
-                        <p style={{ margin: '28px 0 4px', fontSize: 16, lineHeight: '24px' }}>
-                          Bien cordialement,
-                        </p>
-                        <p style={{ margin: '12px 0 0', fontSize: 16, lineHeight: '24px' }}>
-                          <strong>Laure Olivié</strong>
-                          <br />
-                          Formatrice IA pour le BTP
-                          <br />
-                          {orgEmailIdentity().raisonSociale}
-                          <br />
-                          <a href="https://www.laureolivie.fr/" style={{ color: ACCENT }}>
-                            www.laureolivie.fr
-                          </a>
-                        </p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td
-                        style={{
-                          padding: '16px 28px 28px',
-                          borderTop: '1px solid #e2e8f0',
-                          fontSize: 11,
-                          lineHeight: '16px',
-                          color: '#94a3b8',
-                        }}
-                      >
-                        {legal}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </body>
-    </html>
+          <p style={{ margin: '0 0 20px', textAlign: 'center' }}>
+            <a href={inviteUrl} style={invitationEmailButtonStyle}>
+              Activer mon espace apprenant
+            </a>
+          </p>
+          <p style={{ margin: '0 0 16px', fontSize: 13, lineHeight: '20px', color: '#64748b' }}>
+            Si le bouton ne fonctionne pas, copiez ce lien :
+            <br />
+            <span style={{ wordBreak: 'break-all' }}>{inviteUrl}</span>
+          </p>
+
+          <p
+            style={{
+              margin: '0 0 8px',
+              fontSize: 13,
+              fontWeight: 600,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              color: INVITATION_EMAIL_ACCENT,
+            }}
+          >
+            Première connexion
+          </p>
+          <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: '22px' }}>
+            Ouvrez le lien, choisissez un mot de passe, puis connectez-vous sur{' '}
+            <a href={loginUrl} style={{ color: INVITATION_EMAIL_ACCENT }}>
+              laureolivie.fr
+            </a>
+            .
+          </p>
+          <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: '22px' }}>
+            Identifiant : <strong>{email}</strong>
+          </p>
+          <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: '22px', color: '#475569' }}>
+            {validity}
+          </p>
+          <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: '22px' }}>
+            Avant la session, merci de remplir le{' '}
+            <a href={QUESTIONNAIRE_POSITIONNEMENT_URL} style={{ color: INVITATION_EMAIL_ACCENT }}>
+              {QUESTIONNAIRE_POSITIONNEMENT_LABEL}
+            </a>{' '}
+            (≈ 2 min).
+          </p>
+        </>
+      )}
+
+      <p style={{ margin: '20px 0 0', fontSize: 14, lineHeight: '22px', color: '#475569' }}>
+        Assistance : {org.email}
+      </p>
+      {invitationEmailSignature()}
+    </InvitationEmailLayout>
   );
 }
