@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { ArrowRight, Check } from 'lucide-react';
@@ -19,12 +20,13 @@ import { SOCIAL_PROOF } from '@/lib/constants';
 import { LaureOlivieFormationPortrait } from '@/components/laure-olivie/LaureOlivieFormationPortrait';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-etancheur';
 const PAGE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 
-const SEO_TITLE = 'Formation IA pour Étancheur — ChatGPT BTP';
+const SEO_TITLE = 'Formation IA pour étancheur. Des usages concrets sur l’administratif. ChatGPT BTP';
 const SEO_DESCRIPTION =
   'Formation IA étancheur : devis, CCTP et mémoires techniques plus structurés, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.';
 
@@ -218,7 +220,7 @@ export default function FormationIaEtancheurPage() {
       <FormationMetierJsonLd
         metierLabel="Étancheur"
         path={PATH}
-        courseName="Formation IA pour Étancheur — ChatGPT BTP"
+        courseName="Formation IA pour étancheur. Des usages concrets sur l’administratif. ChatGPT BTP"
         courseDescription={SEO_DESCRIPTION}
         duration="PT4H"
         price={100}
@@ -228,10 +230,9 @@ export default function FormationIaEtancheurPage() {
       />
 
       <article>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour Étancheur —{' '}
-          <span className="text-[var(--accent)]">gagnez 5 h par semaine sur l&apos;administratif</span>
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour étancheur. Des usages concrets sur l’administratif." />
+            </h1>
         <p className="mt-6 text-xl text-slate-600">
           Devis multicouches, mémoires techniques pour marchés publics, analyse de CCTP toiture-terrasse,
           comptes rendus de chantier : <strong>ChatGPT et Claude AI</strong> automatisent les tâches

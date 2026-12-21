@@ -4,8 +4,8 @@ import { FORMATEURS_POSITIONNEMENT_INTRO } from '@/lib/positionnement-experience
 
 /** Contenu éditorial — page institutionnelle /formateurs. */
 export const FORMATEURS_PAGE_HERO = {
-  titleBefore: 'Les formateurs IA ',
-  titleHighlight: 'du BTP',
+  titleBefore: 'Des formateurs issus du BTP. ',
+  titleHighlight: 'Une IA enseignée sur vos documents.',
   titleAfter: '',
   intro: FORMATEURS_POSITIONNEMENT_INTRO,
   enBref:

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -31,7 +32,9 @@ export function AccueilHeroSection() {
         <div className={styles.heroGrid}>
           <div>
             <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
-            <h1 id="titre-accueil">{ACCUEIL_HERO_H1}</h1>
+            <h1 id="titre-accueil">
+              <PublicHeroTitleText title={ACCUEIL_HERO_H1} />
+            </h1>
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
             <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
             <div className={styles.actions}>

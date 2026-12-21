@@ -36,7 +36,7 @@ export const QSE_PREVENTION_SEO = {
   title: 'IA QSE BTP : prévention documentaire',
   description:
     'Formation IA QSE BTP : structurer documents prévention, actions et sensibilisation sous validation. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
-  h1: 'Formation IA pour la QSE et la prévention BTP — aide documentaire',
+  h1: 'Formation IA pour la QSE et la prévention BTP. Une aide documentaire, avec relecture.',
   openGraphTitle: 'IA QSE & prévention BTP — préparation documentaire',
 } as const;
 

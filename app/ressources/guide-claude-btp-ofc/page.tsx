@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -181,8 +182,8 @@ export default function GuideClaudeBtpOfcPage() {
             id="hero-guide-claude-btp"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Guide Claude BTP — débloquer le vrai potentiel de Claude
-          </h1>
+              <PublicHeroTitleText title="Guide Claude BTP. Des usages concrets pour l’administratif de chantier." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             Ce que Claude permet vraiment pour l’administratif des chantiers : Projets, connecteurs MCP,
             Skills, instructions système, cas d’usage et Cowork. Par Laure Olivié (OFC), formation IA pour

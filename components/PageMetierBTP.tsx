@@ -1,6 +1,5 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { EnBref } from '@/app/components/EnBref';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
@@ -14,12 +13,11 @@ import { VoirAussi, type VoirAussiLink } from '@/components/VoirAussi';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { FormationMetierJsonLd } from '@/components/seo/FormationMetierJsonLd';
 import { CALENDLY_DEFAULT_BUTTON_TEXT } from '@/lib/calendly-embed-config';
-import { QUALIOPI_FINANCEMENT_FORMULATION } from '@/config/qualiopi';
 import { LINKS } from '@/lib/internal-links';
-import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { OFC_EDITORIAL, OFC_PAGE_ARTICLE } from '@/lib/ofc-page-classes';
 import { breadcrumbItemsFromPaths } from '@/lib/seo';
 import { TARIF_FORFAIT_DEBUTANT_HT } from '@/lib/tarifs-sessions';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export type PageMetierBtpCasUsage =
   | string
@@ -104,7 +102,7 @@ export function PageMetierBTP({
   h1,
   maillage,
 }: PageMetierBTPProps) {
-  const titre = h1 ?? `Formation IA ${metier} BTP — ChatGPT`;
+  const titre = h1 ?? `Formation IA ${metier} BTP. Des usages concrets avec ChatGPT.`;
   const slug = slugFromPath(path);
   const faqItems = faq.map((item) => ({ question: item.q, answer: item.r }));
   const breadcrumbItems = breadcrumbItemsFromPaths([
@@ -135,24 +133,10 @@ export function PageMetierBTP({
         <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
           {norme} · organisme certifié Qualiopi · Île-de-France
         </p>
-        <h1 className="font-display mt-4 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-          {titre}
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={titre} />
+            </h1>
         <PreuveSociale className="mt-6" />
-
-        <EnBref className="mt-8">
-          <p>
-            Formation IA pour {metier} du BTP, en présentiel en Île-de-France.
-            Référentiel {norme}. {QUALIOPI_FINANCEMENT_FORMULATION}
-          </p>
-          <p>
-            {GARDE_FOU} Programme catalogue :{' '}
-            <Link href={LINKS.formationIaBtpNiveau1BatimentTp} className={OFC_LINK}>
-              Les bases de l&apos;IA pour les professionnels du BTP
-            </Link>
-            .
-          </p>
-        </EnBref>
 
         <section id="le-probleme" className="scroll-mt-24 mt-14">
           <h2 className="font-display text-2xl font-bold text-slate-900 md:text-2xl">

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { EnBref } from '@/app/components/EnBref';
 import { CtaDevis } from '@/components/CtaDevis';
@@ -37,6 +38,7 @@ import {
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata } from '@/lib/seo';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -157,8 +159,8 @@ export default function FormationIaConducteurDeTravauxPage() {
         <article>
           <header>
             <MetierIdfPresentielLine className="mb-4" />
-            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
-              {FORMATION_IA_CONDUCTEUR_B1_H1}
+            <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={FORMATION_IA_CONDUCTEUR_B1_H1} />
             </h1>
             <ContentUpdatedLine
               date={getPillarPageContentUpdatedAt(FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH)}

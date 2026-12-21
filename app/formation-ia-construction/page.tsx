@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
 import { Check } from 'lucide-react';
@@ -37,6 +38,7 @@ import {
 } from '@/lib/formation-ia-construction-landing';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -121,9 +123,9 @@ export default function FormationIaConstructionPage() {
       <article>
         <header>
           <MetierIdfPresentielLine className="mb-4" />
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
-            {FORMATION_IA_CONSTRUCTION_SEO.h1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={FORMATION_IA_CONSTRUCTION_SEO.h1} />
+            </h1>
           <ContentUpdatedLine
             date={getPillarPageContentUpdatedAt(FORMATION_IA_CONSTRUCTION_PATH)}
             className="mt-2 text-xs text-slate-500"

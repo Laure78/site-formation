@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -114,7 +115,7 @@ const learningResourceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
   '@id': `${CANONICAL}#resource`,
-  name: 'Le Guide RH du BTP × IA — organisme de formation Laure Olivié',
+  name: 'Le guide RH du BTP. Des cas concrets pour ChatGPT et Claude. — organisme de formation Laure Olivié',
   description: META_DESCRIPTION,
   url: CANONICAL,
   inLanguage: 'fr-FR',
@@ -160,8 +161,8 @@ export default function GuideRhBtpIaOfcPage() {
             id="hero-guide-rh-btp"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Le Guide RH du BTP × IA
-          </h1>
+              <PublicHeroTitleText title="Le guide RH du BTP. Des cas concrets pour ChatGPT et Claude." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             18 cas d’usage Claude et ChatGPT pour le service RH d’une PME du BTP — de la fiche de
             poste au bilan social. L’IA propose, vous validez. Par Laure Olivié (OFC), formation IA

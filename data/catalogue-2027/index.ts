@@ -21,7 +21,7 @@ export const CATALOGUE_2027_POSITIONNEMENT = {
   marque: 'Laure Olivié',
   introductionMarque:
     'Laure Olivié accompagne les PME du bâtiment et des travaux publics en Île-de-France dans le développement des compétences de leurs équipes : direction, commercial, conduite de travaux, encadrement et gestion. L’intelligence artificielle est intégrée aux modules lorsque son usage répond au besoin métier.',
-  h1: 'Formations et parcours métiers BTP en Île-de-France',
+  h1: 'Des formations pour les métiers du BTP. Des parcours en Île-de-France.',
   intro:
     'Formez chaque métier de votre PME. Parcours progressifs ou modules ciblés — dont organisation de chantier et prévention avec l’IA (ChatGPT, Claude), en présentiel Île-de-France.',
   ctaParcours: 'Trouver mon parcours',

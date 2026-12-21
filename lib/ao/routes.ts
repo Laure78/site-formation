@@ -29,8 +29,9 @@ export const AO_FAMILLE_LABEL: Record<AoFamille, string> = {
 };
 
 export const AO_FAMILLE_H1: Record<AoFamille, string> = {
-  travaux: 'Appels d’offres travaux BTP en cours',
-  archi_inge: 'Appels d’offres architecture et ingénierie en cours',
+  travaux: 'Des appels d’offres travaux BTP. Les avis en cours, à partir des sources officielles.',
+  archi_inge:
+    'Des appels d’offres architecture et ingénierie. Les avis en cours, à partir des sources officielles.',
 };
 
 const SLUG_TO_DEPT: Record<string, string> = {

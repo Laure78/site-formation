@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { RdvLink } from '@/components/RdvLink';
 import {
@@ -131,8 +132,8 @@ export default function FormationIATravauxPublicsLandingPage() {
             Formation IA travaux publics · Laure Olivié
           </p>
           <h1 className={`${PUBLIC_HERO_H1} mx-auto max-w-3xl`}>
-            Formation IA travaux publics — terrassement, VRD et génie civil
-          </h1>
+              <PublicHeroTitleText title="Formation IA travaux publics. Terrassement, VRD et génie civil." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} mx-auto max-w-3xl`}>
             L&apos;intelligence artificielle entre dans les bureaux d&apos;études, les directions
             travaux et les chantiers{' '}

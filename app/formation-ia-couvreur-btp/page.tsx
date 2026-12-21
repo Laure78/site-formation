@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { ArrowRight, Check } from 'lucide-react';
@@ -20,6 +21,7 @@ import { phraseSessionCataloguePresentielIdf } from '@/lib/catalogue-duree-copy'
 import { TARIF_SESSION_DEBUTANT_HT } from '@/lib/tarifs-sessions';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-couvreur-btp';
@@ -212,9 +214,9 @@ export default function FormationIaCouvreurBtpPage() {
       />
 
       <article>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour couvreurs-zingueurs en Île-de-France
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour couvreurs-zingueurs. Un présentiel en Île-de-France." />
+            </h1>
         <PreuveSociale className="mt-6" />
         <p className="mt-6 text-xl text-slate-600">
           Devis toiture, métrés, zinguerie, CR de chantier et réponses aux appels d&apos;offres :{' '}

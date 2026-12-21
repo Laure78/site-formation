@@ -7,7 +7,7 @@ export const GUIDE_REPONDRE_AO_BTP_OFC_2026 = {
   path: LINKS.guideRepondreAoBtpOfc2026,
   title: 'Répondre à un appel d’offres dans le BTP',
   titleShort: 'Répondre à un appel d’offres BTP avec l’IA',
-  h1: 'Répondre à un appel d’offres dans le BTP',
+  h1: 'Répondre à un appel d’offres dans le BTP. Une méthode en cinq étapes.',
   editionLabel: 'Édition 2026 · version 4',
   heroSubtitle:
     'Guide gratuit · PDF de 24 pages · Édition 2026, version 4 · avec Claude et ChatGPT',

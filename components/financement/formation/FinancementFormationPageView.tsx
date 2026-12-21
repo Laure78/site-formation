@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, HardHat, Landmark, PencilRuler } from 'lucide-react';
@@ -81,8 +82,8 @@ export function FinancementFormationPageView() {
           <div className="max-w-3xl">
             <div className="min-w-0">
               <h1 className={PUBLIC_HERO_H1}>
-                {FINANCEMENT_FORMATION_PAGE_H1}
-              </h1>
+              <PublicHeroTitleText title={FINANCEMENT_FORMATION_PAGE_H1} />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 {FINANCEMENT_FORMATION_HERO_SUBTITLE}
               </p>

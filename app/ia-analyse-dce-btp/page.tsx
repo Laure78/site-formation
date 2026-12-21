@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
@@ -138,7 +139,7 @@ export default function IaAnalyseDceBtpPage() {
         <PublicHeroFrame>
           <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
             <h1 className={PUBLIC_HERO_H1}>
-              Analyser un DCE avec l&apos;IA : la méthode pour le BTP
+              <PublicHeroTitleText title="Analyser un DCE avec l’IA. Une méthode pour le BTP." />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Un DCE, c&apos;est souvent des heures de lecture — et le risque de rater une clause

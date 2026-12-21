@@ -6,7 +6,7 @@ import { LINKS } from '@/lib/internal-links';
 import {
   getRessourcesCatalog,
   getRessourceEncodingFormat,
-  RESSOURCES_HUB_H1,
+  RESSOURCES_HUB_SCHEMA_NAME,
 } from '@/lib/ressources-catalog';
 import { SCHEMA_ORGANIZATION_OFC } from '@/lib/schema-constants';
 import { SITE_CONFIG } from '@/lib/seo';
@@ -66,7 +66,7 @@ export function buildRessourcesHubJsonLd(): Record<string, unknown> {
       {
         '@type': 'CollectionPage',
         '@id': `${CANONICAL}#collection`,
-        name: RESSOURCES_HUB_H1,
+        name: RESSOURCES_HUB_SCHEMA_NAME,
         description:
           'Guides, tutoriels, prompts et outils gratuits pour utiliser l’IA dans le BTP : DCE, mémoire technique, chantier, PPSPS, DOE et productivité.',
         url: CANONICAL,

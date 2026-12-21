@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
@@ -69,8 +70,8 @@ export default function RessourcesTutosIndexPage() {
                 Index des parcours gratuits · {TUTOS.length} tutos
               </p>
               <h1 className={PUBLIC_HERO_H1}>
-                Tous les tutos PDF IA BTP (Claude et ChatGPT)
-              </h1>
+              <PublicHeroTitleText title="Des tutos PDF IA BTP. Des parcours Claude et ChatGPT à suivre." />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 Page web ou PDF direct — sans inscription.
               </p>

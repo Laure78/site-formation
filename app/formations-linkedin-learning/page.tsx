@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { Metadata } from 'next';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import Image from 'next/image';
@@ -276,8 +277,8 @@ export default function FormationsLinkedInLearningPage() {
           </div>
 
           <h1 className={PUBLIC_HERO_H1}>
-            Formations LinkedIn Learning — l&apos;IA appliquée au BTP par Laure Olivié
-          </h1>
+              <PublicHeroTitleText title="Des cours LinkedIn Learning. Une IA BTP enseignée par Laure Olivié." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             Découvre les bases sur LinkedIn Learning, approfondis en présentiel sur tes propres documents. Deux cours à la
             demande sur LinkedIn Learning, puis formation OFC — {IDF_ZONE_INTERVENTION}.

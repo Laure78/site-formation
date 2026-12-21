@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSectionServer } from '@/components/landing/FAQSectionServer';
@@ -115,10 +116,10 @@ export function BlogIndexView({
         <div className={PUBLIC_HERO_INNER}>
           <p className={PUBLIC_HERO_EYEBROW}>Blog expert IA BTP</p>
           <h1 className={PUBLIC_HERO_H1}>
-            {mode === 'category' && categoryId
-              ? `Articles IA BTP — ${BLOG_CATEGORIES[categoryId]}`
-              : 'Blog Formation IA pour le BTP : ressources et articles'}
-          </h1>
+              <PublicHeroTitleText title={mode === 'category' && categoryId
+              ? `Des articles IA BTP. ${BLOG_CATEGORIES[categoryId]}.`
+              : 'Des méthodes pour vos métiers. Des articles IA concrets.'} />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             {mode === 'category' && categoryId
               ? BLOG_CATEGORY_INTROS[categoryId]

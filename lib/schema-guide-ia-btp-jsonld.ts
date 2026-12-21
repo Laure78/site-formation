@@ -1,7 +1,7 @@
 import {
   GUIDE_IA_BTP,
   GUIDE_IA_BTP_FAQ,
-  GUIDE_IA_BTP_H1,
+  GUIDE_IA_BTP_SCHEMA_NAME,
   GUIDE_IA_BTP_META_DESCRIPTION,
 } from '@/lib/guide-ia-btp';
 import { LINKS } from '@/lib/internal-links';
@@ -77,7 +77,7 @@ export function buildGuideIaBtpPageGraphJsonLd(): Record<string, unknown> {
   const articleNode = {
     '@type': 'Article',
     '@id': articleId,
-    headline: GUIDE_IA_BTP_H1,
+    headline: GUIDE_IA_BTP_SCHEMA_NAME,
     description: GUIDE_IA_BTP_META_DESCRIPTION,
     datePublished: GUIDE_IA_BTP.datePublished,
     dateModified: GUIDE_IA_BTP.dateModified,

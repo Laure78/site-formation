@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { JsonLd } from '@/components/JsonLd';
@@ -10,6 +11,7 @@ import {
   PROMPTS_IA_CONDUCTEUR_TRAVAUX_PATH,
 } from '@/lib/prompts-ia-conducteur-travaux-content';
 import { createPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -66,9 +68,9 @@ export default function PromptsIaConducteurTravauxPage() {
           <p className="text-sm font-medium uppercase tracking-wide text-[#377CF3]">
             Ressources · conducteur de travaux · prompts copiables
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
-            20 prompts IA pour conducteurs de travaux (à copier-coller)
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="20 prompts IA pour conducteurs de travaux. Des modèles à copier et relire." />
+            </h1>
           {PROMPTS_IA_CONDUCTEUR_INTRO.map((paragraph) => (
             <p key={paragraph.slice(0, 48)} className="mt-4 leading-relaxed text-slate-600">
               {paragraph}

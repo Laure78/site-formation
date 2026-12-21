@@ -1,7 +1,7 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaRdv } from '@/components/CtaRdv';
 import { BarometreDataTable } from '@/components/barometre/BarometreDataTable';
-import { EnBref } from '@/app/components/EnBref';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumb } from '@/components/Breadcrumb';
@@ -16,6 +16,7 @@ import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { OFC_EDITORIAL, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -33,11 +34,6 @@ export const metadata = createPageMetadata({
     'formation IA BTP',
   ],
 });
-
-function formatEnBref(data: ReturnType<typeof getBarometre2026>): string {
-  const [a, b, c] = data.keyFigures;
-  return `${a.count} répondants sur ${a.n} (${a.valuePercent} %) utilisent déjà un outil d’IA générative ; ${b.count} (${b.valuePercent} %) visent les devis en priorité ; ${c.count} (${c.valuePercent} %) citent le manque de temps comme frein principal. Période ${data.meta.periodLabel}, entreprises BTP en Île-de-France.`;
-}
 
 export default function BarometreIaBtpIdfPage() {
   const data = getBarometre2026();
@@ -69,10 +65,9 @@ export default function BarometreIaBtpIdfPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
             Données OFC · Île-de-France
           </p>
-          <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
-            Baromètre IA BTP Île-de-France 2026
-          </h1>
-          <EnBref text={formatEnBref(data)} className="mt-5" />
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Un baromètre IA BTP en Île-de-France. Des chiffres 2026 à lire avec méthode." />
+            </h1>
           <p className="mt-4 text-sm text-slate-600">
             Dernière mise à jour :{' '}
             <time dateTime={meta.lastUpdated}>

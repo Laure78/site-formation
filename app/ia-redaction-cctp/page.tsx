@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
@@ -125,7 +126,7 @@ export default function IaRedactionCctpPage() {
         <PublicHeroFrame>
           <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
             <h1 className={PUBLIC_HERO_H1}>
-              Rédiger un CCTP avec l&apos;IA : méthode pour la maîtrise d&apos;œuvre
+              <PublicHeroTitleText title="Rédiger un CCTP avec l’IA. Une méthode pour la maîtrise d’œuvre." />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Rédiger un CCTP, c&apos;est prescrire sans ambiguïté ce que les entreprises doivent exécuter.

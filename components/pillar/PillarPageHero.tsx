@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { ArrowRight, Award, Calendar } from 'lucide-react';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitle } from '@/components/layout/PublicHeroTitle';
 import {
   OFC_CTA_PRIMARY,
   OFC_CTA_PRIMARY_PILL,
@@ -14,7 +15,6 @@ import {
   PUBLIC_HERO_COPY,
   PUBLIC_HERO_EYEBROW,
   PUBLIC_HERO_GRID,
-  PUBLIC_HERO_H1,
   PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
@@ -144,9 +144,7 @@ export function PillarPageHero({
     <>
       <p className={PUBLIC_HERO_EYEBROW}>{eyebrow}</p>
 
-      <h1 id={titleId} className={PUBLIC_HERO_H1}>
-        {title}
-      </h1>
+      <PublicHeroTitle id={titleId} title={title} />
 
       {contentUpdatedAt ? (
         <ContentUpdatedLine date={contentUpdatedAt} className="mt-2.5 text-sm text-slate-500" />

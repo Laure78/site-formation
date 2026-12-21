@@ -3,6 +3,7 @@
  * Les barres d’action fixes Calendly / blog (`CalendlyFloatingButton`, `StickyBlogMetierRdvBar`) sont rendues
  * globalement dans `app/layout.tsx` pour toutes les pages.
  */
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Calendar, Check, MapPin } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -44,6 +45,7 @@ import { getDeptLocalSeoContent } from '@/lib/formation-ia-btp-dept-local-conten
 import { getFormationIaDeptPageFaq } from '@/lib/formation-ia-btp-dept-page-faq';
 import type { DeptArticle, DeptPrepositionLocative } from '@/lib/formation-ia-btp-dept-grammar';
 import { deptLocatif } from '@/lib/formation-ia-btp-dept-grammar';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export type FormationIaBtpDeptLandingConfig = {
   path: string;
@@ -155,9 +157,9 @@ export function FormationIaBtpDepartementLanding({ config }: { config: Formation
           <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
             {config.badgeLine}
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-            {config.h1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={config.h1} />
+            </h1>
           <p className="mt-6 text-xl leading-relaxed text-slate-600 md:text-2xl">
             Qualiopi · sessions 4 h · vos documents réels.
           </p>

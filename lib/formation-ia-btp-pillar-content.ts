@@ -14,7 +14,7 @@ export const FORMATION_IA_BTP_PILLAR_DESCRIPTION =
   'Formation IA BTP : analyse de DCE, devis, CCTP et comptes rendus. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude pour PME du bâtiment et TP.';
 
 export const FORMATION_IA_BTP_PILLAR_H1 =
-  'Formation IA BTP : l’intelligence artificielle appliquée à vos métiers';
+  'Formation IA BTP. L’intelligence artificielle appliquée à vos métiers.';
 
 /** Bloc GEO « En bref » — 40–80 mots, citable sans le reste de la page. */
 export const FORMATION_IA_BTP_PILLAR_EN_BREF =

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import Image from 'next/image';
@@ -21,6 +22,7 @@ import { TARIF_SESSION_DEBUTANT_HT } from '@/lib/tarifs-sessions';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-assistante-travaux';
@@ -212,9 +214,9 @@ export default function FormationIaAssistanteTravauxPage() {
       />
 
       <article>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour assistantes travaux en Île-de-France
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour assistantes travaux. Un présentiel en Île-de-France." />
+            </h1>
         <p className="mt-6 text-xl text-slate-600">
           PPSPS, CR de chantier, DC4, OS, visas et DOE :{' '}
           <strong>ChatGPT et Claude AI</strong> accélèrent l&apos;écrit des assistantes et assistants

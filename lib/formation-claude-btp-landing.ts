@@ -31,7 +31,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
       alt: 'Formation Claude AI pour les professionnels du BTP — analyse documentaire',
     },
   },
-  h1: 'Formation Claude AI pour le BTP',
+  h1: 'Formation Claude AI pour le BTP. Des usages concrets sur vos documents.',
   subtitle:
     'Analyse documentaire, DCE, documents longs et assistants métier avec Claude Chat, Projects et Cowork — formation pratique en présentiel.',
   shortAnswer:

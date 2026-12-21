@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { AoListe } from '@/components/appels-offres/AoListe';
@@ -69,8 +70,8 @@ export default async function ArchivesPage({ searchParams }: { searchParams: Sea
             Archives · non indexé
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            Archives des appels d&apos;offres BTP
-          </h1>
+              <PublicHeroTitleText title="Des archives d’appels d’offres BTP. Une consultation des avis clôturés." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Avis clôturés ou attribués. Informations indicatives : seul l’avis officiel fait foi.
           </p>

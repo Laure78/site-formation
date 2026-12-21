@@ -119,7 +119,7 @@ export function getParcoursMetiersProfilsAvecFormations(
 }
 
 export const PARCOURS_METIERS_PAGE = {
-  h1: 'Les parcours métiers BTP avec l’IA',
+  h1: 'Des parcours métiers BTP. Une montée en compétences avec l’IA.',
   intro:
     'Développez les compétences de vos équipes avec des formations concrètes, adaptées à chaque métier.',
 } as const;

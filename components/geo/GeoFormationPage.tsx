@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Calendar, Check, MapPin } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -37,6 +38,7 @@ import {
 import { FormationDeptLocalSeoBlock } from '@/components/formation-ia-btp/FormationDeptLocalSeoBlock';
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { getDeptLocalSeoContent } from '@/lib/formation-ia-btp-dept-local-content';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export type { GeoFormationPageProps };
 
@@ -75,7 +77,7 @@ export function GeoFormationPage(props: GeoFormationPageProps) {
 
   const metaDescription = geoMetaDescription(departement, code, villes);
 
-  const defaultH1 = `Formation IA BTP ${deptLabel} — Présentiel, intra ou en session collective`;
+  const defaultH1 = `Des sessions IA ${deptLabel}. Un présentiel pour vos équipes.`;
   const defaultIntro =
     "Devis, comptes rendus, appels d'offres et administratif : catalogue 4 h, 7 h ou 14 h selon la fiche — sur vos documents réels, ChatGPT et Claude AI, organisme certifié Qualiopi.";
 
@@ -105,9 +107,9 @@ export function GeoFormationPage(props: GeoFormationPageProps) {
               <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
                 {deptLabel} · Présentiel · organisme certifié Qualiopi · Constructys
               </p>
-              <h1 className="mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-                {h1 ?? defaultH1}
-              </h1>
+              <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={h1 ?? defaultH1} />
+            </h1>
               <p className="mt-6 text-lg leading-relaxed text-slate-600 md:text-xl">
                 {heroIntro ?? defaultIntro}
               </p>

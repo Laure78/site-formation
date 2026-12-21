@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { BookOpen, Download, Package, Calendar } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -100,8 +101,8 @@ export default function BibliothequeSkillsPage() {
             Ressource gratuite · OFC
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            Bibliothèque skills Claude BTP
-          </h1>
+              <PublicHeroTitleText title="Une bibliothèque de skills Claude. Des assistants métier pour le BTP." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} max-w-2xl`}>
             Skills métier prêts à importer et tutos pas à pas pour le BTP. Gratuit, sans inscription.
           </p>

@@ -11,7 +11,7 @@ export const FORMATION_IA_CHEF_CHANTIER_TP_SEO = {
   title: 'IA chef de chantier : rapport et coordination',
   description:
     'Formation IA chef de chantier : notes vocales en rapport journalier, suivi équipes et matériel. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
-  h1: 'Formation IA pour chefs de chantier (TP & chantier)',
+  h1: 'Formation IA pour chefs de chantier. Des usages concrets sur le terrain et au bureau.',
 } as const;
 
 export const CHEF_CHANTIER_EN_BREF = [

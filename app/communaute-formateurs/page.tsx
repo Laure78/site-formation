@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Users, BookOpen, Zap, ExternalLink } from 'lucide-react';
 import { createPageMetadata } from '@/lib/seo';
@@ -32,8 +33,8 @@ export default function CommunauteFormateursPage() {
       <PublicHeroFrame>
         <div className={`${PUBLIC_HERO_INNER} max-w-3xl text-center`}>
           <h1 className={`${PUBLIC_HERO_H1} mx-auto`}>
-            Communauté de formateurs — Trouver vos premiers clients
-          </h1>
+              <PublicHeroTitleText title="Une communauté de formateurs. Des premiers clients à trouver." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} mx-auto`}>
             Une communauté active de plus de 4 200 formateurs et consultants qui
             partagent leurs retours, bonnes pratiques et astuces pour vivre à

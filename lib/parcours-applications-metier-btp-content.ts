@@ -116,7 +116,7 @@ export const PARCOURS_APPLICATIONS_METIER = {
   metaTitle: 'Création d’applications BTP : parcours 21 h',
   metaDescription:
     'Parcours Création d’applications BTP en 3 niveaux (21 h) : créer, connecter et industrialiser une application avec l’IA. Présentiel IDF, Qualiopi.',
-  h1: 'Création d’applications BTP avec l’intelligence artificielle',
+  h1: 'Créer des applications BTP. Une intelligence artificielle au service de vos processus.',
   messagePrincipal:
     'Vos processus métier reposent encore sur des fichiers Excel, des e-mails et des tâches manuelles ?',
   promesse:
@@ -172,7 +172,7 @@ export const APPLICATION_METIER_NIVEAU_1: ApplicationMetierNiveauConfig = {
   metaTitle: 'Créer une application métier BTP avec l’IA | Niveau 1',
   metaDescription:
     'Formation pratique de 4 h pour créer votre premier prototype d’application métier BTP avec l’IA. Intra-entreprise en Île-de-France. Qualiopi.',
-  h1: 'Créez votre première application métier BTP avec l’IA',
+  h1: 'Créer votre première application métier BTP. Un prototype concret avec l’IA.',
   subtitle:
     'Transformez un problème concret de votre entreprise en premier prototype fonctionnel, sans être développeur.',
   positionnement:
@@ -383,7 +383,7 @@ export const APPLICATION_METIER_NIVEAU_2: ApplicationMetierNiveauConfig = {
   metaTitle: 'Application métier BTP connectée avec l’IA | Niveau 2',
   metaDescription:
     'Formation de 4 h pour connecter votre application métier BTP : données, utilisateurs, workflows et services externes. Niveau 2 en Île-de-France.',
-  h1: 'Développez une application métier BTP connectée',
+  h1: 'Développer une application métier BTP. Un outil connecté à vos usages.',
   subtitle:
     'Faites évoluer votre prototype avec une base de données, des utilisateurs, des workflows et des services connectés.',
   positionnement:
@@ -667,7 +667,7 @@ export const APPLICATION_METIER_NIVEAU_3: ApplicationMetierNiveauConfig = {
   metaTitle: 'Application métier BTP IA : niveau 3',
   metaDescription:
     'Parcours historique retiré — voir NIV-10 : application métier BTP avec l’IA (14 h sur 2 jours, 620 € HT / participant). Qualiopi, présentiel IDF.',
-  h1: 'Développer une application métier BTP avancée avec l’IA',
+  h1: 'Développer une application métier BTP avancée. Une IA intégrée à vos processus.',
   subtitle:
     'Intégrer des fonctionnalités avancées d’intelligence artificielle dans une application métier — analyse documentaire, workflows et déploiement.',
   positionnement:

@@ -109,13 +109,13 @@ export function parcoursMetierPageTitle(id: ParcoursId): string {
 
 /** H1 visible fiche parcours — aligné sur les requêtes métier (fil d’Ariane : `parcours.titre`). */
 export const PARCOURS_METIER_PAGE_H1: Record<ParcoursId, string> = {
-  'dirigeant-pme-btp': 'Formation IA dirigeant PME BTP',
-  'charge-affaires-btp': 'Formation IA chargé d’affaires BTP',
-  'conducteur-de-travaux': 'Parcours IA conducteur de travaux — 6 modules, ouverture 2027',
-  'assistant-de-gestion-btp': 'Formation IA assistant de gestion BTP',
-  'referent-ia-btp': 'Formation référent IA BTP',
-  'maitre-oeuvre': 'Parcours MOE : progression niveaux 1 à 3 en IA',
-  'amo-btp': 'Formation IA AMO BTP',
+  'dirigeant-pme-btp': 'Formation IA dirigeant PME BTP. Des usages concrets pour piloter l’entreprise.',
+  'charge-affaires-btp': 'Formation IA chargé d’affaires BTP. Des usages concrets du DCE au solde.',
+  'conducteur-de-travaux': 'Parcours IA conducteur de travaux. Six modules, ouverture 2027.',
+  'assistant-de-gestion-btp': 'Formation IA assistant de gestion BTP. Des usages concrets au quotidien.',
+  'referent-ia-btp': 'Formation référent IA BTP. Un cadre pour déployer les usages.',
+  'maitre-oeuvre': 'Parcours MOE. Une progression IA des niveaux 1 à 3.',
+  'amo-btp': 'Formation IA AMO bâtiment. Des usages concrets pour piloter les intervenants.',
 };
 
 export function parcoursMetierPageH1(id: ParcoursId): string {

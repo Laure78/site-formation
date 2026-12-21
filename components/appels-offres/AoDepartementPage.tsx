@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
@@ -57,8 +58,8 @@ export async function AoDepartementPage({
   const familleLabel = AO_FAMILLE_LABEL[famille];
   const h1 =
     famille === 'travaux'
-      ? `Appels d'offres travaux BTP en ${label}`
-      : `Appels d'offres maîtrise d'œuvre en ${label}`;
+      ? `Des appels d’offres travaux en ${label}. Les avis en cours, à partir des sources officielles.`
+      : `Des appels d’offres maîtrise d’œuvre en ${label}. Les avis en cours, à partir des sources officielles.`;
   const description = `Au ${formatDateFr(maj)}, ${stats.enCours} appels d'offres en cours et ${stats.attribues12m} marchés attribués sur 12 mois dans le ${label} (toutes familles CPV 45/71). Cette page filtre les ${familleLabel}. Sources : BOAMP, TED, DECP. ${SITE.marque}.`;
   const faq = faqVeilleAo({ departementLabel: label });
   const jsonLd = buildAoCollectionJsonLd({
@@ -95,8 +96,8 @@ export async function AoDepartementPage({
             Département {code} · {familleLabel}
           </p>
           <h1 className={`${PUBLIC_HERO_H1} max-w-3xl`}>
-            {h1}
-          </h1>
+              <PublicHeroTitleText title={h1} />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Au {formatDateFr(maj)} : {stats.enCours} AO en cours toutes familles ·{' '}
             {stats.attribues12m} attributions sur 12 mois

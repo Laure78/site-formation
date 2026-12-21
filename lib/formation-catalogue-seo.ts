@@ -48,7 +48,7 @@ const QUALIOPI_MENTION = `${formatOrganismeQualiopiCourt()}, présentiel Île-de
 export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCatalogueSeoConfig> = {
   'NIV-01': {
     metaTitle: 'Fondamentaux IA BTP : initiation (4 h)',
-    h1: 'Fondamentaux de l’intelligence artificielle pour démarrer sur vos documents BTP',
+    h1: 'Les bases de l’IA pour le BTP. Des premiers usages sur vos documents.',
     subtitle:
       'Apprenez à utiliser ChatGPT et Claude pour préparer vos devis, emails, comptes rendus, DOE et contenus professionnels. Formation pratique sur vos propres documents BTP.',
     metaDescription:
@@ -69,7 +69,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-02': {
     metaTitle: `Formation IA appels d'offres BTP (7 h)`,
-    h1: `Formation IA appels d'offres BTP : analyser un DCE et structurer le mémoire technique (${dureeCatalogueParCode('NIV-02')})`,
+    h1: 'Formation IA appels d’offres BTP. Analyser un DCE et structurer le mémoire.',
     subtitle:
       'Apprenez à extraire les exigences d’un DCE, préparer les points de contrôle du chiffrage et structurer un mémoire technique avec l’aide de l’IA. Atelier pratique sur un dossier réel de l’entreprise.',
     metaDescription:
@@ -90,7 +90,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-03': {
     metaTitle: `Formation IA conducteur de travaux (${dureeCatalogueParCode('NIV-03')})`,
-    h1: `Formation IA conducteur de travaux : CR, PPSPS, DOE et suivi de chantier (${dureeCatalogueParCode('NIV-03')})`,
+    h1: 'Formation IA conducteur de travaux. Des CR, PPSPS et un suivi de chantier concrets.',
     subtitle:
       'Analysez vos CCTP, produisez vos comptes rendus et organisez le suivi du chantier jusqu\'à la réception avec ChatGPT et Claude.',
     metaDescription:
@@ -112,7 +112,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-04': {
     metaTitle: 'Formation Claude AI BTP | Projects & Cowork',
-    h1: 'Formation Claude AI BTP : Projects, Cowork et Skills',
+    h1: 'Formation Claude AI BTP. Projects, Cowork et Skills sur vos documents.',
     subtitle:
       'Exploitez l’écosystème Claude (Projects, Cowork, Skills, connecteurs) sur vos documents BTP — formation avancée distincte du parcours applications métier.',
     metaDescription:
@@ -132,7 +132,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-05': {
     metaTitle: 'Formation IA maîtrise d’œuvre (MOE)',
-    h1: 'Formation IA maîtrise d’œuvre (MOE) — BET et économistes',
+    h1: 'Formation IA maîtrise d’œuvre. CCTP, DPGF, CR et suivi de chantier.',
     subtitle:
       'CCTP, DPGF, DCE, comptes rendus, ordres de service, visas, situations, OPR et réserves : ChatGPT et Claude sur vos dossiers, en présentiel en Île-de-France.',
     metaDescription:
@@ -153,7 +153,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-06': {
     metaTitle: 'Application métier BTP niveau 1 : prototype IA',
-    h1: 'Créer sa première application métier BTP avec l’IA',
+    h1: 'Créer sa première application métier BTP. Un prototype concret avec l’IA.',
     subtitle:
       'Transformer un problème métier en prototype fonctionnel avec le développement assisté par l’intelligence artificielle — sans compétence préalable en programmation.',
     metaDescription:
@@ -173,7 +173,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-07': {
     metaTitle: 'Application métier BTP niveau 2 : connectée',
-    h1: 'Développer une application métier BTP connectée',
+    h1: 'Développer une application métier BTP. Un outil connecté à vos usages.',
     subtitle:
       'Base de données, utilisateurs, workflows et services externes — faire évoluer un prototype vers une application métier connectée.',
     metaDescription:
@@ -193,7 +193,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-08': {
     metaTitle: 'Application métier BTP niveau 3 : IA intégrée',
-    h1: 'Développer une application métier BTP avancée avec l’IA',
+    h1: 'Développer une application métier BTP avancée. Une IA intégrée à vos processus.',
     subtitle:
       'Intégrer l’intelligence artificielle dans une application métier : analyse documentaire, workflows IA et déploiement.',
     metaDescription:
@@ -213,7 +213,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-12': {
     metaTitle: 'Formation IA MOE : CCTP, DPGF et plannings',
-    h1: 'Formation IA maîtrise d’œuvre : CCTP, DPGF, CR et plannings',
+    h1: 'Formation IA maîtrise d’œuvre. CCTP, DPGF, CR et plannings.',
     subtitle:
       'CCTP, descriptif, métré et DPGF, analyse des offres, CR de chantier, planning court et emails avec ChatGPT ou Claude.',
     metaDescription:
@@ -234,7 +234,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-11': {
     metaTitle: 'Formation IA AMO assistant maîtrise d’ouvrage',
-    h1: 'Formation IA pour assistants à maîtrise d’ouvrage (AMO) du bâtiment en Île-de-France',
+    h1: 'Formation IA pour AMO bâtiment. Analyser les offres et piloter les intervenants.',
     subtitle:
       'Charte IA, analyse des consultations, rapport d’analyse des offres et pilotage des intervenants avec ChatGPT et Claude — présentiel en Île-de-France.',
     metaDescription:
@@ -257,7 +257,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-09': {
     metaTitle: `Créer ses assistants IA BTP | Formation ${dureeCatalogueParCode('NIV-09')}`,
-    h1: 'Créer ses assistants IA pour son entreprise du bâtiment',
+    h1: 'Créer ses assistants IA BTP. Des outils métier pour votre entreprise.',
     subtitle: 'ChatGPT & Claude : fonctionnalités clés et assistants métier',
     metaDescription:
       `Formation ${dureeCatalogueParCode('NIV-09')} pour concevoir vos assistants IA BTP avec ChatGPT et Claude. Devis, chantier, appels d’offres. Présentiel Île-de-France, Qualiopi.`,
@@ -276,7 +276,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-13': {
     metaTitle: 'Agents IA BTP : prototype Make (14 h)',
-    h1: 'Construire ses agents IA pour le BTP',
+    h1: 'Construire ses agents IA pour le BTP. Un prototype testé sur un processus réel.',
     subtitle:
       'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME.',
     metaDescription:
@@ -296,7 +296,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-14': {
     metaTitle: 'Automatisation IA BTP en Île-de-France',
-    h1: 'Automatiser ses tâches avec l’IA dans le BTP',
+    h1: 'Automatiser ses tâches avec l’IA. Un scénario Make testé en atelier.',
     subtitle:
       'Un devis à relancer, des actions de chantier à reporter dans un tableau, une demande d’intervention à enregistrer. Apportez une tâche que votre équipe répète. En deux jours, vous reliez vos outils avec Make, ajoutez une étape IA et testez votre automatisation.',
     metaDescription:
@@ -316,7 +316,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
   },
   'NIV-10': {
     metaTitle: 'Créer des applications métier BTP avec l’IA',
-    h1: 'Créez votre outil métier BTP sur mesure avec l’IA',
+    h1: 'Créer votre outil métier BTP. Une application concrète, sans coder.',
     subtitle:
       'Concevez une application adaptée à votre entreprise, sans savoir coder.',
     metaDescription:

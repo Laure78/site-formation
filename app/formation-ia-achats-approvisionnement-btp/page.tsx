@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { EnBref } from '@/app/components/EnBref';
@@ -31,6 +32,7 @@ import {
 import { createMetierBtpPageMetadata } from '@/lib/formation-ia-metier-idf';
 import { LINKS } from '@/lib/internal-links';
 import { getFAQSchema, SITE_CONFIG, sitePhoneDisplaySuffix } from '@/lib/seo';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -86,9 +88,9 @@ export default function FormationIaAchatsApprovisionnementBtpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
-          {ACHATS_SEO.h1}
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={ACHATS_SEO.h1} />
+            </h1>
         <p className="mt-2 text-xl font-medium text-[#377CF3]">
           IA approvisionnement chantier : comparer les offres, garder la main sur la commande
         </p>

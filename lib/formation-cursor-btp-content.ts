@@ -4,7 +4,7 @@
  */
 import { LINKS } from '@/lib/internal-links';
 
-export const CURSOR_FORMATION_H1 = 'Créer ses outils métier BTP avec Cursor';
+export const CURSOR_FORMATION_H1 = 'Créer ses outils métier BTP avec Cursor. Un prototype concret, sans tout coder.';
 
 export const CURSOR_FORMATION_SUBTITLE =
   'Comprendre le développement web et construire vos applications internes avec l’IA — atelier avancé sur vos besoins réels.';

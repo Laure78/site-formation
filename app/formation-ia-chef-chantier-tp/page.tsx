@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CTA_RDV_LABEL, CtaRdv } from '@/components/CtaRdv';
 import { ArrowRight, Check } from 'lucide-react';
@@ -32,6 +33,7 @@ import {
 } from '@/lib/formation-ia-chef-chantier-tp-landing';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -86,9 +88,9 @@ export default function FormationIaChefChantierTpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          {FORMATION_IA_CHEF_CHANTIER_TP_SEO.h1}
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={FORMATION_IA_CHEF_CHANTIER_TP_SEO.h1} />
+            </h1>
         <p className="mt-2 text-xl font-medium text-[#377CF3]">
           Gagnez du temps sur la coordination et la documentation
         </p>

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -78,7 +79,9 @@ export function GuidePage({
     <main className="bg-white">
       <article className="ofc-section-inner ofc-px mx-auto max-w-3xl py-10 lg:py-14">
         <header>
-          <h1 className="font-display text-3xl font-bold leading-tight text-slate-900 md:text-4xl">{h1}</h1>
+          <h1 className="font-display text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
+              <PublicHeroTitleText title={h1} />
+            </h1>
           <p className="mt-3 text-sm text-slate-600">{guideAuthorLine(guide)}</p>
         </header>
 

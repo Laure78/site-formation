@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Layers } from 'lucide-react';
@@ -118,7 +119,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
               {isMoe ? PARCOURS_MOE_HERO_EYEBROW : `Parcours métier · ${PARCOURS_DISPONIBILITE_LIBELLE}`}
             </p>
             <h1 id={heroTitleId} className={PUBLIC_HERO_H1}>
-              {parcoursMetierPageH1(p.id)}
+              <PublicHeroTitleText title={parcoursMetierPageH1(p.id)} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               {isMoe ? PARCOURS_MOE_HERO_LEAD : p.benefice}

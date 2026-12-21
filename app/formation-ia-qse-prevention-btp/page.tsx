@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { EnBref } from '@/app/components/EnBref';
@@ -32,6 +33,7 @@ import {
 import { createMetierBtpPageMetadata } from '@/lib/formation-ia-metier-idf';
 import { LINKS } from '@/lib/internal-links';
 import { getFAQSchema, SITE_CONFIG, sitePhoneDisplaySuffix } from '@/lib/seo';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -87,9 +89,9 @@ export default function FormationIaQsePreventionBtpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
-          {QSE_PREVENTION_SEO.h1}
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={QSE_PREVENTION_SEO.h1} />
+            </h1>
         <p className="mt-2 text-xl font-medium text-[#377CF3]">
           Intelligence artificielle prévention BTP : préparer les écrits, pas décider à votre place
         </p>

@@ -15,7 +15,7 @@ export const INTRA_META = {
   title: 'Formation IA intra-entreprise BTP | Laure Olivié',
   description:
     'Formation IA intra-entreprise BTP en présentiel dans vos locaux : catalogue ou parcours sur mesure, cas métier et devis. Qualiopi.',
-  h1: 'Formation IA intra-entreprise : faites progresser vos équipes BTP',
+  h1: 'Formation IA intra-entreprise. Faites progresser vos équipes BTP.',
   eyebrow: 'Formation IA en entreprise · BTP · présentiel',
   intro:
     'Formez vos collaborateurs ensemble, à partir de leurs besoins et de leurs documents métier. Choisissez une formation du catalogue ou construisons un parcours adapté à votre entreprise.',

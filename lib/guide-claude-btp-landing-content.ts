@@ -3,8 +3,11 @@ import type { GuideFaqItem } from '@/lib/schema/guide';
 
 export const GUIDE_CLAUDE_BTP_PATH = '/ressources/guide-claude-btp' as const;
 
+export const GUIDE_CLAUDE_BTP_SCHEMA_NAME =
+  'Guide Claude pour le BTP — usages concrets pour le conducteur de travaux';
+
 export const GUIDE_CLAUDE_BTP_H1 =
-  'Guide Claude pour le BTP — Le conducteur de travaux augmenté par l’IA';
+  'Guide Claude pour le BTP. Des usages concrets pour le conducteur de travaux.';
 
 export const GUIDE_CLAUDE_BTP_INTRO =
   'Découvrez comment utiliser Claude dans vos activités quotidiennes : comptes rendus de chantier, analyse de CCTP, courriers, planning, suivi des réserves et préparation des livrables.';

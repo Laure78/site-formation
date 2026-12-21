@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
@@ -233,8 +234,8 @@ export default function CasUsageIABTPPage() {
             <span>Lecture : 12 min</span>
           </div>
           <h1 className={PUBLIC_HERO_H1}>
-            IA dans le BTP : 10 cas d'usage concrets (2026)
-          </h1>
+              <PublicHeroTitleText title="10 cas d’usage IA dans le BTP. Des méthodes concrètes pour 2026." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Découvrez 10 applications pratiques de l&apos;intelligence artificielle
             dans les entreprises du bâtiment et des travaux publics.

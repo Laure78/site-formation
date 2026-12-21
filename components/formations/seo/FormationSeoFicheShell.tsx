@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
@@ -38,8 +39,8 @@ export function FormationSeoFicheShell({
       <article className={OFC_EDITORIAL}>
         <BlogArticleEnBref sentences={normalizeEnBref(enBref) ?? []} />
         <h1 className="mt-6 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
-          {h1}
-        </h1>
+              <PublicHeroTitleText title={h1} />
+            </h1>
 
         <div className="prose-formation mt-8 space-y-8 text-slate-700">{children}</div>
 

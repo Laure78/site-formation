@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -15,8 +16,8 @@ export function FormationsCatalogue2027Hero() {
           id="formations-catalogue-hero-h1"
           className="ofc-type-hero max-w-3xl text-balance text-ofc-ink"
         >
-          Catalogue des formations IA pour le BTP
-        </h1>
+              <PublicHeroTitleText title="Des formations IA pour le BTP. Des programmes concrets par métier." />
+            </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-ofc-ink-muted">
           Programmes dispensés par{' '}
           <Link href={LINKS.aPropos} className={`${OFC_LINK} font-medium`}>

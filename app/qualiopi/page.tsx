@@ -14,6 +14,8 @@ import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { ANNUAIRE_ENTREPRISES_OFC_URL } from '@/lib/schema-constants';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -43,8 +45,8 @@ export default function QualiopiPage() {
           </div>
 
           <div className="min-w-0 mt-8 lg:mt-0">
-            <h1 className="font-display text-2xl font-bold text-slate-900 md:text-[1.75rem]">
-              Notre certification Qualiopi
+            <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Une certification Qualiopi. Un cadre qualité pour nos formations." />
             </h1>
 
             <article className="mt-6 space-y-5 text-base leading-relaxed text-slate-700 md:mt-8">

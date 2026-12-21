@@ -81,7 +81,7 @@ export async function TrainingNiv04MaquetteTemplate({
       <TrainingMaquetteMarketing
         programmeRef={ref as FormationCatalogueCode}
         h1Id={h1Id}
-        heroH1={formation.titre}
+        heroH1={seo?.h1 ?? formation.titre}
         formationTitle={formation.titre}
         effectifMin={formation.effectifMin}
         effectifMax={formation.effectifMax}

@@ -33,7 +33,7 @@ import { TARIF_INTRA_LIBELLE } from '@/data/catalogue-2027/tarifs';
 
 export const PARCOURS_METIERS_HERO = {
   badge: 'PARCOURS MÉTIERS · 2027',
-  h1: 'Parcours métiers IA pour le BTP',
+  h1: 'Des parcours métiers pour le BTP. Une montée en compétences avec l’IA.',
   lead: 'Des parcours complets et modulables pour chaque métier du BTP.',
   intro:
     'Montez en compétences avec l’IA sur vos tâches réelles : devis, DCE, suivi de chantier, DOE, gestion et pilotage. Des formations adaptées aux équipes des PME du bâtiment et des travaux publics.',

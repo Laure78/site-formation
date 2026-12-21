@@ -22,7 +22,7 @@ export const PRENDRE_RDV_META_DESCRIPTION =
   "Réservez 30 min avec Laure Olivié : formations IA BTP, devis, chantiers et appels d'offres. Visio découverte gratuite, sans engagement. Qualiopi.";
 
 export const PRENDRE_RDV_H1 =
-  'Visio découverte gratuite : votre projet de formation IA BTP en Île-de-France';
+  'Une visio découverte. Un projet de formation IA BTP à cadrer.';
 
 export const PRENDRE_RDV_SUBTITLE =
   '30 minutes avec Laure Olivié pour repérer vos tâches chronophages et choisir la bonne formation. Gratuit, sans engagement.';

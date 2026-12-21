@@ -100,7 +100,7 @@ export function buildRetoursFormationsEstpJsonLd(metaDescription: string): Recor
   const articleNode = {
     '@type': 'Article',
     '@id': articleId,
-    headline: EDUBIM_HERO.h1,
+    headline: EDUBIM_HERO.schemaName,
     description: metaDescription,
     url: pageUrl,
     inLanguage: 'fr-FR',
@@ -119,7 +119,7 @@ export function buildRetoursFormationsEstpJsonLd(metaDescription: string): Recor
     '@type': 'WebPage',
     '@id': webpageId,
     url: pageUrl,
-    name: EDUBIM_HERO.h1,
+    name: EDUBIM_HERO.schemaName,
     description: metaDescription,
     inLanguage: 'fr-FR',
     isPartOf: { '@type': 'WebSite', name: 'laureolivie.fr', url: `${base}/` },

@@ -15,6 +15,7 @@ import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-r
 import { PHOTOS } from '@/lib/photos';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import { PUBLIC_HERO_EYEBROW, PUBLIC_HERO_H1, PUBLIC_HERO_INNER, PUBLIC_HERO_LEAD } from '@/lib/public-hero-frame';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 
 const ETUDE_CAS_THUMBNAILS = [
   {
@@ -145,8 +146,7 @@ export default function EtudeDeCasFfbCsfePage() {
             Références
           </p>
           <h1 className={`${PUBLIC_HERO_H1} mx-auto`}>
-            Étude de cas clients —{' '}
-            <span className="font-serif italic text-slate-800">FFB &amp; CSFE</span>
+            <PublicHeroTitleText title="Des références FFB et CSFE. Des formations IA sur le terrain." />
           </h1>
           <p className={`${PUBLIC_HERO_LEAD} mx-auto max-w-3xl`}>
             Comment des structures du bâtiment et de l&apos;étanchéité ont structuré une montée

@@ -19,7 +19,7 @@ export function ClaudeAiBtpHero() {
       variant="splitImage"
       surface="muted"
       eyebrow="Anthropic · Claude AI · Guide BTP 2026"
-      title="Claude AI pour le BTP"
+      title="Claude AI pour le BTP. Des interfaces et des prompts concrets."
       titleId="claude-btp-hero-title"
       contentUpdatedAt={getPillarPageContentUpdatedAt('/claude-ai-btp')}
       subtitle={

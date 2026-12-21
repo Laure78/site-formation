@@ -6,10 +6,10 @@ import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { IndicateursResultatsLink } from '@/components/formation/IndicateursResultatsLink';
 import { Badge } from '@/components/ui/Badge';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitle } from '@/components/layout/PublicHeroTitle';
 import {
   PUBLIC_HERO_COPY,
   PUBLIC_HERO_GRID,
-  PUBLIC_HERO_H1,
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
   PUBLIC_HERO_MEDIA,
@@ -143,9 +143,7 @@ export function MarketingLightHero({
         <div className={PUBLIC_HERO_GRID}>
           <div className={PUBLIC_HERO_COPY}>
             <Badge>{eyebrow}</Badge>
-            <h1 id={titleId} className={PUBLIC_HERO_H1}>
-              {title}
-            </h1>
+            <PublicHeroTitle id={titleId} title={title} />
             {contentUpdatedAt ? <ContentUpdatedLine date={contentUpdatedAt} /> : null}
             <div className={PUBLIC_HERO_LEAD}>{description}</div>
 

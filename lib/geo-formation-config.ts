@@ -104,7 +104,7 @@ export const GEO_FORMATION_PARIS_75: GeoFormationPageProps = {
     description:
       `Formation IA pour le BTP à Paris : devis, DCE et comptes rendus sur vos documents. Présentiel intra, Qualiopi. Visio découverte.`,
   },
-  h1: 'Formation IA bâtiment et construction à Paris',
+  h1: 'Des sessions IA à Paris. Un présentiel pour vos équipes.',
   heroIntro:
     'Pour les entreprises et chantiers parisiens (intra-muros) : devis, DCE et CR en présentiel, intra ou en session collective — Qualiopi, Constructys selon éligibilité.',
   conversionLink: {

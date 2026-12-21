@@ -9,6 +9,7 @@ import { getFormationCatalogueByRef } from '@/lib/formations-catalogue-display';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { cn } from '@/lib/cn';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitle } from '@/components/layout/PublicHeroTitle';
 import {
   PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
@@ -153,9 +154,13 @@ export function TrainingHero({
               </ul>
             ) : null}
 
-            <h1 id={titleId} className={PUBLIC_HERO_H1}>
-              {title}
-            </h1>
+            {typeof title === 'string' ? (
+              <PublicHeroTitle id={titleId} title={title} />
+            ) : (
+              <h1 id={titleId} className={PUBLIC_HERO_H1}>
+                {title}
+              </h1>
+            )}
             {textLink ? (
               <p className="mt-3 text-sm">
                 <Link href={textLink.href} className={OFC_LINK}>

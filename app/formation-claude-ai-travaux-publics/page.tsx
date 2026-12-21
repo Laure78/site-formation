@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { RdvLink } from '@/components/RdvLink';
@@ -51,8 +52,8 @@ export default function FormationClaudeAiTravauxPublicsPage() {
         <div className={`${PUBLIC_HERO_INNER} max-w-3xl`}>
           <p className={PUBLIC_HERO_EYEBROW}>Travaux publics · présentiel IDF</p>
           <h1 className={PUBLIC_HERO_H1}>
-            Formation Claude AI pour les travaux publics
-          </h1>
+              <PublicHeroTitleText title="Formation Claude AI pour les travaux publics. Des DCE, CCTP et PPSPS à relire." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Cas concrets TP : DCE, CCTP de marché public, PPSPS et métrés — distincts des usages bâtiment
             (devis, CR, DOE).

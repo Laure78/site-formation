@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -155,8 +156,8 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
             id="rdv-calendly-heading"
             className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-tight text-slate-900"
           >
-            {PRENDRE_RDV_H1}
-          </h1>
+              <PublicHeroTitleText title={PRENDRE_RDV_H1} />
+            </h1>
           <p className="mt-1 max-w-2xl text-sm leading-snug text-slate-600 sm:text-[0.9375rem]">
             {PRENDRE_RDV_SUBTITLE}
           </p>

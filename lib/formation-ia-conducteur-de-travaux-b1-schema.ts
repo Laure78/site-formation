@@ -10,7 +10,7 @@ import {
 import { conducteurLandingEnBref, CONDUCTEUR_LANDING_FAQ } from '@/lib/formation-ia-conducteur-de-travaux-b1-content';
 import {
   FORMATION_IA_CONDUCTEUR_B1_DESCRIPTION,
-  FORMATION_IA_CONDUCTEUR_B1_H1,
+  FORMATION_IA_CONDUCTEUR_B1_TITLE,
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
 import { LINKS } from '@/lib/internal-links';
@@ -48,7 +48,7 @@ export function buildFormationIaConducteurDeTravauxB1JsonLdGraph(): Record<strin
   const courseDurationIso = formationTimeRequiredIso('NIV-03');
   const course: Record<string, unknown> = {
     ...buildFormationFicheCourseNode({
-      name: FORMATION_IA_CONDUCTEUR_B1_H1,
+      name: FORMATION_IA_CONDUCTEUR_B1_TITLE,
       description: conducteurLandingEnBref(),
       path: FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
       courseCode: 'NIV-03',

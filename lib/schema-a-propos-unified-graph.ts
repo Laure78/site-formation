@@ -7,7 +7,7 @@ import {
   contentUpdatedAtToSchemaIso,
   getPillarPageContentUpdatedAt,
 } from '@/lib/content-updated-at';
-import { FAQ_A_PROPOS_PAGE, A_PROPOS_PAGE_H1 } from '@/lib/a-propos-page-config';
+import { FAQ_A_PROPOS_PAGE, A_PROPOS_PAGE_SCHEMA_NAME } from '@/lib/a-propos-page-config';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import { getFAQSchema } from '@/lib/seo';
 import { siteSchemaOrganizationId, siteSchemaPersonId } from '@/lib/site-config';
@@ -37,7 +37,7 @@ export function getAProposUnifiedJsonLd(): Record<string, unknown> {
     '@type': 'AboutPage',
     '@id': ABOUT_PAGE_ID,
     url: PAGE_URL,
-    name: A_PROPOS_PAGE_H1,
+    name: A_PROPOS_PAGE_SCHEMA_NAME,
     inLanguage: 'fr-FR',
     dateModified: contentUpdatedAtToSchemaIso(getPillarPageContentUpdatedAt('/a-propos')),
     mainEntity: { '@id': ORGANIZATION_ID },

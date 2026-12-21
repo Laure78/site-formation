@@ -1,5 +1,6 @@
 'use client';
 
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
 import Image from 'next/image';
@@ -35,9 +36,9 @@ export function FormationsCatalogueHero() {
 
             <h1
               id="formations-catalogue-hero-h1"
-              className="ofc-type-hero mt-5 max-w-[18ch] text-ofc-ink text-balance"
+              className="ofc-type-hero mt-5 max-w-3xl text-ofc-ink text-balance"
             >
-              {CATALOGUE_POSITIONNEMENT.h1}
+              <PublicHeroTitleText title={CATALOGUE_POSITIONNEMENT.h1} />
             </h1>
 
             {contentUpdatedAt ? <ContentUpdatedLine date={contentUpdatedAt} /> : null}

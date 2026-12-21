@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -102,8 +103,8 @@ export function RetoursFormationsEstpLandingPage() {
                 id="hero-edubim"
                 className={PUBLIC_HERO_H1}
               >
-                {EDUBIM_HERO.h1}
-              </h1>
+              <PublicHeroTitleText title={EDUBIM_HERO.h1} />
+            </h1>
               <p className="mt-3 max-w-xl text-base font-medium text-[#377CF3]">{EDUBIM_HERO.subtitle}</p>
               {EDUBIM_HERO.intro.map((p) => (
                 <p key={p.slice(0, 24)} className="mt-3 max-w-xl text-sm leading-relaxed text-ofc-ink-muted md:text-[0.9375rem]">

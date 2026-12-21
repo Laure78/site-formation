@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/JsonLd';
@@ -22,6 +23,7 @@ import {
   INDICATEURS_RESULTATS_PAGE_DESCRIPTION,
   INDICATEURS_RESULTATS_PAGE_TITLE,
 } from '@/lib/schema-indicateurs-resultats-page';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -103,9 +105,9 @@ export default function IndicateursResultatsPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
             {QUALIOPI_LEGAL.raisonSociale} — indicateur 2 Qualiopi
           </p>
-          <h1 className="mt-2 font-display text-2xl font-bold text-slate-900 md:text-[1.75rem]">
-            Indicateurs de résultats des formations OFC
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Des indicateurs de résultats. Des preuves pour vos formations OFC." />
+            </h1>
           <p className="mt-4 max-w-3xl text-slate-600">
             Résultats consolidés des actions de formation sur la période et le périmètre indiqués.
           </p>

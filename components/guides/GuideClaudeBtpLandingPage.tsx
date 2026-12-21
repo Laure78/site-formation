@@ -23,6 +23,7 @@ import {
   Wand2,
   Box,
 } from 'lucide-react';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
 import { GuideBtpAvantApresFigures } from '@/components/guides/GuideBtpAvantApresFigures';
 import { GuideEbookMockupVisual } from '@/components/guides/GuideEbookMockupVisual';
@@ -142,12 +143,7 @@ export function GuideClaudeBtpLandingPage() {
                 id="hero-guide-claude-btp"
                 className={PUBLIC_HERO_H1}
               >
-                <span className="block">{GUIDE_CLAUDE_BTP_H1.split('—')[0]?.trim()}</span>
-                <span className="mt-1 block text-[#377CF3]">
-                  {GUIDE_CLAUDE_BTP_H1.includes('—')
-                    ? GUIDE_CLAUDE_BTP_H1.split('—').slice(1).join('—').trim()
-                    : null}
-                </span>
+                <PublicHeroTitleText title={GUIDE_CLAUDE_BTP_H1} />
               </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 {GUIDE_CLAUDE_BTP_INTRO}

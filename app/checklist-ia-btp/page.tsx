@@ -4,7 +4,6 @@ import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { RdvLink } from '@/components/RdvLink';
 import { ChecklistLeadMagnet } from '@/components/checklist/ChecklistLeadMagnet';
 import { FAQSection } from '@/components/landing/FAQSection';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQ_CHECKLIST_IA_BTP } from '@/lib/faq';
 import { LINKS } from '@/lib/internal-links';
@@ -110,12 +109,6 @@ export default function ChecklistIABTPPage() {
 
       <PublicHeroFrame labelledBy="checklist-ia-btp-h1">
         <div className={`${PUBLIC_HERO_INNER} max-w-5xl space-y-10`}>
-          <ShortAnswerBlock>
-            Oui — cette checklist gratuite regroupe <strong>10 prompts ChatGPT</strong> calibrés BTP
-            (devis, emails, CR chantier, avis Google). Téléchargez-la, puis approfondissez avec une{' '}
-            <strong>formation IA pour le BTP</strong> Qualiopi si vous voulez industrialiser les usages.
-          </ShortAnswerBlock>
-
           <ChecklistLeadMagnet asPageHero />
         </div>
       </PublicHeroFrame>

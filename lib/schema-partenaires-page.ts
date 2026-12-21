@@ -2,7 +2,7 @@
  * JSON-LD — page /partenaires (WebPage + ItemList neutre, sans affiliation non prouvée).
  */
 import {
-  PARTENAIRES_PAGE_H1,
+  PARTENAIRES_PAGE_SCHEMA_NAME,
   PARTENAIRES_PAGE_META_DESCRIPTION,
   PARTENAIRES_REFERENCES,
 } from '@/lib/partenaires-references-config';
@@ -20,7 +20,7 @@ export function getPartenairesPageJsonLd(): Record<string, unknown> {
   const pageUrl = `${base}${PATH}`;
 
   const articleRaw = getArticleSchema({
-    headline: PARTENAIRES_PAGE_H1,
+    headline: PARTENAIRES_PAGE_SCHEMA_NAME,
     description: PARTENAIRES_PAGE_META_DESCRIPTION,
     path: PATH,
     datePublished: '2024-01-15',

@@ -1,9 +1,11 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { FORMATION_IA_METIERS } from '@/lib/seo-formation-ia-hub-data';
 import { FORMATION_IA_GEO_CANONICAL } from '@/lib/seo-formation-ia-hub-links';
 import { LINKS } from '@/lib/internal-links';
 import { formationIaHubSlugDestination } from '@/lib/gsc-redirects-2026';
 import { RelatedLinks } from '@/components/RelatedLinks';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 type Props = { hubPath: '/formation-ia' };
 
@@ -15,9 +17,9 @@ export function FormationIaHubContent({ hubPath }: Props) {
     <div className="bg-white">
       <div className="mx-auto max-w-4xl ofc-px py-12">
         <article className="prose prose-slate max-w-none">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
-            Formation IA BTP — hub métiers & Île-de-France
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Des métiers du BTP. Des formations IA en Île-de-France." />
+            </h1>
           <p className="mt-4 text-lg text-slate-700">
             <Link href={LINKS.formationIleDeFrance} className="font-semibold text-[#377CF3] hover:underline">
               Vue régionale Île-de-France : programme, zones, financement

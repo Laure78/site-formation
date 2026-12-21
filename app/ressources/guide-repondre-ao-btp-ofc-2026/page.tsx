@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -208,7 +209,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
               id="hero-guide-repondre-ao"
               className={`${PUBLIC_HERO_H1} max-w-3xl`}
             >
-              Répondre à un appel d&apos;offres dans le BTP
+              <PublicHeroTitleText title={GUIDE.h1} />
             </h1>
             <p className={`${PUBLIC_HERO_LEAD_WIDE} font-medium text-[#0B1220]`}>
               {GUIDE.heroSubtitle}

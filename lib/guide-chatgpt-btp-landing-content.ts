@@ -3,7 +3,7 @@ import type { GuideFaqItem } from '@/lib/schema/guide';
 
 export const GUIDE_CHATGPT_BTP_PATH = '/ressources/guide-chatgpt-btp' as const;
 
-export const GUIDE_CHATGPT_BTP_H1 = 'Le guide ChatGPT BTP — Le conducteur de travaux augmenté';
+export const GUIDE_CHATGPT_BTP_H1 = 'Le guide ChatGPT BTP. Des usages concrets pour le conducteur de travaux.';
 
 export const GUIDE_CHATGPT_BTP_INTRO =
   'Découvrez comment utiliser ChatGPT dans vos activités quotidiennes : comptes rendus de chantier, courriers, comparatifs de devis, synthèses CCTP, suivi des réserves et préparation des livrables.';

@@ -12,7 +12,7 @@ export const PILLAR_PAGES = [
     title: 'Formation IA BTP et bâtiment | Laure Olivié',
     description:
       'Formation IA BTP : analyse de DCE, devis, CCTP et comptes rendus. Présentiel Île-de-France, Qualiopi. ChatGPT et Claude pour PME du bâtiment et TP.',
-    h1: 'Formation IA BTP : l’intelligence artificielle appliquée à vos métiers',
+    h1: 'Formation IA BTP. L’intelligence artificielle appliquée à vos métiers.',
     keywords: [
       'formation IA BTP',
       'formation IA bâtiment',
@@ -34,7 +34,7 @@ export const PILLAR_PAGES = [
     path: '/formations/ia-batiment-travaux-publics',
     title: 'Fondamentaux IA BTP : initiation (4 h) | Laure Olivié',
     description: 'Fondamentaux IA BTP en 4 h : devis, emails, comptes rendus et DOE avec ChatGPT et Claude. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
-    h1: 'Fondamentaux de l’intelligence artificielle pour démarrer sur vos documents BTP',
+    h1: 'Les bases de l’IA pour le BTP. Des premiers usages sur vos documents.',
     keywords: ['fondamentaux de l’intelligence artificielle', 'formation IA débutant', 'ChatGPT PME BTP'],
   },
   {

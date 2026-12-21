@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
@@ -125,7 +126,7 @@ export default function IaDpgfQuantitatifsPage() {
         <PublicHeroFrame>
           <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
             <h1 className={PUBLIC_HERO_H1}>
-              DPGF et quantitatifs avec l&apos;IA : méthode MOE et métré
+              <PublicHeroTitleText title="DPGF et quantitatifs avec l’IA. Une méthode MOE et métré." />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Un quantitatif mal calé bloque la consultation entière : postes oubliés, unités

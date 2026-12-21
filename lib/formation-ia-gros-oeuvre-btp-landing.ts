@@ -23,7 +23,7 @@ export const FORMATION_IA_GROS_OEUVRE_BTP_META_DESCRIPTION =
   'Formation IA gros œuvre BTP : DCE, planning et coordination des lots pour les entreprises. Présentiel IDF, Qualiopi. Prenez un rendez-vous découverte.' as const;
 
 export const FORMATION_IA_GROS_OEUVRE_BTP_H1 =
-  'Formation IA pour entreprises de gros œuvre — DCE, planning et coordination des lots' as const;
+  'Formation IA pour entreprises de gros œuvre. DCE, planning et coordination des lots.' as const;
 
 export const FORMATION_IA_GROS_OEUVRE_CALENDLY_CAMPAIGN = 'gros-oeuvre-page' as const;
 

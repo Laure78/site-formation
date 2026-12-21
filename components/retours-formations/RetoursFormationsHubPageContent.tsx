@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
 import { RetoursFormationsInterventionCard } from '@/components/retours-formations/RetoursFormationsInterventionCard';
@@ -31,8 +32,8 @@ export function RetoursFormationsHubPageContent() {
             id="retours-formations-h1"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Retours de formation et interventions IA BTP
-          </h1>
+              <PublicHeroTitleText title="Des interventions professionnelles. Des retours de formation IA BTP." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} max-w-2xl`}>
             Laure Olivié accompagne les PME du bâtiment et des travaux publics dans l’intégration de l’intelligence
             artificielle à leurs pratiques professionnelles. Organisme de formation certifié Qualiopi, organisme de formation Laure Olivié propose des formations IA en présentiel en Île-de-France.

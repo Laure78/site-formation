@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CTA_RDV_LABEL, CtaRdv } from '@/components/CtaRdv';
@@ -20,6 +21,7 @@ import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/Metier
 import { createMetierBtpPageMetadata } from '@/lib/formation-ia-metier-idf';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-assistante-administrative-btp';
@@ -204,10 +206,9 @@ export default function FormationIaAssistanteAdministrativeBtpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA assistante administrative &amp; gestion BTP —{' '}
-          <span className="text-[var(--accent)]">courriers, facturation et DGD</span>
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA assistante administrative BTP. Des courriers, de la facturation et des DGD." />
+            </h1>
         <PreuveSociale className="mt-6" />
         <p className="mt-6 text-xl text-slate-600">
           Sessions en présentiel en Île-de-France — pour les <strong>assistantes administratives</strong>,{' '}

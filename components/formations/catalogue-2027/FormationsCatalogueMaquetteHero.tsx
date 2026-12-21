@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import { ArrowRight, BarChart3, CalendarDays, MapPin, ShieldCheck } from 'lucide-react';
 import { PHOTOS } from '@/lib/photos';
@@ -43,8 +44,8 @@ export function FormationsCatalogueMaquetteHero() {
         <div className={PUBLIC_HERO_COPY}>
           <p className={PUBLIC_HERO_EYEBROW}>Formations IA pour le BTP</p>
           <h1 id="formations-catalogue-hero-h1" className={PUBLIC_HERO_H1}>
-            Catalogue des formations IA pour les métiers du BTP
-          </h1>
+              <PublicHeroTitleText title="Des formations IA pour le BTP. Des programmes concrets par métier." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Devis, appels d&apos;offres, conduite de travaux : des formations concrètes et directement
             applicables.

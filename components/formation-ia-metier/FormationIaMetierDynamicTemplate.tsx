@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaRdv } from '@/components/CtaRdv';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -68,9 +69,9 @@ export function FormationIaMetierDynamicTemplate({
         <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
           <MetierIdfPresentielLine className="mb-4" />
           <h1 className={PUBLIC_HERO_H1}>
-            {config.h1Override ??
-              `Formation IA pour ${config.h1MetierPluriel} — Gagnez du temps sur devis, admin et chantier`}
-          </h1>
+              <PublicHeroTitleText title={config.h1Override ??
+              `Formation IA pour ${config.h1MetierPluriel}. Des usages concrets sur devis, admin et chantier.`} />
+            </h1>
           <PreuveSociale className="mt-6" />
           <p className={PUBLIC_HERO_LEAD}>
             Sessions en présentiel en Île-de-France — {config.heroIntro}{' '}

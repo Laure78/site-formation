@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { Citation } from '@/components/readability/Citation';
@@ -28,6 +29,7 @@ import { PreuveSociale } from '@/components/PreuveSociale';
 import { VousEtesPlutotEncart } from '@/components/landing/VousEtesPlutotEncart';
 
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 const MARQUE = MARQUE_COMMERCIALE;
 
 function sommaireForConfig(config: FormationIaMetierBtpConfig) {
@@ -129,9 +131,9 @@ export function FormationIaMetierBtpLanding({ config }: { config: FormationIaMet
           <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
             {config.normeRef.replace(/^le |^la /i, '').trim()} · organisme certifié Qualiopi · Île-de-France
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-            {config.h1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={config.h1} />
+            </h1>
           <PreuveSociale className="mt-6" />
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
             {MARQUE} — formation IA &amp; ChatGPT pour {config.metierNom} du BTP : devis, chantier, mémoires techniques.

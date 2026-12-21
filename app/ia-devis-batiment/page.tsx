@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { CtaRdv } from '@/components/CtaRdv';
@@ -95,7 +96,7 @@ export default function IADevisBatimentPage() {
               id="ia-devis-h1"
               className={PUBLIC_HERO_H1}
             >
-              {IA_DEVIS_SEO.h1}
+              <PublicHeroTitleText title={IA_DEVIS_SEO.h1} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Apprenez à utiliser ChatGPT et l’IA pour préparer vos descriptifs, structurer vos

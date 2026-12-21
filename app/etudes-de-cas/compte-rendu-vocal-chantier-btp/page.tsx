@@ -14,6 +14,7 @@ import {
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
 } from '@/lib/public-hero-frame';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 
 const PATH = LINKS.etudesCasCrVocalChantier;
 
@@ -96,7 +97,7 @@ export default function EtudeDeCasCrVocalChantierPage() {
             Étude de cas · Conduite de travaux
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            Compte rendu vocal de chantier avec l&apos;IA
+            <PublicHeroTitleText title="Un compte rendu vocal de chantier. Une méthode IA, avec validation métier." />
           </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Comment une PME gros œuvre en Île-de-France structure ses CR à partir d&apos;une dictée

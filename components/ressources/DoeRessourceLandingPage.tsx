@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -116,8 +117,8 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
                 id="doe-h1"
                 className={PUBLIC_HERO_H1}
               >
-                {DOE_H1}
-              </h1>
+              <PublicHeroTitleText title={DOE_H1} />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 {tuto.subtitle}
               </p>

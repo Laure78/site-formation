@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
 import { aoPathBarometre, aoPathHub } from '@/lib/ao';
@@ -50,8 +51,8 @@ export default async function BarometrePage() {
             DECP · Île-de-France
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            Baromètre des marchés publics BTP en Île-de-France
-          </h1>
+              <PublicHeroTitleText title="Des marchés publics BTP en Île-de-France. Un baromètre calculé depuis les DECP." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Statistiques calculées uniquement à partir des marchés attribués (DECP). Ce n’est pas un
             compteur de consultations ouvertes. Page en noindex tant que la publication éditoriale

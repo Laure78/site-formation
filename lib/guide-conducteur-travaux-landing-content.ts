@@ -15,7 +15,7 @@ import { SITE } from '@/lib/site-config';
 export const GUIDE_CDT_PATH = '/ressources/guide-conducteur-de-travaux' as const;
 
 export const GUIDE_CDT_H1 =
-  'Guide IA du conducteur de travaux — 6 skills Claude et un tutoriel sur les connecteurs';
+  'Guide IA du conducteur de travaux. Des skills Claude concrets pour le chantier.';
 
 export const GUIDE_CDT_INTRO =
   'Des méthodes concrètes, des skills Claude et sept tutoriels pour gagner du temps sur les livrables récurrents — de l’analyse du DCE à la constitution du DOE, avec relecture humaine avant chaque envoi.';

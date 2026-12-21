@@ -39,7 +39,7 @@ function faqStandard(metierLabel: string): FAQItem[] {
 export const FORMATION_IA_METIER_MACON: FormationIaMetierBtpConfig = {
   id: 'macon',
   path: '/formation-ia-macon-btp',
-  h1: 'Formation IA maçon — devis, métrés et DTU 20.1',
+  h1: 'Formation IA maçon. Des devis, des métrés et un DTU 20.1 à relire.',
   metaTitle: 'Formation IA maçon BTP : devis, DTU 20.1',
   skipIdfTitleOverride: true,
   metaDescription:
@@ -179,7 +179,7 @@ Liste les exigences par sous-partie : performances béton, coffrage, ferraillage
 export const FORMATION_IA_METIER_COUVREUR: FormationIaMetierBtpConfig = {
   id: 'couvreur',
   path: '/formation-ia-couvreur-btp',
-  h1: 'Formation IA couvreur zingueur — DTU 40, toiture & Qualiopi',
+  h1: 'Formation IA couvreur zingueur. Des usages concrets sur toiture et DTU 40.',
   metaTitle: 'Formation IA couvreur zingueur — toiture, zinguerie',
   metaDescription:
     'Formation IA couvreur-zingueur BTP : métrés toiture, devis et mémoires plus clairs, sous relecture métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
@@ -275,7 +275,7 @@ Propose la STRUCTURE des postes (sans prix) : dépose, écran sous-toiture, isol
 export const FORMATION_IA_METIER_PEINTRE: FormationIaMetierBtpConfig = {
   id: 'peintre',
   path: '/formation-ia-peintre-btp',
-  h1: 'Formation IA peintre bâtiment — finitions, DTU 59 & Qualiopi',
+  h1: 'Formation IA peintre bâtiment. Des usages concrets sur finitions et DTU 59.',
   metaTitle: 'Formation IA peintre bâtiment — devis, supports, DTU 59',
   metaDescription:
     'Formation IA peintre BTP en présentiel IDF : devis par pièce, DTU 59 et mémoires techniques. Qualiopi, Constructys selon éligibilité. Prenez RDV découverte.',
@@ -375,7 +375,7 @@ Propose la STRUCTURE du devis (postes, pas les prix) : préparation, primaires, 
 export const FORMATION_IA_METIER_PLAQUISTE: FormationIaMetierBtpConfig = {
   id: 'plaquiste',
   path: '/formation-ia-plaquiste-btp',
-  h1: 'Formation IA plâtrerie — cloisons, doublages et plafonds',
+  h1: 'Formation IA plâtrerie. Des usages concrets sur cloisons, doublages et plafonds.',
   metaTitle: 'IA plâtrerie : cloisons et coordination',
   skipIdfTitleOverride: true,
   metaDescription:
@@ -535,7 +535,7 @@ Ne pas inventer d’avenant ni de quantités.`,
 export const FORMATION_IA_METIER_MENUISIER: FormationIaMetierBtpConfig = {
   id: 'menuisier',
   path: '/formation-ia-menuisier-btp',
-  h1: 'Formation IA pour les entreprises de menuiserie et d’agencement',
+  h1: 'Formation IA pour les entreprises de menuiserie. Des usages concrets sur vos devis.',
   metaTitle: 'Formation IA menuiserie ext. et agencement',
   skipIdfTitleOverride: true,
   metaDescription:
@@ -623,7 +623,7 @@ export const FORMATION_IA_METIER_MENUISIER: FormationIaMetierBtpConfig = {
 export const FORMATION_IA_METIER_CARRELEUR: FormationIaMetierBtpConfig = {
   id: 'carreleur',
   path: '/formation-ia-carreleur-btp',
-  h1: 'Formation IA pour les entreprises de carrelage',
+  h1: 'Formation IA pour les entreprises de carrelage. Des usages concrets sur vos devis.',
   metaTitle: 'IA carrelage : devis, relevés et réserves',
   skipIdfTitleOverride: true,
   metaDescription:
@@ -779,7 +779,7 @@ CR : constats factuels, réserves, demandes aux autres lots, suites. Pas de conc
 export const FORMATION_IA_METIER_CHARPENTIER: FormationIaMetierBtpConfig = {
   id: 'charpentier',
   path: '/formation-ia-charpentier-btp',
-  h1: 'Formation IA charpentier — bois, DTU 31 & Qualiopi',
+  h1: 'Formation IA charpentier. Des usages concrets sur le bois et le DTU 31.',
   metaTitle: 'Formation IA charpentier — ossatures, coupes, DTU 31',
   metaDescription:
     'Formation IA charpentier BTP : nomenclatures, DTU 31 et mémoires plus rapides, sous contrôle métier. Présentiel Île-de-France, Qualiopi. OPCO selon éligibilité.',
@@ -876,7 +876,7 @@ Propose STRUCTURE de tableau (colonnes + lignes types) pour reprise interne. Rap
 export const FORMATION_IA_METIER_ASSISTANTE: FormationIaMetierBtpConfig = {
   id: 'assistante',
   path: '/formation-ia-assistante-btp',
-  h1: 'Formation IA assistante administrative BTP — courriers, suivi & Qualiopi',
+  h1: 'Formation IA assistante administrative BTP. Des courriers et un suivi concrets.',
   metaTitle: 'Formation IA assistante administrative BTP — relances, dossiers',
   metaDescription:
     'Formation IA assistante administrative BTP : courriers, relances, facturation, suivi chantier, classement, coordination. Qualiopi, Constructys.',

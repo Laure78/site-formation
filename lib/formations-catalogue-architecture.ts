@@ -454,7 +454,7 @@ export const CATALOGUE_GAMMES: readonly CatalogueGammeSection[] = [
 
 /** Positionnement catalogue — blocs GEO citables. */
 export const CATALOGUE_POSITIONNEMENT = {
-  h1: 'Formations et parcours métiers BTP en Île-de-France',
+  h1: 'Des formations pour les métiers du BTP. Des parcours en Île-de-France.',
   promesseDocuments:
     'Parcours par métier ou sessions ciblées — gestion, travaux, management et IA.',
   promesseLivrables:

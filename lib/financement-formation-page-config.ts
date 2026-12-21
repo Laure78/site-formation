@@ -14,7 +14,7 @@ import { SITE, SITE_FINANCEMENT } from '@/lib/site-config';
 export const FINANCEMENT_FORMATION_PATH = '/financement-formation' as const;
 
 export const FINANCEMENT_FORMATION_PAGE_H1 =
-  'Financement de votre formation IA BTP : OPCO';
+  'Un financement OPCO selon éligibilité. Des démarches pour votre formation IA BTP.';
 
 /** Segment title — suffixe « | Laure Olivié » ajouté par `createPageMetadata`. */
 export const FINANCEMENT_FORMATION_META_TITLE = 'Financement formation IA BTP : OPCO';

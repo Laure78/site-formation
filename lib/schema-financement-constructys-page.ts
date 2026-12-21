@@ -11,7 +11,7 @@ import { buildFinancementConstructysImageObjectJsonLd } from '@/lib/schema-image
 import { PHOTOS } from '@/lib/photos';
 import {
   FINANCEMENT_ETAPES,
-  FINANCEMENT_PAGE_H1,
+  FINANCEMENT_PAGE_SCHEMA_NAME,
   FINANCEMENT_PAGE_META_DESCRIPTION,
 } from '@/lib/financement-constructys-page-config';
 import {
@@ -38,7 +38,7 @@ export function getFinancementConstructysUnifiedJsonLd(): Record<string, unknown
   faq['@id'] = `${pageUrl}#faq`;
 
   const articleRaw = getArticleSchema({
-    headline: FINANCEMENT_PAGE_H1,
+    headline: FINANCEMENT_PAGE_SCHEMA_NAME,
     description: FINANCEMENT_PAGE_META_DESCRIPTION,
     path: PATH,
     datePublished: '2026-01-15',

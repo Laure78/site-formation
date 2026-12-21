@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -301,7 +302,7 @@ export function BlogIndexLandingView({
           <div className={PUBLIC_HERO_COPY}>
             <p className={PUBLIC_HERO_EYEBROW}>Blog IA BTP</p>
             <h1 id="blog-hero-title" className={PUBLIC_HERO_H1}>
-              Le blog IA au service des métiers du BTP
+              <PublicHeroTitleText title="Des méthodes pour vos métiers. Des articles IA concrets." />
             </h1>
             <p className={`${PUBLIC_HERO_LEAD} font-semibold text-[#0B1220]`}>
               Conseils, méthodes et retours d&apos;expérience pour les PME du BTP en Île-de-France.

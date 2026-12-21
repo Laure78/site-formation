@@ -11,7 +11,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH = '/formation-ia-conducteur
 
 /** Landing guide métier — intention « usages / prompts » (la fiche transactionnelle = NIV-03). */
 export const FORMATION_IA_CONDUCTEUR_B1_H1 =
-  'IA pour conducteurs de travaux : usages, prompts et formation en Île-de-France' as const;
+  'IA pour conducteurs de travaux. Des usages et des prompts concrets en Île-de-France.' as const;
 
 export const FORMATION_IA_CONDUCTEUR_B1_TITLE =
   'IA conducteur de travaux : usages et prompts' as const;

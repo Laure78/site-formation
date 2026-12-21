@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -40,8 +41,8 @@ export function AProposPageHero() {
             id="a-propos-hero-title"
             className={PUBLIC_HERO_H1}
           >
-            {A_PROPOS_PAGE_H1}
-          </h1>
+              <PublicHeroTitleText title={A_PROPOS_PAGE_H1} />
+            </h1>
           <p className="mt-4 text-lg font-semibold text-[#101936]">{A_PROPOS_PAGE_HOOK}</p>
           <div className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-ofc-ink-muted sm:text-base">
             {A_PROPOS_PAGE_HERO_LEAD.map((p) => (

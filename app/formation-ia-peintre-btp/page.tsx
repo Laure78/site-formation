@@ -23,7 +23,7 @@ export default function FormationIaPeintreBtpPage() {
       metier="peintre"
       norme="DTU 59.1"
       path={PATH}
-      h1="Formation IA peintre BTP — ChatGPT et DTU 59.1"
+      h1="Formation IA peintre BTP. Des devis, des métrés et le DTU 59.1 à relire."
       problemes={[
         'Le devis peinture se joue au m² et au détail : murs, plafonds, boiseries, radiateurs, fonds, impression, sous-couche, finition — et le client veut un prix par pièce, pas un forfait flou.',
         'Le métré réel (ouvertures déduites, hauteurs sous plafond, états de supports) se fait sur place ; le soir, on recolle les notes dans un tableau Word ou un tableur, avec des oublis de protection ou de lessivage.',

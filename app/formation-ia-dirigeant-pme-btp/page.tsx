@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CTA_RDV_LABEL, CtaRdv } from '@/components/CtaRdv';
@@ -29,6 +30,7 @@ import { VousEtesPlutotEncart } from '@/components/landing/VousEtesPlutotEncart'
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { ParcoursEncadrerIaBlock } from '@/components/formations/ParcoursEncadrerIaBlock';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = LINKS.formationIaDirigeantPmeBtp;
@@ -157,9 +159,9 @@ export default function FormationIaDirigeantPmeBtpPage() {
           href={LINKS.formationConducteurTravaux}
           linkLabel="Formation IA conducteur de travaux — conduite de travaux et suivi chantier"
         />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          {FORMATION_IA_PME_BTP_H1}
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={FORMATION_IA_PME_BTP_H1} />
+            </h1>
         <PreuveSociale className="mt-6" />
         <p className="mt-6 text-xl text-slate-600 leading-relaxed">{FORMATION_IA_PME_BTP_INTRO}</p>
 

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
@@ -85,8 +86,8 @@ export function ParcoursMetiersPage() {
                 {PARCOURS_METIERS_HERO.badge}
               </p>
               <h1 id="parcours-metiers-hero-title" className={PUBLIC_HERO_H1}>
-                {PARCOURS_METIERS_HERO.h1}
-              </h1>
+              <PublicHeroTitleText title={PARCOURS_METIERS_HERO.h1} />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>{PARCOURS_METIERS_HERO.lead}</p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">{PARCOURS_METIERS_HERO.intro}</p>
               <ParcoursMetiersHubHeroActions className="mt-8" />

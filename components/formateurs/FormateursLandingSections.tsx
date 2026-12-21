@@ -31,6 +31,7 @@ import {
 import { OFC_SECTION_INNER, ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import {
   PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
@@ -44,7 +45,6 @@ import {
   PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 
-const ACCENT = 'text-[#377CF3]';
 const INK = 'text-[#101936]';
 const HERO_IMAGE = PHOTOS.formateursPageHero;
 const RECRUTEMENT_IMAGE = PHOTOS.recrutementCandidatureFormateur2027;
@@ -86,9 +86,7 @@ export function FormateursHeroSection() {
               id="formateurs-h1"
               className={`formateurs-hub-hero__title ${PUBLIC_HERO_H1}`}
             >
-              {H.titleBefore}
-              <span className={ACCENT}>{H.titleHighlight}</span>
-              {H.titleAfter}
+              <PublicHeroTitleText title={`${H.titleBefore}${H.titleHighlight}`} />
             </h1>
             <p className={`formateurs-hub-hero__lead ${PUBLIC_HERO_LEAD}`}>
               {H.intro}

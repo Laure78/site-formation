@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { JsonLd } from '@/components/JsonLd';
@@ -113,8 +114,8 @@ export default function FormateurIaBtpPage() {
                 {SITE_CONFIG.name} · Formatrice Qualiopi · Présentiel Île-de-France
               </p>
               <h1 className={PUBLIC_HERO_H1}>
-                Choisir un formateur IA BTP : sessions sur vos documents
-              </h1>
+              <PublicHeroTitleText title="Choisir un formateur IA BTP. Des sessions sur vos documents." />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 Cette page aide à choisir un prestataire formateur IA pour le BTP et à comprendre le
                 déroulement d&apos;une session. L&apos;identité de l&apos;organisme, l&apos;équipe et

@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Check, Download, X } from 'lucide-react';
 import { submitLeadChecklistAction } from '@/app/actions/leads';
 import { trackDownloadGuide } from '@/lib/ga4-analytics';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 const BENEFITS = [
   'Rédiger des emails clients en 30 secondes',
@@ -81,9 +83,13 @@ export function ChecklistLeadMagnet({ asPageHero = false }: Props) {
         </p>
         <TitleTag
           id={asPageHero ? 'checklist-ia-btp-h1' : undefined}
-          className="mt-3 font-display text-xl font-bold tracking-tight text-slate-900 md:text-2xl lg:text-[1.75rem]"
+          className={asPageHero ? PUBLIC_HERO_H1 : 'mt-3 font-display text-xl font-bold tracking-tight text-slate-900 md:text-2xl lg:text-[1.75rem]'}
         >
-          Checklist gratuite : 10 prompts ChatGPT pour gagner du temps dans le BTP
+          {asPageHero ? (
+            <PublicHeroTitleText title="Une checklist ChatGPT pour le BTP. Dix prompts concrets à relire." />
+          ) : (
+            'Checklist gratuite : 10 prompts ChatGPT pour gagner du temps dans le BTP'
+          )}
         </TitleTag>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg">
           10 prompts prêts à l&apos;emploi pour devis, emails, comptes rendus de chantier et

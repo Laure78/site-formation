@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { Metadata } from 'next';
 import { CtaVisio } from '@/components/CtaVisio';
 import Image from 'next/image';
@@ -104,7 +105,7 @@ const pageJsonLd = {
     {
       '@type': 'LearningResource',
       '@id': `${CANONICAL}#resource`,
-      name: SKILLS_CHATGPT_BTP_META.h1,
+      name: SKILLS_CHATGPT_BTP_META.schemaName,
       description: META_DESCRIPTION,
       url: CANONICAL,
       inLanguage: 'fr-FR',
@@ -156,7 +157,7 @@ export default function SkillsChatgptBtpPage() {
               {SKILLS_CHATGPT_BTP_META.eyebrow}
             </p>
             <h1 className={PUBLIC_HERO_H1}>
-              {SKILLS_CHATGPT_BTP_META.h1}
+              <PublicHeroTitleText title={SKILLS_CHATGPT_BTP_META.h1} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               {SKILLS_CHATGPT_BTP_INTRO.lead}

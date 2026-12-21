@@ -40,7 +40,7 @@ export const MENUISERIE_SEO = {
   title: 'Formation IA menuiserie ext. et agencement',
   description:
     "Formation IA menuiserie et agencement : devis, CCTP et comparaison d'offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Visio découverte.",
-  h1: 'Formation IA pour les entreprises de menuiserie et d’agencement',
+  h1: 'Formation IA pour les entreprises de menuiserie. Des usages concrets sur vos devis.',
   openGraphTitle: 'Formation IA menuiserie ext. et agencement',
   heroAccroche:
     'Fenêtres, portes, volets, devis, CCTP et suivi de pose : formez vos équipes à ChatGPT et Claude sur vos documents métier, en présentiel en Île-de-France.',

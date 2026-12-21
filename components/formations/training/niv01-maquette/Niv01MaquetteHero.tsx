@@ -6,6 +6,7 @@ import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 
 type Props = {
   h1Id: string;
@@ -33,7 +34,7 @@ export function Niv01MaquetteHero({ h1Id, title, lead, pdfHref }: Props) {
                 id={h1Id}
                 className="mt-3 font-display text-[1.65rem] font-extrabold leading-tight tracking-tight text-[#101936] md:text-[2rem] lg:text-[2.125rem]"
               >
-                {title}
+                <PublicHeroTitleText title={title} />
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-ofc-ink-muted md:text-[1.0625rem]">
                 {lead}

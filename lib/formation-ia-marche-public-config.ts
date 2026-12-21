@@ -42,7 +42,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_TRAVAUX: FormationIaMarchePublicConfig =
   id: 'travaux',
   path: '/formation-ia-marche-public-travaux',
   variant: 'pillar',
-  h1: 'Formation IA marchés publics de travaux — commande publique en présentiel',
+  h1: 'Formation IA marchés publics de travaux. Une commande publique travaillée en présentiel.',
   metaTitle: 'Formation IA marchés publics de travaux',
   metaDescription:
     'Formation IA marchés publics de travaux : RC, CCAG-Travaux, mémoire et DCE. Présentiel Île-de-France, Qualiopi. Constructys selon éligibilité.',
@@ -213,7 +213,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_ETANCHEITE: FormationIaMarchePublicConfi
   id: 'etancheite',
   path: '/formation-ia-marche-public-etancheite',
   variant: 'lot',
-  h1: "Formation IA marché public étanchéité — DCE, mémoire et DTU 43 (présentiel Île-de-France)",
+  h1: 'Formation IA marché public étanchéité. Un DCE, un mémoire et le DTU 43 à relire.',
   metaTitle: 'Formation IA marché public étanchéité',
   metaDescription:
     'Formation IA marché public étanchéité : DTU 43, toiture-terrasse, EPDM, note technique CSFE. Présentiel Île-de-France, Qualiopi, Constructys selon éligibilité.',

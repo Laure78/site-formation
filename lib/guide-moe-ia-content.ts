@@ -4,8 +4,11 @@ export const GUIDE_MOE_IA_PATH = '/ressources/guide-maitrise-oeuvre-ia' as const
 
 export const GUIDE_MOE_IA_PDF_PATH = '/ressources/pdf/guide-moe-ia.pdf' as const;
 
-export const GUIDE_MOE_IA_H1 =
+export const GUIDE_MOE_IA_SCHEMA_NAME =
   "Guide Maître d'Œuvre × IA : les 12 missions à confier (ou non) à Claude" as const;
+
+export const GUIDE_MOE_IA_H1 =
+  'Guide maître d’œuvre et IA. Douze missions à confier, ou non, à Claude.' as const;
 
 export type MissionMoeTag = 'IA' | 'MIXTE' | 'HUMAIN';
 

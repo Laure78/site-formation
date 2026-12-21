@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import { CtaVisio } from '@/components/CtaVisio';
 import Link from 'next/link';
@@ -132,8 +133,8 @@ export function CharteIaBtpGuidePage() {
                 id="hero-charte-ia-btp"
                 className={PUBLIC_HERO_H1}
               >
-                Charte IA dans le BTP : un modèle gratuit pour votre PME
-              </h1>
+              <PublicHeroTitleText title="Une charte IA pour le BTP. Un modèle gratuit pour votre PME." />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 Un conducteur transmet un CCTP à un assistant. Un métreur prépare un devis à partir
                 d’un relevé. Une assistante rédige un compte rendu à partir de notes de chantier.

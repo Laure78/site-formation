@@ -39,6 +39,7 @@ import {
 import { PHOTOS } from '@/lib/photos';
 import { ofcSectionClasses } from '@/lib/ofc-section-classes';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import {
   PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
@@ -56,7 +57,6 @@ const PARCOURS_CARD_IMAGE = PHOTOS.recrutementParcoursMetiersCarte2027;
 const FORMATIONS_CARD_IMAGE = PHOTOS.recrutementFormationsIaBtpCarte2027;
 const PROFILS_IMAGE = PHOTOS.recrutementProfilsEquipe2027;
 
-const RECRUITMENT_ACCENT = 'text-[#377CF3]';
 const RECRUITMENT_SOFT_BG = 'bg-[#EAF3FF]';
 const RECRUITMENT_INK = 'text-[#101936]';
 const RECRUITMENT_NAVY = 'bg-[#101936]';
@@ -111,11 +111,7 @@ export function NousRejoindreHeroSection() {
               id="nous-rejoindre-formateur-h1"
               className={PUBLIC_HERO_H1}
             >
-              {H.h1Line1}
-              <br />
-              {H.h1Line2}
-              <br />
-              <span className={RECRUITMENT_ACCENT}>{H.h1Line3}</span>
+              <PublicHeroTitleText title={`${H.h1Line1} ${H.h1Line2}`} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               {H.intro}

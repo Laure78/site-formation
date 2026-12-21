@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
@@ -50,7 +51,7 @@ export function AvisClientsHero({ aggregate, aggregateSource, googleUrl }: AvisC
         <div className={`mt-8 ${PUBLIC_HERO_GRID}`}>
           <Reveal className={PUBLIC_HERO_COPY}>
             <h1 className={`${PUBLIC_HERO_H1} mt-0`}>
-              Avis clients sur nos formations IA BTP
+              <PublicHeroTitleText title="Des avis de professionnels. Des retours sur nos formations IA BTP." />
             </h1>
             <p className="mt-4 font-display text-3xl font-bold tracking-tight text-[#1e3a5f] md:text-4xl lg:text-[2.5rem] lg:leading-tight">
               Ils nous font confiance

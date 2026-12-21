@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { CtaVisio } from '@/components/CtaVisio';
 import { LINKS } from '@/lib/internal-links';
@@ -20,6 +21,7 @@ import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/Metier
 import { createMetierBtpPageMetadata } from '@/lib/formation-ia-metier-idf';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-macon-paysagiste-btp';
@@ -151,10 +153,9 @@ export default function FormationIaMaconPaysagisteBtpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour maçons paysagistes —{' '}
-          <span className="text-[var(--accent)]">gagnez du temps sur la paperasse et les dossiers</span>
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour maçons paysagistes. Des dossiers et une paperasse à structurer." />
+            </h1>
         <PreuveSociale className="mt-6" />
         <p className="mt-6 text-xl text-slate-600">
           Objectif : <strong>libérer jusqu’à environ 2 h par semaine</strong> sur devis, mémoires techniques et mails de

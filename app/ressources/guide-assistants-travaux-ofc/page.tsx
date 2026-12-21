@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -148,8 +149,8 @@ export default function GuideAssistantsTravauxOfcPage() {
             id="hero-guide-assistants"
             className={`${PUBLIC_HERO_H1} max-w-4xl`}
           >
-            {GUIDE_ASSISTANTS_TRAVAUX_H1}
-          </h1>
+              <PublicHeroTitleText title={GUIDE_ASSISTANTS_TRAVAUX_H1} />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             Là où se gagne la marge de vos marchés : les 12 missions administratives d&apos;un marché de travaux, tous
             corps d&apos;état — et comment construire, avec l&apos;IA, les skills qui allègent votre bureau.

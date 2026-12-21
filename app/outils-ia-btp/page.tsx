@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Scale, Shield } from 'lucide-react';
 import { RdvLink } from '@/components/RdvLink';
@@ -75,8 +76,8 @@ export default function OutilsIABTPPage() {
       <PublicHeroFrame>
         <div className={PUBLIC_HERO_INNER}>
           <h1 className={`${PUBLIC_HERO_H1} max-w-3xl`}>
-            Une sélection d&apos;outils d&apos;IA pour les professionnels du BTP
-          </h1>
+              <PublicHeroTitleText title="Des outils d’IA pour le BTP. Une sélection pour les professionnels." />
+            </h1>
           <EnBref className="mt-6 max-w-3xl border-white/20 bg-white/95">
             <p>{EN_BREF}</p>
           </EnBref>

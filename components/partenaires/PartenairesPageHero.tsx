@@ -1,5 +1,6 @@
 'use client';
 
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
@@ -34,8 +35,8 @@ export function PartenairesPageHero() {
           id="partenaires-hero-title"
           className={`${PUBLIC_HERO_H1} mx-auto`}
         >
-          {PARTENAIRES_PAGE_H1}
-        </h1>
+              <PublicHeroTitleText title={PARTENAIRES_PAGE_H1} />
+            </h1>
         <p className={`${PUBLIC_HERO_LEAD} mx-auto max-w-3xl`}>
           {PARTENAIRES_PAGE_SUBTITLE}
         </p>

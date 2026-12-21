@@ -399,8 +399,8 @@ export function getGeoLandingProfile(area: ServiceArea): GeoLandingProfile {
 
   return {
     h1: isIdf
-      ? 'Formation IA BTP en Île-de-France'
-      : `Formation IA BTP à ${area.villePrincipale}`,
+      ? 'Formation IA BTP en Île-de-France. Des sessions en présentiel pour vos équipes.'
+      : `Formation IA BTP à ${area.villePrincipale}. Un intra en présentiel dans vos locaux.`,
     eyebrow: isIdf
       ? 'Île-de-France · Présentiel · Sessions collectives et intra · Qualiopi'
       : `${area.region} · Présentiel · Intra-entreprise · Qualiopi`,

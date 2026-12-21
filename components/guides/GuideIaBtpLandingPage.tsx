@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
@@ -61,8 +62,8 @@ export function GuideIaBtpLandingPage() {
                 {GUIDE_IA_BTP.editionLabel}
               </p>
               <h1 className={PUBLIC_HERO_H1}>
-                {GUIDE_IA_BTP_H1}
-              </h1>
+              <PublicHeroTitleText title={GUIDE_IA_BTP_H1} />
+            </h1>
               <p className="mt-3 max-w-lg text-base font-semibold leading-snug text-[#0B1220] md:text-[1.05rem]">
                 {GUIDE_IA_BTP_SUBTITLE}
               </p>

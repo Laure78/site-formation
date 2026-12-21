@@ -5,6 +5,8 @@ import { CtaVisio } from '@/components/CtaVisio';
 import { PHOTOS } from '@/lib/photos';
 import { FC_CTA_PRIMARY, FC_CTA_SECONDARY } from '@/lib/financement-constructys-ui';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
+import { FINANCEMENT_PAGE_H1 } from '@/lib/financement-constructys-page-config';
 import {
   PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
@@ -31,8 +33,7 @@ export function FinancementConstructysHero() {
             Financement OPCO · Constructys · 2027
           </p>
           <h1 id="financement-hero-title" className={PUBLIC_HERO_H1}>
-            Financer votre formation{' '}
-            <span className="text-[#377CF3]">IA BTP</span> avec Constructys
+            <PublicHeroTitleText title={FINANCEMENT_PAGE_H1} />
           </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Conditions, plafonds et démarches pour les entreprises du bâtiment et des travaux

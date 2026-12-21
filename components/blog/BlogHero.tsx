@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { ReactNode } from 'react';
 
 type BlogHeroProps = {
@@ -13,10 +14,7 @@ export function BlogHero({ children }: BlogHeroProps) {
           Le blog OFC
         </p>
         <h1 id="blog-hero-title" className="blog-index__h1">
-          Guides et méthodes IA pour les métiers du BTP
-          <span className="blog-index__h1-dot" aria-hidden="true">
-            .
-          </span>
+          <PublicHeroTitleText title="Des méthodes pour vos métiers. Des articles IA concrets." />
         </h1>
         <p className="blog-index__lead">
           Devis, DCE, mémoire technique, comptes rendus de chantier : des articles concrets pour

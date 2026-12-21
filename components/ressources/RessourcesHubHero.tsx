@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
@@ -30,8 +31,8 @@ export function RessourcesHubHero() {
         <div className={PUBLIC_HERO_COPY}>
           <p className={PUBLIC_HERO_EYEBROW}>Ressources gratuites · IA BTP</p>
           <h1 id="ressources-hero-title" className={PUBLIC_HERO_H1}>
-            {RESSOURCES_HUB_H1}
-          </h1>
+              <PublicHeroTitleText title={RESSOURCES_HUB_H1} />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>{RESSOURCES_HUB_INTRO}</p>
           <div className="mt-6 flex items-start gap-2">
             <div className="min-w-0 flex-1">

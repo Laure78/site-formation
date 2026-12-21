@@ -19,7 +19,7 @@ export const TUTO_SKILL_PIC_META = {
   ogDescription:
     'Méthode pas à pas, prompts à copier et points de contrôle pour organiser les infos chantier avec un skill Claude. Tuto gratuit IA BTP.',
   shortTitle: 'Skill PIC',
-  h1: 'Créer un skill Claude pour préparer votre PIC',
+  h1: 'Créer un skill Claude pour votre PIC. Une trame concrète, à relire.',
   eyebrow: 'Tutoriel pratique • IA et préparation de chantier',
   intro:
     'Apprenez à créer un assistant réutilisable pour organiser les informations de votre chantier, préparer une trame de travail et repérer les points à vérifier.',

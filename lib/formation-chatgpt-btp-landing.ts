@@ -32,7 +32,7 @@ export const FORMATION_CHATGPT_BTP_CONFIG: SeoClusterPageConfig = {
       alt: 'Formation ChatGPT pour les professionnels du BTP — session en présentiel',
     },
   },
-  h1: 'Formation ChatGPT pour le BTP',
+  h1: 'Formation ChatGPT pour le BTP. Des usages concrets sur vos documents.',
   subtitle:
     'Apprenez à utiliser ChatGPT sur vos documents de chantier, devis, emails et dossiers administratifs — en présentiel, avec vos cas réels.',
   shortAnswer:

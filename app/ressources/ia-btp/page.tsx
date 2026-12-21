@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { FileText, ArrowRight, Clock, TrendingUp } from 'lucide-react';
 import { formatNoteSatisfactionSur5 } from '@/lib/data/indicateurs-resultats';
@@ -47,8 +48,8 @@ export default function RessourcesIABTPPage() {
             Bibliothèque IA BTP
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            Ressources IA BTP
-          </h1>
+              <PublicHeroTitleText title="Des ressources IA pour le BTP. Des guides et des outils concrets." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             Guides pratiques, cas d&apos;usage, et articles pour maîtriser l&apos;intelligence
             artificielle dans le bâtiment et les travaux publics.

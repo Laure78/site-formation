@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -16,6 +17,7 @@ import {
 } from '@/lib/formation-ia-dirigeant-btp-config';
 
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 const MARQUE = MARQUE_COMMERCIALE;
 
 const SOMMAIRE = [
@@ -80,9 +82,9 @@ export function FormationIaDirigeantBtpLanding() {
           <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
             Décideurs · PME du bâtiment · organisme certifié Qualiopi
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-            Formation IA dirigeant BTP : ROI, équipes et avantage concurrentiel
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA dirigeant BTP. Des usages concrets pour l’équipe et le pilotage." />
+            </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
             Vous dirigez une TPE ou une PME du bâtiment (10 à 50 salariés) : l’enjeu n’est pas d’ajouter un outil de
             plus, mais de{' '}

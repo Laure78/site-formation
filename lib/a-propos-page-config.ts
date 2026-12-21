@@ -19,8 +19,11 @@ import { LAURE_OLIVIE_LINKEDIN_LEARNING_COURSES } from '@/lib/laure-olivie-profi
 
 export const A_PROPOS_PAGE_HERO_EYEBROW = 'Organisme de formation spécialisé BTP' as const;
 
-export const A_PROPOS_PAGE_H1 =
+export const A_PROPOS_PAGE_SCHEMA_NAME =
   'Organisme de formation en intelligence artificielle pour le BTP' as const;
+
+export const A_PROPOS_PAGE_H1 =
+  'Un organisme IA spécialisé BTP. Des formateurs issus du terrain.' as const;
 
 export const A_PROPOS_PAGE_HOOK =
   'Des professionnels du BTP qui forment les professionnels du BTP.' as const;

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { JsonLd } from '@/components/JsonLd';
@@ -31,6 +32,7 @@ import {
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-charge-affaires-btp';
@@ -181,9 +183,9 @@ export default function FormationIaChargeAffairesBtpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4 mt-6" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour les chargés d&apos;affaires du BTP en Île-de-France
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour les chargés d’affaires. Un présentiel en Île-de-France." />
+            </h1>
         <PreuveSociale className="mt-6" />
         <p className="mt-4 text-lg text-slate-600">
           Le chargé d&apos;affaires jongle entre chiffrage, marchés et relation client ; l&apos;IA lui

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
@@ -33,6 +34,7 @@ import {
 } from '@/lib/formation-ia-gros-oeuvre-btp-landing';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -105,9 +107,9 @@ export default function FormationIaGrosOeuvreBtpPage() {
           <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
             DCE · planning · coordination des lots · Qualiopi · Île-de-France
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-            {FORMATION_IA_GROS_OEUVRE_BTP_H1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={FORMATION_IA_GROS_OEUVRE_BTP_H1} />
+            </h1>
 
           <PreuveSociale className="mt-6" />
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
@@ -58,8 +59,8 @@ export function ParcoursMetiersOrientation() {
         <div className={PUBLIC_HERO_INNER}>
           <p className="ofc-badge bg-ofc-accent-soft text-ofc-accent">Orientation · Parcours métiers</p>
           <h1 className="ofc-type-hero mt-5 max-w-3xl text-balance text-ofc-ink">
-            {PARCOURS_METIERS_PAGE.h1}
-          </h1>
+              <PublicHeroTitleText title={PARCOURS_METIERS_PAGE.h1} />
+            </h1>
           <p className="ofc-type-lead mt-5 max-w-2xl text-ofc-ink-muted">{PARCOURS_METIERS_PAGE.intro}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link

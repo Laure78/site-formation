@@ -18,6 +18,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { CatalogueProgramModule } from '@/lib/catalogue-formation-page-content';
 import {
   NIV04_MAQUETTE_HERO,
@@ -134,7 +135,7 @@ export function Niv04MaquetteMarketing({
               Formation IA BTP · Niveau avancé
             </p>
             <h1 id={h1Id} className="ofc-type-hero mt-4 text-balance text-[#101936]">
-              {formationTitle}
+              <PublicHeroTitleText title={formationTitle} />
             </h1>
             <p className="ofc-type-lead mt-4 text-balance text-[#101936]">
               Projects, Skills, Cowork et connecteurs au service de vos documents de chantier

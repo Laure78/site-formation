@@ -24,7 +24,9 @@ export const DOE_RESSOURCE_PATH = LINKS.tutoDoeDossierOuvragesExecutes;
 export const DOE_MODELE_DISCLAIMER =
   "Modèle indicatif à adapter aux pièces contractuelles, à la nature des ouvrages et aux exigences du maître d'ouvrage.";
 
-export const DOE_H1 = 'Modèle DOE bâtiment + prompt IA';
+export const DOE_SCHEMA_NAME = 'Modèle DOE bâtiment + prompt IA';
+
+export const DOE_H1 = 'Un modèle DOE bâtiment. Un prompt IA à adapter et relire.';
 
 export const DOE_HERO_LABEL = 'Ressource gratuite · Tutoriel IA BTP';
 

@@ -5,7 +5,8 @@ export const EDUBIM_PATH = RETOURS_FORMATIONS_HUB_LINKS.estp;
 
 export const EDUBIM_HERO = {
   badge: 'Retour d’intervention · EduBIM 2026',
-  h1: 'ESTP — EduBIM 2026 : l’intelligence artificielle au service de la gestion de chantier',
+  h1: 'ESTP — EduBIM 2026. L’intelligence artificielle au service de la gestion de chantier.',
+  schemaName: 'ESTP EduBIM 2026 — intelligence artificielle et gestion de chantier',
   subtitle: 'ChatGPT, Claude, projets et skills appliqués aux missions du conducteur de travaux.',
   intro: [
     'Le 2 décembre 2026, Laure Olivié est intervenue à l’ESTP Cachan dans le cadre d’EduBIM 2026 pour animer un atelier consacré à l’utilisation de l’intelligence artificielle dans la gestion de chantier.',

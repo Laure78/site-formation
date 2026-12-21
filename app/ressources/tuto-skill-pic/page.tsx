@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
@@ -73,8 +74,8 @@ export default function TutoSkillPicPage() {
             {TUTO_SKILL_PIC_META.eyebrow}
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            {TUTO_SKILL_PIC_META.h1}
-          </h1>
+              <PublicHeroTitleText title={TUTO_SKILL_PIC_META.h1} />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             {TUTO_SKILL_PIC_META.intro}
           </p>

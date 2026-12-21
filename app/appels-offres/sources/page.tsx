@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
@@ -41,8 +42,8 @@ export default async function SourcesPage() {
             BOAMP · TED · DECP
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            Sources et licences de la veille
-          </h1>
+              <PublicHeroTitleText title="Des sources officielles. Des licences claires pour la veille." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Dernière mise à jour des données importées : {formatDateFr(maj)}. Informations
             indicatives : seul l’avis officiel fait foi. Aucun scraping de plateforme acheteur.

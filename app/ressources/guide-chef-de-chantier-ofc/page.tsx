@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -112,7 +113,7 @@ const learningResourceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
   '@id': `${CANONICAL}#resource`,
-  name: 'Le Guide du chef de chantier — organisme de formation Laure Olivié',
+  name: 'Le guide du chef de chantier. Des outils Claude concrets pour le terrain. — organisme de formation Laure Olivié',
   description: META_DESCRIPTION,
   url: CANONICAL,
   inLanguage: 'fr-FR',
@@ -158,8 +159,8 @@ export default function GuideChefDeChantierOfcPage() {
             id="hero-guide-chef-chantier"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Le Guide du chef de chantier
-          </h1>
+              <PublicHeroTitleText title="Le guide du chef de chantier. Des outils Claude concrets pour le terrain." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             6 outils Claude pour tenir le chantier au quotidien depuis le téléphone — démarrage,
             exécution, contrôle. Vous dictez, vous photographiez, Claude sort le document. Par Laure

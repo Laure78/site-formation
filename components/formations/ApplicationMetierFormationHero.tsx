@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import {
   formatMontantHtApplicationMetier,
@@ -54,8 +55,8 @@ export function ApplicationMetierFormationHero({ config, stepBadge }: Props) {
         </div>
 
         <h1 className="mt-4 font-display text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl">
-          {config.h1}
-        </h1>
+              <PublicHeroTitleText title={config.h1} />
+            </h1>
         <p className="mt-3 max-w-2xl text-base leading-snug text-slate-600 sm:text-lg">
           {config.subtitle}
         </p>

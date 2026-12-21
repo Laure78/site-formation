@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton as RdvCtaButton } from '@/components/CtaButton';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -106,7 +107,7 @@ export default function GuideMaitriseOeuvreIaPage() {
         <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
           <div className={PUBLIC_HERO_COPY}>
             <h1 id="hero-guide-moe" className={PUBLIC_HERO_H1}>
-              {GUIDE_MOE_IA_H1}
+              <PublicHeroTitleText title={GUIDE_MOE_IA_H1} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Gagne 2 week-ends par mois en confiant à l&apos;IA les bonnes tâches — et seulement celles-là.

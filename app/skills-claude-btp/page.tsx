@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -88,8 +89,8 @@ export default function SkillsClaudeBtpPage() {
             {SKILLS_CLAUDE_BTP_META.eyebrow}
           </p>
           <h1 className={PUBLIC_HERO_H1}>
-            {SKILLS_CLAUDE_BTP_META.h1}
-          </h1>
+              <PublicHeroTitleText title={SKILLS_CLAUDE_BTP_META.h1} />
+            </h1>
           <ContentUpdatedLine date={SKILLS_CLAUDE_BTP_CONTENT_UPDATED_AT} className="mt-3 max-w-3xl text-xs text-slate-500" />
           <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>
             {SKILLS_CLAUDE_BTP_INTRO.definition}

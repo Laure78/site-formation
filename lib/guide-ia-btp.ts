@@ -39,7 +39,9 @@ export const GUIDE_IA_BTP = {
   ctaSrc: 'guide-ia-btp',
 } as const;
 
-export const GUIDE_IA_BTP_H1 = 'Guide IA BTP gratuit' as const;
+export const GUIDE_IA_BTP_SCHEMA_NAME = 'Guide IA BTP gratuit' as const;
+
+export const GUIDE_IA_BTP_H1 = 'Un guide IA BTP gratuit. Des cas concrets pour vos documents.' as const;
 
 export const GUIDE_IA_BTP_SUBTITLE =
   '31 prompts ChatGPT et Claude pour vos documents de chantier' as const;

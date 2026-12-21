@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import Image from 'next/image';
@@ -31,6 +32,7 @@ import {
   getMetreurEconomistePrompt,
 } from '@/lib/formation-ia-metreur-economiste-construction-landing';
 import { FinancementOpcoEtenduCourtBlock } from '@/components/financement/FinancementOpcoEtenduCourtBlock';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const metadata = buildMetadata({
   title: METREUR_ECONOMISTE_SEO.title,
@@ -69,9 +71,9 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
       <article>
         <header>
           <MetierIdfPresentielLine className="mb-4" />
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
-            {METREUR_ECONOMISTE_SEO.h1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={METREUR_ECONOMISTE_SEO.h1} />
+            </h1>
 
           <PreuveSociale className="mt-6" />
 

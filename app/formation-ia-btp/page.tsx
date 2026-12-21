@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaRdv } from '@/components/CtaRdv';
 import { JsonLd } from '@/components/JsonLd';
@@ -214,7 +215,7 @@ export default function FormationIaBtpPillarPage() {
               Laure Olivié · Organisme certifié Qualiopi · Constructys
             </p>
             <h1 className={PUBLIC_HERO_H1}>
-              {FORMATION_IA_BTP_PILLAR_H1}
+              <PublicHeroTitleText title={FORMATION_IA_BTP_PILLAR_H1} />
             </h1>
             <ContentUpdatedLine
               date={getPillarPageContentUpdatedAt('/formation-ia-btp')}

@@ -2,6 +2,7 @@
  * Page département unifiée — une seule structure pour Paris + 77/78/91–95.
  * Blocs 2–7 : contenu propre (données). Blocs 8–11 : composants partagés identiques.
  */
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Calendar, Check } from 'lucide-react';
 import { Breadcrumb } from '@/components/Breadcrumb';
@@ -80,7 +81,7 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
   /** H1 local — sans « Formation IA BTP / pour le BTP » (propriétaire = `/formation-ia-btp`). */
   const h1 =
     data.h1 ??
-    `Sessions IA BTP ${locatif} (${data.code}) — ${villesHero}`;
+    `Des sessions IA ${locatif}. Un présentiel pour vos équipes.`;
   const campaign = `dept-${data.code}`;
 
   const metaDescription =
@@ -140,7 +141,9 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
             jsonLdId={`breadcrumb-dept-${data.code}`}
           />
           <div className={`${PUBLIC_HERO_COPY} mt-6`}>
-            <h1 className={`${PUBLIC_HERO_H1} mt-0`}>{h1}</h1>
+            <h1 className={`${PUBLIC_HERO_H1} mt-0`}>
+              <PublicHeroTitleText title={h1} />
+            </h1>
             {/* 2. Chapô */}
             <p className={PUBLIC_HERO_LEAD_WIDE}>{data.accroche}</p>
           </div>

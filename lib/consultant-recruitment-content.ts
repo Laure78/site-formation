@@ -15,8 +15,8 @@ const RECRUITMENT_MAILTO = formateurRecruitmentMailtoHref();
 export const NOUS_REJOINDRE_FORMATEUR_HERO = {
   eyebrow: 'Recrutement · Catalogue 2027',
   h1Line1: 'Vous connaissez le BTP.',
-  h1Line2: 'Vous utilisez l’IA.',
-  h1Line3: 'Transmettez les deux.',
+  h1Line2: 'Vous pouvez former à l’IA.',
+  h1Line3: '',
   intro:
     'Notre organisme recrute des formateurs et formatrices indépendants issus du BTP pour animer des parcours métiers et des formations IA en présentiel en Île-de-France, à partir de 2027.',
   primaryCtaLabel: 'Déposer ma candidature',

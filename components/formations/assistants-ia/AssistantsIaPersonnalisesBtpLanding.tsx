@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -147,7 +148,7 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
               Formation IA BTP · Niveau avancé
             </p>
             <h1 id={h1Id} className={PUBLIC_HERO_H1}>
-              {seo.h1}
+              <PublicHeroTitleText title={seo.h1} />
             </h1>
             <p className={`${PUBLIC_HERO_LEAD} font-semibold text-[#0B1220]`}>
               Créez des assistants IA utiles pour vos devis, comptes rendus, relances et appels d&apos;offres.

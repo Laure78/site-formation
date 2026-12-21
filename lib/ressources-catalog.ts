@@ -703,7 +703,9 @@ export function getRessourceEncodingFormat(format: string): string | undefined {
 }
 
 /** H1 canonique hub. */
-export const RESSOURCES_HUB_H1 = 'Ressources gratuites pour utiliser l’IA dans le BTP';
+export const RESSOURCES_HUB_SCHEMA_NAME = 'Ressources gratuites pour utiliser l’IA dans le BTP';
+
+export const RESSOURCES_HUB_H1 = 'Des ressources gratuites pour le BTP. Des méthodes IA concrètes.';
 
 /** Nombre de cartes visibles avant « Afficher plus » (bibliothèque tutos hub). */
 export const RESSOURCES_HUB_INITIAL_VISIBLE = 4;

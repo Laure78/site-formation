@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Users, MapPin, Award } from 'lucide-react';
@@ -29,8 +30,8 @@ export function DatesLieuxHero() {
         <div className={PUBLIC_HERO_COPY}>
           <p className={PUBLIC_HERO_EYEBROW}>Formations IA BTP · Île-de-France</p>
           <h1 id="dates-lieux-h1" className={PUBLIC_HERO_H1}>
-            Trouvez votre prochaine session de formation IA BTP
-          </h1>
+              <PublicHeroTitleText title="Des sessions en Île-de-France. Des dates de formation IA BTP." />
+            </h1>
           <p className="mt-4 max-w-xl rounded-xl border border-[#E2E8F0] bg-white/90 px-4 py-3 text-sm leading-relaxed text-slate-700 md:text-base">
             Laure Olivié (organisme de formation Laure Olivié) liste ici les sessions collectives confirmées en présentiel en
             Île-de-France — données catalogue Qualiopi, sans date fictive.

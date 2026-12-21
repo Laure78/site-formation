@@ -27,7 +27,7 @@ const HUB_PLATRERIE: FormationIaMetierDynamicConfig = {
   breadcrumbMetierShort: 'Plâtrerie, cloisons & faux plafonds',
   h1MetierPluriel: 'plaquistes et plâtriers',
   h1Override:
-    'Formation IA plâtrerie, cloisons et faux plafonds — DTU 25, métrés et coordination chantier',
+    'Formation IA plâtrerie, cloisons et faux plafonds. DTU 25, métrés et coordination chantier.',
   metierPlurielLower: 'plaquistes et équipes plâtrerie',
   heroIntro:
     'Ateliers sur vos devis linéaires, réservations réseaux et comptes rendus de coordination — avec relecture humaine avant tout envoi MOE ou client.',

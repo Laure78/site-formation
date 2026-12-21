@@ -22,7 +22,7 @@ export const FORMATION_IA_CONSTRUCTION_SEO = {
   title: 'Formation IA entreprises de construction | Laure Olivié',
   description:
     'Formation IA pour entreprises générales, MOE et BET : DCE, DPGF et coordination TCE. Présentiel Île-de-France, Qualiopi. Prenez RDV découverte.',
-  h1: 'Formation IA pour entreprises générales, MOE et bureaux d’études',
+  h1: 'Formation IA pour entreprises générales, MOE et bureaux d’études. Des usages concrets sur vos dossiers.',
 } as const;
 
 /** Publics visés — angle EG / MOE / BET (différencié du pilier BTP générique). */
@@ -222,7 +222,7 @@ export function buildFormationIaConstructionCourseJsonLd(): Record<string, unkno
 
   return {
     ...buildFormationFicheCourseJsonLd({
-      name: FORMATION_IA_CONSTRUCTION_SEO.h1,
+      name: 'Formation IA pour entreprises générales, MOE et bureaux d’études',
       description: FORMATION_IA_CONSTRUCTION_SEO.description,
       path,
       educationalLevel: 'Professionnel',

@@ -1,5 +1,6 @@
 'use client';
 
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -33,10 +34,10 @@ export function ContactPageHero({ compact = false }: Props) {
         <Badge>Contact</Badge>
         <h1
           id="contact-hero-title"
-          className={`${OFC_TYPE_HERO} mt-4 ${compact ? '!text-[clamp(1.85rem,4vw,3rem)]' : 'max-w-[16ch]'}`}
+          className={`${OFC_TYPE_HERO} mt-4 ${compact ? '!text-[clamp(1.85rem,4vw,3rem)]' : 'max-w-3xl'}`}
         >
-          {CONTACT_PAGE_H1}
-        </h1>
+              <PublicHeroTitleText title={CONTACT_PAGE_H1} />
+            </h1>
         <p className={`${OFC_TYPE_LEAD} mt-4 max-w-xl text-ofc-ink-muted ${compact ? '!text-base' : ''}`}>
           {CONTACT_PAGE_SUBTITLE}
         </p>

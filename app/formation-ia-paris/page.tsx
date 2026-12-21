@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
 import { JsonLd } from '@/components/JsonLd';
@@ -86,7 +87,7 @@ const COURSE_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Course',
   '@id': `${PAGE_URL}#course`,
-  name: 'Formation intelligence artificielle à Paris — présentiel pour le BTP',
+  name: 'Formation IA à Paris. Un présentiel pour les équipes du BTP.',
   description: META_DESCRIPTION,
   url: PAGE_URL,
   provider: { '@id': `${SITE_CONFIG.url.replace(/\/$/, '')}/#organization` },
@@ -198,7 +199,7 @@ export default function FormationIaParisPage() {
               Présentiel · organisme certifié Qualiopi · Paris &amp; Île-de-France
             </p>
             <h1 className={PUBLIC_HERO_H1}>
-              Formation intelligence artificielle à Paris — présentiel pour le BTP
+              <PublicHeroTitleText title="Formation IA à Paris. Un présentiel pour les équipes du BTP." />
             </h1>
 
             <p className={PUBLIC_HERO_LEAD}>

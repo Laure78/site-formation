@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -155,8 +156,8 @@ export default function GuideDirigeantBtpOfcPage() {
             id="hero-guide-dirigeant"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Le Guide du dirigeant BTP
-          </h1>
+              <PublicHeroTitleText title="Le guide du dirigeant BTP. Des leviers concrets pour piloter vos chantiers." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             Là où se joue la rentabilité de vos chantiers : 6 leviers de pilotage — du tri des appels
             d’offres au recrutement — et comment construire, avec Claude, vos propres skills de

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { CtaButton } from '@/components/CtaButton';
 import { QualiopiWordmark } from '@/components/QualiopiLogo';
@@ -14,6 +15,7 @@ import { LINKS } from '@/lib/internal-links';
 import { formationIaHubSlugDestination } from '@/lib/gsc-redirects-2026';
 import { siteAdresseLigne } from '@/lib/site-config';
 import { SITE_CONFIG } from '@/lib/seo';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 function hashSlug(s: string): number {
   let h = 0;
@@ -65,8 +67,8 @@ export function FormationIaMetierBody({
   return (
     <>
       <article className="prose prose-slate max-w-none">
-      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
-        Formation IA, ChatGPT et Claude AI — {capitalizeFirst(metier.label)}
+      <h1 className={PUBLIC_HERO_H1}>
+        <PublicHeroTitleText title={`Formation IA pour ${metier.label}. Des usages ChatGPT et Claude concrets.`} />
       </h1>
       <p className="lead text-lg text-slate-700">
         Vous cherchez une <strong>formation IA appliquée au bâtiment</strong> alignée sur le lot{' '}
@@ -263,8 +265,8 @@ export function FormationIaVilleBody({
   return (
     <>
       <article className="prose prose-slate max-w-none">
-      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
-        Formation IA pour les pros du BTP à {ville.label} — ChatGPT & Claude AI ({ville.deptName})
+      <h1 className={PUBLIC_HERO_H1}>
+        <PublicHeroTitleText title={`Des sessions IA à ${ville.label}. Un présentiel pour vos équipes.`} />
       </h1>
       <p className="lead text-lg text-slate-700">
         Vous êtes basé·e à <strong>{ville.label}</strong> ({ville.deptName}, département{' '}
@@ -394,9 +396,9 @@ function FormationIaParisBody() {
   return (
     <>
       <article className="prose prose-slate max-w-none">
-      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem]">
-        Formation IA, ChatGPT et Claude AI pour le BTP à Paris et en Île-de-France
-      </h1>
+      <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA à Paris et en Île-de-France. Un présentiel pour vos équipes." />
+            </h1>
       <p className="lead text-lg text-slate-700">
         Accroche : <strong>Formation IA, ChatGPT et Claude AI pour le BTP à Paris et en Île-de-France</strong>{' '}
         — pour dirigeants, conducteurs de travaux, responsables techniques et professionnels du BTP qui veulent

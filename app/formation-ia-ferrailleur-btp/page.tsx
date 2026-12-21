@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { LINKS } from '@/lib/internal-links';
 import { buildMetierAllerPlusLoinLinks } from '@/lib/metier-aller-plus-loin';
@@ -18,6 +19,7 @@ import { createMetierBtpPageMetadata } from '@/lib/formation-ia-metier-idf';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-ferrailleur-btp';
@@ -119,10 +121,9 @@ export default function FormationIaFerrailleurBtpPage() {
 
       <article>
         <MetierIdfPresentielLine className="mb-4" />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour ferrailleurs / armaturiers —{' '}
-          <span className="text-[var(--accent)]">plans, devis et bons de commande</span>
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour ferrailleurs et armaturiers. Des plans, devis et bons de commande." />
+            </h1>
         <PreuveSociale className="mt-6" />
         <p className="mt-6 text-xl text-slate-600">
           Structurez <strong>synthèses de plans</strong>, <strong>brouillons de devis</strong> et{' '}

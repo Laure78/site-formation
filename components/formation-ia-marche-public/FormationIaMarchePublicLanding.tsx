@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { CalendlyEmbed } from '@/components/CalendlyEmbed';
@@ -18,6 +19,7 @@ import { formatNoteSatisfactionSur5 , formatNoteSatisfactionAffichageComplet } f
 import type { FormationIaMarchePublicConfig } from '@/lib/formation-ia-marche-public-types';
 
 import { MARQUE_COMMERCIALE } from '@/lib/marque-identite';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 const MARQUE = MARQUE_COMMERCIALE;
 
 function CalendlyBlock({
@@ -122,9 +124,9 @@ export function FormationIaMarchePublicLanding({
           <p className="text-sm font-semibold uppercase tracking-wide text-[#377CF3]">
             Commande publique · organisme certifié Qualiopi · Île-de-France
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl">
-            {config.h1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={config.h1} />
+            </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
             {config.introParagraph ?? (
               <>

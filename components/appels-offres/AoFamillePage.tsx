@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { AoClosingSection } from '@/components/appels-offres/AoClosingSection';
@@ -40,7 +41,10 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
   const description = `${avis.length} appels d'offres ${label} en cours (CPV ${cpv}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque}.`;
   const faq = faqVeilleAo({});
   const jsonLd = buildAoCollectionJsonLd({
-    name: AO_FAMILLE_H1[famille],
+    name:
+      famille === 'travaux'
+        ? "Appels d'offres travaux BTP"
+        : "Appels d'offres architecture et ingénierie",
     description,
     path,
     items: avis,
@@ -68,8 +72,8 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
             CPV {cpv} · avis en cours
           </p>
           <h1 className={`${PUBLIC_HERO_H1} max-w-3xl`}>
-            {AO_FAMILLE_H1[famille]}
-          </h1>
+              <PublicHeroTitleText title={AO_FAMILLE_H1[famille]} />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             {avis.length} avis en cours · mise à jour {formatDateFr(maj)}.
           </p>

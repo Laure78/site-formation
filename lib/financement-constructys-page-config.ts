@@ -16,8 +16,11 @@ import {
   TARIF_PARTICIPANT_NIV02_HT,
 } from '@/lib/tarifs-catalogue-participant';
 
-export const FINANCEMENT_PAGE_H1 =
+export const FINANCEMENT_PAGE_SCHEMA_NAME =
   'Financer votre formation IA BTP avec Constructys' as const;
+
+export const FINANCEMENT_PAGE_H1 =
+  'Financer votre formation IA BTP. Un dossier Constructys selon éligibilité.' as const;
 
 /** Segment title — suffixe « | Laure Olivié » ajouté par buildTitle (total 60 car.). */
 export const FINANCEMENT_PAGE_META_TITLE =

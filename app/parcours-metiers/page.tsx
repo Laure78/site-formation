@@ -5,7 +5,6 @@ import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ParcoursMetiersPage as ParcoursMetiersPageContent } from '@/components/formations/ParcoursMetiersPage';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
-import { PARCOURS_METIERS_HERO } from '@/lib/parcours-metiers-page-content';
 import {
   parcoursMetiersHubDescription,
   parcoursMetiersHubTitle,
@@ -39,8 +38,8 @@ function getParcoursMetiersJsonLd() {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: PARCOURS_METIERS_HERO.h1,
-    headline: PARCOURS_METIERS_HERO.h1,
+    name: META_TITLE,
+    headline: META_TITLE,
     description: META_DESCRIPTION,
     inLanguage: 'fr-FR',
     isPartOf: { '@id': `${SITE_CONFIG.url}#website` },

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Clock, MapPin, Users, Code2 } from 'lucide-react';
@@ -52,7 +53,7 @@ export function CatalogueFormationDevWebHero() {
               id="dev-web-ia-h1"
               className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 text-balance md:text-[1.75rem] lg:text-2xl lg:leading-[1.2]"
             >
-              {CATALOGUE_SEO.h1}
+              <PublicHeroTitleText title={CATALOGUE_SEO.h1} />
             </h1>
 
             <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-slate-800 md:text-xl">

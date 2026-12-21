@@ -10,7 +10,7 @@ import { createPageMetadata } from '@/lib/seo';
 
 export const FORMATION_IA_PME_BTP_PATH = LINKS.formationIaDirigeantPmeBtp;
 
-export const FORMATION_IA_PME_BTP_H1 = 'Formation IA pour les PME du BTP' as const;
+export const FORMATION_IA_PME_BTP_H1 = 'Formation IA pour les PME du BTP. Des usages concrets pour vos équipes.' as const;
 
 export const FORMATION_IA_PME_BTP_META_TITLE =
   'Formation IA pour les PME du BTP | Laure Olivié' as const;

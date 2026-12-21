@@ -48,7 +48,7 @@ export const ACCUEIL_HERO_EYEBROW = 'En présentiel · BTP et maîtrise d’œuv
 
 export const ACCUEIL_HERO_GEO = siteMentionGeographiqueIntra();
 
-export const ACCUEIL_HERO_H1 = 'Laure Olivié — formation IA spécialisée BTP' as const;
+export const ACCUEIL_HERO_H1 = 'Des équipes du BTP. Une formation IA concrète.' as const;
 
 export type AccueilChoixMetierCarte = {
   id: string;

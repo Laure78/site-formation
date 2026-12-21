@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check, FileSpreadsheet } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -139,8 +140,8 @@ export default function BibliothequePromptsBtpParMetierPage() {
             id="hero-bibliotheque-prompts"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Bibliothèque de prompts IA BTP par métier
-          </h1>
+              <PublicHeroTitleText title="Des prompts IA BTP par métier. Une bibliothèque à adapter avant usage." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             Excel prêt à l’emploi : ~50 prompts à copier-coller pour le bureau et le chantier — dirigeant,
             assistante travaux, bureau d’études, conducteur de travaux et chef de chantier. Par Laure Olivié

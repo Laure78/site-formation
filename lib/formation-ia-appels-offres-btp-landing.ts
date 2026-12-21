@@ -43,7 +43,7 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
       alt: 'Formation IA pour répondre aux appels d\'offres BTP — DCE, chiffrage et mémoire technique',
     },
   },
-  h1: 'Formation IA pour les appels d\'offres BTP — process DCE et mémoire',
+  h1: 'Formation IA pour les appels d’offres BTP. Analyser un DCE et structurer le mémoire.',
   subtitle:
     'Analyse DCE, préparation du chiffrage, mémoire technique et assistants IA réutilisables — sur vos DCE et devis réels (marchés privés et publics), avec ChatGPT et Claude.',
   shortAnswer:

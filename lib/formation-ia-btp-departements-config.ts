@@ -147,7 +147,7 @@ function ffbCasClient(deptCode: string): string {
 /** Yvelines (78) — contenu détaillé (pilote SEO). */
 export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
   path: '/formation-ia-btp-yvelines-78',
-  h1: 'Sessions IA BTP dans les Yvelines (78) — Versailles et agglomération',
+  h1: 'Des sessions IA dans les Yvelines. Un présentiel pour vos équipes.',
   metaTitle: buildIdfDeptPageTitle('Yvelines', '78'),
   metaDescription: buildDeptMetaDescription('Yvelines', '78', 'Versailles, SQY, Trappes'),
   keywords: [
@@ -257,7 +257,7 @@ function buildDeptConfig(opts: {
   const de = deptDe(grammar);
   const avecArticle = deptWithArticle(grammar);
   const locatifCap = capitalizeLocatif(grammar);
-  const h1 = `Formation IA appliquée au bâtiment ${locatif} (${deptCode}) — ${opts.chefLieuAgglo} et agglomération`;
+  const h1 = `Des sessions IA ${locatif}. Un présentiel pour vos équipes.`;
   const metaTitle = buildIdfDeptPageTitle(grammar.nom, deptCode);
   const metaDescription = buildDeptMetaDescription(grammar.nom, deptCode, opts.triVillesMeta);
   const courseName = `Formation IA pour les pros du BTP ${d} — Qualiopi, financement possible selon éligibilité`;
@@ -351,7 +351,7 @@ const DEPLACEMENT_DEPUIS_SIEGE_77 = `Siège à Paris (75012) : déplacement incl
 /** Seine-et-Marne (77) — contenu localisé (SEO Marne-la-Vallée, Melun, Meaux). */
 export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig = {
   path: '/formation-ia-btp-seine-et-marne-77',
-  h1: 'Formation IA appliquée au bâtiment en Seine-et-Marne (77) — Melun, Meaux et Marne-la-Vallée',
+  h1: 'Des sessions IA en Seine-et-Marne. Un présentiel pour vos équipes.',
   metaTitle: buildIdfDeptPageTitle('Seine-et-Marne', '77'),
   metaDescription: buildDeptMetaDescription('Seine-et-Marne', '77', 'Melun, Meaux'),
   keywords: [

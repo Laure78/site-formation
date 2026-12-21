@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -100,8 +101,8 @@ export function GuideConducteurTravauxLandingPage() {
                 id="hero-skill-ia"
                 className={PUBLIC_HERO_H1}
               >
-                {GUIDE_CDT_H1}
-              </h1>
+              <PublicHeroTitleText title={GUIDE_CDT_H1} />
+            </h1>
               <p className={PUBLIC_HERO_LEAD}>
                 {GUIDE_CDT_INTRO}
               </p>

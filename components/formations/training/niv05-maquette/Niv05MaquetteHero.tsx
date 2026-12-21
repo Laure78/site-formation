@@ -6,6 +6,7 @@ import { NIV05_MAQUETTE_HERO } from '@/lib/formation-niv05-maquette-assets';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 
 type Props = {
   h1Id: string;
@@ -84,7 +85,7 @@ export function Niv05MaquetteHero({
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377CF3]">{levelBadgeLabel} · 4 h</p>
           <h1 id={h1Id} className="ofc-type-hero mt-3 text-balance text-[#101936]">
-            {title}
+            <PublicHeroTitleText title={title} />
           </h1>
           <p className="ofc-type-lead mt-3 text-balance text-[#101936]">{subtitle}</p>
           <p className="mt-3 text-base leading-relaxed text-slate-600">{intro}</p>

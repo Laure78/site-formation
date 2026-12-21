@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { RdvLink } from '@/components/RdvLink';
@@ -13,7 +14,7 @@ export const revalidate = 3600;
 const PATH = '/formation-claude-ai-batiment';
 const TITLE = 'Formation Claude AI bâtiment — devis, CR, DOE';
 const DESCRIPTION =
-  'Formation Claude AI pour le bâtiment : devis, comptes rendus de chantier et DOE sur vos documents. Présentiel Île-de-France, Qualiopi. Visio découverte.';
+  'Formation Claude AI pour le bâtiment. Des usages concrets sur vos documents. : devis, comptes rendus de chantier et DOE sur vos documents. Présentiel Île-de-France, Qualiopi. Visio découverte.';
 
 export const metadata = createPageMetadata({
   title: TITLE,
@@ -51,8 +52,8 @@ export default function FormationClaudeAiBatimentPage() {
         <div className={`${PUBLIC_HERO_INNER} max-w-3xl`}>
           <p className={PUBLIC_HERO_EYEBROW}>Bâtiment · présentiel IDF</p>
           <h1 className={PUBLIC_HERO_H1}>
-            Formation Claude AI pour le bâtiment
-          </h1>
+              <PublicHeroTitleText title="Formation Claude AI pour le bâtiment. Des usages concrets sur vos documents." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD}>
             Cas concrets bâtiment : devis, CR de chantier et DOE — distincts des usages travaux publics
             (DCE, CCTP, PPSPS).

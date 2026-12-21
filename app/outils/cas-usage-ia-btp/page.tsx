@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { SelecteurMetier } from '@/components/SelecteurMetier/SelecteurMetier';
@@ -84,8 +85,8 @@ export default function CasUsageIaMetierBtpPage() {
       <PublicHeroFrame as="header">
         <div className={PUBLIC_HERO_INNER}>
           <h1 className={PUBLIC_HERO_H1}>
-            Que peut faire l&apos;IA pour votre métier dans le BTP ?
-          </h1>
+              <PublicHeroTitleText title="Des cas d’usage IA par métier. Des applications concrètes dans le BTP." />
+            </h1>
           <p className={`${PUBLIC_HERO_LEAD} max-w-3xl`}>{INTRO_COPY}</p>
         </div>
       </PublicHeroFrame>

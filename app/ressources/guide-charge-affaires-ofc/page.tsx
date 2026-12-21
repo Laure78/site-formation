@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { CtaButton } from '@/components/CtaButton';
 import { Download, Calendar, Check } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
@@ -151,8 +152,8 @@ export default function GuideChargeAffairesOfcPage() {
             id="hero-guide-charge-affaires"
             className={`${PUBLIC_HERO_H1} max-w-3xl`}
           >
-            Le Guide du chargé d&apos;affaires BTP × IA
-          </h1>
+              <PublicHeroTitleText title="Le guide du chargé d’affaires BTP. Des cas Claude concrets, du DCE au DGD." />
+            </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>
             12 cas d&apos;usage Claude pour piloter une affaire, du DCE au DGD : mémoire technique,
             DPGF, situations, avenants, relances. L&apos;IA propose, vous validez — par Laure Olivié

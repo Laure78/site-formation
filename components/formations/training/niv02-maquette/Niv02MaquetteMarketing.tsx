@@ -18,6 +18,7 @@ import {
   Users,
 } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { CatalogueProgramModule } from '@/lib/catalogue-formation-page-content';
 import { NIV02_MAQUETTE_HERO, NIV02_MAQUETTE_PEDAGOGIE_BG } from '@/lib/formation-niv02-maquette-assets';
 import { LINKS } from '@/lib/internal-links';
@@ -138,7 +139,7 @@ export function Niv02MaquetteMarketing({
               Formation IA BTP · Niveau avancé
             </p>
             <h1 id={h1Id} className="ofc-type-hero mt-4 text-balance text-[#101936]">
-              {heroH1}
+              <PublicHeroTitleText title={heroH1} />
             </h1>
             <p className="ofc-type-lead mt-4 text-balance text-[#101936]">
               Analysez vos DCE, structurez vos réponses et produisez des mémoires techniques avec l&apos;IA.

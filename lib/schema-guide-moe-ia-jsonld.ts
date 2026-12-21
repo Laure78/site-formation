@@ -1,6 +1,6 @@
 import {
   FAQ_GUIDE_MOE_IA,
-  GUIDE_MOE_IA_H1,
+  GUIDE_MOE_IA_SCHEMA_NAME,
   GUIDE_MOE_IA_PATH,
   METHODE_MOE_5_ETAPES,
 } from '@/lib/guide-moe-ia-content';
@@ -48,7 +48,7 @@ export function buildGuideMoeIaUnifiedGraphJsonLd(): Record<string, unknown> {
       {
         '@type': 'Article',
         '@id': articleId,
-        headline: GUIDE_MOE_IA_H1,
+        headline: GUIDE_MOE_IA_SCHEMA_NAME,
         description,
         url: pageUrl,
         inLanguage: 'fr-FR',

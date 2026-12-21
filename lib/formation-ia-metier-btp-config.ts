@@ -46,7 +46,7 @@ export function formationIaMetierBtpMetadata(config: FormationIaMetierBtpConfig)
 export const FORMATION_IA_METIER_ETANCHEUR: FormationIaMetierBtpConfig = {
   id: 'etancheur',
   path: '/formation-ia-etancheur-btp',
-  h1: 'Formation IA étancheur BTP — ChatGPT, CSFE & Qualiopi',
+  h1: 'Formation IA étancheur BTP. Des usages concrets sur vos documents d’étanchéité.',
   metaTitle: 'Formation IA étancheur BTP — ChatGPT CSFE',
   metaDescription:
     "Formation IA étancheur BTP en présentiel IDF : bitume, EPDM, relevés et appels d'offres. Qualiopi, CSFE, Constructys selon éligibilité. RDV découverte.",
@@ -319,7 +319,7 @@ Rédige un mail de relance pour client [particulier / pro] : rappel du contexte,
 export const FORMATION_IA_METIER_CHARPENTIER_MENUISIER: FormationIaMetierBtpConfig = {
   id: 'charpentier-menuisier',
   path: '/formation-ia-charpentier-menuisier-btp',
-  h1: 'Formation IA charpentier & menuisier bois — Île-de-France',
+  h1: 'Formation IA charpentier et menuisier bois. Un présentiel en Île-de-France.',
   metaTitle: 'Formation IA métiers du bois BTP',
   metaDescription:
     'Formation IA charpente et menuiserie bois : DTU 31.1/31.2, calepinage, nomenclatures et devis. Présentiel Île-de-France, Qualiopi. Visio découverte.',
@@ -473,7 +473,7 @@ export {
 export const FORMATION_IA_METIER_PLOMBIER: FormationIaMetierBtpConfig = {
   id: 'plombier',
   path: '/formation-ia-plombier-btp',
-  h1: 'Formation IA pour les entreprises de plomberie sanitaire',
+  h1: 'Formation IA pour les entreprises de plomberie. Des usages concrets sur vos documents.',
   metaTitle: 'IA plomberie : devis sanitaire et DTU 60',
   skipIdfTitleOverride: true,
   metaDescription:

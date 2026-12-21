@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
@@ -33,8 +34,11 @@ import {
   PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 
-export const AO_HUB_H1 =
+export const AO_HUB_SCHEMA_NAME =
   "Appels d'offres BTP et maîtrise d'œuvre" as const;
+
+export const AO_HUB_H1 =
+  'Des appels d’offres BTP. Une veille à partir des avis officiels.';
 
 export function AoHubView({
   snap,
@@ -75,7 +79,7 @@ export function AoHubView({
   const enBref = `Veille gratuite des marchés publics de travaux (CPV 45) et d’architecture-ingénierie (CPV 71), alimentée par le BOAMP, TED et les DECP. ${snap.enCours} consultations ouvertes au ${formatDateFr(snap.maj)}, dont ${snap.idfEnCours} en Île-de-France. Mise à jour deux fois par jour. ${SITE.marque}.`;
   const faq = faqVeilleAo({ majLabel: 'deux fois par jour' });
   const jsonLd = buildAoCollectionJsonLd({
-    name: AO_HUB_H1,
+    name: AO_HUB_SCHEMA_NAME,
     description: enBref,
     path: aoPathHub(),
     items: proches,
@@ -115,7 +119,7 @@ export function AoHubView({
               Veille marchés publics
             </p>
             <h1 className={PUBLIC_HERO_H1}>
-              {AO_HUB_H1}
+              <PublicHeroTitleText title={AO_HUB_H1} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Identifiez les marchés publics adaptés à votre entreprise, en Île-de-France et

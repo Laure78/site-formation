@@ -16,12 +16,12 @@ import { TrainingFormationBreadcrumb } from '@/components/formations/training/Tr
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { TrainingFormationHeroActions } from '@/components/formations/training/TrainingFormationHeroActions';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitle } from '@/components/layout/PublicHeroTitle';
 import {
   PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
   PUBLIC_HERO_EYEBROW,
   PUBLIC_HERO_GRID,
-  PUBLIC_HERO_H1,
   PUBLIC_HERO_IMAGE,
   PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
@@ -150,9 +150,7 @@ export function TrainingMaquetteMarketing({
         <div className={`${PUBLIC_HERO_GRID} mt-6`}>
           <div className={PUBLIC_HERO_COPY}>
             <p className={PUBLIC_HERO_EYEBROW}>{heroBadge}</p>
-            <h1 id={h1Id} className={PUBLIC_HERO_H1}>
-              {heroH1}
-            </h1>
+            <PublicHeroTitle id={h1Id} title={heroH1} />
             <p className={`${PUBLIC_HERO_LEAD} text-balance`}>{slice.heroLead}</p>
             {ctaMode === 'devis-programme' ? (
               <p className="mt-3 text-sm font-semibold text-slate-800">

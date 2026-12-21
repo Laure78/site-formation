@@ -6,7 +6,7 @@ export const GUIDE_ASSISTANTS_TRAVAUX_PATH = LINKS.guideAssistantsTravauxOfc;
 export const GUIDE_ASSISTANTS_TRAVAUX_PDF_PATH = LINKS.pdfGuideAssistantsTravauxOfc;
 
 export const GUIDE_ASSISTANTS_TRAVAUX_H1 =
-  'Guide des Assistants Travaux : 12 missions de marché outillées à l’IA' as const;
+  'Guide des assistants travaux. Douze missions de marché outillées à l’IA.' as const;
 
 export type MissionAssistantTag = 'IA' | 'MIXTE' | 'HUMAIN';
 

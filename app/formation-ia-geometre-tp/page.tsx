@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CTA_RDV_LABEL, CtaRdv } from '@/components/CtaRdv';
@@ -17,6 +18,7 @@ import { buildMetierAllerPlusLoinLinks } from '@/lib/metier-aller-plus-loin';
 import { LaureOlivieFormationPortrait } from '@/components/laure-olivie/LaureOlivieFormationPortrait';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-geometre-tp';
@@ -167,10 +169,9 @@ export default function FormationIaGeometreTpPage() {
       </nav>
 
       <article>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-2xl">
-          Formation IA pour géomètres (TP) —{' '}
-          <span className="text-[var(--accent)]">gagnez du temps sur rapports, devis et documentation</span>
-        </h1>
+        <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title="Formation IA pour géomètres TP. Des rapports, devis et documents concrets." />
+            </h1>
         <p className="mt-6 text-xl text-slate-600">
           Objectif : <strong>libérer jusqu’à environ 4 h par semaine</strong> sur la rédaction et la structuration des
           dossiers. <strong>Île-de-France</strong> & <strong>Grand Paris</strong> — <strong>Qualiopi</strong> — financement possible selon éligibilité.

@@ -21,8 +21,11 @@ import { CPB_NOM_COMPLET, CPB_NOM_COURT } from '@/lib/cpb';
 import { CSFE_NOM_COMPLET } from '@/lib/csfe';
 import { LINKS } from '@/lib/internal-links';
 import { SCHEMA_LINKEDIN_LEARNING_INSTRUCTOR_URL } from '@/lib/schema-constants';
-export const PARTENAIRES_PAGE_H1 =
+export const PARTENAIRES_PAGE_SCHEMA_NAME =
   'Des organismes reconnus me confient leurs formations IA' as const;
+
+export const PARTENAIRES_PAGE_H1 =
+  'Des organismes reconnus. Des formations IA en présentiel.' as const;
 
 export const PARTENAIRES_PAGE_SUBTITLE =
   'J’anime des formations pratiques pour les adhérents, stagiaires et équipes de réseaux professionnels et d’organismes de formation.' as const;

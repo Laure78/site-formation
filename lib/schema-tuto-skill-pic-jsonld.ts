@@ -32,7 +32,7 @@ export function buildTutoSkillPicJsonLd(): Record<string, unknown> {
       {
         '@type': 'Article',
         '@id': `${pageUrl}#article`,
-        headline: TUTO_SKILL_PIC_META.h1,
+        headline: TUTO_SKILL_PIC_META.ogTitle,
         description: TUTO_SKILL_PIC_META.description,
         url: pageUrl,
         inLanguage: 'fr-FR',
@@ -51,7 +51,7 @@ export function buildTutoSkillPicJsonLd(): Record<string, unknown> {
       {
         '@type': 'HowTo',
         '@id': `${pageUrl}#howto`,
-        name: TUTO_SKILL_PIC_META.h1,
+        name: TUTO_SKILL_PIC_META.ogTitle,
         description: TUTO_SKILL_PIC_META.description,
         inLanguage: 'fr-FR',
         totalTime: 'PT45M',

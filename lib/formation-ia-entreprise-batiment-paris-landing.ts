@@ -31,7 +31,7 @@ export const FORMATION_IA_ENTREPRISE_BATIMENT_PARIS_CONFIG: SeoClusterPageConfig
       alt: 'Formation IA pour entreprises du bâtiment à Paris — Laure Olivié, formatrice Qualiopi',
     },
   },
-  h1: 'Formation IA pour les entreprises du bâtiment à Paris',
+  h1: 'Formation IA pour les entreprises du bâtiment à Paris. Un présentiel sur vos documents.',
   subtitle:
     'Formations intra-entreprise à Paris, en petite couronne et en Île-de-France — en intra (dans vos locaux) ou en session collective, adaptées à vos équipes et à vos process.',
   shortAnswer:

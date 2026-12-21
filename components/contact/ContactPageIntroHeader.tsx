@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { Badge } from '@/components/ui/Badge';
 import {
   CONTACT_PAGE_H1,
@@ -16,8 +17,8 @@ export function ContactPageIntroHeader() {
         id="contact-hero-title"
         className={PUBLIC_HERO_H1}
       >
-        {CONTACT_PAGE_H1}
-      </h1>
+              <PublicHeroTitleText title={CONTACT_PAGE_H1} />
+            </h1>
       <p className={PUBLIC_HERO_LEAD}>{CONTACT_PAGE_SUBTITLE}</p>
       <p className="text-sm font-medium text-ofc-ink-subtle">{CONTACT_PAGE_PROOF_LINE}</p>
       <TrainingDeliveryInfo variant="inline" className="text-ofc-ink-muted" />

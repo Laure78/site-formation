@@ -12,6 +12,7 @@ import {
   OFC_TYPE_HERO,
 } from '@/lib/ofc-interaction-classes';
 import { PHOTOS } from '@/lib/photos';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { ofcSectionClasses } from '@/lib/ofc-section-classes';
 
 const H = NOUS_REJOINDRE_FORMATEUR_HERO;
@@ -28,7 +29,7 @@ export function ConsultantRecruitmentHero() {
           <div className="min-w-0">
             <p className={OFC_EYEBROW}>{H.eyebrow}</p>
             <h1 id="devenez-consultant-h1" className={`${OFC_TYPE_HERO} mt-2 text-pretty`}>
-              {H.h1Line1} {H.h1Line2} {H.h1Line3}
+              <PublicHeroTitleText title={`${H.h1Line1} ${H.h1Line2}`} />
             </h1>
             <p className={`${OFC_TYPE_BODY} mt-4 text-ofc-ink-muted text-pretty`}>{H.intro}</p>
 

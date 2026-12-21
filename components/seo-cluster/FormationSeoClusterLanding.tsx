@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import Link from 'next/link';
@@ -28,6 +29,7 @@ import { buildSiteCalendlyCtaUrl } from '@/lib/calendly';
 import { TARIF_FORFAIT_DEBUTANT_HT } from '@/lib/tarifs-sessions';
 import { formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
 import { FormationCharteIaBtpRessourceAside } from '@/components/formations/FormationCharteIaBtpRessourceAside';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 function buildCourseJsonLd(config: SeoClusterPageConfig): Record<string, unknown> {
   const base = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
@@ -113,7 +115,7 @@ export function FormationSeoClusterLanding({
   const breadcrumbJsonLd = getBreadcrumbSchema([
     { name: 'Accueil', path: LINKS.home },
     { name: 'Formations IA BTP', path: LINKS.formations },
-    { name: config.h1, path: config.path },
+    { name: config.courseName, path: config.path },
   ]);
 
   const sommaire = [
@@ -147,9 +149,9 @@ export function FormationSeoClusterLanding({
           <p className="text-sm font-medium uppercase tracking-wide text-[#377CF3]">
             {SITE_CONFIG.legalName} · organisme certifié Qualiopi · Présentiel Île-de-France
           </p>
-          <h1 className="font-display mt-4 text-2xl font-bold tracking-tight text-slate-900 md:text-[1.75rem] lg:text-2xl lg:leading-tight">
-            {config.h1}
-          </h1>
+          <h1 className={PUBLIC_HERO_H1}>
+              <PublicHeroTitleText title={config.h1} />
+            </h1>
           {afterH1}
           <p className="mt-4 text-lg text-slate-600">{config.subtitle}</p>
 

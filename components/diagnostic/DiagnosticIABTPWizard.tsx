@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ClipboardCheck, Send } from 'lucide-react';
 import { submitDiagnosticAction } from '@/app/actions/diagnostic-ia-btp';
 import { DiagnosticResult } from '@/components/diagnostic/DiagnosticResult';
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import {
   COMPANY_SIZE_OPTIONS,
   CONSTRUCTYS_OPTIONS,
@@ -29,6 +30,7 @@ import { computeDiagnosticResult } from '@/lib/diagnostic-ia-btp/scoring';
 import type { DiagnosticAnswers, DiagnosticTaskId } from '@/lib/diagnostic-ia-btp/types';
 import { formatNoteSatisfactionAffichageComplet } from '@/lib/data/indicateurs-resultats';
 import { LINKS } from '@/lib/internal-links';
+import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 const ROLE_GROUPS: readonly { id: string; label: string; roleIds: readonly string[] }[] = [
   { id: 'direction', label: 'Direction', roleIds: ['dirigeant', 'artisan_tpe'] },
@@ -470,11 +472,11 @@ export function DiagnosticIABTPWizard() {
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
           Diagnostic IA BTP gratuit
         </p>
-        <h1 className="mt-3 font-display text-2xl font-bold text-slate-900 md:text-2xl lg:text-[2rem]">
+        <h1 className={PUBLIC_HERO_H1}>
           {phase === 'questions' ? (
-            <>Où l&apos;IA peut-elle réellement vous faire gagner du temps ?</>
+            <PublicHeroTitleText title="Un diagnostic IA BTP. Des tâches prioritaires à identifier." />
           ) : (
-            <>Diagnostic IA BTP</>
+            <PublicHeroTitleText title="Votre diagnostic IA BTP. Des pistes concrètes pour votre entreprise." />
           )}
         </h1>
         {phase === 'questions' ? (

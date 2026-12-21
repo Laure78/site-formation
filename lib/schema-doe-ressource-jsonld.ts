@@ -2,7 +2,7 @@
  * JSON-LD page ressource DOE — Article + BreadcrumbList + FAQPage + HowTo (tutoriel skill).
  */
 import { LINKS } from '@/lib/internal-links';
-import { DOE_H1, DOE_RESSOURCE_PATH } from '@/lib/doe-ressource-landing-content';
+import { DOE_H1, DOE_RESSOURCE_PATH, DOE_SCHEMA_NAME } from '@/lib/doe-ressource-landing-content';
 import { SITE_CONFIG } from '@/lib/seo';
 import type { TutoData } from '@/lib/tutos/types';
 
@@ -31,7 +31,7 @@ export function buildDoeRessourcePageJsonLd(
     {
       '@type': 'Article',
       '@id': `${url}#article`,
-      headline: DOE_H1,
+      headline: DOE_SCHEMA_NAME,
       description: metaDescription,
       inLanguage: 'fr-FR',
       datePublished: tuto.publishedAt,
@@ -50,7 +50,7 @@ export function buildDoeRessourcePageJsonLd(
           name: 'Ressources',
           item: `${SITE_BASE}${LINKS.ressources}`,
         },
-        { '@type': 'ListItem', position: 3, name: DOE_H1, item: url },
+        { '@type': 'ListItem', position: 3, name: DOE_SCHEMA_NAME, item: url },
       ],
     },
     {

@@ -1,3 +1,4 @@
+import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQSection } from '@/components/landing/FAQSection';
@@ -123,7 +124,7 @@ export default function IaCompteRenduChantierPage() {
         <PublicHeroFrame>
           <div className={`${PUBLIC_HERO_INNER} max-w-4xl`}>
             <h1 className={PUBLIC_HERO_H1}>
-              Rédiger ses comptes rendus de chantier avec l&apos;IA
+              <PublicHeroTitleText title="Rédiger ses comptes rendus de chantier. Une méthode IA, avec relecture." />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
               Trois à cinq heures par semaine perdues sur les CR : l&apos;IA transforme des notes

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { PublicHeroTitle } from '@/components/layout/PublicHeroTitle';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import type { ContentUpdatedDate } from '@/lib/content-updated-at';
 import {
@@ -9,7 +10,6 @@ import {
   PUBLIC_HERO_COPY,
   PUBLIC_HERO_EYEBROW,
   PUBLIC_HERO_GRID,
-  PUBLIC_HERO_H1,
   PUBLIC_HERO_IMAGE,
   PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
@@ -35,9 +35,7 @@ export function GeoLandingHero({ profile, devisHref, updatedAt }: Props) {
       <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID} lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]`}>
         <div className={`${PUBLIC_HERO_COPY} max-w-xl lg:max-w-none`}>
           <p className={PUBLIC_HERO_EYEBROW}>{profile.eyebrow}</p>
-          <h1 id="geo-landing-h1" className={PUBLIC_HERO_H1}>
-            {profile.h1}
-          </h1>
+          <PublicHeroTitle id="geo-landing-h1" title={profile.h1} />
           <ContentUpdatedLine date={updatedAt} className={PUBLIC_HERO_META} />
           <p className={PUBLIC_HERO_LEAD}>{profile.lead}</p>
           <p className="mt-3 text-sm font-medium text-[#0B1220]">{profile.presentielNote}</p>
