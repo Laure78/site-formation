@@ -140,7 +140,7 @@ export function NousRejoindreHeroSection() {
               alt={HERO_IMAGE.alt}
               width={HERO_IMAGE.width}
               height={HERO_IMAGE.height}
-              className="h-auto w-full object-cover"
+              className="ofc-media-zoom h-auto w-full object-cover"
               sizes="(max-width: 1024px) 90vw, 480px"
               priority
             />
@@ -196,14 +196,14 @@ export function NousRejoindreMissionsCardsSection() {
         </p>
 
         <div className="mt-8 grid min-w-0 gap-6 lg:grid-cols-2">
-          <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <article className="group ofc-framed-block flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
+            <div className="ofc-media-frame relative aspect-[16/10] w-full overflow-hidden">
               <Image
                 src={PARCOURS_CARD_IMAGE.src}
                 alt={PARCOURS_CARD_IMAGE.alt}
                 width={PARCOURS_CARD_IMAGE.width}
                 height={PARCOURS_CARD_IMAGE.height}
-                className="h-full w-full object-cover"
+                className="ofc-media-zoom h-full w-full object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
@@ -232,14 +232,14 @@ export function NousRejoindreMissionsCardsSection() {
             </div>
           </article>
 
-          <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <article className="group ofc-framed-block flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
+            <div className="ofc-media-frame relative aspect-[16/10] w-full overflow-hidden">
               <Image
                 src={FORMATIONS_CARD_IMAGE.src}
                 alt={FORMATIONS_CARD_IMAGE.alt}
                 width={FORMATIONS_CARD_IMAGE.width}
                 height={FORMATIONS_CARD_IMAGE.height}
-                className="h-full w-full object-cover"
+                className="ofc-media-zoom h-full w-full object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>

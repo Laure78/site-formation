@@ -28,7 +28,7 @@ export function FeatureCard({
     <Card href={href} className={`group flex flex-col p-6 sm:p-7 md:p-8 ${className ?? ''}`}>
       {Icon ? (
         <span
-          className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-ofc-accent-soft text-ofc-accent"
+          className="ofc-icon-hover mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-ofc-accent-soft text-ofc-accent"
           aria-hidden
         >
           <Icon className="h-5 w-5" strokeWidth={1.75} />
@@ -79,7 +79,7 @@ export function SimpleFeatureCard({
     <Card href={href} aria-label={ariaLabel} className="group flex min-h-[11.5rem] flex-col gap-3 p-6 sm:p-7">
       {Icon ? (
         <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ofc-accent-soft text-ofc-accent"
+          className="ofc-icon-hover flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ofc-accent-soft text-ofc-accent"
           aria-hidden
         >
           <Icon className="h-5 w-5" strokeWidth={1.75} />

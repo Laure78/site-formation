@@ -50,7 +50,7 @@ export function ClaudeBtpInterfaceGallery() {
         {VISUALS.slice(0, 3).map((vis) => (
           <figure
             key={vis.src}
-            className="group overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)] transition duration-300 hover:scale-[1.02] hover:shadow-[0_16px_48px_rgba(15,23,42,0.12)]"
+            className="group ofc-media-frame ofc-no-media-zoom overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)]"
           >
             <div className="relative aspect-[3/2] w-full">
               <span className="absolute left-3 top-3 z-10 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#377CF3] shadow-sm backdrop-blur-md">
@@ -60,7 +60,7 @@ export function ClaudeBtpInterfaceGallery() {
                 src={vis.src}
                 alt={vis.alt}
                 fill
-                className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+                className="object-cover object-top"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 loading="lazy"
               
@@ -76,7 +76,7 @@ export function ClaudeBtpInterfaceGallery() {
         {VISUALS.slice(3).map((vis) => (
           <figure
             key={vis.src}
-            className="group w-full max-w-md overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)] transition duration-300 hover:scale-[1.02] hover:shadow-[0_16px_48px_rgba(15,23,42,0.12)] sm:w-[calc(50%-12px)] lg:w-[min(100%,380px)]"
+            className="group ofc-media-frame ofc-no-media-zoom w-full max-w-md overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)] sm:w-[calc(50%-12px)] lg:w-[min(100%,380px)]"
           >
             <div className="relative aspect-[3/2] w-full">
               <span className="absolute left-3 top-3 z-10 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#377CF3] shadow-sm backdrop-blur-md">
@@ -86,7 +86,7 @@ export function ClaudeBtpInterfaceGallery() {
                 src={vis.src}
                 alt={vis.alt}
                 fill
-                className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+                className="object-cover object-top"
                 sizes="(max-width: 640px) 100vw, 380px"
                 loading="lazy"
               

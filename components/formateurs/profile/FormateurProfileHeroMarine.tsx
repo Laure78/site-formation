@@ -16,10 +16,8 @@ import {
   PUBLIC_HERO_EYEBROW,
   PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
-  PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
-  PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 import { FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME } from '@/components/formateurs/profile/formateur-profile-section-styles';
 
@@ -111,8 +109,8 @@ export function FormateurProfileHeroMarine({
             </div>
           </div>
 
-          <div className={`${PUBLIC_HERO_MEDIA} max-w-[280px]`}>
-            <div className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} ${PUBLIC_HERO_IMAGE_FRAME} bg-white p-1.5`}>
+          <div className="relative mx-auto w-full max-w-[17.5rem]">
+            <div className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} ofc-no-media-zoom`}>
               <FormateurPortraitView
                 portrait={
                   formateur.portrait.kind === 'photo'
@@ -121,25 +119,25 @@ export function FormateurProfileHeroMarine({
                 }
                 shape="portrait"
                 size="lg"
+                fillFrame
                 priority
-                className="w-full rounded-[10px]"
               />
               {portraitBadge ? (
                 <span className="absolute bottom-3 right-3 rounded-md bg-[#377CF3] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
                   {portraitBadge}
                 </span>
               ) : null}
-              {portraitCaption ? (
-                <div className="px-2 pt-3 pb-2 text-center">
-                  <p className="font-display text-sm font-bold text-[#0B1220]">
-                    {portraitCaption.role}
-                  </p>
-                  <p className="mt-0.5 text-xs leading-snug text-[#475569]">
-                    {portraitCaption.detail}
-                  </p>
-                </div>
-              ) : null}
             </div>
+            {portraitCaption ? (
+              <div className="mt-3 text-center">
+                <p className="font-display text-sm font-bold text-[#0B1220]">
+                  {portraitCaption.role}
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-[#475569]">
+                  {portraitCaption.detail}
+                </p>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

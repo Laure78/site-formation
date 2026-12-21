@@ -65,7 +65,6 @@ export default function FormationsPage() {
     <>
       <JsonLd id="schema-formations-page-graph" schema={buildFormationsPageUnifiedGraphJsonLd()} />
       <FormationsCatalogueMaquetteHero />
-      <TrustLogosBand />
 
       <div className="mx-auto max-w-[80rem] space-y-12 ofc-px pb-10 pt-8 md:space-y-14 lg:pb-12">
         <p className="text-center text-sm text-slate-600">
@@ -76,6 +75,7 @@ export default function FormationsPage() {
           — présentiel en Île-de-France.
         </p>
         <FormationsIaDisponibles />
+        <TrustLogosBand />
         <FormationsCatalogueTerrainBar />
 
         <div className="space-y-10 rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FAFBFC] p-5 sm:p-6 md:space-y-12 md:p-8">

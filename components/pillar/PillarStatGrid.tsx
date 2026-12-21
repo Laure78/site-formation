@@ -72,9 +72,9 @@ export function PillarStatGrid({
           return (
             <div
               key={row.label}
-              className={`${OFC_CARD} group rounded-[16px] bg-[#F8FAFC] p-4 md:p-5`}
+              className={`${OFC_CARD} ofc-card--static group rounded-[16px] bg-[#F8FAFC] p-4 md:p-5`}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#377CF3]/15 text-[#377CF3] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div className="ofc-icon-hover flex h-12 w-12 items-center justify-center rounded-full bg-[#377CF3]/15 text-[#377CF3]">
                 <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
               </div>
               <p className="mt-4 font-display text-4xl font-bold leading-none text-[#1E40AF] md:text-[52px]">

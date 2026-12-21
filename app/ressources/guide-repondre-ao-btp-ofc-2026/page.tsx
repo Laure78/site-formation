@@ -231,7 +231,7 @@ export default function GuideRepondreAoBtpOfc2026Page() {
             </div>
           </div>
           <figure className={PUBLIC_HERO_MEDIA}>
-            <div className={PUBLIC_HERO_IMAGE_FRAME}>
+            <div className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom`}>
               <Image
                 src={THUMB.src}
                 alt={THUMB.alt}

@@ -115,12 +115,14 @@ function BlogCardCover({
   const cat = getArticleCategory(article.slug);
   const alt = getBlogLandingCardCoverAlt(article);
   return (
-    <div className={`relative overflow-hidden bg-slate-100 ${className ?? ''}`}>
+    <div
+      className={`ofc-media-frame relative overflow-hidden bg-slate-100 ${className ?? ''}`}
+    >
       <Image
         src={src}
         alt={alt}
         fill
-        className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+        className="ofc-media-zoom object-cover object-center"
         sizes={sizes}
         priority={priority}
       />

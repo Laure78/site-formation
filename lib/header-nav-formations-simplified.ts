@@ -51,6 +51,11 @@ const FORMATIONS_FORMAT_LINKS: readonly HeaderNavLink[] = [
     title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
   },
   {
+    href: `${LINKS.formations}#catalogue-niveaux`,
+    label: 'Comparer les niveaux',
+    title: 'Niveaux débutant, avancé et approfondi du catalogue IA BTP',
+  },
+  {
     href: `${LINKS.formations}#plan-formation-entreprise`,
     label: 'Formations intra-entreprise',
     title: 'Former votre équipe BTP à l’IA — sur site ou en présentiel',
@@ -64,6 +69,11 @@ const FORMATIONS_FORMAT_LINKS: readonly HeaderNavLink[] = [
     href: LINKS.datesEtLieux,
     label: 'Dates et lieux',
     title: 'Dates des sessions collectives — présentiel Île-de-France',
+  },
+  {
+    href: LINKS.formationIaBtpIdfZones,
+    label: 'Zones d’intervention',
+    title: 'Formation IA BTP en Île-de-France et intra sur demande',
   },
 ] as const;
 

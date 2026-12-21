@@ -1,9 +1,9 @@
 /** Cadrage harmonisé — cartes équipe sur `/formateurs` (charte gris #F2F2F2). */
 export const FORMATEUR_SHOWCASE_PORTRAIT_FRAME =
-  'relative aspect-[7/9] w-full overflow-hidden bg-[#F2F2F2]' as const;
+  'ofc-media-frame relative aspect-[7/9] w-full overflow-hidden bg-[#F2F2F2]' as const;
 
 export const FORMATEUR_SHOWCASE_PORTRAIT_IMAGE =
-  'h-full w-full object-contain object-center p-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02] sm:p-5' as const;
+  'ofc-media-zoom h-full w-full object-contain object-center p-4 sm:p-5' as const;
 
 /** Bandeau vignette ronde — grille équipe hub `/formateurs`. */
 export const FORMATEUR_HUB_CARD_AVATAR_BAND =
@@ -18,10 +18,10 @@ export const FORMATEUR_MAQUETTE_HUB_PHOTO_BAND =
 
 /** Cadre portrait 7:9 — taille confortable sur carte grille. */
 export const FORMATEUR_MAQUETTE_HUB_PORTRAIT_FRAME =
-  `relative aspect-[7/9] h-[min(100%,9.5rem)] w-full max-w-[min(52%,8.25rem)] overflow-hidden rounded-xl ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS} ring-1 ring-[#DAE3F0] sm:h-[min(100%,10.5rem)] sm:max-w-[min(48%,9rem)]` as const;
+  `ofc-media-frame relative aspect-[7/9] h-[min(100%,9.5rem)] w-full max-w-[min(52%,8.25rem)] overflow-hidden rounded-xl ${FORMATEUR_MAQUETTE_HUB_PORTRAIT_BG_CLASS} ring-1 ring-[#DAE3F0] sm:h-[min(100%,10.5rem)] sm:max-w-[min(48%,9rem)]` as const;
 
 export const FORMATEUR_MAQUETTE_HUB_PORTRAIT_IMAGE =
-  'h-full w-full object-contain object-center p-1.5 sm:p-2' as const;
+  'ofc-media-zoom h-full w-full object-contain object-center p-1.5 sm:p-2' as const;
 
 /** Cadrage vertical par défaut — buste, yeux dans le tiers supérieur. */
 export const FORMATEUR_MAQUETTE_HUB_DEFAULT_OBJECT_POSITION = '50% 16%' as const;

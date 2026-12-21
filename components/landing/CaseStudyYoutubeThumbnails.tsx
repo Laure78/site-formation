@@ -28,14 +28,14 @@ export function CaseStudyYoutubeThumbnails({ items, className = '' }: Props) {
       {items.map((item) => {
         const inner = (
           <div
-            className="group relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200/90 bg-slate-900 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.35)] ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-16px_rgba(15,23,42,0.45)]"
+            className="group ofc-media-frame relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200/90 bg-slate-900 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.35)] ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-16px_rgba(15,23,42,0.45)]"
             role="listitem"
           >
             <Image
               src={item.src}
               alt={item.alt}
               fill
-              className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+              className="ofc-media-zoom object-cover object-center"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
             
               quality={70}

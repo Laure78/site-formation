@@ -50,10 +50,7 @@ export function buildLaureOliviePageSpec(formateur: FormateurProfile): Formateur
       secondaryFormationsLabel: 'Voir ses formations',
       visioSrc: 'formateur-laure-olivie-hero',
       afterPresentation: (
-        <LinkedInButton
-          variant="button"
-          className="!bg-white/10 !text-white ring-1 ring-white/40 hover:!bg-white/20"
-        />
+        <LinkedInButton variant="button" />
       ),
     },
     stats: [

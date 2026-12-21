@@ -248,7 +248,7 @@ export default function CasUsageIABTPPage() {
 
       {/* Introduction */}
       <section className="border-b border-slate-200 bg-white ofc-band">
-        <div className="prose prose-lg ofc-section-inner max-w-4xl prose-p:text-pretty sm:prose-p:text-justify sm:prose-p:hyphens-auto">
+        <div className="prose prose-lg ofc-section-inner max-w-4xl prose-p:text-pretty prose-p:text-left">
           <h2 className="font-display text-2xl font-bold text-slate-900">
             Pourquoi l'IA change la donne dans le BTP en 2026
           </h2>

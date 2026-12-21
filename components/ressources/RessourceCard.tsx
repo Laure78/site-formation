@@ -4,7 +4,14 @@ import { ArrowRight, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import type { RessourceCatalogEntry } from '@/lib/ressources-catalog';
 import { getRessourcePrimaryCta } from '@/lib/ressources-catalog';
-import { OFC_CARD } from '@/lib/ofc-interaction-classes';
+import {
+  OFC_CARD,
+  OFC_CARD_STATIC,
+  OFC_MEDIA_FRAME,
+  OFC_MEDIA_ZOOM,
+  OFC_NO_MEDIA_ZOOM,
+  OFC_RESOURCE_CARD,
+} from '@/lib/ofc-interaction-classes';
 
 const FORMAT_BADGE: Record<string, string> = {
   guide: 'Guide',
@@ -70,14 +77,20 @@ export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardPr
   );
 
   return (
-    <article className={`ressources-tuto-card ${OFC_CARD} flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm`}>
+    <article className={`ressources-tuto-card ${OFC_RESOURCE_CARD} ${OFC_CARD_STATIC} group ${OFC_CARD} flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm`}>
       {resource.image ? (
-        <div className="relative aspect-video bg-[#F2F2F2]">
+        <div
+          className={`${OFC_MEDIA_FRAME} ${resource.image.objectFit === 'contain' ? OFC_NO_MEDIA_ZOOM : ''} relative aspect-video bg-[#F2F2F2]`}
+        >
           <Image
             src={resource.image.src}
             alt={resource.image.alt}
             fill
-            className="object-contain"
+            className={
+              resource.image.objectFit === 'contain'
+                ? 'object-contain'
+                : `${OFC_MEDIA_ZOOM} object-cover`
+            }
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             quality={70}
             loading="lazy"

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { EnBref } from '@/app/components/EnBref';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait';
@@ -20,7 +19,6 @@ import {
   PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
   PUBLIC_HERO_INNER,
-  PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 
 type Props = {
@@ -43,8 +41,6 @@ type Props = {
 export function FormateurProfileHeroSection({
   formateur,
   h1Id,
-  enBrefId,
-  enBrefText,
   badge,
   h1,
   tagline,
@@ -79,11 +75,6 @@ export function FormateurProfileHeroSection({
               {h1}
             </h1>
             <p className="mt-2 text-lg font-semibold text-[#377CF3] text-pretty">{tagline}</p>
-            <EnBref
-              id={enBrefId}
-              text={enBrefText}
-              className="!mt-5 !border-[#377CF3]/15 !bg-white/95 !shadow-sm !ring-1 !ring-[#377CF3]/5"
-            />
             {introParagraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 48)} className={`${OFC_TYPE_BODY} mt-4 text-ofc-ink-muted`}>
                 {paragraph}
@@ -116,9 +107,7 @@ export function FormateurProfileHeroSection({
               )}
             </div>
           </div>
-          <div
-            className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} ${PUBLIC_HERO_MEDIA} max-w-[260px]`}
-          >
+          <div className={`${FORMATEUR_PROFILE_HERO_PORTRAIT_FRAME} relative mx-auto w-full max-w-[17.5rem] ofc-no-media-zoom`}>
             <FormateurPortraitView
               portrait={
                 formateur.portrait.kind === 'photo'
@@ -127,8 +116,8 @@ export function FormateurProfileHeroSection({
               }
               shape="portrait"
               size="lg"
+              fillFrame
               priority
-              className="w-full"
             />
           </div>
         </div>

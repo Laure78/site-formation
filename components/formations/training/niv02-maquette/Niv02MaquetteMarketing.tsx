@@ -159,13 +159,13 @@ export function Niv02MaquetteMarketing({
           </div>
 
           <div className="relative min-h-0 w-full">
-            <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
+            <figure className="ofc-media-frame overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm">
               <div className="relative aspect-video w-full">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  className="object-cover object-center"
+                  className="ofc-media-zoom object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />

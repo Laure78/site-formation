@@ -29,15 +29,15 @@ export function ParcoursMetierCard({ parcours: p, description }: ParcoursMetierC
 
   return (
     <article
-      className="group flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-sm ring-1 ring-slate-50 transition-shadow hover:shadow-md"
+      className="ofc-formation-card group flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-sm ring-1 ring-slate-50"
       aria-labelledby={`parcours-card-title-${p.id}`}
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-slate-100">
+      <div className="ofc-media-frame relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-slate-100">
         <Image
           src={image.src}
           alt={image.alt}
           fill
-          className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="ofc-media-zoom object-cover object-center"
           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
         />
       </div>

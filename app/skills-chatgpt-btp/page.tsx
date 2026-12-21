@@ -178,7 +178,7 @@ export default function SkillsChatgptBtpPage() {
               </a>
             </div>
           </div>
-          <figure className={`${PUBLIC_HERO_IMAGE_FRAME} bg-white`}>
+          <figure className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom bg-white`}>
             <Image
               src={SKILLS_CHATGPT_BTP_IMAGE.src}
               alt={SKILLS_CHATGPT_BTP_IMAGE.alt}

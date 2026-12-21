@@ -61,7 +61,7 @@ export function OfcYouTubeEmbed({
     <figure className={cn('w-full', className)}>
       <div
         className={cn(
-          'relative overflow-hidden bg-ofc-canvas',
+          'ofc-media-frame relative overflow-hidden bg-ofc-canvas',
           showFrame && 'rounded-xl ring-1 ring-ofc-border/70',
           aspectClassName ?? 'aspect-video',
         )}
@@ -88,7 +88,7 @@ export function OfcYouTubeEmbed({
                 title={poster.title}
                 width={poster.width}
                 height={poster.height}
-                className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                className="ofc-media-zoom h-full w-full object-cover"
                 sizes="(max-width: 1024px) 92vw, 420px"
                 priority={priority}
                 quality={priority ? 75 : 70}

@@ -137,6 +137,8 @@
   will-change: transform;
 }
 
+/* Motion vitrine (cartes, photos, icônes) : `app/styles/ofc-micro-interactions.css`. */
+
 /* ——— Désactive les entrées CSS hero quand GSAP prend le relais ——— */
 @media (prefers-reduced-motion: no-preference) {
   html[data-gsap-motion-ready] .accueil-hero-content > *:not(.accueil-hero-title) {

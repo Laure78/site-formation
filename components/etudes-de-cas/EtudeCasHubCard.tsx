@@ -14,15 +14,19 @@ export function EtudeCasHubCard({ etude, headingLevel = 'h2' }: EtudeCasHubCardP
   const TitleTag = headingLevel;
 
   return (
-    <article className={`${OFC_CARD} flex h-full flex-col overflow-hidden p-0`}>
-      <div className="relative aspect-[3/2] w-full bg-slate-100">
+    <article className={`${OFC_CARD} ofc-card--static ofc-editorial-card group flex h-full flex-col overflow-hidden p-0`}>
+      <div
+        className={`ofc-media-frame relative aspect-[3/2] w-full bg-slate-100 ${
+          etude.visualKind === 'illustration' ? 'ofc-no-media-zoom' : ''
+        }`}
+      >
         <Image
           src={etude.photo.src}
           alt={etude.photo.alt}
           title={etude.photo.title}
           width={etude.photo.width}
           height={etude.photo.height}
-          className="h-full w-full object-cover"
+          className={`${etude.visualKind === 'illustration' ? '' : 'ofc-media-zoom'} h-full w-full object-cover`}
           sizes="(max-width: 768px) 100vw, 560px"
           quality={75}
         />

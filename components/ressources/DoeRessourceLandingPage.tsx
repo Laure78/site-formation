@@ -159,7 +159,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
               </div>
             </div>
             <figure className={PUBLIC_HERO_MEDIA}>
-              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-[#F5F9FF]`}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom bg-[#F5F9FF]`}>
                 <Image
                   src={hero.src}
                   alt={hero.alt}

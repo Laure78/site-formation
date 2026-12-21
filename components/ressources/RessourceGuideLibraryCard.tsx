@@ -6,7 +6,16 @@ import { ArrowRight, Download } from 'lucide-react';
 import type { RessourceGuideEntry } from '@/lib/ressources-guides';
 import { getRessourcesHubGuideCover } from '@/lib/ressources-hub-photos';
 import { getPagePath, sendGa4Event, trackDownloadGuide } from '@/lib/ga4-analytics';
-import { OFC_CARD, OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
+import {
+  OFC_CARD,
+  OFC_CARD_STATIC,
+  OFC_CTA_PRIMARY,
+  OFC_CTA_SECONDARY,
+  OFC_MEDIA_FRAME,
+  OFC_MEDIA_ZOOM,
+  OFC_NO_MEDIA_ZOOM,
+  OFC_RESOURCE_CARD,
+} from '@/lib/ofc-interaction-classes';
 
 type Props = {
   guide: RessourceGuideEntry;
@@ -51,17 +60,19 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
   if (isRow) {
     return (
       <article
-        className={`ressources-guide-card ${OFC_CARD} flex h-full gap-3 overflow-hidden rounded-xl p-3 motion-reduce:transition-none sm:gap-4 sm:p-4`}
+        className={`ressources-guide-card ${OFC_RESOURCE_CARD} ${OFC_CARD_STATIC} group ${OFC_CARD} flex h-full gap-3 overflow-hidden rounded-xl p-3 motion-reduce:transition-none sm:gap-4 sm:p-4`}
       >
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#E2E8F0] sm:h-24 sm:w-24">
+        <div
+          className={`${OFC_MEDIA_FRAME} ${cover?.objectFit === 'contain' ? OFC_NO_MEDIA_ZOOM : ''} relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#E2E8F0] sm:h-24 sm:w-24`}
+        >
           {cover ? (
             <Image
               src={cover.src}
               alt={cover.alt}
               fill
-              className={
+              className={`${cover.objectFit === 'contain' ? '' : OFC_MEDIA_ZOOM} ${
                 cover.objectFit === 'contain' ? 'object-contain object-center' : 'object-cover object-center'
-              }
+              }`}
               sizes="96px"
               quality={75}
               loading="lazy"
@@ -113,17 +124,19 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
 
   return (
     <article
-      className={`ressources-guide-card ${OFC_CARD} flex h-full flex-col overflow-hidden motion-reduce:transition-none ${
+      className={`ressources-guide-card ${OFC_RESOURCE_CARD} ${OFC_CARD_STATIC} group ${OFC_CARD} flex h-full flex-col overflow-hidden motion-reduce:transition-none ${
         isFeatured ? 'rounded-2xl border-t-[3px] border-t-[#377CF3]' : 'rounded-xl'
       }`}
     >
-      <div className="relative aspect-video bg-[#E2E8F0]">
+      <div
+        className={`${OFC_MEDIA_FRAME} ${cover?.objectFit === 'contain' ? OFC_NO_MEDIA_ZOOM : ''} relative aspect-video bg-[#E2E8F0]`}
+      >
         {cover ? (
           <Image
             src={cover.src}
             alt={cover.alt}
             fill
-            className={`${
+            className={`${cover.objectFit === 'contain' ? '' : OFC_MEDIA_ZOOM} ${
               cover.objectFit === 'contain' ? 'object-contain p-2' : 'object-cover object-[center_22%]'
             }`}
             sizes={

@@ -3,10 +3,10 @@ export const FORMATEUR_PROFILE_EXPERTISE_CARD =
   'group rounded-2xl border border-[#DAE3F0] bg-white p-5 shadow-sm motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:border-[#377CF3]/35 motion-safe:hover:shadow-md motion-reduce:transition-none';
 
 export const FORMATEUR_PROFILE_FORMATION_CARD =
-  'flex flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm';
+  'group flex flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm';
 
 export const FORMATEUR_PROFILE_FORMATION_IMAGE_WRAPPER =
-  'relative aspect-[16/9] w-full overflow-hidden bg-[#F5F9FF]';
+  'ofc-media-frame relative aspect-[16/9] w-full overflow-hidden bg-[#F5F9FF]';
 
 export const FORMATEUR_PROFILE_TIMELINE_ITEM =
   'relative border-l-2 border-[#377CF3]/35 pl-6 last:pb-0';

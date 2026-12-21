@@ -139,7 +139,7 @@ export function RetoursFormationsEstpLandingPage() {
               <p className="mt-3 text-xs text-ofc-ink-muted">{EDUBIM_HERO.micro}</p>
             </RevealShell>
             <RevealShell className="flex flex-col items-center gap-4" delay={80}>
-              <figure className={`${PUBLIC_HERO_IMAGE_FRAME} w-full max-w-[280px] bg-white p-4`}>
+              <figure className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom w-full max-w-[280px] bg-white p-4`}>
                 <Image
                   src="/images/retours-formations/edubim-2026/logo-estp.webp"
                   alt={logoAlt}
@@ -150,7 +150,7 @@ export function RetoursFormationsEstpLandingPage() {
                   priority
                 />
               </figure>
-              <figure className={`${PUBLIC_HERO_IMAGE_FRAME} w-full max-w-[300px] bg-[#F5F9FF]`}>
+              <figure className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom w-full max-w-[300px] bg-[#F5F9FF]`}>
                 <Image
                   src="/images/retours-formations/edubim-2026/carrousel-cover.webp"
                   alt={coverAlt}

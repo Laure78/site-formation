@@ -370,7 +370,7 @@ export default async function BlogArticlePage({ params }: Props) {
                         {section.title}
                       </h2>
                     )}
-                    <p className="mt-2 text-slate-600 leading-relaxed text-pretty sm:text-justify sm:hyphens-auto">
+                    <p className="mt-2 text-slate-600 leading-relaxed text-pretty text-left">
                       {contentStr}
                     </p>
                   </>

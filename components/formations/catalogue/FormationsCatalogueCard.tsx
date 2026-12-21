@@ -54,7 +54,7 @@ export function FormationsCatalogueCard({
   return (
     <article
       id={catalogueCardAnchorId(entry.ref)}
-      className={`${OFC_CARD} relative flex h-full min-h-[28rem] cursor-pointer scroll-mt-28 flex-col overflow-hidden p-0 has-[[data-card-link]:focus-visible]:border-[rgba(55,124,243,0.45)] has-[[data-card-link]:focus-visible]:shadow-[0_0_0_3px_rgba(55,124,243,0.35)] ${
+      className={`${OFC_CARD} ofc-formation-card ofc-card--interactive relative flex h-full min-h-[28rem] cursor-pointer scroll-mt-28 flex-col overflow-hidden p-0 has-[[data-card-link]:focus-visible]:border-[rgba(55,124,243,0.45)] has-[[data-card-link]:focus-visible]:shadow-[0_0_0_3px_rgba(55,124,243,0.35)] ${
         highlighted ? 'border-ofc-accent/40 shadow-ofc-md ring-1 ring-ofc-accent/25' : ''
       } ${dimmed ? 'opacity-45' : ''}`}
     >
@@ -69,7 +69,7 @@ export function FormationsCatalogueCard({
 
       <div className="pointer-events-none relative z-0 flex h-full flex-1 flex-col">
         <figure className="relative">
-          <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+          <div className="ofc-media-frame ofc-no-media-zoom relative aspect-[16/9] overflow-hidden bg-slate-100">
             <Image
               src={visuel.src}
               alt={visuel.alt}

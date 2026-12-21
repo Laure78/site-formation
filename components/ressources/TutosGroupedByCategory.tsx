@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Download } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import type { TutoData } from '@/lib/tutos/types';
 import { TUTO_CATEGORY_META, TUTO_CATEGORY_ORDER, tutoDownloadLabel } from '@/lib/tutos/types';
+import { OFC_MEDIA_FRAME, OFC_MEDIA_ZOOM, OFC_NO_MEDIA_ZOOM } from '@/lib/ofc-interaction-classes';
 
 type BadgeMode = 'offert' | 'indexed';
 
@@ -40,7 +41,7 @@ function TutoCard({
           aria-hidden
         >
           <div
-            className={`relative w-full overflow-hidden ${squareHero ? 'aspect-square' : 'aspect-video'}`}
+            className={`${OFC_MEDIA_FRAME} ${squareHero ? '' : OFC_NO_MEDIA_ZOOM} relative w-full overflow-hidden ${squareHero ? 'aspect-square' : 'aspect-video'}`}
           >
             <Image
               src={tuto.heroImage.src}
@@ -48,8 +49,8 @@ function TutoCard({
               fill
               className={
                 squareHero
-                  ? 'object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
-                  : 'object-contain transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+                  ? `${OFC_MEDIA_ZOOM} object-cover`
+                  : 'object-contain'
               }
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             

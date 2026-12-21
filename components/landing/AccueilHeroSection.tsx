@@ -53,9 +53,9 @@ export function AccueilHeroSection() {
               className={styles.textLink}
             />
           </div>
-          <div className={styles.heroMedia}>
+          <div className={`${styles.heroMedia} ofc-media-frame overflow-hidden rounded-[12px]`}>
             <Image
-              className={styles.heroImage}
+              className={`${styles.heroImage} ofc-media-zoom`}
               src={photo.src}
               width={photo.width}
               height={photo.height}

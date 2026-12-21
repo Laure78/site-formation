@@ -12,15 +12,15 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
   const photo = PHOTOS.formationIaAppelsOffresDceBureau2026;
 
   return (
-    <aside className="overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
+    <aside className="group ofc-framed-block overflow-hidden rounded-2xl border border-ofc-border bg-white shadow-ofc-sm">
       <div className="grid gap-0 md:grid-cols-[minmax(240px,0.95fr)_minmax(0,1.35fr)]">
         {/* Visuel : cadrage sur les écrans DCE / IA (côté droit de la photo) */}
-        <div className="relative aspect-[16/10] self-stretch bg-ofc-canvas md:aspect-auto md:min-h-[260px]">
+        <div className="ofc-media-frame relative aspect-[16/10] self-stretch bg-ofc-canvas md:aspect-auto md:min-h-[260px]">
           <Image
             src={photo.src}
             alt={photo.alt}
             fill
-            className="object-cover object-[78%_40%] md:object-[68%_38%]"
+            className="ofc-media-zoom object-cover object-[78%_40%] md:object-[68%_38%]"
             sizes="(max-width: 768px) 100vw, 380px"
             quality={78}
           />

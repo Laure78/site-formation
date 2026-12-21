@@ -61,6 +61,11 @@ export const OFC_MOTION = {
   fast: 'var(--ofc-duration-fast)',
   base: 'var(--ofc-duration-base)',
   slow: 'var(--ofc-duration-slow)',
+  media: 'var(--ofc-duration-media)',
+  photoZoom: 'var(--ofc-photo-zoom)',
+  cardLift: 'var(--ofc-card-lift)',
+  iconScale: 'var(--ofc-icon-scale)',
+  arrowShift: 'var(--ofc-arrow-shift)',
   easeOut: 'var(--ofc-ease-out)',
   revealDistance: 'var(--ofc-reveal-distance)',
 } as const;

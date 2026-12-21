@@ -58,10 +58,10 @@ export function AProposStatsShowcase() {
           {STATS.map(({ Icon, value, label }) => (
             <div
               key={label}
-              className={`${OFC_CARD} group relative overflow-hidden bg-white/90 p-5 text-center`}
+              className={`${OFC_CARD} ofc-card--static group relative overflow-hidden bg-white/90 p-5 text-center`}
             >
               <div
-                className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#377CF3]/10 text-[#377CF3] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="ofc-icon-hover mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#377CF3]/10 text-[#377CF3]"
                 aria-hidden
               >
                 <Icon className="h-5 w-5" strokeWidth={1.75} />

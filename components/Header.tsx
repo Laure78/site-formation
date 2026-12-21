@@ -177,7 +177,7 @@ export function Header() {
   const brandLink = (
     <Link
       href={SITE.links.home}
-      className="site-header__brand flex min-w-0 shrink-0 items-center"
+      className="site-header__brand flex min-w-0 items-center"
     >
       {/* Affiché ~144–208 px — éviter srcset 2048 px. */}
       <Image
@@ -245,10 +245,11 @@ export function Header() {
         }}
         onPointerEnter={prefetchSearch}
         onFocus={prefetchSearch}
-        className="site-header__tool-btn"
+        className="site-header__tool-btn site-header__search-desktop"
         aria-label="Rechercher sur le site"
       >
         <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+        <span className="site-header__search-desktop-label">Rechercher</span>
       </button>
       <Link
         href={LINKS.contact}

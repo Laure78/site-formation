@@ -56,7 +56,7 @@ export function BlogArticleCard({
 
   return (
     <article
-      className={`${OFC_CARD} overflow-hidden ${
+      className={`${OFC_CARD} ofc-card--static ofc-editorial-card overflow-hidden ${
         highlighted ? 'border-2 border-[#377CF3] ring-1 ring-[#377CF3]/20' : ''
       }`}
     >

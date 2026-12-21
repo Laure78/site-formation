@@ -9,6 +9,7 @@ import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiersMaquetteRoute } from '@/lib/parcours-metiers-maquette-route';
 import { isCatalogueFormationFichePath } from '@/lib/training-maquette-formation-route';
+import { hasLocalVisualBreadcrumb } from '@/lib/local-visual-breadcrumb';
 
 /**
  * Fil d'Ariane visuel — injecté dans `app/layout.tsx` (toutes les pages sauf l'accueil / admin).
@@ -22,10 +23,12 @@ export function GlobalBreadcrumbs() {
   const pathNorm = pathname.replace(/\/$/, '') || '/';
   /** Fil intégré au hero des fiches catalogue maquette. */
   if (isCatalogueFormationFichePath(pathNorm)) return null;
-  /** Hub blog maquette — fil d’Ariane intégré au hero. */
-  if (pathNorm === '/blog' || pathNorm.startsWith('/blog/page/')) return null;
+  /** Pagination blog — fil intégré au hero. Le hub `/blog` n’a plus de fil local. */
+  if (pathNorm.startsWith('/blog/page/')) return null;
   /** Fiches formateurs — fil intégré au hero (évite le double fil). */
   if (/^\/formateurs\/[^/]+$/.test(pathNorm)) return null;
+  /** Pages avec fil visuel local — un seul fil à l’écran. */
+  if (hasLocalVisualBreadcrumb(pathNorm)) return null;
   /** Fil explicite — évite un écart d’hydratation sur le hub formateurs. */
   const items =
     pathNorm === '/formateurs'

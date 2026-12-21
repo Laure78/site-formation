@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Card, CardArrow } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { OFC_TYPE_H3 } from '@/lib/ofc-interaction-classes';
+import { OFC_MEDIA_FRAME, OFC_MEDIA_ZOOM, OFC_TYPE_H3 } from '@/lib/ofc-interaction-classes';
 
 type ResourceCardProps = {
   href: string;
@@ -26,14 +26,14 @@ export function ResourceCard({
   return (
     <Card href={href} className="group flex flex-col overflow-hidden p-0">
       {imageSrc ? (
-        <div className="relative aspect-[16/10] w-full bg-ofc-accent-soft">
+        <div className={`${OFC_MEDIA_FRAME} relative aspect-[16/10] w-full bg-ofc-accent-soft`}>
           <Image
             src={imageSrc}
             alt={imageAlt}
             fill
             loading="lazy"
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition duration-300 group-hover:scale-[1.02]"
+            className={`${OFC_MEDIA_ZOOM} object-cover`}
           />
         </div>
       ) : (

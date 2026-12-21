@@ -17,20 +17,20 @@ export function CasClientHubCard({ card, priority = false }: Props) {
     Boolean(card.problematique) || Boolean(card.solution) || Boolean(card.resultat);
 
   return (
-    <article className={`${OFC_CARD} group flex h-full flex-col overflow-hidden p-0`}>
+    <article className={`${OFC_CARD} ofc-editorial-card ofc-card--interactive group flex h-full flex-col overflow-hidden p-0`}>
       <Link
         href={card.href}
         className="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
         aria-label={ctaLabel}
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+        <div className="ofc-media-frame relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
           <Image
             src={card.photo.src}
             alt={card.photo.alt}
             title={card.photo.title}
             width={card.photo.width}
             height={card.photo.height}
-            className="h-full w-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
+            className="ofc-media-zoom h-full w-full object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
             quality={75}
             priority={priority}

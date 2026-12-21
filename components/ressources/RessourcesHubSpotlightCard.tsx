@@ -7,7 +7,15 @@ import {
   getRessourcePrimaryCta,
   getRessourceSpotlightBenefit,
 } from '@/lib/ressources-catalog';
-import { OFC_TYPE_BODY } from '@/lib/ofc-interaction-classes';
+import {
+  OFC_CARD,
+  OFC_CARD_STATIC,
+  OFC_MEDIA_FRAME,
+  OFC_MEDIA_ZOOM,
+  OFC_NO_MEDIA_ZOOM,
+  OFC_RESOURCE_CARD,
+  OFC_TYPE_BODY,
+} from '@/lib/ofc-interaction-classes';
 
 type Props = {
   resource: RessourceCatalogEntry;
@@ -44,14 +52,20 @@ export function RessourcesHubSpotlightCard({ resource }: Props) {
     );
 
   return (
-    <article className="ressources-spotlight-card flex h-full flex-col rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm sm:p-5">
+    <article className={`ressources-spotlight-card ${OFC_RESOURCE_CARD} ${OFC_CARD_STATIC} group ${OFC_CARD} flex h-full flex-col rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm sm:p-5`}>
       {resource.image ? (
-        <div className="relative mb-3 hidden aspect-[5/3] overflow-hidden rounded-lg bg-[#F2F2F2] sm:block">
+        <div
+          className={`${OFC_MEDIA_FRAME} ${resource.image.objectFit === 'contain' ? OFC_NO_MEDIA_ZOOM : ''} relative mb-3 hidden aspect-[5/3] overflow-hidden rounded-lg bg-[#F2F2F2] sm:block`}
+        >
           <Image
             src={resource.image.src}
             alt={resource.image.alt}
             fill
-            className="object-contain object-left"
+            className={
+              resource.image.objectFit === 'contain'
+                ? 'object-contain object-left'
+                : `${OFC_MEDIA_ZOOM} object-cover object-center`
+            }
             sizes="(max-width: 1024px) 33vw, 320px"
             quality={70}
           />

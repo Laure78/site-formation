@@ -76,7 +76,7 @@ export function AProposPageHero() {
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
-              className="h-auto w-full object-cover"
+              className="ofc-media-zoom h-auto w-full object-cover"
               sizes="(max-width: 1024px) 90vw, 480px"
               priority
               quality={85}

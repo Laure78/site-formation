@@ -315,10 +315,10 @@ export default function FormationIaBtpPillarPage() {
       <TrustLogosBand />
 
       <article
-        className={`${OFC_PAGE_ARTICLE_NARROW} prose prose-slate max-w-none prose-headings:font-display prose-a:text-[var(--accent)] prose-p:text-pretty sm:prose-p:text-justify sm:prose-p:hyphens-auto`}
+        className={`${OFC_PAGE_ARTICLE_NARROW} prose prose-slate max-w-none prose-headings:font-display prose-a:text-[var(--accent)] prose-p:text-pretty prose-p:text-left`}
       >
         <section id="definition" className="not-prose scroll-mt-24">
-          <Reveal as="div" className="space-y-5 text-base leading-relaxed text-slate-700 text-pretty sm:text-justify sm:hyphens-auto">
+          <Reveal as="div" className="space-y-5 text-base leading-relaxed text-slate-700 text-pretty text-left">
             <h2 className="font-display text-2xl font-bold text-slate-900">
               Qu&apos;est-ce qu&apos;une formation IA pour le BTP ?
             </h2>
@@ -357,7 +357,7 @@ export default function FormationIaBtpPillarPage() {
         </section>
 
         <section id="probleme" className="not-prose mt-10 scroll-mt-24">
-          <Reveal as="div" className="space-y-5 text-base leading-relaxed text-slate-700 text-pretty sm:text-justify sm:hyphens-auto">
+          <Reveal as="div" className="space-y-5 text-base leading-relaxed text-slate-700 text-pretty text-left">
           <h2 className="font-display text-2xl font-bold text-slate-900">
             Pourquoi les PME du bâtiment perdent du temps sur l&apos;administratif
           </h2>
@@ -533,7 +533,7 @@ export default function FormationIaBtpPillarPage() {
         </section>
 
         <section id="cas-usage" className="not-prose mt-10 scroll-mt-24">
-          <Reveal as="div" className="space-y-5 text-base leading-relaxed text-slate-700 text-pretty sm:text-justify sm:hyphens-auto">
+          <Reveal as="div" className="space-y-5 text-base leading-relaxed text-slate-700 text-pretty text-left">
             <h2 className="font-display text-2xl font-bold text-slate-900">
               Cas d&apos;usage : comment utiliser l&apos;IA dans une entreprise du bâtiment
             </h2>

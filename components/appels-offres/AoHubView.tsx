@@ -29,7 +29,7 @@ import {
   PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
   PUBLIC_HERO_IMAGE_FRAME,
-  PUBLIC_HERO_INNER,
+  PUBLIC_HERO_INNER_COMPACT,
   PUBLIC_HERO_LEAD,
   PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
@@ -113,7 +113,7 @@ export function AoHubView({
       <JsonLd data={getFAQSchema(faq)} />
 
       <PublicHeroFrame>
-        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+        <div className={`${PUBLIC_HERO_INNER_COMPACT} ${PUBLIC_HERO_GRID}`}>
           <div className={PUBLIC_HERO_COPY}>
             <p className={PUBLIC_HERO_EYEBROW}>
               Veille marchés publics
@@ -147,7 +147,7 @@ export function AoHubView({
                 alt={heroPhoto.alt}
                 width={heroPhoto.width}
                 height={heroPhoto.height}
-                className="h-auto w-full object-cover"
+                className="ofc-media-zoom h-auto w-full object-cover"
                 sizes="440px"
                 priority
                 quality={75}

@@ -7,16 +7,16 @@ export function FormationsCatalogueConversionRdv() {
 
   return (
     <aside
-      className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_32px_rgba(15,23,42,0.06)]"
+      className="group ofc-framed-block overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_32px_rgba(15,23,42,0.06)]"
       aria-labelledby="catalogue-rdv-aside-title"
     >
-      <div className="relative aspect-[4/3] max-h-52 w-full overflow-hidden bg-[#EAF3FF] sm:max-h-none sm:aspect-[16/10]">
+      <div className="ofc-media-frame relative aspect-[4/3] max-h-52 w-full overflow-hidden bg-[#EAF3FF] sm:max-h-none sm:aspect-[16/10]">
         <Image
           src={portrait.src}
           alt={portrait.alt}
           width={portrait.width}
           height={portrait.height}
-          className="h-full w-full object-cover object-[center_20%]"
+          className="ofc-media-zoom h-full w-full object-cover object-[center_20%]"
           sizes="(max-width: 1024px) 100vw, 400px"
         />
       </div>

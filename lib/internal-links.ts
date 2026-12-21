@@ -585,6 +585,8 @@ export const LINKS = {
   guideSkillIaConducteurTravaux: '/blog/guide-skill-ia-conducteur-travaux-btp',
   /** Hub Ressources — index général (tutos, guides…) */
   ressources: '/ressources',
+  /** Ancre hub — section « Tous les guides et outils ». */
+  ressourcesGuidesMetiers: '/ressources#guides-metiers',
   /** Index ressources IA BTP (guides & articles) */
   ressourcesIaBtp: '/ressources/ia-btp',
   /** Bibliothèque skills Claude BTP — téléchargements .skill et .md */

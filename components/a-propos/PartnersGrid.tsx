@@ -90,16 +90,18 @@ export function PartnersGrid() {
                   Étude de cas FFB &amp; CSFE →
                 </Link>
               </div>
-              <Image
-                src={PHOTOS.rencontresArtisansIaFfbBtp.src}
-                alt={PHOTOS.rencontresArtisansIaFfbBtp.alt}
-                width={PHOTOS.rencontresArtisansIaFfbBtp.width}
-                height={PHOTOS.rencontresArtisansIaFfbBtp.height}
-                className="h-full w-full rounded-xl object-cover shadow-lg transition-transform duration-500 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100"
-                sizes={IMAGE_SIZES.cardHalf}
-                loading="lazy"
-                quality={70}
-              />
+              <div className="ofc-media-frame group overflow-hidden rounded-xl shadow-lg">
+                <Image
+                  src={PHOTOS.rencontresArtisansIaFfbBtp.src}
+                  alt={PHOTOS.rencontresArtisansIaFfbBtp.alt}
+                  width={PHOTOS.rencontresArtisansIaFfbBtp.width}
+                  height={PHOTOS.rencontresArtisansIaFfbBtp.height}
+                  className="ofc-media-zoom h-full w-full object-cover"
+                  sizes={IMAGE_SIZES.cardHalf}
+                  loading="lazy"
+                  quality={70}
+                />
+              </div>
             </div>
           </article>
         </Reveal>

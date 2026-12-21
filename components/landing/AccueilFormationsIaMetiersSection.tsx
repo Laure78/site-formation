@@ -75,8 +75,8 @@ export function AccueilFormationsIaMetiersSection() {
           staggerMs={50}
         >
           {CLUSTER_BLOCKS.map(({ href, title, desc, Icon }) => (
-            <Link key={href} href={href} className={`${OFC_CARD} group flex h-full flex-col p-6`}>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+            <Link key={href} href={href} className={`${OFC_CARD} ofc-card--interactive group flex h-full flex-col p-6`}>
+              <span className="ofc-icon-hover flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
                 <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </span>
               <h3 className="mt-4 font-display text-lg font-bold text-slate-900 group-hover:text-[var(--accent)]">

@@ -63,18 +63,18 @@ export function ParcoursModuleCard({
 
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm ring-1 transition-shadow hover:shadow-md ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm ring-1 transition-shadow hover:shadow-md ${
         checked ? 'border-[#377CF3] ring-[#377CF3]/25' : 'border-slate-200 ring-slate-50'
       } ${illustration ? 'p-0' : 'p-5'}`}
       aria-labelledby={titleId}
     >
       {illustration ? (
-        <div className="relative h-40 w-full shrink-0 bg-slate-100">
+        <div className="ofc-media-frame relative h-40 w-full shrink-0 overflow-hidden bg-slate-100">
           <Image
             src={illustration.src}
             alt={illustration.alt}
             fill
-            className="object-cover object-center"
+            className="ofc-media-zoom object-cover object-center"
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
             loading="lazy"
           />

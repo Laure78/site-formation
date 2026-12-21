@@ -31,7 +31,7 @@ export function FormateurMaquetteHubCard({ formateur, portraitPriority = false }
 
   return (
     <article
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:border-[#377CF3]/35 motion-safe:hover:shadow-md motion-reduce:transition-none"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#DAE3F0] bg-white shadow-sm"
       aria-labelledby={`hub-card-${formateur.id}-name`}
       data-formateur-hub-card={formateur.id}
     >

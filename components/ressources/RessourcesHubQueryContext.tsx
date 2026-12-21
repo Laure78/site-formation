@@ -64,8 +64,9 @@ export function RessourcesHubQueryProvider({
         params.delete('q');
       }
       const qs = params.toString();
-      const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-      const current = `${window.location.pathname}${window.location.search}`;
+      const hash = window.location.hash;
+      const next = `${qs ? `${window.location.pathname}?${qs}` : window.location.pathname}${hash}`;
+      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (next !== current) {
         window.history.replaceState(null, '', next);
       }

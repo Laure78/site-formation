@@ -23,8 +23,8 @@ type RevealTag =
   | 'figure';
 
 const EASE_REVEAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const DEFAULT_DISTANCE = 24;
-const DEFAULT_DURATION = 0.6;
+const DEFAULT_DISTANCE = 12;
+const DEFAULT_DURATION = 0.35;
 
 /**
  * `delay` historique = millisecondes (ex. `delay={80}`).
@@ -91,11 +91,11 @@ const motionTags = {
 } as const;
 
 /**
- * Apparition au défilement (opacity 0→1, y→0, 0,6 s).
+ * Apparition au défilement (translation légère, contenu déjà visible).
  *
  * - `once: true`, `amount: 0.2`
  * - `prefers-reduced-motion` → pas d’animation, contenu visible
- * - Pas de CLS : seuls opacity / transform
+ * - Pas d’opacity 0 : le hero reste lisible sans attendre JavaScript
  */
 export function Reveal({
   children,
@@ -142,7 +142,7 @@ export function Reveal({
   const motionProps = {
     className: className.trim() || undefined,
     style,
-    initial: { opacity: 0, y: distance },
+    initial: { opacity: 1, y: Math.min(distance, 12) },
     whileInView: { opacity: 1, y: 0 },
     viewport: {
       once: true,

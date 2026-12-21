@@ -15,6 +15,7 @@ import {
   Search,
   UserRound,
   Wallet,
+  Wrench,
   X,
 } from 'lucide-react';
 import type { SiteSearchKind, SiteSearchScope } from '@/lib/site-search-labels';
@@ -39,6 +40,7 @@ const KIND_ICON: Record<SiteSearchKind, typeof Search> = {
   formateur: UserRound,
   'cas-client': Briefcase,
   financement: Wallet,
+  outil: Wrench,
 };
 
 const PAGE_SIZE = 8;

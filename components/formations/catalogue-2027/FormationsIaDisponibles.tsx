@@ -20,14 +20,14 @@ export function FormationsIaDisponibles() {
           Les formations IA BTP
         </h2>
         <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#377CF3]" aria-hidden />
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
           {catalogueProgrammeCount} programmes Qualiopi en présentiel en Île-de-France. Recherchez
           par mot-clé, puis affinez si besoin.
         </p>
       </div>
 
       <CatalogueFiltersProvider>
-        <div className="mt-8">
+        <div className="mt-5">
           <FormationsCatalogueToolbar />
         </div>
         <FormationsCatalogueFilteredGrid />

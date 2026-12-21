@@ -59,13 +59,13 @@ export function AccueilFormationsCatalogueSection() {
                   {f.description}
                 </p>
               </div>
-              <div className="accueil-maquette-card__media relative w-full shrink-0 overflow-hidden">
+              <div className="accueil-maquette-card__media ofc-media-frame relative w-full shrink-0 overflow-hidden">
                 <Image
                   src={f.imageSrc}
                   alt={f.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center motion-reduce:transition-none"
+                  className="ofc-media-zoom object-cover object-center motion-reduce:transition-none"
                 />
                 <span className="absolute bottom-2 right-2">
                   <AccueilMaquetteArrowButton className="!h-9 !w-9" />

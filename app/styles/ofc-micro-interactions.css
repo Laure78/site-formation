@@ -1,0 +1,155 @@
+/**
+ * Micro-interactions OFC — cartes, photos, icônes, CTA flèche.
+ * Transform / opacity / border-color uniquement. Hover souris seulement.
+ * Tokens : `app/globals.css` (`--ofc-duration-*`, `--ofc-photo-zoom`, `--ofc-ease-out`).
+ * Zoom uniquement sur `.ofc-media-zoom` (opt-in) — pas sur toutes les images du cadre.
+ */
+
+.ofc-media-frame {
+  overflow: hidden;
+}
+
+.ofc-media-zoom {
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform var(--ofc-duration-media, 350ms) var(--ofc-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94));
+}
+
+.ofc-no-media-zoom .ofc-media-zoom,
+.ofc-media-frame.ofc-no-media-zoom .ofc-media-zoom {
+  transform: none;
+  transition: none;
+}
+
+.ofc-icon-hover {
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform var(--ofc-duration-base, 250ms) var(--ofc-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94));
+}
+
+.ofc-card__arrow,
+.ofc-cta__arrow {
+  transition: transform var(--ofc-duration-base, 250ms) var(--ofc-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94));
+}
+
+/* Cartes interactives — lift 4 px, bordure accent, ombre discrète. */
+.ofc-nav-card,
+.ofc-formation-card.ofc-card--interactive,
+.ofc-resource-card.ofc-card--interactive,
+.ofc-editorial-card.ofc-card--interactive,
+.ofc-card.ofc-card--interactive {
+  transition:
+    transform var(--ofc-duration-base, 250ms) var(--ofc-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94)),
+    box-shadow var(--ofc-duration-base, 250ms) var(--ofc-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94)),
+    border-color var(--ofc-duration-base, 250ms) var(--ofc-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94));
+}
+
+.ofc-nav-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+}
+
+.ofc-nav-card:focus-visible,
+.ofc-card--interactive:focus-visible,
+a.ofc-card:focus-visible {
+  outline: 3px solid rgba(55, 124, 243, 0.4);
+  outline-offset: 3px;
+  border-color: #377cf3;
+}
+
+.ofc-card--static:hover,
+.ofc-card--static:active,
+.ofc-card--static:focus-within {
+  transform: none;
+}
+
+.ofc-framed-block {
+  /* Blocs informatifs : pas d’élévation (ne doivent pas ressembler à des boutons). */
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ofc-media-frame:hover .ofc-media-zoom,
+  .ofc-media-frame:focus-within .ofc-media-zoom,
+  .group:hover .ofc-media-zoom,
+  .group:focus-within .ofc-media-zoom,
+  .ofc-card:hover .ofc-media-zoom,
+  .ofc-card:focus-within .ofc-media-zoom,
+  .ofc-nav-card:hover .ofc-media-zoom,
+  .ofc-cas-usage-card:hover .ofc-media-zoom {
+    transform: scale(var(--ofc-photo-zoom, 1.03));
+  }
+
+  .ofc-no-media-zoom:hover .ofc-media-zoom,
+  .ofc-media-frame.ofc-no-media-zoom:hover .ofc-media-zoom,
+  .ofc-media-frame.ofc-no-media-zoom:focus-within .ofc-media-zoom,
+  .group:hover .ofc-no-media-zoom .ofc-media-zoom,
+  .ofc-card:hover .ofc-no-media-zoom .ofc-media-zoom {
+    transform: none;
+  }
+
+  a.ofc-card:hover,
+  .ofc-card.ofc-card--interactive:hover,
+  .ofc-nav-card:hover,
+  .ofc-formation-card.ofc-card--interactive:hover,
+  .ofc-resource-card.ofc-card--interactive:hover,
+  .ofc-editorial-card.ofc-card--interactive:hover {
+    transform: translateY(-4px);
+    border-color: #377cf3;
+    box-shadow: var(--shadow-ofc-card-hover, 0 2px 8px rgba(15, 23, 42, 0.05), 0 12px 28px rgba(30, 58, 95, 0.08));
+  }
+
+  .ofc-nav-card:hover .ofc-icon-hover,
+  .ofc-nav-card:focus-visible .ofc-icon-hover,
+  a.ofc-card:hover .ofc-icon-hover,
+  .ofc-card:hover .ofc-icon-hover,
+  .ofc-card--interactive:hover .ofc-icon-hover,
+  .group:hover .ofc-icon-hover,
+  .group:focus-within .ofc-icon-hover,
+  li:hover > .ofc-icon-hover,
+  .ofc-framed-block:hover .ofc-icon-hover {
+    transform: scale(var(--ofc-icon-scale, 1.05));
+  }
+
+  .ofc-nav-card:hover .ofc-card__arrow,
+  .ofc-nav-card:hover .ofc-cta__arrow,
+  .ofc-nav-card:focus-visible .ofc-card__arrow,
+  a.ofc-card:hover .ofc-card__arrow,
+  .ofc-card:hover .ofc-card__arrow,
+  .ofc-card--interactive:hover .ofc-card__arrow,
+  .ofc-cta-with-arrow:hover .ofc-cta__arrow {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ofc-media-zoom,
+  .ofc-media-frame:hover .ofc-media-zoom,
+  .group:hover .ofc-media-zoom,
+  .ofc-card:hover .ofc-media-zoom,
+  .ofc-nav-card,
+  .ofc-nav-card:hover,
+  .ofc-icon-hover,
+  .ofc-nav-card:hover .ofc-icon-hover,
+  .ofc-card:hover .ofc-icon-hover,
+  .group:hover .ofc-icon-hover,
+  li:hover > .ofc-icon-hover,
+  .ofc-framed-block:hover .ofc-icon-hover,
+  .ofc-card__arrow,
+  .ofc-cta__arrow,
+  .ofc-nav-card:hover .ofc-card__arrow,
+  .ofc-nav-card:hover .ofc-cta__arrow,
+  a.ofc-card:hover,
+  .ofc-card--interactive:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}

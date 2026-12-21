@@ -157,7 +157,7 @@ export function CharteIaBtpGuidePage() {
                 </a>
               </p>
               <figure className="mt-8 max-w-xs lg:hidden">
-                <div className={PUBLIC_HERO_IMAGE_FRAME}>
+                <div className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom`}>
                   <Image
                     src={cover.src}
                     alt={cover.alt}
@@ -175,7 +175,7 @@ export function CharteIaBtpGuidePage() {
               </figure>
             </div>
             <figure className={`${PUBLIC_HERO_MEDIA} hidden lg:sticky lg:top-28 lg:block`}>
-              <div className={PUBLIC_HERO_IMAGE_FRAME}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom`}>
                 <Image
                   src={cover.src}
                   alt={cover.alt}

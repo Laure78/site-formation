@@ -20,6 +20,9 @@ export const PUBLIC_HERO_MESH_CLASS = 'pointer-events-none absolute inset-0 opac
 /** Conteneur + rythme vertical de la référence. */
 export const PUBLIC_HERO_INNER = `${OFC_SECTION_INNER} relative py-8 md:py-10 lg:py-12`;
 
+/** Hero catalogue / outil — accès plus rapide aux résultats. */
+export const PUBLIC_HERO_INNER_COMPACT = `${OFC_SECTION_INNER} relative py-6 md:py-7 lg:py-8`;
+
 /** Grille deux colonnes (texte puis visuel). */
 export const PUBLIC_HERO_GRID =
   'grid items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10';
@@ -47,7 +50,7 @@ export const PUBLIC_HERO_MEDIA = 'relative mx-auto w-full max-w-md lg:max-w-lg';
 
 /** Encadrement image — proportions laissées au visuel d’origine. */
 export const PUBLIC_HERO_IMAGE_FRAME =
-  'relative overflow-hidden rounded-[12px] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80';
+  'ofc-media-frame relative overflow-hidden rounded-[12px] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80';
 
 export const PUBLIC_HERO_IMAGE =
-  'h-full w-full object-cover object-center';
+  'ofc-media-zoom h-full w-full object-cover object-center';

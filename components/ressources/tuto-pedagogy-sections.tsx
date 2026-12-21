@@ -15,7 +15,7 @@ export function TutoContentBlock({ block }: { block: TutoBlock }) {
   switch (block.kind) {
     case 'paragraph':
       return (
-        <p className="mt-4 text-slate-700 leading-relaxed text-pretty sm:text-justify sm:hyphens-auto">
+        <p className="mt-4 text-slate-700 leading-relaxed text-pretty text-left">
           {block.text}
         </p>
       );

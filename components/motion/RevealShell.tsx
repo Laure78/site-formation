@@ -46,7 +46,7 @@ export function RevealShell({
   className = '',
   as = 'div',
   delay = 0,
-  distance = 8,
+  distance = 12,
   style,
   ...rest
 }: RevealShellProps) {
@@ -74,7 +74,7 @@ export function RevealGroupShell({
   children,
   className = '',
   staggerMs = 60,
-  distance = 8,
+  distance = 12,
   as = 'div',
   itemAs,
   ...rest

@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { OFC_CARD, OFC_CARD_ARROW } from '@/lib/ofc-interaction-classes';
+import {
+  OFC_CARD,
+  OFC_CARD_ARROW,
+  OFC_CARD_INTERACTIVE,
+  OFC_CARD_STATIC,
+} from '@/lib/ofc-interaction-classes';
 
 type CardProps = {
   children: ReactNode;
@@ -16,7 +21,12 @@ type CardProps = {
  * Hover : translateY + ombre + bordure — géré par `.ofc-card`.
  */
 export function Card({ children, className, href, title, 'aria-label': ariaLabel }: CardProps) {
-  const classes = cn(OFC_CARD, 'block h-full', className);
+  const classes = cn(
+    OFC_CARD,
+    href ? `group ${OFC_CARD_INTERACTIVE}` : OFC_CARD_STATIC,
+    'block h-full',
+    className,
+  );
 
   if (href) {
     return (

@@ -130,7 +130,7 @@ export default function GuideMaitriseOeuvreIaPage() {
                 alt={THUMB.alt}
                 width={THUMB.width}
                 height={THUMB.height}
-                className="h-auto w-full object-cover"
+                className="ofc-media-zoom h-auto w-full object-cover"
                 sizes="(max-width: 1024px) 320px, 360px"
                 priority
                 quality={75}

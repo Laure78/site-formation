@@ -202,8 +202,10 @@ export function PillarPageHero({
                 <div
                   className={`${
                     sideImage.circular
-                      ? 'overflow-hidden rounded-full shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80'
-                      : PUBLIC_HERO_IMAGE_FRAME
+                      ? 'ofc-no-media-zoom overflow-hidden rounded-full shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80'
+                      : `${PUBLIC_HERO_IMAGE_FRAME}${
+                          sideImage.objectFit === 'contain' ? ' ofc-no-media-zoom' : ''
+                        }`
                   }${sideImage.animated ? ' a-propos-hero-portrait' : ''}`}
                 >
                   <Image
@@ -212,7 +214,9 @@ export function PillarPageHero({
                     width={sideImage.width}
                     height={sideImage.height}
                     className={`h-auto w-full ${
-                      sideImage.objectFit === 'contain' || sideImage.circular ? 'object-contain' : 'object-cover'
+                      sideImage.objectFit === 'contain' || sideImage.circular
+                        ? 'object-contain'
+                        : 'ofc-media-zoom object-cover'
                     }`}
                     sizes="(max-width: 1024px) 90vw, 480px"
                     priority

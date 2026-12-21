@@ -4,8 +4,9 @@ export const SITE_SEARCH_SUGGESTIONS: readonly string[] = [
   'Formation ChatGPT BTP',
   'Formation IA conducteur de travaux',
   'Analyser un DCE',
+  'CCTP',
   'Rédiger un mémoire technique',
-  'Financement OPCO',
+  'Financement Constructys',
   'Formation IA BTP à Lyon',
   'Guide IA BTP',
 ] as const;

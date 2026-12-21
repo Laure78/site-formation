@@ -65,10 +65,8 @@ import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
   PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
-  PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
-  PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 import { getFormateurProfileSeoBySlug } from '@/lib/formateurs/formateur-profile-seo-metadata';
 import { clampMetaDescription } from '@/lib/meta-description';
@@ -447,9 +445,14 @@ export default async function FormateurProfilPage({ params }: Props) {
                 <p className="mt-3 text-sm text-ofc-ink-muted">{formateur.modalite}</p>
               ) : null}
             </div>
-            <div className={`${PUBLIC_HERO_MEDIA} max-w-[280px]`}>
-              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-white p-1.5`}>
-                <FormateurPortraitView portrait={formateur.portrait} shape="portrait" priority />
+            <div className="relative mx-auto w-full max-w-[17.5rem]">
+              <div className="relative aspect-[7/9] w-full overflow-hidden rounded-[12px] bg-[#F5F9FF] shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80 ofc-no-media-zoom">
+                <FormateurPortraitView
+                  portrait={formateur.portrait}
+                  shape="portrait"
+                  fillFrame
+                  priority
+                />
               </div>
             </div>
           </div>

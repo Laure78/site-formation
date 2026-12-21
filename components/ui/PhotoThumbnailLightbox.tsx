@@ -71,13 +71,13 @@ export function PhotoThumbnailLightbox({
           aria-expanded={open}
           aria-label={caption ? `Agrandir : ${caption}` : `Agrandir l’illustration — ${alt}`}
         >
-          <span className="relative block h-full w-full overflow-hidden rounded-md">
+          <span className="ofc-media-frame relative block h-full w-full overflow-hidden rounded-md">
             <Image
               src={src}
               alt={alt}
               title={title}
               fill
-              className="object-cover transition group-hover:scale-[1.02]"
+              className="ofc-media-zoom object-cover"
               sizes={`${thumbnailWidth}px`}
               priority={priority}
               quality={82}

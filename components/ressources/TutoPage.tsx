@@ -57,7 +57,7 @@ function Block({ block }: { block: TutoBlock }) {
   switch (block.kind) {
     case 'paragraph':
       return (
-        <p className="mt-4 text-slate-700 leading-relaxed text-pretty sm:text-justify sm:hyphens-auto">
+        <p className="mt-4 text-slate-700 leading-relaxed text-pretty text-left">
           {block.text}
         </p>
       );
@@ -473,7 +473,7 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
                   className={
                     tuto.heroImage.width > tuto.heroImage.height
                       ? PUBLIC_HERO_IMAGE_FRAME
-                      : 'overflow-hidden rounded-full shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80'
+                      : 'ofc-no-media-zoom overflow-hidden rounded-full shadow-[0_20px_50px_-24px_rgba(9,35,77,0.35)] ring-1 ring-[#DCE4EF]/80'
                   }
                 >
                   <Image
@@ -481,7 +481,9 @@ export function TutoPage({ tuto }: { tuto: TutoData }) {
                     alt={tuto.heroImage.alt}
                     width={tuto.heroImage.width}
                     height={tuto.heroImage.height}
-                    className="h-auto w-full object-cover"
+                    className={`${
+                      tuto.heroImage.width > tuto.heroImage.height ? 'ofc-media-zoom ' : ''
+                    }h-auto w-full object-cover`}
                     sizes="(max-width: 1024px) 100vw, 420px"
                     priority
                   

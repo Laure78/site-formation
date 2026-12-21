@@ -85,15 +85,15 @@ export function AccueilFormationsIaMaquetteSection() {
             <Link
               key={f.code}
               href={f.href}
-              className="accueil-maquette-card--interactive group flex h-full flex-col overflow-hidden rounded-xl border border-[#DAE3F0] bg-white shadow-sm motion-reduce:transition-none"
+              className="accueil-maquette-card--interactive ofc-formation-card group flex h-full flex-col overflow-hidden rounded-xl border border-[#DAE3F0] bg-white shadow-sm motion-reduce:transition-none"
             >
-              <div className="accueil-maquette-card__media relative aspect-[16/9] w-full overflow-hidden bg-[#F5F9FF]">
+              <div className="accueil-maquette-card__media ofc-media-frame relative aspect-[16/9] w-full overflow-hidden bg-[#F5F9FF]">
                 <Image
                   src={f.imageSrc}
                   alt={f.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center"
+                  className="ofc-media-zoom object-cover object-center"
                 />
               </div>
               <div className="flex flex-1 flex-col p-4">

@@ -370,8 +370,26 @@ function collectDocuments(): SiteSearchDocument[] {
     title: 'Diagnostic IA BTP',
     description: 'Auto-diagnostic des usages IA en entreprise BTP.',
     href: LINKS.diagnostic,
-    kind: 'page',
+    kind: 'outil',
     keywords: 'diagnostic ia btp',
+  });
+
+  pushDoc(docs, {
+    id: 'page-outils-ia-btp',
+    title: 'Outils IA BTP',
+    description: 'Outils interactifs pour les usages IA dans le BTP.',
+    href: LINKS.outilsIaBtp,
+    kind: 'outil',
+    keywords: 'outils ia btp diagnostic checklist',
+  });
+
+  pushDoc(docs, {
+    id: 'page-checklist-ia-btp',
+    title: 'Checklist IA BTP',
+    description: 'Checklist pour cadrer les usages IA en entreprise BTP.',
+    href: LINKS.checklist,
+    kind: 'outil',
+    keywords: 'checklist ia btp',
   });
 
   pushDoc(docs, {
@@ -398,7 +416,7 @@ function collectDocuments(): SiteSearchDocument[] {
     title: 'Veille des appels d’offres BTP',
     description: 'Veille des marchés publics de travaux et d’ingénierie. Ce n’est pas une formation.',
     href: LINKS.appelsOffres,
-    kind: 'page',
+    kind: 'outil',
     keywords: 'appels offres ao veille boamp',
   });
 

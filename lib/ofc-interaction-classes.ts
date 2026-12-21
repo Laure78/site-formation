@@ -25,7 +25,7 @@ export const OFC_EYEBROW = 'ofc-eyebrow';
 export const OFC_READ_WIDTH = 'ofc-read-width';
 export const OFC_READ_WIDTH_WIDE = 'ofc-read-width-wide';
 
-/** Paragraphes éditoriaux justifiés (sm+) — voir `.ofc-editorial` dans `globals.css`. */
+/** Paragraphes éditoriaux alignés à gauche — voir `.ofc-editorial` dans `globals.css`. */
 export const OFC_EDITORIAL = 'ofc-editorial';
 
 /** Cartes formations, métiers, articles — relief premium, lift −6px, halo bleu (250 ms). */
@@ -72,3 +72,43 @@ export const OFC_PROBLEM_SOLUTION_CARD = 'ofc-problem-solution-card';
 
 /** Étapes HowTo (5 cas d'usage). */
 export const OFC_HOWTO_STEP = 'ofc-howto-step';
+
+/** Cadre photo — overflow + zoom au survol du cadre / de la carte (`.ofc-media-zoom`). */
+export const OFC_MEDIA_FRAME = 'ofc-media-frame';
+
+/** Image ou illustration — zoom 1.03, 350 ms, reduced-motion = fixe. */
+export const OFC_MEDIA_ZOOM = 'ofc-media-zoom';
+
+/** Désactive le zoom (logos, captures, couvertures à lire). */
+export const OFC_NO_MEDIA_ZOOM = 'ofc-no-media-zoom';
+
+/** Bloc encadré informatif — pas d’élévation au survol. */
+export const OFC_FRAMED_BLOCK = 'ofc-framed-block';
+
+/** Icône dans une carte interactive — scale 1.05 au survol du parent. */
+export const OFC_ICON_HOVER = 'ofc-icon-hover';
+
+/** Carte de navigation entièrement cliquable (un seul lien). */
+export const OFC_NAV_CARD = 'ofc-nav-card group';
+
+/** Carte formation. */
+export const OFC_FORMATION_CARD = 'ofc-formation-card';
+
+/** Carte ressource. */
+export const OFC_RESOURCE_CARD = 'ofc-resource-card';
+
+/** Carte éditoriale (blog, cas clients). */
+export const OFC_EDITORIAL_CARD = 'ofc-editorial-card';
+
+/** Carte cliquable (article + lien couvrant, ou équivalent). */
+export const OFC_CARD_INTERACTIVE = 'ofc-card--interactive';
+
+/** Carte non cliquable — pas d’effet bouton. */
+export const OFC_CARD_STATIC = 'ofc-card--static';
+
+/** Description de carte — alignement gauche (évite la justification). */
+export const OFC_CARD_DESC = 'ofc-card-desc text-left';
+
+/** CTA texte + flèche. */
+export const OFC_CTA_WITH_ARROW = 'ofc-cta-with-arrow';
+export const OFC_CTA_ARROW = 'ofc-cta__arrow';

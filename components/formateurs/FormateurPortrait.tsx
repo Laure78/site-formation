@@ -12,6 +12,8 @@ type Props = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Photo type identité 7:9 — page hub formateurs ; `square` — cartes compactes. */
   shape?: 'circle' | 'portrait' | 'square';
+  /** Remplit le cadre parent (fiche formateur) au lieu de la vignette 110–130 px. */
+  fillFrame?: boolean;
   priority?: boolean;
 };
 
@@ -36,18 +38,27 @@ export function FormateurPortraitView({
   className = '',
   size = 'md',
   shape = 'circle',
+  fillFrame = false,
   priority = false,
 }: Props) {
   const isPortraitShape = shape === 'portrait';
   const isSquareShape = shape === 'square';
-  const box = isSquareShape ? SQUARE_SIZE : isPortraitShape ? PORTRAIT_SIZE : CIRCLE_SIZE[size];
+  const box = fillFrame
+    ? 'h-full w-full'
+    : isSquareShape
+      ? SQUARE_SIZE
+      : isPortraitShape
+        ? PORTRAIT_SIZE
+        : CIRCLE_SIZE[size];
   const radius = isSquareShape || isPortraitShape ? 'rounded-lg' : 'rounded-full';
 
   if (portrait.kind === 'photo') {
     const frameClass = isPortraitShape
       ? cn(
-          FORMATEUR_SHOWCASE_PORTRAIT_FRAME,
-          'rounded-lg ring-1 ring-ofc-border',
+          fillFrame
+            ? 'relative h-full w-full overflow-hidden rounded-[10px] bg-[#F5F9FF]'
+            : FORMATEUR_SHOWCASE_PORTRAIT_FRAME,
+          fillFrame ? null : 'rounded-lg ring-1 ring-ofc-border',
           box,
           className,
         )
@@ -65,7 +76,13 @@ export function FormateurPortraitView({
           alt={portrait.alt}
           width={portrait.width}
           height={portrait.height}
-          className={isPortraitShape ? FORMATEUR_SHOWCASE_PORTRAIT_IMAGE : 'h-full w-full object-cover'}
+          className={
+            fillFrame
+              ? 'h-full w-full object-cover object-center'
+              : isPortraitShape
+                ? FORMATEUR_SHOWCASE_PORTRAIT_IMAGE
+                : 'h-full w-full object-cover'
+          }
           style={{
             ...(portrait.objectPosition ? { objectPosition: portrait.objectPosition } : {}),
             ...(portrait.objectScale != null && portrait.objectScale !== 1
@@ -73,19 +90,21 @@ export function FormateurPortraitView({
               : {}),
           }}
           sizes={
-            isSquareShape
-              ? '88px'
-              : isPortraitShape
-              ? '(max-width: 640px) 110px, 130px'
-              : size === 'lg'
-                ? '128px'
-                : size === 'md'
-                  ? '96px'
-                  : size === 'xs'
-                    ? '80px'
-                    : size === 'sm'
-                      ? '(max-width: 640px) 80px, 88px'
-                      : '64px'
+            fillFrame
+              ? '(max-width: 640px) 88vw, 280px'
+              : isSquareShape
+                ? '88px'
+                : isPortraitShape
+                  ? '(max-width: 640px) 110px, 130px'
+                  : size === 'lg'
+                    ? '128px'
+                    : size === 'md'
+                      ? '96px'
+                      : size === 'xs'
+                        ? '80px'
+                        : size === 'sm'
+                          ? '(max-width: 640px) 80px, 88px'
+                          : '64px'
           }
           loading={priority ? undefined : 'lazy'}
           priority={priority}

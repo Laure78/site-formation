@@ -15,13 +15,13 @@ export function DatesLieuxModalityCards() {
         Modalités session collective et intra
       </h2>
       <div className="grid gap-6 md:grid-cols-2">
-        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="relative aspect-[16/10] bg-slate-100">
+        <article className="group ofc-framed-block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="ofc-media-frame relative aspect-[16/10] bg-slate-100">
             <Image
               src="/images/dates-lieux/formation-ia-btp-hero.webp"
               alt="Session collective formation IA BTP en présentiel, participants autour d’un ordinateur"
               fill
-              className="object-cover object-center"
+              className="ofc-media-zoom object-cover object-center"
               sizes="(max-width: 768px) 100vw, 40rem"
             />
           </div>
@@ -41,13 +41,13 @@ export function DatesLieuxModalityCards() {
           </div>
         </article>
 
-        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="relative aspect-[16/10] bg-slate-100">
+        <article className="group ofc-framed-block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="ofc-media-frame relative aspect-[16/10] bg-slate-100">
             <Image
               src="/images/dates-lieux/formation-ia-btp-intra.webp"
               alt="Formation intra-entreprise IA BTP dans les locaux du client en Île-de-France"
               fill
-              className="object-cover object-center"
+              className="ofc-media-zoom object-cover object-center"
               sizes="(max-width: 768px) 100vw, 40rem"
             />
           </div>

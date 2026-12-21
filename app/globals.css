@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/animations.css";
+@import "./styles/ofc-micro-interactions.css";
 
 @theme {
   /* ——— Typographie (Poppins partout : corps + titres via --font-body) ——— */
@@ -78,6 +79,7 @@
   --duration-ofc-fast: 180ms;
   --duration-ofc-base: 250ms;
   --duration-ofc-slow: 350ms;
+  --duration-ofc-media: 350ms;
 }
 
 /* Utilitaire Tailwind v4 — requis pour @apply font-display (.article-mdx, etc.) */
@@ -153,9 +155,14 @@
     --ofc-duration-fast: var(--duration-ofc-fast);
     --ofc-duration-base: var(--duration-ofc-base);
     --ofc-duration-slow: var(--duration-ofc-slow);
+    --ofc-duration-media: var(--duration-ofc-media);
+    --ofc-photo-zoom: 1.03;
+    --ofc-card-lift: -4px;
+    --ofc-icon-scale: 1.05;
+    --ofc-arrow-shift: 4px;
     --ofc-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    --ofc-reveal-distance: 10px;
-    --reveal-duration: var(--ofc-duration-base);
+    --ofc-reveal-distance: 12px;
+    --reveal-duration: var(--ofc-duration-slow);
     --hero-word-stagger: 55ms;
     --hero-word-base-delay: 100ms;
     --hero-word-duration: 550ms;
@@ -438,7 +445,7 @@
   @apply mt-6 font-semibold text-slate-900;
 }
 .article-html p {
-  @apply mt-3 text-base text-slate-600 leading-relaxed text-pretty sm:text-justify sm:hyphens-auto md:text-lg;
+  @apply mt-3 text-base text-slate-600 leading-relaxed text-pretty text-left md:text-lg;
 }
 .article-html ul,
 .article-html ol {
@@ -494,7 +501,7 @@
   @apply mt-8 scroll-mt-28 text-lg font-semibold text-slate-900 md:text-xl;
 }
 .article-mdx :where(p) {
-  @apply mt-4 text-slate-700 leading-relaxed text-pretty sm:text-justify sm:hyphens-auto;
+  @apply mt-4 text-slate-700 leading-relaxed text-pretty text-left;
 }
 .article-mdx :where(ul) {
   @apply mt-4 list-disc space-y-2 pl-6 text-slate-700;
@@ -514,7 +521,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Conteneur page article legacy + justification paragraphes */
+/* Conteneur page article legacy — paragraphes alignés à gauche */
 .ofc-page-article {
   @apply mx-auto max-w-4xl px-4 py-10 md:py-12;
 }
@@ -525,8 +532,12 @@
   @apply max-w-6xl;
 }
 
-.ofc-editorial :where(p:not(:where(.not-prose, .not-prose *))) {
-  @apply text-pretty sm:text-justify sm:hyphens-auto;
+.ofc-editorial :where(p:not(:where(.not-prose, .not-prose *, .ofc-card-desc, .ofc-nav-card p, .ofc-card p))) {
+  @apply text-pretty text-left;
+}
+.ofc-editorial :where(.ofc-card-desc, .ofc-nav-card p, .ofc-card p) {
+  text-align: left;
+  hyphens: manual;
 }
 .ofc-editorial :where(pre, blockquote, table, figcaption) {
   @apply text-left;
@@ -690,16 +701,14 @@
     /* Contenu toujours lisible — pas d’opacity:0 (évite les grands vides au scroll). */
     opacity: 1;
     transform: translateY(var(--reveal-distance, var(--ofc-reveal-distance)));
-    will-change: transform;
   }
 
   [data-reveal][data-reveal-state='visible'] {
     opacity: 1;
     transform: translateY(0);
-    will-change: auto;
     transition:
-      opacity var(--reveal-duration, var(--ofc-duration-base)) var(--ofc-ease-out),
-      transform var(--reveal-duration, var(--ofc-duration-base)) var(--ofc-ease-out);
+      opacity var(--reveal-duration, var(--ofc-duration-slow)) var(--ofc-ease-out),
+      transform var(--reveal-duration, var(--ofc-duration-slow)) var(--ofc-ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
 }
@@ -1194,11 +1203,11 @@
   }
 
   .ofc-cas-usage-card .ofc-cas-usage-image {
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: transform var(--ofc-duration-media, 350ms) var(--ofc-ease-out);
   }
 
   .ofc-cas-usage-card:hover .ofc-cas-usage-image {
-    transform: scale(1.06);
+    transform: scale(var(--ofc-photo-zoom, 1.03));
   }
 }
 
@@ -1269,19 +1278,24 @@
       transform var(--ofc-duration-base) var(--ofc-ease-out),
       box-shadow var(--ofc-duration-base) var(--ofc-ease-out),
       border-color var(--ofc-duration-base) var(--ofc-ease-out);
-    will-change: transform;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .ofc-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(55, 124, 243, 0.28);
-    box-shadow: var(--shadow-ofc-card-hover);
-  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ofc-card:hover:not(.ofc-card--static) {
+      transform: translateY(-4px);
+      border-color: #377cf3;
+      box-shadow: var(--shadow-ofc-card-hover);
+    }
 
-  .ofc-card:active {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-ofc-sm);
+    .ofc-card:active:not(.ofc-card--static) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-ofc-sm);
+    }
+
+    .ofc-card:hover:not(.ofc-card--static) .ofc-card__arrow {
+      transform: translateX(4px);
+    }
   }
 
   .ofc-card:focus-visible {
@@ -1295,9 +1309,7 @@
     transition: transform var(--ofc-duration-base) var(--ofc-ease-out);
   }
 
-  .ofc-card:hover .ofc-card__arrow {
-    transform: translateX(4px);
-  }
+  /* Flèche : translation au survol gérée dans le media hover (pointeur fin). */
 
   /** Cartes maillage interne sur fond gris OFC. */
   .ofc-card-muted {
@@ -1545,6 +1557,22 @@
     @apply motion-safe:hover:scale-[1.04] motion-reduce:transition-none motion-reduce:hover:scale-100;
   }
 
+  .site-header__search-desktop-label {
+    display: none;
+  }
+
+  @media (min-width: 1440px) {
+    .site-header__search-desktop {
+      @apply min-w-0 gap-1.5 px-2.5;
+    }
+
+    .site-header__search-desktop-label {
+      display: inline;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+
   .site-header__search-mobile {
     @apply inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-full text-[#0F172A]/75 transition-colors duration-200;
     @apply hover:bg-[#EFF6FF] hover:text-[#377CF3];
@@ -1711,10 +1739,13 @@
     .site-header__rdv-compact {
       height: 52px;
       min-height: 52px;
-      max-width: 9.5rem;
+      max-width: none;
+      min-width: max-content;
+      flex-shrink: 0;
       padding-inline: 0.875rem;
       font-size: 15px;
       font-weight: 600;
+      overflow: visible;
     }
 
     @media (max-width: 430px) {
@@ -1722,7 +1753,8 @@
         padding-inline: 0.6rem 0.35rem;
       }
 
-      .site-header__brand-group {
+      .site-header__brand-group,
+      .site-header__brand {
         @apply min-w-0 shrink;
       }
 
@@ -1731,8 +1763,10 @@
       }
 
       .site-header__rdv-compact {
-        max-width: 6.75rem;
-        padding-inline: 0.5rem;
+        max-width: none;
+        min-width: max-content;
+        flex-shrink: 0;
+        padding-inline: 0.65rem;
         font-size: 13px;
       }
 
@@ -1752,8 +1786,10 @@
       }
 
       .site-header__rdv-compact {
-        max-width: 6.15rem;
-        padding-inline: 0.4rem;
+        max-width: none;
+        min-width: max-content;
+        flex-shrink: 0;
+        padding-inline: 0.5rem;
         font-size: 12px;
       }
     }
@@ -2774,11 +2810,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .accueil-maquette .accueil-maquette-card--interactive {
-      @apply transition-[transform,box-shadow,border-color] duration-200 ease-out;
+      @apply transition-[transform,box-shadow,border-color] duration-[250ms] ease-out;
     }
 
     .accueil-maquette .accueil-maquette-card--interactive:hover {
-      @apply -translate-y-[3px] border-[#377CF3]/35 shadow-md;
+      @apply -translate-y-1 border-[#377CF3] shadow-md;
     }
 
     .accueil-maquette .accueil-maquette-card--interactive:hover .accueil-maquette-card__icon {
@@ -2798,17 +2834,25 @@
     }
 
     .accueil-maquette .accueil-maquette-card__media img {
-      @apply transition-transform duration-300 ease-out;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: transform var(--ofc-duration-media, 350ms) var(--ofc-ease-out);
     }
 
     .accueil-maquette .accueil-maquette-card--interactive:hover .accueil-maquette-card__media img {
-      @apply scale-[1.02];
+      transform: scale(var(--ofc-photo-zoom, 1.03));
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .accueil-maquette .accueil-maquette-card--interactive:hover {
       transform: none;
+    }
+
+    .accueil-maquette .accueil-maquette-card__media img,
+    .accueil-maquette .accueil-maquette-card--interactive:hover .accueil-maquette-card__media img {
+      transform: none;
+      transition: none;
     }
   }
 
@@ -3170,14 +3214,16 @@
     scroll-margin-top: var(--ofc-anchor-scroll-margin);
   }
 
-  .ressources-page .ressources-guide-card.ofc-card:hover,
-  .ressources-page .ressources-guide-card.ofc-card:active {
-    transform: translateY(-3px);
-  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ressources-page .ressources-guide-card.ofc-card:not(.ofc-card--static):hover,
+    .ressources-page .ressources-guide-card.ofc-card:not(.ofc-card--static):active {
+      transform: translateY(var(--ofc-card-lift, -4px));
+    }
 
-  .ressources-page .ressources-tuto-card.ofc-card:hover,
-  .ressources-page .ressources-tuto-card.ofc-card:active {
-    transform: translateY(-3px);
+    .ressources-page .ressources-tuto-card.ofc-card:not(.ofc-card--static):hover,
+    .ressources-page .ressources-tuto-card.ofc-card:not(.ofc-card--static):active {
+      transform: translateY(var(--ofc-card-lift, -4px));
+    }
   }
 
   .ressources-hub-tutos {

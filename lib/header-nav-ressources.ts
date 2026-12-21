@@ -1,5 +1,5 @@
 /**
- * Sous-menu « Ressources » — guides, tutoriels, modèles, blog, veille AO et diagnostic IA.
+ * Sous-menu « Ressources » — guides, prompts, skills, tutoriels, blog, outils et charte IA.
  */
 import type { HeaderNavLink } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
@@ -7,9 +7,9 @@ import { LINKS } from '@/lib/internal-links';
 /** Entrées du menu déroulant Ressources (ordre d’affichage desktop + mobile). */
 export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
   {
-    href: `${LINKS.ressources}#guides-pdf`,
-    label: 'Guides et PDF',
-    title: 'Guides PDF gratuits — conducteur de travaux, MOE, dirigeant…',
+    href: LINKS.ressourcesGuidesMetiers,
+    label: 'Guides métier',
+    title: 'Guides PDF et outils — section Tous les guides et outils',
   },
   {
     href: LINKS.guideIaBtp,
@@ -17,19 +17,34 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
     title: 'Guide IA BTP gratuit — 9 cas pratiques et 31 prompts ChatGPT et Claude',
   },
   {
-    href: LINKS.ressourcesTutos,
-    label: 'Tutoriels et skills',
-    title: 'Tutoriels, skills Claude et ChatGPT pour le BTP',
+    href: LINKS.bibliothequePromptsBtpParMetier,
+    label: 'Prompts',
+    title: 'Bibliothèque de prompts IA BTP par métier',
   },
   {
-    href: LINKS.bibliothequePromptsBtpParMetier,
-    label: 'Modèles et prompts',
-    title: 'Bibliothèque de prompts IA BTP par métier',
+    href: LINKS.bibliothequeSkills,
+    label: 'Skills ChatGPT et Claude',
+    title: 'Bibliothèque de skills IA pour le BTP',
+  },
+  {
+    href: LINKS.ressourcesTutos,
+    label: 'Tutoriels',
+    title: 'Tutoriels IA BTP pas à pas',
   },
   {
     href: LINKS.blog,
     label: 'Blog',
     title: 'Articles IA BTP — méthodes et cas d’usage',
+  },
+  {
+    href: LINKS.outilsIaBtp,
+    label: 'Outils',
+    title: 'Outils interactifs IA BTP',
+  },
+  {
+    href: LINKS.charteIaBtp,
+    label: 'Charte IA',
+    title: 'Charte IA BTP — usages maîtrisés et validation humaine',
   },
   {
     href: LINKS.appelsOffres,

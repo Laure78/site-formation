@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { FileText, HardHat, Layers, Shield } from 'lucide-react';
+import { OFC_FRAMED_BLOCK, OFC_ICON_HOVER } from '@/lib/ofc-interaction-classes';
+import { RevealShell } from '@/components/motion/RevealShell';
 
 const PEDAGOGIE_BG = '/images/accueil/03-parcours-metiers-chantier.webp';
 
@@ -7,13 +9,14 @@ const PEDAGOGIE_BG = '/images/accueil/03-parcours-metiers-chantier.webp';
 export function RessourcesHubBtpBanner() {
   return (
     <section aria-labelledby="ressources-btp-banner-title" className="mx-auto max-w-[80rem] ofc-px py-12">
-      <div className="relative overflow-hidden rounded-2xl">
-        <div className="absolute inset-0" aria-hidden>
+      <RevealShell distance={8}>
+      <div className={`${OFC_FRAMED_BLOCK} group relative overflow-hidden rounded-2xl`}>
+        <div className="ofc-media-frame absolute inset-0" aria-hidden>
           <Image
             src={PEDAGOGIE_BG}
             alt=""
             fill
-            className="object-cover object-center"
+            className="ofc-media-zoom object-cover object-center"
             sizes="100vw"
             loading="lazy"
           />
@@ -34,13 +37,14 @@ export function RessourcesHubBtpBanner() {
                 key={item.label}
                 className="flex flex-1 flex-col items-center gap-2 px-0 text-center sm:min-w-[9rem] lg:px-4"
               >
-                <item.icon className="h-7 w-7 text-white" aria-hidden />
+                <item.icon className={`${OFC_ICON_HOVER} h-7 w-7 text-white`} aria-hidden />
                 <span className="text-sm font-semibold leading-snug text-white">{item.label}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
+      </RevealShell>
     </section>
   );
 }

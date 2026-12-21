@@ -26,14 +26,14 @@ export function AoFamilleCards() {
         <li key={card.href}>
           <Link
             href={card.href}
-            className="group block overflow-hidden rounded-[8px] border border-slate-200 bg-white transition-colors hover:border-[#377CF3]/50"
+            className="group ofc-media-frame block overflow-hidden rounded-[8px] border border-slate-200 bg-white transition-colors hover:border-[#377CF3]/50"
           >
             <Image
               src={card.photo.src}
               alt={card.photo.alt}
               width={card.photo.width}
               height={card.photo.height}
-              className="aspect-[16/9] h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              className="ofc-media-zoom aspect-[16/9] h-auto w-full object-cover"
               sizes="(max-width: 640px) 100vw, 360px"
               quality={70}
             />

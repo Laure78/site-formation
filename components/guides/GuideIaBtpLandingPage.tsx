@@ -93,7 +93,7 @@ export function GuideIaBtpLandingPage() {
             </div>
 
             <figure className={`${PUBLIC_HERO_MEDIA} max-w-[260px]`}>
-              <div className={`${PUBLIC_HERO_IMAGE_FRAME} bg-[#F7F9FC] p-3`}>
+              <div className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom bg-[#F7F9FC] p-3`}>
                 <Image
                   src={GUIDE_IA_BTP.coverPath}
                   alt={GUIDE_IA_BTP.coverAlt}

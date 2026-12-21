@@ -91,7 +91,7 @@ export function FormateurProfileModuleFormationsSection({
                       alt={content?.imageAlt ?? ''}
                       width={visual.width}
                       height={visual.height}
-                      className="h-full w-full object-cover"
+                      className="ofc-media-zoom h-full w-full object-cover"
                       sizes="(max-width: 1024px) 100vw, 560px"
                     />
                   </div>

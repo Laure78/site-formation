@@ -89,11 +89,17 @@ export async function BlogMdxArticle({ slug, showTrustLogosBand = true }: Props)
           wordCount,
         }}
       />
+      {showTrustLogosBand ? (
+        <div className="relative left-1/2 mt-2 w-screen max-w-[100vw] -translate-x-1/2">
+          <TrustLogosBand />
+        </div>
+      ) : null}
+
       <div
         className={
           showSommaire
-            ? 'lg:grid lg:grid-cols-[minmax(0,240px)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:gap-10'
-            : undefined
+            ? 'mt-8 lg:grid lg:grid-cols-[minmax(0,240px)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:gap-10'
+            : 'mt-8'
         }
       >
         {showSommaire ? (
@@ -173,12 +179,6 @@ export async function BlogMdxArticle({ slug, showTrustLogosBand = true }: Props)
 
         {shouldShowMdxInlineCover(slug) ? (
           <BlogMdxCover src={frontmatter.cover} alt={frontmatter.coverAlt} priority />
-        ) : null}
-
-        {showTrustLogosBand ? (
-          <div className="relative left-1/2 mt-8 w-screen -translate-x-1/2">
-            <TrustLogosBand />
-          </div>
         ) : null}
 
         <div className="article-mdx mt-8 max-w-none">{content}</div>
