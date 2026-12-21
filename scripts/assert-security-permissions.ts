@@ -200,6 +200,11 @@ assert.equal(parseMessageAttachmentRef(ownRef)?.objectName, '1700000000-abc.pdf'
 assert.equal(parseMessageAttachmentRef('https://evil.example/file.pdf'), null);
 assert.equal(parseMessageAttachmentRef('msgatt:../secret'), null);
 
+const mig090 = read('supabase/migrations/090_messages_least_privilege.sql');
+assert.equal(mig090.includes('is_message_admin'), true);
+assert.equal(mig090.includes("p.role IN ('admin', 'formateur')"), false);
+assert.equal(mig090.includes("p.role = 'admin'"), true);
+
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");
 assert.equal(csvSafeCell('+cmd'), "'+cmd");
