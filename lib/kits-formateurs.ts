@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import catalogJson from '@/lib/data/kits-formateurs-catalog.json';
 import { createClient } from '@/lib/supabase/server';
-import { getProfile } from '@/lib/auth';
+import { getProfile, isAccountActive } from '@/lib/auth';
 import { canAccessAdmin } from '@/lib/admin-access';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
 import type {
@@ -63,7 +63,9 @@ export async function requireKitsFormateursAccess(): Promise<
   if (!user?.email) return { ok: false, status: 401 };
 
   const profile = await getProfile(user.id);
-  if (profile?.account_status === 'disabled') return { ok: false, status: 403 };
+  if (!profile || !isAccountActive(profile.account_status)) {
+    return { ok: false, status: 403 };
+  }
   if (canAccessAdmin(profile, user.email)) {
     return { ok: true, userId: user.id };
   }

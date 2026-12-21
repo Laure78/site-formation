@@ -7,6 +7,14 @@ export async function userHasCourseAccess(
   userId: string,
   courseId: string
 ): Promise<boolean> {
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role, account_status')
+    .eq('id', userId)
+    .maybeSingle();
+
+  if (!profile || !isAccountActive(profile.account_status as string | null | undefined)) return false;
+
   const { data: enrollment } = await supabase
     .from('enrollments')
     .select('id')
@@ -16,14 +24,7 @@ export async function userHasCourseAccess(
 
   if (enrollment) return true;
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role, account_status')
-    .eq('id', userId)
-    .maybeSingle();
-
   const role = profile?.role as UserRole | undefined;
-  if (!isAccountActive(profile?.account_status as string | null | undefined)) return false;
   return !!role && isStaffRole(role);
 }
 

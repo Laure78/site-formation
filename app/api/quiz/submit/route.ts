@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { userHasLessonAccess } from '@/lib/lms-access';
 
 type AnswerIn = { questionId: string; selectedIndex: number };
 
@@ -21,6 +22,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'lessonId et answers requis' }, { status: 400 });
   }
 
+  const allowed = await userHasLessonAccess(supabase, user.id, lessonId);
+  if (!allowed) {
+    return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
+  }
+
   const { data: lesson } = await supabase
     .from('lessons')
     .select('module_id')
@@ -34,22 +40,6 @@ export async function POST(request: NextRequest) {
     .eq('id', lesson.module_id)
     .maybeSingle();
   if (!module) return NextResponse.json({ error: 'Module introuvable' }, { status: 404 });
-
-  const { data: enrollment } = await supabase
-    .from('enrollments')
-    .select('id')
-    .eq('user_id', user.id)
-    .eq('course_id', module.course_id)
-    .maybeSingle();
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle();
-  const isStaff = profile?.role === 'admin' || profile?.role === 'formateur';
-  if (!enrollment && !isStaff) {
-    return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
-  }
 
   // Dédupliquer : une réponse par question (la dernière gagne)
   const deduped = new Map<string, number>();
