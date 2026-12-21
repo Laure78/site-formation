@@ -154,3 +154,15 @@ Arrêt après le lot 1. Lots 2 à 7 non commencés.
 - Les autres envois Resend (contact, RDV, leads, candidatures) restent hors fonction centrale : les basculer au lot 3 ?
 
 Arrêt après le lot 2. Lots 3 à 7 non commencés.
+
+## Audit sécurité — 21/12/2026
+
+Branche : `securite/2026-12-21` depuis `refonte/lot-2` (aucune recette validée nommée ici).  
+Livrable : `docs/refonte/SECURITE.md`. Production non interrogée. Migrations `085`/`087` non appliquées.
+
+### Fait
+- Cartographie, constats, tests `test:security-permissions`.
+- Correctifs code : enroll-free, compte actif LMS/messages, magic bytes, sanitizer HTML, CSV qualité, `server-only`, rate-limit connexion.
+
+### Bloqué
+- Staging absent : RLS live et signup dashboard non vérifiés.
