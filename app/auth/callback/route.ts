@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { resolvePostAuthPath } from '@/lib/admin-access';
 import type { UserRole } from '@/lib/auth';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
+import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 
 /**
  * Callback OAuth / magic link / recovery (échange du code PKCE).
@@ -57,8 +58,11 @@ export async function GET(request: NextRequest) {
     data.user.email,
     { hasExtranetTrainer }
   );
+  const afterAuth = (await sessionNeedsMfaChallenge(supabase))
+    ? mfaChallengePath(redirectPath)
+    : redirectPath;
 
-  const response = NextResponse.redirect(`${origin}${redirectPath}`);
+  const response = NextResponse.redirect(`${origin}${afterAuth}`);
   for (const c of cookieBag) {
     if (c.options) {
       response.cookies.set(c.name, c.value, c.options);

@@ -10,6 +10,7 @@ import {
   type PostAuthPortal,
 } from '@/lib/admin-access';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
+import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 import ConnexionClient from './ConnexionClient';
 
 /** Query ?reset= / ?error= doivent être lus à chaque requête (pas de cache HTML). */
@@ -73,12 +74,14 @@ export default async function ConnexionPage({
   if (user?.email && !params.reset && !params.error) {
     const profile = await getProfileForAccessCheck(user.id);
     const hasExtranetTrainer = await userHasExtranetTrainer(user.email, user.id);
-    redirect(
-      resolvePostAuthPath(nextRaw, profile, user.email, {
-        hasExtranetTrainer,
-        portal,
-      })
-    );
+    const destination = resolvePostAuthPath(nextRaw, profile, user.email, {
+      hasExtranetTrainer,
+      portal,
+    });
+    if (await sessionNeedsMfaChallenge(supabase)) {
+      redirect(mfaChallengePath(destination));
+    }
+    redirect(destination);
   }
 
   return (

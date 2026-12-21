@@ -137,6 +137,7 @@ assert.equal(privilegeSql.includes('Modification du rôle interdite'), true);
 const invitationPage = read('app/invitation/[token]/page.tsx');
 assert.equal(invitationPage.includes('POST'), false);
 const acceptRoute = read('app/api/invitation/accept/route.ts');
+assert.equal(acceptRoute.includes('Vous êtes connecté avec une autre adresse'), true);
 assert.equal(acceptRoute.includes('export async function POST'), true);
 assert.equal(acceptRoute.includes('export async function GET'), false);
 const trainerAccept = read('app/api/invitation-formateur/accept/route.ts');
@@ -204,6 +205,13 @@ const mig090 = read('supabase/migrations/090_messages_least_privilege.sql');
 assert.equal(mig090.includes('is_message_admin'), true);
 assert.equal(mig090.includes("p.role IN ('admin', 'formateur')"), false);
 assert.equal(mig090.includes("p.role = 'admin'"), true);
+
+const mfaLib = read('lib/mfa.ts');
+assert.equal(mfaLib.includes('sessionNeedsMfaChallenge'), true);
+assert.equal(read('app/admin/mfa/page.tsx').includes('requireAdminAccess'), true);
+assert.equal(read('app/auth/mfa/page.tsx').includes('sessionNeedsMfaChallenge'), true);
+assert.equal(read('docs/refonte/MFA_RECUPERATION.md').includes('pas obligatoire'), true);
+assert.equal(read('lib/middleware/admin-guard.ts').includes('sessionNeedsMfaChallenge'), true);
 
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");

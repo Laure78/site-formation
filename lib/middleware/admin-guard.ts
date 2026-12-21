@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { canAccessAdmin } from '@/lib/admin-access';
 import { isAdmin, type Profile, type UserRole } from '@/lib/auth';
 import { requestHeadersWithPathname } from '@/lib/middleware/pathname-header';
+import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 
 function isAdminApiPath(pathname: string): boolean {
   return pathname.startsWith('/api/admin');
@@ -112,6 +113,14 @@ export async function enforceAdminAccess(request: NextRequest): Promise<NextResp
       return NextResponse.json({ error: 'Accès interdit' }, { status: 403 });
     }
     return NextResponse.redirect(new URL('/espace-apprenant', request.url));
+  }
+
+  if (await sessionNeedsMfaChallenge(supabase)) {
+    if (isAdminApiPath(request.nextUrl.pathname)) {
+      return NextResponse.json({ error: 'Vérification MFA requise' }, { status: 403 });
+    }
+    const next = request.nextUrl.pathname + request.nextUrl.search;
+    return NextResponse.redirect(new URL(mfaChallengePath(next), request.url));
   }
 
   return response;

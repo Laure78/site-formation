@@ -7,6 +7,7 @@ import { getProfileForAccessCheck, resolvePostAuthPath, type PostAuthPortal } fr
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
 import { sanitizeInternalPath } from '@/lib/sanitize-internal-path';
 import { checkRateLimit } from '@/lib/rate-limit';
+import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 
 function mapAuthError(message: string): string {
   const m = message.toLowerCase();
@@ -41,10 +42,14 @@ export async function resolvePostLoginRedirect(
 
   const profile = await getProfileForAccessCheck(user.id);
   const hasExtranetTrainer = await userHasExtranetTrainer(user.email, user.id);
-  return resolvePostAuthPath(nextRaw, profile, user.email, {
+  const destination = resolvePostAuthPath(nextRaw, profile, user.email, {
     hasExtranetTrainer,
     portal: parsePortal(portalRaw),
   });
+  if (await sessionNeedsMfaChallenge(supabase)) {
+    return mfaChallengePath(destination);
+  }
+  return destination;
 }
 
 /**
@@ -108,6 +113,10 @@ export async function loginWithPassword(
   const safe =
     sanitizeInternalPath(destination) ??
     (destination.startsWith('/') ? destination : '/espace-apprenant');
+
+  if (await sessionNeedsMfaChallenge(supabase)) {
+    redirect(mfaChallengePath(safe));
+  }
 
   redirect(safe);
 }

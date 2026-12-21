@@ -23,6 +23,7 @@ import {
   UserSearch,
   Library,
   Mail,
+  Smartphone,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { adminSignOutAction } from '@/app/admin/actions';
@@ -46,6 +47,7 @@ const NAV_PLATFORM = [
   { href: '/admin/progression', label: 'Progression', icon: TrendingUp },
   { href: '/admin/qualite', label: 'Qualiopi / Qualité', icon: ShieldCheck },
   { href: LINKS.adminKitsFormateurs, label: 'Kits formateurs', icon: Library },
+  { href: LINKS.adminMfa, label: 'Double authentification', icon: Smartphone },
 ] as const;
 
 function isActive(pathname: string, href: string, exact?: boolean) {

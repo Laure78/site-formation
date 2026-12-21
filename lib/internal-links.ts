@@ -415,6 +415,8 @@ export const LINKS = {
   espaceFormateursConformite: '/espace-formateurs/conformite',
   /** Connexion espace apprenant LMS (indexable SEO/GEO) */
   authConnexion: '/auth/connexion',
+  /** Challenge MFA TOTP après connexion (noindex, seulement si un facteur est déjà enrôlé) */
+  authMfa: '/auth/mfa',
   /** Hub : client / formateur extranet / admin (noindex) */
   authPortail: '/auth/portail',
   /** Espace productivité personnel apprenant (privé) */
@@ -435,6 +437,7 @@ export const LINKS = {
   adminRecrutementPlanning: '/admin/recrutement/candidats',
   adminRecrutementCandidats: '/admin/recrutement/candidats',
   /** Extranet formateurs — pilotage admin */
+  adminMfa: '/admin/mfa',
   adminInvitations: '/admin/invitations',
   adminInvitationsHistorique: '/admin/invitations/historique',
   adminFormateurs: '/admin/formateurs',
