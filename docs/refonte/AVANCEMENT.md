@@ -35,4 +35,15 @@ Mémoire de session. Relire ce fichier au début de chaque session.
 - Confirmer si la migration `084_hardening_lms_rls.sql` a été appliquée en production.
 
 ## Lot 1 — Accès et permissions
-Non commencé.
+
+### Plan (avant code)
+1. Restreindre `/admin` au rôle `admin` + allowlist + compte actif ; garder l’accès de l’administratrice principale.
+2. Séparer `isAdmin` (administration) et `isStaffRole` (pédagogie) ; rediriger le formateur vers `/espace-formateurs`.
+3. Révoquer partout un compte `disabled` ou `invited` (serveur + middleware + connexion).
+4. Exports qualité, émargement, dispos et uploads : administration uniquement.
+5. Supports apprenants : packs des formations inscrites, contrôle à la liste et au téléchargement.
+6. Migration `085` additive : `is_org_admin` / `is_staff` tiennent compte du compte ; un formateur ne lit plus tous les profils ni les dossiers des autres.
+7. Policies admin (invitations, CRM, recrutement, écriture LMS) passent à `is_org_admin`.
+8. Rollback SQL + `docs/refonte/MIGRATIONS.md` ; aucune application en production.
+9. Tests d’identités fictives (admin, formateurs A/B, apprenants A/B, suspendu) : scénarios 01, 06, 07, 08, 20, 21, 22.
+10. Lister les comptes dépendant de l’accès actuel (identifiants masqués, sans requête production) puis tests, lint, typecheck, build.
