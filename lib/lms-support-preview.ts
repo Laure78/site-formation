@@ -1,5 +1,6 @@
 import { unzipSync, strFromU8 } from 'fflate';
 import mammoth from 'mammoth';
+import { sanitizePreviewHtml } from '@/lib/html-preview-sanitize';
 import { anonymizeSupportLabel, type LmsSupportItem } from '@/lib/lms-supports-display';
 
 export type SupportPreview =
@@ -8,14 +9,6 @@ export type SupportPreview =
   | { kind: 'table'; sheetName: string; rows: string[][] }
   | { kind: 'archive'; files: { name: string; size: number }[] }
   | { kind: 'none'; message: string };
-
-function sanitizePreviewHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
-    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/javascript:/gi, '');
-}
 
 function decodeXml(value: string): string {
   return value
