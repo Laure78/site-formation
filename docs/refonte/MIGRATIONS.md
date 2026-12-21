@@ -39,6 +39,15 @@ Le 21/12/2026, Laure a autorisé l’application de `063` puis `085` **sur stagi
 ### Production
 Ne pas appliquer. Attendre validation écrite de Laure, puis staging, puis production.
 
+## 087 — durcissement sécurité (audit 21/12/2026)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/087_security_hardening.sql` | `search_path` helpers messagerie, revoke quiz client, journal extranet sans UPDATE/DELETE, revoke RPC jeton clair |
+| `supabase/migrations/087_security_hardening.rollback.sql` | Retour arrière des GRANT |
+
+À appliquer sur staging **après** `084` et `085`. **Non appliquée.** Production interdite.
+
 ## 086 — traçabilité d’envoi (lot 2)
 
 | Fichier | Rôle |
