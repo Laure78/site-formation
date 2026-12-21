@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { requireAdminAccess } from '@/lib/admin-access';
+import { csvSafeCell } from '@/lib/csv-safe';
 
 export async function getProgressionCsv(): Promise<string | null> {
   const access = await requireAdminAccess();
@@ -9,10 +10,7 @@ export async function getProgressionCsv(): Promise<string | null> {
   const supabase = await createClient();
 
   function csvEscape(val: string | number | null | undefined): string {
-    if (val == null) return '';
-    const s = String(val);
-    if (s.includes(',') || s.includes('"') || s.includes('\n')) return `"${s.replace(/"/g, '""')}"`;
-    return s;
+    return csvSafeCell(val);
   }
 
   const { data: enrollments } = await supabase
@@ -44,10 +42,7 @@ export async function getSatisfactionCsv(): Promise<string | null> {
   const supabase = await createClient();
 
   function csvEscape(val: string | number | null | undefined): string {
-    if (val == null) return '';
-    const s = String(val);
-    if (s.includes(',') || s.includes('"') || s.includes('\n')) return `"${s.replace(/"/g, '""')}"`;
-    return s;
+    return csvSafeCell(val);
   }
 
   const { data: surveys } = await supabase
@@ -81,10 +76,7 @@ export async function getEmargementCsv(): Promise<string | null> {
   const supabase = await createClient();
 
   function csvEscape(val: string | number | null | undefined): string {
-    if (val == null) return '';
-    const s = String(val);
-    if (s.includes(',') || s.includes('"') || s.includes('\n')) return `"${s.replace(/"/g, '""')}"`;
-    return s;
+    return csvSafeCell(val);
   }
 
   const { data: signatures } = await supabase
