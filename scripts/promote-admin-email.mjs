@@ -127,6 +127,7 @@ async function ensureAdminProfile(userId, email, fullName) {
     role: 'admin',
     email,
     full_name: fullName,
+    account_status: 'active',
     updated_at: new Date().toISOString(),
   };
 

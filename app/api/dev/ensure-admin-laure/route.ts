@@ -78,6 +78,7 @@ export async function POST(request: Request) {
         email: TARGET_EMAIL,
         full_name: FULL_NAME,
         role: 'admin',
+        account_status: 'active',
         updated_at: new Date().toISOString(),
       });
       if (error) throw error;
@@ -88,6 +89,7 @@ export async function POST(request: Request) {
           email: TARGET_EMAIL,
           full_name: FULL_NAME,
           role: 'admin',
+          account_status: 'active',
           updated_at: new Date().toISOString(),
         })
         .eq('id', user.id);

@@ -101,6 +101,7 @@ async function ensureProfile(userId, email) {
       email,
       full_name: email.split('@')[0],
       role: targetRole,
+      account_status: 'active',
       updated_at: new Date().toISOString(),
     });
     if (insErr) throw insErr;
@@ -112,6 +113,10 @@ async function ensureProfile(userId, email) {
   }
 
   if (existing.role === 'formateur') {
+    await admin
+      .from('profiles')
+      .update({ account_status: 'active', updated_at: new Date().toISOString() })
+      .eq('id', userId);
     return { created: false, role: 'formateur' };
   }
 
@@ -120,6 +125,7 @@ async function ensureProfile(userId, email) {
     .update({
       role: 'formateur',
       email,
+      account_status: 'active',
       updated_at: new Date().toISOString(),
     })
     .eq('id', userId);

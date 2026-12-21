@@ -78,6 +78,7 @@ export async function POST(request: Request) {
         email: TARGET_EMAIL,
         full_name: FULL_NAME,
         role: 'apprenant',
+        account_status: 'active',
         updated_at: new Date().toISOString(),
       });
       if (error) throw error;
@@ -86,6 +87,7 @@ export async function POST(request: Request) {
       const patch: Record<string, string> = {
         email: TARGET_EMAIL,
         full_name: FULL_NAME,
+        account_status: 'active',
         updated_at: new Date().toISOString(),
       };
       if (!existingProfile.role || existingProfile.role === 'apprenant') {

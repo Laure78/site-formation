@@ -200,6 +200,13 @@ assert.equal(adminClient.includes("import 'server-only'"), true);
 // Pas de signUp applicatif
 assert.equal(read('app/auth/inscription/page.tsx').includes('signUp'), false);
 
+// 088 préparée : nouveau compte Auth = invited (SQL, non appliqué ici)
+const mig088 = read('supabase/migrations/088_handle_new_user_invited.sql');
+assert.equal(mig088.includes("account_status SET DEFAULT 'invited'"), true);
+assert.equal(mig088.includes("'invited'"), true);
+assert.equal(isAccountActive('invited'), false);
+assert.equal(isAccountActive('active'), true);
+
 // EMAIL_MODE défaut simulation
 assert.equal(resolveEmailMode({}), 'simulate');
 assert.equal(resolveEmailMode({ EMAIL_MODE: 'live' }), 'live');
