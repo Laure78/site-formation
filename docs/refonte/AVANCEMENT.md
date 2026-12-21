@@ -15,24 +15,36 @@ Mémoire de session. Relire ce fichier au début de chaque session.
 
 ### Testé
 - `npx tsc --noEmit` (heap 4096) : succès, aucune erreur.
-- `npm run test:auth-access` : OK (`assert-admin-access : OK`). Ce test fige encore `formateur → /admin`.
+- `npm run test:auth-access` (lot 0) : OK, le test figeait alors `formateur → /admin`. Relance du 21/12/2026 après le code lot 1 local : OK, `formateur → admin refusé`. `npm run test:lot1-permissions` : OK.
 - `npm run test:invitation-secure` : OK.
 - `npm run test:lms-automation` : OK (satisfaction-j1, invitation-secure, training-satisfaction).
 - `npm run build` : succès (469 pages). Avertissements existants : middleware déprécié, table `training_sessions_catalogue_public` absente du cache schéma local, cache sitemap > 2 Mo, tracing fichiers.
 - `npm run lint` : échec préexistant — 466 problèmes (56 erreurs, 410 warnings). Non introduits par le lot 0 (documentation seule).
 
+### Vérifications du 21/12/2026 (lecture seule)
+Détail : `docs/refonte/RESULTATS_TESTS.md`. Aucune écriture production, aucun e-mail envoyé.
+
+- Base : 10 profils, 3 `admin`, **0** `formateur`, 7 apprenants ; 8 invitations (1 `pending` déjà expirée, 4 `revoked`) ; 4 dossiers extranet, 0 invitation formateur.
+- RLS : anon = 0 ligne sur profils / invitations / inscriptions. Policies non dumpées (pas de `DATABASE_URL`). `084` non prouvée. Tables `training_*` absentes (404).
+- `max_rows` : **1 000** prouvé sur `veille_ao.avis` (2 436 lignes, 1 000 renvoyées).
+- DNS : SPF sans include Resend ; DMARC `p=none` ; DKIM `resend` et `default` publiés. Pas d’en-tête de message réel.
+- Qualiopi 2026 : décret 2026-728 relu ; 33 indicateurs ; n° 33 = CFA seulement ; référent pédagogique (ind. 19) au-delà de **8** intervenants.
+- Recette 33 scénarios : jeu fictif non créé. Plusieurs échecs (sessions 500, invitation formateur sans e-mail, pas d’invitation express). Compteurs dashboard alignés.
+- Parcours authentifié production : admin + espace formateur + espace apprenant, lecture seule. `/admin/sessions` en erreur.
+
 ### Non testé
-- Contenu réel de la base (rôles, invitations, RLS appliquée) : pas de base de test locale confirmée, production interdite.
-- Plafond `max_rows` du projet Supabase.
-- SPF / DKIM / DMARC.
-- Textes Qualiopi 2026.
+- Isolation RLS avec JWT formateur / apprenant (aucun profil `formateur` ; pas de compte de recette).
+- Recette complète hors production avec le jeu CDC.
+- Signature DKIM d’un e-mail réellement reçu.
 
 ### Bloqué
 - Rien pour clôturer l’audit documentaire.
 
 ### Questions pour Laure
-- Confirmer la liste réelle des comptes `formateur` encore utilisés sur `/admin`.
-- Confirmer si la migration `084_hardening_lms_rls.sql` a été appliquée en production.
+- Confirmer la liste réelle des comptes `formateur` encore utilisés sur `/admin`. Au 21/12/2026 : **0** profil `formateur` ; 3 dossiers extranet liés à des comptes `admin`.
+- Confirmer si la migration `084_hardening_lms_rls.sql` a été appliquée en production. Non prouvé (policies non dumpées).
+- Le compte admin `l***@yahoo.fr` doit-il rester autorisé ? Hors allowlist locale.
+- Appliquer `063` (sessions ops) sur staging avant recette sessions : `/admin/sessions` est en erreur 500, tables absentes.
 
 ## Lot 1 — Accès et permissions
 
@@ -47,3 +59,35 @@ Mémoire de session. Relire ce fichier au début de chaque session.
 8. Rollback SQL + `docs/refonte/MIGRATIONS.md` ; aucune application en production.
 9. Tests d’identités fictives (admin, formateurs A/B, apprenants A/B, suspendu) : scénarios 01, 06, 07, 08, 20, 21, 22.
 10. Lister les comptes dépendant de l’accès actuel (identifiants masqués, sans requête production) puis tests, lint, typecheck, build.
+
+### Fait
+- `/admin` : rôle `admin` + allowlist + compte actif. Formateur redirigé vers `/espace-formateurs`.
+- `isAdmin` = administration ; `isStaffRole` = pédagogie LMS.
+- Comptes `disabled` / `invited` refusés à la connexion, `/admin`, espace apprenant, espace formateur, supports, `mon-espace`.
+- Exports qualité, émargement, disponibilités, paramètres de réservation : `requireAdminAccess`.
+- Supports : packs des formations inscrites ; contrôle liste, aperçu et téléchargement.
+- Migration `085` + rollback + `MIGRATIONS.md`. **Non appliquée.**
+- Comptes concernés : voir `AUDIT.md` §6 et `RESULTATS_TESTS.md` (0 profil `formateur` ; 3 `admin` dont `l***@yahoo.fr` hors allowlist locale). L’admin `c***@laureolivie.fr` reste autorisé en local.
+
+### Testé
+- `npm run test:auth-access` : OK (`formateur → admin refusé`).
+- `npm run test:lot1-permissions` : OK (scénarios 01, 06, 07, 08, 20, 21, 22, identités fictives).
+- `npm run test:invitation-secure` : OK.
+- `npm run test:lms-automation` : OK.
+- `npx tsc --noEmit` : OK.
+- `npx eslint` sur les fichiers du lot 1 : OK.
+- `npm run build` : OK.
+- `npm run lint` (dépôt entier) : échec préexistant, 466 problèmes (56 erreurs, 410 warnings), même volume qu’au lot 0.
+
+### Non testé
+- Application réelle de `085` (staging / production interdits).
+- Isolation RLS avec JWT formateur A/B et apprenant A/B (0 profil `formateur` ; tables `training_*` absentes du cache API).
+- Recette navigateur authentifiée du code local (pas de comptes de recette).
+- Contrôle local non authentifié (build `next start`) : `/` et `/formations` en 200 ; `/admin` → `/auth/connexion?next=%2Fadmin` ; `/api/lms-supports/...` → 401.
+
+### Questions pour Laure
+- Le compte `l***@yahoo.fr` doit-il entrer dans l’allowlist admin ?
+- Appliquer `063` puis `085` sur staging avant recette JWT ?
+- Créer un compte `formateur` de test hors production ?
+
+Arrêt après le lot 1. Lots 2 à 7 non commencés.

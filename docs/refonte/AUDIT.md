@@ -2,7 +2,7 @@
 
 Date : 21/12/2026. Branche : `refonte/lot-0`. Base de code : `main` (`d4f65697`), sans les corrections de la passe précédente (stash `wip-passe-1-refonte-lots-melanges`).
 
-Ce document ne déclare aucune conformité Qualiopi, RGPD ou sécurité globale. Les textes Légifrance 2026 n’ont pas été relus : tout point réglementaire est **à vérifier**.
+Ce document ne déclare aucune conformité Qualiopi, RGPD ou sécurité globale. Les textes 2026 ont été relus le 21/12/2026 (`RESULTATS_TESTS.md`) ; le référentiel n’est pas encore implémenté.
 
 ## 1. Versions réellement installées
 
@@ -108,21 +108,21 @@ Supports LMS apprenants : fichiers disque `content/lms-supports`, pas un bucket.
 | A-13 | P1 | `lib/send-invitation-email.ts:38` | Envoi réel si clé Resend | `EMAIL_MODE` simulation par défaut | Envoi involontaire en test | Fonction d’envoi centrale, lot 2 | Invitations prod | Simulation | confirmé |
 | A-14 | P2 | `app/admin/formateurs/page.tsx:23` | N+1 requêtes | Requêtes groupées | Lenteur liste | Lot 7 (mesure avant/après) | — | Mesure | confirmé |
 | A-15 | P2 | `app/admin/page.tsx:26` | Charge tout `session_logs` | Agrégat SQL | Stats fausses au-delà de 1 000 lignes | Lot 7 | — | Compteurs | confirmé |
-| A-16 | P2 | plafond PostgREST | Défaut 1 000 probable | Valeur projet relevée | Listes tronquées | Relever dans le dashboard Supabase | — | — | hypothèse |
+| A-16 | P2 | plafond PostgREST | Plafond **1 000** confirmé le 21/12/2026 (`veille_ao.avis`, 2 436 lignes, 1 000 renvoyées) | Pagination avant 1 000 lignes | Listes tronquées | Lot 7 | — | Compteurs | confirmé |
 | A-17 | P2 | `components/admin/formateurs/InviteTrainerForm.tsx:17` | `alert()` | Message accessible | Accessibilité | Lot 2 | — | Clavier / lecteur | confirmé |
 | A-18 | P3 | `app/admin/page.tsx` | Dashboard LMS générique | Tableau de bord CDC §5 | Pilotage incomplet | Lot 3 | — | — | confirmé |
 | A-19 | P0 | `lib/admin-access.ts:144` | Service role pour lire le profil d’accès | Acceptable si userId = session | Faible si mal appelé | Conserver + tests | — | 01 | confirmé |
-| A-20 | P1 | Qualiopi 2026 | Indicateurs non relus | Référentiel versionné sourcé | Écart audit | Lot 6 après lecture officielle | — | — | hypothèse |
+| A-20 | P1 | Qualiopi 2026 | Décret 2026-728 et guide V.10 relus le 21/12/2026 ; référentiel encore absent du logiciel | Référentiel versionné sourcé | Écart audit | Lot 6 | — | — | textes lus, implémentation non faite |
 
 ## 6. Comptes dont l’accès admin dépend du fonctionnement actuel
 
-Liste **non extraite de la base** (aucune requête production). D’après le code :
+Extraction lecture seule du 21/12/2026 (`RESULTATS_TESTS.md`) :
 
-- Tout profil `role = formateur` entre aujourd’hui dans `/admin` **sans** allowlist e-mail.
-- Un profil `role = admin` n’entre que si l’e-mail est dans `ADMIN_ALLOWED_EMAILS` **ou** dans le fallback `contact@` / `recrutement@` (domaine masqué dans les rapports : `c***@laureolivie.fr`, `r***@laureolivie.fr`).
-- Scripts connus : `scripts/ensure-formateur-access.mjs`, `scripts/invite-formateurs.ts` posent `role = formateur`.
+- **0** profil `role = formateur`. Quatre dossiers extranet, dont trois liés à des comptes `admin`.
+- Trois comptes `admin` actifs : `c***@laureolivie.fr` et `r***@laureolivie.fr` (allowlist locale), `l***@yahoo.fr` (**hors** allowlist locale).
+- Un profil `role = admin` n’entre que si l’e-mail est dans `ADMIN_ALLOWED_EMAILS` **ou** dans le fallback `contact@` / `recrutement@`.
 
-Avant le lot 1, l’administratrice principale doit rester `role = admin` + e-mail allowlist. Les formateurs devront passer par `/espace-formateurs`.
+L’administratrice principale doit rester `role = admin` + e-mail allowlist. Les formateurs passent par `/espace-formateurs`.
 
 ## 7. Hors périmètre lot 0
 
