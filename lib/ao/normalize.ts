@@ -13,6 +13,7 @@ import {
   natureEligibleEnCours,
   type AoNatureAvis,
 } from '@/lib/ao/nature-avis';
+import { isDeadlineReached } from '@/lib/ao/deadline';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 
 export {
@@ -74,11 +75,8 @@ export function computeStatut(input: {
   // Préinformation : pas une consultation ouverte à répondre.
   if (input.natureAvis === 'preinformation') return 'cloture';
   const now = input.now ?? new Date();
-  if (input.dateLimite) {
-    const lim = new Date(input.dateLimite);
-    if (!Number.isNaN(lim.getTime()) && lim.getTime() < now.getTime()) {
-      return 'cloture';
-    }
+  if (input.dateLimite && isDeadlineReached(input.dateLimite, now)) {
+    return 'cloture';
   }
   if (!input.dateLimite && input.datePublication) {
     const pub = new Date(input.datePublication);
@@ -209,11 +207,16 @@ export function resolveDepartementsBoamp(input: {
         : []
   );
   const departement_acheteur = acheteur[0] ?? null;
-  if (prestation.length > 0) {
-    // Si plusieurs lieux dont IDF : privilégier IDF pour l’effort SEO, sans inventer.
-    const idf = prestation.find((c) => IDF_SET.has(c));
+  if (prestation.length === 1) {
     return {
-      departement: idf ?? prestation[0],
+      departement: prestation[0],
+      departement_acheteur,
+    };
+  }
+  if (prestation.length > 1) {
+    const unique = [...new Set(prestation)];
+    return {
+      departement: unique.length === 1 ? unique[0] : null,
       departement_acheteur,
     };
   }

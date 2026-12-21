@@ -38,24 +38,18 @@ export async function upsertAvis(
     // Migrations 082/083 absentes : retenter sans les colonnes optionnelles.
     if (
       error &&
-      /type_procedure|nombre_lots|lieu_execution|nature_avis|departement_acheteur/i.test(
-        error.message
-      )
+      /type_procedure|nombre_lots|lieu_execution/i.test(error.message)
     ) {
       const stripped = batch.map((row) => {
         const {
           type_procedure: _omitTp,
           nombre_lots: _omitNl,
           lieu_execution: _omitLe,
-          nature_avis: _omitNa,
-          departement_acheteur: _omitDa,
           ...rest
         } = row;
         void _omitTp;
         void _omitNl;
         void _omitLe;
-        void _omitNa;
-        void _omitDa;
         return rest;
       });
       ({ error, count } = await client.from('avis').upsert(stripped, {
@@ -91,14 +85,21 @@ export async function repairStatutsFromSignals(
   client: SupabaseClient,
   opts?: { limit?: number }
 ): Promise<{ scanned: number; updated: number; errors: string[] }> {
-  const { data, error } = await client
-    .from('avis')
-    .select('*')
-    .limit(opts?.limit ?? 8000);
-  if (error) {
-    return { scanned: 0, updated: 0, errors: [error.message] };
+  const rows: Record<string, unknown>[] = [];
+  const pageSize = 1000;
+  const hardCap = opts?.limit ?? 50_000;
+  for (let from = 0; from < hardCap; from += pageSize) {
+    const { data, error } = await client
+      .from('avis')
+      .select('*')
+      .range(from, from + pageSize - 1);
+    if (error) {
+      return { scanned: 0, updated: 0, errors: [error.message] };
+    }
+    if (!data?.length) break;
+    rows.push(...(data as Record<string, unknown>[]));
+    if (data.length < pageSize) break;
   }
-  const rows = data || [];
   const errors: string[] = [];
   let updated = 0;
   const batchSize = 50;

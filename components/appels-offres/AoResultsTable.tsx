@@ -96,7 +96,11 @@ export function AoResultsTable({
                 <p className="text-xs text-ofc-ink-muted">
                   {a.statut === 'attribue' ? 'Notification : ' : 'Limite : '}
                   <span className="font-medium text-ofc-ink">
-                    {dateValue ? formatDateFr(dateValue) : '—'}
+                    {dateValue
+                      ? formatDateFr(dateValue)
+                      : a.statut === 'attribue'
+                        ? '—'
+                        : 'Échéance inconnue'}
                   </span>
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -163,7 +167,11 @@ export function AoResultsTable({
                     {a.departement || '—'}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5 text-ofc-ink-muted">
-                    {dateValue ? formatDateFr(dateValue) : '—'}
+                    {dateValue
+                      ? formatDateFr(dateValue)
+                      : a.statut === 'attribue'
+                        ? '—'
+                        : 'Échéance inconnue'}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5">
                     <SourceBadge source={a.source} />

@@ -23,14 +23,37 @@ export function aoTextMatches(haystack: string, needle: string): boolean {
   return tokens.every((t) => blob.includes(t));
 }
 
-/** Blob searchable d’un avis (titre + acheteur + résumé + lieu). */
+/** Blob searchable d’un avis (titre + acheteur + résumé + lieu + CPV). */
 export function aoAvisSearchBlob(row: {
   titre?: string | null;
   acheteur?: string | null;
   resume?: string | null;
   lieu_execution?: string | null;
+  cpv_principal?: string | null;
 }): string {
-  return [row.titre, row.acheteur, row.resume, row.lieu_execution]
+  return [row.titre, row.acheteur, row.resume, row.lieu_execution, row.cpv_principal]
     .filter(Boolean)
     .join(' ');
+}
+
+/** Score de pertinence : titre > lieu > résumé. 0 = aucun match. */
+export function aoSearchRelevance(
+  row: {
+    titre?: string | null;
+    acheteur?: string | null;
+    resume?: string | null;
+    lieu_execution?: string | null;
+    cpv_principal?: string | null;
+  },
+  needle: string
+): number {
+  const q = needle.trim();
+  if (!q) return 0;
+  let score = 0;
+  if (aoTextMatches(row.titre || '', q)) score += 8;
+  if (aoTextMatches(row.lieu_execution || '', q)) score += 4;
+  if (aoTextMatches(row.cpv_principal || '', q)) score += 3;
+  if (aoTextMatches(row.acheteur || '', q)) score += 2;
+  if (aoTextMatches(row.resume || '', q)) score += 1;
+  return score;
 }

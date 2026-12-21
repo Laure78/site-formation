@@ -7,7 +7,7 @@ export function resolveLienOfficiel(avis: {
   lien_officiel: string | null;
 }): string | null {
   const stored = avis.lien_officiel?.trim();
-  if (stored && /^https?:\/\//i.test(stored)) return stored;
+  if (stored && isAllowedOfficialUrl(stored)) return stored;
 
   const id = avis.id_source?.trim();
   if (!id) return stored || null;
@@ -18,5 +18,25 @@ export function resolveLienOfficiel(avis: {
   if (avis.source === 'ted') {
     return `https://ted.europa.eu/fr/notice/-/detail/${id}`;
   }
-  return stored || null;
+  return stored && isAllowedOfficialUrl(stored) ? stored : null;
+}
+
+const ALLOWED_OFFICIAL_HOSTS = [
+  'www.boamp.fr',
+  'boamp.fr',
+  'ted.europa.eu',
+  'www.ted.europa.eu',
+  'www.data.gouv.fr',
+  'data.gouv.fr',
+];
+
+/** N’autorise que les hôtes officiels des sources (anti-XSS / open redirect). */
+export function isAllowedOfficialUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+    return ALLOWED_OFFICIAL_HOSTS.includes(u.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
 }

@@ -4,6 +4,7 @@ import {
   AO_LIST_PAGE_SIZE,
   hubSnapshot,
   listAvisPaginated,
+  parseAoDepartement,
   parseAoDepartements,
   parseAoFamille,
   parseAoPage,
@@ -75,7 +76,7 @@ export default async function AppelsOffresFiltrePage({
   const famille = parseAoFamille(familleParam || 'travaux', 'travaux');
   const zoneExplicit = parseAoZone(zoneParam);
   const departements = parseAoDepartements(departementsParam);
-  const departement = departementParam || null;
+  const departement = parseAoDepartement(departementParam);
   const statut = parseAoStatut(statutParam, 'en_cours');
   const pageRequested = parseAoPage(pageParam);
   const metiers = parseAoMetierIds(metiersParam);

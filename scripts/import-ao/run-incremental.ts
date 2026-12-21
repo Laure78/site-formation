@@ -8,7 +8,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { AoAvisNormalized } from '../../lib/ao/types';
-import { fetchBoampSince } from './fetch-boamp';
+import { fetchBoampOpenDeadlines, fetchBoampSince } from './fetch-boamp';
 import { fetchTedSince } from './fetch-ted';
 
 function ymd(d: Date): string {
@@ -59,8 +59,20 @@ async function main() {
           if (p === 1 || p % 10 === 0) console.log(`BOAMP page ${p}/${Math.ceil(total / 100)}`);
         },
       });
-      boampAvis = boamp.avis;
-      boampStats = boamp.stats;
+      const boampOpen = await fetchBoampOpenDeadlines({
+        lookbackDays: 120,
+        onPage: (p, total) => {
+          if (p === 1 || p % 10 === 0) {
+            console.log(`BOAMP ouverts page ${p}/${Math.ceil(total / 100)}`);
+          }
+        },
+      });
+      boampAvis = dedupe([...boamp.avis, ...boampOpen.avis]);
+      boampStats = {
+        ...boamp.stats,
+        fetched: boamp.stats.fetched + boampOpen.stats.fetched,
+        kept: boampAvis.length,
+      };
       console.log(`BOAMP kept=${boamp.stats.kept} / fetched=${boamp.stats.fetched}`);
     } catch (err) {
       sourceErrors.push(`boamp: ${err instanceof Error ? err.message : String(err)}`);

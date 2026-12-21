@@ -125,10 +125,9 @@ export function AoHubView({
               Identifiez les marchés publics adaptés à votre entreprise, en Île-de-France et
               partout en France.
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-ofc-ink-muted">{enBref}</p>
             <AoSourceBadges />
             <p className="mt-2 text-xs text-ofc-ink-subtle">
-              Sources officielles · données indicatives · seule l’avis officiel fait foi
+              Sources officielles · données indicatives · seul l’avis officiel fait foi
               {snap.maj ? ` · dernière synchro ${formatDateFr(snap.maj)}` : ''}
             </p>
             {hasQueryParams ? (

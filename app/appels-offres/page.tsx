@@ -1,6 +1,10 @@
 import { AoHubView, AO_HUB_H1 } from '@/components/appels-offres/AoHubView';
 import { PHOTOS } from '@/lib/photos';
-import { getCachedHubDefaultBundle } from '@/lib/ao/queries';
+import {
+  AO_LIST_PAGE_SIZE,
+  hubSnapshot,
+  listAvisPaginated,
+} from '@/lib/ao/queries';
 import { aoHubListHref, aoPathHub } from '@/lib/ao';
 import { buildMetadata } from '@/lib/seo';
 
@@ -9,7 +13,8 @@ import { buildMetadata } from '@/lib/seo';
  * Périmètre : travaux en cours, **Île-de-France** (zone=idf implicite).
  * Les vues filtrées (?q=, ?page=, …) sont réécrites vers /appels-offres/filtre.
  */
-export const revalidate = 3600;
+/** Statuts et compteurs recalculés à la requête (échéance ≠ simple TTL). */
+export const dynamic = 'force-dynamic';
 
 const AO_HUB_TITLE =
   "Appels d'offres BTP et MOE en Île-de-France | Laure Olivié" as const;
@@ -37,7 +42,17 @@ export async function generateMetadata() {
 }
 
 export default async function AppelsOffresHubPage() {
-  const { snap, list } = await getCachedHubDefaultBundle();
+  const [snap, list] = await Promise.all([
+    hubSnapshot(),
+    listAvisPaginated({
+      famille: 'travaux',
+      statut: 'en_cours',
+      zone: 'idf',
+      orderByLimite: true,
+      page: 1,
+      pageSize: AO_LIST_PAGE_SIZE,
+    }),
+  ]);
 
   return (
     <AoHubView

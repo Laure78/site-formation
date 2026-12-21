@@ -16,7 +16,7 @@ import {
   PUBLIC_HERO_LEAD,
 } from '@/lib/public-hero-frame';
 
-export const revalidate = 43200; // 12 h ISR
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildMetadata({
   title: 'Baromètre marchés publics BTP IDF',

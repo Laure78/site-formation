@@ -6,7 +6,7 @@ import { AoDepartementsGrid } from '@/components/appels-offres/AoDepartementsGri
 import { AoResultsTable } from '@/components/appels-offres/AoResultsTable';
 import { AoSourceBadges } from '@/components/appels-offres/AoSourceBadges';
 import { faqVeilleAo } from '@/lib/ao/faq';
-import { formatDateFr, getLastMajLe, listAvis } from '@/lib/ao/queries';
+import { countAvis, formatDateFr, getLastMajLe, listAvis } from '@/lib/ao/queries';
 import {
   AO_CTA_SRC,
   AO_FAMILLE_H1,
@@ -28,17 +28,20 @@ import {
 } from '@/lib/public-hero-frame';
 
 export async function AoFamillePage({ famille }: { famille: AoFamille }) {
-  const avis = await listAvis({
-    famille,
-    statut: 'en_cours',
-    orderByLimite: true,
-    limit: 50,
-  });
-  const maj = await getLastMajLe();
+  const [avis, total, maj] = await Promise.all([
+    listAvis({
+      famille,
+      statut: 'en_cours',
+      orderByLimite: true,
+      limit: 50,
+    }),
+    countAvis({ famille, statut: 'en_cours' }),
+    getLastMajLe(),
+  ]);
   const label = AO_FAMILLE_LABEL[famille];
   const path = aoPathFamille(famille);
   const cpv = famille === 'travaux' ? '45' : '71';
-  const description = `${avis.length} appels d'offres ${label} en cours (CPV ${cpv}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque}.`;
+  const description = `${total} appels d'offres ${label} en cours (CPV ${cpv}), sources BOAMP / TED / DECP. Mis à jour le ${formatDateFr(maj)}. ${SITE.marque}.`;
   const faq = faqVeilleAo({});
   const jsonLd = buildAoCollectionJsonLd({
     name:
@@ -75,7 +78,7 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
               <PublicHeroTitleText title={AO_FAMILLE_H1[famille]} />
             </h1>
           <p className={PUBLIC_HERO_LEAD}>
-            {avis.length} avis en cours · mise à jour {formatDateFr(maj)}.
+            {total} avis en cours · mise à jour {formatDateFr(maj)}.
           </p>
           <AoSourceBadges />
         </div>

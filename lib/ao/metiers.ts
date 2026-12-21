@@ -50,8 +50,8 @@ export const AO_METIERS: AoMetierDef[] = [
     label: 'Étanchéité',
     groupe: 'batiment',
     familles: ['travaux'],
-    cpvPrefixes: ['45261'],
-    keywords: ['etancheite', 'étanchéité', 'etanche'],
+    cpvPrefixes: ['452614'],
+    keywords: ['etancheite', 'étanchéité'],
   },
   {
     id: 'couverture',

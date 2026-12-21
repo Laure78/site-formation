@@ -142,10 +142,8 @@ function mapDecpRow(
     departement = primaryDepartement([lieuCode.slice(0, 2)]);
   } else if (/^\d{2}/.test(lieuCode)) {
     departement = primaryDepartement([lieuCode.slice(0, 2)]);
-  } else {
-    const commune = String(row.acheteur_commune_code ?? '');
-    if (commune.length >= 2) departement = primaryDepartement([commune.slice(0, 2)]);
   }
+  // Pas de repli sur la commune acheteur : lieu d’exécution inconnu reste NULL.
 
   const montant = Number(row.montant);
   const duree = row.dureeMois != null ? Number(row.dureeMois) : null;

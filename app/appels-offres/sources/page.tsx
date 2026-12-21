@@ -15,7 +15,7 @@ import {
   PUBLIC_HERO_LEAD,
 } from '@/lib/public-hero-frame';
 
-export const revalidate = 43200; // 12 h ISR
+export const revalidate = 3600;
 
 export const metadata = buildMetadata({
   title: "Sources veille appels d'offres",

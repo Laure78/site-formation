@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { AoDepartementPage } from '@/components/appels-offres/AoDepartementPage';
-import { listAvis } from '@/lib/ao/queries';
+import { countAvis, listAvis } from '@/lib/ao/queries';
 import {
   aoPathDepartement,
   idfDepartementStaticParams,
@@ -9,7 +9,7 @@ import {
 import { buildAoListeMetaDescription } from '@/lib/ao/avis-metadata';
 import { buildMetadata } from '@/lib/seo';
 
-export const revalidate = 43200; // 12 h ISR
+export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -22,16 +22,19 @@ export async function generateMetadata({ params }: Props) {
   const { departement } = await params;
   const resolved = resolveDepartementParam(departement);
   if (!resolved) return {};
-  const avis = await listAvis({
-    famille: 'archi_inge',
+  const filters = {
+    famille: 'archi_inge' as const,
     departement: resolved.code,
-    statut: 'en_cours',
-    limit: 500,
-  });
+    statut: 'en_cours' as const,
+  };
+  const [count, avis] = await Promise.all([
+    countAvis(filters),
+    listAvis({ ...filters, limit: 1 }),
+  ]);
   const maj = avis[0]?.maj_le || avis[0]?.date_publication;
   const titleBase = `AO maîtrise d'œuvre ${resolved.label}`;
   const description = buildAoListeMetaDescription({
-    count: avis.length,
+    count,
     famille: 'archi_inge',
     scopeLabel: resolved.label,
     maj,

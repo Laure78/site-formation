@@ -12,7 +12,7 @@ export function AoAvisFormationCta() {
         href={LINKS.formationAO}
         className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-[8px] bg-[#377CF3] px-5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2f6ae0] sm:w-auto"
       >
-        Analysez ce DCE avec l&apos;IA – formation 4&nbsp;h
+        Découvrir la formation IA et appels d’offres BTP
       </Link>
     </div>
   );

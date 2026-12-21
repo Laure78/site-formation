@@ -11,7 +11,11 @@ import {
 import { displayAvisTitre } from '@/lib/ao/localized';
 import { avisMatchesAnyMetier } from '@/lib/ao/metiers';
 import { refreshAvisDerived } from '@/lib/ao/normalize';
-import { aoAvisSearchBlob, aoTextMatches } from '@/lib/ao/text-search';
+import {
+  aoAvisSearchBlob,
+  aoSearchRelevance,
+  aoTextMatches,
+} from '@/lib/ao/text-search';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 import { avisPublicId } from '@/lib/ao/routes';
 
@@ -63,10 +67,10 @@ type VeilleClient = ReturnType<typeof createClient>;
 
 let memoryCache: { loadedAt: number; rows: AoAvisRow[] } | null = null;
 const MEMORY_TTL_MS = 5 * 60 * 1000;
-/** Marge avant filtre statut dérivé (attributions / échéances périmées). */
-const QUERY_OVERFETCH = 3;
-const DEFAULT_LIMIT = 40;
-const FALLBACK_SCAN_LIMIT = 8000;
+/** Taille de page PostgREST / Supabase (max-rows souvent 1000). */
+const SUPABASE_PAGE_SIZE = 1000;
+/** Garde-fou : ne jamais charger un volume non borné. */
+const CORPUS_HARD_CAP = 50_000;
 
 function createVeilleClient(): VeilleClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -132,6 +136,15 @@ function compareStable(a: AoAvisRow, b: AoAvisRow): number {
 }
 
 function sortAvis(rows: AoAvisRow[], filters: AoListFilters): AoAvisRow[] {
+  const q = filters.q?.trim();
+  if (q) {
+    return [...rows].sort((a, b) => {
+      const sa = aoSearchRelevance(a, q);
+      const sb = aoSearchRelevance(b, q);
+      if (sb !== sa) return sb - sa;
+      return compareStable(a, b);
+    });
+  }
   const statut = filters.statut;
   if (statut === 'attribue') {
     return [...rows].sort((a, b) => {
@@ -205,15 +218,25 @@ async function loadAvisCorpusUncached(): Promise<AoAvisRow[]> {
   const client = createVeilleClient();
   if (client) {
     try {
-      // Pas de tri unique : les attributions ont souvent date_limite NULL.
-      // On charge un plafond large puis on dérive les statuts à la lecture.
-      const { data, error } = await client
-        .from('avis')
-        .select('*')
-        .order('date_publication', { ascending: false, nullsFirst: false })
-        .limit(FALLBACK_SCAN_LIMIT);
-      if (!error && data) {
-        return (data as AoAvisRow[]).map(sanitizeRow);
+      // PostgREST plafonne souvent à 1000 lignes même si limit > 1000.
+      // Pagination obligatoire pour ne pas tronquer compteurs et listes.
+      const collected: AoAvisRow[] = [];
+      for (let from = 0; from < CORPUS_HARD_CAP; from += SUPABASE_PAGE_SIZE) {
+        const { data, error } = await client
+          .from('avis')
+          .select('*')
+          .order('id', { ascending: true })
+          .range(from, from + SUPABASE_PAGE_SIZE - 1);
+        if (error) {
+          collected.length = 0;
+          break;
+        }
+        if (!data?.length) break;
+        collected.push(...(data as AoAvisRow[]));
+        if (data.length < SUPABASE_PAGE_SIZE) break;
+      }
+      if (collected.length > 0) {
+        return collected.map(sanitizeRow);
       }
     } catch {
       // fallback JSON
@@ -225,95 +248,25 @@ async function loadAvisCorpusUncached(): Promise<AoAvisRow[]> {
 /** Corpus avis — Data Cache Next (tag `avis`, 1 h). */
 export const getCachedAvisCorpus = unstable_cache(
   async (): Promise<AoAvisRow[]> => loadAvisCorpusUncached(),
-  ['ao-avis-corpus'],
+  ['ao-avis-corpus-v3-paginated'],
   { revalidate: AO_AVIS_CACHE_REVALIDATE, tags: [AO_AVIS_CACHE_TAG] }
 );
 
 async function loadAllRows(): Promise<AoAvisRow[]> {
+  const now = new Date();
   if (memoryCache && Date.now() - memoryCache.loadedAt < MEMORY_TTL_MS) {
-    return memoryCache.rows;
+    // Recalculer le statut à chaque lecture : le cache ne fige pas une échéance.
+    return memoryCache.rows.map((r) => refreshAvisDerived(r, now));
   }
   // Préférer le Data Cache Next ; repli mémoire pour la durée de la requête.
   try {
     const rows = await getCachedAvisCorpus();
     memoryCache = { loadedAt: Date.now(), rows };
-    return rows;
+    return rows.map((r) => refreshAvisDerived(r, now));
   } catch {
     const rows = await loadAvisCorpusUncached();
     memoryCache = { loadedAt: Date.now(), rows };
-    return rows;
-  }
-}
-
-/**
- * Requête filtrée côté Supabase (évite d’exclure les attributions sans date_limite).
- * Retombe sur le cache mémoire / JSON si la requête échoue.
- */
-async function queryAvisFromSupabase(
-  filters: AoListFilters
-): Promise<AoAvisRow[] | null> {
-  const client = createVeilleClient();
-  if (!client) return null;
-
-  const limit = filters.limit ?? DEFAULT_LIMIT;
-  const fetchLimit = Math.min(
-    FALLBACK_SCAN_LIMIT,
-    Math.max(limit * QUERY_OVERFETCH, limit + 20)
-  );
-  const nowIso = new Date().toISOString();
-  /** Timestamps ISO : guillemets obligatoires pour PostgREST (sinon les `:` cassent le filtre). */
-  const nowLit = `"${nowIso}"`;
-
-  try {
-    let query = client.from('avis').select('*');
-
-    if (filters.famille) query = query.eq('famille', filters.famille);
-    if (filters.departement) query = query.eq('departement', filters.departement);
-    if (filters.indexableOnly) query = query.eq('indexable', true);
-    if (filters.q?.trim()) {
-      const term = filters.q.trim().replace(/[%_,]/g, ' ');
-      query = query.or(
-        `titre.ilike.%${term}%,acheteur.ilike.%${term}%,resume.ilike.%${term}%`
-      );
-    }
-
-    if (filters.statut === 'attribue') {
-      // Couvre DECP + attributions BOAMP/TED (statut, titulaire, résumé d’import).
-      query = query
-        .or(
-          [
-            'statut.eq.attribue',
-            'source.eq.decp',
-            'titulaire.not.is.null',
-            'resume.ilike.%marché attribué%',
-            'resume.ilike.%Marché attribué%',
-          ].join(',')
-        )
-        .order('date_publication', { ascending: false, nullsFirst: false });
-    } else if (filters.statut === 'cloture') {
-      query = query
-        .or(`statut.eq.cloture,date_limite.lt.${nowLit}`)
-        .neq('source', 'decp')
-        .order('date_limite', { ascending: false, nullsFirst: false });
-    } else if (filters.statut === 'en_cours') {
-      query = query
-        .neq('source', 'decp')
-        .not('statut', 'eq', 'attribue')
-        .is('titulaire', null)
-        .or(`date_limite.gte.${nowLit},date_limite.is.null`)
-        .order('date_limite', { ascending: true, nullsFirst: false });
-    } else if (filters.orderByLimite) {
-      query = query.order('date_limite', { ascending: true, nullsFirst: false });
-    } else {
-      query = query.order('date_publication', { ascending: false, nullsFirst: false });
-    }
-
-    const { data, error } = await query.limit(fetchLimit);
-    if (error || !data) return null;
-
-    return (data as AoAvisRow[]).map(sanitizeRow);
-  } catch {
-    return null;
+    return rows.map((r) => refreshAvisDerived(r, now));
   }
 }
 
@@ -321,15 +274,9 @@ export async function listAvis(filters: AoListFilters = {}): Promise<AoAvisRow[]
   const limit = filters.limit;
   const offset = Math.max(0, filters.offset ?? 0);
 
-  // Hors 1ʳᵉ page / dénombrement : corpus complet (cache), pas le plafond overfetch page 1.
-  const needsFullCorpus = limit == null || offset > 0;
-  let out: AoAvisRow[];
-  if (needsFullCorpus) {
-    out = await loadAllRows();
-  } else {
-    const fromDb = await queryAvisFromSupabase(filters);
-    out = fromDb ?? (await loadAllRows());
-  }
+  // Toujours partir du corpus paginé : le raccourci Supabase tronquait et
+  // mélangeait statut stocké / échéance réelle.
+  let out = await loadAllRows();
   out = out.filter((r) => matchesFilters(r, filters));
   out = sortAvis(out, filters);
   if (limit != null) out = out.slice(offset, offset + limit);
@@ -518,7 +465,9 @@ export type AoHubDefaultBundle = {
  */
 export const getCachedHubDefaultBundle = unstable_cache(
   async (): Promise<AoHubDefaultBundle> => {
-    const rows = await loadAvisCorpusUncached();
+    const rows = (await loadAvisCorpusUncached()).map((r) =>
+      refreshAvisDerived(r)
+    );
     const snap = computeHubSnapshotFromRows(rows);
     const filters: AoListFilters = {
       famille: 'travaux',
@@ -582,6 +531,14 @@ export function parseAoZone(
   if (raw === 'idf' || raw === 'ile-de-france') return 'idf';
   if (raw === 'france' || raw === 'fr') return 'france';
   return null;
+}
+
+/** Un code département (`75`, `2A` non géré ici : chiffres 2–3). Invalide → null. */
+export function parseAoDepartement(
+  raw: string | null | undefined
+): string | null {
+  const s = String(raw || '').trim();
+  return /^\d{2,3}$/.test(s) ? s : null;
 }
 
 export function parseAoDepartements(

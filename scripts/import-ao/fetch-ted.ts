@@ -3,6 +3,10 @@
  * Filtre : buyer-country = FRA + CPV 45* / 71* (hiérarchie classification-cpv).
  */
 import { AO_TED_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
+import {
+  combineDateAndTime,
+  pickApplicableDeadline,
+} from '../../lib/ao/deadline';
 import { pickPrincipalCpv } from '../../lib/ao/cpv';
 import { pickLocalized } from '../../lib/ao/localized';
 import { natureFromTedNoticeType } from '../../lib/ao/nature-avis';
@@ -22,6 +26,8 @@ type TedNotice = {
   'classification-cpv'?: string[];
   'publication-date'?: string;
   'deadline-date-lot'?: string[] | string;
+  'deadline-receipt-tender-date-lot'?: string[] | string;
+  'BT-1311(t)-Lot'?: string[] | string;
   'notice-type'?: string;
   'procedure-type'?: string | string[];
   'identifier-lot'?: string[];
@@ -97,6 +103,8 @@ export async function fetchTedSince(
         'classification-cpv',
         'publication-date',
         'deadline-date-lot',
+        'deadline-receipt-tender-date-lot',
+        'BT-1311(t)-Lot',
         'notice-type',
         'place-of-performance',
         'place-of-performance-post-code-lot',
@@ -173,10 +181,7 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
   const acheteur = pickLocalized(notice['buyer-name']);
   const pubRaw = notice['publication-date'] || null;
   const datePublication = pubRaw ? pubRaw.slice(0, 10) : null;
-  const deadlineRaw = Array.isArray(notice['deadline-date-lot'])
-    ? notice['deadline-date-lot'][0]
-    : notice['deadline-date-lot'];
-  const dateLimite = deadlineRaw || null;
+  const dateLimite = pickTedDeadline(notice);
   const natureAvis = natureFromTedNoticeType(notice['notice-type']);
   const performancePostalCodes = flattenPostalFields(
     notice['place-of-performance-post-code-lot'],
@@ -238,6 +243,28 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
     lieu_execution: cities[0] || null,
     lien_officiel: lien,
   });
+}
+
+function asStringList(raw: string[] | string | null | undefined): string[] {
+  if (raw == null) return [];
+  if (Array.isArray(raw)) return raw.map((v) => String(v).trim()).filter(Boolean);
+  const t = String(raw).trim();
+  return t ? [t] : [];
+}
+
+/**
+ * Échéance TED : remise des offres d’abord, puis deadline-date-lot.
+ * Ne retient pas arbitrairement la date la plus tardive entre lots encore ouverts.
+ */
+function pickTedDeadline(notice: TedNotice): string | null {
+  const times = asStringList(notice['BT-1311(t)-Lot']);
+  const receipt = asStringList(notice['deadline-receipt-tender-date-lot']).map(
+    (d, i) => combineDateAndTime(d, times[i] || times[0] || null) || d
+  );
+  const fallback = asStringList(notice['deadline-date-lot']).map(
+    (d, i) => combineDateAndTime(d, times[i] || times[0] || null) || d
+  );
+  return pickApplicableDeadline(receipt.length ? receipt : fallback);
 }
 
 function firstNumber(raw: number | number[] | null | undefined): number | null {

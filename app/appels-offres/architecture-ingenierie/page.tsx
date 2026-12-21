@@ -1,17 +1,20 @@
 import { AoFamillePage } from '@/components/appels-offres/AoFamillePage';
-import { listAvis } from '@/lib/ao/queries';
+import { countAvis, listAvis } from '@/lib/ao/queries';
 import { aoPathFamille } from '@/lib/ao';
 import { buildAoListeMetaDescription } from '@/lib/ao/avis-metadata';
 import { PHOTOS } from '@/lib/photos';
 import { buildMetadata } from '@/lib/seo';
 
-export const revalidate = 43200; // 12 h ISR
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
-  const avis = await listAvis({ famille: 'archi_inge', statut: 'en_cours', limit: 500 });
+  const [count, avis] = await Promise.all([
+    countAvis({ famille: 'archi_inge', statut: 'en_cours' }),
+    listAvis({ famille: 'archi_inge', statut: 'en_cours', limit: 1 }),
+  ]);
   const maj = avis[0]?.maj_le || avis[0]?.date_publication;
   const description = buildAoListeMetaDescription({
-    count: avis.length,
+    count,
     famille: 'archi_inge',
     scopeLabel: 'France (CPV 71)',
     maj,

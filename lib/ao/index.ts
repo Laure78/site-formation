@@ -12,3 +12,5 @@ export * from '@/lib/ao/text-search';
 export * from '@/lib/ao/nature-avis';
 export * from '@/lib/ao/metiers';
 export * from '@/lib/ao/delai-restant';
+export * from '@/lib/ao/deadline';
+export * from '@/lib/ao/boamp-eforms';

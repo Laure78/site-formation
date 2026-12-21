@@ -43,7 +43,7 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
                 href={LINKS.formationAO}
                 className={`${OFC_LINK} inline-flex items-center gap-1`}
               >
-                Formation IA et appels d’offres BTP
+                Découvrir la formation IA et appels d’offres BTP
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
               </Link>
             </li>

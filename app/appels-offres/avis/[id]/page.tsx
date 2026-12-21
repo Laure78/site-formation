@@ -36,7 +36,7 @@ import { buildAoAvisWebPageJsonLd } from '@/lib/ao/schema';
 import { buildMetadata } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
-export const revalidate = 43200; // 12 h ISR
+export const dynamic = 'force-dynamic';
 
 const NA = 'Information non disponible dans la source';
 

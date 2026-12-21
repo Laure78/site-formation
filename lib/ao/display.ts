@@ -84,5 +84,6 @@ export function aoDateForList(avis: {
   if (avis.statut === 'attribue') {
     return avis.date_publication || avis.date_limite;
   }
-  return avis.date_limite || avis.date_publication;
+  // Ne jamais substituer la date de publication à une échéance inconnue.
+  return avis.date_limite;
 }

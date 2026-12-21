@@ -19,12 +19,18 @@ async function main() {
   const client = createVeilleAoClient();
 
   if (dryRun) {
-    const { data, error } = await client.from('avis').select('*').limit(8000);
-    if (error) throw new Error(error.message);
+    const data: unknown[] = [];
+    for (let from = 0; from < 50000; from += 1000) {
+      const page = await client.from('avis').select('*').range(from, from + 999);
+      if (page.error) throw new Error(page.error.message);
+      if (!page.data?.length) break;
+      data.push(...page.data);
+      if (page.data.length < 1000) break;
+    }
     const before: Record<string, number> = {};
     const after: Record<string, number> = {};
     let toFix = 0;
-    for (const row of data || []) {
+    for (const row of data) {
       const raw = String((row as { statut?: string }).statut || '');
       before[raw] = (before[raw] || 0) + 1;
       const refreshed = refreshAvisDerived(
