@@ -127,8 +127,7 @@ export function MessagesClient({
 
     setSending(false);
     if (res.ok) {
-      const msg = await res.json();
-      setMessages((prev) => [...prev, { ...msg, sender: undefined }]);
+      await fetchMessages(selectedId);
       fetchConversations();
     } else {
       const { error } = await res.json();
@@ -152,6 +151,9 @@ export function MessagesClient({
     if (res.ok) {
       const { url } = await res.json();
       setAttachments((prev) => [...prev, url].slice(-5));
+    } else {
+      const payload = await res.json().catch(() => ({}));
+      alert(typeof payload.error === 'string' ? payload.error : 'Échec upload');
     }
   };
 

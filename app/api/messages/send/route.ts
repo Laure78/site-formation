@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { requireActiveAccount } from '@/lib/require-active-account';
+import {
+  MESSAGE_ATTACHMENTS_BUCKET,
+  parseMessageAttachmentRef,
+} from '@/lib/message-attachments';
 
 const MAX_CONTENT_LENGTH = 10000;
 const SPAM_COOLDOWN_MS = 2000;
@@ -68,25 +73,39 @@ export async function POST(request: Request) {
   if (error) return NextResponse.json({ error: 'Envoi impossible' }, { status: 500 });
 
   if (Array.isArray(attachmentUrls) && attachmentUrls.length > 0) {
-    const atts = attachmentUrls
+    const refs = attachmentUrls
       .filter((url: unknown): url is string => typeof url === 'string')
       .map((url: string) => url.trim())
-      .filter((url: string) => {
-        try {
-          const u = new URL(url);
-          return u.protocol === 'https:' && u.hostname.endsWith('supabase.co') && u.pathname.includes('/storage/');
-        } catch {
-          return false;
-        }
-      })
-      .slice(0, 5)
-      .map((url: string, i: number) => ({
-        message_id: msg.id,
-        file_url: url.slice(0, 2000),
-        file_name: `attachment-${i + 1}`,
-      }));
-    if (atts.length > 0) {
-      await supabase.from('message_attachments').insert(atts);
+      .map((url: string) => parseMessageAttachmentRef(url))
+      .filter(
+        (parsed): parsed is NonNullable<typeof parsed> =>
+          parsed !== null && parsed.userId.toLowerCase() === user.id.toLowerCase()
+      )
+      .slice(0, 5);
+
+    if (refs.length > 0) {
+      let admin;
+      try {
+        admin = createAdminClient();
+      } catch {
+        return NextResponse.json({ error: 'Pièce jointe indisponible' }, { status: 503 });
+      }
+
+      const verified: { message_id: string; file_url: string; file_name: string }[] = [];
+      for (const [i, parsed] of refs.entries()) {
+        const { data: signed } = await admin.storage
+          .from(MESSAGE_ATTACHMENTS_BUCKET)
+          .createSignedUrl(parsed.path, 10);
+        if (!signed?.signedUrl) continue;
+        verified.push({
+          message_id: msg.id,
+          file_url: `msgatt:${parsed.userId}/${parsed.objectName}`,
+          file_name: `attachment-${i + 1}`,
+        });
+      }
+      if (verified.length > 0) {
+        await supabase.from('message_attachments').insert(verified);
+      }
     }
   }
 

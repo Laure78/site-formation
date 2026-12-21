@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 import { requireActiveAccount } from '@/lib/require-active-account';
 import { fileMatchesDeclaredType } from '@/lib/upload-magic';
+import { createAdminClient } from '@/lib/supabase/admin';
+import {
+  MESSAGE_ATTACHMENTS_BUCKET,
+  buildMessageAttachmentRef,
+} from '@/lib/message-attachments';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 Mo
 const ALLOWED_TYPES = new Set([
@@ -20,9 +24,9 @@ const ALLOWED_EXT = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'doc', 
 
 /**
  * POST /api/messages/upload
- * Upload une pièce jointe pour un message
+ * Upload une pièce jointe pour un message (bucket privé).
  * FormData: file
- * Returns: { url }
+ * Returns: { url, fileName } — `url` est une référence interne, pas une URL publique.
  */
 export async function POST(request: Request) {
   const account = await requireActiveAccount();
@@ -33,7 +37,6 @@ export async function POST(request: Request) {
     );
   }
   const user = { id: account.userId };
-  const supabase = await createClient();
 
   const ip = clientIpFromRequest(request);
   const rl = checkRateLimit(`messages-upload:${user.id}:${ip}`, 20, 60_000);
@@ -61,22 +64,37 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Extension non autorisée' }, { status: 400 });
   }
 
-  const safeName = `messages/${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const objectName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const storagePath = `${user.id}/${objectName}`;
   const safeDisplayName = file.name.replace(/[^\w.\- ()[\]]+/g, '_').slice(0, 120) || `fichier.${ext}`;
 
   const buf = await file.arrayBuffer();
   if (!fileMatchesDeclaredType(ext, buf)) {
     return NextResponse.json({ error: 'Contenu du fichier non autorisé' }, { status: 400 });
   }
-  const { data, error } = await supabase.storage
-    .from('formations')
-    .upload(safeName, buf, { contentType: mime, upsert: false });
+
+  let admin;
+  try {
+    admin = createAdminClient();
+  } catch {
+    return NextResponse.json({ error: 'Pièce jointe indisponible' }, { status: 503 });
+  }
+
+  const { error } = await admin.storage
+    .from(MESSAGE_ATTACHMENTS_BUCKET)
+    .upload(storagePath, buf, { contentType: mime, upsert: false });
 
   if (error) {
     console.error('[messages/upload]', error.message);
-    return NextResponse.json({ error: 'Échec upload' }, { status: 500 });
+    const missingBucket = /bucket|not found|does not exist/i.test(error.message);
+    return NextResponse.json(
+      { error: missingBucket ? 'Pièce jointe indisponible' : 'Échec upload' },
+      { status: missingBucket ? 503 : 500 }
+    );
   }
 
-  const { data: urlData } = supabase.storage.from('formations').getPublicUrl(data.path);
-  return NextResponse.json({ url: urlData.publicUrl, fileName: safeDisplayName });
+  return NextResponse.json({
+    url: buildMessageAttachmentRef(user.id, objectName),
+    fileName: safeDisplayName,
+  });
 }

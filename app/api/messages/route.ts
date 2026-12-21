@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { requireActiveAccount } from '@/lib/require-active-account';
 import { isStaffRole } from '@/lib/auth';
+import {
+  isPrivateMessageAttachmentRef,
+  messageAttachmentDownloadPath,
+} from '@/lib/message-attachments';
 
 /**
  * GET /api/messages?conversationId=...&limit=50&before=...
@@ -85,7 +89,13 @@ export async function GET(request: Request) {
 
   const withAttachments = msgs.map((m) => ({
     ...m,
-    attachments: attachmentsByMessage.get(m.id) || [],
+    attachments: (attachmentsByMessage.get(m.id) || []).map((a) => ({
+      ...a,
+      file_url:
+        a.id && isPrivateMessageAttachmentRef(a.file_url)
+          ? messageAttachmentDownloadPath(a.id)
+          : a.file_url,
+    })),
     sender: profileMap.get(m.sender_id) ?? { id: m.sender_id, full_name: null, email: null },
   }));
 

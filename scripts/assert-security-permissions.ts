@@ -21,6 +21,10 @@ import { sanitizePreviewHtml } from '../lib/html-preview-sanitize';
 import { csvSafeCell } from '../lib/csv-safe';
 import { sanitizeInternalPath } from '../lib/sanitize-internal-path';
 import { resolveEmailMode } from '../lib/email/mode';
+import {
+  buildMessageAttachmentRef,
+  parseMessageAttachmentRef,
+} from '../lib/message-attachments';
 
 const ADMIN_EMAIL = 'contact@laureolivie.fr';
 
@@ -172,6 +176,29 @@ assert.equal(uploadRoute.includes('fileMatchesDeclaredType'), true);
 const msgUpload = read('app/api/messages/upload/route.ts');
 assert.equal(msgUpload.includes('requireActiveAccount'), true);
 assert.equal(msgUpload.includes('fileMatchesDeclaredType'), true);
+assert.equal(msgUpload.includes('getPublicUrl'), false);
+assert.equal(msgUpload.includes('message-attachments'), true);
+assert.equal(msgUpload.includes('buildMessageAttachmentRef'), true);
+
+const msgSend = read('app/api/messages/send/route.ts');
+assert.equal(msgSend.includes('parseMessageAttachmentRef'), true);
+assert.equal(msgSend.includes("hostname.endsWith('supabase.co')"), false);
+
+const msgFile = read('app/api/messages/fichier/[attachmentId]/route.ts');
+assert.equal(msgFile.includes('createSignedUrl'), true);
+assert.equal(msgFile.includes('requireActiveAccount'), true);
+
+const mig089 = read('supabase/migrations/089_message_attachments_private.sql');
+assert.equal(mig089.includes("'message-attachments'"), true);
+assert.equal(mig089.includes('false'), true);
+
+const ownRef = buildMessageAttachmentRef(
+  '11111111-1111-4111-8111-111111111111',
+  '1700000000-abc.pdf'
+);
+assert.equal(parseMessageAttachmentRef(ownRef)?.objectName, '1700000000-abc.pdf');
+assert.equal(parseMessageAttachmentRef('https://evil.example/file.pdf'), null);
+assert.equal(parseMessageAttachmentRef('msgatt:../secret'), null);
 
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");
