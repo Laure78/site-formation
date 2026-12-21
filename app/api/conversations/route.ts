@@ -1,14 +1,20 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { requireActiveAccount } from '@/lib/require-active-account';
 
 /**
  * GET /api/conversations
  * Liste des conversations de l'utilisateur (course + direct)
  */
 export async function GET(request: Request) {
+  const account = await requireActiveAccount();
+  if (!account.ok) {
+    return NextResponse.json(
+      { error: account.status === 401 ? 'Non authentifié' : 'Accès refusé' },
+      { status: account.status }
+    );
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
   const { searchParams } = new URL(request.url);
   const type = searchParams.get('type'); // 'course' | 'direct' | null (= all)
@@ -37,7 +43,6 @@ export async function GET(request: Request) {
 
   if (error) return NextResponse.json({ error: 'Impossible de charger les conversations' }, { status: 500 });
 
-  // Filtrer : pour course, garder seulement ceux auxquels l'user a accès
   const filtered = (convos || []).filter((c) => {
     if (c.type === 'course') {
       return c.course_id != null;
@@ -45,8 +50,6 @@ export async function GET(request: Request) {
     return true;
   });
 
-  // Pour chaque conv, vérifier l'accès via une requête séparée ou RLS
-  // RLS doit déjà filtrer - si on a des résultats, c'est que l'user a accès
   const withLastMessage = await Promise.all(
     filtered.slice(0, 50).map(async (conv) => {
       const { data: lastMsg } = await supabase
@@ -61,7 +64,7 @@ export async function GET(request: Request) {
       const { data: unread } = await supabase
         .from('unread_counts')
         .select('count')
-        .eq('user_id', user.id)
+        .eq('user_id', account.userId)
         .eq('conversation_id', conv.id)
         .single();
 

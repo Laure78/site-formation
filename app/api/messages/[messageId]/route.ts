@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { requireAdminAccess } from '@/lib/admin-access';
 
 /**
  * DELETE /api/messages/[messageId]
@@ -10,21 +11,20 @@ export async function DELETE(
   { params }: { params: Promise<{ messageId: string }> }
 ) {
   const { messageId } = await params;
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
-
-  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  const role = (profile as { role?: string } | null)?.role;
-  if (role !== 'admin') {
-    return NextResponse.json({ error: 'Réservé aux administrateurs' }, { status: 403 });
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    return NextResponse.json(
+      { error: access.reason === 'unauthenticated' ? 'Non authentifié' : 'Réservé aux administrateurs' },
+      { status: access.reason === 'unauthenticated' ? 401 : 403 }
+    );
   }
+  const supabase = await createClient();
 
   const { error } = await supabase
     .from('messages')
     .update({
       deleted_at: new Date().toISOString(),
-      deleted_by: user.id,
+      deleted_by: access.userId,
       status: 'deleted',
     })
     .eq('id', messageId);

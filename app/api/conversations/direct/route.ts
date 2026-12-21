@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { requireActiveAccount } from '@/lib/require-active-account';
 
 /**
  * POST /api/conversations/direct
@@ -7,17 +8,21 @@ import { createClient } from '@/lib/supabase/server';
  * Body: { otherUserId: string }
  */
 export async function POST(request: Request) {
+  const account = await requireActiveAccount();
+  if (!account.ok) {
+    return NextResponse.json(
+      { error: account.status === 401 ? 'Non authentifié' : 'Accès refusé' },
+      { status: account.status }
+    );
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
   const body = await request.json().catch(() => ({}));
   const otherUserId = body?.otherUserId as string | undefined;
-  if (!otherUserId || otherUserId === user.id) {
+  if (!otherUserId || otherUserId === account.userId) {
     return NextResponse.json({ error: 'otherUserId requis et différent de vous' }, { status: 400 });
   }
 
-  // Chercher une conversation directe existante entre ces 2 users
   const { data: directConvos } = await supabase
     .from('conversations')
     .select('id')
@@ -30,7 +35,7 @@ export async function POST(request: Request) {
       .select('user_id')
       .eq('conversation_id', c.id);
     const userIds = new Set((participants || []).map((p) => p.user_id));
-    if (userIds.has(user.id) && userIds.has(otherUserId)) {
+    if (userIds.has(account.userId) && userIds.has(otherUserId)) {
       existingDirectId = c.id;
       break;
     }
@@ -45,22 +50,21 @@ export async function POST(request: Request) {
     return NextResponse.json(conv);
   }
 
-  // Créer nouvelle conversation directe
   const { data: newConv, error: createErr } = await supabase
     .from('conversations')
     .insert({
       type: 'direct',
       title: null,
-      created_by: user.id,
+      created_by: account.userId,
     })
     .select()
     .single();
 
-  if (createErr) return NextResponse.json({ error: createErr.message }, { status: 500 });
+  if (createErr) return NextResponse.json({ error: 'Impossible de créer la conversation' }, { status: 500 });
 
   const { error: p1Err } = await supabase.from('conversation_participants').insert({
     conversation_id: newConv.id,
-    user_id: user.id,
+    user_id: account.userId,
     role: 'member',
   });
   const { error: p2Err } = await supabase.from('conversation_participants').insert({

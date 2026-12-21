@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { requireActiveAccount } from '@/lib/require-active-account';
+import { userHasCourseAccess } from '@/lib/lms-access';
 
 /**
  * GET /api/conversations/course/[courseId]
@@ -10,36 +12,20 @@ export async function GET(
   { params }: { params: Promise<{ courseId: string }> }
 ) {
   const { courseId } = await params;
+  const account = await requireActiveAccount();
+  if (!account.ok) {
+    return NextResponse.json(
+      { error: account.status === 401 ? 'Non authentifié' : 'Accès refusé' },
+      { status: account.status }
+    );
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
-  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  const role = (profile as { role?: string } | null)?.role;
-
-  // Vérifier que l'user est inscrit ou formateur/admin
-  const { data: enrollment } = await supabase
-    .from('enrollments')
-    .select('id')
-    .eq('user_id', user.id)
-    .eq('course_id', courseId)
-    .single();
-
-  const { data: course } = await supabase
-    .from('courses')
-    .select('id, creator_id')
-    .eq('id', courseId)
-    .single();
-
-  const isCreator = course?.creator_id === user.id;
-  const isEnrolled = !!enrollment;
-  const isStaff = role === 'admin' || role === 'formateur';
-
-  if (!isEnrolled && !isCreator && !isStaff) {
+  const hasAccess = await userHasCourseAccess(supabase, account.userId, courseId);
+  if (!hasAccess) {
     return NextResponse.json({ error: 'Accès refusé : non inscrit à ce cours' }, { status: 403 });
   }
 
-  // Chercher la conversation existante
   let { data: conv, error } = await supabase
     .from('conversations')
     .select(`
@@ -57,7 +43,7 @@ export async function GET(
     .single();
 
   if (error && error.code !== 'PGRST116') {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'Impossible de charger la conversation' }, { status: 500 });
   }
 
   if (!conv) {
@@ -73,7 +59,7 @@ export async function GET(
         type: 'course',
         course_id: courseId,
         title: `Discussion — ${courseInfo?.title ?? 'Cours'}`,
-        created_by: user.id,
+        created_by: account.userId,
       })
       .select(`
         id,
@@ -87,7 +73,9 @@ export async function GET(
       `)
       .single();
 
-    if (createErr) return NextResponse.json({ error: createErr.message }, { status: 500 });
+    if (createErr) {
+      return NextResponse.json({ error: 'Impossible de créer la conversation' }, { status: 500 });
+    }
     conv = newConv;
   }
 

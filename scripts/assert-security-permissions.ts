@@ -213,6 +213,11 @@ assert.equal(read('app/auth/mfa/page.tsx').includes('sessionNeedsMfaChallenge'),
 assert.equal(read('docs/refonte/MFA_RECUPERATION.md').includes('pas obligatoire'), true);
 assert.equal(read('lib/middleware/admin-guard.ts').includes('sessionNeedsMfaChallenge'), true);
 
+assert.equal(read('app/api/conversations/route.ts').includes('requireActiveAccount'), true);
+assert.equal(read('app/api/conversations/direct/route.ts').includes('requireActiveAccount'), true);
+assert.equal(read('app/api/conversations/course/[courseId]/route.ts').includes('userHasCourseAccess'), true);
+assert.equal(read('app/api/messages/[messageId]/route.ts').includes('requireAdminAccess'), true);
+
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");
 assert.equal(csvSafeCell('+cmd'), "'+cmd");
