@@ -49,15 +49,27 @@ export function natureFromTedNoticeType(noticeType: string | null | undefined): 
   return 'autre';
 }
 
+/** BOAMP peut renvoyer un libellé ou une liste de codes (`type_avis: ['10','6']`). */
+export function boampFieldText(raw: unknown): string {
+  if (raw == null) return '';
+  if (Array.isArray(raw)) {
+    return raw.map((v) => boampFieldText(v)).filter(Boolean).join(' ');
+  }
+  if (typeof raw === 'string' || typeof raw === 'number' || typeof raw === 'boolean') {
+    return String(raw).trim();
+  }
+  return '';
+}
+
 /** Classification BOAMP (nature + etat + type_avis). */
 export function natureFromBoampFields(input: {
-  nature?: string | null;
-  etat?: string | null;
-  typeAvis?: string | null;
+  nature?: unknown;
+  etat?: unknown;
+  typeAvis?: unknown;
 }): AoNatureAvis {
-  const etat = (input.etat || '').toUpperCase();
-  const nature = (input.nature || '').toUpperCase();
-  const typeAvis = (input.typeAvis || '').toUpperCase();
+  const etat = boampFieldText(input.etat).toUpperCase();
+  const nature = boampFieldText(input.nature).toUpperCase();
+  const typeAvis = boampFieldText(input.typeAvis).toUpperCase();
   const blob = `${etat} ${nature} ${typeAvis}`;
 
   if (

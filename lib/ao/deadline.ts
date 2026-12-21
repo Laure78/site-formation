@@ -109,6 +109,26 @@ export function parseAoDeadline(
   };
 }
 
+/**
+ * Valeur stockable en `timestamptz`.
+ * TED publie souvent `2027-01-20+01:00` ou `2026-12-22-04:00` (date + offset, sans heure) :
+ * Postgres refuse le signe moins. On conserve alors la date calendaire seule.
+ * Une date seule n’est jamais convertie en 23:59.
+ */
+export function normalizeAoDeadlineForStorage(
+  raw: string | null | undefined
+): string | null {
+  const parsed = parseAoDeadline(raw);
+  if (!parsed) return null;
+  if (parsed.kind === 'date-only' && parsed.calendarDate) {
+    return parsed.calendarDate;
+  }
+  if (parsed.kind === 'datetime' && parsed.instant) {
+    return parsed.instant.toISOString();
+  }
+  return parsed.calendarDate;
+}
+
 /** Combine une date TED/BOAMP et une heure séparée si les deux existent. */
 export function combineDateAndTime(
   dateRaw: string | null | undefined,

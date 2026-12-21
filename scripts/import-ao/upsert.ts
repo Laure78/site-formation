@@ -2,6 +2,7 @@
  * Upsert vers veille_ao.avis (schéma dédié) via service role.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { normalizeAoDeadlineForStorage } from '../../lib/ao/deadline';
 import { refreshAvisDerived } from '../../lib/ao/normalize';
 import type { AoAvisNormalized } from '../../lib/ao/types';
 
@@ -29,6 +30,7 @@ export async function upsertAvis(
   for (let i = 0; i < rows.length; i += batchSize) {
     const batch = rows.slice(i, i + batchSize).map((r) => ({
       ...r,
+      date_limite: normalizeAoDeadlineForStorage(r.date_limite),
       maj_le: now,
     }));
     let { error, count } = await client.from('avis').upsert(batch, {

@@ -5,6 +5,7 @@
 import { AO_TED_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
 import {
   combineDateAndTime,
+  normalizeAoDeadlineForStorage,
   pickApplicableDeadline,
 } from '../../lib/ao/deadline';
 import { pickPrincipalCpv } from '../../lib/ao/cpv';
@@ -181,7 +182,7 @@ function mapTedNotice(notice: TedNotice): AoAvisNormalized | null {
   const acheteur = pickLocalized(notice['buyer-name']);
   const pubRaw = notice['publication-date'] || null;
   const datePublication = pubRaw ? pubRaw.slice(0, 10) : null;
-  const dateLimite = pickTedDeadline(notice);
+  const dateLimite = normalizeAoDeadlineForStorage(pickTedDeadline(notice));
   const natureAvis = natureFromTedNoticeType(notice['notice-type']);
   const performancePostalCodes = flattenPostalFields(
     notice['place-of-performance-post-code-lot'],

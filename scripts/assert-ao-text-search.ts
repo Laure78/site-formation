@@ -7,6 +7,7 @@ import { aoDateForList } from '../lib/ao/display';
 import { extractBoampEforms } from '../lib/ao/boamp-eforms';
 import {
   isDeadlineReached,
+  normalizeAoDeadlineForStorage,
   parseAoDeadline,
   pickApplicableDeadline,
 } from '../lib/ao/deadline';
@@ -46,6 +47,14 @@ assert.equal(
   'attribution'
 );
 assert.equal(natureFromBoampFields({ nature: 'AO', etat: 'ANNULE' }), 'annulation');
+assert.equal(
+  natureFromBoampFields({
+    nature: 'ATTRIBUTION',
+    etat: 'INITIAL',
+    typeAvis: ['10', '6'],
+  }),
+  'attribution'
+);
 assert.equal(natureEligibleEnCours('preinformation'), false);
 assert.equal(natureEligibleEnCours('consultation'), true);
 
@@ -151,6 +160,14 @@ assert.equal(
 );
 assert.equal(parseAoDeadline('2027-01-12+02:00')?.kind, 'date-only');
 assert.equal(parseAoDeadline('2027-01-12+02:00')?.hasTime, false);
+assert.equal(parseAoDeadline('2026-12-22-04:00')?.kind, 'date-only');
+assert.equal(normalizeAoDeadlineForStorage('2026-12-22-04:00'), '2026-12-22');
+assert.equal(normalizeAoDeadlineForStorage('2027-01-20+01:00'), '2027-01-20');
+assert.equal(normalizeAoDeadlineForStorage('2026-12-22Z'), '2026-12-22');
+assert.equal(
+  normalizeAoDeadlineForStorage('2026-12-30T11:00:00+00:00'),
+  '2026-12-30T11:00:00.000Z'
+);
 assert.equal(
   computeStatut({
     source: 'ted',

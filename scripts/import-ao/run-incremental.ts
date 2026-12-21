@@ -73,7 +73,9 @@ async function main() {
         fetched: boamp.stats.fetched + boampOpen.stats.fetched,
         kept: boampAvis.length,
       };
-      console.log(`BOAMP kept=${boamp.stats.kept} / fetched=${boamp.stats.fetched}`);
+      console.log(
+        `BOAMP kept=${boampAvis.length} / fetched=${boampStats.fetched} skippedNoCpv=${boamp.stats.skippedNoCpv + boampOpen.stats.skippedNoCpv} errors=${boamp.stats.errors + boampOpen.stats.errors}`
+      );
     } catch (err) {
       sourceErrors.push(`boamp: ${err instanceof Error ? err.message : String(err)}`);
       console.error('BOAMP échec — conservation des autres sources.', sourceErrors.at(-1));

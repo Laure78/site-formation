@@ -6,6 +6,7 @@
 import { AO_BOAMP_API, isCpvTravauxOrArchi } from '../../lib/ao/constants';
 import { extractBoampEforms } from '../../lib/ao/boamp-eforms';
 import { extractCpvFromBoampDonnees, normalizeCpvCode } from '../../lib/ao/cpv';
+import { normalizeAoDeadlineForStorage } from '../../lib/ao/deadline';
 import { natureFromBoampFields } from '../../lib/ao/nature-avis';
 import {
   computeStatut,
@@ -24,9 +25,9 @@ type BoampRecord = {
   code_departement_prestation?: string[] | string | null;
   dateparution?: string | null;
   datelimitereponse?: string | null;
-  nature?: string | null;
-  etat?: string | null;
-  type_avis?: string | null;
+  nature?: unknown;
+  etat?: unknown;
+  type_avis?: unknown;
   type_procedure?: string | null;
   url_avis?: string | null;
   titulaire?: string[] | string | null;
@@ -156,8 +157,15 @@ function ingestBoampResults(
       stats.byFamille[f] = (stats.byFamille[f] ?? 0) + 1;
       const d = mapped.departement ?? 'inconnu';
       stats.byDepartement[d] = (stats.byDepartement[d] ?? 0) + 1;
-    } catch {
+    } catch (err) {
       stats.errors += 1;
+      if (stats.errors <= 3) {
+        console.error(
+          `BOAMP mapping ${row.idweb || row.id || '?'}: ${
+            err instanceof Error ? err.message : String(err)
+          }`
+        );
+      }
     }
   }
 }
@@ -241,7 +249,9 @@ function mapBoampRow(row: BoampRecord): AoAvisNormalized | null {
   });
   const datePublication = row.dateparution ? row.dateparution.slice(0, 10) : null;
   const eforms = extractBoampEforms(row.donnees);
-  const dateLimite = row.datelimitereponse || eforms.dateLimite || null;
+  const dateLimite = normalizeAoDeadlineForStorage(
+    row.datelimitereponse || eforms.dateLimite || null
+  );
   const statut = computeStatut({
     source: 'boamp',
     dateLimite,
