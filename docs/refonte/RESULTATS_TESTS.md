@@ -28,11 +28,11 @@ Comptes staff (rôle `admin`, tous `active`) :
 
 | Compte masqué | Allowlist locale (`.env.local` + fallback `contact@` / `recrutement@`) |
 |---|---|
-| `l***@yahoo.fr` | non |
+| `la***@yahoo.fr` | oui, depuis validation Laure du 21/12/2026 (`.env.local` uniquement) |
 | `c***@laureolivie.fr` | oui |
 | `r***@laureolivie.fr` | oui |
 
-Conséquence : avec l’allowlist locale, le compte `l***@yahoo.fr` serait refusé sur `/admin` malgré le rôle `admin`. L’allowlist réellement déployée en production n’a pas été lue (variable serveur).
+Décision Laure (21/12/2026 soir) : le compte `la***@yahoo.fr` entre dans l’allowlist. Ajouté à `ADMIN_ALLOWED_EMAILS` local. La variable Railway / production n’a pas été modifiée. Sans cet ajout en production, le déploiement du code lot 1 refuserait ce compte.
 
 Le profil `invited` est un apprenant (`c***@ofc-creation-entrreprise.fr`, domaine tel qu’en base).
 
@@ -173,7 +173,7 @@ Légende : Réussi · Échec · Partiel · Bloqué · Non exécuté.
 
 | N° | Scénario | Résultat | Preuve |
 |---|---|---|---|
-| 01 | Administratrice garde son accès | **Partiel** | Session production `c***@laureolivie.fr` : `/admin` s’ouvre, compteurs 7 / 26 / 55. Les deux autres comptes `admin` n’ont pas été connectés. En local, `l***@yahoo.fr` n’est pas dans l’allowlist. |
+| 01 | Administratrice garde son accès | **Partiel** | Session production `c***@laureolivie.fr` : `/admin` s’ouvre, compteurs 7 / 26 / 55. Les deux autres comptes `admin` n’ont pas été connectés. Allowlist locale : `la***@yahoo.fr` ajouté après validation Laure ; connexion réelle de ce compte non rejouée. |
 | 02 | Admin invite un formateur | **Échec** | Production `/admin/formateurs` : bouton « Créer le dossier », aucun e-mail. `inviteExtranetTrainerAction` insère seulement `extranet_trainers`. `extranet_trainer_invitations` = 0. Non soumis (pas d’écriture prod). |
 | 03 | Un seul e-mail préparé | **Échec** | Aucun e-mail formateur n’est préparé. |
 | 04 | Formateur active son espace | **Bloqué** | 0 profil `formateur`. Activation réelle non rejouée. |
@@ -244,14 +244,16 @@ Non parcouru : connexion d’un apprenant simple, d’un formateur `role = forma
 - Policies RLS nominatives et isolation JWT formateur / apprenant.
 - Application de `084` et `085`.
 - Alignement SPF/DKIM d’un message Resend réel.
-- Allowlist admin réellement déployée (compte `l***@yahoo.fr`).
+- Allowlist admin réellement déployée en production / Railway.
 - Recette complète des 33 scénarios avec le jeu fictif CDC, hors production.
 - Texte consolidé Légifrance de R. 6316-1 (page tierce 2021 seulement).
 - Lots 2 à 7 : invitations e-mail, sessions ops, invitation express, référentiel Qualiopi versionné.
+- Application `063` puis `085` : autorisée sur staging, bloquée faute de projet staging.
+- Compte `formateur` de test : autorisé hors production, non créé (seul le projet production est configuré).
 
-## 9. Questions pour Laure
+## 9. Décisions Laure — 21/12/2026
 
-1. Le compte admin `l***@yahoo.fr` doit-il rester autorisé sur `/admin` ? Il est hors allowlist locale.
-2. Faut-il appliquer `063` (sessions ops) sur un environnement de staging avant toute recette 09-10-23-25-31 ?
-3. Un compte `formateur` de test hors production peut-il être créé pour les scénarios 04 à 08, 21, 22, 32 ?
-4. Confirmer si `084_hardening_lms_rls.sql` a déjà été exécutée en production.
+1. Compte admin `la***@yahoo.fr` : **oui**, il entre dans l’allowlist.
+2. Appliquer `063` puis `085` sur staging avant recette JWT : **oui**. Non exécuté : aucun staging.
+3. Créer un compte `formateur` de test hors production : **oui**. Non exécuté : aucune base hors production.
+4. `084_hardening_lms_rls.sql` en production : toujours non prouvé.

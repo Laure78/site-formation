@@ -65,6 +65,16 @@ assert.equal(
   true,
   'contact@laureolivie.fr dans allowlist par défaut'
 );
+assert.equal(
+  parseAllowedAdminEmails('admin-perso@example.test').has('admin-perso@example.test'),
+  true,
+  'compte admin hors domaine, validé dans ADMIN_ALLOWED_EMAILS'
+);
+assert.equal(
+  parseAllowedAdminEmails(undefined).has('admin-perso@example.test'),
+  false,
+  'compte hors domaine absent du fallback : doit être listé dans l’env'
+);
 
 const runtimeAllow = parseAllowedAdminEmails(process.env.ADMIN_ALLOWED_EMAILS);
 const adminEmail = [...runtimeAllow][0];

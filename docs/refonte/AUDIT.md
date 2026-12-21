@@ -119,7 +119,7 @@ Supports LMS apprenants : fichiers disque `content/lms-supports`, pas un bucket.
 Extraction lecture seule du 21/12/2026 (`RESULTATS_TESTS.md`) :
 
 - **0** profil `role = formateur`. Quatre dossiers extranet, dont trois liés à des comptes `admin`.
-- Trois comptes `admin` actifs : `c***@laureolivie.fr` et `r***@laureolivie.fr` (allowlist locale), `l***@yahoo.fr` (**hors** allowlist locale).
+- Trois comptes `admin` actifs : `c***@laureolivie.fr` et `r***@laureolivie.fr` (allowlist locale), `la***@yahoo.fr` (hors allowlist au 21/12/2026 matin ; Laure a ensuite validé son maintien).
 - Un profil `role = admin` n’entre que si l’e-mail est dans `ADMIN_ALLOWED_EMAILS` **ou** dans le fallback `contact@` / `recrutement@`.
 
 L’administratrice principale doit rester `role = admin` + e-mail allowlist. Les formateurs passent par `/espace-formateurs`.

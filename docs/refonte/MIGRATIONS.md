@@ -2,6 +2,16 @@
 
 Aucune migration n’est appliquée en production depuis cette session.
 
+Le 21/12/2026, Laure a autorisé l’application de `063` puis `085` **sur staging**. Aucun projet staging n’est configuré : `.env.local` pointe vers le projet Supabase de production. Ces migrations n’ont donc **pas** été exécutées.
+
+## 063 — sessions opérationnelles
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/063_training_ops.sql` | Créer `training_*` (prérequis de certaines policies `085`) |
+
+À appliquer sur staging **avant** `085`. Absente du cache API de production au 21/12/2026 (`training_sessions` → 404).
+
 ## 085 — moindre privilège (lot 1)
 
 | Fichier | Rôle |

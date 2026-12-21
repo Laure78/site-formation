@@ -43,8 +43,8 @@ Détail : `docs/refonte/RESULTATS_TESTS.md`. Aucune écriture production, aucun 
 ### Questions pour Laure
 - Confirmer la liste réelle des comptes `formateur` encore utilisés sur `/admin`. Au 21/12/2026 : **0** profil `formateur` ; 3 dossiers extranet liés à des comptes `admin`.
 - Confirmer si la migration `084_hardening_lms_rls.sql` a été appliquée en production. Non prouvé (policies non dumpées).
-- Le compte admin `l***@yahoo.fr` doit-il rester autorisé ? Hors allowlist locale.
-- Appliquer `063` (sessions ops) sur staging avant recette sessions : `/admin/sessions` est en erreur 500, tables absentes.
+- Compte admin `la***@yahoo.fr` : Laure a répondu **oui** le 21/12/2026 soir. Ajouté à l’allowlist locale. Variable production / Railway non modifiée.
+- Appliquer `063` puis `085` sur staging : Laure a répondu **oui**. Non exécuté — aucun projet staging, `.env.local` = production.
 
 ## Lot 1 — Accès et permissions
 
@@ -67,11 +67,12 @@ Détail : `docs/refonte/RESULTATS_TESTS.md`. Aucune écriture production, aucun 
 - Exports qualité, émargement, disponibilités, paramètres de réservation : `requireAdminAccess`.
 - Supports : packs des formations inscrites ; contrôle liste, aperçu et téléchargement.
 - Migration `085` + rollback + `MIGRATIONS.md`. **Non appliquée.**
-- Comptes concernés : voir `AUDIT.md` §6 et `RESULTATS_TESTS.md` (0 profil `formateur` ; 3 `admin` dont `l***@yahoo.fr` hors allowlist locale). L’admin `c***@laureolivie.fr` reste autorisé en local.
+- Comptes concernés : voir `AUDIT.md` §6 et `RESULTATS_TESTS.md` (0 profil `formateur` ; 3 `admin`). L’admin `c***@laureolivie.fr` reste autorisé. `la***@yahoo.fr` est désormais dans l’allowlist locale.
 
 ### Testé
-- `npm run test:auth-access` : OK (`formateur → admin refusé`).
+- `npm run test:auth-access` : OK (`formateur → admin refusé`). Relance après allowlist yahoo : OK.
 - `npm run test:lot1-permissions` : OK (scénarios 01, 06, 07, 08, 20, 21, 22, identités fictives).
+- Contrôle local `.env.local` : les 3 comptes `admin` actifs, dont `la***@yahoo.fr`, passent `canAccessAdmin`.
 - `npm run test:invitation-secure` : OK.
 - `npm run test:lms-automation` : OK.
 - `npx tsc --noEmit` : OK.
@@ -80,14 +81,18 @@ Détail : `docs/refonte/RESULTATS_TESTS.md`. Aucune écriture production, aucun 
 - `npm run lint` (dépôt entier) : échec préexistant, 466 problèmes (56 erreurs, 410 warnings), même volume qu’au lot 0.
 
 ### Non testé
-- Application réelle de `085` (staging / production interdits).
+- Application réelle de `063` puis `085` : autorisée sur staging, bloquée faute de projet staging ; production toujours interdite.
 - Isolation RLS avec JWT formateur A/B et apprenant A/B (0 profil `formateur` ; tables `training_*` absentes du cache API).
 - Recette navigateur authentifiée du code local (pas de comptes de recette).
 - Contrôle local non authentifié (build `next start`) : `/` et `/formations` en 200 ; `/admin` → `/auth/connexion?next=%2Fadmin` ; `/api/lms-supports/...` → 401.
 
-### Questions pour Laure
-- Le compte `l***@yahoo.fr` doit-il entrer dans l’allowlist admin ?
-- Appliquer `063` puis `085` sur staging avant recette JWT ?
-- Créer un compte `formateur` de test hors production ?
+### Décisions Laure (21/12/2026 soir)
+- Allowlist `la***@yahoo.fr` : **oui**. Fait en local (`.env.local`). À reporter dans `ADMIN_ALLOWED_EMAILS` de production avant tout déploiement du lot 1.
+- Appliquer `063` puis `085` sur staging : **oui**. **Bloqué** : aucun environnement staging.
+- Créer un compte `formateur` de test hors production : **oui**. **Bloqué** : seule la base de production est configurée ; aucun compte créé.
+
+### Encore bloqué
+- Fournir une URL / clés Supabase de **staging** (distinctes de la production) pour appliquer `063` puis `085` et créer le formateur de test.
+- Mettre à jour `ADMIN_ALLOWED_EMAILS` en production / Railway avant déploiement du lot 1.
 
 Arrêt après le lot 1. Lots 2 à 7 non commencés.
