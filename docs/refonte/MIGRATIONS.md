@@ -48,6 +48,33 @@ Ne pas appliquer. Attendre validation écrite de Laure, puis staging, puis produ
 
 À appliquer sur staging **après** `084` et `085`. **Non appliquée.** Production interdite.
 
+## 088 — nouveaux comptes Auth en `invited` (SEC-H5)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/088_handle_new_user_invited.sql` | `handle_new_user` + défaut `account_status = invited` |
+| `supabase/migrations/088_handle_new_user_invited.rollback.sql` | Restaure le défaut `active` et la fonction 006 |
+
+Les profils existants ne sont pas modifiés. **Non appliquée.** Production interdite.
+
+## 089 — pièces jointes messages privées (SEC-H6)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/089_message_attachments_private.sql` | Bucket privé `message-attachments` |
+| `supabase/migrations/089_message_attachments_private.rollback.sql` | Suppression seulement si le bucket est vide |
+
+Le code H6 refuse l’upload public. Sans 089, l’upload de pièce jointe répond 503. Les médias de cours restent dans `formations`. **Non appliquée.**
+
+## 090 — messages : moindre privilège formateur (SEC-H7)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/090_messages_least_privilege.sql` | Un formateur ne lit plus les DM dont il n’est pas participant |
+| `supabase/migrations/090_messages_least_privilege.rollback.sql` | Restaure les policies 009 / 057 |
+
+Impact : conversations privées. Discussions de cours : staff toujours lecteur. Admin : lecture de modération. Lot 0 : 0 profil `formateur`. **Non appliquée.** Production interdite.
+
 ## 086 — traçabilité d’envoi (lot 2)
 
 | Fichier | Rôle |
