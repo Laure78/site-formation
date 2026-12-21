@@ -157,10 +157,10 @@ export default async function CoursDetailPage({ params }: PageProps) {
                   </Link>
                 ) : isFree ? (
                   <Link
-                    href={user ? `/api/enroll-free?courseId=${course.id}` : LINKS.espaceApprenant}
-                    className="block w-full rounded-xl bg-emerald-600 px-4 py-4 text-center font-semibold text-white hover:bg-emerald-700"
+                    href={user ? LINKS.espaceApprenant : `/contact?formation=${encodeURIComponent(course.title)}`}
+                    className="block w-full rounded-xl bg-[var(--accent)] px-4 py-4 text-center font-semibold text-white hover:bg-blue-700"
                   >
-                    S&apos;inscrire gratuitement
+                    {user ? 'Accéder à mon espace' : 'Demander l’accès'}
                   </Link>
                 ) : stripeEnabled ? (
                   <BuyButton courseId={course.id} courseTitle={course.title} price={price} />
