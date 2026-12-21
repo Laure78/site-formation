@@ -6,8 +6,7 @@ import { LINKS } from '@/lib/internal-links';
 import { buildCatalogueCourseDeveloppementWebIaNiv10JsonLd } from '@/lib/schema-catalogue-course-jsonld';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
 import { getCatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
-import { mergeCatalogueFormationFaq } from '@/lib/catalogue-formation-faq';
-import { DEV_WEB_IA_FAQ } from '@/lib/formation-developpement-web-ia-content';
+import { NIV10_FAQ } from '@/lib/formation-niv10';
 
 const CATALOGUE_SEO = getFormationCatalogueSeo('NIV-10');
 const CATALOGUE_VISUEL = getFormationCatalogueVisuel('NIV-10');
@@ -36,8 +35,7 @@ export const metadata = createPageMetadata({
   },
 });
 
-const FAQ_NIV10 = mergeCatalogueFormationFaq('NIV-10', DEV_WEB_IA_FAQ);
-const faqSchema = getFAQSchema(FAQ_NIV10);
+const faqSchema = getFAQSchema([...NIV10_FAQ]);
 const courseSchema = buildCatalogueCourseDeveloppementWebIaNiv10JsonLd();
 
 export default async function FormationDeveloppementWebIaSansCoderPage() {
@@ -48,7 +46,7 @@ export default async function FormationDeveloppementWebIaSansCoderPage() {
 
       <TrainingNiv10MaquetteTemplate
         content={PAGE_CONTENT}
-        faqItems={DEV_WEB_IA_FAQ}
+        faqItems={NIV10_FAQ}
         faqSectionId="faq-niv-10"
         h1Id="formation-niv-10-h1"
       />

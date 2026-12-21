@@ -157,7 +157,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Transformer un problème métier en prototype fonctionnel avec le développement assisté par l’intelligence artificielle — sans compétence préalable en programmation.',
     metaDescription:
-      `Fiche retirée — voir NIV-10 « Créer des applications métier BTP avec l’IA » (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+      `Fiche retirée — voir NIV-10 « Créer et héberger une application métier BTP avec l’IA » (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
     enBref: `Cette fiche historique (modules 4 h) est retirée du catalogue public. L’offre actuelle est la formation NIV-10 — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} — prototype d’application métier avec le développement assisté par l’IA. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants PME BTP et responsables méthodes',
@@ -315,18 +315,18 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     ],
   },
   'NIV-10': {
-    metaTitle: 'Créer des applications métier BTP avec l’IA',
-    h1: 'Créer votre outil métier BTP. Une application concrète, sans coder.',
+    metaTitle: 'Créer une application métier BTP avec l’IA',
+    h1: 'Créer et héberger une application métier BTP avec l’IA',
     subtitle:
-      'Concevez une application adaptée à votre entreprise, sans savoir coder.',
+      'De la conception à la mise en ligne, sans coder, avec Claude ou ChatGPT.',
     metaDescription:
-      "Créer une application métier BTP sur mesure avec l'IA, sans coder. Formation 14 h — 2 jours, présentiel Île-de-France, organisme Qualiopi.",
-    enBref: `Formation IA pour le BTP : concevoir, construire et tester une application métier avec l’IA générative, sans compétence en programmation. 14 heures — 2 jours, ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}, présentiel Île-de-France. Qualiopi — Laure Olivié.`,
+      'Formation IA BTP de 2 jours pour créer et héberger une application métier sans coder avec Claude ou ChatGPT. Relevés d’heures, devis et suivi de chantier.',
+    enBref: `Formation IA pour le BTP : créer et héberger une application métier sans coder, avec Claude ou ChatGPT. 14 heures — 2 jours, ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}, présentiel Île-de-France. Qualiopi — Laure Olivié.`,
     publicTargets: [
       'Dirigeants de TPE et PME du BTP',
-      'Conducteurs de travaux et chargés d’affaires',
-      'Assistant(e)s travaux et fonctions support du bâtiment',
-      'Indépendants du second œuvre',
+      'Conducteurs et directeurs de travaux',
+      'Chargés d’affaires',
+      'Assistant(e)s travaux et fonctions support',
     ],
     iaLimits: [
       { iaAide: 'Générer une première version à partir d’un besoin cadré', validationHumaine: 'Valider le périmètre et les fonctionnalités' },

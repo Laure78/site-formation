@@ -443,7 +443,7 @@ export const TRAINING_MAPPINGS: Record<
   },
   app_metier_3: {
     href: LINKS.formationDeveloppementWebIaSansCoder,
-    title: 'Créer des applications métier BTP avec l’IA',
+    title: 'Créer et héberger une application métier BTP avec l’IA',
     code: 'NIV-10',
   },
 };

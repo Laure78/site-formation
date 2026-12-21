@@ -48,6 +48,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 - [Formation IA maîtrise d'œuvre (MOE)](https://www.laureolivie.fr/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](https://www.laureolivie.fr/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](https://www.laureolivie.fr/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.
+- [Créer et héberger une application métier BTP avec l'IA](https://www.laureolivie.fr/formations/developpement-web-ia-sans-coder) : fiche NIV-10, 14 h sur 2 jours, 620 € HT / participant, minimum 3 100 € HT par session, présentiel.
 - [Formation IA marchés publics](https://www.laureolivie.fr/formation-ia-marche-public-travaux) : spécificités de la commande publique de travaux.
 - [IA pour le BTP](https://www.laureolivie.fr/blog/ia-pour-le-btp) : guide informationnel usages, outils et limites.
 - [IA et appels d'offres BTP](https://www.laureolivie.fr/blog/ia-memoire-technique-appel-offres-guide-2026) : guide DCE et mémoire technique.
@@ -130,4 +131,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-19
+Dernière mise à jour : 2026-12-21

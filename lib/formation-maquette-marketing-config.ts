@@ -215,7 +215,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     keyFactsLevel: 'Niveau approfondi',
     heroLead: seoSubtitle('NIV-10'),
     heroDescription:
-      'Concevoir, construire et tester une première application métier BTP avec l’IA — sans compétence en programmation, sur un périmètre que vous définissez.',
+      'Présentiel en Île-de-France — sessions collectives et intra.',
     benefitsTitle: 'Pourquoi structurer votre premier outil métier avec l’IA',
     benefits: [
       { icon: Package, titre: 'Remplacer Excel métier', texte: 'Centraliser données chantier, devis ou suivi dans un outil dédié.' },

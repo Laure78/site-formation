@@ -1148,13 +1148,13 @@ export const PHOTOS = {
     width: 1200,
     height: 800,
   },
-  /** NIV-10 — Créer des applications métier BTP avec l’IA (visuel hero / catalogue / OG) */
+  /** NIV-10 — Créer et héberger une application métier BTP avec l’IA (visuel hero / catalogue / OG) */
   formationNiv10DevWebIaHero2026: {
     src: '/images/formation-developpement-web-ia-sans-coder/01-hero-applications-metier-btp-ia.webp',
-    alt: 'Équipe BTP devant un ERP chantier conçu avec l’IA, sans coder',
+    alt: 'Équipe BTP devant une application métier conçue avec l’IA, sans coder',
     description:
-      'Visuel de la formation Qualiopi « Créer des applications métier BTP avec l’IA » (NIV-10) : équipe devant un outil Mon ERP BTP (devis, chantiers, planning) conçu avec un assistant IA, sans programmer. Présentiel Île-de-France, OFC / Laure Olivié.',
-    title: 'Créer des applications métier BTP avec l’IA',
+      'Visuel de la formation Qualiopi « Créer et héberger une application métier BTP avec l’IA » (NIV-10) : équipe devant un outil chantier conçu avec un assistant IA, sans programmer. Présentiel Île-de-France, OFC / Laure Olivié.',
+    title: 'Créer et héberger une application métier BTP avec l’IA',
     width: 1024,
     height: 576,
   },
@@ -1171,8 +1171,8 @@ export const PHOTOS = {
     src: '/images/formation-developpement-web-ia-sans-coder/01-hero-applications-metier-btp-ia.webp',
     alt: 'Visuel de partage — équipe BTP et outil ERP chantier conçu avec l’IA, sans coder',
     description:
-      'Visuel Open Graph de la formation Qualiopi « Créer des applications métier BTP avec l’IA » — OFC / Laure Olivié.',
-    title: 'Créer des applications métier BTP avec l’IA',
+      'Visuel Open Graph de la formation Qualiopi « Créer et héberger une application métier BTP avec l’IA » — OFC / Laure Olivié.',
+    title: 'Créer et héberger une application métier BTP avec l’IA',
     width: 1024,
     height: 576,
   },

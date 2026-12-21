@@ -29,7 +29,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-19';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-21';
 /** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
@@ -96,6 +96,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Formation IA maîtrise d'œuvre (MOE)](${BASE}/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](${BASE}/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.
+- [Créer et héberger une application métier BTP avec l'IA](${BASE}/formations/developpement-web-ia-sans-coder) : fiche NIV-10, 14 h sur 2 jours, 620 € HT / participant, minimum 3 100 € HT par session, présentiel.
 - [Formation IA marchés publics](${BASE}/formation-ia-marche-public-travaux) : spécificités de la commande publique de travaux.
 - [IA pour le BTP](${BASE}/blog/ia-pour-le-btp) : guide informationnel usages, outils et limites.
 - [IA et appels d'offres BTP](${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026) : guide DCE et mémoire technique.

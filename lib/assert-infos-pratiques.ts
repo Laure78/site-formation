@@ -71,5 +71,8 @@ export function assertInfosPratiquesCompletes(
     modalitePedagogique,
     accessibiliteHandicap,
     dateMaj,
+    ...(typeof props.reglement === 'string' && props.reglement.trim()
+      ? { reglement: props.reglement.trim() }
+      : {}),
   };
 }

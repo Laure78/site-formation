@@ -13,7 +13,7 @@ import {
 } from '../lib/faq';
 import { FAQ_AMO_NIV11 } from '../lib/catalogue-formation-faq-niv11';
 import { FAQ_MOE_NIV05 } from '../lib/catalogue-formation-faq-niv05';
-import { DEV_WEB_IA_FAQ } from '../lib/formation-developpement-web-ia-content';
+import { NIV10_FAQ } from '../lib/formation-niv10';
 import {
   buildCatalogueFormationCoursePageJsonLd,
   buildCatalogueFormationFaqPageJsonLd,
@@ -39,7 +39,7 @@ const CATALOGUE_FICHES: Array<{
   { ref: 'NIV-07', metierFaq: getApplicationMetierNiveauByRef('NIV-07').faq },
   { ref: 'NIV-08', metierFaq: getApplicationMetierNiveauByRef('NIV-08').faq },
   { ref: 'NIV-09', metierFaq: FAQ_ASSISTANTS_IA_NIV09 },
-  { ref: 'NIV-10', metierFaq: DEV_WEB_IA_FAQ },
+  { ref: 'NIV-10', metierFaq: NIV10_FAQ },
   { ref: 'NIV-11', metierFaq: FAQ_AMO_NIV11 },
 ];
 
@@ -70,10 +70,15 @@ for (const { ref, metierFaq = [] } of CATALOGUE_FICHES) {
   }
   assert.equal(offers?.category, FORMATION_COURSE_OFFER_CATEGORY, `${label}: offers.category`);
 
-  const visibleFaq = getCatalogueFormationVisibleFaq(ref, metierFaq);
+  const visibleFaq =
+    ref === 'NIV-10' ? [...metierFaq] : getCatalogueFormationVisibleFaq(ref, metierFaq);
   assert.ok(visibleFaq.length >= 5, `${label}: FAQ visible (noyau) attendue`);
 
-  const faqSchema = buildCatalogueFormationFaqPageJsonLd(ref, metierFaq);
+  const faqSchema = buildCatalogueFormationFaqPageJsonLd(
+    ref,
+    metierFaq,
+    ref === 'NIV-10' ? { includeCore: false } : undefined,
+  );
   assert.ok(faqSchema, `${label}: FAQPage JSON-LD`);
   assert.equal(faqSchema!['@type'], 'FAQPage', `${label}: @type FAQPage`);
 

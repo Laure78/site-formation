@@ -694,7 +694,7 @@ function buildCataloguePillarLinks(at: Date = new Date()): RelatedLinkItem[] {
     [LINKS.formationIaMaitriseOeuvre]: 'NIV-05 — IA pour la maîtrise d’œuvre',
     [LINKS.formationIaAssistanceMaitriseOuvrage]: 'NIV-11 — IA assistance à maîtrise d’ouvrage',
     [LINKS.formationDeveloppementWebIaSansCoder]:
-      'NIV-10 — Créer des applications métier BTP avec l’IA',
+      'NIV-10 — Créer et héberger une application métier BTP avec l’IA',
   };
   return CATALOGUE_CLUSTER.filter((c) => {
     if (c.path === LINKS.formationConduiteTravauxSuiviChantier) {

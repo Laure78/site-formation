@@ -22,8 +22,8 @@ export const VIDEOS = {
   formationDevWebIaSansCoder2026: {
     src: 'https://youtu.be/rJyZjZPLFpE',
     youtubeId: 'rJyZjZPLFpE',
-    title: 'Créer des applications métier BTP avec l’IA — présentation formation',
-    caption: 'Une idée, une journée, une première version fonctionnelle.',
+    title: 'Créer et héberger une application métier BTP avec l’IA — présentation formation',
+    caption: 'Deux journées pour concevoir, construire et préparer la mise en ligne d’une application métier.',
   },
   /** Page BeWork — deuxième exemple formation (format 9:16). */
   beworkFormationExemple2: {

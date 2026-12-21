@@ -17,4 +17,6 @@ export type InfosPratiquesFormation = {
   modalitePedagogique: string;
   accessibiliteHandicap: string;
   dateMaj: string;
+  /** Conditions de règlement spécifiques — défaut : constante catalogue. */
+  reglement?: string;
 };

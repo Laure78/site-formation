@@ -28,7 +28,12 @@ import {
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV02_HT,
 } from '@/lib/tarifs-catalogue-participant';
-import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import { SITE_FORMATION_MODALITE_ENCART, SITE_PAYMENT_COPY } from '@/lib/site-config';
+import {
+  NIV10_TARIF_MINIMUM_SESSION_HT,
+  NIV10_TARIF_PARTICIPANT_HT,
+} from '@/lib/formation-niv10';
+import { formatNumberFr } from '@/lib/format-number-fr';
 import { siteModalitesPedagogiquesGlobales } from '@/lib/service-areas';
 /** Modalité pédagogique fixe — toutes les actions catalogue OFC. */
 export const MODALITE_PEDAGOGIQUE_CATALOGUE = SITE_FORMATION_MODALITE_ENCART;
@@ -240,7 +245,7 @@ const EVALUATION_NIV09 = [
 ] as const;
 
 export const PREREQUIS_NIV10 =
-  'Aucun prérequis en programmation. Une première utilisation de ChatGPT ou Claude est recommandée. Savoir utiliser un ordinateur et naviguer sur internet ; adresse email ; pouvoir installer des applications ; abonnement actif à ChatGPT ou Claude — non inclus dans le tarif. Accès vérifiés avant la session.';
+  'Aucun prérequis en programmation ; niveaux 1 et 2 suivis ou usage de Claude ou ChatGPT. Abonnement payant Claude Team ou ChatGPT Business, non inclus. Ordinateur récent (8 Go de RAM) avec droits administrateur, internet sans blocage, téléphone, email professionnel. Documents internes liés au projet fournis en amont, anonymisés le cas échéant.';
 
 export const DELAI_ACCES_NIV10 = DELAI_ACCES_NIV09;
 
@@ -256,9 +261,9 @@ export const METHODES_NIV10 = [
 export const MODALITES_ACCES_NIV10 = MODALITES_ACCES_CATALOGUE;
 
 const EVALUATION_NIV10 = [
-  'Évaluation en amont : questionnaire d\'analyse du besoin et de positionnement.',
-  'Évaluation des acquis à travers le projet réalisé par le participant (cadrage, première version, tests et corrections) ; présentation de la production en fin de formation.',
-  'Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d\'émargement ; certificat de réalisation.',
+  'Évaluation en amont : questionnaire d\'analyse du besoin et de positionnement, vérification des prérequis et des accès.',
+  'Évaluation des acquis à travers le projet réalisé (cahier des charges, versions successives, export, recette) ; présentation de l\'application en fin de formation.',
+  'Questionnaire de satisfaction à chaud ; enquête à froid à 3 mois. Feuille d\'émargement ; certificat de réalisation.',
 ] as const;
 
 export const MODALITE_PEDAGOGIQUE_NIV05 =
@@ -378,7 +383,11 @@ function tarifPourRef(ref: FormationCode): string {
   const entry = formation ? getFormationCatalogueByRef(ref) : undefined;
   if (formation?.tarifParticipantHt && entry) {
     const effectif = entry.effectif.toLowerCase();
-    return `${libelleTarifParticipantCatalogue(formation.tarifParticipantHt)} (${effectif}). ${MENTIONS_TVA_INTRA_COURTE}`;
+    const base = `${libelleTarifParticipantCatalogue(formation.tarifParticipantHt)} (${effectif}). ${MENTIONS_TVA_INTRA_COURTE}`;
+    if (ref === 'NIV-10') {
+      return `${base} Minimum de facturation par session : ${formatNumberFr(NIV10_TARIF_MINIMUM_SESSION_HT)} € HT (${formatNumberFr(NIV10_TARIF_PARTICIPANT_HT)} € HT × 5 participants).`;
+    }
+    return base;
   }
   if (formation && isFormationSurDevis(formation)) {
     return `Sur devis. ${MENTIONS_TVA_INTRA_COURTE}`;
@@ -472,7 +481,14 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
     ),
     tarif: tarifPourRef(code),
     methodes:
-      code === 'NIV-10' || code === 'NIV-13' || code === 'NIV-14'
+      code === 'NIV-10'
+        ? [
+            siteModalitesPedagogiquesGlobales(),
+            'Pédagogie active : exposés courts, démonstrations, ateliers guidés et cas pratiques sur documents BTP anonymisés — 70 % pratique / 30 % apports méthodologiques.',
+            'Supports remis selon convention (PDF, trames, prompts, fiches méthode).',
+            'Moyens techniques : un ordinateur par participant, connexion internet, comptes IA selon les prérequis (Claude Team ou ChatGPT Business).',
+          ]
+        : code === 'NIV-13' || code === 'NIV-14'
         ? [...METHODES_NIV10]
         : code === 'NIV-09'
           ? [...METHODES_NIV09]
@@ -535,6 +551,7 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
               : MODALITE_PEDAGOGIQUE_CATALOGUE,
     accessibiliteHandicap: INFOS_PRATIQUES_HANDICAP_ENCART,
     dateMaj: formation.programmeUpdatedAt,
+    ...(code === 'NIV-10' ? { reglement: SITE_PAYMENT_COPY.acompteSolde } : {}),
   });
 }
 
@@ -568,7 +585,7 @@ export function getFormationOutilsAbonnementsAvantDevis(ref: string): string {
     case 'NIV-12':
       return 'Outils : abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — un des deux suffit ; non inclus dans le tarif, à la charge de l’entreprise.';
     case 'NIV-10':
-      return 'Moyens techniques : ordinateur par participant, connexion internet, abonnement actif à ChatGPT ou Claude AI, à la charge du participant.';
+      return 'Moyens techniques : ordinateur par participant, connexion internet, abonnement payant Claude Team ou ChatGPT Business — un seul des deux suffit, non inclus dans le tarif.';
     default:
       return 'Les éventuels abonnements payants aux outils d’intelligence artificielle ne sont pas inclus dans le tarif, sauf mention contraire dans le devis.';
   }

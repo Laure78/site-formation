@@ -13,7 +13,7 @@ export const DEV_WEB_IA_PATH = LINKS.formationDeveloppementWebIaSansCoder;
 export const DEV_WEB_IA_CODE = 'NIV-10' as const;
 
 /** Intitulé officiel catalogue / Qualiopi — aligné `data/formations.ts` (NIV-10 / NUM-04). */
-export const DEV_WEB_IA_FORMATION_TITRE = 'Créer des applications métier BTP avec l’IA' as const;
+export const DEV_WEB_IA_FORMATION_TITRE = 'Créer et héberger une application métier BTP avec l’IA' as const;
 
 /** Menus et libellés courts (catalogue, navigation, breadcrumb, footer). */
 export { DEV_WEB_IA_FORMATION_TITRE_COURT } from '@/lib/formation-developpement-web-ia-labels';
@@ -1018,56 +1018,7 @@ export const DEV_WEB_IA_DONNEES_CONTROLE = [
   DEV_WEB_IA_DONNEES_PRUDENCE,
 ] as const;
 
-export const DEV_WEB_IA_FAQ = [
-  {
-    q: 'Faut-il savoir coder ?',
-    a: 'Non. Aucun prérequis en programmation n’est nécessaire. Vous décrivez votre besoin, guidez l’IA, testez le résultat et corrigez — sans devenir développeur.',
-  },
-  {
-    q: 'Peut-on commencer par les relevés d’heures ?',
-    a: 'Oui. Les relevés d’heures pour préparer la paie sont un module prioritaire fréquent. Pendant la formation, vous travaillez sur le périmètre adapté à votre niveau et au rythme des deux journées.',
-  },
-  {
-    q: 'Peut-on faire évoluer son outil après la formation ?',
-    a: 'Oui. Vous repartez avec une méthode et une feuille de route pour ajouter des fonctions, tester les modifications et conserver les données existantes.',
-  },
-  {
-    q: 'Peut-on importer des fichiers Excel ?',
-    a: 'Souvent, oui, selon le format de vos fichiers et le module construit. Les imports dépendent des outils utilisés ; nous voyons les options réalistes en session.',
-  },
-  {
-    q: 'Peut-on transmettre les heures au gestionnaire de paie ?',
-    a: 'Oui, via un export CSV ou Excel au format convenu. L’outil prépare les données ; les règles de calcul et les éléments de paie restent à paramétrer et à valider avec le gestionnaire de paie.',
-  },
-  {
-    q: 'L’outil est-il prêt à être utilisé à la fin de la formation ?',
-    a: 'Non. Vous repartez avec une première version fonctionnelle et évolutive, une méthode et une feuille de route. Le résultat dépend de votre niveau, de la complexité du projet et des intégrations nécessaires — pas d’application métier complète terminée en 14 heures (2 jours).',
-  },
-  {
-    q: 'Quels abonnements et frais faut-il prévoir ?',
-    a: 'Un abonnement ChatGPT ou Claude AI est requis pour la session (non inclus). Après la formation, l’hébergement d’un outil interne simple peut être gratuit ou de quelques euros par mois ; les options sont vues en session.',
-  },
-  {
-    q: 'Où se déroule la formation ?',
-    a: `Uniquement en présentiel en Île-de-France : en sessions collectives à dates programmées, ou en intra dans vos locaux. Effectif : ${DEV_WEB_IA_EFFECTIF_LABEL}.`,
-  },
-  {
-    q: 'Peut-on créer un outil de gestion de chantier avec l’IA sans savoir coder ?',
-    a: 'Oui, c’est l’objectif du parcours : décrire le besoin, guider l’IA, tester et corriger. Vous repartez avec une première version et une feuille de route — pas une application clé en main sans relecture métier.',
-  },
-  {
-    q: 'Quelle est la durée et le format de la formation ?',
-    a: `14 heures sur 2 jours en présentiel Île-de-France (${DEV_WEB_IA_EFFECTIF_LABEL}), session collective ou intra. Chaque journée dure 7 h (9h00 – 12h30 / 13h30 – 17h00). Tarif catalogue HT par participant. Prise en charge OPCO/Constructys selon éligibilité.`,
-  },
-  {
-    q: 'Dois-je apporter mon ordinateur ?',
-    a: 'Oui. La session est pratique : vous travaillez sur votre propre poste. Vérifiez vos accès ChatGPT ou Claude AI avant le jour J.',
-  },
-  {
-    q: 'Peut-on connecter l’outil à tous nos logiciels ?',
-    a: 'Non, pas automatiquement. Les imports, exports et éventuelles connexions dépendent des outils que vous utilisez déjà. Nous restons factuels sur ce qui est réaliste pour votre cas.',
-  },
-] as const;
+export { NIV10_FAQ as DEV_WEB_IA_FAQ } from '@/lib/formation-niv10';
 
 export function libelleTarifLancementDevWebIa(): string {
   return `${formatNumberFr(TARIF_INTER_DEV_WEB_IA_14H_HT)} € HT / participant`;

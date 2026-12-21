@@ -138,7 +138,10 @@ export function isClotureProgrammeOfcModule(
 }
 
 function modulesAffiches(ref: string): readonly ProgrammeOfcModule[] {
-  return requireProgrammeOfc(ref).modules.filter(
+  const modules = requireProgrammeOfc(ref).modules;
+  /** NIV-10 : les 11 séquences (accueil et bilan inclus) font partie du programme 14 h. */
+  if (ref === 'NIV-10') return modules;
+  return modules.filter(
     (m) => !isAccueilProgrammeOfcModule(m) && !isClotureProgrammeOfcModule(m),
   );
 }

@@ -159,12 +159,12 @@ export const ACCUEIL_DEV_WEB_IA_HIGHLIGHT = {
   eyebrow: 'Nouvelle formation · Création avec l’IA',
   title: DEV_WEB_IA_FORMATION_TITRE,
   lead:
-    'Partez d’un besoin concret et créez une première version testable d’un site ou d’un outil métier avec l’IA — sans écrire le code vous-même.',
+    'De la conception à la mise en ligne, sans coder, avec Claude ou ChatGPT — créez une application adaptée aux besoins de votre entreprise du BTP.',
   audience:
-    'Pour les équipes et dirigeants du BTP, ainsi que les entrepreneurs et indépendants.',
-  examples: ['Outil de suivi', 'Espace client', 'Formulaire ou site vitrine'] as const,
+    'Pour les dirigeants, conducteurs de travaux, chargés d’affaires et fonctions support du BTP.',
+  examples: ['Relevés d’heures', 'Suivi de chantier', 'Devis et relances'] as const,
   promiseNote:
-    'Première version testable et méthode pour la faire évoluer — pas une application complète prête pour la production.',
+    'Application mise en ligne, testée et documentée — le résultat dépend du projet, des accès et de sa complexité.',
   ctaLabel: 'Découvrir la formation',
 } as const;
 
@@ -809,8 +809,8 @@ const ACCUEIL_MAQUETTE_FORMATION_COPY: Record<
     imageAlt: 'Formation IA conduite de travaux — chantier et grue',
   },
   'NIV-10': {
-    titre: 'Créer des applications métier BTP avec l’IA',
-    description: 'Concevoir et tester un outil ou un assistant métier avec l’IA, sans coder.',
+    titre: 'Créer et héberger une application métier BTP avec l’IA',
+    description: 'Créer, héberger et préparer le déploiement d’une application métier, sans coder.',
     imageSrc: '/images/accueil/05-formation-applications-metier.webp',
     imageAlt: 'Formation création application métier BTP avec l’IA',
   },

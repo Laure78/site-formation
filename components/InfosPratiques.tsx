@@ -142,7 +142,7 @@ export function InfosPratiques({
           </p>
           <p className="mt-2 text-slate-700">
             <span className="font-medium text-slate-900">Règlement — </span>
-            {REGLEMENT_FICHE_CATALOGUE}.
+            {formation.reglement ?? REGLEMENT_FICHE_CATALOGUE}.
           </p>
         </DlItem>
 

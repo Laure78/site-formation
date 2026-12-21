@@ -70,6 +70,19 @@ type Props = {
   ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
   /** Inséré avant le bloc programme (ex. cas métier NIV-14). */
   slotBeforeProgramme?: ReactNode;
+  /** Accroche sous le sous-titre (fiches qui le demandent). */
+  heroAccroche?: string;
+  /** Faits hero supplémentaires, sous les CTA. */
+  heroFacts?: readonly string[];
+  /** Lien textuel sous les CTA, ex. ancre programme. */
+  heroTextLink?: { href: string; label: string };
+  /** Libellé bouton PDF. */
+  programmeCtaLabel?: string;
+  /**
+   * Masque bénéfices, format, programme, pédagogie et CTA final marketing.
+   * La fiche fournit alors ses propres sections (défaut : false).
+   */
+  hideMarketingSections?: boolean;
 };
 
 const DEFAULT_PEDAGOGY_ICONS = [HardHat, FileText, Layers, Shield, Target] as const;
@@ -92,6 +105,11 @@ export function TrainingMaquetteMarketing({
   enBref,
   ctaMode = 'visio-programme',
   slotBeforeProgramme,
+  heroAccroche,
+  heroFacts,
+  heroTextLink,
+  programmeCtaLabel,
+  hideMarketingSections = false,
 }: Props) {
   const slice = getFormationMaquetteMarketingSlice(programmeRef);
   const assets = getFormationMaquetteAssets(programmeRef);
@@ -162,13 +180,31 @@ export function TrainingMaquetteMarketing({
             ) : (
               <p className="mt-3 max-w-lg text-base leading-relaxed text-[#475569]">{slice.heroDescription}</p>
             )}
+            {heroAccroche ? (
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#334155]">{heroAccroche}</p>
+            ) : null}
             <TrainingFormationHeroActions
               formationTitle={formationTitle}
               pdfHref={pdfHref}
               ctaSrc={`${slice.ctaSrcPrefix}-hero`}
               ctaMode={ctaMode}
+              programmeCtaLabel={programmeCtaLabel}
               className={PUBLIC_HERO_ACTIONS}
             />
+            {heroTextLink ? (
+              <p className="mt-4 text-sm">
+                <a href={heroTextLink.href} className="font-medium text-[#377CF3] underline-offset-2 hover:underline">
+                  {heroTextLink.label}
+                </a>
+              </p>
+            ) : null}
+            {heroFacts && heroFacts.length > 0 ? (
+              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-slate-800">
+                {heroFacts.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+            ) : null}
             {slice.heroRepartezAvec ? (
               <p className="mt-5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm leading-relaxed text-slate-700 md:text-base">
                 <span className="font-semibold text-[#101936]">Vous repartez avec — </span>
@@ -214,6 +250,8 @@ export function TrainingMaquetteMarketing({
           <FormationFormateursBtpEncart className="mt-6" />
         </section>
 
+        {hideMarketingSections ? null : (
+        <>
         <section aria-labelledby={`${programmeRef}-benefices-title`}>
           <h2 id={`${programmeRef}-benefices-title`} className="ofc-type-h2 text-center text-[#101936] md:text-left">
             {slice.benefitsTitle}
@@ -395,6 +433,8 @@ export function TrainingMaquetteMarketing({
             className="mt-8 justify-center sm:justify-center"
           />
         </section>
+        </>
+        )}
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden">

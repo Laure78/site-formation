@@ -24,7 +24,7 @@ export const CATALOGUE_MENU_LABELS: Record<string, string> = {
   'NIV-05': "IA maîtrise d'œuvre : CCTP, DPGF, chantier (4 h)",
   'NIV-11': "IA et assistance à maîtrise d'ouvrage",
   'NIV-09': 'Créer ses assistants IA BTP',
-  'NIV-10': 'Créer des applications métier BTP avec l’IA (NUM-04)',
+  'NIV-10': 'Créer et héberger une application métier BTP avec l’IA (NUM-04)',
   'NIV-13': 'Construire ses agents IA pour le BTP',
   'NIV-14': 'Automatiser ses tâches avec l’IA dans le BTP',
 };

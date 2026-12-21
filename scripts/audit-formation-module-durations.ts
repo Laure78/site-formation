@@ -14,7 +14,7 @@ import {
   formationNiveauOfficielLabel,
   formationTarifHtParNiveau,
 } from '../lib/formation-niveaux-officiels';
-import { DEV_WEB_IA_JOUR1_DUREE_MINUTES } from '../lib/dev-web-ia-programme-catalogue';
+import { niv10DureeTotaleMinutes } from '../lib/formation-niv10';
 import { sumProgrammeModulesMinutes } from '../lib/formation-program-module-display';
 import { libelleTarifParticipantCatalogue } from '../lib/tarifs-catalogue-participant';
 
@@ -55,7 +55,7 @@ for (const ref of REFS) {
   const modules = content.programModules ?? [];
   let minutes = sumProgrammeModulesMinutes(modules);
   if (ref === 'NIV-10') {
-    minutes = DEV_WEB_IA_JOUR1_DUREE_MINUTES * 2;
+    minutes = niv10DureeTotaleMinutes();
   }
   const cible = formationDureeCibleMinutes(formation.niveau, ref);
   const ok = minutes === cible;

@@ -12,11 +12,12 @@ import {
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV09_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { DEV_WEB_IA_EFFECTIF_LABEL } from '@/lib/formation-developpement-web-ia-content';
 import {
-  DEV_WEB_IA_LIVRABLES,
-  DEV_WEB_IA_EFFECTIF_LABEL,
-  DEV_WEB_IA_PARCOURS_14H_SECTION,
-} from '@/lib/formation-developpement-web-ia-content';
+  NIV10_LIVRABLES_GROUPES,
+  NIV10_OBJECTIFS,
+  NIV10_PREREQUIS_TEXTE,
+} from '@/lib/formation-niv10';
 import {
   ASSISTANTS_IA_LIVRABLES,
   ASSISTANTS_IA_PEDAGOGIE,
@@ -760,12 +761,12 @@ const NIV_10: CatalogueFormationPageContent = {
       texte: 'Repartez avec une méthode pour poursuivre le projet après la session.',
     },
   ],
-  outcomes: [...getFormationByCode('NIV-10')!.objectifs],
+  outcomes: [...NIV10_OBJECTIFS],
   outcomesDescription:
     'Objectifs pédagogiques observables — le déroulé détaillé figure dans la section programme (14 h).',
   deliverablesIntro:
-    'À l’issue de la session, vous repartez avec une première version fonctionnelle, une méthode et une feuille de route.',
-  deliverables: DEV_WEB_IA_LIVRABLES,
+    'À l’issue des deux journées, vous repartez avec les livrables du programme : conception, application, mise en ligne et prise en main.',
+  deliverables: NIV10_LIVRABLES_GROUPES.flatMap((groupe) => [...groupe.items]),
   iaLimitsTitle: 'IA et responsabilité : qui valide quoi ?',
   iaLimits: [
     { iaAide: 'Générer une première version à partir d’un besoin cadré', validation: 'Valider le périmètre et les fonctionnalités' },
@@ -780,16 +781,17 @@ const NIV_10: CatalogueFormationPageContent = {
   publicPrerequisites: [
     {
       title: 'Prérequis',
-      items: [requireProgrammeOfc('NIV-10').prerequis],
+      items: [NIV10_PREREQUIS_TEXTE],
     },
   ],
-  programIntro: `${DEV_WEB_IA_PARCOURS_14H_SECTION.intro} · 70 % pratique.`,
-  programmeHeading: 'Le programme de la formation (14 h)',
+  programIntro:
+    'Deux journées de 7 heures : concevoir et construire l’application le jour 1, puis héberger, sécuriser et déployer le jour 2. 70 % pratique.',
+  programmeHeading: 'Votre programme de formation en 2 jours',
   programModules: programmeModulesFromOfc('NIV-10'),
   pdfHref: LINKS.pdfProgrammeDeveloppementWebIaSansCoder14h,
-  instructorTitle: 'Qui conçoit et encadre la formation ?',
+  instructorTitle: 'Votre formateur en applications métier et automatisation',
   instructorBody:
-    'Laure Olivié, fondatrice de la marque et formatrice (organisme certifié Qualiopi — organisme de formation Laure Olivié), 7 ans d’expérience dans le BTP, ancienne dirigeante d’une entreprise de travaux publics en Île-de-France. Elle a elle-même créé ses outils de gestion avec l’IA. Méthode progressive, petits groupes, 70 % de pratique.',
+    'Christophe D., formateur IA BTP, automatisation et agents IA, ou un formateur de l’équipe OFC. Coordination pédagogique : Laure Olivié, référente handicap.',
   showBeworkPasserelle: false,
   hideHeroEnBref: true,
   finalCta: DEFAULT_FINAL_CTA,

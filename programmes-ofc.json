@@ -1067,174 +1067,195 @@
     "reference": "NIV-10",
     "fichier_pdf": "/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf",
     "niveau": "NIVEAU 3 · APPROFONDI",
-    "titre": "Créer des applications métier BTP avec l'IA",
-    "sous_titre": "Concevoir, construire et tester son outil métier sur mesure — sans coder",
+    "titre": "Créer et héberger une application métier BTP avec l'IA",
+    "sous_titre": "De la conception à la mise en ligne, sans coder, avec Claude ou ChatGPT",
     "duree_heures": 14,
     "horaires": "14 h — 2 jours : 9h00 – 12h30 / 13h30 – 17h00",
-    "tarif": "620 € HT / participant",
+    "tarif": "620 € HT / participant — minimum 5 participants (tarif minimum : 3 100 € HT par session)",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % apports méthodologiques",
     "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
-    "public": "Dirigeants de TPE et PME du BTP, conducteurs de travaux et chargés d'affaires, assistant(e)s travaux et fonctions support, indépendants du second œuvre",
-    "prerequis": "Aucun prérequis en programmation. Une première utilisation de ChatGPT ou Claude est recommandée. Savoir utiliser un ordinateur et naviguer sur internet ; adresse email ; pouvoir installer des applications ; abonnement actif à ChatGPT ou Claude — non inclus dans le tarif. Accès vérifiés avant la session.",
+    "public": "Dirigeants de TPE et PME du BTP, conducteurs et directeurs de travaux, chargés d'affaires, assistant(e)s travaux et fonctions support",
+    "prerequis": "Aucun prérequis en programmation ; niveaux 1 et 2 suivis ou usage de Claude ou ChatGPT. Abonnement payant Claude Team ou ChatGPT Business, non inclus. Ordinateur récent (8 Go de RAM) avec droits administrateur, internet sans blocage, téléphone, email professionnel. Documents internes liés au projet fournis en amont, anonymisés le cas échéant.",
     "objectifs": [
-      "Analyser un besoin métier et fixer un périmètre réaliste pour une première version d'application",
-      "Organiser le projet : parcours utilisateur, écrans, données et priorités fonctionnelles",
-      "Formuler des consignes structurées et exploitables par l'IA, étape par étape",
-      "Obtenir une première version testable sans écrire le code soi-même",
-      "Appliquer une démarche de test, de correction et de sauvegarde sur son projet",
-      "Définir une feuille de route pour poursuivre le projet après la formation"
+      "Analyser un circuit métier (ex. relevé d'heures, suivi de chantier, devis) et fixer le périmètre d'une première version",
+      "Concevoir avec Claude ou ChatGPT les écrans, les données et les rôles des utilisateurs",
+      "Construire une application utilisable sur téléphone, avec comptes et droits par rôle",
+      "Préparer des exports exploitables par les outils de l'entreprise (paie, comptabilité, Excel)",
+      "Choisir une solution d'hébergement (coût, données en Europe, RGPD, sauvegardes) et mettre l'application en ligne",
+      "Sécuriser, tester en conditions réelles et organiser le déploiement auprès des équipes"
     ],
     "modules": [
       {
+        "libelle": "J1 · ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement",
+            "points": [
+              "Émargement, objectifs et déroulé des deux jours",
+              "Auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné"
+      },
+      {
         "libelle": "J1 · M1",
-        "titre": "Cadrer et préparer son projet",
+        "titre": "Cadrer et concevoir avec Claude ou ChatGPT",
         "duree": "75 min",
         "sous_sections": [
           {
-            "titre": "Cadrage",
+            "titre": "Besoin et conception",
             "points": [
-              "Utilisateurs, besoin métier, fonctions prioritaires — périmètre de la première version",
-              "Outils installés, comptes et accès vérifiés — quel outil pour quelle tâche"
+              "Circuit actuel (papier, messageries, ressaisie) et règles métier à respecter",
+              "Écrans, données et rôles des utilisateurs ; périmètre de la version 1"
             ]
           }
         ],
-        "livrable": "Fiche de cadrage : utilisateurs, besoin, périmètre de la V1"
+        "livrable": "Cahier des charges + maquette des écrans"
       },
       {
         "libelle": "J1 · M2",
-        "titre": "Structurer son projet et guider l'IA",
+        "titre": "Construire la version 1",
         "duree": "90 min",
         "sous_sections": [
           {
-            "titre": "Structurer",
+            "titre": "Construction guidée avec Claude ou ChatGPT",
             "points": [
-              "Parcours utilisateur et écrans principaux — fonctionnalités et données nécessaires à la V1",
-              "Découper le travail en étapes — consignes structurées : contexte, objectif, contraintes, résultat attendu"
+              "Saisie sur téléphone, par chantier et par jour (ex. heures, avancement, dépenses)",
+              "Consignes structurées à l'IA, contrôle et correction des écarts"
             ]
           }
         ],
-        "livrable": "Parcours utilisateur + liste de consignes structurées"
+        "livrable": "Version 1 de l'application"
       },
       {
         "libelle": "J1 · M3",
-        "titre": "Construire une première version",
-        "duree": "135 min",
+        "titre": "Base de données et comptes",
+        "duree": "90 min",
         "sous_sections": [
           {
-            "titre": "Construction guidée",
+            "titre": "Données et accès",
             "points": [
-              "Organisation du projet et ordre de construction des blocs",
-              "Première version générée par l'IA — navigation, formulaires simples, affichage des données utiles",
-              "Repérer les écarts et les corriger sur son propre projet"
+              "Stockage des données : chantiers, salariés, saisies",
+              "Connexion de chaque utilisateur, droits par rôle"
             ]
           }
         ],
-        "livrable": "Première version de l'application"
+        "livrable": "Version 2 avec comptes utilisateurs"
       },
       {
         "libelle": "J1 · M4",
-        "titre": "Tester, corriger et pérenniser",
+        "titre": "Validation et exports",
         "duree": "90 min",
         "sous_sections": [
           {
-            "titre": "Tester et sauvegarder",
+            "titre": "Validation et export",
             "points": [
-              "Scénario de test sur les fonctions principales — demandes de correction précises à l'IA",
-              "Sauvegarde du projet et précautions sur les données personnelles",
-              "Feuille de route personnelle et prochaines étapes"
+              "Brouillon, soumis, validé par le responsable ; récapitulatif par salarié et par chantier",
+              "Export au format attendu (paie, comptabilité, Excel), contrôles avant envoi"
             ]
           }
         ],
-        "livrable": "Scénario de test + projet sauvegardé"
+        "livrable": "Circuit de validation + export test"
+      },
+      {
+        "libelle": "J1 · M5",
+        "titre": "Choisir la solution d'hébergement",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Comparatif",
+            "points": [
+              "Coût mensuel, données hébergées en Europe, RGPD, sauvegardes, maintenance",
+              "Ouverture des comptes au nom de l'entreprise"
+            ]
+          }
+        ],
+        "livrable": "Solution d'hébergement retenue"
       },
       {
         "libelle": "J2 · E1",
-        "titre": "Diagnostiquer et prioriser les améliorations",
-        "duree": "60 min",
+        "titre": "Retour d'expérience et mise en ligne",
+        "duree": "120 min",
         "sous_sections": [
           {
-            "titre": "Diagnostic",
+            "titre": "Corriger et mettre en ligne",
             "points": [
-              "Reprendre la version créée lors du jour 1 et tester les principales fonctionnalités",
-              "Identifier erreurs et fonctionnalités manquantes (ex. relevé d'heures : validation, filtre par chantier, export mensuel, droits utilisateurs)",
-              "Distinguer les corrections prioritaires des évolutions secondaires"
+              "Retours sur la version du jour 1, corrections prioritaires",
+              "Déploiement chez l'hébergeur retenu ; accès sécurisé sur téléphone, sans compte IA pour les utilisateurs terrain"
             ]
           }
         ],
-        "livrable": "Liste priorisée des corrections et évolutions"
+        "livrable": "Application en ligne"
       },
       {
         "libelle": "J2 · E2",
-        "titre": "Améliorer et enrichir le module",
-        "duree": "105 min",
-        "sous_sections": [
-          {
-            "titre": "Améliorations",
-            "points": [
-              "Corriger les dysfonctionnements et améliorer l'interface",
-              "Ajouter des contrôles, enrichir les données, préserver les informations déjà enregistrées",
-              "Améliorer l'usage mobile"
-            ]
-          }
-        ],
-        "livrable": "Module amélioré et contrôlé"
-      },
-      {
-        "libelle": "J2 · E3",
-        "titre": "Relier plusieurs modules",
-        "duree": "105 min",
-        "sous_sections": [
-          {
-            "titre": "Enchaînement métier",
-            "points": [
-              "Transformer un devis accepté en chantier ; rattacher heures et dépenses au chantier",
-              "Faire remonter les informations dans le tableau de bord",
-              "Client → Devis → Chantier → Heures → Dépenses → Tableau de bord"
-            ]
-          }
-        ],
-        "livrable": "Modules reliés et tableau de bord alimenté"
-      },
-      {
-        "libelle": "J2 · E4",
-        "titre": "Préparer validations, exports et accès",
+        "titre": "Sécuriser et fiabiliser",
         "duree": "90 min",
         "sous_sections": [
           {
-            "titre": "Sécuriser l'usage",
+            "titre": "Sécurité",
             "points": [
-              "Circuits brouillon / soumis / validé ; profils utilisateurs et droits d'accès",
-              "Données sensibles ; exports Excel / CSV / PDF selon le projet",
-              "Informations destinées au bureau ou au gestionnaire de paie"
+              "Mots de passe, droits d'accès, sauvegardes, données personnelles, contrôles de saisie"
             ]
           }
         ],
-        "livrable": "Circuit de validation + exports paramétrés"
+        "livrable": "Check-list sécurité"
       },
       {
-        "libelle": "J2 · E5",
-        "titre": "Tester, préparer le déploiement et bilan",
+        "libelle": "J2 · E3",
+        "titre": "Tester en conditions réelles",
+        "duree": "90 min",
+        "sous_sections": [
+          {
+            "titre": "Recette",
+            "points": [
+              "Données réelles anonymisées, de la saisie à l'export ; correction des anomalies sur ordinateur et téléphone"
+            ]
+          }
+        ],
+        "livrable": "Recette validée"
+      },
+      {
+        "libelle": "J2 · E4",
+        "titre": "Automatiser les rappels",
         "duree": "60 min",
         "sous_sections": [
           {
-            "titre": "Déploiement",
+            "titre": "Automatisations",
             "points": [
-              "Tester les parcours principaux sur ordinateur et téléphone ; contrôler liens et formulaires",
-              "Documenter les anomalies restantes et organiser les sauvegardes",
-              "Définir les prochaines évolutions ; auto-positionnement de sortie et satisfaction"
+              "Rappel hebdomadaire, relance des saisies manquantes",
+              "Envoi des récapitulatifs après validation humaine"
             ]
           }
         ],
-        "livrable": "Fiche de déploiement + feuille de route personnelle"
+        "livrable": "Automatisations en place"
+      },
+      {
+        "libelle": "J2 · BILAN",
+        "titre": "Déployer, bilan et évaluation",
+        "duree": "60 min",
+        "sous_sections": [
+          {
+            "titre": "Déploiement et bilan",
+            "points": [
+              "Accès des utilisateurs, guide illustré d'une page, plan de maintenance à 30 jours",
+              "Présentation au groupe, auto-positionnement de sortie, satisfaction"
+            ]
+          }
+        ],
+        "livrable": "Guide utilisateurs + plan d'action 30 jours"
       }
     ],
     "evaluation": [
-      "Évaluation en amont : questionnaire d'analyse du besoin et de positionnement.",
-      "Évaluation des acquis à travers le projet réalisé par le participant (cadrage, première version, tests et corrections) ; présentation de la production en fin de formation.",
-      "Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d'émargement ; certificat de réalisation."
+      "Évaluation en amont : questionnaire d'analyse du besoin et de positionnement, vérification des prérequis et des accès.",
+      "Évaluation des acquis à travers le projet réalisé (cahier des charges, versions successives, export, recette) ; présentation de l'application en fin de formation.",
+      "Questionnaire de satisfaction à chaud ; enquête à froid à 3 mois. Feuille d'émargement ; certificat de réalisation."
     ],
-    "mise_a_jour": "14/12/2026"
+    "mise_a_jour": "21/12/2026"
   },
   {
     "reference": "NIV-13",

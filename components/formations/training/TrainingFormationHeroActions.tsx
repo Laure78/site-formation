@@ -20,6 +20,8 @@ type Props = {
   variant?: 'full' | 'programme-only';
   /** Hero catalogue : visio + programme (défaut), programme + devis, ou devis + PDF (NIV-02). */
   ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
+  /** Libellé du bouton PDF — défaut : « Télécharger le programme ». */
+  programmeCtaLabel?: string;
 };
 
 /**
@@ -33,6 +35,7 @@ export function TrainingFormationHeroActions({
   programmeShortLabel = 'Programme',
   variant = 'full',
   ctaMode = 'visio-programme',
+  programmeCtaLabel = CTA_RECEVOIR_PROGRAMME_LABEL,
 }: Props) {
   const programmeButton = pdfHref ? (
     <a
@@ -41,7 +44,7 @@ export function TrainingFormationHeroActions({
       className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
     >
       <Download className="h-4 w-4 shrink-0" aria-hidden />
-      <span className="hidden sm:inline">{CTA_RECEVOIR_PROGRAMME_LABEL}</span>
+      <span className="hidden sm:inline">{programmeCtaLabel}</span>
       <span className="sm:hidden">{programmeShortLabel}</span>
     </a>
   ) : (
@@ -50,7 +53,7 @@ export function TrainingFormationHeroActions({
       className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto`}
     >
       <Download className="h-4 w-4 shrink-0" aria-hidden />
-      <span className="hidden sm:inline">{CTA_RECEVOIR_PROGRAMME_LABEL}</span>
+      <span className="hidden sm:inline">{programmeCtaLabel}</span>
       <span className="sm:hidden">{programmeShortLabel}</span>
     </Link>
   );

@@ -168,19 +168,29 @@ const FORMATION_PRACTICE_RESOURCES: Partial<
   ],
   'NIV-10': [
     {
-      href: LINKS.blogCharteIaBtp,
-      title: 'Charte IA BTP — article et modèle',
-      description: 'Gouvernance et déploiement responsable en entreprise.',
+      href: LINKS.formationAgentsIaAutonomesBtp,
+      title: 'Construire ses agents IA pour le BTP',
+      description: 'Automatiser un processus métier avec Make, après le cadrage de l’outil.',
     },
     {
-      href: LINKS.modeleCharteIaEntrepriseBtpDoc,
-      title: 'Modèle PDF — charte d’utilisation de l’IA',
-      description: 'Document OFC de 19 pages à adapter à votre PME.',
+      href: LINKS.formationConduiteTravauxSuiviChantier,
+      title: 'Formation IA conduite de travaux',
+      description: 'CCTP, comptes rendus de chantier et suivi de travaux avec l’IA.',
     },
     {
-      href: LINKS.parcoursDirigeantPmeBtp,
-      title: 'Parcours Dirigeant de PME BTP',
-      description: 'Pilotage, marges et plan de déploiement IA.',
+      href: LINKS.casClients,
+      title: 'Cas clients formation IA BTP',
+      description: 'Retours d’expérience anonymisés d’entreprises du bâtiment.',
+    },
+    {
+      href: LINKS.formateurChristopheDelgery,
+      title: 'Profil de Christophe D.',
+      description: 'Formateur IA BTP, automatisation et agents IA.',
+    },
+    {
+      href: LINKS.financement,
+      title: 'Financement formation IA BTP',
+      description: 'Prise en charge OPCO/Constructys selon éligibilité.',
     },
   ],
 };

@@ -594,9 +594,9 @@ export function buildFormationCatalogueRichCourseJsonLd(
 
 export const CATALOGUE_COURSE_DEV_WEB_IA_NIV10: CatalogueCourseJsonLdConfig = {
   path: LINKS.formationDeveloppementWebIaSansCoder,
-  name: 'Créer des applications métier BTP avec l’IA',
+  name: 'Créer et héberger une application métier BTP avec l’IA',
   description:
-    "Créer une application métier BTP sur mesure avec l'IA, sans coder. Formation 14 h — 2 jours, présentiel Île-de-France, organisme Qualiopi.",
+    'Formation IA BTP de 2 jours pour créer et héberger une application métier sans coder avec Claude ou ChatGPT. Relevés d’heures, devis et suivi de chantier.',
   price: prixCatalogue('NIV-10'),
   keywords: [
     'formation ERP BTP avec IA',
@@ -618,12 +618,14 @@ export const FORMATION_RICH_COURSE_NIV10: FormationCatalogueRichCourseConfig = {
   price: prixCatalogue('NIV-10'),
   educationalLevel: 'Avancé',
   audienceType:
-    'Dirigeants de TPE et PME du BTP, conducteurs de travaux, chargés d’affaires, fonctions support, indépendants du second œuvre',
+    'Dirigeants de TPE et PME du BTP, conducteurs et directeurs de travaux, chargés d’affaires, assistant(e)s travaux et fonctions support',
   teaches: [
-    'Analyser un besoin métier et fixer un périmètre réaliste pour une première version d’application',
-    'Organiser le projet : parcours utilisateur, écrans, données et priorités fonctionnelles',
-    'Formuler des consignes structurées exploitables par l’IA',
-    'Obtenir une première version testable et définir une feuille de route',
+    'Analyser un circuit métier et fixer le périmètre d’une première version',
+    'Concevoir avec Claude ou ChatGPT les écrans, les données et les rôles des utilisateurs',
+    'Construire une application utilisable sur téléphone, avec comptes et droits par rôle',
+    'Préparer des exports exploitables par les outils de l’entreprise',
+    'Choisir une solution d’hébergement et mettre l’application en ligne',
+    'Sécuriser, tester en conditions réelles et organiser le déploiement auprès des équipes',
   ],
 };
 
@@ -735,7 +737,7 @@ export function buildCatalogueCourseDeveloppementWebIaNiv10JsonLd(): Record<stri
   const courseUrl = `${SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '')}${LINKS.formationDeveloppementWebIaSansCoder}`;
   const offer14h = buildCatalogueOffer('NIV-10', courseUrl, TARIF_INTER_DEV_WEB_IA_14H_HT);
   offer14h.name = 'Session 14 heures — 2 jours';
-  offer14h.description = `${TARIF_INTER_DEV_WEB_IA_14H_HT} € HT / participant — 14 heures — 2 jours — ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}`;
+  offer14h.description = `${TARIF_INTER_DEV_WEB_IA_14H_HT} € HT / participant — minimum ${TARIF_INTER_DEV_WEB_IA_14H_HT * 5} € HT par session — 14 heures — 2 jours — ${libelleEffectifFormation(getFormationByCode('NIV-10')!)}`;
 
   return {
     ...base,

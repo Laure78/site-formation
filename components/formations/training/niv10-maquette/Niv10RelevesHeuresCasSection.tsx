@@ -1,4 +1,3 @@
-import { CtaVisio } from '@/components/CtaVisio';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import {
   NIV10_RELEVES_HEURES_CAS,
@@ -7,8 +6,6 @@ import {
 import { OFC_EYEBROW } from '@/lib/ofc-interaction-classes';
 import {
   Check,
-  ChevronDown,
-  ChevronRight,
   ClipboardCheck,
   Clock,
   FileSpreadsheet,
@@ -44,7 +41,7 @@ function RelevesHeuresMaquette() {
         >
           <div className="bg-[#0B1F4F] px-4 pb-4 pt-3 text-white" aria-hidden>
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#BFDBFE]">
-              Exemple pédagogique
+              Exemple d’application
             </p>
             <p className="mt-2 text-sm font-semibold leading-snug">{mock.chantier}</p>
             <p className="mt-1 text-xs text-[#DBEAFE]">{mock.periode}</p>
@@ -152,19 +149,7 @@ export function Niv10RelevesHeuresCasSection() {
           <RelevesHeuresMaquette />
         </RevealShell>
         <RevealShell delay={80}>
-          <h3 className="font-display text-lg font-semibold text-[#101936]">{c.benefitsTitle}</h3>
-          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-            {c.benefits.map((item) => (
-              <li
-                key={item}
-                className="flex gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2.5 text-sm leading-relaxed text-slate-700"
-              >
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#377CF3]" aria-hidden />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">{c.benefitsNote}</p>
+          <p className="text-sm leading-relaxed text-slate-600 md:text-base">{c.productionNote}</p>
         </RevealShell>
       </div>
 
@@ -206,7 +191,7 @@ export function Niv10RelevesHeuresCasSection() {
 
       <div className="mt-10">
         <h3 className="font-display text-lg font-semibold text-[#101936]">{c.processTitle}</h3>
-        <ol className="mt-6 flex flex-col lg:flex-row lg:items-stretch">
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {c.processSteps.map((step, index) => (
             <li
               key={step.id}
@@ -219,20 +204,10 @@ export function Niv10RelevesHeuresCasSection() {
                 >
                   {index + 1}
                 </span>
-                <span className="text-sm font-semibold leading-snug text-[#101936]">{step.label}</span>
+                <span className="text-sm font-semibold leading-snug text-[#101936]">
+                  {step.role} — {step.label}
+                </span>
               </div>
-              {index < c.processSteps.length - 1 ? (
-                <>
-                  <ChevronDown
-                    className="mx-auto my-1 h-5 w-5 shrink-0 text-[#377CF3] lg:hidden"
-                    aria-hidden
-                  />
-                  <ChevronRight
-                    className="mx-0.5 hidden h-5 w-5 shrink-0 text-[#377CF3] lg:block"
-                    aria-hidden
-                  />
-                </>
-              ) : null}
             </li>
           ))}
         </ol>
@@ -259,19 +234,6 @@ export function Niv10RelevesHeuresCasSection() {
         </div>
       </div>
 
-      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-600">{c.productionNote}</p>
-
-      <div className="mt-8 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] px-5 py-8 text-center md:px-8">
-        <h3 className="font-display text-xl font-semibold text-balance text-[#101936] md:text-2xl">
-          {c.ctaTitle}
-        </h3>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-700 md:text-base">
-          {c.ctaText}
-        </p>
-        <div className="mt-6 flex justify-center">
-          <CtaVisio src={c.ctaSrc} />
-        </div>
-      </div>
     </section>
   );
 }

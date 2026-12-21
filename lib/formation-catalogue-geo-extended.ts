@@ -399,28 +399,28 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
   },
   'NIV-10': {
     queApprendre:
-      'Cadrer un projet numérique, guider l’IA avec des instructions structurées, construire une première version fonctionnelle de site, d’application ou d’outil métier, puis tester, corriger et définir une feuille de route — sans écrire de code.',
+      'Cadrer un besoin métier, concevoir une application avec Claude ou ChatGPT, la construire avec comptes et droits, préparer les exports, choisir un hébergement, sécuriser, tester et organiser le déploiement — sans coder.',
     documentsBtp: [
-      'Cahier des besoins et périmètre fonctionnel',
-      'Parcours utilisateur et écrans',
-      'Scénarios de test',
-      'Feuille de route post-formation',
+      'Cahier des charges et maquette des écrans',
+      'Circuit de validation et export test',
+      'Check-list sécurité et recette',
+      'Guide utilisateurs et plan d’action 30 jours',
     ],
-    outilsIa: ['ChatGPT', 'Claude', 'Environnement de développement assisté par IA'],
+    outilsIa: ['Claude Team ou ChatGPT Business', 'Hébergement de l’application'],
     dureeReponse: '',
     livrables: [
-      'Projet cadré et périmètre fonctionnel défini',
-      'Première architecture et première version construite',
-      'Méthode de prompting, de test et de correction',
-      'Projet sauvegardé + feuille de route pour continuer',
-      'Certificat de réalisation',
+      'Cahier des charges + maquette des écrans',
+      'Application avec comptes utilisateurs',
+      'Circuit de validation + export test',
+      'Application en ligne, check-list sécurité et recette',
+      'Guide utilisateurs + plan d’action 30 jours',
     ],
     debutants:
-      'Aucun prérequis en programmation. Une première utilisation de ChatGPT ou Claude est recommandée. Savoir utiliser un ordinateur et Internet ; abonnement ChatGPT ou Claude actif (hors tarif de formation).',
+      'Aucun prérequis en programmation. Niveaux 1 et 2 suivis ou usage de Claude ou ChatGPT. Abonnement Claude Team ou ChatGPT Business non inclus. Ordinateur 8 Go de RAM avec droits administrateur.',
     propresDossiers:
-      'Oui — chaque participant travaille sur son propre projet (idée de site, d’application ou d’outil métier).',
+      'Oui — le groupe travaille sur un projet métier défini en amont, avec des documents anonymisés si besoin.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — 14 heures sur 2 jours (7 h par journée) : Jour 1 — cadrage, structuration, construction et tests ; Jour 2 — amélioration, connexions entre fonctions et préparation du déploiement, cas pratique fil rouge.`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — 14 heures sur 2 jours : Jour 1 — concevoir et construire l’application ; Jour 2 — héberger, sécuriser et déployer.`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.contact, label: 'Contacter Laure Olivié' },
