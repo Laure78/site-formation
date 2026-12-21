@@ -38,3 +38,12 @@ Le 21/12/2026, Laure a autorisé l’application de `063` puis `085` **sur stagi
 
 ### Production
 Ne pas appliquer. Attendre validation écrite de Laure, puis staging, puis production.
+
+## 086 — traçabilité d’envoi (lot 2)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/086_invitations_envoi_trace.sql` | Colonnes de suivi + journal `org_email_sends` |
+| `supabase/migrations/086_invitations_envoi_trace.rollback.sql` | Retour arrière |
+
+Le code lot 2 **n’exige pas** `086` : invitations formateur et centre des invitations s’appuient sur les tables déjà présentes (`invitations`, `extranet_trainer_invitations`). Ne pas appliquer en production.

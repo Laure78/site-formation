@@ -1,9 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Download, Loader2, Upload } from 'lucide-react';
-import { importApprenantsAction } from './actions';
+import {
+  confirmApprenantsImportAction,
+  previewApprenantsImportAction,
+  type ImportPreviewRow,
+} from './actions';
 
 interface Props {
   courses: { id: string; title: string }[];
@@ -23,6 +28,8 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
   const [result, setResult] = useState<{ invited: number; skipped: number; errors: string[] } | null>(
     null
   );
+  const [preview, setPreview] = useState<ImportPreviewRow[] | null>(null);
+  const [csvText, setCsvText] = useState<string | null>(null);
 
   const downloadSample = () => {
     const blob = new Blob(['\ufeff' + SAMPLE_CSV], { type: 'text/csv;charset=utf-8' });
@@ -39,9 +46,36 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
     if (!file || !courseId) return;
     setLoading(true);
     setResult(null);
+    setPreview(null);
     try {
       const text = await file.text();
-      const res = await importApprenantsAction(text, courseId);
+      setCsvText(text);
+      const res = await previewApprenantsImportAction(text, courseId);
+      if (!res) {
+        setResult({
+          invited: 0,
+          skipped: 0,
+          errors: ['Session expirée ou droits insuffisants. Reconnectez-vous en admin.'],
+        });
+        return;
+      }
+      if (res.errors.length > 0) {
+        setResult({ invited: 0, skipped: 0, errors: res.errors });
+        return;
+      }
+      setPreview(res.rows);
+    } catch {
+      setResult({ invited: 0, skipped: 0, errors: ['Erreur lors de la lecture du fichier. Réessayez.'] });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirm = async () => {
+    if (!csvText || !courseId) return;
+    setLoading(true);
+    try {
+      const res = await confirmApprenantsImportAction(csvText, courseId);
       if (!res) {
         setResult({
           invited: 0,
@@ -51,11 +85,10 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
         return;
       }
       setResult(res);
-      if (res.invited > 0) {
-        router.refresh();
-      }
+      setPreview(null);
+      if (res.invited > 0) router.refresh();
     } catch {
-      setResult({ invited: 0, skipped: 0, errors: ['Erreur lors de l’import. Réessayez.'] });
+      setResult({ invited: 0, skipped: 0, errors: ['Erreur lors de l’envoi. Réessayez.'] });
     } finally {
       setLoading(false);
     }
@@ -67,9 +100,9 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
         <h3 className="font-display text-lg font-semibold text-slate-900">Importer des apprenants</h3>
         <p className="mt-2 text-sm text-amber-800">
           Aucune formation publiée. Publiez au moins une formation dans{' '}
-          <a href="/admin/formations" className="font-medium underline">
+          <Link href="/admin/formations" className="font-medium underline">
             Admin → Formations
-          </a>{' '}
+          </Link>{' '}
           avant d’importer.
         </p>
       </div>
@@ -94,9 +127,8 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
                 <code className="rounded bg-slate-100 px-1">,</code>) — colonnes{' '}
                 <code className="rounded bg-slate-100 px-1">email</code>,{' '}
                 <code className="rounded bg-slate-100 px-1">prenom</code>,{' '}
-                <code className="rounded bg-slate-100 px-1">nom</code>. Max 50 lignes. Chaque ligne envoie un
-                email d’invitation avec <strong>identifiant (= email) + lien pour créer le mot de passe</strong>.
-                Aucun mot de passe n’est envoyé en clair.
+                <code className="rounded bg-slate-100 px-1">nom</code>. Max 50 lignes. L’import affiche d’abord
+                un aperçu : aucun e-mail n’est envoyé tant que vous n’avez pas confirmé.
               </>
             )}
           </p>
@@ -141,6 +173,8 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
             onChange={(e) => {
               setFile(e.target.files?.[0] ?? null);
               setResult(null);
+              setPreview(null);
+              setCsvText(null);
             }}
             className="mt-1 block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-slate-700 hover:file:bg-slate-200"
           />
@@ -156,9 +190,34 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
           className="flex items-center gap-2 rounded-xl bg-slate-800 px-5 py-2.5 font-medium text-white hover:bg-slate-700 disabled:opacity-50"
         >
           {loading ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Upload size={18} aria-hidden />}
-          {loading ? 'Import en cours…' : 'Importer et inviter'}
+          {loading ? 'Lecture…' : 'Prévisualiser l’import'}
         </button>
       </form>
+
+      {preview ? (
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4" role="status">
+          <p className="font-medium text-slate-900">
+            Aperçu : {preview.filter((r) => r.status === 'ok').length} destinataire(s) prêt(s),{' '}
+            {preview.filter((r) => r.status !== 'ok').length} ligne(s) à corriger.
+          </p>
+          <ul className="mt-2 max-h-48 overflow-y-auto text-sm text-slate-700">
+            {preview.map((row) => (
+              <li key={`${row.line}-${row.email}`}>
+                Ligne {row.line} · {row.email || '—'} · {row.firstName} {row.lastName}
+                {row.message ? ` — ${row.message}` : ''}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={handleConfirm}
+            disabled={loading || preview.every((r) => r.status !== 'ok')}
+            className="mt-3 rounded-lg bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {loading ? 'Envoi…' : 'Confirmer et inviter'}
+          </button>
+        </div>
+      ) : null}
 
       {result && (
         <div

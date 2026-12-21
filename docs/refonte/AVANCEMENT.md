@@ -96,3 +96,61 @@ Détail : `docs/refonte/RESULTATS_TESTS.md`. Aucune écriture production, aucun 
 - Mettre à jour `ADMIN_ALLOWED_EMAILS` en production / Railway avant déploiement du lot 1.
 
 Arrêt après le lot 1. Lots 2 à 7 non commencés.
+
+## Lot 2 — Invitations et e-mails
+
+### Plan (avant code, session en cours)
+1. Branche `refonte/lot-2` depuis `refonte/lot-1` ; commits `lot-2: …` ; aucun déploiement.
+2. `EMAIL_MODE=simulate` par défaut, y compris si la variable est absente ; réel seulement si `EMAIL_MODE=live`.
+3. Historique d’envoi (simulé ou prestataire) sans jeton ni e-mail complet.
+4. Import CSV : modèle, erreurs ligne par ligne, aperçu, aucun envoi automatique.
+5. Invitations formateur + apprenant déjà préparées : conserver, tester, committer.
+6. Satisfaction J+1 : passer par la fonction d’envoi centrale.
+7. Recette lot 2 : scénarios 02-04, 11-19, 28, 30 — sans écriture sur la base de production.
+8. Migration `086` additive + rollback, non appliquée. Invitation express : lot 3 (sessions).
+
+### Fait
+- Envoi central ; `EMAIL_MODE` absent = simulation ; réel seulement si `EMAIL_MODE=live`.
+- Historique `/admin/invitations/historique` (mémoire d’instance, e-mails masqués).
+- Invitation formateur traçable + activation POST `/invitation-formateur/[token]`.
+- Centre `/admin/invitations` ; liste apprenants sans plafond 100 ni index par e-mail seul.
+- Import CSV : aperçu puis confirmation ; aucun envoi à la lecture du fichier.
+- Satisfaction J+1 et satisfaction sessions : fonction d’envoi centrale.
+- Migration `086` + rollback. **Non appliquée.**
+- Projet Supabase visé par `.env.local` : hôte `xzwxtocaqffzwuylxvzl.supabase.co` (production). Aucune écriture.
+
+### Testé
+- `EMAIL_MODE=simulate npm run test:lot2-invitations` : OK
+- `EMAIL_MODE=simulate npm run test:invitation-secure` : OK
+- `EMAIL_MODE=simulate npm run test:auth-access` : OK
+- `EMAIL_MODE=simulate npm run test:lot1-permissions` : OK
+- `EMAIL_MODE=simulate npm run test:lms-automation` : OK
+- `npx tsc --noEmit` : OK
+- ESLint fichiers lot 2 : OK
+- `npm run build` : OK
+- `npm run lint` dépôt : échec préexistant (56 erreurs, 409 warnings)
+
+### Recette section 19 (lot 2)
+| N° | Résultat | Raison |
+|---|---|---|
+| 02-04 | Non exécuté | Écriture base + activation : production uniquement, pas de staging |
+| 11-12 | Partiel | Aperçu CSV codé ; import réel non soumis |
+| 13 | Terminé et testé | Simulation unitaire : e-mail enregistré, non transmis |
+| 14-19 | Non exécuté | Pas de base de test ; jetons réels non extraits |
+| 28 | Partiel | Pagination codée ; jeu > 100 invitations non créé |
+| 30 | Terminé et testé | `/` et `/formations` en 200 en local |
+| 31-33 | Non réalisé | Invitation express reportée au lot 3 |
+
+### Non testé
+- Isolation réelle formateur / activation jeton réel / webhook prestataire.
+- Historique persistant après redémarrage (mémoire d’instance tant que `086` n’est pas appliquée).
+
+### Bloqué
+- Staging absent. Production interdite en écriture.
+- `EMAIL_MODE=live` à décider par Laure avant tout envoi réel.
+
+### Questions pour Laure
+- Passer `EMAIL_MODE=live` en production seulement après recette staging ?
+- Les autres envois Resend (contact, RDV, leads, candidatures) restent hors fonction centrale : les basculer au lot 3 ?
+
+Arrêt après le lot 2. Lots 3 à 7 non commencés.
