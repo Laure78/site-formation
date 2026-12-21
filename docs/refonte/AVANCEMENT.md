@@ -164,6 +164,7 @@ Livrable : `docs/refonte/SECURITE.md`. Production non interrogée. Migrations `0
 - Cartographie, constats, tests `test:security-permissions`.
 - Correctifs code : enroll-free, compte actif LMS/messages, magic bytes, sanitizer HTML, CSV qualité, `server-only`, rate-limit connexion.
 - Suite 21/12 : React 19.2.4 ; `088` comptes `invited` ; pièces messages privées (`089` + code) ; `090` RLS messages ; MFA admin préparée non obligatoire.
+- Suite : conversations compte actif ; `093` hash satisfaction ; `094` lecture leçons. Build production local : succès (473 pages).
 
 ### Bloqué
-- Staging absent : RLS live et signup dashboard non vérifiés. Migrations `085`/`087`/`088`/`089`/`090` non appliquées.
+- Staging absent : RLS live et signup dashboard non vérifiés. Migrations `085`/`087`/`088`/`089`/`090`/`093`/`094` non appliquées.

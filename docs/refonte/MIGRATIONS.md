@@ -75,6 +75,24 @@ Le code H6 refuse l’upload public. Sans 089, l’upload de pièce jointe répo
 
 Impact : conversations privées. Discussions de cours : staff toujours lecteur. Admin : lecture de modération. Lot 0 : 0 profil `formateur`. **Non appliquée.** Production interdite.
 
+## 093 — hash des jetons satisfaction (SEC-M5)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/093_satisfaction_token_hash.sql` | Colonnes `access_token_hash` et `access_token_expires_at` |
+| `supabase/migrations/093_satisfaction_token_hash.rollback.sql` | Retrait des colonnes |
+
+Le code cherche le hash puis le jeton en clair. **Non appliquée.** Production interdite.
+
+## 094 — lecture des leçons réservée (SEC-M11)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/094_lessons_enrollment_read.sql` | SELECT leçons : inscrit ou staff ; vue catalogue `lessons_catalogue` |
+| `supabase/migrations/094_lessons_enrollment_read.rollback.sql` | Restaure la lecture « cours publié » |
+
+Le programme public `/cours/[slug]` lit la vue si elle existe, sinon l’ancien embed. **Non appliquée.**
+
 ## 086 — traçabilité d’envoi (lot 2)
 
 | Fichier | Rôle |
