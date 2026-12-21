@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
+import { requireActiveAccount } from '@/lib/require-active-account';
+import { fileMatchesDeclaredType } from '@/lib/upload-magic';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 Mo
 const ALLOWED_TYPES = new Set([
@@ -23,11 +25,15 @@ const ALLOWED_EXT = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'doc', 
  * Returns: { url }
  */
 export async function POST(request: Request) {
+  const account = await requireActiveAccount();
+  if (!account.ok) {
+    return NextResponse.json(
+      { error: account.status === 401 ? 'Non authentifié' : 'Accès refusé' },
+      { status: account.status }
+    );
+  }
+  const user = { id: account.userId };
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
   const ip = clientIpFromRequest(request);
   const rl = checkRateLimit(`messages-upload:${user.id}:${ip}`, 20, 60_000);
@@ -59,6 +65,9 @@ export async function POST(request: Request) {
   const safeDisplayName = file.name.replace(/[^\w.\- ()[\]]+/g, '_').slice(0, 120) || `fichier.${ext}`;
 
   const buf = await file.arrayBuffer();
+  if (!fileMatchesDeclaredType(ext, buf)) {
+    return NextResponse.json({ error: 'Contenu du fichier non autorisé' }, { status: 400 });
+  }
   const { data, error } = await supabase.storage
     .from('formations')
     .upload(safeName, buf, { contentType: mime, upsert: false });

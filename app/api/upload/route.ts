@@ -4,6 +4,7 @@ import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 import { canAccessAdmin, getProfileForAccessCheck } from '@/lib/admin-access';
 import { isAccountActive } from '@/lib/auth';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
+import { fileMatchesDeclaredType } from '@/lib/upload-magic';
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 Mo
 const ALLOWED_EXT = new Set([
@@ -95,6 +96,9 @@ export async function POST(request: Request) {
   const contentType = mime || 'application/octet-stream';
 
   const buf = await file.arrayBuffer();
+  if (!fileMatchesDeclaredType(ext, buf)) {
+    return NextResponse.json({ error: 'Contenu du fichier non autorisé' }, { status: 400 });
+  }
 
   const { data, error } = await supabase.storage
     .from('formations')
