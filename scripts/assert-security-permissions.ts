@@ -25,6 +25,7 @@ import {
   buildMessageAttachmentRef,
   parseMessageAttachmentRef,
 } from '../lib/message-attachments';
+import { isUuid } from '../lib/direct-message-access';
 
 const ADMIN_EMAIL = 'contact@laureolivie.fr';
 
@@ -227,6 +228,16 @@ const mig094 = read('supabase/migrations/094_lessons_enrollment_read.sql');
 assert.equal(mig094.includes('lessons_catalogue'), true);
 assert.equal(mig094.includes('enrollments'), true);
 assert.equal(read('app/cours/[slug]/page.tsx').includes('lessons_catalogue'), true);
+
+assert.equal(isUuid('11111111-1111-4111-8111-111111111111'), true);
+assert.equal(isUuid('not-a-uuid'), false);
+assert.equal(read('app/api/conversations/direct/route.ts').includes('canOpenDirectConversation'), true);
+assert.equal(read('lib/direct-message-access.ts').includes('enrollments'), true);
+
+const mig095 = read('supabase/migrations/095_community_likes_least_privilege.sql');
+assert.equal(mig095.includes('Likes: insert propre'), true);
+assert.equal(mig095.includes('Likes: all'), true);
+assert.equal(mig095.includes('FOR INSERT'), true);
 
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");
