@@ -14,6 +14,7 @@ import { TrainingParticipantsReviewsSection } from '@/components/formations/trai
 import { TrainingContinueSection } from '@/components/formations/training/TrainingContinueSection';
 import { FormateurIntervenantBlock } from '@/components/formateurs/FormateurIntervenantBlock';
 import { TrainingMaquetteMarketing } from '@/components/formations/training/TrainingMaquetteMarketing';
+import { Niv10RelevesHeuresCasSection } from '@/components/formations/training/niv10-maquette/Niv10RelevesHeuresCasSection';
 import type { CatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
 import { getFormationByCode } from '@/data/formations';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
@@ -81,6 +82,7 @@ export async function TrainingNiv10MaquetteTemplate({
         pdfHref={pdfHref}
         programModules={modules}
         programmeHeading={content.programmeHeading}
+        slotBeforeProgramme={<Niv10RelevesHeuresCasSection />}
       />
 
       <TrainingPageLayout sidebar={null}>
