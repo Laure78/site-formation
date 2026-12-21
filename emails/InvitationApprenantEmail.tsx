@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { SCHEMA_CONTACT, SCHEMA_GEO } from '@/lib/schema-constants';
-import { OFC_IDENTITE } from '@/lib/ofc-identite';
+import { orgEmailIdentity, orgEmailLegalFooter } from '@/lib/email/org-identity';
 import { INVITATION_TTL_DAYS_LABEL } from '@/lib/invitation-token';
 import {
   QUESTIONNAIRE_POSITIONNEMENT_LABEL,
@@ -21,21 +20,16 @@ export type InvitationApprenantEmailProps = {
 
 const ACCENT = '#377CF3';
 
-/** Mentions légales pied de page email (source SCHEMA_*). */
+/** Mentions légales pied de page email (source SITE / paramétrage organisme). */
 export function invitationEmailLegalFooter(): string {
-  return [
-    OFC_IDENTITE.raisonSociale,
-    `SIRET ${SCHEMA_CONTACT.siretFormatted}`,
-    `NDA ${SCHEMA_CONTACT.nda}`,
-    `${SCHEMA_GEO.streetAddress}, ${SCHEMA_GEO.postalCode} ${SCHEMA_GEO.addressLocality}`,
-    SCHEMA_CONTACT.email,
-    'www.laureolivie.fr',
-    "Cet enregistrement ne vaut pas agrément de l'État",
-  ].join(' · ');
+  return orgEmailLegalFooter();
 }
 
-export function invitationEmailSubject(_formationTitle?: string): string {
-  return 'Votre accès à votre espace de formation – Laure Olivié';
+export function invitationEmailSubject(formationTitle?: string): string {
+  const title = formationTitle?.trim();
+  return title
+    ? `Votre accès à la formation ${title}`
+    : 'Votre accès à votre espace de formation – Laure Olivié';
 }
 
 export function invitationEmailSubjectNewFormation(formationTitle: string): string {
@@ -70,7 +64,7 @@ export function invitationEmailText(props: InvitationApprenantEmailProps): strin
       '',
       'Laure Olivié',
       'Formatrice IA pour le BTP',
-      OFC_IDENTITE.raisonSociale,
+      orgEmailIdentity().raisonSociale,
       'https://www.laureolivie.fr/',
       '',
       legal,
@@ -80,7 +74,7 @@ export function invitationEmailText(props: InvitationApprenantEmailProps): strin
   return [
     hello,
     '',
-    'Votre accès à la plateforme de formation Laure Olivié est disponible.',
+    'Votre espace personnel est disponible.',
     '',
     `Formation : « ${props.formationTitle || 'Formation'} ».`,
     props.sessionDateLabel ? `Date de session : ${props.sessionDateLabel}.` : '',
@@ -106,7 +100,7 @@ export function invitationEmailText(props: InvitationApprenantEmailProps): strin
     '',
     'Laure Olivié',
     'Formatrice IA pour le BTP',
-    OFC_IDENTITE.raisonSociale,
+    orgEmailIdentity().raisonSociale,
     'https://www.laureolivie.fr/',
     '',
     legal,
@@ -208,11 +202,11 @@ export function InvitationApprenantEmail({
                         ) : (
                           <>
                             <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: '24px' }}>
-                              Votre accès à la plateforme de formation Laure Olivié est disponible.
+                              Votre espace personnel est disponible.
                             </p>
                             <p style={{ margin: '0 0 20px', fontSize: 16, lineHeight: '24px' }}>
-                              Vous pouvez maintenant accéder à votre espace apprenant et retrouver les
-                              ressources liées à votre formation
+                              Vous y retrouverez votre programme, vos informations pratiques et vos
+                              ressources pédagogiques liées à votre formation
                               {formationTitle ? (
                                 <>
                                   {' '}
@@ -272,7 +266,7 @@ export function InvitationApprenantEmail({
                             </p>
                             <p style={{ margin: '0 0 20px', textAlign: 'center' }}>
                               <a href={inviteUrl} style={btnPrimary}>
-                                Créer mon compte
+                                Accéder à ma formation
                               </a>
                             </p>
                             <p style={{ margin: '0 0 16px', fontSize: 13, lineHeight: '20px', color: '#64748b' }}>
@@ -308,7 +302,7 @@ export function InvitationApprenantEmail({
                           <br />
                           Formatrice IA pour le BTP
                           <br />
-                          {OFC_IDENTITE.raisonSociale}
+                          {orgEmailIdentity().raisonSociale}
                           <br />
                           <a href="https://www.laureolivie.fr/" style={{ color: ACCENT }}>
                             www.laureolivie.fr

@@ -1,5 +1,5 @@
-import { Resend } from 'resend';
 import { CONTACT } from '@/lib/constants';
+import { sendOrgEmail } from '@/lib/email/send-org-email';
 import type { EmailTemplateKey, SatisfactionEmailKind } from '@/lib/training-ops/satisfaction/types';
 import {
   applyTemplateVars,
@@ -27,16 +27,6 @@ function templateKeyForKind(kind: SatisfactionEmailKind): EmailTemplateKey {
   }
 }
 
-function fromAddress(settings: Awaited<ReturnType<typeof getSatisfactionSettings>>): string {
-  const name = settings.email_from_name?.trim() || 'Laure Olivié';
-  const addr =
-    settings.email_from_address?.trim() ||
-    process.env.EMAIL_FROM?.trim() ||
-    process.env.RESEND_FROM_EMAIL?.trim() ||
-    'noreply@laureolivie.fr';
-  return `${name} <${addr}>`;
-}
-
 const siteBase = () =>
   (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://www.laureolivie.fr');
 
@@ -51,9 +41,6 @@ export type SendParticipantEmailParams = {
 export async function sendParticipantSatisfactionEmail(
   params: SendParticipantEmailParams,
 ): Promise<{ ok: true; messageId?: string } | { ok: false; error: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return { ok: false, error: 'RESEND_API_KEY requis.' };
-
   const settings = await getSatisfactionSettings();
   const template = await getEmailTemplate(templateKeyForKind(params.kind));
   if (!template.is_active) {
@@ -77,20 +64,12 @@ export async function sendParticipantSatisfactionEmail(
   const html = applyTemplateVars(template.body_html, fullVars);
   const text = applyTemplateVars(template.body_text, fullVars);
 
-  try {
-    const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
-      from: fromAddress(settings),
-      replyTo: settings.email_reply_to || CONTACT.email,
-      to: params.to,
-      subject,
-      html,
-      text,
-    });
-    if (error) return { ok: false, error: error.message };
-    return { ok: true, messageId: data?.id };
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : 'Erreur envoi';
-    return { ok: false, error: msg };
-  }
+  const sent = await sendOrgEmail({
+    to: params.to,
+    subject,
+    html,
+    text,
+  });
+  if (!sent.ok) return { ok: false, error: sent.error };
+  return { ok: true, messageId: sent.providerId ?? undefined };
 }

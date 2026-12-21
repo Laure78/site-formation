@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
 import { getInvitationByToken } from '@/lib/invitation';
 import { InvitationAcceptForm } from './InvitationAcceptForm';
 import { RequestNewLinkForm } from './RequestNewLinkForm';
@@ -22,18 +21,8 @@ export default async function InvitationPage({
   const supabase = await createClient();
   const invitation = await getInvitationByToken(supabase, token);
 
-  if (invitation) {
-    const admin = createAdminClient();
-    const { error: openErr } = await admin
-      .from('invitations')
-      .update({ opened_at: new Date().toISOString() })
-      .eq('id', invitation.id)
-      .is('opened_at', null);
-    if (openErr) {
-      console.error('[invitation] opened_at non enregistré (migration 067 ?)', openErr.message);
-    }
-  }
-
+  // L’ouverture du lien ne consomme pas l’invitation (les scanners de messagerie suivent les URL).
+  // Pas de suivi d’ouverture par défaut.
   // Pas de distinction d’état côté visiteur (anti-énumération)
   if (
     !invitation ||

@@ -1,4 +1,3 @@
-import { Resend } from 'resend';
 import { render } from '@react-email/render';
 import {
   InvitationApprenantEmail,
@@ -6,24 +5,24 @@ import {
   invitationEmailSubjectNewFormation,
   invitationEmailText,
 } from '@/emails/InvitationApprenantEmail';
-import { LINKS } from '@/lib/internal-links';
-import { CONTACT } from '@/lib/constants';
-
-function siteBaseUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
-    'https://www.laureolivie.fr'
-  ).replace(/\/$/, '');
-}
+import {
+  InvitationFormateurEmail,
+  invitationFormateurEmailText,
+  invitationFormateurSubject,
+} from '@/emails/InvitationFormateurEmail';
+import { sendOrgEmail } from '@/lib/email/send-org-email';
+import {
+  buildLearnerInviteUrl,
+  buildLoginUrl,
+  buildTrainerInviteUrl,
+} from '@/lib/email/site-url';
+import type { EmailMode } from '@/lib/email/mode';
 
 export function buildInviteUrl(token: string): string {
-  return `${siteBaseUrl()}/invitation/${token}`;
+  return buildLearnerInviteUrl(token);
 }
 
-export function buildLoginUrl(): string {
-  return `${siteBaseUrl()}${LINKS.authConnexion}`;
-}
+export { buildLoginUrl };
 
 export async function sendInvitationEmail(params: {
   to: string;
@@ -32,22 +31,8 @@ export async function sendInvitationEmail(params: {
   firstName?: string | null;
   lastName?: string | null;
   sessionDateLabel?: string | null;
-  /** Compte déjà actif : email « nouvelle formation », sans lien de création MDP. */
   accountAlreadyActive?: boolean;
-}): Promise<{ ok: true } | { ok: false; error: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from =
-    process.env.EMAIL_FROM?.trim() ||
-    process.env.INVITATION_FROM_EMAIL?.trim() ||
-    process.env.RESEND_FROM_EMAIL?.trim() ||
-    'Laure Olivié <noreply@laureolivie.fr>';
-  if (!apiKey) {
-    return {
-      ok: false,
-      error: 'RESEND_API_KEY doit être configuré.',
-    };
-  }
-
+}): Promise<{ ok: true; mode: EmailMode } | { ok: false; error: string }> {
   const inviteUrl = buildInviteUrl(params.token);
   const loginUrl = buildLoginUrl();
   const payload = {
@@ -67,23 +52,51 @@ export async function sendInvitationEmail(params: {
 
   try {
     const html = await render(InvitationApprenantEmail(payload));
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      replyTo: CONTACT.email,
+    const sent = await sendOrgEmail({
       to: params.to,
       subject,
       html,
       text: invitationEmailText(payload),
     });
+    if (!sent.ok) return { ok: false, error: sent.error };
+    return { ok: true, mode: sent.mode };
+  } catch {
+    console.error('[sendInvitationEmail] rendu impossible');
+    return { ok: false, error: 'Préparation de l’e-mail impossible.' };
+  }
+}
 
-    if (error) {
-      return { ok: false, error: error.message };
-    }
-    return { ok: true };
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : 'Erreur d’envoi email';
-    console.error('[sendInvitationEmail]', msg);
-    return { ok: false, error: msg };
+export async function sendTrainerInvitationEmail(params: {
+  to: string;
+  token: string;
+  firstName?: string | null;
+  expiresAt: string;
+  accountAlreadyActive?: boolean;
+}): Promise<{ ok: true; mode: EmailMode } | { ok: false; error: string }> {
+  const payload = {
+    firstName: params.firstName,
+    inviteUrl: buildTrainerInviteUrl(params.token),
+    loginUrl: `${buildLoginUrl()}?next=${encodeURIComponent('/espace-formateurs')}`,
+    expiresAtLabel: new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'Europe/Paris',
+      dateStyle: 'long',
+      timeStyle: 'short',
+    }).format(new Date(params.expiresAt)),
+    accountAlreadyActive: Boolean(params.accountAlreadyActive),
+  };
+
+  try {
+    const html = await render(InvitationFormateurEmail(payload));
+    const sent = await sendOrgEmail({
+      to: params.to,
+      subject: invitationFormateurSubject(),
+      html,
+      text: invitationFormateurEmailText(payload),
+    });
+    if (!sent.ok) return { ok: false, error: sent.error };
+    return { ok: true, mode: sent.mode };
+  } catch {
+    console.error('[sendTrainerInvitationEmail] rendu impossible');
+    return { ok: false, error: 'Préparation de l’e-mail impossible.' };
   }
 }

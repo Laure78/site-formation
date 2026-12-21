@@ -11,8 +11,9 @@ import { inviteApprenantSchema } from '../lib/invitation';
 
 console.log('assert-invitation-no-temp-password…');
 
+assert.equal(invitationEmailSubject('Test'), 'Votre accès à la formation Test');
 assert.equal(
-  invitationEmailSubject('Test'),
+  invitationEmailSubject(),
   'Votre accès à votre espace de formation – Laure Olivié'
 );
 

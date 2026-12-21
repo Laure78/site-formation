@@ -323,7 +323,6 @@ async function createInvitationRow(params: {
   const tokenHash = hashInvitationToken(token);
   const expiresAt = invitationExpiresAt();
 
-  const sentAt = new Date().toISOString();
   const { data: inserted, error: insertError } = await admin
     .from('invitations')
     .insert({
@@ -337,7 +336,6 @@ async function createInvitationRow(params: {
       last_name: params.lastName,
       user_id: params.userId,
       sent_count: params.sentCount,
-      last_sent_at: sentAt,
     })
     .select('id')
     .single();
@@ -409,9 +407,10 @@ export async function inviteOrResendApprenant(
 
     const { data: current } = await admin
       .from('invitations')
-      .select('id, sent_count, email')
+      .select('id, sent_count, email, formation_id')
       .eq('id', targetId)
       .eq('email', input.email)
+      .eq('formation_id', input.formationId)
       .maybeSingle();
     if (!current) {
       return { ok: false, error: 'Invitation introuvable', code: 'not_found' };
