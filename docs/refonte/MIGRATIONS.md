@@ -93,6 +93,15 @@ Le code cherche le hash puis le jeton en clair. **Non appliquée.** Production i
 
 Le programme public `/cours/[slug]` lit la vue si elle existe, sinon l’ancien embed. **Non appliquée.**
 
+## 095 — likes communauté (SEC-M8)
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/095_community_likes_least_privilege.sql` | SELECT authentifié ; INSERT/UPDATE/DELETE du seul auteur |
+| `supabase/migrations/095_community_likes_least_privilege.rollback.sql` | Restaure les policies 084 |
+
+**Non appliquée.** Production interdite.
+
 ## 086 — traçabilité d’envoi (lot 2)
 
 | Fichier | Rôle |

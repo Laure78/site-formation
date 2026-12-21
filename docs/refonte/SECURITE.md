@@ -21,7 +21,7 @@ Ce document ne déclare pas la plateforme « sécurisée » ni « conforme ». L
 
 Rôle lu dans `profiles.role` (base), jamais dans `user_metadata` pour l’autorisation. Allowlist admin : `ADMIN_ALLOWED_EMAILS` + e-mails fondatrice.
 
-### 1.2 Matrice réelle après corrections de code (SQL 085/087/088/089/090 **non appliqués**)
+### 1.2 Matrice réelle après corrections de code (SQL 085/087/088/089/090/093/094/095 **non appliqués**)
 
 Légende : **A** = applicatif serveur ; **R** = RLS dépôt (état **si** migrations correspondantes appliquées — **non prouvé en production**).
 
@@ -120,10 +120,11 @@ Layouts serveur. Clients notables : `CourseViewer`, `SupportViewer`, `KitFormate
 | SEC-M5 | Moyen | satisfaction token | UUID en clair, POST complète sans login. | Jeton transféré marque le questionnaire terminé. | `093` hash + expiration 90 j ; code cherche le hash puis le clair. Rate-limit déjà en place. Jeton clair encore stocké pour les liens admin. | `test:security-permissions` | partiel : code prêt, 093 non appliquée |
 | SEC-M6 | Moyen | URL signée CV | 7 jours dans l’e-mail de candidature. | Lien transféré trop longtemps. | 1 h. | lecture code | corrigé et testé (source) |
 | SEC-M7 | Moyen | helpers messagerie 009 | `SECURITY DEFINER` sans `search_path`. | Search path hijack théorique. | `087`. | SQL | documenté non corrigé (migration prête) |
-| SEC-M8 | Moyen | `084` `community_likes` `USING (true)` | Lecture likes authentifiée sans filtre. | Faible sensibilité. | Policy plus stricte plus tard. | grep | documenté non corrigé |
+| SEC-M8 | Moyen | `084` `community_likes` `USING (true)` | Lecture likes authentifiée sans filtre. Écriture 004 `FOR ALL USING (true)` si 084 absente. | Un compte like au nom d’un autre **si** 084 absente. | `095` : SELECT authentifié, INSERT/UPDATE/DELETE du seul `user_id`. | `test:security-permissions` (SQL 095) | documenté non corrigé en base (migration prête) |
 | SEC-M9 | Moyen | policies `FOR ALL` | Plusieurs tables admin n’ont pas 4 policies distinctes SELECT/INSERT/UPDATE/DELETE. | Écart au contrôle demandé, pas un exploit démontré seul. | Découper dans une migration ultérieure. | lecture 085 | documenté non corrigé |
 | SEC-M10 | Moyen | npm audit | 5 critical / 8 high surtout `to-ico` / `@vercel/og` (majeures). | Selon usage runtime de ces paquets. | Majeures proposées, non faites. `npm audit fix` non forcé. | `npm audit` | documenté non corrigé |
 | SEC-M11 | Moyen | leçons publiées | Contenu de leçon lisible si cours publié (RLS 001), hors inscription. | Fuite pédagogique, pas forcément données perso. | `094` : SELECT inscrit/staff + vue `lessons_catalogue` pour les titres publics. | `test:security-permissions` | partiel : code prêt, 094 non appliquée |
+| SEC-M12 | Moyen | `POST /api/conversations/direct` | Tout compte actif pouvait ouvrir un DM vers n’importe quel UUID. | Un apprenant contacte un autre hors cours / hors staff. | Staff ou inscription commune ; destinataire actif. | `test:security-permissions` | corrigé et testé (source) |
 | SEC-F1 | Faible | CSP | Report-Only seulement. | XSS résiduelle moins contenue. | Durcir après observation. | `next.config.ts` | documenté non corrigé |
 | SEC-F2 | Faible | rate-limit mémoire | Inefficace multi-instances. | Contournement selon hébergement. | Table Postgres si besoin. | lecture | documenté non corrigé |
 | SEC-F3 | Faible | historique e-mail | Mémoire d’instance tant que 086 absente. | Perte de trace, pas une fuite. | Appliquer 086 sur staging. | lot 2 | documenté non corrigé |
@@ -134,8 +135,8 @@ Layouts serveur. Clients notables : `CourseViewer`, `SupportViewer`, `KitFormate
 
 Gravité : Critique 2 · Élevé 9 · Moyen 11 · Faible 4 · infos / faux positifs 3.
 
-Corrigés et testés (code) : H1 H2 H3 H4 H8 M1 M2 M4 M6 (+ M3 partiel). Conversations : compte actif exigé.  
-Partiels : H5 (088 prête, non appliquée) ; H6 (messages privés en code, 089 non appliquée, médias cours publics) ; H9 (préparé, non obligatoire) ; M5 (093) ; M11 (094).  
+Corrigés et testés (code) : H1 H2 H3 H4 H8 M1 M2 M4 M6 M12 (+ M3 partiel). Conversations : compte actif exigé.  
+Partiels : H5 (088 prête, non appliquée) ; H6 (messages privés en code, 089 non appliquée, médias cours publics) ; H9 (préparé, non obligatoire) ; M5 (093) ; M11 (094) ; M8 (095).  
 Restants Critique : C1 C2. Restants Élevé en base / dashboard : H5 H6 H7 (migrations) + inscription Auth publique.
 
 ## 3. Migrations préparées (non appliquées)
@@ -151,6 +152,7 @@ Restants Critique : C1 C2. Restants Élevé en base / dashboard : H5 H6 H7 (migr
 | `090_messages_least_privilege.sql` (+ rollback) | SEC-H7 : formateur ne lit plus tous les messages |
 | `093_satisfaction_token_hash.sql` (+ rollback) | SEC-M5 : hash + expiration des jetons satisfaction |
 | `094_lessons_enrollment_read.sql` (+ rollback) | SEC-M11 : contenu des leçons réservé inscrit/staff |
+| `095_community_likes_least_privilege.sql` (+ rollback) | SEC-M8 : likes — écriture du seul auteur |
 
 Ne pas appliquer en production.
 
@@ -185,7 +187,7 @@ Non exécuté : clients Supabase par identité sur tables/buckets (pas de base l
 
 1. Fournir un projet Supabase de **staging** (URL distincte). Autoriser dump policies + tests JWT.
 2. Tableau de bord Auth : **désactiver l’inscription publique** ; confirmer e-mails ; durée des sessions ; protection mots de passe compromis si l’offre le propose ; **MFA admin** seulement après procédure de récupération écrite.
-3. Appliquer `063` → `084` (si absente) → `085` → `087` → `088` → `089` → `090` → `093` → `094` sur staging, puis production après recette. Vérifier Realtime `messages`. Avant `090` : confirmer les comptes `formateur` encore utilisés (lot 0 : 0 profil).
+3. Appliquer `063` → `084` (si absente) → `085` → `087` → `088` → `089` → `090` → `093` → `094` → `095` sur staging, puis production après recette. Vérifier Realtime `messages`. Avant `090` : confirmer les comptes `formateur` encore utilisés (lot 0 : 0 profil).
 4. Confirmer existence des sauvegardes et qu’une **restauration a déjà été testée**.
 5. Hébergeur : comparer les en-têtes déjà ajoutés (ne pas dupliquer HSTS/CSP). DNS e-mail déjà relevé lot 0 (DMARC `p=none`).
 6. `ADMIN_ALLOWED_EMAILS` production avant déploiement lot 1.
