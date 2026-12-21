@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { markQuestionnaireComplete } from '@/lib/training-ops/satisfaction/service';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
+import { findSatisfactionByAccessToken } from '@/lib/training-ops/satisfaction/token';
 
 export async function POST(
   req: NextRequest,
@@ -21,11 +22,11 @@ export async function POST(
     return NextResponse.json({ error: 'Lien invalide' }, { status: 404 });
   }
   const supabase = createAdminClient();
-  const { data: row } = await supabase
-    .from('training_participant_satisfaction')
-    .select('id, questionnaire_status')
-    .eq('access_token', token)
-    .maybeSingle();
+  const row = await findSatisfactionByAccessToken(
+    supabase,
+    token,
+    'id, questionnaire_status, questionnaire_first_sent_at, access_token_expires_at'
+  );
 
   if (!row) {
     return NextResponse.json({ error: 'Lien invalide' }, { status: 404 });

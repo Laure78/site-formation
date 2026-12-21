@@ -11,6 +11,10 @@ import {
 } from '@/lib/training-ops/satisfaction/settings';
 import { sendParticipantSatisfactionEmail } from '@/lib/training-ops/satisfaction/send-email';
 import {
+  hashSatisfactionToken,
+  satisfactionTokenExpiresAt,
+} from '@/lib/training-ops/satisfaction/token';
+import {
   computeGoogleNextActionAt,
   computeQuestionnaireNextActionAt,
   googleStatusAfterQuestionnaireComplete,
@@ -84,9 +88,18 @@ export async function enrollSessionParticipantsForSatisfaction(sessionId: string
       created += 1;
       const { data: row } = await supabase
         .from('training_participant_satisfaction')
-        .select('id')
+        .select('id, access_token')
         .eq('session_participant_id', p.id)
         .single();
+      if (row?.access_token) {
+        await supabase
+          .from('training_participant_satisfaction')
+          .update({
+            access_token_hash: hashSatisfactionToken(String(row.access_token)),
+            access_token_expires_at: satisfactionTokenExpiresAt().toISOString(),
+          })
+          .eq('id', row.id);
+      }
       if (row) {
         await appendTimeline(
           supabase,

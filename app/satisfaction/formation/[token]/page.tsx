@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { getQuestionnairePublicUrl, getSatisfactionSettings } from '@/lib/training-ops/satisfaction/settings';
 import { QUESTIONNAIRE_SATISFACTION_LABEL } from '@/lib/questionnaire-satisfaction';
 import { SatisfactionFormationCompleteForm } from '@/components/satisfaction/SatisfactionFormationCompleteForm';
+import { findSatisfactionByAccessToken } from '@/lib/training-ops/satisfaction/token';
 
 export default async function SatisfactionFormationTokenPage({
   params,
@@ -12,14 +13,12 @@ export default async function SatisfactionFormationTokenPage({
 }) {
   const { token } = await params;
   const supabase = createAdminClient();
-  const { data: row } = await supabase
-    .from('training_participant_satisfaction')
-    .select(
-      `questionnaire_status, questionnaire_completed_at,
+  const row = await findSatisfactionByAccessToken(
+    supabase,
+    token,
+    `id, questionnaire_status, questionnaire_completed_at, questionnaire_first_sent_at, access_token_expires_at,
       participant:training_session_participants(person:training_people(first_name))`,
-    )
-    .eq('access_token', token)
-    .maybeSingle();
+  );
 
   if (!row) notFound();
 

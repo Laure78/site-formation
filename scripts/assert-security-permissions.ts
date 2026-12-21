@@ -218,6 +218,11 @@ assert.equal(read('app/api/conversations/direct/route.ts').includes('requireActi
 assert.equal(read('app/api/conversations/course/[courseId]/route.ts').includes('userHasCourseAccess'), true);
 assert.equal(read('app/api/messages/[messageId]/route.ts').includes('requireAdminAccess'), true);
 
+const mig093 = read('supabase/migrations/093_satisfaction_token_hash.sql');
+assert.equal(mig093.includes('access_token_hash'), true);
+assert.equal(read('lib/training-ops/satisfaction/token.ts').includes('access_token_hash'), true);
+assert.equal(read('app/api/satisfaction/formation/[token]/complete/route.ts').includes('findSatisfactionByAccessToken'), true);
+
 // CSV formules
 assert.equal(csvSafeCell('=1+1'), "'=1+1");
 assert.equal(csvSafeCell('+cmd'), "'+cmd");
