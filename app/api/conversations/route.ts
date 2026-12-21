@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 
   const { data: convos, error } = await query;
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: 'Impossible de charger les conversations' }, { status: 500 });
 
   // Filtrer : pour course, garder seulement ceux auxquels l'user a accès
   const filtered = (convos || []).filter((c) => {

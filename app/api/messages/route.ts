@@ -1,14 +1,21 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { requireActiveAccount } from '@/lib/require-active-account';
+import { isStaffRole } from '@/lib/auth';
 
 /**
  * GET /api/messages?conversationId=...&limit=50&before=...
  * Messages d'une conversation (pagination)
  */
 export async function GET(request: Request) {
+  const account = await requireActiveAccount();
+  if (!account.ok) {
+    return NextResponse.json(
+      { error: account.status === 401 ? 'Non authentifié' : 'Accès refusé' },
+      { status: account.status }
+    );
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
   const { searchParams } = new URL(request.url);
   const conversationId = searchParams.get('conversationId');
@@ -44,7 +51,7 @@ export async function GET(request: Request) {
 
   const { data: messages, error } = await query;
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: 'Impossible de charger les messages' }, { status: 500 });
 
   const msgs = (messages || []).reverse();
 
@@ -61,11 +68,20 @@ export async function GET(request: Request) {
   }
 
   const senderIds = [...new Set(msgs.map((m) => m.sender_id))];
-  const { data: profiles } = await supabase
-    .from('profiles')
-    .select('id, full_name, email')
-    .in('id', senderIds);
-  const profileMap = new Map((profiles || []).map((p) => [p.id, p]));
+  const staff = isStaffRole(account.profile.role);
+  const { data: profiles } = senderIds.length
+    ? await supabase.from('profiles').select('id, full_name, email').in('id', senderIds)
+    : { data: [] as { id: string; full_name: string | null; email: string | null }[] };
+  const profileMap = new Map(
+    (profiles || []).map((p) => [
+      p.id,
+      {
+        id: p.id,
+        full_name: p.full_name,
+        email: staff ? p.email : null,
+      },
+    ])
+  );
 
   const withAttachments = msgs.map((m) => ({
     ...m,

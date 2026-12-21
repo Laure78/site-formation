@@ -1,10 +1,12 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getProfileForAccessCheck, resolvePostAuthPath, type PostAuthPortal } from '@/lib/admin-access';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
 import { sanitizeInternalPath } from '@/lib/sanitize-internal-path';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 function mapAuthError(message: string): string {
   const m = message.toLowerCase();
@@ -58,6 +60,14 @@ export async function loginWithPassword(
   const normalizedEmail = email.trim().toLowerCase();
   if (!normalizedEmail || !password) {
     return { error: 'Email et mot de passe requis.' };
+  }
+
+  const headerStore = await headers();
+  const forwarded = headerStore.get('x-forwarded-for');
+  const ip = forwarded?.split(',')[0]?.trim() || headerStore.get('x-real-ip') || 'unknown';
+  const rl = checkRateLimit(`login:${ip}:${normalizedEmail}`, 10, 15 * 60_000);
+  if (!rl.ok) {
+    return { error: 'Trop de tentatives. Réessayez dans quelques minutes.' };
   }
 
   const supabase = await createClient();

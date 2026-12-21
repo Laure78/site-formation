@@ -159,7 +159,7 @@ async function uploadCvBuffer(
 
   const { data: signed, error: signError } = await admin.storage
     .from('career-cvs')
-    .createSignedUrl(storagePath, 60 * 60 * 24 * 7);
+    .createSignedUrl(storagePath, 60 * 60);
 
   if (signError) {
     console.error('[career-application] signed url', signError.message);

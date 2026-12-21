@@ -1,13 +1,13 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextRequest } from 'next/server';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
+import { requireActiveAccount } from '@/lib/require-active-account';
 
 export async function POST(request: NextRequest) {
+  const account = await requireActiveAccount();
+  if (!account.ok) return new Response('Unauthorized', { status: account.status });
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return new Response('Unauthorized', { status: 401 });
+  const user = { id: account.userId };
 
   const ip = clientIpFromRequest(request);
   const rl = checkRateLimit(`session-log:${user.id}:${ip}`, 30, 60_000);

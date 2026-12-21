@@ -1,12 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { markQuestionnaireComplete } from '@/lib/training-ops/satisfaction/service';
+import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 
 export async function POST(
-  _req: NextRequest,
+  req: NextRequest,
   ctx: { params: Promise<{ token: string }> },
 ) {
+  const ip = clientIpFromRequest(req);
+  const rl = checkRateLimit(`satisfaction-complete:${ip}`, 10, 15 * 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: 'Trop de tentatives. Réessayez plus tard.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    );
+  }
+
   const { token } = await ctx.params;
+  if (!token || token.length > 80) {
+    return NextResponse.json({ error: 'Lien invalide' }, { status: 404 });
+  }
   const supabase = createAdminClient();
   const { data: row } = await supabase
     .from('training_participant_satisfaction')

@@ -29,6 +29,6 @@ export async function DELETE(
     })
     .eq('id', messageId);
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: 'Suppression impossible' }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

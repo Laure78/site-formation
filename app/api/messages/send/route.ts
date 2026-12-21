@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { requireActiveAccount } from '@/lib/require-active-account';
 
 const MAX_CONTENT_LENGTH = 10000;
 const SPAM_COOLDOWN_MS = 2000;
@@ -10,9 +11,15 @@ const SPAM_COOLDOWN_MS = 2000;
  * Body: { conversationId, content, attachmentUrls?: string[], replyToId?: string }
  */
 export async function POST(request: Request) {
+  const account = await requireActiveAccount();
+  if (!account.ok) {
+    return NextResponse.json(
+      { error: account.status === 401 ? 'Non authentifié' : 'Accès refusé' },
+      { status: account.status }
+    );
+  }
+  const user = { id: account.userId };
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
   const body = await request.json().catch(() => ({}));
   const { conversationId, content, attachmentUrls = [], replyToId } = body;
@@ -58,7 +65,7 @@ export async function POST(request: Request) {
     .select('id, conversation_id, sender_id, content, status, reply_to_id, created_at, updated_at')
     .single();
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: 'Envoi impossible' }, { status: 500 });
 
   if (Array.isArray(attachmentUrls) && attachmentUrls.length > 0) {
     const atts = attachmentUrls
