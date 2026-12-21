@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isAdmin, type UserRole } from '@/lib/auth';
+import { isAccountActive, isStaffRole, type UserRole } from '@/lib/auth';
 
 /** Accès pédagogique à un cours : inscription ou staff (admin/formateur). */
 export async function userHasCourseAccess(
@@ -18,12 +18,13 @@ export async function userHasCourseAccess(
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('role')
+    .select('role, account_status')
     .eq('id', userId)
     .maybeSingle();
 
   const role = profile?.role as UserRole | undefined;
-  return !!role && isAdmin(role);
+  if (!isAccountActive(profile?.account_status as string | null | undefined)) return false;
+  return !!role && isStaffRole(role);
 }
 
 /** Accès via une leçon (résout le course_id). */

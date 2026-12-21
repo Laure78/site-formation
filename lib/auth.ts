@@ -28,6 +28,22 @@ export async function getRole(userId: string): Promise<UserRole> {
   return profile?.role ?? 'apprenant';
 }
 
-export function isAdmin(role: UserRole): boolean {
+/** Rôle pédagogique staff (admin ou formateur) — pas un droit d’administration. */
+export function isStaffRole(role: UserRole): boolean {
   return role === 'admin' || role === 'formateur';
+}
+
+/** Droit d’administration de l’organisme. Le rôle `formateur` n’est pas administrateur. */
+export function isAdmin(role: UserRole): boolean {
+  return role === 'admin';
+}
+
+/**
+ * Compte utilisable : `active` ou statut absent (profils historiques).
+ * `invited` et `disabled` n’ouvrent aucun espace authentifié.
+ */
+export function isAccountActive(
+  status: Profile['account_status'] | string | null | undefined
+): boolean {
+  return status == null || status === '' || status === 'active';
 }

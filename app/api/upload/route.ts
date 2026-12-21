@@ -1,6 +1,9 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
+import { canAccessAdmin, getProfileForAccessCheck } from '@/lib/admin-access';
+import { isAccountActive } from '@/lib/auth';
+import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 Mo
 const ALLOWED_EXT = new Set([
@@ -44,9 +47,13 @@ export async function POST(request: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
 
-  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  const role = (profile as { role?: string } | null)?.role;
-  if (role !== 'admin' && role !== 'formateur') {
+  const profile = await getProfileForAccessCheck(user.id);
+  if (!profile || !isAccountActive(profile.account_status)) {
+    return NextResponse.json({ error: 'Non autorisé' }, { status: 403 });
+  }
+  const adminOk = canAccessAdmin(profile, user.email);
+  const trainerOk = user.email ? await userHasExtranetTrainer(user.email, user.id) : false;
+  if (!adminOk && !trainerOk) {
     return NextResponse.json({ error: 'Non autorisé' }, { status: 403 });
   }
 

@@ -2,7 +2,14 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import catalogJson from '@/lib/data/lms-supports-catalog.json';
 import { createClient } from '@/lib/supabase/server';
-import { getProfile, isAdmin } from '@/lib/auth';
+import { getProfile, isAccountActive, isAdmin } from '@/lib/auth';
+import { canAccessAdmin } from '@/lib/admin-access';
+import {
+  filterCatalogByPackIds,
+  itemAllowedForPacks,
+  packIdsForCourseSlugs,
+} from '@/lib/lms-supports-authorization';
+
 import type { LmsSupportItem, LmsSupportsCatalog } from '@/lib/lms-supports-display';
 
 export type { LmsSupportItem, LmsSupportPack, LmsSupportsCatalog } from '@/lib/lms-supports-display';
@@ -30,11 +37,21 @@ export async function readLmsSupportFile(item: LmsSupportItem): Promise<Buffer> 
   return readFile(resolved);
 }
 
-/** Accès : staff, ou apprenant authentifié avec au moins une inscription. */
-export async function requireLmsSupportsAccess(): Promise<
-  | { ok: true; userId: string; staff: boolean }
-  | { ok: false; status: 401 | 403 }
-> {
+export type LmsSupportsAccess =
+  | { ok: true; userId: string; staff: boolean; allowedPackIds: Set<string> | 'all' }
+  | { ok: false; status: 401 | 403 };
+
+function unwrapSlug(raw: unknown): string | null {
+  if (!raw) return null;
+  if (Array.isArray(raw)) {
+    const first = raw[0] as { slug?: string } | undefined;
+    return first?.slug ?? null;
+  }
+  return (raw as { slug?: string }).slug ?? null;
+}
+
+/** Accès : admin habilité (catalogue entier) ou apprenant sur les packs de ses inscriptions. */
+export async function requireLmsSupportsAccess(): Promise<LmsSupportsAccess> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -42,16 +59,41 @@ export async function requireLmsSupportsAccess(): Promise<
   if (!user) return { ok: false, status: 401 };
 
   const profile = await getProfile(user.id);
-  if (profile?.account_status === 'disabled') return { ok: false, status: 403 };
-  if (profile && isAdmin(profile.role)) {
-    return { ok: true, userId: user.id, staff: true };
+  if (!profile || !isAccountActive(profile.account_status)) {
+    return { ok: false, status: 403 };
+  }
+  if (isAdmin(profile.role) && canAccessAdmin(profile, user.email)) {
+    return { ok: true, userId: user.id, staff: true, allowedPackIds: 'all' };
   }
 
-  const { count } = await supabase
+  const { data: enrollments } = await supabase
     .from('enrollments')
-    .select('id', { count: 'exact', head: true })
+    .select('courses(slug)')
     .eq('user_id', user.id);
 
-  if (!count) return { ok: false, status: 403 };
-  return { ok: true, userId: user.id, staff: false };
+  const slugs = (enrollments ?? [])
+    .map((row) => unwrapSlug((row as { courses?: unknown }).courses))
+    .filter((slug): slug is string => Boolean(slug));
+
+  if (slugs.length === 0) return { ok: false, status: 403 };
+
+  return {
+    ok: true,
+    userId: user.id,
+    staff: false,
+    allowedPackIds: packIdsForCourseSlugs(slugs),
+  };
+}
+
+export async function getAuthorizedLmsSupportsCatalog(): Promise<LmsSupportsCatalog | null> {
+  const access = await requireLmsSupportsAccess();
+  if (!access.ok) return null;
+  return filterCatalogByPackIds(CATALOG, access.allowedPackIds);
+}
+
+export function supportItemAllowed(
+  item: LmsSupportItem,
+  access: Extract<LmsSupportsAccess, { ok: true }>
+): boolean {
+  return itemAllowedForPacks(item, access.allowedPackIds);
 }

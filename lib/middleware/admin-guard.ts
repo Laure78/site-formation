@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
 import { canAccessAdmin } from '@/lib/admin-access';
-import { isAdmin, type UserRole } from '@/lib/auth';
+import { isAdmin, type Profile, type UserRole } from '@/lib/auth';
 import { requestHeadersWithPathname } from '@/lib/middleware/pathname-header';
 
 function isAdminApiPath(pathname: string): boolean {
@@ -17,10 +17,10 @@ function loginRedirect(request: NextRequest): NextResponse {
   return NextResponse.redirect(loginUrl);
 }
 
-async function resolveRole(
+async function resolveAccessProfile(
   userId: string,
   sessionClient: ReturnType<typeof createServerClient>
-): Promise<UserRole> {
+): Promise<Pick<Profile, 'role' | 'account_status'>> {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (serviceKey && url) {
@@ -28,8 +28,17 @@ async function resolveRole(
       const admin = createSupabaseClient(url, serviceKey, {
         auth: { autoRefreshToken: false, persistSession: false },
       });
-      const { data } = await admin.from('profiles').select('role').eq('id', userId).maybeSingle();
-      if (data?.role) return data.role as UserRole;
+      const { data } = await admin
+        .from('profiles')
+        .select('role, account_status')
+        .eq('id', userId)
+        .maybeSingle();
+      if (data?.role) {
+        return {
+          role: data.role as UserRole,
+          account_status: (data.account_status as Profile['account_status']) ?? null,
+        };
+      }
     } catch {
       // fallback session client
     }
@@ -37,10 +46,13 @@ async function resolveRole(
 
   const { data: profile } = await sessionClient
     .from('profiles')
-    .select('role')
+    .select('role, account_status')
     .eq('id', userId)
     .maybeSingle();
-  return (profile?.role ?? 'apprenant') as UserRole;
+  return {
+    role: (profile?.role ?? 'apprenant') as UserRole,
+    account_status: (profile?.account_status as Profile['account_status']) ?? null,
+  };
 }
 
 /**
@@ -80,21 +92,22 @@ export async function enforceAdminAccess(request: NextRequest): Promise<NextResp
     return loginRedirect(request);
   }
 
-  const role = await resolveRole(user.id, supabase);
+  const profile = await resolveAccessProfile(user.id, supabase);
 
-  if (!canAccessAdmin({ role }, user.email)) {
+  if (!canAccessAdmin(profile, user.email)) {
     if (isAdminApiPath(request.nextUrl.pathname)) {
       return NextResponse.json({ error: 'Accès interdit' }, { status: 403 });
     }
     const deniedUrl = request.nextUrl.clone();
-    deniedUrl.pathname = '/espace-apprenant';
+    deniedUrl.pathname =
+      profile.role === 'formateur' ? '/espace-formateurs' : '/espace-apprenant';
     deniedUrl.search = '';
     deniedUrl.searchParams.set('admin', 'denied');
     return NextResponse.redirect(deniedUrl);
   }
 
   // Garde-fou : isAdmin sans allowlist ne doit jamais passer (canAccessAdmin couvre les deux).
-  if (!isAdmin(role)) {
+  if (!isAdmin(profile.role)) {
     if (isAdminApiPath(request.nextUrl.pathname)) {
       return NextResponse.json({ error: 'Accès interdit' }, { status: 403 });
     }

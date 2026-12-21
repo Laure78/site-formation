@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { getProfile, isAdmin, type Profile, type UserRole } from '@/lib/auth';
+import { getProfile, isAccountActive, type Profile, type UserRole } from '@/lib/auth';
 import { sanitizeInternalPath } from '@/lib/sanitize-internal-path';
 
 export { sanitizeInternalPath };
@@ -38,18 +38,16 @@ export function isAllowedAdminEmail(email: string | null | undefined): boolean {
 }
 
 /**
- * Accès admin : rôle staff valide + liste blanche pour le rôle `admin`.
- * - `formateur` : accès admin plateforme (sans allowlist email)
- * - `admin` : rôle + email allowlist (jamais l’email seul)
- * - rôle absent / inconnu / `apprenant` : refusé
+ * Accès administration OFC : rôle `admin` en base + e-mail liste blanche + compte actif.
+ * Le rôle `formateur` n’ouvre pas /admin (espace dédié /espace-formateurs).
+ * Cumul de rôles : uniquement si le compte porte explicitement le rôle `admin`.
  */
 export function canAccessAdmin(
-  profile: Pick<Profile, 'role'> | null | undefined,
+  profile: Pick<Profile, 'role' | 'account_status'> | null | undefined,
   email: string | null | undefined
 ): boolean {
-  if (!profile?.role || !isAdmin(profile.role)) return false;
-  if (profile.role === 'formateur') return true;
-  if (profile.role !== 'admin') return false;
+  if (!profile?.role || profile.role !== 'admin') return false;
+  if (!isAccountActive(profile.account_status)) return false;
   return isAllowedAdminEmail(email);
 }
 
@@ -127,7 +125,7 @@ export function resolvePostAuthPath(
   const portalFallback = fallbackForPortal(portal, adminOk, extranetOk);
   if (portalFallback) return portalFallback;
 
-  if (extranetOk) return '/espace-formateurs';
+  if (extranetOk || profile?.role === 'formateur') return '/espace-formateurs';
   return adminOk ? '/admin' : '/espace-apprenant';
 }
 
@@ -182,10 +180,11 @@ export async function requireAdminAccess(): Promise<AdminAccessResult> {
  * uniquement le rôle `admin` + email allowlist — les formateurs sont exclus.
  */
 export function canAccessOrganisation(
-  profile: Pick<Profile, 'role'> | null | undefined,
+  profile: Pick<Profile, 'role' | 'account_status'> | null | undefined,
   email: string | null | undefined
 ): boolean {
   if (!profile?.role || profile.role !== 'admin') return false;
+  if (!isAccountActive(profile.account_status)) return false;
   return isAllowedAdminEmail(email);
 }
 

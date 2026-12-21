@@ -86,6 +86,10 @@ export async function loginWithPassword(
         'Première connexion : ouvrez le lien d’invitation reçu par email pour créer votre mot de passe. Aucun mot de passe provisoire n’est fourni.',
     };
   }
+  if (profile?.account_status === 'disabled') {
+    await supabase.auth.signOut();
+    return { error: 'Ce compte est suspendu. Contactez OFC Création d’Entreprise.' };
+  }
   const hasExtranetTrainer = await userHasExtranetTrainer(user.email, user.id);
   const destination = resolvePostAuthPath(nextRaw, profile, user.email, {
     hasExtranetTrainer,

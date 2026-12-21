@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { requireAdminAccess } from '@/lib/admin-access';
+import { getProfileForAccessCheck, requireAdminAccess } from '@/lib/admin-access';
+import { isAccountActive } from '@/lib/auth';
 import type { ExtranetTrainerRow } from './types';
 
 export type ExtranetAccessDeniedReason = 'unauthenticated' | 'forbidden' | 'no_trainer';
@@ -73,6 +74,11 @@ export async function requireExtranetTrainerAccess(): Promise<ExtranetAccessResu
 
   if (!user?.email) {
     return { ok: false, reason: 'unauthenticated' };
+  }
+
+  const profile = await getProfileForAccessCheck(user.id);
+  if (!profile || !isAccountActive(profile.account_status)) {
+    return { ok: false, reason: 'forbidden' };
   }
 
   await linkExtranetTrainerByEmail(user.id, user.email);

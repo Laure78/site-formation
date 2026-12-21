@@ -2,7 +2,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { createClient } from '@/lib/supabase/server';
-import { getProfile } from '@/lib/auth';
+import { getProfile, isAccountActive } from '@/lib/auth';
 import { LINKS } from '@/lib/internal-links';
 import { PATHNAME_HEADER } from '@/lib/middleware/pathname-header';
 import { MonEspaceShell } from '@/components/mon-espace/MonEspaceShell';
@@ -31,6 +31,9 @@ export default async function MonEspaceLayout({
   }
 
   const profile = await getProfile(user.id);
+  if (!isAccountActive(profile?.account_status)) {
+    redirect(`${LINKS.authConnexion}?error=compte-inactif`);
+  }
   const firstName =
     profile?.full_name?.trim().split(/\s+/)[0] ||
     user.email?.split('@')[0] ||

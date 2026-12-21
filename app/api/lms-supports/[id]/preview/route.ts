@@ -4,6 +4,7 @@ import {
   getLmsSupportById,
   readLmsSupportFile,
   requireLmsSupportsAccess,
+  supportItemAllowed,
 } from '@/lib/lms-supports';
 
 export const runtime = 'nodejs';
@@ -24,6 +25,9 @@ export async function GET(
   const item = getLmsSupportById(id);
   if (!item) {
     return NextResponse.json({ error: 'Support introuvable' }, { status: 404 });
+  }
+  if (!supportItemAllowed(item, access)) {
+    return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
   }
 
   try {

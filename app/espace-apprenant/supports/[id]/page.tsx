@@ -5,7 +5,7 @@ import { getProfile } from '@/lib/auth';
 import { ApprenantShell } from '@/components/espace-apprenant/ApprenantShell';
 import { SupportViewer } from '@/components/espace-apprenant/SupportViewer';
 import { getApprenantFormations } from '@/lib/espace-apprenant-formations';
-import { getLmsSupportById, requireLmsSupportsAccess } from '@/lib/lms-supports';
+import { getLmsSupportById, requireLmsSupportsAccess, supportItemAllowed } from '@/lib/lms-supports';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -29,6 +29,7 @@ export default async function SupportDetailPage({
 
   const item = getLmsSupportById(id);
   if (!item) notFound();
+  if (!supportItemAllowed(item, access)) notFound();
 
   const profile = await getProfile(user.id);
   const formations = await getApprenantFormations(user.id);

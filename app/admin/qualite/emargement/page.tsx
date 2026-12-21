@@ -2,17 +2,18 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { EmargementForm } from './EmargementForm';
-import { isAdmin } from '@/lib/auth';
+import { requireAdminAccess } from '@/lib/admin-access';
 import { SITE_CONFIG } from '@/lib/seo';
 
 export default async function EmargementPage({
   searchParams,
 }: { searchParams: Promise<{ course?: string; date?: string }> }) {
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    if (access.reason === 'unauthenticated') redirect('/auth/connexion');
+    redirect('/espace-apprenant?admin=denied');
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/auth/connexion');
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) redirect('/espace-apprenant');
 
   const params = await searchParams;
   const courseId = params.course;

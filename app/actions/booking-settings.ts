@@ -1,7 +1,7 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
-import { isAdmin } from '@/lib/auth';
+import { requireAdminAccess } from '@/lib/admin-access';
 
 export type BookingSettings = {
   booking_window_days: number;
@@ -49,11 +49,14 @@ export async function addBlockedDateRangeAction(
   const endD = new Date(end);
   if (startD > endD) return { ok: false, error: 'La date de fin doit être après la date de début.' };
 
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    return {
+      ok: false,
+      error: access.reason === 'unauthenticated' ? 'Non authentifié.' : 'Accès refusé.',
+    };
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Non authentifié.' };
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return { ok: false, error: 'Accès refusé.' };
 
   const toInsert: { date_blocked: string }[] = [];
   const d = new Date(startD);
@@ -74,11 +77,14 @@ export async function removeBlockedDateRangeAction(
 ): Promise<{ ok: boolean; error?: string }> {
   const start = startIso.trim().slice(0, 10);
   const end = endIso.trim().slice(0, 10);
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    return {
+      ok: false,
+      error: access.reason === 'unauthenticated' ? 'Non authentifié.' : 'Accès refusé.',
+    };
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Non authentifié.' };
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return { ok: false, error: 'Accès refusé.' };
 
   const { error } = await supabase
     .from('blocked_dates')
@@ -91,11 +97,14 @@ export async function removeBlockedDateRangeAction(
 
 export async function updateBookingWindowAction(days: number): Promise<{ ok: boolean; error?: string }> {
   if (days < 7 || days > 90) return { ok: false, error: 'La fenêtre doit être entre 7 et 90 jours.' };
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    return {
+      ok: false,
+      error: access.reason === 'unauthenticated' ? 'Non authentifié.' : 'Accès refusé.',
+    };
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Non authentifié.' };
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return { ok: false, error: 'Accès refusé.' };
 
   const { error } = await supabase
     .from('booking_settings')
@@ -108,11 +117,14 @@ export async function updateBookingWindowAction(days: number): Promise<{ ok: boo
 export async function addBlockedDateAction(dateIso: string): Promise<{ ok: boolean; error?: string }> {
   const d = dateIso.trim().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return { ok: false, error: 'Date invalide.' };
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    return {
+      ok: false,
+      error: access.reason === 'unauthenticated' ? 'Non authentifié.' : 'Accès refusé.',
+    };
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Non authentifié.' };
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return { ok: false, error: 'Accès refusé.' };
 
   const { error } = await supabase.from('blocked_dates').insert({ date_blocked: d });
   if (error) return { ok: false, error: error.message };
@@ -121,11 +133,14 @@ export async function addBlockedDateAction(dateIso: string): Promise<{ ok: boole
 
 export async function removeBlockedDateAction(dateIso: string): Promise<{ ok: boolean; error?: string }> {
   const d = dateIso.trim().slice(0, 10);
+  const access = await requireAdminAccess();
+  if (!access.ok) {
+    return {
+      ok: false,
+      error: access.reason === 'unauthenticated' ? 'Non authentifié.' : 'Accès refusé.',
+    };
+  }
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Non authentifié.' };
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return { ok: false, error: 'Accès refusé.' };
 
   const { error } = await supabase.from('blocked_dates').delete().eq('date_blocked', d);
   if (error) return { ok: false, error: error.message };

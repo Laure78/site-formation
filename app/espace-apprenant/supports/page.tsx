@@ -5,7 +5,7 @@ import { getProfile } from '@/lib/auth';
 import { ApprenantShell } from '@/components/espace-apprenant/ApprenantShell';
 import { SupportsLibrary } from '@/components/espace-apprenant/SupportsLibrary';
 import { getApprenantFormations } from '@/lib/espace-apprenant-formations';
-import { getLmsSupportsCatalog, requireLmsSupportsAccess } from '@/lib/lms-supports';
+import { getAuthorizedLmsSupportsCatalog, requireLmsSupportsAccess } from '@/lib/lms-supports';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -24,7 +24,7 @@ export default async function SupportsPage() {
 
   const profile = await getProfile(user.id);
   const formations = await getApprenantFormations(user.id);
-  const catalog = getLmsSupportsCatalog();
+  const catalog = (await getAuthorizedLmsSupportsCatalog()) ?? { packs: [], items: [] };
   const firstName =
     profile?.full_name?.trim().split(/\s+/)[0] || user.email?.split('@')[0] || 'apprenant';
 

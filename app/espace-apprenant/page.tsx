@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { getProfile } from '@/lib/auth';
+import { getProfile, isAccountActive } from '@/lib/auth';
 import { SessionLogger } from '@/components/SessionLogger';
 import { ApprenantShell } from '@/components/espace-apprenant/ApprenantShell';
 import { ApprenantFormationsBoard } from '@/components/espace-apprenant/ApprenantFormationsBoard';
 import { getApprenantFormations } from '@/lib/espace-apprenant-formations';
-import { getLmsSupportsCatalog } from '@/lib/lms-supports';
+import { getAuthorizedLmsSupportsCatalog } from '@/lib/lms-supports';
 import Link from 'next/link';
 import { lmsSupportsLibraryHref } from '@/lib/lms-supports-display';
 
@@ -25,8 +25,12 @@ export default async function EspaceApprenantPage({
   const adminDenied = params.admin === 'denied';
 
   const profile = await getProfile(user.id);
+  if (!isAccountActive(profile?.account_status)) {
+    redirect('/auth/connexion?error=compte-inactif');
+  }
   const formations = await getApprenantFormations(user.id);
-  const supportsCount = getLmsSupportsCatalog().items.length;
+  const authorizedSupports = await getAuthorizedLmsSupportsCatalog();
+  const supportsCount = authorizedSupports?.items.length ?? 0;
 
   const firstName =
     profile?.full_name?.trim().split(/\s+/)[0] ||

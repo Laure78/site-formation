@@ -11,7 +11,7 @@ import {
   resolvePostAuthPath,
   sanitizeInternalPath,
 } from '../lib/admin-access';
-import { isAdmin } from '../lib/auth';
+import { isAdmin, isStaffRole } from '../lib/auth';
 
 // --- Rôles / droits admin ---
 
@@ -25,8 +25,13 @@ assert.equal(
 );
 assert.equal(
   canAccessAdmin({ role: 'formateur' }, 'autre@example.com'),
-  true,
-  'formateur → OK sans allowlist email'
+  false,
+  'formateur → admin refusé'
+);
+assert.equal(
+  canAccessAdmin({ role: 'admin', account_status: 'disabled' }, 'contact@laureolivie.fr'),
+  false,
+  'admin suspendu → refusé'
 );
 assert.equal(
   canAccessOrganisation({ role: 'formateur' }, 'autre@example.com'),
@@ -45,7 +50,8 @@ assert.equal(
 );
 assert.equal(isAdmin('apprenant'), false);
 assert.equal(isAdmin('admin'), true);
-assert.equal(isAdmin('formateur'), true);
+assert.equal(isAdmin('formateur'), false);
+assert.equal(isStaffRole('formateur'), true);
 
 const customAllow = parseAllowedAdminEmails('alice@ofc.fr, bob@ofc.fr');
 assert.equal(customAllow.has('alice@ofc.fr'), true);
@@ -133,8 +139,8 @@ assert.equal(
 );
 assert.equal(
   resolvePostAuthPath(null, { role: 'formateur' }, 'formateur@example.com'),
-  '/admin',
-  'formateur sans next → /admin'
+  '/espace-formateurs',
+  'formateur sans next → /espace-formateurs'
 );
 
 assert.equal(

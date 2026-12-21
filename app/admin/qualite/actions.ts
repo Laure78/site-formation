@@ -1,14 +1,12 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
-import { isAdmin } from '@/lib/auth';
+import { requireAdminAccess } from '@/lib/admin-access';
 
 export async function getProgressionCsv(): Promise<string | null> {
+  const access = await requireAdminAccess();
+  if (!access.ok) return null;
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return null;
 
   function csvEscape(val: string | number | null | undefined): string {
     if (val == null) return '';
@@ -41,11 +39,9 @@ export async function getProgressionCsv(): Promise<string | null> {
 }
 
 export async function getSatisfactionCsv(): Promise<string | null> {
+  const access = await requireAdminAccess();
+  if (!access.ok) return null;
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return null;
 
   function csvEscape(val: string | number | null | undefined): string {
     if (val == null) return '';
@@ -80,11 +76,9 @@ export async function getSatisfactionCsv(): Promise<string | null> {
 }
 
 export async function getEmargementCsv(): Promise<string | null> {
+  const access = await requireAdminAccess();
+  if (!access.ok) return null;
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-  const profile = await import('@/lib/auth').then((m) => m.getProfile(user.id));
-  if (!profile || !isAdmin(profile.role)) return null;
 
   function csvEscape(val: string | number | null | undefined): string {
     if (val == null) return '';

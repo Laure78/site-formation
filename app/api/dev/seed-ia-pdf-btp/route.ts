@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import { getProfile, isAdmin } from '@/lib/auth';
+import { canAccessAdmin, getProfileForAccessCheck } from '@/lib/admin-access';
 import { enrollUserByEmail } from '@/lib/lms-auto-enroll';
 
 const SLUG = 'ia-pdf-btp-administratif-chantier';
@@ -32,8 +32,8 @@ export async function GET(request: Request) {
     return NextResponse.redirect(login);
   }
 
-  const profile = await getProfile(user.id);
-  if (!profile || !isAdmin(profile.role)) {
+  const profile = await getProfileForAccessCheck(user.id);
+  if (!canAccessAdmin(profile, user.email)) {
     return NextResponse.json({ error: 'Réservé aux administrateurs.' }, { status: 403 });
   }
 
