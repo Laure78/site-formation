@@ -1,18 +1,24 @@
-import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
+import {
+  METIER_H2,
+  METIER_H3,
+  MetierLandingBody,
+  MetierLandingHero,
+  MetierLandingPage,
+} from '@/components/formation-ia-metier/MetierLandingLayout';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { JsonLd } from '@/components/JsonLd';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
+import { CtaVisio } from '@/components/CtaVisio';
 import { RdvLink } from '@/components/RdvLink';
 import { PreuveSociale } from '@/components/PreuveSociale';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import { buildSiteCalendlyCtaUrl } from '@/lib/calendly';
 import { PublicPhoneCta } from '@/components/PublicPhoneCta';
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { EFFECTIF_GROUPE_MAX, TARIF_FORFAIT_AVANCE_HT, libelleTarifsDualCourt } from '@/lib/tarifs-sessions';
-import { SOCIAL_PROOF, IDF_ZONE_INTERVENTION } from '@/lib/constants';
+import { IDF_ZONE_INTERVENTION } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 import { LiensConnexes } from '@/components/LiensConnexes';
 import { RelatedLinks } from '@/components/RelatedLinks';
@@ -32,7 +38,6 @@ import {
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
-import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-charge-affaires-btp';
@@ -177,71 +182,76 @@ export default function FormationIaChargeAffairesBtpPage() {
   const faqSchema = getFAQSchema(FAQ_ITEMS);
 
   return (
-    <div className="ofc-page-article ofc-editorial">
+    <MetierLandingPage>
       <JsonLd data={COURSE_JSON_LD} id="jsonld-course-charge-affaires" />
       {faqSchema ? <JsonLd data={faqSchema} id="jsonld-faq-charge-affaires" /> : null}
 
+      <MetierLandingHero
+        h1Id="charge-affaires-h1"
+        title="Formation IA pour les chargés d’affaires. Un présentiel en Île-de-France."
+        eyebrow={<MetierIdfPresentielLine className="text-sm font-medium text-[#377CF3]" />}
+        lead={
+          <>
+            Le chargé d&apos;affaires jongle entre chiffrage, marchés et relation client ; l&apos;IA lui
+            rend des heures, sous sa validation. Sessions présentiel IDF · organisme certifié Qualiopi ·{' '}
+            {FINANCEMENT_FORMULATION_PRUDENTE}
+          </>
+        }
+        media={{
+          src: '/images/charge-affaires-btp-photo-hero.jpg',
+          alt: 'Chargé d’affaires BTP en réunion, analysant un dossier de marché avec un collègue',
+          width: 1024,
+          height: 768,
+        }}
+        actions={<CtaVisio src="formation-charge-affaires-hero" variant="primary" />}
+        footer={
+          <>
+            <PreuveSociale />
+            <DisclaimerGains className="mt-5" />
+            <p className="mt-6 rounded-xl border border-blue-100 bg-white/80 px-4 py-3 text-sm text-slate-700">
+              <span className="font-medium text-slate-900">Ressource gratuite :</span>{' '}
+              <Link href={LINKS.guideChargeAffairesOfc} className="font-medium text-[#377CF3] hover:underline">
+                Guide du chargé d&apos;affaires BTP × IA
+              </Link>{' '}
+              — PDF (~30 pages) : 12 cas Claude du DCE au DGD, prompts à copier.
+            </p>
+          </>
+        }
+      />
+
+      <MetierLandingBody>
       <article>
-        <MetierIdfPresentielLine className="mb-4 mt-6" />
-        <h1 className={PUBLIC_HERO_H1}>
-              <PublicHeroTitleText title="Formation IA pour les chargés d’affaires. Un présentiel en Île-de-France." />
-            </h1>
-        <PreuveSociale className="mt-6" />
-        <p className="mt-4 text-lg text-slate-600">
-          Le chargé d&apos;affaires jongle entre chiffrage, marchés et relation client ; l&apos;IA lui
-          rend des heures, sous sa validation. Sessions présentiel IDF · organisme certifié Qualiopi ·{' '}
-          {FINANCEMENT_FORMULATION_PRUDENTE}
-        </p>
-
-        <div className="mt-8">
-          <ShortAnswerBlock>
-            Un chargé d&apos;affaires BTP consacre souvent une part importante de son temps à produire
-            des devis et des mémoires techniques. Avec l&apos;IA, il accélère ces livrables — toujours
-            avec relecture métier — pour se recentrer sur la décision commerciale. Formation dispensée par un organisme certifié{' '}
-            <strong>Qualiopi</strong>, financement OPCO possible selon éligibilité.
-          </ShortAnswerBlock>
-          <DisclaimerGains className="mt-3" />
-        </div>
-
-        <p className="mt-6 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-slate-700">
-          <span className="font-medium text-slate-900">Ressource gratuite :</span>{' '}
-          <Link href={LINKS.guideChargeAffairesOfc} className="font-medium text-[#377CF3] hover:underline">
-            Guide du chargé d&apos;affaires BTP × IA
-          </Link>{' '}
-          — PDF (~30 pages) : 12 cas Claude du DCE au DGD, prompts à copier.
-        </p>
-
-        <section id="taches" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+        <section id="taches" className="scroll-mt-24">
+          <h2 className={METIER_H2}>
             Les tâches du chargé d&apos;affaires que l&apos;IA accélère
           </h2>
-          <ul className="mt-6 space-y-3 list-disc pl-6 text-slate-700 leading-relaxed">
-            <li>
+          <ul className="mt-6 grid gap-3 text-slate-700 leading-relaxed md:grid-cols-2">
+            <li className="rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
               <Link href={LINKS.iaAnalyseDce} className={OFC_LINK}>
                 Analyser un DCE avec l&apos;IA
               </Link>{' '}
               — CCTP, CCAP, RC, scoring GO / NO GO.
             </li>
-            <li>
+            <li className="rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
               <Link href={LINKS.iaMemoireTechnique} className={OFC_LINK}>
                 Rédiger un mémoire technique BTP avec l&apos;IA
               </Link>{' '}
               — plan aligné RC, moyens, références.
             </li>
-            <li>
+            <li className="rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
               <Link href={LINKS.iaCompteRenduChantier} className={OFC_LINK}>
                 Rédiger un compte rendu de chantier avec l&apos;IA
               </Link>{' '}
               — notes ou dictée vers CR structuré.
             </li>
-            <li>
+            <li className="rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">
               <Link href={LINKS.iaDevis} className={OFC_LINK}>
                 Accélérer devis et chiffrage bâtiment
               </Link>{' '}
               — pré-chiffrage et descriptifs structurés.
             </li>
-            <li>Relances prospects et argumentaires prix — sous validation commerciale.</li>
-            <li>Comparatif d&apos;offres et préparation de RDV client.</li>
+            <li className="rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">Relances prospects et argumentaires prix — sous validation commerciale.</li>
+            <li className="rounded-2xl border border-[#DAE3F0] bg-white p-4 shadow-sm">Comparatif d&apos;offres et préparation de RDV client.</li>
           </ul>
         </section>
 
@@ -262,7 +272,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </nav>
 
         <section id="goulot" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Le chargé d&apos;affaires BTP est un goulot d&apos;étranglement commercial
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -306,7 +316,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="cycle-vente" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Ce que l&apos;IA fait dans un cycle de vente BTP
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -353,10 +363,10 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="usages" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Les 8 usages commerciaux les plus impactants
           </h2>
-          <ol className="mt-6 list-decimal space-y-4 pl-5 text-slate-700 leading-relaxed">
+          <ol className="mt-6 grid list-decimal gap-4 pl-5 text-slate-700 leading-relaxed md:grid-cols-2">
             <li>
               <strong>Pré-chiffrage rapide</strong> à partir d&apos;un descriptif — 30 min → 5 min.
             </li>
@@ -389,23 +399,23 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="prompts" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">3 prompts prêts à l&apos;emploi</h2>
+          <h2 className={METIER_H2}>3 prompts prêts à l&apos;emploi</h2>
 
-          <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+          <h3 className={`mt-8 ${METIER_H3}`}>
             Prompt 1 — Pré-chiffrage rapide à partir d&apos;un descriptif client
           </h3>
           <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-xl bg-slate-100 p-4 text-sm leading-relaxed text-slate-800">
             {PROMPT_PRECHIFFRAGE}
           </pre>
 
-          <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+          <h3 className={`mt-8 ${METIER_H3}`}>
             Prompt 2 — Trame de mémoire technique AO public BTP
           </h3>
           <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-xl bg-slate-100 p-4 text-sm leading-relaxed text-slate-800">
             {PROMPT_MEMOIRE_AO}
           </pre>
 
-          <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
+          <h3 className={`mt-8 ${METIER_H3}`}>
             Prompt 3 — Séquence de 3 emails de relance prospect BTP
           </h3>
           <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-xl bg-slate-100 p-4 text-sm leading-relaxed text-slate-800">
@@ -414,7 +424,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="resultats" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Gains mesurés — données formations OFC
           </h2>
           <div className="mt-6 overflow-x-auto">
@@ -458,7 +468,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="programme" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Programme catalogue : formation BTP-02
           </h2>
 
@@ -488,7 +498,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="financement" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">Financement Constructys</h2>
+          <h2 className={METIER_H2}>Financement Constructys</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Prise en charge possible selon éligibilité, effectif et barèmes Constructys en vigueur. Un reste à
             charge peut s&apos;appliquer — le détail des plafonds et un exemple de calcul sont sur la page dédiée.
@@ -524,7 +534,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="faq" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">FAQ chargés d&apos;affaires</h2>
+          <h2 className={METIER_H2}>FAQ chargés d&apos;affaires</h2>
           <dl className="mt-8 space-y-8">
             {FAQ_ITEMS.map((item) => (
               <div key={item.q}>
@@ -565,7 +575,7 @@ export default function FormationIaChargeAffairesBtpPage() {
         </section>
 
         <section id="rdv" className="scroll-mt-24 mt-14 rounded-2xl border border-[#377CF3]/30 bg-[#F2F2F2] p-8">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Réservez votre diagnostic IA commercial gratuit
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -606,12 +616,13 @@ export default function FormationIaChargeAffairesBtpPage() {
           <p>{SITE_CONFIG.blocFooterOrganismeQualiopi}</p>
           <p>
             contact@laureolivie.fr ·{' '}
-            <a href="/" className="underline">
+            <Link href="/" className="underline">
               www.laureolivie.fr
-            </a>
+            </Link>
           </p>
         </footer>
       </article>
-    </div>
+      </MetierLandingBody>
+    </MetierLandingPage>
   );
 }

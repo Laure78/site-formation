@@ -1,0 +1,14 @@
+/* Pages métier « Par métier » — largeur vitrine, lecture confortable. */
+.ofc-metier-landing .ofc-metier-body :where(p) {
+  max-width: var(--ofc-read-width-wide);
+}
+
+.ofc-metier-landing .ofc-metier-body :where(h2) {
+  max-width: 56rem;
+}
+
+/* ProofStats borne sa grille à 72 rem : l’aligner sur le H1 métier. */
+.ofc-metier-landing [aria-label='Indicateurs de confiance'] {
+  max-width: none;
+  padding-inline: 0;
+}

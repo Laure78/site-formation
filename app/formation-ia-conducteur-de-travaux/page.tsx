@@ -1,6 +1,4 @@
-import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
-import { EnBref } from '@/app/components/EnBref';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
@@ -8,6 +6,15 @@ import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { FormateurIntervenantBlock } from '@/components/formateurs/FormateurIntervenantBlock';
 import { FormationPartenairesMention } from '@/components/formations/FormationPartenairesMention';
 import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/MetierIdfPresentielLine';
+import {
+  METIER_CARD,
+  METIER_H2,
+  METIER_H3,
+  MetierLandingBody,
+  MetierLandingHero,
+  MetierLandingPage,
+} from '@/components/formation-ia-metier/MetierLandingLayout';
+import { PHOTOS } from '@/lib/photos';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { JsonLd } from '@/components/JsonLd';
 import { CONDUCTEUR_TRAVAUX_HERO_PROOF_ITEMS, ProofStats } from '@/components/ProofStats';
@@ -19,7 +26,6 @@ import {
   CONDUCTEUR_LANDING_FAQ,
   CONDUCTEUR_LANDING_MAILLAGE,
   CONDUCTEUR_LANDING_PAIN_POINTS,
-  conducteurLandingEnBref,
   conducteurLieuFormationParagraph,
 } from '@/lib/formation-ia-conducteur-de-travaux-b1-content';
 import { buildFormationIaConducteurDeTravauxB1JsonLdGraph } from '@/lib/formation-ia-conducteur-de-travaux-b1-schema';
@@ -38,7 +44,6 @@ import {
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata } from '@/lib/seo';
-import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 
@@ -81,7 +86,7 @@ function ConducteurApprofondirSections() {
   return (
     <>
       <section id="gains-taches" className="scroll-mt-24 mt-12">
-        <h3 className="font-display text-xl font-semibold text-slate-900">
+        <h3 className={METIER_H3}>
           Ce que l&apos;IA fait gagner, tâche par tâche
         </h3>
         <div className="mt-6 overflow-x-auto">
@@ -117,7 +122,7 @@ function ConducteurApprofondirSections() {
       </section>
 
       <section id="prompts" className="scroll-mt-24 mt-12">
-        <h3 className="font-display text-xl font-semibold text-slate-900">8 prompts prêts à l&apos;emploi</h3>
+        <h3 className={METIER_H3}>8 prompts prêts à l&apos;emploi</h3>
         <p className="mt-3 leading-relaxed text-slate-600">{PROMPTS_SECTION_INTRO}</p>
         {CONDUCTEUR_PROMPTS.map((prompt) => (
           <div key={prompt.title} className="mt-8">
@@ -130,7 +135,7 @@ function ConducteurApprofondirSections() {
       </section>
 
       <section id="etude-cas" className="scroll-mt-24 mt-12">
-        <h3 className="font-display text-xl font-semibold text-slate-900">
+        <h3 className={METIER_H3}>
           Étude de cas — sessions avec la FFB et la CSFE
         </h3>
         {ETUDE_CAS_FFB_CSFE_PARAGRAPHS.map((paragraph) => (
@@ -155,47 +160,49 @@ export default function FormationIaConducteurDeTravauxPage() {
   return (
   <>
       <JsonLd id="jsonld-formation-ia-conducteur-de-travaux-graph" data={jsonLdGraph} />
-      <div className="mx-auto max-w-4xl px-4 py-10 text-slate-800 md:py-14">
-        <article>
-          <header>
-            <MetierIdfPresentielLine className="mb-4" />
-            <h1 className={PUBLIC_HERO_H1}>
-              <PublicHeroTitleText title={FORMATION_IA_CONDUCTEUR_B1_H1} />
-            </h1>
+      <MetierLandingPage>
+        <MetierLandingHero
+          h1Id="conducteur-travaux-h1"
+          title={FORMATION_IA_CONDUCTEUR_B1_H1}
+          eyebrow={<MetierIdfPresentielLine className="text-sm font-medium text-[#377CF3]" />}
+          meta={
             <ContentUpdatedLine
               date={getPillarPageContentUpdatedAt(FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH)}
             />
-            <p className="mt-4 text-lg leading-relaxed text-slate-600">{intro.subtitle}</p>
-
-            <div className="mt-6">
-              <ProofStats
-                items={CONDUCTEUR_TRAVAUX_HERO_PROOF_ITEMS}
-                className="overflow-hidden rounded-2xl border border-slate-200"
-              />
-            </div>
-
-            <EnBref text={conducteurLandingEnBref()} className="mt-5" />
-
-            <p className="mt-5 rounded-xl border border-[#377CF3]/30 bg-[#377CF3]/5 px-4 py-4 text-base leading-relaxed text-slate-800">
-              <Link
-                href={LINKS.formationConduiteTravauxSuiviChantier}
-                className="font-semibold text-[#377CF3] underline hover:no-underline"
-              >
-                Voir la formation IA conducteur de travaux ({dureeCatalogueParCode('NIV-03')})
-              </Link>
-              {' '}
-              — fiche catalogue Qualiopi, intention inscription et financement.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
+          }
+          lead={intro.subtitle}
+          media={PHOTOS.constructysConducteurTravaux}
+          actions={
+            <>
               <CtaVisio src="landing-conducteur-hero" variant="primary" />
               <CtaDevis variant="secondary" href={LINKS.contact} />
-            </div>
-          </header>
+            </>
+          }
+          footer={
+            <>
+              <ProofStats
+                items={CONDUCTEUR_TRAVAUX_HERO_PROOF_ITEMS}
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+              />
+              <p className="mt-5 rounded-xl border border-[#377CF3]/30 bg-white/80 px-4 py-4 text-base leading-relaxed text-slate-800">
+                <Link
+                  href={LINKS.formationConduiteTravauxSuiviChantier}
+                  className="font-semibold text-[#377CF3] underline hover:no-underline"
+                >
+                  Voir la formation IA conducteur de travaux ({dureeCatalogueParCode('NIV-03')})
+                </Link>
+                {' '}
+                — fiche catalogue Qualiopi, intention inscription et financement.
+              </p>
+            </>
+          }
+        />
 
+        <MetierLandingBody>
+        <article>
           <nav
             aria-label="Sommaire"
-            className="mt-10 rounded-2xl border border-slate-200 bg-[#F2F2F2] p-6"
+            className="rounded-2xl border border-slate-200 bg-[#F2F2F2] p-6"
           >
             <h2 className="font-display text-lg font-bold text-slate-900">Sommaire</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700">
@@ -210,18 +217,18 @@ export default function FormationIaConducteurDeTravauxPage() {
           </nav>
 
           <section id="temps-chantier" className="scroll-mt-24 mt-14">
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className={METIER_H2}>
               Où part votre temps sur chantier ?
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
               {intro.introParagraphs[0]} En présentiel en Île-de-France, nous travaillons sur ces
               tâches avec ChatGPT et Claude — dossiers anonymisés, relecture obligatoire avant envoi.
             </p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {CONDUCTEUR_LANDING_PAIN_POINTS.map((point) => (
                 <li
                   key={point.title}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                  className={METIER_CARD}
                 >
                   <p className="font-semibold text-slate-900">{point.title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{point.body}</p>
@@ -231,7 +238,7 @@ export default function FormationIaConducteurDeTravauxPage() {
           </section>
 
           <section id="ia-terrain" className="scroll-mt-24 mt-14">
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className={METIER_H2}>
               L&apos;IA prépare, vous validez sur le terrain
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
@@ -304,18 +311,18 @@ export default function FormationIaConducteurDeTravauxPage() {
           </section>
 
           <section id="choisir-formation" className="scroll-mt-24 mt-14">
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className={METIER_H2}>
               Quelle formation choisir selon votre niveau ?
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
               Niveau 1 pour démarrer, fiche NIV-03 pour le cœur chantier, parcours métier 2027 pour une
               montée en compétences modulaire. Toutes les sessions sont en présentiel en Île-de-France.
             </p>
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-8 grid gap-4 lg:grid-cols-2">
               {getConducteurFormationChoix().map((item) => (
                 <li
                   key={item.href}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className={METIER_CARD}
                 >
                   <h3 className="font-display text-lg font-semibold text-slate-900">{item.title}</h3>
                   <p className="mt-1 text-sm font-medium text-[#377CF3]">
@@ -343,7 +350,7 @@ export default function FormationIaConducteurDeTravauxPage() {
           </section>
 
           <section id="lieu" className="scroll-mt-24 mt-14">
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className={METIER_H2}>
               Où se déroulent les sessions en Île-de-France ?
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">{conducteurLieuFormationParagraph()}</p>
@@ -364,7 +371,7 @@ export default function FormationIaConducteurDeTravauxPage() {
           </section>
 
           <section id="faq" className="scroll-mt-24 mt-14">
-            <h2 className="font-display text-2xl font-bold text-slate-900">Questions fréquentes</h2>
+            <h2 className={METIER_H2}>Questions fréquentes</h2>
             <dl className="mt-8 space-y-8">
               {CONDUCTEUR_LANDING_FAQ.map((item) => (
                 <div key={item.q}>
@@ -408,7 +415,7 @@ export default function FormationIaConducteurDeTravauxPage() {
           </section>
 
           <section id="approfondir" className="scroll-mt-24 mt-14 border-t border-slate-200 pt-14">
-            <h2 className="font-display text-2xl font-bold text-slate-900">Pour approfondir</h2>
+            <h2 className={METIER_H2}>Pour approfondir</h2>
             <p className="mt-3 text-slate-600">
               Prompts terrain, repères de gain de temps et retours d&apos;expérience FFB / CSFE — à relire
               après la session.
@@ -416,7 +423,8 @@ export default function FormationIaConducteurDeTravauxPage() {
             <ConducteurApprofondirSections />
           </section>
         </article>
-      </div>
+        </MetierLandingBody>
+      </MetierLandingPage>
     </>
   );
 }

@@ -1,5 +1,13 @@
-import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
+import {
+  METIER_CARD,
+  METIER_H2,
+  METIER_H3,
+  MetierLandingBody,
+  MetierLandingHero,
+  MetierLandingPage,
+} from '@/components/formation-ia-metier/MetierLandingLayout';
+import { PHOTOS } from '@/lib/photos';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CTA_RDV_LABEL, CtaRdv } from '@/components/CtaRdv';
 import Link from 'next/link';
@@ -8,14 +16,12 @@ import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { PreuveSociale } from '@/components/PreuveSociale';
 import { LiensConnexes } from '@/components/LiensConnexes';
 import { RdvLink } from '@/components/RdvLink';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { getFAQSchema, sitePhoneDisplaySuffix } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/seo';
 import {
   FORMATION_IA_PME_BTP_H1,
   FORMATION_IA_PME_BTP_INTRO,
   FORMATION_IA_PME_BTP_PARCOURS,
-  FORMATION_IA_PME_BTP_SHORT_ANSWER,
   FORMATION_IA_PME_BTP_TACHES,
   formationIaPmeBtpMetadata,
   getFormationIaPmeBtpFaq,
@@ -30,7 +36,6 @@ import { VousEtesPlutotEncart } from '@/components/landing/VousEtesPlutotEncart'
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { ParcoursEncadrerIaBlock } from '@/components/formations/ParcoursEncadrerIaBlock';
-import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = LINKS.formationIaDirigeantPmeBtp;
@@ -137,51 +142,41 @@ export default function FormationIaDirigeantPmeBtpPage() {
   const faqSchema = getFAQSchema(faqItems);
 
   return (
-    <div className="ofc-page-article ofc-editorial">
+    <MetierLandingPage>
       <JsonLd id="schema-faq-page" schema={faqSchema} />
 
-      <nav className="mb-8 text-sm text-slate-600">
-        <Link href={LINKS.home} className="text-[var(--accent)] hover:underline">
-          Accueil
-        </Link>
-        {' / '}
-        <Link href={LINKS.formations} className="text-[var(--accent)] hover:underline">
-          Formations
-        </Link>
-        {' / '}
-        <span className="text-slate-900">{FORMATION_IA_PME_BTP_H1}</span>
-      </nav>
+      <MetierLandingHero
+        h1Id="dirigeant-pme-h1"
+        title={FORMATION_IA_PME_BTP_H1}
+        eyebrow={<MetierIdfPresentielLine className="text-sm font-medium text-[#377CF3]" />}
+        lead={FORMATION_IA_PME_BTP_INTRO}
+        media={PHOTOS.accueilReferencePartenairesLaureOFC2026}
+        actions={
+          <>
+            <Link
+              href={LINKS.formations}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#377CF3] px-6 py-3 font-semibold text-white hover:bg-[#2D66D6]"
+            >
+              Voir les formations
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <CtaVisio src="formation-dirigeant-pme-hero" variant="secondary" />
+          </>
+        }
+        footer={
+          <>
+            <PreuveSociale />
+          </>
+        }
+      />
 
+      <MetierLandingBody>
       <article>
-        <MetierIdfPresentielLine className="mb-4" />
         <VousEtesPlutotEncart
           currentAudience="Cette page présente l’offre IA pour les dirigeants et les équipes des PME du bâtiment et des travaux publics."
           href={LINKS.formationConducteurTravaux}
           linkLabel="Formation IA conducteur de travaux — conduite de travaux et suivi chantier"
         />
-        <h1 className={PUBLIC_HERO_H1}>
-              <PublicHeroTitleText title={FORMATION_IA_PME_BTP_H1} />
-            </h1>
-        <PreuveSociale className="mt-6" />
-        <p className="mt-6 text-xl text-slate-600 leading-relaxed">{FORMATION_IA_PME_BTP_INTRO}</p>
-
-        <div className="mt-8">
-          <ShortAnswerBlock>{FORMATION_IA_PME_BTP_SHORT_ANSWER}</ShortAnswerBlock>
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link
-            href={LINKS.formations}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-white hover:bg-blue-700"
-          >
-            Voir les formations
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <CtaVisio
-            src="formation-dirigeant-pme-hero"
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--accent)] px-6 py-3 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
-          />
-        </div>
 
         <nav
           aria-label="Sommaire"
@@ -200,7 +195,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </nav>
 
         <section id="public-cible" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">À qui s’adressent les formations ?</h2>
+          <h2 className={METIER_H2}>À qui s’adressent les formations ?</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Les sessions Laure Olivié (organisme de formation Laure Olivié, Qualiopi) s&apos;adressent aux{' '}
             <strong>PME du bâtiment et des travaux publics</strong> en Île-de-France — dirigeants et directions,
@@ -234,17 +229,17 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="taches-ia-btp" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Sur quelles tâches du BTP utiliser l&apos;IA ?
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             En formation, on travaille sur des cas réels ou anonymisés : l&apos;IA propose des brouillons structurés ;
             votre équipe vérifie chiffrages, conformité technique et engagements avant envoi.
           </p>
-          <ul className="mt-8 space-y-6">
+          <ul className="mt-8 grid gap-4 lg:grid-cols-2">
             {FORMATION_IA_PME_BTP_TACHES.map(({ title, body, href, linkLabel }) => (
-              <li key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h3 className="font-display text-lg font-semibold text-slate-900">{title}</h3>
+              <li key={title} className={METIER_CARD}>
+                <h3 className={METIER_H3}>{title}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">{body}</p>
                 <p className="mt-3">
                   <Link href={href} className="text-sm font-medium text-[var(--accent)] underline hover:no-underline">
@@ -257,7 +252,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="parcours-formations" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Quel parcours choisir selon le niveau et le métier ?
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -265,9 +260,9 @@ export default function FormationIaDirigeantPmeBtpPage() {
             création et déploiement d&apos;outils adaptés. Chaque fiche précise public, durée et prérequis — sans
             engagement sur le catalogue depuis cette page.
           </p>
-          <ol className="mt-8 space-y-6">
+          <ol className="mt-8 grid gap-4 lg:grid-cols-2">
             {FORMATION_IA_PME_BTP_PARCOURS.map(({ niveau, resume, href, label, duree }) => (
-              <li key={niveau} className="rounded-xl border border-slate-200 bg-slate-50 p-6">
+              <li key={niveau} className={METIER_CARD}>
                 <p className="text-sm font-semibold uppercase tracking-wide text-[var(--accent)]">{niveau}</p>
                 <h3 className="mt-2 font-display text-lg font-semibold text-slate-900">
                   <Link href={href} className="text-[var(--accent)] underline hover:no-underline">
@@ -301,7 +296,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="former-equipe" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Comment organiser une formation pour son équipe ?
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -327,7 +322,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="le-probleme" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Le problème : du chantier à la paperasse BTP
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -357,7 +352,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="la-solution" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             La solution : l’IA au service des équipes PME BTP
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -404,7 +399,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </aside>
 
         <section id="methode" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Méthode pas à pas avec prompts ChatGPT
           </h2>
 
@@ -446,7 +441,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="resultats" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">Résultats concrets</h2>
+          <h2 className={METIER_H2}>Résultats concrets</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Ordres de grandeur observés en formation — <strong>variables</strong> selon votre organisation et le temps de
             relecture que vous conservez :
@@ -507,10 +502,10 @@ export default function FormationIaDirigeantPmeBtpPage() {
         </section>
 
         <section id="faq" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">FAQ — PME du BTP et IA</h2>
-          <div className="mt-8 space-y-6">
+          <h2 className={METIER_H2}>FAQ — PME du BTP et IA</h2>
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {faqItems.map(({ q, a }) => (
-              <div key={q} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div key={q} className={METIER_CARD}>
                 <h3 className="font-semibold text-slate-900">{q}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed"><FAQAnswer content={a} /></p>
               </div>
@@ -563,6 +558,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
 
         <RenvoiFicheCatalogue programmeRef="NIV-01" />
       </article>
-    </div>
+      </MetierLandingBody>
+    </MetierLandingPage>
   );
 }

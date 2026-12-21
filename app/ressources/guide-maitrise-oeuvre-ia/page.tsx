@@ -31,15 +31,12 @@ import { FormationAssocieeMoeLigne } from '@/components/FormationAssocieeMoeLign
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
-  PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
-  PUBLIC_HERO_EYEBROW,
   PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
   PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
-  PUBLIC_HERO_LEAD_WIDE,
   PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 
@@ -142,12 +139,12 @@ export default function GuideMaitriseOeuvreIaPage() {
 
       <TrustLogosBand />
 
-      <section className="py-10 md:py-12" aria-labelledby="pourquoi-guide-moe">
-        <div className="ofc-section-inner max-w-3xl">
+      <section className="ofc-band" aria-labelledby="pourquoi-guide-moe">
+        <div className="ofc-section-inner">
           <h2 id="pourquoi-guide-moe" className="font-display text-2xl font-bold md:text-2xl">
             Pourquoi ce guide
           </h2>
-          <div className="mt-6 space-y-4 leading-relaxed text-[#666666]">
+          <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-[#666666]">
             <p>
               En maîtrise d&apos;œuvre, la semaine affichée à 35&nbsp;h se transforme souvent en 48 à 55&nbsp;h réelles :
               DCE à décortiquer, devis à comparer, CR de chantier le soir, relances entreprises, réserves à suivre, DOE à
@@ -245,7 +242,7 @@ export default function GuideMaitriseOeuvreIaPage() {
           <h2 id="resultats-guide-moe" className="font-display text-2xl font-bold md:text-2xl">
             Les résultats
           </h2>
-          <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             <div className="rounded-2xl border-2 border-[#377CF3] bg-white p-8">
               <p className="font-display text-4xl font-bold text-[#377CF3]">~110 h</p>
               <p className="mt-2 text-[#666666]">par mois libérées sur les missions [IA] (ordre de grandeur terrain)</p>
@@ -263,11 +260,11 @@ export default function GuideMaitriseOeuvreIaPage() {
       </section>
 
       <section className="ofc-band" aria-labelledby="cta-mid-moe">
-        <div className="ofc-section-inner max-w-3xl text-center">
+        <div className="ofc-section-inner text-center">
           <h2 id="cta-mid-moe" className="font-display text-2xl font-bold md:text-2xl">
             Un doute sur la mission à automatiser en premier&nbsp;?
           </h2>
-          <p className="mt-4 text-[#666666]">
+          <p className="mx-auto mt-4 max-w-3xl text-[#666666]">
             En 30&nbsp;minutes de visio découverte, on cible votre plus grosse douleur MOE (souvent les CR de chantier ou le
             suivi administratif) et on vérifie l&apos;éligibilité Constructys / OPCO pour une{' '}
             <Link href={LINKS.formationIaMaitriseOeuvre} className="font-semibold text-[#377CF3] hover:underline">
@@ -285,11 +282,11 @@ export default function GuideMaitriseOeuvreIaPage() {
       </section>
 
       <section className="border-t bg-white ofc-band" aria-labelledby="faq-guide-moe">
-        <div className="ofc-section-inner max-w-3xl">
+        <div className="ofc-section-inner">
           <h2 id="faq-guide-moe" className="font-display text-2xl font-bold md:text-2xl">
             Questions fréquentes
           </h2>
-          <dl className="mt-8 space-y-6">
+          <dl className="mt-8 grid gap-4 lg:grid-cols-2">
             {FAQ_GUIDE_MOE_IA.map(({ q, a }) => (
               <div key={q} className="rounded-2xl border border-slate-200 bg-[#F2F2F2] p-6">
                 <dt className="font-display text-lg font-bold text-slate-900">{q}</dt>
@@ -338,8 +335,10 @@ export default function GuideMaitriseOeuvreIaPage() {
         </div>
       </section>
 
-      <div className="ofc-section-inner max-w-4xl border-t border-slate-200 pt-8">
-        <FormationAssocieeMoeLigne />
+      <div className="ofc-band border-t border-slate-200">
+        <div className="ofc-section-inner">
+          <FormationAssocieeMoeLigne />
+        </div>
       </div>
 
       <MaillageRessourceFromConfig
@@ -349,11 +348,11 @@ export default function GuideMaitriseOeuvreIaPage() {
       />
 
       <section className="bg-[#377CF3] ofc-band text-center text-white" aria-labelledby="cta-final-moe">
-        <div className="ofc-section-inner max-w-3xl">
+        <div className="ofc-section-inner">
           <h2 id="cta-final-moe" className="font-display text-2xl font-bold md:text-2xl">
             Prendre RDV
           </h2>
-          <p className="mt-4 text-lg text-[#475569]">
+          <p className="mx-auto mt-4 max-w-3xl text-lg text-white">
             30&nbsp;minutes pour cartographier vos missions MOE et valider la prochaine étape — guide PDF ou formation
             présentielle Qualiopi en Île-de-France.
           </p>

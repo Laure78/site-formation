@@ -1,20 +1,26 @@
-import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Link from 'next/link';
+import {
+  METIER_CARD,
+  METIER_H2,
+  METIER_H3,
+  MetierLandingBody,
+  MetierLandingHero,
+  MetierLandingPage,
+} from '@/components/formation-ia-metier/MetierLandingLayout';
+import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/MetierIdfPresentielLine';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
-import Image from 'next/image';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { LiensConnexes } from '@/components/LiensConnexes';
 import { getLiensConnexesHrefs } from '@/lib/liens-connexes';
 import { getClusterRelatedHrefs } from '@/lib/maillage-clusters';
+import { CtaVisio } from '@/components/CtaVisio';
 import { RdvLink } from '@/components/RdvLink';
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
 import { PublicPhoneCta } from '@/components/PublicPhoneCta';
 import { FormationMetierJsonLd } from '@/components/seo/FormationMetierJsonLd';
 import { createPageMetadata, SITE_CONFIG, sitePhoneDisplaySuffix } from '@/lib/seo';
-import { buildSiteCalendlyCtaUrl } from '@/lib/calendly';
 import { LINKS } from '@/lib/internal-links';
 import { LaureOlivieFormationPortrait } from '@/components/laure-olivie/LaureOlivieFormationPortrait';
 import { phraseSessionCataloguePresentielIdf } from '@/lib/catalogue-duree-copy';
@@ -22,7 +28,6 @@ import { TARIF_SESSION_DEBUTANT_HT } from '@/lib/tarifs-sessions';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
-import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-assistante-travaux';
@@ -194,7 +199,7 @@ const CAS_USAGE = [
 
 export default function FormationIaAssistanteTravauxPage() {
   return (
-    <div className="ofc-page-article ofc-editorial">
+    <MetierLandingPage>
       <FormationMetierJsonLd
         metierLabel="Assistante / assistant travaux"
         path={PATH}
@@ -213,42 +218,29 @@ export default function FormationIaAssistanteTravauxPage() {
         scriptId="schema-formation-ia-assistante-travaux"
       />
 
+      <MetierLandingHero
+        h1Id="assistante-travaux-h1"
+        title="Formation IA pour assistantes travaux. Un présentiel en Île-de-France."
+        eyebrow={<MetierIdfPresentielLine className="text-sm font-medium text-[#377CF3]" />}
+        lead={
+          <>
+            PPSPS, CR de chantier, DC4, OS, visas et DOE :{' '}
+            <strong>ChatGPT et Claude AI</strong> accélèrent l&apos;écrit des assistantes et assistants
+            travaux, sans remplacer la coordination terrain. Session OFC —{' '}
+            <strong>organisme certifié Qualiopi</strong>,{' '}
+            <strong>présentiel uniquement</strong> en Île-de-France et Grand Paris — financement OPCO
+            possible selon éligibilité.
+          </>
+        }
+        media={GUIDE_THUMB}
+        actions={<CtaVisio src="formation-assistante-travaux-hero" variant="primary" />}
+      />
+
+      <MetierLandingBody>
       <article>
-        <h1 className={PUBLIC_HERO_H1}>
-              <PublicHeroTitleText title="Formation IA pour assistantes travaux. Un présentiel en Île-de-France." />
-            </h1>
-        <p className="mt-6 text-xl text-slate-600">
-          PPSPS, CR de chantier, DC4, OS, visas et DOE :{' '}
-          <strong>ChatGPT et Claude AI</strong> accélèrent l&apos;écrit des assistantes et assistants
-          travaux, sans remplacer la coordination terrain. Session OFC —{' '}
-          <strong>organisme certifié Qualiopi</strong>,{' '}
-          <strong>présentiel uniquement</strong> en Île-de-France et Grand Paris — financement OPCO
-          possible selon éligibilité.
-        </p>
-
-        <figure className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-          <Image
-            src={GUIDE_THUMB.src}
-            alt={GUIDE_THUMB.alt}
-            fill
-            className="object-cover object-top"
-            priority
-            sizes="(max-width: 896px) 100vw, 896px"
-          
-            quality={75}/>
-        </figure>
-
-        <div className="mt-8">
-          <ShortAnswerBlock>
-            La formation IA assistante travaux apprend à utiliser ChatGPT et Claude sur vos dossiers de
-            marché réels : PPSPS, comptes rendus, suivis DC4/OS, DOE et clôture. Vous validez chaque
-            document avant envoi au conducteur de travaux ou au maître d&apos;œuvre.
-          </ShortAnswerBlock>
-        </div>
-
         <nav
           aria-label="Sommaire"
-          className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6"
+          className="rounded-2xl border border-slate-200 bg-slate-50 p-6"
         >
           <h2 className="font-display text-lg font-bold text-slate-900">Sommaire</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700">
@@ -263,7 +255,7 @@ export default function FormationIaAssistanteTravauxPage() {
         </nav>
 
         <section id="le-probleme" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Le problème : pourquoi les assistantes travaux perdent du temps
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -303,7 +295,7 @@ export default function FormationIaAssistanteTravauxPage() {
         </section>
 
         <section id="la-solution" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             La solution : l&apos;IA adaptée aux assistantes travaux
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -313,13 +305,13 @@ export default function FormationIaAssistanteTravauxPage() {
             conducteur.
           </p>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {CAS_USAGE.map(({ titre, description }) => (
               <div
                 key={titre}
-                className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                className={METIER_CARD}
               >
-                <h3 className="font-display text-lg font-semibold text-slate-900">{titre}</h3>
+                <h3 className={METIER_H3}>{titre}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">{description}</p>
               </div>
             ))}
@@ -387,7 +379,7 @@ export default function FormationIaAssistanteTravauxPage() {
         </aside>
 
         <section id="methode" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             Méthode pas à pas avec prompts ChatGPT
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -425,7 +417,7 @@ export default function FormationIaAssistanteTravauxPage() {
         </section>
 
         <section id="resultats" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">Résultats concrets</h2>
+          <h2 className={METIER_H2}>Résultats concrets</h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Sur les sessions, les participants rapportent des CR plus rapides à sortir, des suivis DC4/OS
             plus lisibles et des DOE mieux structurés avant réception. Gains variables selon
@@ -450,12 +442,12 @@ export default function FormationIaAssistanteTravauxPage() {
         </section>
 
         <section id="faq" className="scroll-mt-24 mt-14">
-          <h2 className="font-display text-2xl font-bold text-slate-900">
+          <h2 className={METIER_H2}>
             FAQ — questions des assistantes travaux sur l&apos;IA
           </h2>
-          <div className="mt-8 space-y-6">
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {FAQ_ITEMS.map(({ question, answer }) => (
-              <div key={question} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div key={question} className={METIER_CARD}>
                 <h3 className="font-semibold text-slate-900">{question}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">
                   <FAQAnswer content={answer} />
@@ -533,6 +525,7 @@ export default function FormationIaAssistanteTravauxPage() {
           )}
         />
       </article>
-    </div>
+      </MetierLandingBody>
+    </MetierLandingPage>
   );
 }
