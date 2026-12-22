@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
-import { getAccueilChoixMetierCards } from '@/lib/accueil-config';
+import { AccueilExerciceCrChantier } from './AccueilExerciceCrChantier';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { getFormateursHubIaProfiles } from '@/lib/formateurs';
@@ -29,41 +29,7 @@ function getAccueilEquipeFormateurs() {
 }
 
 export function AccueilExemple() {
-  const chantier = getAccueilChoixMetierCards().find((carte) => carte.id === 'chantier');
-  return (
-    <section className={styles.tint} id="accueil-benefices-terrain" aria-labelledby="accueil-resultats-title">
-      <div className={styles.inner}>
-        <p className={styles.kicker}>Exercice de formation · Exemple fictif</p>
-        <h2 id="accueil-resultats-title">Des notes de chantier au relevé de décisions</h2>
-        <div className={styles.demo} id="accueil-methode-title">
-          <div>
-            <h3>Notes de réunion</h3>
-            <blockquote>
-              « Bâtiment B. Le menuisier envoie le plan de pose jeudi avant midi.
-              La date de livraison des portes reste à confirmer. »
-            </blockquote>
-          </div>
-          <div className={styles.sheet}>
-            <h3>Suivi des actions · Bâtiment B</h3>
-            <table aria-label="Relevé de décisions du bâtiment B, exemple fictif">
-              <thead>
-                <tr><th scope="col">Action</th><th scope="col">Qui ?</th><th scope="col">Quand ?</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Envoyer le plan de pose</th><td>Menuisier</td><td>Jeudi avant midi</td></tr>
-                <tr><th scope="row">Confirmer la date de livraison des portes</th><td>À préciser</td><td>À confirmer</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p className={styles.check}>
-          <strong>Le point à vérifier</strong> — Jeudi midi concerne le plan de pose. La date de livraison
-          des portes reste à confirmer. Le conducteur de travaux relit le document avant diffusion.
-        </p>
-        {chantier && <Link className={styles.textLink} href={chantier.href}>Voir la formation IA et conduite de travaux</Link>}
-      </div>
-    </section>
-  );
+  return <AccueilExerciceCrChantier />;
 }
 
 export function AccueilTerrain() {
