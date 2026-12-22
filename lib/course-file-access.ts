@@ -2,7 +2,7 @@ import 'server-only';
 
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { getProfile, isAccountActive, isStaffRole, type UserRole } from '@/lib/auth';
+import { getProfile, isAccountActive, isAdmin, type UserRole } from '@/lib/auth';
 import { userHasLessonAccess } from '@/lib/lms-access';
 import { courseSitePathFromRequestPath } from '@/lib/course-file-url';
 import { isPublicCourseSiteFile } from '@/lib/course-files-public';
@@ -24,7 +24,9 @@ export async function requireCourseFileSession(): Promise<CourseFileAccess> {
   }
 
   const role = profile.role as UserRole;
-  return { ok: true, userId: user.id, staff: isStaffRole(role) };
+  // `staff` = administrateur seulement. Un formateur passe par l’inscription
+  // ou une session confiée, comme pour l’ouverture du cours.
+  return { ok: true, userId: user.id, staff: isAdmin(role) };
 }
 
 async function lessonIdsForSitePath(sitePath: string): Promise<string[]> {

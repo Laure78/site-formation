@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { KitFormateurViewer } from '@/components/kits-formateurs/KitFormateurViewer';
 import { requireExtranetTrainerAccess } from '@/lib/extranet-formateurs/access';
-import { getKitFormateurById, getKitFormateurItemById } from '@/lib/kits-formateurs';
+import { getKitFormateurById, getKitFormateurItemById, requireKitsFormateursAccess } from '@/lib/kits-formateurs';
 import { LINKS } from '@/lib/internal-links';
 
 export const metadata = {
@@ -16,6 +16,8 @@ export default async function EspaceFormateursKitItemPage({
 }) {
   const access = await requireExtranetTrainerAccess();
   if (!access.ok) return null;
+  const kitsAccess = await requireKitsFormateursAccess();
+  if (!kitsAccess.ok) notFound();
   const { kitId, itemId } = await params;
   const kit = getKitFormateurById(kitId);
   const item = getKitFormateurItemById(itemId);

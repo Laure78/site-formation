@@ -227,6 +227,15 @@ assert.equal(read('app/api/satisfaction/formation/[token]/complete/route.ts').in
 const mig094 = read('supabase/migrations/094_lessons_enrollment_read.sql');
 assert.equal(mig094.includes('lessons_catalogue'), true);
 assert.equal(mig094.includes('enrollments'), true);
+assert.equal(mig094.includes('trainer_can_read_course'), true);
+assert.equal(mig094.includes('is_staff'), false);
+const mig096 = read('supabase/migrations/096_lesson_resources_assigned_read.sql');
+assert.equal(mig096.includes('trainer_can_read_course'), true);
+assert.equal(mig090.includes('trainer_can_read_course'), true);
+assert.equal(mig090.includes('is_staff'), false);
+assert.equal(read('lib/lms-access.ts').includes("role === 'formateur'"), true);
+assert.equal(read('lib/course-file-access.ts').includes('isAdmin(role)'), true);
+assert.equal(read('app/auth/connexion/ConnexionClient.tsx').includes('method="post"'), true);
 assert.equal(read('app/cours/[slug]/page.tsx').includes('lessons_catalogue'), true);
 
 const courseUpload = read('app/api/upload/route.ts');

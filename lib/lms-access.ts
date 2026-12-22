@@ -1,7 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isAccountActive, isStaffRole, type UserRole } from '@/lib/auth';
+import { isAccountActive, isAdmin, type UserRole } from '@/lib/auth';
+import { trainerCanAccessCourseId } from '@/lib/trainer-course-access';
 
-/** Accès pédagogique à un cours : inscription ou staff (admin/formateur). */
+/**
+ * Accès pédagogique à un cours :
+ * inscription active, administrateur, ou formateur d’une session confiée.
+ * Un formateur sans session n’ouvre aucun cours.
+ */
 export async function userHasCourseAccess(
   supabase: SupabaseClient,
   userId: string,
@@ -36,7 +41,9 @@ export async function userHasCourseAccess(
   if (enrollment && enrollment.status !== 'cancelled') return true;
 
   const role = profile?.role as UserRole | undefined;
-  return !!role && isStaffRole(role);
+  if (role && isAdmin(role)) return true;
+  if (role === 'formateur') return trainerCanAccessCourseId(userId, courseId);
+  return false;
 }
 
 /** Accès via une leçon (résout le course_id). */

@@ -271,7 +271,9 @@ export function CourseViewer({
           </div>
           <p className="mt-1 text-xs text-slate-500">{progressPercent}% consulté</p>
           <p className="mt-2 text-xs text-slate-500">
-            Toutes les leçons sont accessibles librement.
+            {allLessons.length === 0
+              ? 'Aucune leçon n’est encore publiée pour cette formation.'
+              : 'Ouvrez une leçon dans le menu pour la consulter.'}
           </p>
         </div>
         <nav className="p-2">
@@ -553,7 +555,9 @@ export function CourseViewer({
             <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white">
               <BookOpen size={48} strokeWidth={1} className="text-slate-300" />
               <p className="mt-4 font-medium text-slate-600">
-                Sélectionnez une leçon dans le menu
+                {allLessons.length === 0
+                  ? 'Le contenu de cette formation n’est pas encore disponible dans l’espace apprenant.'
+                  : 'Sélectionnez une leçon dans le menu'}
               </p>
             </div>
           </div>

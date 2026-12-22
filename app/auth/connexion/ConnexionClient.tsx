@@ -168,7 +168,7 @@ export default function ConnexionClient({
         </p>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-800">
             Adresse e-mail

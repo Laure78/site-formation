@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getProfile, isAccountActive } from '@/lib/auth';
 import { canAccessAdmin } from '@/lib/admin-access';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
+import { trainerHasEntrustedMission } from '@/lib/trainer-course-access';
 import type {
   KitFormateur,
   KitFormateurItem,
@@ -52,7 +53,10 @@ export async function readKitFormateurFile(item: KitFormateurItem): Promise<Buff
   return readFile(resolved);
 }
 
-/** Accès : staff admin/formateur LMS, ou formateur extranet actif. */
+/**
+ * Accès kits : administrateur habilité, ou formateur extranet avec au moins
+ * une session confiée. Sans session, aucun kit.
+ */
 export async function requireKitsFormateursAccess(): Promise<
   { ok: true; userId: string } | { ok: false; status: 401 | 403 }
 > {
@@ -70,7 +74,9 @@ export async function requireKitsFormateursAccess(): Promise<
     return { ok: true, userId: user.id };
   }
   if (await userHasExtranetTrainer(user.email, user.id)) {
-    return { ok: true, userId: user.id };
+    if (await trainerHasEntrustedMission(user.id)) {
+      return { ok: true, userId: user.id };
+    }
   }
   return { ok: false, status: 403 };
 }

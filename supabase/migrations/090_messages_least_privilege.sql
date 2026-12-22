@@ -6,10 +6,11 @@
 -- Rollback : supabase/migrations/090_messages_least_privilege.rollback.sql
 --
 -- Impact : un compte `formateur` ne voit plus les messages privés
--- dont il n’est pas participant. Les discussions de cours restent
--- lisibles par le staff (pédagogie LMS). Un `admin` conserve la
--- lecture de modération. Au 21/12/2026 l’audit lot 0 comptait
--- 0 profil `formateur` — à re-vérifier avant application.
+-- dont il n’est pas participant. Les discussions de cours sont
+-- lisibles par l’admin, les inscrits, ou le formateur d’une session
+-- confiée (`trainer_can_read_course`, migration 094). Un `admin`
+-- conserve la lecture de modération.
+-- Appliquer après 085 et 094.
 -- ============================================================
 
 CREATE OR REPLACE FUNCTION public.is_message_admin(uid uuid)
@@ -40,7 +41,13 @@ CREATE POLICY "Conversations: lecture participant" ON public.conversations
       type = 'course'
       AND (
         public.can_access_course_conversation(id, auth.uid())
-        OR public.is_staff(auth.uid())
+        OR public.is_message_admin(auth.uid())
+        OR EXISTS (
+          SELECT 1 FROM public.conversations conv
+          WHERE conv.id = conversations.id
+            AND conv.course_id IS NOT NULL
+            AND public.trainer_can_read_course(auth.uid(), conv.course_id)
+        )
       )
     )
     OR public.is_message_admin(auth.uid())
@@ -66,7 +73,13 @@ CREATE POLICY "Participants: lecture si conv visible" ON public.conversation_par
       )
       AND (
         public.can_access_course_conversation(conversation_id, auth.uid())
-        OR public.is_staff(auth.uid())
+        OR public.is_message_admin(auth.uid())
+        OR EXISTS (
+          SELECT 1 FROM public.conversations conv
+          WHERE conv.id = conversation_participants.conversation_id
+            AND conv.course_id IS NOT NULL
+            AND public.trainer_can_read_course(auth.uid(), conv.course_id)
+        )
       )
     )
     OR public.is_message_admin(auth.uid())
@@ -90,7 +103,13 @@ CREATE POLICY "Messages: lecture participant" ON public.messages
       )
       AND (
         public.can_access_course_conversation(conversation_id, auth.uid())
-        OR public.is_staff(auth.uid())
+        OR public.is_message_admin(auth.uid())
+        OR EXISTS (
+          SELECT 1 FROM public.conversations conv
+          WHERE conv.id = messages.conversation_id
+            AND conv.course_id IS NOT NULL
+            AND public.trainer_can_read_course(auth.uid(), conv.course_id)
+        )
       )
     )
     OR public.is_message_admin(auth.uid())
@@ -120,7 +139,13 @@ CREATE POLICY "Attachments: lecture si message visible" ON public.message_attach
             )
             AND (
               public.can_access_course_conversation(m.conversation_id, auth.uid())
-              OR public.is_staff(auth.uid())
+              OR public.is_message_admin(auth.uid())
+              OR EXISTS (
+                SELECT 1 FROM public.conversations conv
+                WHERE conv.id = m.conversation_id
+                  AND conv.course_id IS NOT NULL
+                  AND public.trainer_can_read_course(auth.uid(), conv.course_id)
+              )
             )
           )
           OR public.is_message_admin(auth.uid())

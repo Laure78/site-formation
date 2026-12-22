@@ -1,5 +1,7 @@
 -- Retour arrière 094 : lecture des leçons si cours publié (055).
+-- Appliquer d’abord les retours 096 et 090 s’ils ont été passés.
 
+DROP POLICY IF EXISTS "Lessons: lecture inscrit, admin ou session confiée" ON public.lessons;
 DROP POLICY IF EXISTS "Lessons: lecture inscrit ou staff" ON public.lessons;
 
 CREATE POLICY "Lessons visibles si cours publié ou staff" ON public.lessons
@@ -15,3 +17,4 @@ CREATE POLICY "Lessons visibles si cours publié ou staff" ON public.lessons
   );
 
 DROP VIEW IF EXISTS public.lessons_catalogue;
+DROP FUNCTION IF EXISTS public.trainer_can_read_course(uuid, uuid);

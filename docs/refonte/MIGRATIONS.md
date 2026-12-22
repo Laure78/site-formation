@@ -1,6 +1,8 @@
 # Migrations refonte
 
-Aucune migration n’est appliquée en production depuis cette session.
+Aucune migration n’est appliquée en production depuis cette session, sauf mention contraire après exécution réelle.
+
+Le 22/12/2026, Laure a autorisé l’application en production de `085`, `090` et `094`. `096` complète le même périmètre (ressources de leçon et lecture des cours non publiés). Ordre : `085`, puis `094`, puis `090`, puis `096`.
 
 Le 21/12/2026, Laure a autorisé l’application de `063` puis `085` **sur staging**. Aucun projet staging n’est configuré : `.env.local` pointe vers le projet Supabase de production. Ces migrations n’ont donc **pas** été exécutées.
 
@@ -73,7 +75,7 @@ Le code H6 refuse l’upload public. Sans 089, l’upload de pièce jointe répo
 | `supabase/migrations/090_messages_least_privilege.sql` | Un formateur ne lit plus les DM dont il n’est pas participant |
 | `supabase/migrations/090_messages_least_privilege.rollback.sql` | Restaure les policies 009 / 057 |
 
-Impact : conversations privées. Discussions de cours : staff toujours lecteur. Admin : lecture de modération. Lot 0 : 0 profil `formateur`. **Non appliquée.** Production interdite.
+Impact : conversations privées. Discussions de cours : inscrit, admin, ou formateur d’une session confiée. Admin : lecture de modération. Dépend de `trainer_can_read_course` (`094`). **Non appliquée.**
 
 ## 093 — hash des jetons satisfaction (SEC-M5)
 
@@ -88,10 +90,19 @@ Le code cherche le hash puis le jeton en clair. **Non appliquée.** Production i
 
 | Fichier | Rôle |
 |---|---|
-| `supabase/migrations/094_lessons_enrollment_read.sql` | SELECT leçons : inscrit ou staff ; vue catalogue `lessons_catalogue` |
+| `supabase/migrations/094_lessons_enrollment_read.sql` | SELECT leçons : inscrit, admin, ou formateur d’une session confiée ; vue catalogue `lessons_catalogue` |
 | `supabase/migrations/094_lessons_enrollment_read.rollback.sql` | Restaure la lecture « cours publié » |
 
-Le programme public `/cours/[slug]` lit la vue si elle existe, sinon l’ancien embed. **Non appliquée.**
+Le programme public `/cours/[slug]` lit la vue si elle existe, sinon l’ancien embed. Un formateur sans mission confiée ne lit aucune leçon. **Non appliquée** tant que l’exécution SQL n’a pas abouti.
+
+## 096 — ressources de leçon et cours non publiés
+
+| Fichier | Rôle |
+|---|---|
+| `supabase/migrations/096_lesson_resources_assigned_read.sql` | SELECT ressources : inscrit, admin, ou session confiée ; cours non publiés fermés au formateur hors session |
+| `supabase/migrations/096_lesson_resources_assigned_read.rollback.sql` | Restaure les policies 055 / 085 |
+
+À appliquer après `094`. **Non appliquée.**
 
 ## 095 — likes communauté (SEC-M8)
 

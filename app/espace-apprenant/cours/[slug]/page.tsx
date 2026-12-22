@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { CourseViewer } from './CourseViewer';
 import { SessionLogger } from '@/components/SessionLogger';
 import { userHasCourseAccess } from '@/lib/lms-access';
-import { getProfile, isStaffRole } from '@/lib/auth';
+import { getProfile, isAdmin } from '@/lib/auth';
 import { publishedBlocksForLearner } from '@/lib/lms/lesson-document';
 import { stripBlocksForLearner } from '@/lib/lms/blocks';
 
@@ -43,7 +43,7 @@ export default async function CoursPage({
   }
 
   const profile = await getProfile(user.id);
-  const previewMode = sp.preview === '1' && Boolean(profile?.role && isStaffRole(profile.role));
+  const previewMode = sp.preview === '1' && Boolean(profile?.role && isAdmin(profile.role));
 
   const { data: modules } = await supabase
     .from('modules')

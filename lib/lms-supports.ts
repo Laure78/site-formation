@@ -4,6 +4,7 @@ import catalogJson from '@/lib/data/lms-supports-catalog.json';
 import { createClient } from '@/lib/supabase/server';
 import { getProfile, isAccountActive, isAdmin } from '@/lib/auth';
 import { canAccessAdmin } from '@/lib/admin-access';
+import { listTrainerAssignedCourseSlugs } from '@/lib/trainer-course-access';
 import {
   filterCatalogByPackIds,
   itemAllowedForPacks,
@@ -50,7 +51,10 @@ function unwrapSlug(raw: unknown): string | null {
   return (raw as { slug?: string }).slug ?? null;
 }
 
-/** Accès : admin habilité (catalogue entier) ou apprenant sur les packs de ses inscriptions. */
+/**
+ * Accès : admin habilité (catalogue entier), apprenant sur les packs de ses
+ * inscriptions, ou formateur sur les packs des cours de ses sessions confiées.
+ */
 export async function requireLmsSupportsAccess(): Promise<LmsSupportsAccess> {
   const supabase = await createClient();
   const {
@@ -74,6 +78,10 @@ export async function requireLmsSupportsAccess(): Promise<LmsSupportsAccess> {
   const slugs = (enrollments ?? [])
     .map((row) => unwrapSlug((row as { courses?: unknown }).courses))
     .filter((slug): slug is string => Boolean(slug));
+
+  if (profile.role === 'formateur') {
+    slugs.push(...(await listTrainerAssignedCourseSlugs(user.id)));
+  }
 
   if (slugs.length === 0) return { ok: false, status: 403 };
 
