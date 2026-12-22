@@ -20,6 +20,12 @@ const ALLOWED_EXT = new Set([
   'csv',
   'mp4',
   'webm',
+  'xlsx',
+  'pptx',
+  'zip',
+  'mp3',
+  'wav',
+  'ogg',
 ]);
 const ALLOWED_MIME = new Set([
   'image/jpeg',
@@ -33,8 +39,15 @@ const ALLOWED_MIME = new Set([
   'text/csv',
   'video/mp4',
   'video/webm',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/zip',
+  'audio/mpeg',
+  'audio/wav',
+  'audio/ogg',
+  'audio/x-wav',
 ]);
-const ALLOWED_FOLDERS = new Set(['uploads', 'cours', 'ressources', 'supports']);
+const ALLOWED_FOLDERS = new Set(['uploads', 'cours', 'ressources', 'supports', 'lessons', 'travaux']);
 
 function sanitizeFolder(raw: string): string | null {
   const folder = raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');

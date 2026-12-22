@@ -3,7 +3,7 @@
  * Accepte séparateur virgule ou point-virgule, BOM UTF-8, guillemets.
  */
 
-const MAX_CSV_ROWS = 50;
+const MAX_CSV_ROWS = 500;
 
 export { MAX_CSV_ROWS as APPRENANTS_CSV_MAX_ROWS };
 

@@ -505,7 +505,7 @@ export async function getApprenantsCsv(): Promise<string | null> {
       ]);
     }
   }
-  return rows.map((r) => r.map(csvEscape).join(',')).join('\n');
+  return rows.map((r) => r.map(csvEscape).join(';')).join('\n');
 }
 
 export async function resetProgressionAction(userId: string, courseId: string): Promise<boolean> {
@@ -570,6 +570,81 @@ export async function supprimerInscriptionAction(userId: string, courseId: strin
   }
   await supabase.from('enrollments').delete().eq('user_id', ids.data.userId).eq('course_id', ids.data.courseId);
   return true;
+}
+
+export async function bulkSetLearnerAccountStatusAction(
+  userIds: string[],
+  status: 'active' | 'disabled'
+): Promise<{ ok: true; updated: number } | { ok: false; error: string }> {
+  const adminAccess = await requireAdminAccess();
+  if (!adminAccess.ok) return { ok: false, error: 'Non autorisé.' };
+  const ids = [...new Set(userIds)].filter((id) => z.string().uuid().safeParse(id).success).slice(0, 100);
+  if (ids.length === 0) return { ok: false, error: 'Aucun compte sélectionné.' };
+
+  const admin = createAdminClient();
+  const { data: profiles, error: loadError } = await admin
+    .from('profiles')
+    .select('id, role')
+    .in('id', ids);
+  if (loadError) return { ok: false, error: loadError.message };
+  const learnerIds = (profiles ?? []).filter((p) => p.role === 'apprenant').map((p) => p.id);
+  if (learnerIds.length === 0) return { ok: false, error: 'Aucun compte apprenant dans la sélection.' };
+
+  const { error } = await admin.from('profiles').update({ account_status: status }).in('id', learnerIds);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath('/admin/apprenants');
+  return { ok: true, updated: learnerIds.length };
+}
+
+export async function setLearnerAccountStatusAction(
+  userId: string,
+  status: 'active' | 'disabled'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const adminAccess = await requireAdminAccess();
+  if (!adminAccess.ok) return { ok: false, error: 'Non autorisé.' };
+  const parsed = z.string().uuid().safeParse(userId);
+  if (!parsed.success) return { ok: false, error: 'Compte introuvable.' };
+
+  const admin = createAdminClient();
+  const { data: profile } = await admin
+    .from('profiles')
+    .select('id, role')
+    .eq('id', parsed.data)
+    .maybeSingle();
+  if (!profile || profile.role !== 'apprenant') {
+    return { ok: false, error: 'Seuls les comptes apprenants peuvent être suspendus ici.' };
+  }
+
+  const { error } = await admin.from('profiles').update({ account_status: status }).eq('id', parsed.data);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath('/admin/apprenants');
+  revalidatePath(`/admin/apprenants/${parsed.data}`);
+  return { ok: true };
+}
+
+export async function setEnrollmentStatusAction(
+  userId: string,
+  courseId: string,
+  status: 'active' | 'cancelled'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const adminAccess = await requireAdminAccess();
+  if (!adminAccess.ok) return { ok: false, error: 'Non autorisé.' };
+  const ids = z.object({ userId: z.string().uuid(), courseId: z.string().uuid() }).safeParse({
+    userId,
+    courseId,
+  });
+  if (!ids.success) return { ok: false, error: 'Inscription introuvable.' };
+
+  const admin = createAdminClient();
+  const { error } = await admin
+    .from('enrollments')
+    .update({ status })
+    .eq('user_id', ids.data.userId)
+    .eq('course_id', ids.data.courseId);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath(`/admin/apprenants/${ids.data.userId}`);
+  revalidatePath('/admin/apprenants');
+  return { ok: true };
 }
 
 export async function revokeLearnerInvitationAction(

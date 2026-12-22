@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { Users, BookOpen, TrendingUp, Euro, MessageCircle, Clock, Target } from 'lucide-react';
-import { DashboardCharts } from './DashboardCharts';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { LINKS } from '@/lib/internal-links';
+import { listTrainingSessions } from '@/lib/training-ops/sessions';
+import { listTrainingCompanies } from '@/lib/training-ops/companies';
+
+function unavailable(error: unknown): boolean {
+  return Boolean(error);
+}
 
 export default async function AdminDashboardPage({
   searchParams,
@@ -11,207 +17,196 @@ export default async function AdminDashboardPage({
   const params = await searchParams;
   const organisationDenied = params.organisation === 'denied';
   const supabase = await createClient();
+  const adminDb = createAdminClient();
 
   const [
-    { count: studentsCount },
-    { count: coursesCount },
-    { data: enrollments },
-    { data: payments },
-    sessionLogsResult,
+    publishedRes,
+    draftsRes,
+    learnersRes,
+    enrollmentsRes,
+    trainersRes,
+    pendingInvitesRes,
+    neverConnectedProfiles,
+    sessionLogs,
   ] = await Promise.all([
-    supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('role', 'apprenant'),
-    supabase.from('courses').select('*', { count: 'exact', head: true }),
-    supabase.from('enrollments').select('id, user_id, course_id, progress_percent, created_at'),
-    supabase.from('payments').select('amount_cents, status').eq('status', 'succeeded'),
-    supabase.from('session_logs').select('user_id, duration_seconds, started_at'),
+    supabase.from('courses').select('id', { count: 'exact', head: true }).eq('published', true),
+    supabase.from('courses').select('id', { count: 'exact', head: true }).eq('published', false),
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'apprenant'),
+    supabase.from('enrollments').select('id', { count: 'exact', head: true }),
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'formateur'),
+    adminDb.from('invitations').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    supabase.from('profiles').select('id').eq('role', 'apprenant'),
+    supabase.from('session_logs').select('user_id'),
   ]);
 
-  const revenue = (payments ?? []).reduce((s, p) => s + (p.amount_cents ?? 0), 0) / 100;
+  const connected = new Set((sessionLogs.data ?? []).map((s) => s.user_id));
+  const neverConnected = (neverConnectedProfiles.data ?? []).filter((p) => !connected.has(p.id)).length;
 
-  const enrollmentsList = enrollments ?? [];
-  const totalProgress = enrollmentsList.reduce((s, e) => s + (e.progress_percent ?? 0), 0);
-  const avgCompletion = enrollmentsList.length > 0
-    ? Math.round(totalProgress / enrollmentsList.length)
-    : 0;
+  let sessionsUpcoming: number | string = '—';
+  let sessionsRunning: number | string = '—';
+  let sessionsDone: number | string = '—';
+  let companiesCount: number | string = '—';
+  let upcomingRows: { id: string; name: string | null; starts_on: string | null; status: string }[] = [];
+  try {
+    const upcoming = await listTrainingSessions({ status: 'planifiee', page: 1, pageSize: 8 });
+    const confirmed = await listTrainingSessions({ status: 'confirmee', page: 1, pageSize: 8 });
+    const running = await listTrainingSessions({ status: 'en_cours', page: 1, pageSize: 1 });
+    const done = await listTrainingSessions({ status: 'terminee', page: 1, pageSize: 1 });
+    sessionsUpcoming = upcoming.total + confirmed.total;
+    sessionsRunning = running.total;
+    sessionsDone = done.total;
+    upcomingRows = [...upcoming.rows, ...confirmed.rows].slice(0, 6).map((s) => ({
+      id: s.id,
+      name: s.name ?? s.reference ?? 'Session',
+      starts_on: s.starts_on ?? null,
+      status: s.status,
+    }));
+    companiesCount = (await listTrainingCompanies()).length;
+  } catch {
+    /* tables 063 absentes */
+  }
 
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-  const activeUserIds = new Set(
-    (sessionLogsResult.data ?? [])
-      .filter((s) => new Date(s.started_at) >= thirtyDaysAgo)
-      .map((s) => s.user_id)
-  );
-  const activeCount = activeUserIds.size;
-
-  const totalSeconds = (sessionLogsResult.data ?? [])
-    .filter((s) => s.duration_seconds != null)
-    .reduce((s, x) => s + (x.duration_seconds ?? 0), 0);
-  const avgTimeMinutes = (sessionLogsResult.data ?? []).filter((s) => s.duration_seconds != null).length > 0
-    ? Math.round(totalSeconds / (sessionLogsResult.data ?? []).filter((s) => s.duration_seconds != null).length / 60)
-    : 0;
-
-  const stats = [
-    { label: 'Apprenants', value: studentsCount ?? 0, icon: Users, color: 'bg-blue-100 text-blue-700' },
-    { label: 'Apprenants actifs (30j)', value: activeCount, icon: Users, color: 'bg-sky-100 text-sky-700' },
-    { label: 'Formations', value: coursesCount ?? 0, icon: BookOpen, color: 'bg-emerald-100 text-emerald-700' },
-    { label: 'Inscriptions', value: enrollments?.length ?? 0, icon: TrendingUp, color: 'bg-amber-100 text-amber-700' },
-    { label: 'Taux complétion moyen', value: `${avgCompletion}%`, icon: Target, color: 'bg-violet-100 text-violet-700' },
-    { label: 'Temps moyen (min)', value: avgTimeMinutes, icon: Clock, color: 'bg-rose-100 text-rose-700' },
-    { label: 'Revenus (€)', value: revenue.toFixed(0), icon: Euro, color: 'bg-slate-100 text-slate-700' },
+  const stats: { label: string; value: number | string; href: string }[] = [
+    {
+      label: 'Formations publiées',
+      value: unavailable(publishedRes.error) ? '—' : (publishedRes.count ?? 0),
+      href: '/admin/formations',
+    },
+    {
+      label: 'Brouillons',
+      value: unavailable(draftsRes.error) ? '—' : (draftsRes.count ?? 0),
+      href: '/admin/formations',
+    },
+    { label: 'Sessions à venir', value: sessionsUpcoming, href: LINKS.adminSessions },
+    { label: 'Sessions en cours', value: sessionsRunning, href: LINKS.adminSessions },
+    { label: 'Sessions terminées', value: sessionsDone, href: LINKS.adminSessions },
+    {
+      label: 'Apprenants distincts',
+      value: unavailable(learnersRes.error) ? '—' : (learnersRes.count ?? 0),
+      href: '/admin/apprenants',
+    },
+    {
+      label: 'Inscriptions',
+      value: unavailable(enrollmentsRes.error) ? '—' : (enrollmentsRes.count ?? 0),
+      href: '/admin/progression',
+    },
+    {
+      label: 'Formateurs (profils)',
+      value: unavailable(trainersRes.error) ? '—' : (trainersRes.count ?? 0),
+      href: LINKS.adminFormateurs,
+    },
+    { label: 'Entreprises clientes', value: companiesCount, href: LINKS.adminSessionsEntreprises },
+    {
+      label: 'Invitations en attente',
+      value: unavailable(pendingInvitesRes.error) ? '—' : (pendingInvitesRes.count ?? 0),
+      href: LINKS.adminInvitations,
+    },
+    {
+      label: 'Jamais connectés',
+      value: neverConnectedProfiles.error || sessionLogs.error ? '—' : neverConnected,
+      href: '/admin/apprenants?statut=jamais',
+    },
   ];
 
-  const { data: recentEnrollments } = await supabase
-    .from('enrollments')
-    .select('id, created_at, progress_percent, user_id, course_id, courses(title)')
-    .order('created_at', { ascending: false })
-    .limit(6);
-
-  const userIds = [...new Set((recentEnrollments ?? []).map((e: { user_id: string }) => e.user_id))];
-  const { data: profiles } = userIds.length > 0
-    ? await supabase.from('profiles').select('id, full_name, first_name, last_name, email').in('id', userIds)
-    : { data: [] };
-  const profilesMap = Object.fromEntries((profiles ?? []).map((p: { id: string }) => [p.id, p]));
-
-  const completionByCourse: Record<string, number[]> = {};
-  for (const e of enrollments ?? []) {
-    const c = e.course_id as string;
-    if (!completionByCourse[c]) completionByCourse[c] = [];
-    completionByCourse[c].push(e.progress_percent ?? 0);
-  }
-  const { data: coursesForChart } = await supabase.from('courses').select('id, title');
-  const completionData = (coursesForChart ?? [])
-    .filter((c) => completionByCourse[c.id]?.length)
-    .map((c) => ({
-      title: c.title,
-      avg: Math.round(
-        completionByCourse[c.id].reduce((a, b) => a + b, 0) / completionByCourse[c.id].length
-      ),
-      count: completionByCourse[c.id].length,
-    }))
-    .slice(0, 6);
+  const today = new Date().toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/Paris',
+  });
 
   return (
     <div className="p-4 md:p-8">
       {organisationDenied ? (
-        <div
-          className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-          role="status"
-        >
-          Accès à <strong>Organisation</strong> réservé aux administrateurs (rôle admin + email
-          autorisé). Les comptes formateur n’y ont pas accès.
+        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+          Accès à <strong>Organisation</strong> réservé aux administrateurs.
         </div>
       ) : null}
-      <h1 className="font-display text-2xl font-bold text-slate-900">Dashboard</h1>
-      <p className="mt-1 text-slate-600">Vue d&apos;ensemble de la plateforme</p>
+      <h1 className="font-display text-2xl font-bold text-slate-900">Tableau de bord</h1>
+      <p className="mt-1 capitalize text-slate-600">{today}</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {stats.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${color}`}>
-              <Icon size={24} strokeWidth={1.5} />
-            </div>
-            <p className="mt-4 text-2xl font-bold text-slate-900">{value}</p>
-            <p className="text-sm text-slate-600">{label}</p>
-          </div>
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Link href="/admin/formations/nouveau" className="rounded-lg bg-[#377CF3] px-3 py-2 text-sm font-semibold text-white">
+          Créer une formation
+        </Link>
+        <Link href={LINKS.adminSessionsNouvelle} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium">
+          Créer une session
+        </Link>
+        <Link href="/admin/apprenants" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium">
+          Inviter un apprenant
+        </Link>
+        <Link href={LINKS.adminFormateurs} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium">
+          Inviter un formateur
+        </Link>
+        <Link href={LINKS.adminSessionsEntreprises} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium">
+          Ajouter une entreprise
+        </Link>
+        <Link href="/admin/prompts" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium">
+          Bibliothèque de prompts
+        </Link>
+      </div>
+
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {stats.map((stat) => (
+          <Link
+            key={stat.label}
+            href={stat.href}
+            className="rounded-xl border border-slate-200 bg-white p-4 hover:border-[#377CF3]"
+          >
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{stat.label}</p>
+            <p className="mt-2 font-display text-2xl font-bold text-slate-900">{stat.value}</p>
+          </Link>
         ))}
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-lg font-semibold text-slate-900">Taux de complétion par formation</h2>
-          <DashboardCharts data={completionData} />
-        </div>
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-display text-lg font-semibold text-slate-900">Actions à réaliser</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <Link href={LINKS.adminInvitations} className="text-[#377CF3] hover:underline">
+                Invitations en attente
+                {typeof pendingInvitesRes.count === 'number' ? ` (${pendingInvitesRes.count})` : ''}
+              </Link>
+            </li>
+            <li>
+              <Link href="/admin/apprenants?statut=jamais" className="text-[#377CF3] hover:underline">
+                Apprenants jamais connectés ({neverConnectedProfiles.error ? '—' : neverConnected})
+              </Link>
+            </li>
+            <li>
+              <Link href="/admin/formations" className="text-[#377CF3] hover:underline">
+                Formations en brouillon ({draftsRes.error ? '—' : (draftsRes.count ?? 0)})
+              </Link>
+            </li>
+            <li>
+              <Link href="/admin/satisfaction" className="text-[#377CF3] hover:underline">
+                Satisfaction et évaluations
+              </Link>
+            </li>
+          </ul>
+        </section>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-lg font-semibold text-slate-900">Dernières inscriptions</h2>
-          <div className="mt-4 space-y-3">
-            {(recentEnrollments ?? []).length === 0 ? (
-              <p className="text-sm text-slate-500">Aucune inscription pour l&apos;instant</p>
-            ) : (
-              (recentEnrollments ?? []).map((e: { id: string; user_id: string; progress_percent: number; courses?: { title?: string } | { title?: string }[] | null }) => {
-                const p = profilesMap[e.user_id] as { full_name?: string; first_name?: string; last_name?: string; email?: string } | undefined;
-                const name = [p?.first_name, p?.last_name].filter(Boolean).join(' ') || p?.full_name || p?.email || '—';
-                const c = e.courses;
-                const title = (Array.isArray(c) ? c[0]?.title : c?.title) ?? 'Formation';
-                return (
-                  <Link
-                    key={e.id}
-                    href={`/admin/apprenants/${e.user_id}`}
-                    className="flex items-center justify-between border-b border-slate-100 pb-3 last:border-0 hover:bg-slate-50 -mx-2 px-2 rounded-lg"
-                  >
-                    <div>
-                      <p className="font-medium text-slate-900">{name}</p>
-                      <p className="text-xs text-slate-500">{title}</p>
-                    </div>
-                    <span className="text-sm font-medium text-slate-700">{e.progress_percent}%</span>
+        <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-display text-lg font-semibold text-slate-900">Prochaines sessions</h2>
+          {upcomingRows.length === 0 ? (
+            <p className="mt-3 text-sm text-slate-500">
+              Aucune session listée. Si le module sessions n’est pas encore disponible, les tables correspondantes ne sont pas accessibles.
+            </p>
+          ) : (
+            <ul className="mt-3 space-y-2">
+              {upcomingRows.map((s) => (
+                <li key={s.id}>
+                  <Link href={`/admin/sessions/${s.id}`} className="flex justify-between text-sm hover:text-[#377CF3]">
+                    <span>{s.name}</span>
+                    <span className="text-slate-500">{s.starts_on ?? s.status}</span>
                   </Link>
-                );
-              })
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-10">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-lg font-semibold text-slate-900">Actions rapides</h2>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              href="/admin/formations/nouveau"
-              className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                <BookOpen size={20} strokeWidth={1.5} />
-              </div>
-              <span className="font-medium">Créer une formation</span>
-            </Link>
-            <Link
-              href="/admin/formations"
-              className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                <BookOpen size={20} strokeWidth={1.5} />
-              </div>
-              <span className="font-medium">Gérer les formations</span>
-            </Link>
-            <Link
-              href="/admin/apprenants"
-              className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                <Users size={20} strokeWidth={1.5} />
-              </div>
-              <span className="font-medium">Voir les apprenants</span>
-            </Link>
-            <Link
-              href="/admin/progression"
-              className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                <TrendingUp size={20} strokeWidth={1.5} />
-              </div>
-              <span className="font-medium">Suivi progression</span>
-            </Link>
-            <Link
-              href="/admin/qualite"
-              className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                <Target size={20} strokeWidth={1.5} />
-              </div>
-              <span className="font-medium">Export Qualiopi</span>
-            </Link>
-            <Link
-              href="/messages"
-              className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                <MessageCircle size={20} strokeWidth={1.5} />
-              </div>
-              <span className="font-medium">Messages</span>
-            </Link>
-          </div>
-        </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </div>
   );

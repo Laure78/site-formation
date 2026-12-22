@@ -120,14 +120,14 @@ export function ImportApprenantsForm({ courses, compact = false }: Props) {
           ) : null}
           <p className={`${compact ? '' : 'mt-1 '}text-sm text-slate-600`}>
             {compact ? (
-              <>CSV : colonnes email, prénom, nom — max 50 lignes, une invitation par ligne.</>
+              <>CSV : colonnes email, prénom, nom — max 500 lignes, une invitation par ligne.</>
             ) : (
               <>
                 CSV Excel (séparateur <code className="rounded bg-slate-100 px-1">;</code> ou{' '}
                 <code className="rounded bg-slate-100 px-1">,</code>) — colonnes{' '}
                 <code className="rounded bg-slate-100 px-1">email</code>,{' '}
                 <code className="rounded bg-slate-100 px-1">prenom</code>,{' '}
-                <code className="rounded bg-slate-100 px-1">nom</code>. Max 50 lignes. L’import affiche d’abord
+                <code className="rounded bg-slate-100 px-1">nom</code>. Max 500 lignes. L’import affiche d’abord
                 un aperçu : aucun e-mail n’est envoyé tant que vous n’avez pas confirmé.
               </>
             )}

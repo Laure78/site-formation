@@ -28,6 +28,9 @@ import {
   spreadsheetDownloadUrl,
 } from '@/lib/lesson-types';
 import { escapeHtml } from '@/lib/contact-form-validation';
+import { LessonBlocksView } from '@/components/lms/blocks/LessonBlocksView';
+import { QuizPlayer } from '@/components/lms/QuizPlayer';
+import type { LessonBlock } from '@/lib/lms/blocks';
 
 function plainTextToSafeHtml(text: string): string {
   return escapeHtml(text).replace(/\n/g, '<br />');
@@ -60,6 +63,7 @@ interface Lesson {
   duration_minutes?: number;
   content_url?: string | null;
   content_text?: string | null;
+  blocks?: LessonBlock[] | null;
 }
 
 interface Module {
@@ -77,6 +81,7 @@ interface Props {
   userId: string;
   progressPercent: number;
   lessonResources?: Record<string, LessonResource[]>;
+  previewMode?: boolean;
 }
 
 export function CourseViewer({
@@ -86,6 +91,7 @@ export function CourseViewer({
   enrollmentId,
   progressPercent,
   lessonResources = {},
+  previewMode = false,
 }: Props) {
   const router = useRouter();
   const allLessons = modules.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleTitle: m.title })));
@@ -166,7 +172,7 @@ export function CourseViewer({
   // Progression silencieuse : après 5 s de consultation (sans bouton)
   const viewedRef = useRef<Set<string>>(new Set());
   useEffect(() => {
-    if (!selectedLessonId || !enrollmentId || completedLessonIds.includes(selectedLessonId)) {
+    if (previewMode || !selectedLessonId || !enrollmentId || completedLessonIds.includes(selectedLessonId)) {
       return;
     }
     if (viewedRef.current.has(selectedLessonId)) return;
@@ -372,7 +378,13 @@ export function CourseViewer({
               </h2>
 
               <div className="mt-8 min-h-[200px]">
-                {selectedLesson.type === 'video' && selectedLesson.content_url ? (
+                {selectedLesson.blocks && selectedLesson.blocks.length > 0 ? (
+                  <LessonBlocksView
+                    blocks={selectedLesson.blocks}
+                    lessonId={selectedLesson.id}
+                    previewMode={previewMode}
+                  />
+                ) : selectedLesson.type === 'video' && selectedLesson.content_url ? (
                   <YouTubeOrVideoEmbed url={selectedLesson.content_url} />
                 ) : selectedLesson.type === 'video' ? (
                   <div className="rounded-xl bg-slate-100 p-12 text-center">
@@ -436,9 +448,7 @@ export function CourseViewer({
                     title={selectedLesson.title}
                   />
                 ) : selectedLesson.type === 'quiz' ? (
-                  <div className="rounded-xl bg-slate-100 p-12 text-center">
-                    <p className="text-slate-500">Quiz (à implémenter)</p>
-                  </div>
+                  <QuizPlayer lessonId={selectedLesson.id} previewMode={previewMode} />
                 ) : (
                   <div className="rounded-xl bg-slate-100 p-12 text-center">
                     <p className="text-slate-500">Contenu non disponible</p>

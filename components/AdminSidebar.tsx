@@ -24,30 +24,55 @@ import {
   Library,
   Mail,
   Smartphone,
+  FolderOpen,
+  Sparkles,
+  Building2,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { adminSignOutAction } from '@/app/admin/actions';
 
 const NAV_PILOTAGE = [
-  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+  { href: '/admin', label: 'Tableau de bord', icon: LayoutDashboard, exact: true },
+  { href: LINKS.adminSessionsDashboard, label: 'Calendrier / sessions', icon: CalendarDays, exact: false },
+  { href: LINKS.adminSessions, label: 'Sessions', icon: ClipboardList, exact: false },
+  { href: '/admin/progression', label: 'Statistiques', icon: TrendingUp, exact: false },
+] as const;
+
+const NAV_CONTENUS = [
+  { href: '/admin/formations', label: 'Mes formations', icon: BookOpen },
+  { href: '/admin/mediatheque', label: 'Médiathèque', icon: FolderOpen },
+  { href: '/admin/prompts', label: 'Bibliothèque de prompts', icon: Sparkles },
+  { href: LINKS.adminKitsFormateurs, label: 'Kits formateurs', icon: Library },
+] as const;
+
+const NAV_USERS = [
+  { href: '/admin/apprenants', label: 'Apprenants', icon: Users },
+  { href: LINKS.adminFormateurs, label: 'Formateurs', icon: ShieldCheck },
+  { href: LINKS.adminSessionsEntreprises, label: 'Entreprises', icon: Building2 },
+  { href: LINKS.adminInvitations, label: 'Invitations', icon: Mail },
+] as const;
+
+const NAV_SUIVI = [
+  { href: '/admin/progression', label: 'Progression', icon: TrendingUp },
+  { href: LINKS.adminSatisfaction, label: 'Satisfaction', icon: Star },
+  { href: '/admin/qualite', label: 'Qualiopi / Qualité', icon: ShieldCheck },
+] as const;
+
+const NAV_COMM = [
+  { href: LINKS.adminInvitationsHistorique, label: 'Historique des envois', icon: Mail },
+  { href: '/admin/satisfaction/emails', label: 'Modèles d’e-mails', icon: Mail },
+] as const;
+
+const NAV_ORG = [
   { href: LINKS.adminMonEspace, label: 'Organisation', icon: CalendarDays, exact: false },
   { href: LINKS.adminProspection, label: 'Prospection', icon: Target, exact: false },
   { href: LINKS.adminCandidatures, label: 'Candidatures', icon: UserPlus, exact: false },
   { href: LINKS.adminRecrutementCandidats, label: 'Recrutement formateurs', icon: UserSearch, exact: false },
-  { href: LINKS.adminFormateurs, label: 'Formateurs extranet', icon: ShieldCheck, exact: false },
 ] as const;
 
-const NAV_PLATFORM = [
+const NAV_SETTINGS = [
   { href: '/admin/disponibilites', label: 'Disponibilités', icon: Clock },
-  { href: '/admin/formations', label: 'Formations', icon: BookOpen },
-  { href: LINKS.adminSessions, label: 'Sessions de formation', icon: ClipboardList },
-  { href: LINKS.adminSatisfaction, label: 'Satisfaction & Avis', icon: Star },
-  { href: '/admin/apprenants', label: 'Apprenants', icon: Users },
-  { href: LINKS.adminInvitations, label: 'Invitations', icon: Mail },
-  { href: '/admin/progression', label: 'Progression', icon: TrendingUp },
-  { href: '/admin/qualite', label: 'Qualiopi / Qualité', icon: ShieldCheck },
-  { href: LINKS.adminKitsFormateurs, label: 'Kits formateurs', icon: Library },
-  { href: LINKS.adminMfa, label: 'Double authentification', icon: Smartphone },
+  { href: LINKS.adminMfa, label: 'Sécurité / MFA', icon: Smartphone },
 ] as const;
 
 function isActive(pathname: string, href: string, exact?: boolean) {
@@ -102,14 +127,7 @@ export function AdminSidebar({
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
-  const pilotageItems = showOrganisation
-    ? NAV_PILOTAGE
-    : NAV_PILOTAGE.filter(
-        (item) =>
-          item.href !== LINKS.adminMonEspace &&
-          item.href !== LINKS.adminProspection &&
-          item.href !== LINKS.adminCandidatures
-      );
+  const orgItems = showOrganisation ? NAV_ORG : [];
 
   return (
     <>
@@ -160,39 +178,38 @@ export function AdminSidebar({
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Navigation admin">
-          <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
-            Pilotage
-          </p>
-          <ul className="space-y-1">
-            {pilotageItems.map((item) => (
-              <li key={item.href}>
-                <NavLink
-                  href={item.href}
-                  label={item.label}
-                  icon={item.icon}
-                  active={isActive(pathname, item.href, 'exact' in item ? item.exact : false)}
-                  onNavigate={close}
-                />
-              </li>
-            ))}
-          </ul>
-
-          <p className="mb-2 mt-7 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
-            Plateforme
-          </p>
-          <ul className="space-y-1">
-            {NAV_PLATFORM.map((item) => (
-              <li key={item.href}>
-                <NavLink
-                  href={item.href}
-                  label={item.label}
-                  icon={item.icon}
-                  active={isActive(pathname, item.href)}
-                  onNavigate={close}
-                />
-              </li>
-            ))}
-          </ul>
+          {(
+            [
+              ['Pilotage', NAV_PILOTAGE],
+              ['Contenus pédagogiques', NAV_CONTENUS],
+              ['Utilisateurs', NAV_USERS],
+              ['Suivi pédagogique', NAV_SUIVI],
+              ['Communication', NAV_COMM],
+              ['Organisation', orgItems],
+              ['Paramètres', NAV_SETTINGS],
+            ] as const
+          ).map(([title, items]) =>
+            items.length === 0 ? null : (
+              <div key={title} className="mb-6">
+                <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+                  {title}
+                </p>
+                <ul className="space-y-1">
+                  {items.map((item) => (
+                    <li key={`${title}-${item.href}`}>
+                      <NavLink
+                        href={item.href}
+                        label={item.label}
+                        icon={item.icon}
+                        active={isActive(pathname, item.href, 'exact' in item ? Boolean(item.exact) : false)}
+                        onNavigate={close}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          )}
         </nav>
 
         <div className="shrink-0 space-y-1 border-t border-slate-200/70 bg-[#EEF1F4]/80 p-3">

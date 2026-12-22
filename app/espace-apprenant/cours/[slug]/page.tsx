@@ -4,11 +4,19 @@ import { redirect } from 'next/navigation';
 import { CourseViewer } from './CourseViewer';
 import { SessionLogger } from '@/components/SessionLogger';
 import { userHasCourseAccess } from '@/lib/lms-access';
+import { getProfile, isStaffRole } from '@/lib/auth';
+import { publishedBlocksForLearner } from '@/lib/lms/lesson-document';
+import { stripBlocksForLearner } from '@/lib/lms/blocks';
 
 export default async function CoursPage({
   params,
-}: { params: Promise<{ slug: string }> }) {
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string }>;
+}) {
   const { slug } = await params;
+  const sp = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/auth/connexion?next=/espace-apprenant');
@@ -34,6 +42,9 @@ export default async function CoursPage({
     redirect(`/formations?course=${course.id}`);
   }
 
+  const profile = await getProfile(user.id);
+  const previewMode = sp.preview === '1' && Boolean(profile?.role && isStaffRole(profile.role));
+
   const { data: modules } = await supabase
     .from('modules')
     .select(`
@@ -43,7 +54,28 @@ export default async function CoursPage({
     .eq('course_id', course.id)
     .order('order_index');
 
-  const lessonIds = (modules ?? []).flatMap((m) => ((m.lessons ?? []) as { id: string }[]).map((l) => l.id));
+  const safeModules = (modules ?? []).map((m) => ({
+    ...m,
+    lessons: ((m.lessons ?? []) as {
+      id: string;
+      title: string;
+      type: string;
+      order_index: number;
+      duration_minutes?: number;
+      content_url?: string | null;
+      content_text?: string | null;
+    }[]).map((lesson) => {
+      const published = publishedBlocksForLearner(lesson);
+      if (!published) return { ...lesson, blocks: null };
+      return {
+        ...lesson,
+        content_text: null,
+        blocks: stripBlocksForLearner(published),
+      };
+    }),
+  }));
+
+  const lessonIds = safeModules.flatMap((m) => m.lessons.map((l) => l.id));
   const { data: resources } =
     lessonIds.length > 0
       ? await supabase
@@ -71,19 +103,29 @@ export default async function CoursPage({
 
   const completedIds = new Set((progress ?? []).filter((p) => p.completed).map((p) => p.lesson_id));
 
-  const moduleIds = (modules ?? []).map((m) => m.id);
+  const moduleIds = safeModules.map((m) => m.id);
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <SessionLogger modulesConsulted={moduleIds} />
+      {previewMode ? (
+        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">
+          Mode prévisualisation — aucune progression n’est enregistrée.{' '}
+          <a href={`/admin/formations/${course.id}`} className="font-semibold underline">
+            Quitter l’aperçu
+          </a>
+        </div>
+      ) : (
+        <SessionLogger modulesConsulted={moduleIds} />
+      )}
       <CourseViewer
         course={course}
-        modules={modules ?? []}
+        modules={safeModules}
         completedLessonIds={Array.from(completedIds)}
-        enrollmentId={enrollment?.id}
+        enrollmentId={previewMode ? undefined : enrollment?.id}
         userId={user.id}
         progressPercent={enrollment?.progress_percent ?? 0}
         lessonResources={resourcesByLesson}
+        previewMode={previewMode}
       />
     </div>
   );

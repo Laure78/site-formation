@@ -8,6 +8,10 @@ import { SupprimerInscriptionButton } from './SupprimerInscriptionButton';
 import { SatisfactionJ1TestButton } from './SatisfactionJ1TestButton';
 import { formatSatisfactionReminderAdminLabel } from '@/lib/satisfaction-reminder-logic';
 import { RenvoyerInvitationButton } from '../RenvoyerInvitationButton';
+import {
+  EnrollmentStatusButton,
+  SuspendAccountButton,
+} from '@/components/admin/apprenants/LearnerAccessButtons';
 
 export default async function AdminApprenantProfilPage({
   params,
@@ -144,6 +148,9 @@ export default async function AdminApprenantProfilPage({
             <dd className="font-medium text-slate-900">{accountStatus}</dd>
           </div>
         </dl>
+        <div className="mt-4">
+          <SuspendAccountButton userId={id} disabled={accountStatus === 'disabled'} />
+        </div>
         {(invitations ?? []).length > 0 ? (
           <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-100">
             {invitations.map((inv) => {
@@ -232,6 +239,11 @@ export default async function AdminApprenantProfilPage({
                         Voir détail
                       </Link>
                       <ResetProgressionButton userId={id} courseId={e.course_id} courseTitle={title} />
+                      <EnrollmentStatusButton
+                        userId={id}
+                        courseId={e.course_id}
+                        cancelled={(e as { status?: string }).status === 'cancelled'}
+                      />
                       <SupprimerInscriptionButton userId={id} courseId={e.course_id} courseTitle={title} />
                     </div>
                   </div>

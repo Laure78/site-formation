@@ -4,7 +4,16 @@ import { listTrainingCompanies } from '@/lib/training-ops/companies';
 import { createCompanyAction } from '../actions';
 
 export default async function SessionsEntreprisesPage() {
-  const companies = await listTrainingCompanies().catch(() => []);
+  let companies: Awaited<ReturnType<typeof listTrainingCompanies>> = [];
+  let loadError: string | null = null;
+  try {
+    companies = await listTrainingCompanies();
+  } catch (e) {
+    loadError =
+      e instanceof Error
+        ? e.message
+        : 'Impossible de charger les entreprises (tables sessions absentes).';
+  }
 
   return (
     <div className="p-4 md:p-8">
@@ -17,6 +26,12 @@ export default async function SessionsEntreprisesPage() {
       <p className="mt-1 text-sm text-slate-600">
         Base dédiée aux clients formation — distincte du CRM Prospection.
       </p>
+
+      {loadError ? (
+        <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          Donnée indisponible. {loadError}
+        </p>
+      ) : null}
 
       <form
         action={createCompanyAction}

@@ -24,6 +24,7 @@ import {
 import { SyncCatalogueLmsButton } from './SyncCatalogueLmsButton';
 import { EnrollLaureAllButton } from './EnrollLaureAllButton';
 import { deleteFormationAction, reorderFormationsAction } from './actions';
+import { duplicateCourseAction } from './lesson-actions';
 
 export type AdminFormationCard = {
   id: string;
@@ -85,6 +86,7 @@ export function FormationsAdminList({
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
 
   useEffect(() => {
     setOrdered(initialFormations);
@@ -471,13 +473,30 @@ export function FormationsAdminList({
                     >
                       <Eye size={18} strokeWidth={1.5} />
                     </Link>
-                    <span
-                      className="rounded-lg p-2 opacity-40"
-                      title="Dupliquer — bientôt"
-                      aria-hidden
+                    <button
+                      type="button"
+                      className="rounded-lg p-2 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40"
+                      title="Dupliquer la formation"
+                      aria-label={`Dupliquer ${f.title}`}
+                      disabled={duplicatingId === f.id}
+                      onClick={() => {
+                        if (!confirm(`Dupliquer « ${f.title} » ? Les apprenants, invitations et progressions ne seront pas copiés.`)) {
+                          return;
+                        }
+                        setDuplicatingId(f.id);
+                        void duplicateCourseAction(f.id).then((res) => {
+                          setDuplicatingId(null);
+                          if (!res.ok) {
+                            setMessage(res.error);
+                            return;
+                          }
+                          router.push(`/admin/formations/${res.id}`);
+                          router.refresh();
+                        });
+                      }}
                     >
                       <Copy size={18} strokeWidth={1.5} />
-                    </span>
+                    </button>
                     <Link
                       href={`/espace-apprenant/cours/${f.slug}`}
                       target="_blank"

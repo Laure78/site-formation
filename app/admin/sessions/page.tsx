@@ -317,9 +317,45 @@ export default async function AdminSessionsPage({
       </div>
 
       {totalPages > 1 ? (
-        <p className="mt-4 text-sm text-slate-600">
-          Page {page} / {totalPages} — {total} session{total > 1 ? 's' : ''}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+          {page > 1 ? (
+            <Link
+              href={`${LINKS.adminSessions}?${new URLSearchParams({
+                ...(q ? { q } : {}),
+                ...(programId ? { programId } : {}),
+                ...(companyId ? { companyId } : {}),
+                ...(status !== 'all' ? { status } : {}),
+                ...(modality !== 'all' ? { modality } : {}),
+                ...(year ? { year: String(year) } : {}),
+                ...(archived !== 'exclude' ? { archived } : {}),
+                page: String(page - 1),
+              }).toString()}`}
+              className="rounded-lg border border-slate-200 px-3 py-1.5"
+            >
+              Précédent
+            </Link>
+          ) : null}
+          <span>
+            Page {page} / {totalPages} — {total} session{total > 1 ? 's' : ''}
+          </span>
+          {page < totalPages ? (
+            <Link
+              href={`${LINKS.adminSessions}?${new URLSearchParams({
+                ...(q ? { q } : {}),
+                ...(programId ? { programId } : {}),
+                ...(companyId ? { companyId } : {}),
+                ...(status !== 'all' ? { status } : {}),
+                ...(modality !== 'all' ? { modality } : {}),
+                ...(year ? { year: String(year) } : {}),
+                ...(archived !== 'exclude' ? { archived } : {}),
+                page: String(page + 1),
+              }).toString()}`}
+              className="rounded-lg border border-slate-200 px-3 py-1.5"
+            >
+              Suivant
+            </Link>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

@@ -6,6 +6,6 @@ export function csvSafeCell(value: string | number | null | undefined): string {
   if (value == null) return '';
   const raw = String(value);
   const guarded = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
-  if (/[",\n\r]/.test(guarded)) return `"${guarded.replace(/"/g, '""')}"`;
+  if (/[",;\n\r]/.test(guarded)) return `"${guarded.replace(/"/g, '""')}"`;
   return guarded;
 }

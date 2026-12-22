@@ -15,14 +15,25 @@ export async function userHasCourseAccess(
 
   if (!profile || !isAccountActive(profile.account_status as string | null | undefined)) return false;
 
-  const { data: enrollment } = await supabase
+  const enrollmentQuery = await supabase
     .from('enrollments')
-    .select('id')
+    .select('id, status')
     .eq('user_id', userId)
     .eq('course_id', courseId)
     .maybeSingle();
 
-  if (enrollment) return true;
+  let enrollment = enrollmentQuery.data as { id: string; status?: string } | null;
+  if (enrollmentQuery.error) {
+    const fallback = await supabase
+      .from('enrollments')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('course_id', courseId)
+      .maybeSingle();
+    enrollment = fallback.data as { id: string } | null;
+  }
+
+  if (enrollment && enrollment.status !== 'cancelled') return true;
 
   const role = profile?.role as UserRole | undefined;
   return !!role && isStaffRole(role);

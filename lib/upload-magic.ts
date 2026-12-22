@@ -77,6 +77,9 @@ export function fileMatchesDeclaredType(ext: string, bytes: ArrayBuffer | Uint8A
     case 'pdf':
       return startsWith(buf, PDF);
     case 'docx':
+    case 'xlsx':
+    case 'pptx':
+    case 'zip':
       return startsWith(buf, ZIP);
     case 'doc':
       return startsWith(buf, OLE);
@@ -87,6 +90,12 @@ export function fileMatchesDeclaredType(ext: string, bytes: ArrayBuffer | Uint8A
       return isMp4(buf);
     case 'webm':
       return startsWith(buf, WEBM);
+    case 'mp3':
+      return asciiAt(buf, 0, 'ID3') || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0);
+    case 'wav':
+      return startsWith(buf, RIFF) && asciiAt(buf, 8, 'WAVE');
+    case 'ogg':
+      return asciiAt(buf, 0, 'OggS');
     default:
       return false;
   }

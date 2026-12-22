@@ -7,13 +7,12 @@ import {
   AdminApprenantsActionsPanel,
   AdminApprenantsAdvancedToggle,
 } from '@/components/admin/apprenants/AdminApprenantsActionsPanel';
-import { ApprenantsListTable } from '@/components/admin/apprenants/ApprenantsListTable';
+import { ApprenantsDirectory } from '@/components/admin/apprenants/ApprenantsDirectory';
 import { LmsAutomationSettingsCard } from '@/components/admin/apprenants/LmsAutomationSettingsCard';
 import { getLmsAutomationSettings } from '@/lib/lms-automation-settings';
 import {
   formatAdminShortDate,
   getApprenantAccessBadge,
-  type ApprenantListRow,
 } from '@/lib/admin/apprenants-dashboard';
 import { ExportApprenantsButton } from './ExportApprenantsButton';
 import { RenvoyerInvitationButton } from './RenvoyerInvitationButton';
@@ -90,7 +89,7 @@ export default async function AdminApprenantsPage() {
     return display === 'pending' || display === 'expired' || display === 'send_failed';
   });
 
-  const rows: ApprenantListRow[] = (profiles ?? []).map((p) => {
+  const rows = (profiles ?? []).map((p) => {
     const accountStatus = (p as { account_status?: string }).account_status;
     const name =
       [(p as { first_name?: string }).first_name, (p as { last_name?: string }).last_name]
@@ -103,13 +102,24 @@ export default async function AdminApprenantsPage() {
       ? courseTitleById[pending.formation_id] ?? '—'
       : '—';
 
+    const enrollments = enrollmentsByUser[p.id] ?? [];
+    const avgProgress =
+      enrollments.length > 0
+        ? Math.round(enrollments.reduce((s, e) => s + (e.progress ?? 0), 0) / enrollments.length)
+        : 0;
     return {
       id: p.id,
       name,
       email: p.email ?? '—',
       createdLabel: formatAdminShortDate(p.created_at),
-      enrollments: enrollmentsByUser[p.id] ?? [],
+      createdAt: p.created_at ?? '',
+      enrollments,
       lastActivityLabel: formatAdminShortDate(lastActivityByUser[p.id]),
+      lastActivityAt: lastActivityByUser[p.id] ?? null,
+      neverConnected: !lastActivityByUser[p.id],
+      formationCount: enrollments.length,
+      avgProgress,
+      accountStatus: accountStatus ?? '',
       access: getApprenantAccessBadge(accountStatus),
       showResend: accountStatus === 'invited' && Boolean(pending),
       pendingInvitation:
@@ -125,6 +135,8 @@ export default async function AdminApprenantsPage() {
   const total = profiles?.length ?? 0;
   const activeCount = (profiles ?? []).filter((p) => (p as { account_status?: string }).account_status === 'active').length;
   const invitedCount = (profiles ?? []).filter((p) => (p as { account_status?: string }).account_status === 'invited').length;
+  const neverConnectedCount = rows.filter((r) => r.neverConnected).length;
+  const suspendedCount = (profiles ?? []).filter((p) => (p as { account_status?: string }).account_status === 'disabled').length;
   const lmsAutomation = await getLmsAutomationSettings().catch(() => null);
 
   return (
@@ -137,10 +149,12 @@ export default async function AdminApprenantsPage() {
         <ExportApprenantsButton />
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <StatCard label="Total" value={total} />
         <StatCard label="Comptes actifs" value={activeCount} tone="emerald" />
-        <StatCard label="En attente" value={invitedCount} tone="amber" />
+        <StatCard label="Invitations en attente" value={invitedCount} tone="amber" />
+        <StatCard label="Jamais connectés" value={neverConnectedCount} />
+        <StatCard label="Suspendus" value={suspendedCount} tone="rose" />
         <StatCard
           label="Invitations ouvertes"
           value={invitationsError ? '—' : pendingInvitations.length}
@@ -159,7 +173,7 @@ export default async function AdminApprenantsPage() {
           </h2>
           <span className="text-sm text-slate-500">{total} profil{total > 1 ? 's' : ''}</span>
         </div>
-        <ApprenantsListTable rows={rows} />
+        <ApprenantsDirectory rows={rows} courses={courses ?? []} />
       </section>
 
       {invitationsError ? (

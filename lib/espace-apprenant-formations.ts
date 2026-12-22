@@ -16,13 +16,32 @@ function unwrapCourse<T>(raw: T | T[] | null | undefined): T | null {
 export async function getApprenantFormations(userId: string): Promise<ApprenantFormationCard[]> {
   const supabase = await createClient();
 
-  const { data: enrollments } = await supabase
+  const enrollmentQuery = await supabase
     .from('enrollments')
-    .select('course_id, progress_percent, created_at, courses(id, slug, title, image_url)')
+    .select('course_id, progress_percent, created_at, status, courses(id, slug, title, image_url)')
     .eq('user_id', userId)
     .order('created_at', { ascending: false });
 
-  if (!enrollments?.length) return [];
+  let enrollments = enrollmentQuery.data as
+    | {
+        course_id: string;
+        progress_percent: number;
+        created_at: string;
+        status?: string;
+        courses: unknown;
+      }[]
+    | null;
+  if (enrollmentQuery.error) {
+    const fallback = await supabase
+      .from('enrollments')
+      .select('course_id, progress_percent, created_at, courses(id, slug, title, image_url)')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false });
+    enrollments = (fallback.data ?? []) as typeof enrollments;
+  }
+
+  enrollments = (enrollments ?? []).filter((e) => e.status !== 'cancelled');
+  if (!enrollments.length) return [];
 
   const courseIds = enrollments.map((e) => e.course_id);
 

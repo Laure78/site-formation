@@ -395,6 +395,8 @@ export const LINKS = {
   espaceApprenant: '/espace-apprenant',
   /** Bibliothèque de supports LMS (privé, hors SEO) */
   espaceApprenantSupports: '/espace-apprenant/supports',
+  /** Prompts IA des formations inscrites (privé, hors SEO) */
+  espaceApprenantPrompts: '/espace-apprenant/prompts',
   /** Extranet formateurs indépendants (privé, hors SEO) */
   /** Entrée extranet — redirige vers Mes interventions. */
   espaceFormateurs: '/espace-formateurs',

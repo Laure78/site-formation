@@ -22,7 +22,7 @@ export function FileUploadButton({ accept, onUrl }: Props) {
     try {
       const formData = new FormData();
       formData.set('file', file);
-      formData.set('folder', 'lessons');
+      formData.set('folder', 'cours');
       const res = await fetch('/api/upload', { method: 'POST', body: formData });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Erreur upload');
