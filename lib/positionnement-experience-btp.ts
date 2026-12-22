@@ -89,7 +89,7 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
     id: 'louis-ndam',
     prenom: 'Louis',
     nom: 'N.',
-    expertise: 'Pilotage de projets et maîtrise des risques',
+    expertise: 'Pilotage de projets BTP et gestion des risques avec l’IA',
     bullets: [
       'Plus de 10 ans d’expérience dans le pilotage de projets complexes.',
       'Expérience sur le Grand Paris Express.',
