@@ -27,14 +27,14 @@ export function AccueilHeroSection() {
   return (
     <section id="accueil-hero" className={styles.hero} aria-labelledby="titre-accueil">
       <div className={styles.inner}>
+        <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
+        <h1 id="titre-accueil" className={styles.heroTitle}>
+          <span className={styles.heroTitleLine1}>{ACCUEIL_HERO_H1_LINE1}</span>
+          {' '}
+          <span className={styles.heroTitleLine2}>{ACCUEIL_HERO_H1_LINE2}</span>
+        </h1>
         <div className={styles.heroGrid}>
           <div>
-            <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
-            <h1 id="titre-accueil" className={styles.heroTitle}>
-              <span className={styles.heroTitleLine1}>{ACCUEIL_HERO_H1_LINE1}</span>
-              {' '}
-              <span className={styles.heroTitleLine2}>{ACCUEIL_HERO_H1_LINE2}</span>
-            </h1>
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
             <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
             <div className={styles.actions}>

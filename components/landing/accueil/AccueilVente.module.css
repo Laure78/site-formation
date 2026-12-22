@@ -28,8 +28,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .08em;
-  overflow-wrap: normal;
+  gap: .06em;
+  max-width: 18em;
+  overflow-wrap: break-word;
   text-wrap: pretty;
 }
 .heroTitleLine1,
@@ -38,6 +39,8 @@
 }
 .heroTitleLine1 { color: #081a3d; }
 .heroTitleLine2 { color: #377cf3; }
+.hero .heroGrid { margin-top: 1.15rem; }
+.hero .lead { margin-top: 0; }
 .page h2 { font-size: clamp(1.47rem, 1.1rem + 1.2vw, 2rem); }
 .page h3 { font-size: 1.16rem; }
 .inner {
