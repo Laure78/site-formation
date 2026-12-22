@@ -10,7 +10,7 @@ export const FORMATEUR_CATALOGUE_TEASER_SPECIALTY: Record<FormateurId, string> =
   'marc-delcourt': 'Gestion, prix de revient et trésorerie.',
   'manuel-gomez': 'Intelligence artificielle appliquée aux métiers du bâtiment et des travaux publics.',
   'christophe-delgery': 'Appels d’offres, conformité, automatisation et agents IA.',
-  'louis-ndam': 'IA générative et management de projet (CNFPT).',
+  'louis-ndam': 'IA générative et management de projet.',
 };
 
 export function getFormateursCatalogueTeaserProfiles(): readonly FormateurProfile[] {
