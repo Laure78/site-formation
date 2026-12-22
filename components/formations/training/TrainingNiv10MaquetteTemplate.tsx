@@ -8,6 +8,7 @@ import { TrainingContinueSection } from '@/components/formations/training/Traini
 import { TrainingMaquetteMarketing } from '@/components/formations/training/TrainingMaquetteMarketing';
 import { Niv10ApplicationsSection } from '@/components/formations/training/niv10-maquette/Niv10ApplicationsSection';
 import { Niv10RelevesHeuresCasSection } from '@/components/formations/training/niv10-maquette/Niv10RelevesHeuresCasSection';
+import { Niv10ApplicationsDemoSection } from '@/components/formations/training/niv10-maquette/Niv10ApplicationsDemoSection';
 import { Niv10ProgrammeSection } from '@/components/formations/training/niv10-maquette/Niv10ProgrammeSection';
 import { Niv10LivrablesSection } from '@/components/formations/training/niv10-maquette/Niv10LivrablesSection';
 import { Niv10FormateurSection } from '@/components/formations/training/niv10-maquette/Niv10FormateurSection';
@@ -97,6 +98,7 @@ export async function TrainingNiv10MaquetteTemplate({
       <div className="mx-auto max-w-[80rem] space-y-14 ofc-px py-12 sm:space-y-16">
         <Niv10ApplicationsSection />
         <Niv10RelevesHeuresCasSection />
+        <Niv10ApplicationsDemoSection />
       </div>
 
       <TrainingPageLayout sidebar={null}>

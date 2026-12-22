@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { buildSiteSearchDocuments } from '../lib/site-search/build-index';
 import { createSiteSearchEngine } from '../lib/site-search/engine';
-import { canonicalizePublicHref } from '../lib/site-search/href';
+import { canonicalizeSearchHref } from '../lib/site-search/href';
 import { expandBtpQuery } from '../lib/site-search/synonyms';
 import { clampSearchQuery, normalizeSearchText } from '../lib/site-search/normalize';
 
@@ -33,7 +33,7 @@ function section(name: string) {
 section('index public');
 assert.ok(documents.length >= 40, `index trop petit (${documents.length})`);
 for (const doc of documents) {
-  assert.equal(canonicalizePublicHref(doc.href), doc.href, `href non canonique : ${doc.href}`);
+  assert.equal(canonicalizeSearchHref(doc.href), doc.href, `href non canonique : ${doc.href}`);
   assert.ok(!doc.href.startsWith('/admin'), doc.href);
   assert.ok(!doc.href.startsWith('/espace-apprenant'), doc.href);
   assert.ok(!doc.href.startsWith('/api'), doc.href);
@@ -133,6 +133,23 @@ assert.equal(nantesTop[0], '/formation-ia-btp-nantes');
 assert.ok(!nantesTop.includes('/formation-ia-btp-yvelines-78'), 'Nantes ne doit pas matcher Mantes-la-Jolie');
 assert.equal(topHrefs('Formation IA Bordeaux', 3)[0], '/formation-ia-btp-bordeaux');
 assert.equal(topHrefs('Formation IA Rennes', 3)[0], '/formation-ia-btp-rennes');
+
+section('démos applications métier');
+assert.ok(hrefs.has('https://app.laureolivie.fr/'));
+assert.ok(hrefs.has('https://app.laureolivie.fr/outils/releve-heures'));
+assertTopIncludes('relevé d’heures', ['https://app.laureolivie.fr/outils/releve-heures']);
+assertTopIncludes('planning chantier', ['https://app.laureolivie.fr/outils/planning'], 8);
+assertTopIncludes('application métier', [
+  'https://app.laureolivie.fr/',
+  'https://app.laureolivie.fr/outils/releve-heures',
+  'https://app.laureolivie.fr/outils/planning',
+  'https://app.laureolivie.fr/outils/devis',
+  'https://app.laureolivie.fr/outils/analyse-documents',
+]);
+const demoDoc = documents.find((doc) => doc.href === 'https://app.laureolivie.fr/outils/devis');
+assert.ok(demoDoc, 'démo devis indexée');
+assert.equal(demoDoc.kind, 'demo');
+assert.match(demoDoc.title.toLowerCase(), /démo interactive/);
 
 section('cas limites');
 assert.equal(engine.search('', { limit: 8 }).results.length, 0);

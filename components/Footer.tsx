@@ -10,6 +10,7 @@ import { QualiopiBadge } from '@/components/QualiopiLogo';
 import { requestCookieConsentDialog } from '@/lib/cookie-consent';
 import { IMAGE_QUALITY_DEFAULT } from '@/lib/image-props';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
+import { isAppDemoHref } from '@/lib/external-site-urls';
 import { LINKS } from '@/lib/internal-links';
 import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
 import { LINKEDIN_PROFILE_ARIA } from '@/lib/linkedin-profile';
@@ -43,9 +44,20 @@ function isExternalHref(href: string): boolean {
 function FooterNavLink({ item }: { item: NavItem }) {
   if (isExternalHref(item.href)) {
     return (
-      <ExternalLinkAnchor href={item.href} className={FOOTER_LINK_CLASS} title={item.title}>
+      <ExternalLinkAnchor
+        href={item.href}
+        className={FOOTER_LINK_CLASS}
+        title={item.title}
+        {...(isAppDemoHref(item.href)
+          ? {
+              'data-demo-btp-click': '',
+              'data-tool-id': 'toutes_les_demos',
+              'data-placement': 'footer',
+            }
+          : {})}
+      >
         {item.label}
-        <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
+        <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
       </ExternalLinkAnchor>
     );
   }

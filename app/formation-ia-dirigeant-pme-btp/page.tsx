@@ -36,6 +36,8 @@ import { VousEtesPlutotEncart } from '@/components/landing/VousEtesPlutotEncart'
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { ParcoursEncadrerIaBlock } from '@/components/formations/ParcoursEncadrerIaBlock';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 
 export const revalidate = 3600;
 const PATH = LINKS.formationIaDirigeantPmeBtp;
@@ -540,6 +542,8 @@ export default function FormationIaDirigeantPmeBtpPage() {
             {SITE_CONFIG.email}{sitePhoneDisplaySuffix()}
           </p>
         </section>
+
+        <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.dirigeantPme} />
 
         <ParcoursEncadrerIaBlock />
 

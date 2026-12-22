@@ -2,6 +2,10 @@
  * Sous-menu « Ressources » — guides, prompts, skills, tutoriels, blog, outils et charte IA.
  */
 import type { HeaderNavLink } from '@/lib/header-nav';
+import {
+  APPLICATIONS_METIER_BTP,
+  APPLICATIONS_METIER_BTP_HUB,
+} from '@/lib/applications-metier-btp';
 import { LINKS } from '@/lib/internal-links';
 
 /** Entrées du menu déroulant Ressources (ordre d’affichage desktop + mobile). */
@@ -35,6 +39,29 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
     href: LINKS.blog,
     label: 'Blog',
     title: 'Articles IA BTP — méthodes et cas d’usage',
+  },
+  {
+    href: APPLICATIONS_METIER_BTP_HUB.href,
+    label: APPLICATIONS_METIER_BTP_HUB.title,
+    title: APPLICATIONS_METIER_BTP_HUB.subtitle,
+    description: APPLICATIONS_METIER_BTP_HUB.subtitle,
+    featured: true,
+    icon: 'apps',
+    demoToolId: 'toutes_les_demos',
+    children: [
+      ...APPLICATIONS_METIER_BTP.map((tool) => ({
+        href: tool.href,
+        label: tool.title,
+        title: tool.description,
+        demoToolId: tool.id,
+      })),
+      {
+        href: APPLICATIONS_METIER_BTP_HUB.href,
+        label: `${APPLICATIONS_METIER_BTP_HUB.seeAllLabel} →`,
+        title: APPLICATIONS_METIER_BTP_HUB.subtitle,
+        demoToolId: 'toutes_les_demos',
+      },
+    ],
   },
   {
     href: LINKS.outilsIaBtp,

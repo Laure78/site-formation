@@ -16,6 +16,8 @@ import {
   type MissionMoeTag,
 } from '@/lib/guide-moe-ia-content';
 import { LINKS } from '@/lib/internal-links';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 import { PHOTOS } from '@/lib/photos';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
 import { buildGuideMoeIaUnifiedGraphJsonLd } from '@/lib/schema-guide-moe-ia-jsonld';
@@ -338,6 +340,12 @@ export default function GuideMaitriseOeuvreIaPage() {
       <div className="ofc-band border-t border-slate-200">
         <div className="ofc-section-inner">
           <FormationAssocieeMoeLigne />
+        </div>
+      </div>
+
+      <div className="ofc-band">
+        <div className="ofc-section-inner">
+          <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.maitriseOeuvre} />
         </div>
       </div>
 

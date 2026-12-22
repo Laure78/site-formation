@@ -8,7 +8,7 @@ export type ContentUpdatedDate = `${number}-${string}-${string}`;
 
 /** Pages piliers — clé = chemin absolu du site. */
 export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
-  '/': '2026-12-22',
+  '/': '2026-12-23',
   '/formation-ia-btp': '2026-12-21',
   '/formations': '2026-12-22',
   '/formations/ia-batiment-travaux-publics': '2026-12-21',
@@ -31,7 +31,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formations/assistants-ia-personnalises-btp': '2026-12-21',
   '/formations/automatiser-ses-taches-ia-btp': '2026-12-21',
   '/formations/agents-ia-autonomes-btp': '2026-12-22',
-  '/formation-ia-conducteur-de-travaux': '2026-12-22',
+  '/formation-ia-conducteur-de-travaux': '2026-12-23',
   '/formateurs': '2026-12-21',
   '/formateurs/marc-d': '2026-12-18',
   '/formateurs/manuel-g': '2026-12-18',

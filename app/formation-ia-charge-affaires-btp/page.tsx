@@ -38,6 +38,8 @@ import {
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-charge-affaires-btp';
@@ -587,6 +589,8 @@ export default function FormationIaChargeAffairesBtpPage() {
             <PublicPhoneCta className="inline-flex items-center rounded-lg border border-slate-300 px-5 py-3 font-medium text-slate-800 hover:bg-slate-50" />
           </div>
         </section>
+
+        <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.chargeAffaires} />
 
         <RelatedLinks path={PATH} className="mt-14 !px-0" tone="transparent" />
 

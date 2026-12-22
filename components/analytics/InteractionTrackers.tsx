@@ -5,6 +5,8 @@ import { toRdvCalendlyPosition } from '@/lib/calendly-analytics';
 import {
   classifyPdfDownload,
   sendGa4Event,
+  trackDemoBtpClick,
+  trackDemoBtpFormationClick,
   trackDownloadGuide,
   trackEventbriteClick,
 } from '@/lib/ga4-analytics';
@@ -58,6 +60,21 @@ export function InteractionTrackers() {
         // Évite le double comptage si le CTA dédié a déjà émis l’événement.
         if (anchor.dataset?.eventbriteOrigin) return;
         trackEventbriteClick('outbound-link', 'unknown');
+        return;
+      }
+
+      const demoHit = target.closest('a[data-demo-btp-click]') as HTMLAnchorElement | null;
+      if (demoHit) {
+        trackDemoBtpClick(
+          demoHit.dataset.toolId || 'toutes_les_demos',
+          demoHit.dataset.placement || 'unknown',
+        );
+        return;
+      }
+
+      const formationHit = target.closest('[data-demo-btp-formation]') as HTMLElement | null;
+      if (formationHit) {
+        trackDemoBtpFormationClick(formationHit.dataset.placement || 'unknown');
         return;
       }
 

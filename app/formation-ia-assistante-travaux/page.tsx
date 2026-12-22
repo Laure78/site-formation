@@ -28,6 +28,8 @@ import { TARIF_SESSION_DEBUTANT_HT } from '@/lib/tarifs-sessions';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 
 export const revalidate = 3600;
 const PATH = '/formation-ia-assistante-travaux';
@@ -440,6 +442,8 @@ export default function FormationIaAssistanteTravauxPage() {
             marchés et de la qualité de vos relectures.
           </p>
         </section>
+
+        <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.assistanteBtp} />
 
         <section id="faq" className="scroll-mt-24 mt-14">
           <h2 className={METIER_H2}>

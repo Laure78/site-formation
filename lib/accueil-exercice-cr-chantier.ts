@@ -195,7 +195,7 @@ export const EXERCICE_CR_ACTIONS: readonly ExerciceCrAction[] = [
     lot: 'Coordination',
     action: 'Transmettre le planning actualisé à la MOA',
     responsable: 'À préciser',
-    date: 'Demandée : 12/03/2027',
+    date: 'Date demandée : 12/03/2027',
     statut: 'Demandé',
     kind: 'demande',
   },

@@ -10,6 +10,7 @@ import {
 import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
 import { LINKS } from '@/lib/internal-links';
 import { RESSOURCES_LEXIQUE } from '@/lib/ressources-lexique';
+import { APPLICATIONS_METIER_BTP_HUB } from '@/lib/applications-metier-btp';
 import {
   getGuidesLibraryEntries,
   RESSOURCES_GUIDES,
@@ -63,6 +64,8 @@ export type RessourceCatalogEntry = {
   downloadUrl?: string;
   downloadLabel?: string;
   image?: RessourceMiniature;
+  /** Badge d’affichage, s’il doit différer du type (ex. Démo interactive). */
+  badge?: string;
   publishedAt?: string;
   updatedAt?: string;
   featured: boolean;
@@ -408,6 +411,38 @@ function buildSpecialEntries(): RessourceCatalogEntry[] {
       external: false,
       sortOrder: 5,
       primaryAction: 'Ouvrir la veille',
+      status: 'actif',
+      safetyLevel: 'general',
+    },
+    {
+      id: 'applications-btp-interactives',
+      title: APPLICATIONS_METIER_BTP_HUB.ressourcesTitle,
+      shortDescription: APPLICATIONS_METIER_BTP_HUB.ressourcesDescription,
+      resourceType: 'outil',
+      format: APPLICATIONS_METIER_BTP_HUB.ressourcesBadge,
+      badge: APPLICATIONS_METIER_BTP_HUB.ressourcesBadge,
+      topic: 'Applications métier BTP',
+      needs: ['chantier', 'productivite'],
+      audiences: [
+        'dirigeant',
+        'charge-affaires',
+        'conducteur-travaux',
+        'assistant-travaux',
+        'maitrise-oeuvre',
+      ],
+      useCases: [
+        'Relevé d’heures',
+        'Planning de chantier',
+        'Création de devis',
+        'Analyse CCAP et CCTP',
+      ],
+      isFree: true,
+      requiresRegistration: false,
+      viewUrl: APPLICATIONS_METIER_BTP_HUB.href,
+      featured: false,
+      external: true,
+      sortOrder: 6,
+      primaryAction: APPLICATIONS_METIER_BTP_HUB.ressourcesCtaLabel,
       status: 'actif',
       safetyLevel: 'general',
     },

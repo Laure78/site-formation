@@ -14,8 +14,16 @@ export const EXTERNAL_SITE_URLS = {
   beworkFaq: 'https://www.bework.fr/faq',
   /** Demande de place / inscription session BeWork. */
   beworkParticiper: 'https://www.bework.fr/contact#participer',
-  /** Plateforme BeWork — connexion espace entreprise (sous-domaine Laure Olivié). */
+  /** Démonstrations d’applications métier BTP (sous-domaine Laure Olivié). */
   beworkApp: 'https://app.laureolivie.fr/',
+  /** Démo interactive — relevé d’heures chantier. */
+  beworkAppReleveHeures: 'https://app.laureolivie.fr/outils/releve-heures',
+  /** Démo interactive — planning de chantier. */
+  beworkAppPlanning: 'https://app.laureolivie.fr/outils/planning',
+  /** Démo interactive — création de devis. */
+  beworkAppDevis: 'https://app.laureolivie.fr/outils/devis',
+  /** Démo interactive — analyse CCAP et CCTP. */
+  beworkAppAnalyseDocuments: 'https://app.laureolivie.fr/outils/analyse-documents',
   /** Legacy Teachizy — import contenus uniquement (scripts/import-teachizy). */
   teachizyFormation: 'https://formation-ia-chatgpt.teachizy.fr/',
   /** OPCO Constructys — conditions et actualités financement formation BTP. */
@@ -52,4 +60,16 @@ export const BEWORK_APP_PATHS = {
   login: `${EXTERNAL_SITE_URLS.beworkApp}auth/connexion`,
   signup: `${EXTERNAL_SITE_URLS.beworkApp}auth/inscription`,
   lexique: `${EXTERNAL_SITE_URLS.beworkApp}lexique`,
+  releveHeures: EXTERNAL_SITE_URLS.beworkAppReleveHeures,
+  planning: EXTERNAL_SITE_URLS.beworkAppPlanning,
+  devis: EXTERNAL_SITE_URLS.beworkAppDevis,
+  analyseDocuments: EXTERNAL_SITE_URLS.beworkAppAnalyseDocuments,
 } as const;
+
+/** Origine des démonstrations — liens de recherche et sortants. */
+export const APP_DEMO_ORIGIN = 'https://app.laureolivie.fr';
+
+export function isAppDemoHref(href: string): boolean {
+  const raw = href.trim();
+  return raw === APP_DEMO_ORIGIN || raw === `${APP_DEMO_ORIGIN}/` || raw.startsWith(`${APP_DEMO_ORIGIN}/`);
+}

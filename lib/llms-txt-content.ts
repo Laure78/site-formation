@@ -118,6 +118,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : ${BASE}/ressources
+- Applications métier BTP à tester gratuitement (démos interactives, sans inscription) : https://app.laureolivie.fr/ — relevé d’heures, planning, devis, analyse CCAP/CCTP. Formation associée : ${BASE}${LINKS.formationDeveloppementWebIaSansCoder}
 - Diagnostic IA BTP gratuit : ${BASE}${LINKS.diagnostic}
 - Guide IA BTP (${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas, ${GUIDE_IA_BTP.consignes} prompts) : ${BASE}${LINKS.guideIaBtp}
 - Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}

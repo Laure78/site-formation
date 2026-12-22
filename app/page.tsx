@@ -3,6 +3,7 @@ import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/Ac
 import {
   AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
+import { AccueilApplicationsMetierSection } from '@/components/landing/accueil/AccueilApplicationsMetierSection';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
 import { buildHomeFAQPageJsonLd } from '@/lib/faq';
@@ -84,6 +85,7 @@ export default function HomePage() {
       <AccueilHeroSection />
       <AccueilChoixSection />
       <AccueilExemple />
+      <AccueilApplicationsMetierSection />
       <AccueilTerrain />
       <AccueilEquipe />
       <AccueilZones />

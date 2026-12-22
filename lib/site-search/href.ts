@@ -1,4 +1,5 @@
 import { GSC_EXCLUDED_SITEMAP_PATHS } from '@/lib/gsc-redirects-2026';
+import { APP_DEMO_ORIGIN, isAppDemoHref } from '@/lib/external-site-urls';
 
 const DENY_PREFIXES = [
   '/admin',
@@ -51,4 +52,14 @@ export function canonicalizePublicHref(href: string): string | null {
 
 export function isPublicSearchHref(href: string): boolean {
   return canonicalizePublicHref(href) !== null;
+}
+
+/** Href indexable : chemin interne canonique, ou démo sur app.laureolivie.fr. */
+export function canonicalizeSearchHref(href: string): string | null {
+  const raw = href.trim();
+  if (isAppDemoHref(raw)) {
+    if (raw === APP_DEMO_ORIGIN) return `${APP_DEMO_ORIGIN}/`;
+    return raw.endsWith('/') && raw !== `${APP_DEMO_ORIGIN}/` ? raw.slice(0, -1) : raw;
+  }
+  return canonicalizePublicHref(raw);
 }

@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { HeaderNavDesktopHover } from '@/hooks/useHeaderNavDesktopHover';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, LayoutGrid, Search } from 'lucide-react';
+import { HeaderNavHref } from '@/components/nav/HeaderNavHref';
 import {
   headerNavItemHasPanel,
   headerNavItemIsActive,
@@ -216,7 +217,27 @@ function HeaderNavLinkIcon({ icon }: { icon?: HeaderNavLink['icon'] }) {
       </span>
     );
   }
+  if (icon === 'apps') {
+    return (
+      <span className="header-nav-dropdown-link__icon" aria-hidden>
+        <LayoutGrid size={16} strokeWidth={2.25} />
+      </span>
+    );
+  }
   return null;
+}
+
+function HeaderNavLinkLabel({ child }: { child: HeaderNavLink }) {
+  return (
+    <span className="header-nav-dropdown-link__label">
+      {child.label}
+      {child.description ? (
+        <span className="mt-0.5 block text-xs font-normal leading-snug text-[#42526B]">
+          {child.description}
+        </span>
+      ) : null}
+    </span>
+  );
 }
 
 function HeaderNavDropdownLinks({
@@ -238,10 +259,11 @@ function HeaderNavDropdownLinks({
         const featured = Boolean(child.featured);
         return (
           <li key={`${child.href}-${child.label}`}>
-            <Link
+            <HeaderNavHref
               href={child.href}
               title={child.title}
               onClick={onNavigate}
+              toolId={child.demoToolId}
               className={`header-nav-dropdown-link ${
                 nested ? 'header-nav-dropdown-link--nested' : ''
               } ${hasNested ? 'header-nav-dropdown-link--group' : ''} ${
@@ -249,11 +271,11 @@ function HeaderNavDropdownLinks({
               } ${childActive ? 'header-nav-dropdown-link--active' : ''}`}
             >
               <HeaderNavLinkIcon icon={child.icon} />
-              <span className="header-nav-dropdown-link__label">{child.label}</span>
+              <HeaderNavLinkLabel child={child} />
               {child.badge ? (
                 <span className="header-nav-dropdown-link__badge">{child.badge}</span>
               ) : null}
-            </Link>
+            </HeaderNavHref>
             {hasNested ? (
               <ul className="header-nav-dropdown-nested">
                 <HeaderNavDropdownLinks
@@ -290,10 +312,11 @@ function HeaderMobileNavLinks({
         const featured = Boolean(child.featured);
         return (
           <li key={`${child.href}-${child.label}`}>
-            <Link
+            <HeaderNavHref
               href={child.href}
               title={child.title}
               onClick={onNavigate}
+              toolId={child.demoToolId}
               className={`header-mobile-submenu-link ${
                 nested ? 'header-mobile-submenu-link--nested' : ''
               } ${
@@ -309,11 +332,18 @@ function HeaderMobileNavLinks({
               }`}
             >
               <HeaderNavLinkIcon icon={child.icon} />
-              <span className="header-mobile-submenu-link__label">{child.label}</span>
+              <span className="header-mobile-submenu-link__label">
+                {child.label}
+                {child.description ? (
+                  <span className="mt-0.5 block text-xs font-normal leading-snug text-[#42526B]">
+                    {child.description}
+                  </span>
+                ) : null}
+              </span>
               {child.badge ? (
                 <span className="header-mobile-submenu-link__badge">{child.badge}</span>
               ) : null}
-            </Link>
+            </HeaderNavHref>
             {hasNested ? (
               <ul className="header-mobile-submenu-nested">
                 <HeaderMobileNavLinks

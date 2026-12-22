@@ -5,6 +5,7 @@
 import { CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { DEV_WEB_IA_FORMATION_TITRE_COURT } from '@/lib/formation-developpement-web-ia-labels';
 import { isFormationCataloguePublished } from '@/lib/formation-catalogue-publish';
+import { APPLICATIONS_METIER_BTP_HUB } from '@/lib/applications-metier-btp';
 import { LINKS } from '@/lib/internal-links';
 import {
   filterLinksWhenParcoursMetiersHidden,
@@ -166,6 +167,11 @@ export const NAV_FOOTER_COL_RESSOURCES: readonly NavFooterItem[] = [
     href: LINKS.blog,
     label: 'Blog',
     title: 'Articles IA BTP',
+  },
+  {
+    href: APPLICATIONS_METIER_BTP_HUB.href,
+    label: APPLICATIONS_METIER_BTP_HUB.title,
+    title: APPLICATIONS_METIER_BTP_HUB.subtitle,
   },
   {
     href: LINKS.appelsOffres,

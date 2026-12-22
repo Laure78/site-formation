@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
+import { isAppDemoHref } from '@/lib/external-site-urls';
 import type { RessourceCatalogEntry } from '@/lib/ressources-catalog';
 import { getRessourcePrimaryCta } from '@/lib/ressources-catalog';
 import {
@@ -40,7 +41,7 @@ type RessourceCardProps = {
 export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardProps) {
   const Heading = headingLevel;
   const primaryCta = getRessourcePrimaryCta(resource);
-  const badgeLabel = FORMAT_BADGE[resource.resourceType] ?? resource.format;
+  const badgeLabel = resource.badge ?? FORMAT_BADGE[resource.resourceType] ?? resource.format;
   const isExternalView = resource.external;
 
   const titleLink = isExternalView ? (
@@ -48,6 +49,13 @@ export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardPr
       href={resource.viewUrl}
       title={`${primaryCta} — ${resource.title}`}
       className="hover:text-[#377CF3]"
+      {...(isAppDemoHref(resource.viewUrl)
+        ? {
+            'data-demo-btp-click': '',
+            'data-tool-id': 'toutes_les_demos',
+            'data-placement': 'ressources',
+          }
+        : {})}
     >
       {resource.title}
     </ExternalLinkAnchor>
@@ -62,6 +70,13 @@ export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardPr
       href={resource.viewUrl}
       title={`${primaryCta} — ${resource.title}`}
       className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2d66d6]"
+      {...(isAppDemoHref(resource.viewUrl)
+        ? {
+            'data-demo-btp-click': '',
+            'data-tool-id': 'toutes_les_demos',
+            'data-placement': 'ressources',
+          }
+        : {})}
     >
       {primaryCta}
       <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />

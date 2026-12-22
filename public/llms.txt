@@ -70,6 +70,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 
 ## Ressources gratuites (extraits)
 - Guides et tutoriels : https://www.laureolivie.fr/ressources
+- Applications métier BTP à tester gratuitement (démos interactives, sans inscription) : https://app.laureolivie.fr/ — relevé d’heures, planning, devis, analyse CCAP/CCTP. Formation associée : https://www.laureolivie.fr/formations/developpement-web-ia-sans-coder
 - Diagnostic IA BTP gratuit : https://www.laureolivie.fr/diagnostic-ia-btp
 - Guide IA BTP (27 pages, 9 cas, 31 prompts) : https://www.laureolivie.fr/ressources/guide-ia-btp
 - Guide AO BTP 2026, v4 du 6 décembre 2026, 24 pages, Claude et ChatGPT : https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026

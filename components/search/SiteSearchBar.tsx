@@ -9,6 +9,7 @@ import { LINKS } from '@/lib/internal-links';
 import { loadSiteSearchEngine } from '@/lib/site-search/load-client';
 import { clampSearchQuery, SITE_SEARCH_MIN_QUERY_LENGTH } from '@/lib/site-search/normalize';
 import type { SiteSearchHit } from '@/lib/site-search/types';
+import { SiteSearchHitAnchor } from '@/components/search/SiteSearchHitAnchor';
 
 type SiteSearchBarProps = {
   scope?: SiteSearchScope;
@@ -120,8 +121,9 @@ export function SiteSearchBar({
             <ul className="max-h-72 overflow-y-auto p-2">
               {visibleResults.map((item) => (
                 <li key={item.id} role="option" aria-selected={false}>
-                  <Link
+                  <SiteSearchHitAnchor
                     href={item.href}
+                    id={item.id}
                     onClick={() => setOpen(false)}
                     className="block rounded-lg px-3 py-2.5 hover:bg-[#EFF6FF]"
                   >
@@ -129,7 +131,7 @@ export function SiteSearchBar({
                     <span className="mt-0.5 block text-xs text-slate-500 line-clamp-1">
                       {siteSearchKindLabel(item.kind)} · {item.description}
                     </span>
-                  </Link>
+                  </SiteSearchHitAnchor>
                 </li>
               ))}
             </ul>

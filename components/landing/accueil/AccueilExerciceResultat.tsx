@@ -86,6 +86,7 @@ export function AccueilExerciceResultat({ withCopy = true }: { withCopy?: boolea
           <strong>Plâtrerie</strong>
           <p>5 jours de retard au R+2</p>
         </div>
+        <div className={styles.depStem} aria-hidden />
         <div className={styles.depBranches}>
           <div className={styles.depBranch}>
             <strong>Électricité</strong>

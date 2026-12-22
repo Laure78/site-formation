@@ -43,6 +43,8 @@ import {
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
 import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 import { createPageMetadata } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -385,6 +387,8 @@ export default function FormationIaConducteurDeTravauxPage() {
               <CtaVisio src="landing-conducteur-fin" variant="primary" />
             </div>
           </section>
+
+          <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.conducteurTravaux} />
 
           <section id="approfondir" className="scroll-mt-24 mt-14 border-t border-slate-200 pt-14">
             <h2 className={METIER_H2}>Pour approfondir</h2>

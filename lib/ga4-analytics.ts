@@ -187,6 +187,23 @@ export function trackEventbriteClick(origin: string, eventSlug: string, pagePath
   });
 }
 
+/** Clic vers une démonstration BTP — intention, pas l’usage de l’outil. */
+export function trackDemoBtpClick(toolId: string, placement: string, pagePath?: string): void {
+  sendGa4Event('demo_btp_click', {
+    tool_id: toolId,
+    placement,
+    page_path: pagePath ?? getPagePath(),
+  });
+}
+
+/** Clic vers la formation création d’application — distinct du clic démo. */
+export function trackDemoBtpFormationClick(placement: string, pagePath?: string): void {
+  sendGa4Event('demo_btp_formation_click', {
+    placement,
+    page_path: pagePath ?? getPagePath(),
+  });
+}
+
 /** Formulaire contact — première interaction. */
 export function trackContactFormStart(): void {
   sendGa4Event('contact_form_start', { page_path: getPagePath() });

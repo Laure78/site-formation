@@ -21,6 +21,8 @@ import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/Metier
 import { createMetierBtpPageMetadata } from '@/lib/formation-ia-metier-idf';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 import { PUBLIC_HERO_H1 } from '@/lib/public-hero-frame';
 
 export const revalidate = 3600;
@@ -507,6 +509,8 @@ export default function FormationIaAssistanteAdministrativeBtpPage() {
             </footer>
           </blockquote>
         </section>
+
+        <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.assistanteBtp} />
 
         <section id="faq" className="scroll-mt-24 mt-14">
           <h2 className="font-display text-2xl font-bold text-slate-900">FAQ — admin, gestion et RAF BTP</h2>

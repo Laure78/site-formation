@@ -23,7 +23,7 @@ import type {
   SiteSearchScope,
 } from '@/lib/site-search/types';
 
-const RESSOURCES_KINDS = new Set(['tuto', 'guide', 'article']);
+const RESSOURCES_KINDS = new Set(['tuto', 'guide', 'article', 'demo']);
 
 /** Intentions claires → pages canoniques déjà publiées. */
 const QUERY_INTENT_HREFS: ReadonlyArray<{ queries: readonly string[]; hrefs: readonly string[] }> = [
@@ -66,6 +66,30 @@ const QUERY_INTENT_HREFS: ReadonlyArray<{ queries: readonly string[]; hrefs: rea
       '/blog/analyser-cctp-ia-methode-complete-20-minutes',
       '/formations/ia-maitrise-oeuvre',
     ],
+  },
+  {
+    queries: [
+      'application btp',
+      'application metier',
+      'application metier btp',
+      'outil gratuit',
+      'applications btp',
+    ],
+    hrefs: [
+      'https://app.laureolivie.fr/',
+      'https://app.laureolivie.fr/outils/releve-heures',
+      'https://app.laureolivie.fr/outils/planning',
+      'https://app.laureolivie.fr/outils/devis',
+      'https://app.laureolivie.fr/outils/analyse-documents',
+    ],
+  },
+  {
+    queries: ['releve d heures', 'feuille d heures', 'pointage chantier'],
+    hrefs: ['https://app.laureolivie.fr/outils/releve-heures'],
+  },
+  {
+    queries: ['planning equipes'],
+    hrefs: ['https://app.laureolivie.fr/outils/planning'],
   },
 ];
 

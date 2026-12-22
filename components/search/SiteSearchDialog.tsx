@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
@@ -15,9 +14,11 @@ import {
   Search,
   UserRound,
   Wallet,
+  LayoutGrid,
   Wrench,
   X,
 } from 'lucide-react';
+import { isAppDemoHref } from '@/lib/external-site-urls';
 import type { SiteSearchKind, SiteSearchScope } from '@/lib/site-search-labels';
 import { siteSearchKindLabel } from '@/lib/site-search-labels';
 import { loadSiteSearchEngine } from '@/lib/site-search/load-client';
@@ -28,6 +29,7 @@ import {
 } from '@/lib/site-search/normalize';
 import { SITE_SEARCH_SUGGESTIONS } from '@/lib/site-search/suggestions';
 import type { SiteSearchEngine } from '@/lib/site-search/engine';
+import { SiteSearchHitAnchor } from '@/components/search/SiteSearchHitAnchor';
 
 const KIND_ICON: Record<SiteSearchKind, typeof Search> = {
   tuto: FileText,
@@ -41,6 +43,7 @@ const KIND_ICON: Record<SiteSearchKind, typeof Search> = {
   'cas-client': Briefcase,
   financement: Wallet,
   outil: Wrench,
+  demo: LayoutGrid,
 };
 
 const PAGE_SIZE = 8;
@@ -180,7 +183,11 @@ export function SiteSearchDialog({
         const target = visibleResults[activeIndex];
         if (target) {
           close();
-          router.push(target.href);
+          if (isAppDemoHref(target.href)) {
+            window.open(target.href, '_blank', 'noopener,noreferrer');
+          } else {
+            router.push(target.href);
+          }
         }
       }
     };
@@ -376,8 +383,9 @@ export function SiteSearchDialog({
                   const active = index === activeIndex;
                   return (
                     <li key={item.id} role="option" aria-selected={active}>
-                      <Link
+                      <SiteSearchHitAnchor
                         href={item.href}
+                        id={item.id}
                         className={`flex gap-3 rounded-xl px-3 py-2.5 transition-colors motion-reduce:transition-none ${
                           active ? 'bg-[#EFF6FF]' : 'hover:bg-[#F7F9FC]'
                         }`}
@@ -404,7 +412,7 @@ export function SiteSearchDialog({
                           </span>
                         </span>
                         <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#8190A8]" aria-hidden />
-                      </Link>
+                      </SiteSearchHitAnchor>
                     </li>
                   );
                 })}

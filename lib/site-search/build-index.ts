@@ -49,7 +49,12 @@ import {
   FORMATION_IA_METIER_PLAQUISTE,
   FORMATION_IA_METIER_PLOMBIER,
 } from '@/lib/formation-ia-metier-btp-config';
-import { canonicalizePublicHref } from '@/lib/site-search/href';
+import { canonicalizePublicHref, canonicalizeSearchHref } from '@/lib/site-search/href';
+import {
+  APPLICATIONS_METIER_BTP,
+  APPLICATIONS_METIER_BTP_HUB,
+  APPLICATIONS_METIER_BTP_SEARCH_KEYWORDS,
+} from '@/lib/applications-metier-btp';
 import { truncateSearchText } from '@/lib/site-search/normalize';
 import type { SiteSearchDocument, SiteSearchIndexPayload } from '@/lib/site-search/types';
 import type { SiteSearchKind } from '@/lib/site-search-labels';
@@ -123,7 +128,7 @@ function pushDoc(
   partial: Omit<SiteSearchDocument, 'headings' | 'body' | 'geo'> &
     Partial<Pick<SiteSearchDocument, 'headings' | 'body' | 'geo'>>,
 ): void {
-  const href = canonicalizePublicHref(partial.href);
+  const href = canonicalizeSearchHref(partial.href);
   if (!href) return;
   docs.push({
     id: partial.id,
@@ -382,6 +387,27 @@ function collectDocuments(): SiteSearchDocument[] {
     kind: 'outil',
     keywords: 'outils ia btp diagnostic checklist',
   });
+
+  pushDoc(docs, {
+    id: 'demo-applications-btp-hub',
+    title: 'Applications BTP à tester gratuitement',
+    description:
+      'Démonstrations interactives : relevé d’heures, planning, devis et analyse CCAP/CCTP. Accès gratuit, sans inscription.',
+    href: APPLICATIONS_METIER_BTP_HUB.href,
+    kind: 'demo',
+    keywords: APPLICATIONS_METIER_BTP_SEARCH_KEYWORDS,
+  });
+
+  for (const tool of APPLICATIONS_METIER_BTP) {
+    pushDoc(docs, {
+      id: `demo-${tool.id}`,
+      title: `${tool.title} — démo interactive`,
+      description: `${tool.description} Démonstration interactive, distincte d’une formation.`,
+      href: tool.href,
+      kind: 'demo',
+      keywords: [APPLICATIONS_METIER_BTP_SEARCH_KEYWORDS, ...tool.keywords, ...tool.metiers].join(' '),
+    });
+  }
 
   pushDoc(docs, {
     id: 'page-checklist-ia-btp',

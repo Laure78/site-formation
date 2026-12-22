@@ -24,8 +24,10 @@ export type HeaderNavLink = {
   badge?: string;
   /** Entrée mise en avant (fond bleu clair + description). */
   featured?: boolean;
-  /** Icône Lucide affichée à gauche (ex. recherche pour la veille AO). */
-  icon?: 'search';
+  /** Icône Lucide affichée à gauche (recherche AO, applications métier). */
+  icon?: 'search' | 'apps';
+  /** Identifiant de suivi pour une démo BTP (menu Ressources). */
+  demoToolId?: string;
   children?: readonly HeaderNavLink[];
 };
 
