@@ -33,7 +33,7 @@ Légende : **A** = applicatif serveur ; **R** = RLS dépôt (état **si** migrat
 | `extranet_trainers` | admin | son dossier (085) ; avant 085 staff trop large | non | non | non | non |
 | `training_*` | admin | ses sessions si 063+085 | via personne liée | autre entreprise : non visé | non | vue catalogue publique |
 | Supports LMS disque | tout catalogue | kits si extranet | packs de ses inscriptions | pas les packs de B | 403 | 401 |
-| Bucket `formations` | upload admin | upload extranet | lecture **publique** des URL cours | idem | n/a | lecture publique |
+| Bucket `formations` | upload admin | upload extranet | lecture via `/api/course-storage` si inscrit ou staff | idem | n/a | bucket privé en production (`public: false`, 22/12) |
 | Bucket `message-attachments` | URL signée 60 s (après 089 + code H6) | idem si accès conversation | idem | pas sans RLS | API refuse inactif | non |
 | Bucket `extranet-formateurs` | admin | le sien | non | non | non | non |
 | Bucket `career-cvs` | URL signée 300 s | non | non | non | non | dépôt candidature |
@@ -109,7 +109,7 @@ Layouts serveur. Clients notables : `CourseViewer`, `SupportViewer`, `KitFormate
 | SEC-H3 | Élevé | uploads | Type déclaré seulement ; HTML/SVG possibles. | Un formateur ou admin dépose un HTML nommé `.png` servi depuis le bucket public. | Magic bytes + refus HTML/SVG. | `test:security-permissions` | corrigé et testé |
 | SEC-H4 | Élevé | aperçu DOCX | Sanitizer regex insuffisant (`onerror`, svg). | Un support Word piégé exécute du script dans l’espace apprenant / kits. | Allowlist HTML. | `test:security-permissions` | corrigé et testé |
 | SEC-H5 | Élevé | dashboard Auth + `handle_new_user` | `/auth/inscription` n’appelle pas `signUp`, mais l’API Auth publique peut encore créer un compte **si** l’inscription n’est pas désactivée. Trigger actuel : profil `active` par défaut. | Quelqu’un s’inscrit avec la clé publique et obtient un profil utilisable. | `088` : nouveaux profils `invited` (login bloqué). Désactiver l’inscription publique reste une action Laure. | `test:security-permissions` (SQL 088) | partiel : code/SQL prêts, 088 non appliquée, dashboard non vérifié |
-| SEC-H6 | Élevé | bucket `formations` public | Pièces jointes messages et médias cours lisibles par URL publique. | Une URL fuitée donne le fichier sans session. | Messages : bucket privé `message-attachments` + `/api/messages/fichier/[id]` (089). Médias cours : encore publics. | `test:security-permissions` | partiel : messages corrigés en code ; 089 non appliquée ; cours publics |
+| SEC-H6 | Élevé | supports de cours | Fichiers de leçons servis depuis `public/formations` ; bucket `formations` déjà privé en production. | Une URL `/formations/….pdf` ouvrait le support sans session. | Messages : bucket privé (089). Cours : fichiers déplacés vers `content/course-files`, lecture `/api/course-files` ou réécriture middleware, session + inscription. | `test:security-permissions` + contrôle HTTP local | partiel : code fichiers prêt ; textes de leçons encore lisibles tant que 094 n’est pas appliquée ; effet production après déploiement |
 | SEC-H7 | Élevé | RLS messages 009 | `formateur` lit **tous** les messages. | Un formateur lit les conversations d’autres sessions. | `090` : DM = participant ou admin ; cours = inscrit / créateur / staff. Non appliquée. | `test:security-permissions` (SQL 090) | documenté non corrigé en base (migration prête) |
 | SEC-H8 | Élevé | React 19.2.3 | GHSA-83fc-fqcc-2hmg (DoS RSC), correctif 19.2.4. | Requête forgée vers une Server Function, déni de service. | `react`/`react-dom` 19.2.4. | `package.json` | corrigé |
 | SEC-H9 | Élevé | MFA admin | Aucune MFA obligatoire. | Mot de passe admin réutilisé → prise de contrôle. | Pages `/admin/mfa` et `/auth/mfa` ; challenge seulement si un facteur TOTP est déjà vérifié. Procédure `MFA_RECUPERATION.md`. MFA projet Auth non activée ici. | `test:security-permissions` | préparé, non obligatoire, non activé côté Auth |
@@ -163,7 +163,7 @@ Ne pas appliquer en production.
 | 1 | IDOR URL / autre apprenant | **Ouvert côté RLS production non prouvée**. Helpers A refusent. | `test:security-permissions` + `test:lot1-permissions` ; live bloqué |
 | 2 | Formateur dump API Supabase | **Ouvert tant que 085 non appliquée** (policy 057 `is_staff` → tous les profils). | lecture SQL ; 0 profil `formateur` au 21/12 (audit lot 0), non re-vérifié |
 | 3 | Ancien formateur / suspendu | **Partiel**. App : compte `disabled`/`invited` refusé (lots 1 + ce correctif LMS/messages). Session JWT encore valide jusqu’à expiration. URL publiques bucket `formations` restent lisibles. Invitations : révocation prévue, live non testée. | tests helpers ; live non exécuté |
-| 4 | signUp clé publique | **Code app : pas de signUp**. **Dashboard inconnu**. Auto-enroll fermé. Après 088, un signup créerait un compte `invited` sans accès. | grep + enroll-free + SQL 088 |
+| 4 | signUp clé publique | **Code app : pas de signUp**. **Auth production 22/12/2026** : `disable_signup: false` (inscription encore ouverte). Auto-enroll fermé. Après 088, un signup créerait un compte `invited` sans accès. | GET `/auth/v1/settings` lecture seule + grep |
 | 5 | Élévation de rôle | Trigger 036 + `canAccessAdmin` lit la base. Live RLS non rejouée. | SQL 036 + tests admin |
 | 6 | Invitation transférée / scanner | GET n’active pas. POST consomme. Jeton encore porteur si intercepté avant usage. | lecture routes + tests source |
 | 7 | HTML / script saisi | Messages rendus en texte React. Aperçu DOCX durci. E-mails React Email. Blog HTML = contenu éditorial, pas saisie apprenant. | `test:security-permissions` |
@@ -200,7 +200,7 @@ Non exécuté : clients Supabase par identité sur tables/buckets (pas de base l
 - Isolation production **non prouvée**.
 - Formateur = `is_staff` trop large tant que 085 n’est pas en base.
 - Formateur lit tous les messages tant que 090 n’est pas en base.
-- Bucket `formations` public (médias cours). Pièces messages : code privé, 089 non appliquée.
+- Supports de cours : code privé dans le dépôt ; production encore sur l’ancien déploiement tant que ce n’est pas mis en ligne. Textes de leçons : 094 non appliquée. Pièces messages : code privé, 089 non appliquée.
 - Invitation = secret porteur jusqu’à consommation.
 - MFA préparée, non obligatoire, projet Auth non modifié.
 - Inscription Auth éventuellement ouverte ; 088 non appliquée donc un signup resterait `active`.

@@ -16,6 +16,7 @@ import {
   lienButtonLabel,
   type LessonTypeValue,
 } from '@/lib/lesson-types';
+import { toProtectedCourseFileHref } from '@/lib/course-file-url';
 
 function fileNameFromUrl(url: string): string {
   try {
@@ -72,7 +73,7 @@ export function LessonMediaPreview({
   contentText,
   title = 'Ressource',
 }: Props) {
-  const url = contentUrl?.trim() || '';
+  const url = toProtectedCourseFileHref(contentUrl);
 
   if (type === 'texte') {
     if (!contentText?.trim()) {

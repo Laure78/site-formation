@@ -28,6 +28,7 @@ import {
   spreadsheetDownloadUrl,
 } from '@/lib/lesson-types';
 import { escapeHtml } from '@/lib/contact-form-validation';
+import { toProtectedCourseFileHref } from '@/lib/course-file-url';
 import { LessonBlocksView } from '@/components/lms/blocks/LessonBlocksView';
 import { QuizPlayer } from '@/components/lms/QuizPlayer';
 import type { LessonBlock } from '@/lib/lms/blocks';
@@ -344,7 +345,7 @@ export function CourseViewer({
                     Base de prompts Excel
                   </p>
                   {moduleSpreadsheetResources.map((r) => {
-                    const href = spreadsheetDownloadUrl(r.file_url);
+                    const href = toProtectedCourseFileHref(spreadsheetDownloadUrl(r.file_url));
                     const isDirectFile =
                       /\.(xlsx|xls|csv)(\?|$)/i.test(r.file_url) ||
                       r.file_url.startsWith('/');
@@ -473,7 +474,7 @@ export function CourseViewer({
                         </span>
                         <div className="flex shrink-0 gap-2">
                           <a
-                            href={r.file_url}
+                            href={toProtectedCourseFileHref(r.file_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
@@ -482,7 +483,7 @@ export function CourseViewer({
                             Voir
                           </a>
                           <a
-                            href={r.file_url}
+                            href={toProtectedCourseFileHref(r.file_url)}
                             download
                             className="inline-flex items-center gap-1.5 rounded-lg bg-[#377CF3] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#2A6BD9]"
                           >

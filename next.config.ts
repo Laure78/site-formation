@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
     '/api/kits-formateurs/[id]': ['./content/kits-formateurs/**/*'],
     '/api/kits-formateurs/[id]/preview': ['./content/kits-formateurs/**/*'],
     '/api/kits-formateurs/kit/[kitId]': ['./content/kits-formateurs/**/*'],
+    '/api/course-files/[...path]': ['./content/course-files/**/*'],
   },
   turbopack: {
     root: TURBOPACK_ROOT,

@@ -122,6 +122,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Échec upload' }, { status: 500 });
   }
 
-  const { data: urlData } = supabase.storage.from('formations').getPublicUrl(data.path);
-  return NextResponse.json({ url: urlData.publicUrl });
+  const storedPath = data.path
+    .split('/')
+    .map((part) => encodeURIComponent(part))
+    .join('/');
+  return NextResponse.json({ url: `/api/course-storage/${storedPath}` });
 }

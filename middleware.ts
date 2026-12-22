@@ -7,6 +7,10 @@ import { blockDevApiInProduction, enforceAdminAccess } from '@/lib/middleware/ad
 import { isFormationPathPublished } from '@/lib/formation-catalogue-visibility';
 import { LINKS } from '@/lib/internal-links';
 import { formationsCatalogueHasNonIndexableQuery } from '@/lib/catalogue-filter-url';
+import { isPublicCourseSiteFile } from '@/lib/course-files-public';
+
+const PRIVATE_COURSE_FILE =
+  /^\/formations\/.+\.(pdf|docx?|xlsx?|pptx?|odt|ods|txt|md|csv|zip|epub|pages|html)$/i;
 
 export async function middleware(request: NextRequest) {
   const apexRedirect = redirectApexToWww(request);
@@ -17,6 +21,13 @@ export async function middleware(request: NextRequest) {
   // Sitemap / robots : sortie immédiate (évite 5xx / latence middleware sur crawl Google)
   if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
     return NextResponse.next();
+  }
+
+  // Anciennes URL de supports : plus de fichier statique public.
+  if (PRIVATE_COURSE_FILE.test(pathname) && !isPublicCourseSiteFile(pathname)) {
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = `/api/course-files/${pathname.slice('/formations/'.length)}`;
+    return NextResponse.rewrite(rewriteUrl);
   }
 
   if (!isFormationPathPublished(pathname)) {

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { requireAdminAccess } from '@/lib/admin-access';
+import { toProtectedCourseFileHref } from '@/lib/course-file-url';
 import { notFound } from 'next/navigation';
 
 export default async function MediathequePage({
@@ -81,7 +82,7 @@ export default async function MediathequePage({
                 return (
                   <tr key={r.id}>
                     <td className="px-3 py-2">
-                      <a href={r.file_url} target="_blank" rel="noopener noreferrer" className="text-[#377CF3] hover:underline">
+                      <a href={toProtectedCourseFileHref(r.file_url)} target="_blank" rel="noopener noreferrer" className="text-[#377CF3] hover:underline">
                         {r.title}
                       </a>
                     </td>

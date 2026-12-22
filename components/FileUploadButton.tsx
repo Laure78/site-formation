@@ -7,7 +7,7 @@ interface Props {
   onUrl: (url: string) => void;
 }
 
-const UPLOAD_ERROR_HINT = 'Alternative : placez votre PDF dans /public/formations/appels-offres/ puis utilisez l\'URL : /formations/appels-offres/nom-du-fichier.pdf';
+const UPLOAD_ERROR_HINT = 'Le fichier est enregistré en accès privé. Réessayez le dépôt depuis l’éditeur de leçon.';
 
 export function FileUploadButton({ accept, onUrl }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);

@@ -229,6 +229,16 @@ assert.equal(mig094.includes('lessons_catalogue'), true);
 assert.equal(mig094.includes('enrollments'), true);
 assert.equal(read('app/cours/[slug]/page.tsx').includes('lessons_catalogue'), true);
 
+const courseUpload = read('app/api/upload/route.ts');
+assert.equal(courseUpload.includes('getPublicUrl'), false);
+assert.equal(courseUpload.includes('/api/course-storage/'), true);
+const assignmentRoute = read('app/api/lms/assignment/route.ts');
+assert.equal(assignmentRoute.includes('getPublicUrl'), false);
+assert.equal(assignmentRoute.includes('/api/course-storage/'), true);
+assert.equal(read('middleware.ts').includes('/api/course-files/'), true);
+assert.equal(read('lib/course-file-url.ts').includes('toProtectedCourseFileHref'), true);
+assert.equal(read('app/api/course-files/[...path]/route.ts').includes('requireCourseFileSession'), true);
+
 assert.equal(isUuid('11111111-1111-4111-8111-111111111111'), true);
 assert.equal(isUuid('not-a-uuid'), false);
 assert.equal(read('app/api/conversations/direct/route.ts').includes('canOpenDirectConversation'), true);

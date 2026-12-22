@@ -169,3 +169,13 @@ Livrable : `docs/refonte/SECURITE.md`. Production non interrogée. Migrations `0
 
 ### Bloqué
 - Staging absent : RLS live et signup dashboard non vérifiés. Migrations `085`/`087`/`088`/`089`/`090`/`093`/`094`/`095` non appliquées.
+
+### Décisions Laure — 21/12/2026 soir
+- Pas de projet staging pour l’instant.
+- Fermer l’inscription publique : oui. Vérifié le 22/12/2026 en lecture seule sur le projet Auth (`disable_signup: false`) : l’inscription publique est encore ouverte. Rien n’a été modifié.
+- Migrations : attendre une copie de test ; rien n’est appliqué maintenant.
+- Formateurs : 0 compte `formateur` actif — restriction `085`/`090` acceptable le moment venu.
+- MFA admin : ne rien activer pour l’instant.
+- E-mails : `EMAIL_MODE=live` seulement après recette.
+- Supports de cours publics : elle veut un exemple concret du risque avant de décider.
+- 22/12/2026 : bucket `formations` déjà privé en production. Les PDF de leçons étaient encore dans `public/formations` (158 fichiers liés répondaient 200 sans compte). Demande Laure : tout doit être privé. Fichiers de cours déplacés vers `content/course-files` ; lecture seulement avec session. Programmes catalogue et PDF blog déjà publiés restent publics. 094 toujours non appliquée : le texte des leçons reste lisible via l’API Supabase tant que cette migration n’est pas passée. Aucun déploiement.

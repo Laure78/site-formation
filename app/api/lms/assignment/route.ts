@@ -77,12 +77,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Échec du dépôt' }, { status: 500 });
   }
 
-  const { data: urlData } = admin.storage.from('formations').getPublicUrl(path);
+  const storedPath = path
+    .split('/')
+    .map((part) => encodeURIComponent(part))
+    .join('/');
   const payload = {
     user_id: user.id,
     lesson_id: lessonId,
     block_id: blockId,
-    file_url: urlData.publicUrl,
+    file_url: `/api/course-storage/${storedPath}`,
     file_name: file.name.slice(0, 180),
     created_at: new Date().toISOString(),
   };

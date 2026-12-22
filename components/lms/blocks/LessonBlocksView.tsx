@@ -7,6 +7,7 @@ import { PromptBlockLearner } from '@/components/lms/blocks/PromptBlockLearner';
 import { YouTubeLessonEmbed } from '@/components/lms/blocks/YouTubeLessonEmbed';
 import { sanitizePreviewHtml } from '@/lib/html-preview-sanitize';
 import { isAllowedExternalUrl, slugifyGoogleSlides, type LessonBlock } from '@/lib/lms/blocks';
+import { toProtectedCourseFileHref } from '@/lib/course-file-url';
 
 const CALLOUT_STYLES: Record<string, string> = {
   retenir: 'border-blue-200 bg-blue-50',
@@ -133,7 +134,7 @@ function renderBlock(block: LessonBlock, lessonId: string, previewMode: boolean)
     }
     case 'link':
     case 'button': {
-      const url = asString(d.url);
+      const url = toProtectedCourseFileHref(asString(d.url));
       if (!isAllowedExternalUrl(url)) {
         return <p className="text-sm text-amber-800">Lien indisponible.</p>;
       }
@@ -169,7 +170,7 @@ function renderBlock(block: LessonBlock, lessonId: string, previewMode: boolean)
         <LessonMediaPreview type="pdf" contentUrl={asString(d.url)} title={asString(d.title) || 'PDF'} />
       );
     case 'download': {
-      const url = asString(d.url);
+      const url = toProtectedCourseFileHref(asString(d.url));
       if (!isAllowedExternalUrl(url)) return <p className="text-sm text-amber-800">Fichier indisponible.</p>;
       return (
         <a
