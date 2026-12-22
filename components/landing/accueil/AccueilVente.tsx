@@ -1,13 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
 import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlerteTally';
 import { getAccueilChoixMetierCards } from '@/lib/accueil-config';
 import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
-import { contactDevisHref } from '@/lib/contact-href';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { getFormateursHubIaProfiles } from '@/lib/formateurs';
@@ -202,7 +200,7 @@ export function AccueilFormats() {
           <p>En intra, nous adaptons les exercices à vos métiers et à vos dossiers. Nous intervenons
             en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.</p>
           <div className={styles.actions}>
-            <CtaDevis href={contactDevisHref({ src: 'accueil-intra' })} className={styles.mainBtn} />
+            <CtaVisio src="accueil-intra" className={styles.mainBtn} />
             <Link className={styles.textLink} href={LINKS.formationIaIntraEntrepriseBtp}>Les modalités de l’intra</Link>
           </div>
         </div>
@@ -240,9 +238,7 @@ export function AccueilContact() {
           <p>Exemple de demande — « Je souhaite former six conducteurs de travaux à la rédaction de comptes rendus de chantier, dans nos locaux à Versailles. »</p>
         </div>
         <div className={styles.closeActions}>
-          <CtaDevis href={contactDevisHref({ src: 'accueil-cta-final' })} className={styles.whiteBtn} />
-          <span>Vous préférez en discuter ?</span>
-          <CtaVisio src="accueil-cta-final" variant="inline" className={styles.rdv} />
+          <CtaVisio src="accueil-cta-final" className={styles.whiteBtn} />
         </div>
       </div>
       <aside className={styles.extra} aria-label="Autres accès">

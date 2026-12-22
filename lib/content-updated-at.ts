@@ -8,7 +8,7 @@ export type ContentUpdatedDate = `${number}-${string}-${string}`;
 
 /** Pages piliers — clé = chemin absolu du site. */
 export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
-  '/': '2026-12-21',
+  '/': '2026-12-22',
   '/formation-ia-btp': '2026-12-21',
   '/formations': '2026-12-21',
   '/formations/ia-batiment-travaux-publics': '2026-12-21',

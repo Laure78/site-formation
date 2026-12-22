@@ -24,6 +24,20 @@
   letter-spacing: -.025em;
 }
 .page h1 { font-size: clamp(1.95rem, 1.32rem + 2.45vw, 3.25rem); line-height: 1.04; }
+.page h1.heroTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .08em;
+  overflow-wrap: normal;
+  text-wrap: pretty;
+}
+.heroTitleLine1,
+.heroTitleLine2 {
+  display: block;
+}
+.heroTitleLine1 { color: #081a3d; }
+.heroTitleLine2 { color: #377cf3; }
 .page h2 { font-size: clamp(1.47rem, 1.1rem + 1.2vw, 2rem); }
 .page h3 { font-size: 1.16rem; }
 .inner {

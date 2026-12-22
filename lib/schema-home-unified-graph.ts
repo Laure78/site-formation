@@ -51,7 +51,7 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
         '@type': 'WebPage',
         '@id': webpageId,
         url: base,
-        name: 'Formation IA BTP et bâtiment',
+        name: 'Formation IA pour les entreprises du BTP et la maîtrise d’œuvre',
         isPartOf: { '@id': websiteId },
         about: { '@id': courseId },
         primaryImageOfPage: { '@id': imageHeroId },

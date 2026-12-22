@@ -40,15 +40,18 @@ const FORMATION_HREF_BY_CODE = {
 /** Format catalogue affiché sur les cartes accueil (présentiel IDF). */
 const ACCUEIL_FORMAT_FORMATION = SITE_FORMATION_MODALITE_ENCART;
 
-/** Chapô hero accueil — tâche concrète, documents réels. */
+/** Chapô hero accueil — usages ChatGPT / Claude, documents métier. */
 export const ACCUEIL_HERO_LEAD =
-  'L’intelligence artificielle au service des équipes du BTP et de la maîtrise d’œuvre. À partir de leurs propres dossiers, vos équipes apprennent à analyser un DCE, à préparer un devis et à rédiger un compte rendu de chantier.' as const;
+  'Formez vos équipes à utiliser ChatGPT et Claude sur leurs propres dossiers : analyse des appels d’offres, chiffrage, devis, comptes rendus de chantier et suivi de travaux.' as const;
 
 export const ACCUEIL_HERO_EYEBROW = 'En présentiel · BTP et maîtrise d’œuvre' as const;
 
 export const ACCUEIL_HERO_GEO = siteMentionGeographiqueIntra();
 
-export const ACCUEIL_HERO_H1 = 'Des équipes du BTP. Une formation IA concrète.' as const;
+export const ACCUEIL_HERO_H1_LINE1 = 'Formation IA pour les entreprises' as const;
+export const ACCUEIL_HERO_H1_LINE2 = 'du BTP et la maîtrise d’œuvre' as const;
+export const ACCUEIL_HERO_H1 =
+  `${ACCUEIL_HERO_H1_LINE1} ${ACCUEIL_HERO_H1_LINE2}` as const;
 
 export type AccueilChoixMetierCarte = {
   id: string;

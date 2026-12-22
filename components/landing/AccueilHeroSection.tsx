@@ -1,16 +1,14 @@
-import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
-import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
 import {
   ACCUEIL_HERO_EYEBROW,
   ACCUEIL_HERO_GEO,
-  ACCUEIL_HERO_H1,
+  ACCUEIL_HERO_H1_LINE1,
+  ACCUEIL_HERO_H1_LINE2,
   ACCUEIL_HERO_LEAD,
   getAccueilChoixMetierCards,
   getAccueilMoeFeatured,
@@ -32,8 +30,10 @@ export function AccueilHeroSection() {
         <div className={styles.heroGrid}>
           <div>
             <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
-            <h1 id="titre-accueil">
-              <PublicHeroTitleText title={ACCUEIL_HERO_H1} />
+            <h1 id="titre-accueil" className={styles.heroTitle}>
+              <span className={styles.heroTitleLine1}>{ACCUEIL_HERO_H1_LINE1}</span>
+              {' '}
+              <span className={styles.heroTitleLine2}>{ACCUEIL_HERO_H1_LINE2}</span>
             </h1>
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
             <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
@@ -41,17 +41,12 @@ export function AccueilHeroSection() {
               <Link className={styles.mainBtn} href={LINKS.formations} data-cta="voir-formations">
                 Découvrir les formations
               </Link>
-              <CtaDevis
+              <CtaVisio
+                src="accueil-hero"
                 variant="secondary"
                 className={styles.outline}
-                href={contactDevisHref({ src: 'accueil-hero' })}
               />
             </div>
-            <CtaVisio
-              src="accueil-hero"
-              variant="inline"
-              className={styles.textLink}
-            />
           </div>
           <div className={`${styles.heroMedia} ofc-media-frame overflow-hidden rounded-[12px]`}>
             <Image
