@@ -7,6 +7,7 @@ import { computeMissionSessionChecklist } from '@/lib/extranet-formateurs/qualio
 import { fetchMissionFeedbackForMission } from '@/lib/extranet-formateurs/queries-phase3';
 import { MissionDetailClient } from '@/components/espace-formateurs/MissionDetailClient';
 import type { ExtranetMissionDocumentRow } from '@/lib/extranet-formateurs/phase2-types';
+import { loadTrainerLinkedSession } from '@/lib/extranet-formateurs/linked-session';
 import { LINKS } from '@/lib/internal-links';
 
 export default async function EspaceFormateurMissionDetailPage({
@@ -34,6 +35,16 @@ export default async function EspaceFormateurMissionDetailPage({
     (docs ?? []) as ExtranetMissionDocumentRow[],
     feedback
   );
+  const linked = await loadTrainerLinkedSession(id);
+  let sessionReport: Record<string, string | null> | null = null;
+  if (linked.ok && linked.sessionId) {
+    const { data } = await admin
+      .from('training_trainer_reports')
+      .select('*')
+      .eq('session_id', linked.sessionId)
+      .maybeSingle();
+    sessionReport = (data as Record<string, string | null> | null) ?? null;
+  }
 
   return (
     <div className="space-y-4">
@@ -44,6 +55,8 @@ export default async function EspaceFormateurMissionDetailPage({
         mission={mission}
         documents={(docs ?? []) as ExtranetMissionDocumentRow[]}
         sessionChecklist={sessionChecklist}
+        participants={linked.ok ? linked.participants : []}
+        sessionReport={sessionReport}
       />
     </div>
   );

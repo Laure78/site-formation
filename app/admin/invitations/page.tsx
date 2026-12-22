@@ -123,7 +123,10 @@ export default async function AdminInvitationsPage({
                   <th className="px-3 py-3">E-mail</th>
                   <th className="px-3 py-3">Rôle</th>
                   <th className="px-3 py-3">Formation</th>
+                  <th className="px-3 py-3">Entreprise</th>
+                  <th className="px-3 py-3">Session</th>
                   <th className="px-3 py-3">Création</th>
+                  <th className="px-3 py-3">Dernier envoi</th>
                   <th className="px-3 py-3">Expiration</th>
                   <th className="px-3 py-3">État</th>
                   <th className="px-3 py-3">Livraison</th>
@@ -133,7 +136,7 @@ export default async function AdminInvitationsPage({
               <tbody>
                 {result.rows.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-3 py-8 text-center text-slate-500">
+                    <td colSpan={12} className="px-3 py-8 text-center text-slate-500">
                       Aucune invitation pour ce filtre.
                     </td>
                   </tr>
@@ -144,7 +147,10 @@ export default async function AdminInvitationsPage({
                       <td className="px-3 py-3 text-slate-600">{row.email}</td>
                       <td className="px-3 py-3">{row.roleLabel}</td>
                       <td className="px-3 py-3">{row.formation}</td>
+                      <td className="px-3 py-3">{row.company}</td>
+                      <td className="px-3 py-3">{row.sessionLabel}</td>
                       <td className="px-3 py-3 text-slate-600">{formatShort(row.createdAt)}</td>
+                      <td className="px-3 py-3 text-slate-600">{formatShort(row.lastSentAt)}</td>
                       <td className="px-3 py-3 text-slate-600">{formatShort(row.expiresAt)}</td>
                       <td className="px-3 py-3">{invitationDisplayLabel(row.displayStatus)}</td>
                       <td className="px-3 py-3 text-xs text-slate-600">{row.deliveryLabel}</td>

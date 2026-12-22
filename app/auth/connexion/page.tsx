@@ -1,6 +1,9 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
+import { SITE_LOGO_TITLE } from '@/lib/photos';
 import { createClient } from '@/lib/supabase/server';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
@@ -58,12 +61,12 @@ function parsePortal(raw: string | undefined): PostAuthPortal | undefined {
 export default async function ConnexionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reset?: string; error?: string; next?: string; portal?: string }>;
+  searchParams: Promise<{ reset?: string; error?: string; reason?: string; next?: string; portal?: string }>;
 }) {
   const params = await searchParams;
   const adminIntent = isAdminNextPath(params.next) || params.portal === 'admin';
-  const portal = parsePortal(params.portal) ?? (adminIntent ? 'admin' : 'apprenant');
-  const defaultNext = adminIntent ? '/admin' : LINKS.espaceApprenant;
+  const portal = parsePortal(params.portal) ?? (adminIntent ? 'admin' : undefined);
+  const defaultNext = adminIntent ? '/admin' : params.portal === 'apprenant' ? LINKS.espaceApprenant : null;
   const nextRaw = params.next ?? defaultNext;
 
   const supabase = await createClient();
@@ -89,6 +92,16 @@ export default async function ConnexionPage({
       <JsonLd id="schema-auth-connexion" schema={getConnexionPageJsonLd()} />
 
       <div className="flex flex-1 flex-col items-center px-4 pb-6 pt-8 sm:px-6 sm:pt-10 md:pt-12">
+        <Link
+          href={LINKS.home}
+          className="mb-8 outline-offset-4 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#377CF3]"
+          title={SITE_LOGO_TITLE}
+        >
+          <PlateformeBrandLogo
+            priority
+            className="mx-auto h-10 w-auto max-w-[13rem] object-contain sm:h-11 sm:max-w-[15rem]"
+          />
+        </Link>
         <Suspense
           fallback={
             <div
@@ -99,7 +112,14 @@ export default async function ConnexionPage({
             </div>
           }
         >
-          <ConnexionClient adminMode={adminIntent} />
+          <ConnexionClient
+            adminMode={adminIntent}
+            initialPortal={params.portal ?? null}
+            initialNext={params.next ?? null}
+            initialError={params.error ?? null}
+            initialReason={params.reason ?? null}
+            initialReset={params.reset ?? null}
+          />
         </Suspense>
       </div>
     </div>

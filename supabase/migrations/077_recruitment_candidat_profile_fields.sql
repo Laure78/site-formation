@@ -1,7 +1,7 @@
 -- Fiche recrutement enrichie (métier, NDA structuré, dispo, suivi vivier)
 
 ALTER TABLE public.recruitment_candidats
-  ADD COLUMN IF NOT EXISTS current_role text,
+  ADD COLUMN IF NOT EXISTS "current_role" text,
   ADD COLUMN IF NOT EXISTS nda_status text,
   ADD COLUMN IF NOT EXISTS ai_tools text,
   ADD COLUMN IF NOT EXISTS ai_competencies text,
@@ -40,7 +40,7 @@ COMMENT ON COLUMN public.recruitment_candidats.nda_status IS 'Statut administrat
 -- Dimitri — aligné sur formpro.contact@gmail.com (même personne que Dmitrii Panov, fusion identifiée)
 UPDATE public.recruitment_candidats SET
   first_name = 'Dimitri',
-  current_role = 'Chef d''entreprise dans le bâtiment',
+  "current_role" = 'Chef d''entreprise dans le bâtiment',
   btp_background = 'Expertise opérationnelle et expérience terrain BTP. Connaissance des métiers du bâtiment, expérience de direction.',
   btp_experience_status = 'confirmee',
   ai_competencies = 'Non renseignées',
@@ -63,7 +63,7 @@ WHERE lower(email) = lower('formpro.contact@gmail.com') AND is_example = false;
 -- Lucas — aligné sur lrafaelpeytavin@gmail.com
 UPDATE public.recruitment_candidats SET
   first_name = 'Lucas',
-  current_role = 'Développement d''outils IA (Codex, GitHub)',
+  "current_role" = 'Développement d''outils IA (Codex, GitHub)',
   btp_background = 'Expérience professionnelle BTP non confirmée — ne pas présenter comme profil BTP expérimenté sans vérification.',
   btp_experience_status = 'a_confirmer',
   ai_competencies = 'Développement technique, création d''outils IA',
@@ -84,7 +84,7 @@ WHERE lower(email) = lower('lrafaelpeytavin@gmail.com') AND is_example = false;
 
 -- Louis — aligné sur louis.ndam@hotmail.fr
 UPDATE public.recruitment_candidats SET
-  current_role = 'Formateur intervenant au CNFPT',
+  "current_role" = 'Formateur intervenant au CNFPT',
   btp_background = 'Lien MOA / grands travaux (reporting) — expérience entreprise BTP à confirmer en entretien.',
   btp_experience_status = 'a_confirmer',
   ai_competencies = 'Maîtrise de plusieurs solutions IA ; tableaux de bord assistés par l''IA',

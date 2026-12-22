@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
@@ -13,7 +14,7 @@ export default async function CoursPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ preview?: string }>;
+  searchParams: Promise<{ preview?: string; role?: string }>;
 }) {
   const { slug } = await params;
   const sp = await searchParams;
@@ -67,10 +68,11 @@ export default async function CoursPage({
     }[]).map((lesson) => {
       const published = publishedBlocksForLearner(lesson);
       if (!published) return { ...lesson, blocks: null };
+      const trainerPreview = previewMode && sp.role === 'formateur';
       return {
         ...lesson,
         content_text: null,
-        blocks: stripBlocksForLearner(published),
+        blocks: trainerPreview ? published.filter((b) => !b.hidden) : stripBlocksForLearner(published),
       };
     }),
   }));
@@ -108,7 +110,7 @@ export default async function CoursPage({
   return (
     <div className="min-h-screen bg-slate-50">
       {previewMode ? (
-        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">
+        <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">
           Mode prévisualisation — aucune progression n’est enregistrée.{' '}
           <a href={`/admin/formations/${course.id}`} className="font-semibold underline">
             Quitter l’aperçu
@@ -117,16 +119,18 @@ export default async function CoursPage({
       ) : (
         <SessionLogger modulesConsulted={moduleIds} />
       )}
-      <CourseViewer
-        course={course}
-        modules={safeModules}
-        completedLessonIds={Array.from(completedIds)}
-        enrollmentId={previewMode ? undefined : enrollment?.id}
-        userId={user.id}
-        progressPercent={enrollment?.progress_percent ?? 0}
-        lessonResources={resourcesByLesson}
-        previewMode={previewMode}
-      />
+      <Suspense fallback={<p className="p-6 text-sm text-slate-500">Chargement du parcours…</p>}>
+        <CourseViewer
+          course={course}
+          modules={safeModules}
+          completedLessonIds={Array.from(completedIds)}
+          enrollmentId={previewMode ? undefined : enrollment?.id}
+          userId={user.id}
+          progressPercent={enrollment?.progress_percent ?? 0}
+          lessonResources={resourcesByLesson}
+          previewMode={previewMode}
+        />
+      </Suspense>
     </div>
   );
 }

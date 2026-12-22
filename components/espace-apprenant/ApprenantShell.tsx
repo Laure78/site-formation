@@ -14,9 +14,14 @@ import {
   LogOut,
   UserRound,
   LayoutDashboard,
+  ClipboardList,
+  FileText,
+  LifeBuoy,
+  PenLine,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { signOutAction } from '@/app/espace-apprenant/actions';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
 
 type NavCourse = { slug: string; title: string };
 
@@ -35,19 +40,25 @@ export function ApprenantShell({
   const [open, setOpen] = useState(false);
 
   const general = [
-    { href: LINKS.espaceApprenant, label: 'Tableau de bord', icon: Home, exact: true },
+    { href: LINKS.espaceApprenant, label: 'Accueil', icon: Home, exact: true },
+    { href: '/espace-apprenant/mes-formations', label: 'Mes formations', icon: BookOpen, exact: false },
     {
       href: LINKS.espaceApprenantSupports || `${LINKS.espaceApprenant}/supports`,
-      label: 'Supports',
+      label: 'Mes ressources',
       icon: FolderOpen,
       exact: false,
     },
+    { href: '/espace-apprenant/exercices', label: 'Mes exercices', icon: PenLine, exact: false },
+    { href: '/espace-apprenant/evaluations', label: 'Mes évaluations', icon: ClipboardList, exact: false },
+    { href: '/espace-apprenant/documents', label: 'Mes documents', icon: FileText, exact: false },
     {
       href: LINKS.espaceApprenantPrompts,
       label: 'Prompts IA',
       icon: Sparkles,
       exact: false,
     },
+    { href: '/espace-apprenant/profil', label: 'Mon profil', icon: UserRound, exact: false },
+    { href: '/espace-apprenant/aide', label: 'Aide', icon: LifeBuoy, exact: false },
     { href: LINKS.monEspace, label: 'Mon espace', icon: LayoutDashboard, exact: false },
     { href: '/messages', label: 'Communauté', icon: Users, exact: false },
   ].filter((item): item is typeof item & { href: string } => Boolean(item.href));
@@ -67,12 +78,14 @@ export function ApprenantShell({
             >
               <Menu size={20} strokeWidth={1.75} />
             </button>
-            <Link href={LINKS.espaceApprenant} className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#377CF3] text-xs font-bold text-white">
-                LO
-              </span>
-              <span className="font-display text-sm font-bold text-slate-900 sm:text-base">
-                Formation IA pour le BTP
+            <Link
+              href={LINKS.espaceApprenant}
+              className="flex min-w-0 items-center gap-2.5"
+              title="Espace apprenant"
+            >
+              <PlateformeBrandLogo priority />
+              <span className="hidden truncate text-sm font-semibold text-slate-600 md:inline">
+                Espace apprenant
               </span>
             </Link>
           </div>

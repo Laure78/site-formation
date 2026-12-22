@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { PASSWORD_MIN_LENGTH, passwordPolicyHint } from '@/lib/password-policy';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
+import { SITE_LOGO_TITLE } from '@/lib/photos';
+import { LINKS } from '@/lib/internal-links';
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState('');
@@ -95,6 +98,16 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
+      <Link
+        href={LINKS.home}
+        className="mb-8 inline-flex outline-offset-4 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#377CF3]"
+        title={SITE_LOGO_TITLE}
+      >
+        <PlateformeBrandLogo
+          priority
+          className="h-10 w-auto max-w-[13rem] object-contain sm:h-11 sm:max-w-[15rem]"
+        />
+      </Link>
       <h1 className="font-display text-2xl font-bold">Nouveau mot de passe</h1>
       <p className="mt-2 text-slate-600">Choisissez un mot de passe sécurisé ({passwordPolicyHint()})</p>
 

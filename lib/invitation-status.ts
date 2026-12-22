@@ -28,6 +28,16 @@ export function invitationDisplayStatus(params: {
   return 'pending';
 }
 
+/** Un envoi réellement en échec, pas une invitation simplement jamais horodatée. */
+export function invitationDeliveryFailed(params: {
+  status: string;
+  deliveryStatus?: string | null;
+  lastSendError?: string | null;
+}): boolean {
+  if (params.status !== 'pending') return false;
+  return params.deliveryStatus === 'failed' || Boolean(params.lastSendError);
+}
+
 export function invitationDisplayLabel(status: InvitationDisplayStatus): string {
   switch (status) {
     case 'pending':

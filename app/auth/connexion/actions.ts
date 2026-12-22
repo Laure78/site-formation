@@ -29,6 +29,39 @@ function parsePortal(raw: string | null | undefined): PostAuthPortal | undefined
   return undefined;
 }
 
+/**
+ * La query de la page de connexion fait foi.
+ * Un `useSearchParams` client périmé ne doit pas forcer le portail apprenant.
+ */
+function intentFromReferer(
+  referer: string | null,
+  nextRaw: string | null,
+  portalRaw?: string | null
+): { nextRaw: string | null; portalRaw: string | null | undefined } {
+  if (!referer) return { nextRaw, portalRaw };
+  try {
+    const url = new URL(referer);
+    if (url.pathname === '/auth/connexion') {
+      return {
+        nextRaw: url.searchParams.get('next'),
+        portalRaw: url.searchParams.get('portal'),
+      };
+    }
+    if (url.pathname === '/acces-admin') {
+      return { nextRaw: nextRaw ?? '/admin', portalRaw: 'admin' };
+    }
+    if (url.pathname === '/espace-formateurs/connexion') {
+      return {
+        nextRaw: url.searchParams.get('next') ?? nextRaw,
+        portalRaw: 'formateur',
+      };
+    }
+  } catch {
+    return { nextRaw, portalRaw };
+  }
+  return { nextRaw, portalRaw };
+}
+
 export async function resolvePostLoginRedirect(
   nextRaw: string | null,
   portalRaw?: string | null
@@ -42,9 +75,11 @@ export async function resolvePostLoginRedirect(
 
   const profile = await getProfileForAccessCheck(user.id);
   const hasExtranetTrainer = await userHasExtranetTrainer(user.email, user.id);
-  const destination = resolvePostAuthPath(nextRaw, profile, user.email, {
+  const headerStore = await headers();
+  const intent = intentFromReferer(headerStore.get('referer'), nextRaw, portalRaw);
+  const destination = resolvePostAuthPath(intent.nextRaw, profile, user.email, {
     hasExtranetTrainer,
-    portal: parsePortal(portalRaw),
+    portal: parsePortal(intent.portalRaw),
   });
   if (await sessionNeedsMfaChallenge(supabase)) {
     return mfaChallengePath(destination);
@@ -106,9 +141,10 @@ export async function loginWithPassword(
     return { error: 'Ce compte est suspendu. Contactez OFC Création d’Entreprise.' };
   }
   const hasExtranetTrainer = await userHasExtranetTrainer(user.email, user.id);
-  const destination = resolvePostAuthPath(nextRaw, profile, user.email, {
+  const intent = intentFromReferer(headerStore.get('referer'), nextRaw, portalRaw);
+  const destination = resolvePostAuthPath(intent.nextRaw, profile, user.email, {
     hasExtranetTrainer,
-    portal: parsePortal(portalRaw),
+    portal: parsePortal(intent.portalRaw),
   });
   const safe =
     sanitizeInternalPath(destination) ??

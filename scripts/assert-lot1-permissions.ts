@@ -50,6 +50,14 @@ assert.equal(
   '/espace-formateurs',
   '07 next=/admin refusé'
 );
+assert.equal(
+  resolvePostAuthPath('/admin', identities.trainerA, identities.trainerA.email, {
+    hasExtranetTrainer: true,
+    portal: 'admin',
+  }),
+  '/espace-formateurs',
+  '07 formateur via portail admin → espace formateurs'
+);
 
 // 21 — suspension effective
 assert.equal(isAccountActive('disabled'), false);

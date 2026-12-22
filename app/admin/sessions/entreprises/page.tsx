@@ -59,7 +59,9 @@ export default async function SessionsEntreprisesPage() {
       <ul className="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
         {companies.map((c) => (
           <li key={c.id} className="px-4 py-3">
-            <p className="font-semibold text-slate-900">{c.name}</p>
+            <Link href={`${LINKS.adminSessionsEntreprises}/${c.id}`} className="font-semibold text-[#377CF3] hover:underline">
+              {c.name}
+            </Link>
             <p className="text-sm text-slate-500">
               {[c.city, c.contact_name, c.contact_email].filter(Boolean).join(' · ') || '—'}
             </p>

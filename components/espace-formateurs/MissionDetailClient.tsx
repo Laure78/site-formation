@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useTransition } from 'react';
 import {
   confirmMissionPreparationAction,
@@ -7,6 +8,9 @@ import {
   saveMissionTrainerReportAction,
   uploadMissionDocumentAction,
 } from '@/app/espace-formateurs/phase2-actions';
+import { trainerSaveSessionReportAction } from '@/app/espace-formateurs/session-ops-actions';
+import { LINKS } from '@/lib/internal-links';
+import type { TrainerSessionParticipant } from '@/lib/extranet-formateurs/linked-session';
 import { MissionQualiopiChecklist } from '@/components/espace-formateurs/MissionQualiopiChecklist';
 import { MISSION_STATUS_LABELS } from '@/lib/extranet-formateurs/phase2-types';
 import type { MissionSessionCheckItem } from '@/lib/extranet-formateurs/qualiopi-compliance';
@@ -24,10 +28,14 @@ export function MissionDetailClient({
   mission,
   documents,
   sessionChecklist,
+  participants = [],
+  sessionReport = null,
 }: {
   mission: ExtranetMissionRow;
   documents: ExtranetMissionDocumentRow[];
   sessionChecklist: MissionSessionCheckItem[];
+  participants?: TrainerSessionParticipant[];
+  sessionReport?: Record<string, string | null> | null;
 }) {
   const [pending, startTransition] = useTransition();
 
@@ -63,6 +71,35 @@ export function MissionDetailClient({
         ) : null}
       </header>
 
+      <div className="flex flex-wrap gap-2">
+        <Link
+          href={`${LINKS.espaceFormateursInterventions}/${mission.id}/animation`}
+          className="rounded-lg bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white"
+        >
+          Ouvrir le mode animation
+        </Link>
+        <Link
+          href={LINKS.espaceFormateursSupports}
+          className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium"
+        >
+          Accéder aux supports
+        </Link>
+      </div>
+
+      {participants.length > 0 ? (
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="font-display text-lg font-bold text-slate-900">Participants autorisés</h2>
+          <ul className="mt-3 space-y-1 text-sm text-slate-700">
+            {participants.map((p) => (
+              <li key={p.id}>
+                {p.firstName} {p.lastName}
+                {p.companyName ? ` · ${p.companyName}` : ''}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {!mission.preparation_confirmed_at && mission.status === 'assigned' ? (
         <button
           type="button"
@@ -83,32 +120,93 @@ export function MissionDetailClient({
       ) : null}
 
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="font-display text-lg font-bold text-slate-900">Compte rendu formateur</h2>
-        <form
-          className="mt-3 space-y-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const fd = new FormData(e.currentTarget);
-            startTransition(async () => {
-              await saveMissionTrainerReportAction(mission.id, String(fd.get('report') ?? ''));
-            });
-          }}
-        >
-          <textarea
-            name="report"
-            rows={6}
-            defaultValue={mission.trainer_report ?? ''}
-            placeholder="Difficultés, adaptations, propositions d’amélioration…"
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          />
-          <button
-            type="submit"
-            disabled={pending}
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-60"
+        <h2 className="font-display text-lg font-bold text-slate-900">Bilan formateur</h2>
+        {mission.training_session_id ? (
+          <form
+            className="mt-3 grid gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const fd = new FormData(e.currentTarget);
+              const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+              fd.set('submit', submitter?.value === '1' ? '1' : '0');
+              startTransition(async () => {
+                const res = await trainerSaveSessionReportAction(fd);
+                if (!res.ok) alert(res.error);
+              });
+            }}
           >
-            Enregistrer le compte rendu
-          </button>
-        </form>
+            <input type="hidden" name="missionId" value={mission.id} />
+            {(
+              [
+                ['objectifs_atteints', 'Objectifs traités'],
+                ['deroulement', 'Déroulement'],
+                ['difficultes', 'Difficultés rencontrées'],
+                ['adaptations', 'Adaptations réalisées'],
+                ['participation_groupe', 'Participation'],
+                ['points_ameliorer', 'Points à améliorer'],
+                ['recommandations', 'Besoins complémentaires'],
+                ['observations', 'Observations'],
+              ] as const
+            ).map(([name, label]) => (
+              <label key={name} className="block text-sm">
+                {label}
+                <textarea
+                  name={name}
+                  rows={2}
+                  defaultValue={sessionReport?.[name] ?? ''}
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+              </label>
+            ))}
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="submit"
+                value="0"
+                disabled={pending}
+                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold disabled:opacity-60"
+              >
+                Enregistrer le brouillon
+              </button>
+              <button
+                type="submit"
+                value="1"
+                disabled={pending}
+                className="rounded-lg bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              >
+                Transmettre le bilan
+              </button>
+            </div>
+            {sessionReport?.status === 'transmis' ? (
+              <p className="text-sm text-emerald-800">Bilan transmis. L’administration peut le consulter.</p>
+            ) : null}
+          </form>
+        ) : (
+          <form
+            className="mt-3 space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const fd = new FormData(e.currentTarget);
+              startTransition(async () => {
+                await saveMissionTrainerReportAction(mission.id, String(fd.get('report') ?? ''));
+              });
+            }}
+          >
+            <textarea
+              name="report"
+              rows={6}
+              defaultValue={mission.trainer_report ?? ''}
+              placeholder="Difficultés, adaptations, propositions d’amélioration…"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            />
+            <button
+              type="submit"
+              disabled={pending}
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-60"
+            >
+              Enregistrer le compte rendu
+            </button>
+          </form>
+        )}
       </section>
 
       <MissionQualiopiChecklist items={sessionChecklist} />

@@ -7,6 +7,9 @@ import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 import ConnexionClient from '@/app/auth/connexion/ConnexionClient';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
+import { getProfileForAccessCheck } from '@/lib/admin-access';
+import { isAccountActive } from '@/lib/auth';
+import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 import { PHOTOS, SITE_BRAND_LOGO_IMAGE_CLASS, SITE_LOGO_TITLE } from '@/lib/photos';
 
 export const dynamic = 'force-dynamic';
@@ -30,13 +33,22 @@ export default async function EspaceFormateursConnexionPage({
   } = await supabase.auth.getUser();
 
   if (user?.email) {
+    const profile = await getProfileForAccessCheck(user.id);
+    if (!isAccountActive(profile?.account_status)) {
+      await supabase.auth.signOut();
+      redirect(`${LINKS.espaceFormateursConnexion}?error=${encodeURIComponent('Ce compte n’est pas actif.')}`);
+    }
     const ok = await userHasExtranetTrainer(user.email, user.id);
     if (ok) {
-      redirect(params.next ?? LINKS.espaceFormateursInterventions);
+      const destination = params.next ?? LINKS.espaceFormateurs;
+      if (await sessionNeedsMfaChallenge(supabase)) {
+        redirect(mfaChallengePath(destination));
+      }
+      redirect(destination);
     }
   }
 
-  const next = params.next ?? LINKS.espaceFormateursInterventions;
+  const next = params.next ?? LINKS.espaceFormateurs;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F2F2F2]">

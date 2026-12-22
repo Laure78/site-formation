@@ -63,6 +63,7 @@ export function LessonBlockEditor({
   const [paletteQuery, setPaletteQuery] = useState('');
   const [copyTargetId, setCopyTargetId] = useState('');
   const [dragId, setDragId] = useState<string | null>(null);
+  const [scheduledPublishAt, setScheduledPublishAt] = useState('');
 
   const selected = blocks.find((b) => b.id === selectedId) ?? null;
   const primary = BLOCK_CATALOG.filter((b) => b.primary);
@@ -163,6 +164,9 @@ export function LessonBlockEditor({
       lessonId,
       blocks,
       expectedUpdatedAt: saved.updatedAt,
+      scheduledPublishAt: scheduledPublishAt
+        ? new Date(scheduledPublishAt).toISOString()
+        : null,
     });
     if (!res.ok) {
       setSaveState(res.conflict ? 'conflict' : 'error');
@@ -265,6 +269,22 @@ export function LessonBlockEditor({
           >
             Voir comme un apprenant
           </Link>
+          <Link
+            href={`/espace-apprenant/cours/${courseSlug}?preview=1&role=formateur`}
+            target="_blank"
+            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm"
+          >
+            Voir comme un formateur
+          </Link>
+          <label className="flex items-center gap-2 text-xs text-slate-600">
+            Publication programmée
+            <input
+              type="datetime-local"
+              value={scheduledPublishAt}
+              onChange={(e) => setScheduledPublishAt(e.target.value)}
+              className="rounded-lg border border-slate-200 px-2 py-1"
+            />
+          </label>
           <button
             type="button"
             onClick={() => void publish()}

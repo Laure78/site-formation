@@ -398,10 +398,9 @@ export const LINKS = {
   /** Prompts IA des formations inscrites (privé, hors SEO) */
   espaceApprenantPrompts: '/espace-apprenant/prompts',
   /** Extranet formateurs indépendants (privé, hors SEO) */
-  /** Entrée extranet — redirige vers Mes interventions. */
+  /** Accueil extranet formateurs */
   espaceFormateurs: '/espace-formateurs',
   espaceFormateursConnexion: '/espace-formateurs/connexion',
-  /** @deprecated → documents (redirect 308) */
   espaceFormateursProfil: '/espace-formateurs/profil',
   espaceFormateursDocuments: '/espace-formateurs/documents',
   espaceFormateursCharte: '/espace-formateurs/charte',
@@ -410,11 +409,12 @@ export const LINKS = {
   espaceFormateursSupports: '/espace-formateurs/supports',
   espaceFormateursKits: '/espace-formateurs/kits',
   espaceFormateursInterventions: '/espace-formateurs/interventions',
-  /** @deprecated → interventions (redirect 308) */
   espaceFormateursAgenda: '/espace-formateurs/agenda',
-  /** @deprecated → conformité (redirect 308) */
   espaceFormateursQualite: '/espace-formateurs/qualite',
   espaceFormateursConformite: '/espace-formateurs/conformite',
+  espaceFormateursDisponibilites: '/espace-formateurs/disponibilites',
+  espaceFormateursBilans: '/espace-formateurs/bilans',
+  espaceFormateursAssistance: '/espace-formateurs/assistance',
   /** Connexion espace apprenant LMS (indexable SEO/GEO) */
   authConnexion: '/auth/connexion',
   /** Challenge MFA TOTP après connexion (noindex, seulement si un facteur est déjà enrôlé) */
@@ -801,6 +801,14 @@ export const LINKS = {
   /** Hub informations réglementaires Qualiopi (indicateur 1) */
   informationsReglementaires: '/informations-reglementaires',
 } as const;
+
+export function adminSessionPath(id: string): string {
+  return `/admin/sessions/${encodeURIComponent(id)}`;
+}
+
+export function adminSessionAttestationPath(sessionId: string, participantId: string): string {
+  return `/admin/sessions/${encodeURIComponent(sessionId)}/attestations/${encodeURIComponent(participantId)}`;
+}
 
 export function adminRecrutementCandidat(id: string): string {
   return `/admin/recrutement/candidats/${encodeURIComponent(id)}`;

@@ -4,7 +4,6 @@ import { FORMATIONS } from '@/data/formations';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { listTrainingCompanies } from '@/lib/training-ops/companies';
 import { listTrainingPrograms, syncAllCataloguePrograms } from '@/lib/training-ops/programs';
-import { MODALITY_LABELS } from '@/lib/training-ops/constants';
 import { createCompanyAction, createSessionAction } from '../actions';
 
 export default async function NouvelleSessionPage({
@@ -143,13 +142,10 @@ export default async function NouvelleSessionPage({
           </h2>
           <label className="block text-sm">
             <span className="font-medium text-slate-700">Modalité</span>
-            <select name="modality" defaultValue="presentiel" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2">
-              {Object.entries(MODALITY_LABELS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
+            <input type="hidden" name="modality" value="presentiel" />
+            <p className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+              Présentiel — sessions collectives et intra en Île-de-France
+            </p>
           </label>
           <label className="block text-sm">
             <span className="font-medium text-slate-700">Max participants</span>

@@ -6,6 +6,24 @@ import { useSearchParams } from 'next/navigation';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/client';
 import { sanitizeInternalPath } from '@/lib/sanitize-internal-path';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
+import { SITE_LOGO_TITLE } from '@/lib/photos';
+import { LINKS } from '@/lib/internal-links';
+
+function AuthBrandLink() {
+  return (
+    <Link
+      href={LINKS.home}
+      className="mb-8 inline-flex outline-offset-4 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#377CF3]"
+      title={SITE_LOGO_TITLE}
+    >
+      <PlateformeBrandLogo
+        priority
+        className="h-10 w-auto max-w-[13rem] object-contain sm:h-11 sm:max-w-[15rem]"
+      />
+    </Link>
+  );
+}
 
 /**
  * Confirmation email (recovery / signup) via token_hash — sans PKCE.
@@ -44,6 +62,7 @@ function ConfirmContent() {
   if (!tokenHash || !type) {
     return (
       <div className="mx-auto max-w-md px-4 py-16">
+        <AuthBrandLink />
         <h1 className="font-display text-2xl font-bold">Lien invalide</h1>
         <p className="mt-4 text-slate-600">
           Ce lien de confirmation est incomplet. Demandez un nouveau lien depuis la page de connexion.
@@ -59,6 +78,7 @@ function ConfirmContent() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
+      <AuthBrandLink />
       <h1 className="font-display text-2xl font-bold">Confirmer la réinitialisation</h1>
       <p className="mt-4 text-slate-600">
         Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Cette étape protège le lien

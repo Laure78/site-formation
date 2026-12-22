@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { invitationDisplayStatus, invitationDisplayLabel } from '@/lib/invitation-status';
+import {
+  invitationDeliveryFailed,
+  invitationDisplayStatus,
+  invitationDisplayLabel,
+} from '@/lib/invitation-status';
 import { LINKS } from '@/lib/internal-links';
 import {
   AdminApprenantsActionsPanel,
@@ -38,7 +42,7 @@ export default async function AdminApprenantsPage() {
     adminDb
       .from('invitations')
       .select(
-        'id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at, last_sent_at, user_id',
+        'id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at, last_sent_at, last_send_error, delivery_status, user_id',
         { count: 'exact' }
       )
       .in('status', ['pending', 'expired', 'accepted'])
@@ -72,7 +76,11 @@ export default async function AdminApprenantsPage() {
     const display = invitationDisplayStatus({
       status: inv.status,
       expiresAt: inv.expires_at,
-      deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+      deliveryFailed: invitationDeliveryFailed({
+        status: inv.status,
+        deliveryStatus: inv.delivery_status,
+        lastSendError: inv.last_send_error,
+      }),
     });
     if (display === 'accepted' || display === 'revoked') continue;
     if (inv.user_id && !pendingInviteByUserId[inv.user_id]) {
@@ -84,7 +92,11 @@ export default async function AdminApprenantsPage() {
     const display = invitationDisplayStatus({
       status: inv.status,
       expiresAt: inv.expires_at,
-      deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+      deliveryFailed: invitationDeliveryFailed({
+        status: inv.status,
+        deliveryStatus: inv.delivery_status,
+        lastSendError: inv.last_send_error,
+      }),
     });
     return display === 'pending' || display === 'expired' || display === 'send_failed';
   });
@@ -218,7 +230,11 @@ export default async function AdminApprenantsPage() {
                         invitationDisplayStatus({
                           status: inv.status,
                           expiresAt: inv.expires_at,
-                          deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+                          deliveryFailed: invitationDeliveryFailed({
+        status: inv.status,
+        deliveryStatus: inv.delivery_status,
+        lastSendError: inv.last_send_error,
+      }),
                         })
                       )}
                     </span>

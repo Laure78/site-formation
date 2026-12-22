@@ -8,6 +8,7 @@ import { PrintButton } from '@/components/PrintButton';
 import { QuestionnaireSatisfactionBanner } from '@/components/espace-apprenant/QuestionnaireSatisfactionBanner';
 import { AvisGoogleBanner } from '@/components/espace-apprenant/AvisGoogleBanner';
 import { SITE_CONFIG } from '@/lib/seo';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
 
 export default async function AttestationPage({
   params,
@@ -45,6 +46,9 @@ export default async function AttestationPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <div className="mb-8 flex items-center gap-4">
+        <Link href="/espace-apprenant" className="inline-flex shrink-0" title="Espace apprenant">
+          <PlateformeBrandLogo className="h-8 w-auto max-w-[9.25rem] object-contain object-left" />
+        </Link>
         <Link
           href="/espace-apprenant"
           className="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[var(--accent)]"

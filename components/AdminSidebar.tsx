@@ -18,6 +18,7 @@ import {
   Home,
   Target,
   ClipboardList,
+  Search,
   Star,
   UserPlus,
   UserSearch,
@@ -30,18 +31,20 @@ import {
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { adminSignOutAction } from '@/app/admin/actions';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
 
 const NAV_PILOTAGE = [
   { href: '/admin', label: 'Tableau de bord', icon: LayoutDashboard, exact: true },
-  { href: LINKS.adminSessionsDashboard, label: 'Calendrier / sessions', icon: CalendarDays, exact: false },
-  { href: LINKS.adminSessions, label: 'Sessions', icon: ClipboardList, exact: false },
-  { href: '/admin/progression', label: 'Statistiques', icon: TrendingUp, exact: false },
+  { href: LINKS.adminSessionsDashboard, label: 'Planning', icon: CalendarDays, exact: false },
+  { href: '/admin/actions', label: 'Actions à réaliser', icon: ClipboardList, exact: false },
+  { href: '/admin/recherche', label: 'Recherche', icon: Search, exact: false },
 ] as const;
 
 const NAV_CONTENUS = [
-  { href: '/admin/formations', label: 'Mes formations', icon: BookOpen },
-  { href: '/admin/mediatheque', label: 'Médiathèque', icon: FolderOpen },
-  { href: '/admin/prompts', label: 'Bibliothèque de prompts', icon: Sparkles },
+  { href: '/admin/formations', label: 'Catalogue', icon: BookOpen },
+  { href: LINKS.adminSessions, label: 'Sessions', icon: ClipboardList },
+  { href: '/admin/mediatheque', label: 'Bibliothèque pédagogique', icon: FolderOpen },
+  { href: '/admin/prompts', label: 'Exercices et prompts', icon: Sparkles },
   { href: LINKS.adminKitsFormateurs, label: 'Kits formateurs', icon: Library },
 ] as const;
 
@@ -49,13 +52,14 @@ const NAV_USERS = [
   { href: '/admin/apprenants', label: 'Apprenants', icon: Users },
   { href: LINKS.adminFormateurs, label: 'Formateurs', icon: ShieldCheck },
   { href: LINKS.adminSessionsEntreprises, label: 'Entreprises', icon: Building2 },
-  { href: LINKS.adminInvitations, label: 'Invitations', icon: Mail },
+  { href: LINKS.adminInvitations, label: 'Invitations et accès', icon: Mail },
 ] as const;
 
 const NAV_SUIVI = [
   { href: '/admin/progression', label: 'Progression', icon: TrendingUp },
   { href: LINKS.adminSatisfaction, label: 'Satisfaction', icon: Star },
-  { href: '/admin/qualite', label: 'Qualiopi / Qualité', icon: ShieldCheck },
+  { href: '/admin/qualite', label: 'Qualité', icon: ShieldCheck },
+  { href: '/admin/qualite/emargement', label: 'Présences', icon: ClipboardList },
 ] as const;
 
 const NAV_COMM = [
@@ -131,14 +135,24 @@ export function AdminSidebar({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="fixed left-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 shadow-md lg:hidden"
-        aria-label="Ouvrir le menu admin"
-      >
-        <Menu size={20} strokeWidth={1.75} />
-      </button>
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-slate-200/80 bg-white/95 px-3 backdrop-blur lg:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 shadow-sm"
+          aria-label="Ouvrir le menu admin"
+          aria-expanded={open}
+        >
+          <Menu size={20} strokeWidth={1.75} />
+        </button>
+        <Link href="/admin" className="flex min-w-0 items-center gap-2" title="Espace admin">
+          <PlateformeBrandLogo
+            priority
+            className="h-8 w-auto max-w-[8.75rem] object-contain object-left"
+          />
+          <span className="text-[11px] font-medium tracking-wide text-slate-500">Admin</span>
+        </Link>
+      </header>
 
       {open ? (
         <div
@@ -154,17 +168,13 @@ export function AdminSidebar({
         }`}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/70 px-4">
-          <Link href="/admin" className="flex items-center gap-2.5" onClick={close}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#377CF3] text-xs font-bold text-white shadow-sm">
-              LO
-            </span>
-            <span className="min-w-0">
-              <span className="block font-display text-sm font-bold leading-tight text-slate-900">
-                Laure Olivié
-              </span>
-              <span className="block text-[11px] font-medium tracking-wide text-slate-500">
-                Espace admin
-              </span>
+          <Link href="/admin" className="flex min-w-0 items-center gap-2.5" onClick={close} title="Espace admin">
+            <PlateformeBrandLogo
+              priority
+              className="h-8 w-auto max-w-[8.75rem] object-contain object-left"
+            />
+            <span className="text-[11px] font-medium tracking-wide text-slate-500">
+              Admin
             </span>
           </Link>
           <button
@@ -181,10 +191,10 @@ export function AdminSidebar({
           {(
             [
               ['Pilotage', NAV_PILOTAGE],
-              ['Contenus pédagogiques', NAV_CONTENUS],
+              ['Formations', NAV_CONTENUS],
               ['Utilisateurs', NAV_USERS],
-              ['Suivi pédagogique', NAV_SUIVI],
-              ['Communication', NAV_COMM],
+              ['Qualité', NAV_SUIVI],
+              ['Paramètres e-mails', NAV_COMM],
               ['Organisation', orgItems],
               ['Paramètres', NAV_SETTINGS],
             ] as const

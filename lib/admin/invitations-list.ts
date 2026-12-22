@@ -1,6 +1,7 @@
 import { createAdminClient } from '@/lib/supabase/admin';
 import {
   INVITATION_PAGE_SIZE,
+  invitationDeliveryFailed,
   invitationDisplayStatus,
   type InvitationDisplayStatus,
 } from '@/lib/invitation-status';
@@ -93,14 +94,49 @@ export async function loadInvitationCenter(params: {
   if (coursesError) return { ok: false, error: 'unavailable' };
   const courseTitle = Object.fromEntries((courses ?? []).map((c) => [c.id, c.title]));
 
+  const peopleByEmail = new Map<string, { company: string; sessionLabel: string }>();
+  const { data: people } = await admin
+    .from('training_people')
+    .select('email, company:training_companies(name)');
+  for (const person of people ?? []) {
+    const company = Array.isArray(person.company) ? person.company[0] : person.company;
+    peopleByEmail.set(String(person.email).toLowerCase(), {
+      company: company?.name ?? '—',
+      sessionLabel: '—',
+    });
+  }
+  const { data: sessionLinks } = await admin
+    .from('training_session_participants')
+    .select('person:training_people(email), session:training_sessions(name, starts_on)')
+    .neq('status', 'annule');
+  for (const row of sessionLinks ?? []) {
+    const person = Array.isArray(row.person) ? row.person[0] : row.person;
+    const session = Array.isArray(row.session) ? row.session[0] : row.session;
+    if (!person?.email) continue;
+    const key = String(person.email).toLowerCase();
+    const current = peopleByEmail.get(key) ?? { company: '—', sessionLabel: '—' };
+    const label = [session?.name, session?.starts_on].filter(Boolean).join(' · ') || current.sessionLabel;
+    peopleByEmail.set(key, { ...current, sessionLabel: label });
+  }
+
   for (let from = 0; from < 5000; from += 1000) {
-    const { data, error } = await admin
+    const withSession = await admin
       .from('invitations')
       .select(
-        'id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at, last_sent_at'
+        'id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at, last_sent_at, last_send_error, delivery_status, session_id'
       )
       .order('created_at', { ascending: false })
       .range(from, from + 999);
+    const fallback = withSession.error
+      ? await admin
+          .from('invitations')
+          .select(
+            'id, email, first_name, last_name, formation_id, status, sent_count, expires_at, created_at, last_sent_at, last_send_error, delivery_status'
+          )
+          .order('created_at', { ascending: false })
+          .range(from, from + 999)
+      : withSession;
+    const { data, error } = fallback;
     if (error) return { ok: false, error: 'unavailable' };
     const batch = data ?? [];
     for (const inv of batch) {
@@ -108,8 +144,13 @@ export async function loadInvitationCenter(params: {
       const displayStatus = invitationDisplayStatus({
         status: inv.status,
         expiresAt: inv.expires_at,
-        deliveryFailed: inv.status === 'pending' && !inv.last_sent_at,
+        deliveryFailed: invitationDeliveryFailed({
+          status: inv.status,
+          deliveryStatus: 'delivery_status' in inv ? String(inv.delivery_status ?? '') : null,
+          lastSendError: 'last_send_error' in inv ? (inv.last_send_error as string | null) : null,
+        }),
       });
+      const linked = peopleByEmail.get(String(inv.email).toLowerCase());
       learnerRows.push({
         id: inv.id,
         source: 'apprenant',
@@ -117,9 +158,9 @@ export async function loadInvitationCenter(params: {
         email: inv.email,
         emailMasked: maskEmail(inv.email),
         roleLabel: 'Apprenant',
-        company: '—',
+        company: linked?.company ?? '—',
         formation: inv.formation_id ? courseTitle[inv.formation_id] ?? '—' : '—',
-        sessionLabel: '—',
+        sessionLabel: linked?.sessionLabel ?? '—',
         createdAt: inv.created_at,
         lastSentAt: inv.last_sent_at ?? null,
         sentCount: inv.sent_count ?? null,

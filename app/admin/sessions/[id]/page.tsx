@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { LINKS } from '@/lib/internal-links';
+import { adminSessionAttestationPath, LINKS } from '@/lib/internal-links';
 import { listSessionActivity } from '@/lib/training-ops/activity';
 import {
+  ATTENDANCE_STATUS_LABELS,
   CHECKLIST_STATUS_LABELS,
   DOCUMENT_CATEGORY_LABELS,
   MODALITY_LABELS,
@@ -10,6 +11,8 @@ import {
   SESSION_STATUS_TONES,
   SESSION_TABS,
 } from '@/lib/training-ops/constants';
+import { allowedSessionStatusTargets } from '@/lib/training-ops/status-transitions';
+import type { TrainingSessionStatus } from '@/lib/training-ops/types';
 import {
   buildSessionProgress,
   refreshSessionChecklist,
@@ -29,9 +32,15 @@ import {
   removeParticipantAction,
   restoreSupportAction,
   saveTrainerReportAction,
+  setAttendanceStatusAction,
+  setEvaluationStatusAction,
   updateSessionFieldsAction,
   updateSessionStatusAction,
+  updateSessionTrainerAction,
   updateSupportAction,
+  uploadSessionDocumentAction,
+  downloadSessionDocumentAction,
+  importSessionParticipantsAction,
 } from '../actions';
 import { SessionSatisfactionPanel } from '@/components/admin/satisfaction/SessionSatisfactionPanel';
 import {
@@ -65,7 +74,13 @@ export default async function SessionDetailPage({
 }) {
   const { id } = await params;
   const sp = await searchParams;
-  const tab = (typeof sp.tab === 'string' ? sp.tab : 'overview') as SessionTabId;
+  const tabRaw = typeof sp.tab === 'string' ? sp.tab : 'overview';
+  const tabAliases: Record<string, SessionTabId> = {
+    pratique: 'planning',
+    ressources: 'supports',
+    presences: 'emargements',
+  };
+  const tab = (tabAliases[tabRaw] ?? tabRaw) as SessionTabId;
 
   let session: Awaited<ReturnType<typeof getTrainingSession>> = null;
   try {
@@ -97,6 +112,7 @@ export default async function SessionDetailPage({
     { data: report },
     { data: checklist },
     { data: trainers },
+    { data: evaluations },
   ] = await Promise.all([
     supabase
       .from('training_session_resources')
@@ -110,7 +126,7 @@ export default async function SessionDetailPage({
       .order('created_at', { ascending: false }),
     supabase
       .from('training_attendance_sheets')
-      .select('*, rows:training_attendance_rows(id)')
+      .select('*, rows:training_attendance_rows(id, participant_id, status)')
       .eq('session_id', id)
       .order('sheet_date'),
     supabase
@@ -126,6 +142,13 @@ export default async function SessionDetailPage({
       .from('profiles')
       .select('id, full_name, email, role')
       .in('role', ['admin', 'formateur']),
+    supabase
+      .from('training_session_evaluations')
+      .select(
+        'id, eval_type, status, score, received_at, participant:training_session_participants(person:training_people(first_name, last_name, email))'
+      )
+      .eq('session_id', id)
+      .order('eval_type'),
   ]);
 
   const checklistSorted = [...(checklist ?? [])].sort((a, b) => {
@@ -187,9 +210,29 @@ export default async function SessionDetailPage({
           </dd>
         </div>
         <div>
+          <dt className="text-xs font-semibold uppercase text-slate-500">Horaires</dt>
+          <dd className="mt-1 text-sm font-medium text-slate-900">
+            {session.schedule_text ?? '—'}
+          </dd>
+        </div>
+        <div>
           <dt className="text-xs font-semibold uppercase text-slate-500">Durée</dt>
           <dd className="mt-1 text-sm font-medium text-slate-900">
             {session.duration_hours ? `${session.duration_hours} h` : '—'}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold uppercase text-slate-500">Lieu</dt>
+          <dd className="mt-1 text-sm font-medium text-slate-900">
+            {[session.location_address, session.location_city].filter(Boolean).join(', ') || '—'}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold uppercase text-slate-500">Formateur</dt>
+          <dd className="mt-1 text-sm font-medium text-slate-900">
+            {(trainers ?? []).find((t) => t.id === session.primary_trainer_id)?.full_name ||
+              (trainers ?? []).find((t) => t.id === session.primary_trainer_id)?.email ||
+              'Non affecté'}
           </dd>
         </div>
         <div>
@@ -229,18 +272,30 @@ export default async function SessionDetailPage({
             <div>
               <h2 className="font-display text-lg font-semibold text-slate-900">Progression</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {progress.map((b) => (
-                  <div
-                    key={b.key}
-                    className={`rounded-xl border px-4 py-3 ${PROGRESS_TONE[b.status] ?? PROGRESS_TONE.a_faire}`}
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-wide">
-                      {CHECKLIST_STATUS_LABELS[b.status]}
-                    </p>
-                    <p className="mt-1 font-semibold">{b.label}</p>
-                    <p className="text-sm opacity-80">{b.detail}</p>
-                  </div>
-                ))}
+                {progress.map((b) => {
+                  const hrefByKey: Record<string, string> = {
+                    participants: '?tab=participants',
+                    supports: '?tab=supports',
+                    convocations: '?tab=documents',
+                    emargements: '?tab=emargements',
+                    evaluations: '?tab=evaluations',
+                    bilan: '?tab=bilan',
+                    attestations: '?tab=attestations',
+                  };
+                  return (
+                    <Link
+                      key={b.key}
+                      href={hrefByKey[b.key] ?? '?tab=suivi'}
+                      className={`rounded-xl border px-4 py-3 ${PROGRESS_TONE[b.status] ?? PROGRESS_TONE.a_faire}`}
+                    >
+                      <p className="text-xs font-semibold uppercase tracking-wide">
+                        {CHECKLIST_STATUS_LABELS[b.status]}
+                      </p>
+                      <p className="mt-1 font-semibold">{b.label}</p>
+                      <p className="text-sm opacity-80">{b.detail}</p>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
             <form action={updateSessionStatusAction} className="flex flex-wrap items-end gap-3">
@@ -252,9 +307,9 @@ export default async function SessionDetailPage({
                   defaultValue={session.status}
                   className="mt-1 block rounded-lg border border-slate-200 px-3 py-2"
                 >
-                  {Object.entries(SESSION_STATUS_LABELS).map(([k, v]) => (
+                  {allowedSessionStatusTargets(session.status as TrainingSessionStatus).map((k) => (
                     <option key={k} value={k}>
-                      {v}
+                      {SESSION_STATUS_LABELS[k]}
                     </option>
                   ))}
                 </select>
@@ -266,10 +321,10 @@ export default async function SessionDetailPage({
             <form action={duplicateSessionAction} className="flex flex-wrap gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
               <input type="hidden" name="sessionId" value={id} />
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="keepCompany" value="1" defaultChecked /> Client
+                <input type="checkbox" name="keepCompany" value="1" /> Client
               </label>
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="keepTrainer" value="1" defaultChecked /> Formateur
+                <input type="checkbox" name="keepTrainer" value="1" /> Formateur
               </label>
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="keepSupports" value="1" /> Supports personnalisés
@@ -283,7 +338,6 @@ export default async function SessionDetailPage({
 
         {tab === 'participants' ? (
           <div className="space-y-6">
-            <SessionSatisfactionPanel sessionId={id} />
             <form action={addParticipantAction} className="grid gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4 sm:grid-cols-3">
               <input type="hidden" name="sessionId" value={id} />
               <input type="hidden" name="companyId" value={session.company_id ?? ''} />
@@ -297,7 +351,26 @@ export default async function SessionDetailPage({
                 Ajouter un participant
               </button>
             </form>
-            <InviteAllParticipantsButton sessionId={id} />
+            <form action={importSessionParticipantsAction} className="space-y-2 rounded-xl border border-slate-100 bg-slate-50 p-4">
+              <input type="hidden" name="sessionId" value={id} />
+              <input type="hidden" name="companyId" value={session.company_id ?? ''} />
+              <label className="block text-sm font-medium text-slate-700">
+                Import CSV (prénom, nom, e-mail)
+                <textarea
+                  name="csv"
+                  rows={4}
+                  required
+                  placeholder={'prenom,nom,email\nAlpha,01,alpha01@example.test'}
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+              </label>
+              <p className="text-xs text-slate-500">
+                Un e-mail déjà connu réutilise la personne existante. Les lignes invalides sont journalisées.
+              </p>
+              <button type="submit" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold">
+                Importer les participants
+              </button>
+            </form>
             <div className="flex flex-wrap gap-2">
               <form action={generateConvocationsAction}>
                 <input type="hidden" name="sessionId" value={id} />
@@ -329,11 +402,6 @@ export default async function SessionDetailPage({
                       <p className="text-sm text-slate-500">{person.email}</p>
                     </div>
                     <div className="flex flex-col items-stretch gap-2 sm:items-end">
-                      <ParticipantInviteButton
-                        sessionId={id}
-                        personId={person.id}
-                        email={person.email}
-                      />
                       <form action={removeParticipantAction}>
                         <input type="hidden" name="sessionId" value={id} />
                         <input type="hidden" name="participantId" value={p.id} />
@@ -381,11 +449,13 @@ export default async function SessionDetailPage({
             </label>
             <label className="block text-sm">
               Modalité
-              <select name="modality" defaultValue={session.modality} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2">
-                {Object.entries(MODALITY_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </select>
+              <input type="hidden" name="modality" value="presentiel" />
+              <p className="mt-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+                Présentiel
+                {session.modality !== 'presentiel'
+                  ? ` (valeur historique : ${MODALITY_LABELS[session.modality as keyof typeof MODALITY_LABELS]})`
+                  : ''}
+              </p>
             </label>
             <label className="block text-sm">
               Client
@@ -464,6 +534,93 @@ export default async function SessionDetailPage({
           </form>
         ) : null}
 
+        {tab === 'formateur' ? (
+          <form action={updateSessionTrainerAction} className="grid max-w-xl gap-3">
+            <input type="hidden" name="sessionId" value={id} />
+            <p className="text-sm text-slate-600">
+              Le formateur affecté voit la session dans son espace. Un remplacement retire l’accès de
+              l’intervenant précédent, sous réserve des règles serveur.
+            </p>
+            <label className="block text-sm">
+              Formateur principal
+              <select
+                name="primaryTrainerId"
+                defaultValue={session.primary_trainer_id ?? ''}
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
+              >
+                <option value="">Non affecté</option>
+                {(trainers ?? []).map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.full_name || t.email}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button type="submit" className="rounded-xl bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white">
+              Enregistrer l’affectation
+            </button>
+          </form>
+        ) : null}
+
+        {tab === 'invitations' ? (
+          <div className="space-y-4">
+            <p className="text-sm text-slate-600">
+              Un e-mail simulé n’est pas une preuve de livraison. Le statut réel apparaît dans le centre
+              d’invitations.
+            </p>
+            <InviteAllParticipantsButton sessionId={id} />
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+              {participants.map((p) => {
+                const person = p.person as {
+                  id: string;
+                  first_name: string;
+                  last_name: string;
+                  email: string;
+                };
+                return (
+                  <li key={p.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="font-medium text-slate-900">
+                        {person.first_name} {person.last_name}
+                      </p>
+                      <p className="text-sm text-slate-500">{person.email}</p>
+                    </div>
+                    <ParticipantInviteButton sessionId={id} personId={person.id} email={person.email} />
+                  </li>
+                );
+              })}
+              {participants.length === 0 ? (
+                <li className="px-4 py-8 text-center text-sm text-slate-500">Aucun participant à inviter</li>
+              ) : null}
+            </ul>
+            <Link href={LINKS.adminInvitations} className="text-sm font-medium text-[#377CF3] hover:underline">
+              Ouvrir le centre d’invitations
+            </Link>
+          </div>
+        ) : null}
+
+        {tab === 'programme' ? (
+          <div className="space-y-3 text-sm">
+            <p>
+              <span className="font-medium text-slate-900">{program?.catalogue_code}</span>
+              {' — '}
+              {program?.title}
+            </p>
+            <p className="text-slate-600">
+              Durée catalogue : {program?.default_duration_hours ?? session.duration_hours ?? '—'} h
+            </p>
+            <p className="text-slate-600">
+              Le programme pédagogique détaillé se gère dans le catalogue LMS. Cette session conserve la
+              version des ressources listée dans l’onglet Ressources.
+            </p>
+            <Link href="/admin/formations" className="font-medium text-[#377CF3] hover:underline">
+              Ouvrir le catalogue des formations
+            </Link>
+          </div>
+        ) : null}
+
+        {tab === 'satisfaction' ? <SessionSatisfactionPanel sessionId={id} /> : null}
+
         {tab === 'supports' ? (
           <ul className="space-y-4">
             {(resources ?? []).map((r) => (
@@ -502,23 +659,61 @@ export default async function SessionDetailPage({
         ) : null}
 
         {tab === 'documents' ? (
-          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
-            {(documents ?? []).map((d) => (
-              <li key={d.id} className="flex justify-between gap-3 px-4 py-3 text-sm">
-                <div>
-                  <p className="font-medium text-slate-900">{d.title}</p>
-                  <p className="text-slate-500">
-                    {DOCUMENT_CATEGORY_LABELS[d.category as keyof typeof DOCUMENT_CATEGORY_LABELS] ??
-                      d.category}{' '}
-                    · {d.status}
-                  </p>
-                </div>
-              </li>
-            ))}
-            {(documents ?? []).length === 0 ? (
-              <li className="px-4 py-8 text-center text-sm text-slate-500">Aucun document</li>
-            ) : null}
-          </ul>
+          <div className="space-y-4">
+            <p className="text-sm text-slate-600">
+              Dossier de session. Les fichiers sont stockés dans un espace privé. Une présence n’est
+              pas une signature.
+            </p>
+            <a
+              href={`/api/admin/sessions/${id}/export`}
+              className="inline-flex rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold"
+            >
+              Exporter le dossier
+            </a>
+            <form action={uploadSessionDocumentAction} className="grid gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
+              <input type="hidden" name="sessionId" value={id} />
+              <input name="title" required placeholder="Intitulé" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+              <select name="category" className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                {Object.entries(DOCUMENT_CATEGORY_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <input type="file" name="file" required className="text-sm sm:col-span-2" />
+              <button type="submit" className="rounded-xl bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white sm:col-span-2 sm:w-fit">
+                Déposer le document
+              </button>
+            </form>
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+              {(documents ?? []).map((d) => (
+                <li key={d.id} className="flex justify-between gap-3 px-4 py-3 text-sm">
+                  <div>
+                    <p className="font-medium text-slate-900">{d.title}</p>
+                    <p className="text-slate-500">
+                      {DOCUMENT_CATEGORY_LABELS[d.category as keyof typeof DOCUMENT_CATEGORY_LABELS] ??
+                        d.category}{' '}
+                      · {d.status}
+                      {d.version_label ? ` · version ${d.version_label}` : ''}
+                      {d.created_at ? ` · déposé le ${new Date(d.created_at).toLocaleDateString('fr-FR')}` : ''}
+                    </p>
+                  </div>
+                  {d.storage_path || d.external_url ? (
+                    <form action={downloadSessionDocumentAction}>
+                      <input type="hidden" name="sessionId" value={id} />
+                      <input type="hidden" name="documentId" value={d.id} />
+                      <button type="submit" className="text-sm font-medium text-[#377CF3]">
+                        Télécharger
+                      </button>
+                    </form>
+                  ) : null}
+                </li>
+              ))}
+              {(documents ?? []).length === 0 ? (
+                <li className="px-4 py-8 text-center text-sm text-slate-500">Aucun document</li>
+              ) : null}
+            </ul>
+          </div>
         ) : null}
 
         {tab === 'emargements' ? (
@@ -531,24 +726,105 @@ export default async function SessionDetailPage({
                 Ajouter une feuille
               </button>
             </form>
-            <ul className="space-y-2">
-              {(sheets ?? []).map((s) => (
-                <li key={s.id} className="rounded-xl border border-slate-200 px-4 py-3 text-sm">
-                  <strong>{s.label}</strong> — {s.sheet_date}
-                  <span className="ml-2 text-slate-500">
-                    ({Array.isArray(s.rows) ? s.rows.length : 0} lignes)
-                  </span>
-                </li>
-              ))}
+            <p className="text-sm text-slate-600">
+              Une présence n’est pas une signature. Les lignes sont créées « non renseigné » jusqu’à
+              saisie humaine.
+            </p>
+            <ul className="space-y-4">
+              {(sheets ?? []).map((s) => {
+                const rows = Array.isArray(s.rows) ? s.rows : [];
+                return (
+                  <li key={s.id} className="rounded-xl border border-slate-200 p-4 text-sm">
+                    <p className="font-semibold text-slate-900">
+                      {s.label} — {s.sheet_date}
+                    </p>
+                    <ul className="mt-3 divide-y divide-slate-100">
+                      {participants
+                        .filter((p) => p.status !== 'annule')
+                        .map((p) => {
+                          const person = p.person as { first_name: string; last_name: string };
+                          const row = rows.find(
+                            (r: { participant_id: string; status: string }) => r.participant_id === p.id
+                          );
+                          const current = (row?.status ?? 'a_renseigner') as keyof typeof ATTENDANCE_STATUS_LABELS;
+                          return (
+                            <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                              <span>
+                                {person.first_name} {person.last_name}
+                                <span className="ml-2 text-slate-500">
+                                  {ATTENDANCE_STATUS_LABELS[current] ?? current}
+                                </span>
+                              </span>
+                              <form action={setAttendanceStatusAction} className="flex flex-wrap gap-1">
+                                <input type="hidden" name="sessionId" value={id} />
+                                <input type="hidden" name="sheetId" value={s.id} />
+                                <input type="hidden" name="participantId" value={p.id} />
+                                <button name="status" value="present" className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium">
+                                  Présent
+                                </button>
+                                <button name="status" value="absent" className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium">
+                                  Absent
+                                </button>
+                                <button name="status" value="partiel" className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium">
+                                  Partiel
+                                </button>
+                              </form>
+                            </li>
+                          );
+                        })}
+                    </ul>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ) : null}
 
         {tab === 'evaluations' ? (
-          <p className="text-sm text-slate-600">
-            Architecture prête (évaluations à chaud créées à l’inscription). Suivi détaillé avant / froid
-            dans une prochaine itération.
-          </p>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600">
+              Suivi avant / à chaud / à froid. Aucun score n’est inventé : seul le statut de réception
+              est mis à jour ici.
+            </p>
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+              {(evaluations ?? []).map((ev) => {
+                const participant = Array.isArray(ev.participant) ? ev.participant[0] : ev.participant;
+                const personRaw = participant?.person;
+                const person = Array.isArray(personRaw) ? personRaw[0] : personRaw;
+                return (
+                  <li key={ev.id} className="flex flex-col gap-2 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="font-medium text-slate-900">
+                        {person?.first_name} {person?.last_name} · {ev.eval_type}
+                      </p>
+                      <p className="text-slate-500">
+                        Statut : {ev.status}
+                        {ev.score != null ? ` · score saisi : ${ev.score}` : ''}
+                      </p>
+                    </div>
+                    <form action={setEvaluationStatusAction} className="flex flex-wrap gap-1">
+                      <input type="hidden" name="sessionId" value={id} />
+                      <input type="hidden" name="evaluationId" value={ev.id} />
+                      <button name="status" value="manquante" className="rounded-lg border px-2 py-1 text-xs">
+                        Manquante
+                      </button>
+                      <button name="status" value="recue" className="rounded-lg border px-2 py-1 text-xs">
+                        Reçue
+                      </button>
+                      <button name="status" value="non_applicable" className="rounded-lg border px-2 py-1 text-xs">
+                        Non applicable
+                      </button>
+                    </form>
+                  </li>
+                );
+              })}
+              {(evaluations ?? []).length === 0 ? (
+                <li className="px-4 py-8 text-center text-sm text-slate-500">
+                  Aucune évaluation enregistrée pour cette session.
+                </li>
+              ) : null}
+            </ul>
+          </div>
         ) : null}
 
         {tab === 'bilan' ? (
@@ -599,18 +875,32 @@ export default async function SessionDetailPage({
                 Générer toutes les attestations
               </button>
             </form>
+            <p className="text-sm text-slate-600">
+              La génération crée un document de suivi imprimable. Une présence n’est pas une signature.
+            </p>
             <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
               {(certificates ?? []).map((c) => {
                 const part = c.participant as {
                   person: { first_name: string; last_name: string } | { first_name: string; last_name: string }[];
                 } | null;
                 const person = Array.isArray(part?.person) ? part?.person[0] : part?.person;
+                const canPrint = c.status && c.status !== 'a_generer';
                 return (
-                  <li key={c.id} className="flex justify-between px-4 py-3 text-sm">
+                  <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                     <span>
                       {person ? `${person.first_name} ${person.last_name}` : 'Participant'}
                     </span>
-                    <span className="font-medium">{c.status}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="font-medium">{c.status}</span>
+                      {canPrint ? (
+                        <Link
+                          href={adminSessionAttestationPath(id, c.participant_id)}
+                          className="font-medium text-[#377CF3] hover:underline"
+                        >
+                          Ouvrir / imprimer
+                        </Link>
+                      ) : null}
+                    </span>
                   </li>
                 );
               })}

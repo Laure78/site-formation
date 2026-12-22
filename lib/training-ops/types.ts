@@ -42,7 +42,7 @@ export type DocumentStatus =
   | 'archive'
   | 'non_applicable';
 
-export type AttendanceStatus = 'present' | 'absent' | 'partiel';
+export type AttendanceStatus = 'a_renseigner' | 'present' | 'absent' | 'partiel';
 
 export type CertificateStatus = 'a_generer' | 'generee' | 'telechargee' | 'envoyee';
 
@@ -138,10 +138,14 @@ export type SessionTabId =
   | 'overview'
   | 'participants'
   | 'planning'
+  | 'formateur'
+  | 'invitations'
+  | 'programme'
   | 'supports'
   | 'documents'
   | 'emargements'
   | 'evaluations'
+  | 'satisfaction'
   | 'bilan'
   | 'attestations'
   | 'suivi'

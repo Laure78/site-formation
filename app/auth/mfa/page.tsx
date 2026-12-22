@@ -1,9 +1,12 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { createPageMetadata } from '@/lib/seo';
 import { sanitizeInternalPath } from '@/lib/sanitize-internal-path';
 import { sessionNeedsMfaChallenge } from '@/lib/mfa';
 import { LINKS } from '@/lib/internal-links';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
+import { SITE_LOGO_TITLE } from '@/lib/photos';
 import MfaChallengeClient from './MfaChallengeClient';
 
 export const dynamic = 'force-dynamic';
@@ -38,6 +41,16 @@ export default async function AuthMfaPage({
   return (
     <div className="flex min-h-full w-full flex-col bg-[#F2F2F2]">
       <div className="flex flex-1 flex-col items-center px-4 pb-6 pt-10">
+        <Link
+          href={LINKS.home}
+          className="mb-8 outline-offset-4 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#377CF3]"
+          title={SITE_LOGO_TITLE}
+        >
+          <PlateformeBrandLogo
+            priority
+            className="mx-auto h-10 w-auto max-w-[13rem] object-contain sm:h-11 sm:max-w-[15rem]"
+          />
+        </Link>
         <MfaChallengeClient nextPath={destination} />
       </div>
     </div>

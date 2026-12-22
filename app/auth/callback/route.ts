@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextRequest, NextResponse } from 'next/server';
-import { resolvePostAuthPath } from '@/lib/admin-access';
-import type { UserRole } from '@/lib/auth';
+import { getProfileForAccessCheck, resolvePostAuthPath } from '@/lib/admin-access';
+import { isAccountActive, type UserRole } from '@/lib/auth';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
 import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 
@@ -45,11 +45,19 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(`${origin}/auth/connexion?error=auth${recoveryHint}`);
   }
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', data.user.id)
-    .maybeSingle();
+  const profile = await getProfileForAccessCheck(data.user.id);
+  if (!isAccountActive(profile?.account_status)) {
+    await supabase.auth.signOut();
+    const inactive = NextResponse.redirect(`${origin}/auth/connexion?error=compte-inactif`);
+    for (const c of cookieBag) {
+      if (c.options) {
+        inactive.cookies.set(c.name, c.value, c.options);
+      } else {
+        inactive.cookies.set(c.name, c.value);
+      }
+    }
+    return inactive;
+  }
 
   const hasExtranetTrainer = await userHasExtranetTrainer(data.user.email, data.user.id);
   const redirectPath = resolvePostAuthPath(

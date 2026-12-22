@@ -108,13 +108,16 @@ export async function addAttendanceSheet(params: {
     .neq('status', 'annule');
 
   if (participants?.length) {
-    await supabase.from('training_attendance_rows').insert(
-      participants.map((p) => ({
-        sheet_id: data.id,
-        participant_id: p.id,
-        status: 'present',
-      }))
-    );
+    const rows = participants.map((p) => ({
+      sheet_id: data.id,
+      participant_id: p.id,
+      status: 'a_renseigner' as const,
+    }));
+    const inserted = await supabase.from('training_attendance_rows').insert(rows);
+    if (inserted.error) {
+      // Sans migration 097, le CHECK refuse « a_renseigner ». On n’invente aucune présence :
+      // la feuille existe, les statuts seront saisis ensuite (présent / absent / partiel).
+    }
   }
 
   await logSessionActivity({
@@ -125,6 +128,57 @@ export async function addAttendanceSheet(params: {
   });
   await refreshSessionChecklist(params.sessionId);
   return data;
+}
+
+export async function setAttendanceStatus(params: {
+  sessionId: string;
+  sheetId: string;
+  participantId: string;
+  status: 'present' | 'absent' | 'partiel';
+  actorId: string;
+}) {
+  const supabase = createAdminClient();
+  const { error } = await supabase.from('training_attendance_rows').upsert(
+    {
+      sheet_id: params.sheetId,
+      participant_id: params.participantId,
+      status: params.status,
+    },
+    { onConflict: 'sheet_id,participant_id' }
+  );
+  if (error) throw new Error(error.message);
+  await logSessionActivity({
+    sessionId: params.sessionId,
+    actorId: params.actorId,
+    action: 'attendance_updated',
+    details: { sheet_id: params.sheetId, participant_id: params.participantId, status: params.status },
+  });
+  await refreshSessionChecklist(params.sessionId);
+}
+
+export async function setEvaluationStatus(params: {
+  sessionId: string;
+  evaluationId: string;
+  status: 'manquante' | 'recue' | 'non_applicable';
+  actorId: string;
+}) {
+  const supabase = createAdminClient();
+  const { error } = await supabase
+    .from('training_session_evaluations')
+    .update({
+      status: params.status,
+      received_at: params.status === 'recue' ? new Date().toISOString() : null,
+    })
+    .eq('id', params.evaluationId)
+    .eq('session_id', params.sessionId);
+  if (error) throw new Error(error.message);
+  await logSessionActivity({
+    sessionId: params.sessionId,
+    actorId: params.actorId,
+    action: 'evaluation_updated',
+    details: { evaluation_id: params.evaluationId, status: params.status },
+  });
+  await refreshSessionChecklist(params.sessionId);
 }
 
 export async function updateSessionResource(params: {

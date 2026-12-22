@@ -32,48 +32,71 @@ type ConnexionClientProps = {
   adminMode?: boolean;
   /** Connexion extranet formateurs (/espace-formateurs) — titres et CTA dédiés. */
   extranetTrainerMode?: boolean;
+  /** Query serveur — évite un `useSearchParams` client périmé après navigation. */
+  initialPortal?: string | null;
+  initialNext?: string | null;
+  initialError?: string | null;
+  initialReason?: string | null;
+  initialReset?: string | null;
 };
 
 export default function ConnexionClient({
   forcedNext,
   adminMode = false,
   extranetTrainerMode = false,
+  initialPortal,
+  initialNext,
+  initialError,
+  initialReason,
+  initialReset,
 }: ConnexionClientProps) {
   const searchParams = useSearchParams();
-  const portalParam = parsePortalParam(searchParams.get('portal'));
+  const portalParam = parsePortalParam(
+    initialPortal !== undefined ? initialPortal : searchParams.get('portal')
+  );
+  const nextFromQuery = initialNext !== undefined ? initialNext : searchParams.get('next');
   const isAdminLogin =
-    !extranetTrainerMode && (adminMode || portalParam === 'admin' || isAdminNextPath(forcedNext ?? searchParams.get('next')));
+    !extranetTrainerMode && (adminMode || portalParam === 'admin' || isAdminNextPath(forcedNext ?? nextFromQuery));
   const nextParam =
     forcedNext ??
-    searchParams.get('next') ??
+    nextFromQuery ??
     (extranetTrainerMode
       ? LINKS.espaceFormateurs
       : isAdminLogin
         ? '/admin'
-        : LINKS.espaceApprenant);
+        : portalParam === 'apprenant'
+          ? LINKS.espaceApprenant
+          : null);
   const loginPortal: PostAuthPortal | undefined = extranetTrainerMode
     ? 'formateur'
     : isAdminLogin
       ? 'admin'
-      : portalParam ?? 'apprenant';
+      : portalParam;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const urlError = useMemo(() => {
-    if (searchParams.get('error') === 'auth') {
-      if (searchParams.get('reason') === 'recovery') {
+    const err = initialError !== undefined ? initialError : searchParams.get('error');
+    if (err === 'compte-inactif') {
+      return 'Ce compte n’est pas actif. Ouvrez le lien d’invitation reçu par e-mail, ou contactez OFC si le compte a été suspendu.';
+    }
+    if (err === 'auth') {
+      if ((initialReason !== undefined ? initialReason : searchParams.get('reason')) === 'recovery') {
         return 'Lien de réinitialisation invalide ou expiré. Redemandez un lien et ouvrez-le dans le même navigateur.';
       }
       return 'Lien de connexion invalide ou expiré. Utilisez « Mot de passe oublié ? » pour en recevoir un nouveau.';
     }
     return null;
-  }, [searchParams]);
+  }, [initialError, initialReason, searchParams]);
+
+
+
   const [error, setError] = useState<string | null>(null);
   const [resetSent, setResetSent] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [resetLoading, setResetLoading] = useState(false);
   const displayError = error ?? urlError;
-  const resetOk = searchParams.get('reset') === 'ok';
+  const resetOk = (initialReset !== undefined ? initialReset : searchParams.get('reset')) === 'ok';
   const loading = isPending || resetLoading;
 
   const handleResetPassword = async (e: React.MouseEvent) => {
@@ -140,14 +163,18 @@ export default function ConnexionClient({
           ? 'Connexion — espace formateurs'
           : isAdminLogin
             ? 'Connexion administrateur'
-            : 'Votre espace apprenant'}
+            : portalParam === 'apprenant'
+              ? 'Votre espace apprenant'
+              : 'Connexion à la plateforme'}
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         {extranetTrainerMode
           ? 'Accès réservé aux intervenants invités par Laure Olivié : charte, programmes et interventions.'
           : isAdminLogin
             ? 'Accès réservé aux administrateurs de l’organisme.'
-            : 'Retrouvez vos supports et ressources de formation. Première connexion : ouvrez le lien d’invitation pour créer votre mot de passe.'}
+            : portalParam === 'apprenant'
+              ? 'Retrouvez vos supports et ressources de formation. Première connexion : ouvrez le lien d’invitation pour créer votre mot de passe.'
+              : 'Connectez-vous avec le compte fourni par OFC. Première connexion : ouvrez le lien d’invitation pour créer votre mot de passe.'}
       </p>
 
       {resetOk ? (

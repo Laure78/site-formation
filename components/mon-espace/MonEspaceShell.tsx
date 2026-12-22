@@ -7,6 +7,7 @@ import { Menu, X, LogOut, BookOpen, Search } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { signOutAction } from '@/app/espace-apprenant/actions';
 import { isMonEspaceNavActive, MON_ESPACE_NAV } from '@/lib/mon-espace/nav';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
 
 export function MonEspaceShell({
   firstName,
@@ -33,11 +34,9 @@ export function MonEspaceShell({
             >
               <Menu size={20} strokeWidth={1.75} />
             </button>
-            <Link href={LINKS.monEspace} className="flex min-w-0 items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#377CF3] text-xs font-bold text-white">
-                LO
-              </span>
-              <span className="truncate font-display text-sm font-bold text-slate-900 sm:text-base">
+            <Link href={LINKS.monEspace} className="flex min-w-0 items-center gap-2.5" title="Mon espace">
+              <PlateformeBrandLogo priority />
+              <span className="hidden truncate text-sm font-semibold text-slate-600 md:inline">
                 Mon espace
               </span>
             </Link>

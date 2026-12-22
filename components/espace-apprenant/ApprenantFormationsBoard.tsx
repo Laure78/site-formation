@@ -33,8 +33,6 @@ export function ApprenantFormationsBoard({
     () =>
       [
         { id: 'mes' as const, label: 'Mes formations', count: formations.length },
-        { id: 'attente' as const, label: 'En attente', count: 0 },
-        { id: 'offres' as const, label: 'Toutes les offres', count: 0 },
       ] as const,
     [formations.length]
   );
@@ -43,7 +41,7 @@ export function ApprenantFormationsBoard({
     <div className="mx-auto max-w-4xl">
       <div>
         <h1 className="font-display text-xl font-bold tracking-tight text-slate-900">
-          Bienvenue {firstName}
+          Bonjour {firstName}
         </h1>
         <p className="mt-1 text-sm text-slate-500">
           Vos formations, votre avancement et vos supports au même endroit.

@@ -15,6 +15,8 @@ export type OfcLessonDocument = {
   draftBlocks: LessonBlock[];
   versions: LessonVersion[];
   updatedAt: string;
+  scheduledPublishAt?: string | null;
+  pendingPublishedBlocks?: LessonBlock[];
 };
 
 export type LegacyLessonInput = {
@@ -51,6 +53,11 @@ export function parseLessonDocument(contentText: string | null | undefined): Ofc
             .slice(-30)
         : [],
       updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
+      scheduledPublishAt:
+        typeof parsed.scheduledPublishAt === 'string' ? parsed.scheduledPublishAt : null,
+      pendingPublishedBlocks: Array.isArray(parsed.pendingPublishedBlocks)
+        ? parseBlocks(parsed.pendingPublishedBlocks)
+        : undefined,
     };
   } catch {
     return null;
@@ -64,6 +71,8 @@ export function serializeLessonDocument(doc: OfcLessonDocument): string {
     draftBlocks: doc.draftBlocks,
     versions: doc.versions.slice(-30),
     updatedAt: doc.updatedAt,
+    scheduledPublishAt: doc.scheduledPublishAt ?? null,
+    pendingPublishedBlocks: doc.pendingPublishedBlocks,
   });
 }
 
@@ -122,6 +131,13 @@ export function documentFromLesson(lesson: LegacyLessonInput): OfcLessonDocument
 export function publishedBlocksForLearner(lesson: LegacyLessonInput): LessonBlock[] | null {
   const doc = parseLessonDocument(lesson.content_text);
   if (!doc) return null;
+  if (
+    doc.scheduledPublishAt &&
+    doc.pendingPublishedBlocks &&
+    Date.parse(doc.scheduledPublishAt) <= Date.now()
+  ) {
+    return doc.pendingPublishedBlocks;
+  }
   return doc.publishedBlocks;
 }
 

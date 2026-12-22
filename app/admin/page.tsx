@@ -4,6 +4,9 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { LINKS } from '@/lib/internal-links';
 import { listTrainingSessions } from '@/lib/training-ops/sessions';
 import { listTrainingCompanies } from '@/lib/training-ops/companies';
+import { requireAdminAccess } from '@/lib/admin-access';
+import { loadPilotageSessions } from '@/lib/admin/dashboard-pilotage';
+import { loadAdminActionsQueue } from '@/lib/training-ops/admin-actions-queue';
 
 function unavailable(error: unknown): boolean {
   return Boolean(error);
@@ -16,8 +19,15 @@ export default async function AdminDashboardPage({
 }) {
   const params = await searchParams;
   const organisationDenied = params.organisation === 'denied';
+  const access = await requireAdminAccess();
+  const firstName =
+    access.ok
+      ? access.profile.full_name?.trim().split(/\s+/)[0] || 'Laure'
+      : 'Laure';
   const supabase = await createClient();
   const adminDb = createAdminClient();
+  const pilotage = await loadPilotageSessions();
+  const actionsQueue = await loadAdminActionsQueue();
 
   const [
     publishedRes,
@@ -28,6 +38,7 @@ export default async function AdminDashboardPage({
     pendingInvitesRes,
     neverConnectedProfiles,
     sessionLogs,
+    satisfactionRows,
   ] = await Promise.all([
     supabase.from('courses').select('id', { count: 'exact', head: true }).eq('published', true),
     supabase.from('courses').select('id', { count: 'exact', head: true }).eq('published', false),
@@ -37,10 +48,28 @@ export default async function AdminDashboardPage({
     adminDb.from('invitations').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     supabase.from('profiles').select('id').eq('role', 'apprenant'),
     supabase.from('session_logs').select('user_id'),
+    adminDb
+      .from('training_participant_satisfaction')
+      .select('questionnaire_status, questionnaire_score'),
   ]);
 
   const connected = new Set((sessionLogs.data ?? []).map((s) => s.user_id));
   const neverConnected = (neverConnectedProfiles.data ?? []).filter((p) => !connected.has(p.id)).length;
+  const satisfactionCompleted = (satisfactionRows.data ?? []).filter(
+    (r) => r.questionnaire_status === 'complete'
+  );
+  const satisfactionSent = (satisfactionRows.data ?? []).filter((r) =>
+    ['envoye', 'a_relancer', 'relance_1_envoyee', 'relance_2_envoyee', 'complete', 'sans_reponse'].includes(
+      r.questionnaire_status
+    )
+  ).length;
+  const satisfactionScores = satisfactionCompleted
+    .map((r) => Number(r.questionnaire_score))
+    .filter((n) => Number.isFinite(n));
+  const satisfactionAvg =
+    satisfactionScores.length > 0
+      ? (satisfactionScores.reduce((a, b) => a + b, 0) / satisfactionScores.length).toFixed(2)
+      : '—';
 
   let sessionsUpcoming: number | string = '—';
   let sessionsRunning: number | string = '—';
@@ -77,9 +106,9 @@ export default async function AdminDashboardPage({
       value: unavailable(draftsRes.error) ? '—' : (draftsRes.count ?? 0),
       href: '/admin/formations',
     },
-    { label: 'Sessions à venir', value: sessionsUpcoming, href: LINKS.adminSessions },
-    { label: 'Sessions en cours', value: sessionsRunning, href: LINKS.adminSessions },
-    { label: 'Sessions terminées', value: sessionsDone, href: LINKS.adminSessions },
+    { label: 'Sessions à venir', value: sessionsUpcoming, href: `${LINKS.adminSessions}?status=planifiee` },
+    { label: 'Sessions en cours', value: sessionsRunning, href: `${LINKS.adminSessions}?status=en_cours` },
+    { label: 'Sessions à clôturer', value: sessionsDone, href: `${LINKS.adminSessions}?status=terminee` },
     {
       label: 'Apprenants distincts',
       value: unavailable(learnersRes.error) ? '—' : (learnersRes.count ?? 0),
@@ -96,6 +125,21 @@ export default async function AdminDashboardPage({
       href: LINKS.adminFormateurs,
     },
     { label: 'Entreprises clientes', value: companiesCount, href: LINKS.adminSessionsEntreprises },
+    {
+      label: 'Questionnaires envoyés',
+      value: satisfactionRows.error ? '—' : satisfactionSent,
+      href: LINKS.adminSatisfaction,
+    },
+    {
+      label: 'Questionnaires complétés',
+      value: satisfactionRows.error ? '—' : satisfactionCompleted.length,
+      href: LINKS.adminSatisfaction,
+    },
+    {
+      label: `Satisfaction moyenne (${satisfactionScores.length} réponse${satisfactionScores.length > 1 ? 's' : ''})`,
+      value: satisfactionRows.error ? '—' : satisfactionAvg,
+      href: LINKS.adminSatisfaction,
+    },
     {
       label: 'Invitations en attente',
       value: unavailable(pendingInvitesRes.error) ? '—' : (pendingInvitesRes.count ?? 0),
@@ -123,8 +167,25 @@ export default async function AdminDashboardPage({
           Accès à <strong>Organisation</strong> réservé aux administrateurs.
         </div>
       ) : null}
-      <h1 className="font-display text-2xl font-bold text-slate-900">Tableau de bord</h1>
+      <h1 className="font-display text-2xl font-bold text-slate-900">Bonjour {firstName}</h1>
       <p className="mt-1 capitalize text-slate-600">{today}</p>
+      <p className="mt-1 text-sm text-slate-500">
+        Pilotage du {pilotage.today} — indicateurs cliquables, période affichée sur chaque bloc.
+      </p>
+      <form action="/admin/recherche" method="get" className="mt-4 flex max-w-xl gap-2">
+        <label htmlFor="dash-search" className="sr-only">
+          Recherche globale
+        </label>
+        <input
+          id="dash-search"
+          name="q"
+          placeholder="Rechercher un apprenant, un formateur, une session…"
+          className="min-h-11 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+        />
+        <button type="submit" className="rounded-xl bg-[#377CF3] px-4 py-2 text-sm font-semibold text-white">
+          Rechercher
+        </button>
+      </form>
 
       <div className="mt-6 flex flex-wrap gap-2">
         <Link href="/admin/formations/nouveau" className="rounded-lg bg-[#377CF3] px-3 py-2 text-sm font-semibold text-white">
@@ -147,6 +208,75 @@ export default async function AdminDashboardPage({
         </Link>
       </div>
 
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-display text-lg font-semibold text-slate-900">Aujourd’hui</h2>
+          <p className="mt-1 text-xs text-slate-500">Période : {pilotage.today} (Europe/Paris)</p>
+          {!pilotage.available ? (
+            <p className="mt-3 text-sm text-slate-500">Sessions indisponibles (tables opérationnelles non accessibles).</p>
+          ) : pilotage.todaySessions.length === 0 ? (
+            <p className="mt-3 text-sm text-slate-500">Aucune session aujourd’hui.</p>
+          ) : (
+            <ul className="mt-3 space-y-2 text-sm">
+              {pilotage.todaySessions.map((s) => (
+                <li key={s.id}>
+                  <Link href={`/admin/sessions/${s.id}`} className="font-medium text-[#377CF3] hover:underline">
+                    {s.name}
+                  </Link>
+                  <span className="text-slate-500"> · {s.schedule_text ?? s.status}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className="mt-4 space-y-1 text-sm">
+            <li>
+              <Link href={`${LINKS.adminSessions}?status=a_preparer`} className="text-[#377CF3] hover:underline">
+                Formations à préparer ({pilotage.toPrepare.length})
+              </Link>
+            </li>
+            <li>
+              <Link href={LINKS.adminInvitations} className="text-[#377CF3] hover:underline">
+                Invitations en attente
+              </Link>
+            </li>
+            <li>
+              <Link href="/admin/actions" className="text-[#377CF3] hover:underline">
+                Actions urgentes ({actionsQueue.available ? actionsQueue.items.filter((i) => i.priority === 'haute').length : '—'})
+              </Link>
+            </li>
+          </ul>
+        </section>
+        <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-display text-lg font-semibold text-slate-900">Cette semaine</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Période : {pilotage.today} → {pilotage.weekEnd}
+          </p>
+          <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <dt className="text-slate-500">Sessions</dt>
+              <dd className="font-semibold">{pilotage.available ? pilotage.weekSessions.length : '—'}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Formateurs mobilisés</dt>
+              <dd className="font-semibold">{pilotage.available ? pilotage.trainersThisWeek : '—'}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Inscriptions (pas des personnes uniques)</dt>
+              <dd className="font-semibold">{pilotage.available ? pilotage.participantsThisWeek : '—'}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">À confirmer</dt>
+              <dd className="font-semibold">{pilotage.available ? pilotage.toConfirm.length : '—'}</dd>
+            </div>
+          </dl>
+          <p className="mt-3 text-sm">
+            <Link href={`${LINKS.adminSessions}?status=terminee`} className="text-[#377CF3] hover:underline">
+              Bilans / clôtures attendus ({pilotage.toClose.length})
+            </Link>
+          </p>
+        </section>
+      </div>
+
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {stats.map((stat) => (
           <Link
@@ -163,6 +293,11 @@ export default async function AdminDashboardPage({
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-slate-200 bg-white p-5">
           <h2 className="font-display text-lg font-semibold text-slate-900">Actions à réaliser</h2>
+          <p className="mt-1 text-sm">
+            <Link href="/admin/actions" className="font-medium text-[#377CF3] hover:underline">
+              Voir la file complète
+            </Link>
+          </p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link href={LINKS.adminInvitations} className="text-[#377CF3] hover:underline">

@@ -21,12 +21,25 @@ export async function seedSessionChecklist(sessionId: string): Promise<void> {
   );
 }
 
+function attendanceSheetsAreComplete(
+  sheets: { rows?: { status: string }[] | null }[],
+  participantCount: number
+): boolean {
+  if (participantCount === 0 || sheets.length === 0) return false;
+  return sheets.every((sheet) => {
+    const rows = sheet.rows ?? [];
+    if (rows.length < participantCount) return false;
+    return rows.every((r) => r.status === 'present' || r.status === 'absent' || r.status === 'partiel');
+  });
+}
+
 type Counts = {
   participants: number;
   supports: number;
   convocationsGen: number;
   convocationsSent: number;
   attendanceSheets: number;
+  attendanceComplete: boolean;
   evaluationsRecues: number;
   evaluationsTotal: number;
   certificatesGen: number;
@@ -72,7 +85,7 @@ async function loadCounts(sessionId: string): Promise<Counts> {
       .eq('category', 'convocation'),
     supabase
       .from('training_attendance_sheets')
-      .select('id', { count: 'exact', head: true })
+      .select('id, rows:training_attendance_rows(status)')
       .eq('session_id', sessionId),
     supabase
       .from('training_session_evaluations')
@@ -102,7 +115,8 @@ async function loadCounts(sessionId: string): Promise<Counts> {
       ['genere', 'a_envoyer', 'envoye', 'telecharge'].includes(d.status)
     ).length,
     convocationsSent: convocations.filter((d) => d.status === 'envoye').length,
-    attendanceSheets: attRes.count ?? 0,
+    attendanceSheets: (attRes.data ?? []).length,
+    attendanceComplete: attendanceSheetsAreComplete(attRes.data ?? [], partRes.count ?? 0),
     evaluationsRecues: evaluations.filter((e) => e.status === 'recue').length,
     evaluationsTotal: evaluations.length || (partRes.count ?? 0),
     certificatesGen: certificates.filter((c) =>
@@ -112,7 +126,8 @@ async function loadCounts(sessionId: string): Promise<Counts> {
     hasCompany: Boolean(session?.company_id),
     hasDates: Boolean(session?.starts_on && session?.ends_on),
     hasTrainer: Boolean(session?.primary_trainer_id),
-    hasReportValidated: reportRes.data?.status === 'valide',
+    hasReportValidated:
+      reportRes.data?.status === 'valide' || reportRes.data?.status === 'transmis',
     isClosed: Boolean(session?.closed_at) || session?.status === 'cloturee',
   };
 }
@@ -146,7 +161,8 @@ function mapAuto(
       if (counts.convocationsSent > 0) return 'incomplet';
       return 'a_faire';
     case 'attendance':
-      return counts.attendanceSheets > 0 ? 'complet' : 'a_faire';
+      if (counts.attendanceSheets === 0) return 'a_faire';
+      return counts.attendanceComplete ? 'complet' : 'incomplet';
     case 'evaluations':
       if (counts.evaluationsTotal === 0) return 'a_faire';
       if (counts.evaluationsRecues >= counts.evaluationsTotal) return 'complet';
@@ -246,9 +262,16 @@ export async function buildSessionProgress(sessionId: string): Promise<ProgressB
     },
     {
       key: 'emargements',
-      label: 'Émargements',
-      status: counts.attendanceSheets > 0 ? 'complet' : 'a_faire',
-      detail: String(counts.attendanceSheets),
+      label: 'Présences',
+      status:
+        counts.attendanceSheets === 0
+          ? 'a_faire'
+          : counts.attendanceComplete
+            ? 'complet'
+            : 'incomplet',
+      detail: counts.attendanceComplete
+        ? `${counts.attendanceSheets} feuille(s) renseignée(s)`
+        : `${counts.attendanceSheets} feuille(s) — saisie incomplète`,
     },
     {
       key: 'evaluations',

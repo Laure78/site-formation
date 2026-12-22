@@ -10,20 +10,38 @@ import {
   FolderOpen,
   Library,
   LogOut,
+  CalendarDays,
+  Clock,
+  ClipboardList,
+  UserRound,
+  LifeBuoy,
+  Home,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { signOutExtranetAction } from '@/app/espace-formateurs/actions';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
 
 const NAV = [
+  { href: LINKS.espaceFormateurs, label: 'Accueil', icon: Home },
+  { href: LINKS.espaceFormateursAgenda, label: 'Planning', icon: CalendarDays },
   { href: LINKS.espaceFormateursInterventions, label: 'Mes interventions', icon: ListChecks },
+  { href: '/espace-formateurs/disponibilites', label: 'Mes disponibilités', icon: Clock },
+  { href: LINKS.espaceFormateursSupports, label: 'Ressources pédagogiques', icon: FolderOpen },
   { href: LINKS.espaceFormateursDocuments, label: 'Mes documents', icon: FileText },
+  { href: '/espace-formateurs/bilans', label: 'Mes bilans', icon: ClipboardList },
+  { href: LINKS.espaceFormateursProfil, label: 'Mon profil', icon: UserRound },
+  { href: '/espace-formateurs/assistance', label: 'Assistance', icon: LifeBuoy },
+] as const;
+
+const NAV_SECONDARY = [
   { href: LINKS.espaceFormateursCharte, label: 'Charte du formateur', icon: ScrollText },
   { href: LINKS.espaceFormateursConformite, label: 'Conformité Qualiopi', icon: ShieldCheck },
   { href: LINKS.espaceFormateursKits, label: 'Kits métiers', icon: Library },
-  { href: LINKS.espaceFormateursSupports, label: 'Supports', icon: FolderOpen },
+  { href: LINKS.espaceFormateursQualite, label: 'Qualité', icon: ShieldCheck },
 ] as const;
 
 function navActive(pathname: string, href: string): boolean {
+  if (href === LINKS.espaceFormateurs) return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -44,13 +62,14 @@ export function FormateurShell({
       <header className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-white">
         <div className="mx-auto flex h-14 max-w-[960px] items-center justify-between gap-3 px-4 lg:max-w-[1200px] lg:px-6">
           <Link
-            href={LINKS.espaceFormateursInterventions}
-            className={`flex items-center gap-2 rounded-lg ${focusRing}`}
+            href={LINKS.espaceFormateurs}
+            className={`flex min-w-0 items-center gap-2.5 rounded-lg ${focusRing}`}
+            title="Espace formateurs"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#377CF3] text-xs font-bold text-white">
-              LO
+            <PlateformeBrandLogo priority />
+            <span className="hidden truncate text-sm font-semibold text-slate-600 sm:inline">
+              Espace formateurs
             </span>
-            <span className="text-sm font-bold text-slate-900 sm:text-base">Espace formateurs</span>
           </Link>
           <div className="flex items-center gap-2">
             <p className="hidden text-sm text-slate-600 sm:block lg:hidden">{displayName}</p>
@@ -97,6 +116,29 @@ export function FormateurShell({
                 );
               })}
             </ul>
+            <p className="mt-4 px-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              Dossier
+            </p>
+            <ul className="mt-1 space-y-0.5">
+              {NAV_SECONDARY.map((item) => {
+                const { href, label, icon: Icon } = item;
+                const active = navActive(pathname, href);
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${focusRing} ${
+                        active ? 'bg-[#377CF3] text-white' : 'text-slate-700 hover:bg-[#F2F2F2]'
+                      }`}
+                    >
+                      <Icon size={18} strokeWidth={1.75} aria-hidden />
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
             <div className="mt-auto border-t border-[#E5E5E5] pt-3">
               <form action={signOutExtranetAction}>
@@ -117,12 +159,11 @@ export function FormateurShell({
         </div>
       </div>
 
-      {/* Barre inférieure mobile — 6 entrées */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E5E5] bg-white lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 overflow-x-auto border-t border-[#E5E5E5] bg-white lg:hidden"
         aria-label="Navigation mobile espace formateurs"
       >
-        <ul className="mx-auto grid max-w-[960px] grid-cols-6">
+        <ul className="flex min-w-max">
           {NAV.map((item) => {
             const { href, label, icon: Icon } = item;
             const active = navActive(pathname, href);
@@ -132,24 +173,12 @@ export function FormateurShell({
                   href={href}
                   aria-current={active ? 'page' : undefined}
                   aria-label={label}
-                  className={`flex flex-col items-center gap-0.5 px-1 py-2.5 text-[10px] font-medium leading-tight ${focusRing} ${
+                  className={`flex min-w-[72px] flex-col items-center gap-0.5 px-2 py-2.5 text-[10px] font-medium leading-tight ${focusRing} ${
                     active ? 'bg-[#377CF3] text-white' : 'text-slate-600 hover:bg-[#F2F2F2]'
                   }`}
                 >
                   <Icon size={20} strokeWidth={1.75} aria-hidden />
-                  <span className="max-w-full truncate px-0.5 text-center">
-                    {label === 'Charte du formateur'
-                      ? 'Charte'
-                      : label === 'Conformité Qualiopi'
-                        ? 'Qualiopi'
-                        : label === 'Mes interventions'
-                          ? 'Interventions'
-                          : label === 'Mes documents'
-                            ? 'Documents'
-                            : label === 'Kits métiers'
-                              ? 'Kits'
-                              : label}
-                  </span>
+                  <span className="max-w-[72px] truncate px-0.5 text-center">{label}</span>
                 </Link>
               </li>
             );

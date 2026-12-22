@@ -7,13 +7,23 @@ import type {
 
 export const SESSION_STATUS_LABELS: Record<TrainingSessionStatus, string> = {
   brouillon: 'Brouillon',
-  a_preparer: 'À préparer',
+  a_preparer: 'En préparation',
   planifiee: 'Planifiée',
   confirmee: 'Confirmée (publiée sur le site)',
   en_cours: 'En cours',
-  terminee: 'Terminée',
+  terminee: 'Terminée — à clôturer',
   cloturee: 'Clôturée',
   annulee: 'Annulée',
+};
+
+export const ATTENDANCE_STATUS_LABELS: Record<
+  import('@/lib/training-ops/types').AttendanceStatus,
+  string
+> = {
+  a_renseigner: 'Non renseigné',
+  present: 'Présent',
+  absent: 'Absent',
+  partiel: 'Partiel',
 };
 
 export const SESSION_STATUS_TONES: Record<
@@ -30,11 +40,14 @@ export const SESSION_STATUS_TONES: Record<
   annulee: 'red',
 };
 
+/** Libellés historiques inclus pour les sessions déjà enregistrées. Création : présentiel uniquement. */
 export const MODALITY_LABELS: Record<TrainingModality, string> = {
   presentiel: 'Présentiel',
-  distanciel: 'Distanciel',
-  hybride: 'Hybride',
+  distanciel: 'Distanciel (historique)',
+  hybride: 'Hybride (historique)',
 };
+
+export const SESSION_CREATE_MODALITIES: TrainingModality[] = ['presentiel'];
 
 export const CHECKLIST_STATUS_LABELS: Record<ChecklistItemStatus, string> = {
   a_faire: 'À faire',
@@ -59,14 +72,18 @@ export const DOCUMENT_CATEGORY_LABELS: Record<DocumentCategory, string> = {
 };
 
 export const SESSION_TABS = [
-  { id: 'overview', label: 'Vue d’ensemble' },
-  { id: 'participants', label: 'Participants' },
-  { id: 'planning', label: 'Planning' },
-  { id: 'supports', label: 'Supports' },
-  { id: 'documents', label: 'Documents' },
-  { id: 'emargements', label: 'Émargements' },
-  { id: 'evaluations', label: 'Évaluations' },
-  { id: 'bilan', label: 'Bilan formateur' },
+  { id: 'overview', label: '01 Vue d’ensemble' },
+  { id: 'planning', label: '02 Informations pratiques' },
+  { id: 'formateur', label: '03 Formateur' },
+  { id: 'participants', label: '04 Participants' },
+  { id: 'invitations', label: '05 Invitations' },
+  { id: 'programme', label: '06 Programme' },
+  { id: 'supports', label: '07 Ressources' },
+  { id: 'emargements', label: '08 Présences' },
+  { id: 'evaluations', label: '09 Évaluations' },
+  { id: 'satisfaction', label: '10 Satisfaction' },
+  { id: 'documents', label: '11 Documents' },
+  { id: 'bilan', label: '12 Bilan' },
   { id: 'attestations', label: 'Attestations' },
   { id: 'suivi', label: 'Suivi administratif' },
   { id: 'historique', label: 'Historique' },

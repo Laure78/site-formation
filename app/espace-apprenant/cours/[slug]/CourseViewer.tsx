@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Check,
   ChevronLeft,
@@ -32,6 +32,7 @@ import { toProtectedCourseFileHref } from '@/lib/course-file-url';
 import { LessonBlocksView } from '@/components/lms/blocks/LessonBlocksView';
 import { QuizPlayer } from '@/components/lms/QuizPlayer';
 import type { LessonBlock } from '@/lib/lms/blocks';
+import { PlateformeBrandLogo } from '@/components/plateforme/PlateformeBrandLogo';
 
 function plainTextToSafeHtml(text: string): string {
   return escapeHtml(text).replace(/\n/g, '<br />');
@@ -90,14 +91,34 @@ export function CourseViewer({
   modules,
   completedLessonIds,
   enrollmentId,
+  userId,
   progressPercent,
   lessonResources = {},
   previewMode = false,
 }: Props) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const allLessons = modules.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleTitle: m.title })));
   const firstLesson = allLessons[0];
+  const storageKey = `ofc:last-lesson:${course.id}:${userId}`;
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(firstLesson?.id ?? null);
+
+  useEffect(() => {
+    const fromUrl = searchParams.get('lesson');
+    const fromStore =
+      typeof window !== 'undefined' ? window.localStorage.getItem(storageKey) : null;
+    const candidate = fromUrl || fromStore;
+    if (candidate && allLessons.some((l) => l.id === candidate)) {
+      setSelectedLessonId(candidate);
+    }
+    // allLessons identity changes every render; ids are stable for a given course load
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course.id, storageKey, searchParams]);
+
+  useEffect(() => {
+    if (!selectedLessonId || previewMode) return;
+    window.localStorage.setItem(storageKey, selectedLessonId);
+  }, [selectedLessonId, storageKey, previewMode]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedPdfIndex, setSelectedPdfIndex] = useState(0);
   const selectedLesson = allLessons.find((l) => l.id === selectedLessonId);
@@ -207,8 +228,17 @@ export function CourseViewer({
   };
 
   return (
-    <div className="flex">
-      <div className="fixed left-0 right-0 top-16 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+    <div className="flex flex-col lg:flex-row">
+      <header className="sticky top-0 z-30 flex h-14 items-center border-b border-slate-200 bg-white px-4 lg:hidden">
+        <Link href="/espace-apprenant" className="inline-flex" title="Espace apprenant">
+          <PlateformeBrandLogo
+            priority
+            className="h-8 w-auto max-w-[10.5rem] object-contain object-left"
+          />
+        </Link>
+      </header>
+
+      <div className="border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
         <select
           value={selectedLessonId ?? ''}
           onChange={(e) => {
@@ -246,6 +276,9 @@ export function CourseViewer({
         }`}
       >
         <div className="border-b border-slate-200 p-4">
+          <Link href="/espace-apprenant" className="mb-3 inline-flex" title="Espace apprenant">
+            <PlateformeBrandLogo className="h-8 w-auto max-w-[10.5rem] object-contain object-left" />
+          </Link>
           <div className="flex items-center justify-between">
             <Link
               href="/espace-apprenant/mes-formations"
@@ -320,7 +353,7 @@ export function CourseViewer({
         </nav>
       </aside>
 
-      <main className="flex-1 p-4 pt-24 lg:ml-72 lg:p-8 lg:pt-8">
+      <main className="min-w-0 flex-1 p-4 lg:ml-72 lg:p-8 lg:pt-8">
         {selectedLesson ? (
           <div className="mx-auto max-w-4xl">
             <div className="mb-4 space-y-3">

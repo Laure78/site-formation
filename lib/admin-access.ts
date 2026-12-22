@@ -89,6 +89,7 @@ function fallbackForPortal(
   }
   if (portal === 'admin') {
     if (adminOk) return '/admin';
+    if (extranetOk) return '/espace-formateurs';
     return '/espace-apprenant?admin=denied';
   }
   return null;
@@ -122,7 +123,11 @@ export function resolvePostAuthPath(
     }
   }
 
-  const portalFallback = fallbackForPortal(portal, adminOk, extranetOk);
+  const portalFallback = fallbackForPortal(
+    portal,
+    adminOk,
+    extranetOk || profile?.role === 'formateur'
+  );
   if (portalFallback) return portalFallback;
 
   if (extranetOk || profile?.role === 'formateur') return '/espace-formateurs';

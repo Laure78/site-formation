@@ -7,7 +7,9 @@ import { LINKS } from '@/lib/internal-links';
 import { PHOTOS, SITE_BRAND_LOGO_IMAGE_CLASS, SITE_LOGO_TITLE } from '@/lib/photos';
 import { PlateformePortailAcces } from '@/components/auth/PlateformePortailAcces';
 import { getProfileForAccessCheck, resolvePostAuthPath, type PostAuthPortal } from '@/lib/admin-access';
+import { isAccountActive } from '@/lib/auth';
 import { userHasExtranetTrainer } from '@/lib/extranet-formateurs/access';
+import { mfaChallengePath, sessionNeedsMfaChallenge } from '@/lib/mfa';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,11 +39,18 @@ export default async function AuthPortailPage({
 
   if (user?.email && params.portal) {
     const profile = await getProfileForAccessCheck(user.id);
+    if (!isAccountActive(profile?.account_status)) {
+      await supabase.auth.signOut();
+      redirect('/auth/connexion?error=compte-inactif');
+    }
     const hasExtranetTrainer = await userHasExtranetTrainer(user.email, user.id);
     const destination = resolvePostAuthPath(params.next, profile, user.email, {
       hasExtranetTrainer,
       portal: parsePortal(params.portal),
     });
+    if (await sessionNeedsMfaChallenge(supabase)) {
+      redirect(mfaChallengePath(destination));
+    }
     redirect(destination);
   }
 

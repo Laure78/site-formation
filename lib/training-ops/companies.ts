@@ -11,6 +11,44 @@ export async function listTrainingCompanies(): Promise<TrainingCompany[]> {
   return (data ?? []) as TrainingCompany[];
 }
 
+export async function getTrainingCompany(id: string): Promise<TrainingCompany | null> {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from('training_companies')
+    .select('*')
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as TrainingCompany | null) ?? null;
+}
+
+export async function updateTrainingCompany(input: {
+  id: string;
+  name: string;
+  siret?: string | null;
+  city?: string | null;
+  contactName?: string | null;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
+  notes?: string | null;
+}): Promise<void> {
+  const supabase = createAdminClient();
+  const { error } = await supabase
+    .from('training_companies')
+    .update({
+      name: input.name.trim(),
+      siret: input.siret ?? null,
+      city: input.city ?? null,
+      contact_name: input.contactName ?? null,
+      contact_email: input.contactEmail ?? null,
+      contact_phone: input.contactPhone ?? null,
+      notes: input.notes ?? null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', input.id);
+  if (error) throw new Error(error.message);
+}
+
 export async function createTrainingCompany(input: {
   name: string;
   siret?: string | null;

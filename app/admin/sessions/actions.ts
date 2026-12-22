@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdminAccess } from '@/lib/admin-access';
 import { LINKS } from '@/lib/internal-links';
-import { createTrainingCompany } from '@/lib/training-ops/companies';
+import { createTrainingCompany, updateTrainingCompany } from '@/lib/training-ops/companies';
 import {
   addParticipantToSession,
   generateCertificatesForSession,
@@ -17,8 +17,17 @@ import {
   closeTrainingSession,
   restoreSessionResourceFromTemplate,
   saveTrainerReport,
+  setAttendanceStatus,
+  setEvaluationStatus,
   updateSessionResource,
 } from '@/lib/training-ops/ops';
+import { syncExtranetMissionFromSession } from '@/lib/training-ops/sync-trainer-mission';
+import {
+  isDocumentCategory,
+  signedSessionDocumentUrl,
+  uploadSessionDocument,
+} from '@/lib/training-ops/session-documents';
+import { canTransitionSessionStatus } from '@/lib/training-ops/status-transitions';
 import { syncAllCataloguePrograms } from '@/lib/training-ops/programs';
 import {
   archiveTrainingSession,
@@ -57,8 +66,8 @@ export async function createSessionAction(formData: FormData) {
 
   const companyId = String(formData.get('companyId') ?? '').trim() || null;
   const primaryTrainerId = String(formData.get('primaryTrainerId') ?? '').trim() || null;
-  const modality = (String(formData.get('modality') ?? 'presentiel') ||
-    'presentiel') as TrainingModality;
+  const modalityRaw = String(formData.get('modality') ?? 'presentiel') || 'presentiel';
+  const modality = (modalityRaw === 'presentiel' ? 'presentiel' : 'presentiel') as TrainingModality;
 
   const session = await createTrainingSession({
     catalogueCode,
@@ -104,11 +113,39 @@ export async function createCompanyAction(formData: FormData) {
   revalidatePath(LINKS.adminSessionsNouvelle);
 }
 
+export async function updateCompanyAction(formData: FormData) {
+  await requireActor();
+  const id = String(formData.get('companyId') ?? '');
+  const name = String(formData.get('name') ?? '').trim();
+  if (!id || !name) throw new Error('Entreprise invalide');
+  await updateTrainingCompany({
+    id,
+    name,
+    siret: String(formData.get('siret') ?? '').trim() || null,
+    city: String(formData.get('city') ?? '').trim() || null,
+    contactName: String(formData.get('contactName') ?? '').trim() || null,
+    contactEmail: String(formData.get('contactEmail') ?? '').trim() || null,
+    contactPhone: String(formData.get('contactPhone') ?? '').trim() || null,
+    notes: String(formData.get('notes') ?? '').trim() || null,
+  });
+  revalidatePath(LINKS.adminSessionsEntreprises);
+  revalidatePath(`${LINKS.adminSessionsEntreprises}/${id}`);
+}
+
 export async function updateSessionStatusAction(formData: FormData) {
   const actorId = await requireActor();
   const sessionId = String(formData.get('sessionId') ?? '');
   const status = String(formData.get('status') ?? '') as TrainingSessionStatus;
   const supabase = createAdminClient();
+  const { data: current } = await supabase
+    .from('training_sessions')
+    .select('status')
+    .eq('id', sessionId)
+    .maybeSingle();
+  if (!current) throw new Error('Session introuvable');
+  if (!canTransitionSessionStatus(current.status as TrainingSessionStatus, status)) {
+    throw new Error('Transition de statut non autorisée.');
+  }
   const { error } = await supabase
     .from('training_sessions')
     .update({ status, updated_at: new Date().toISOString() })
@@ -129,6 +166,9 @@ export async function updateSessionStatusAction(formData: FormData) {
       console.error('[satisfaction] enroll on status', e);
     });
   }
+  await syncExtranetMissionFromSession(sessionId, actorId).catch((e) => {
+    console.error('[sync-mission] status', e);
+  });
   revalidateSession(sessionId);
 }
 
@@ -333,6 +373,39 @@ export async function addAttendanceAction(formData: FormData) {
   revalidateSession(sessionId);
 }
 
+export async function setAttendanceStatusAction(formData: FormData) {
+  const actorId = await requireActor();
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const status = String(formData.get('status') ?? '');
+  if (status !== 'present' && status !== 'absent' && status !== 'partiel') {
+    throw new Error('Statut de présence invalide');
+  }
+  await setAttendanceStatus({
+    sessionId,
+    sheetId: String(formData.get('sheetId') ?? ''),
+    participantId: String(formData.get('participantId') ?? ''),
+    status,
+    actorId,
+  });
+  revalidateSession(sessionId);
+}
+
+export async function setEvaluationStatusAction(formData: FormData) {
+  const actorId = await requireActor();
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const status = String(formData.get('status') ?? '');
+  if (status !== 'manquante' && status !== 'recue' && status !== 'non_applicable') {
+    throw new Error('Statut d’évaluation invalide');
+  }
+  await setEvaluationStatus({
+    sessionId,
+    evaluationId: String(formData.get('evaluationId') ?? ''),
+    status,
+    actorId,
+  });
+  revalidateSession(sessionId);
+}
+
 export async function saveTrainerReportAction(formData: FormData) {
   const actorId = await requireActor();
   const sessionId = String(formData.get('sessionId') ?? '');
@@ -422,6 +495,31 @@ export async function restoreSupportAction(formData: FormData) {
   revalidateSession(sessionId);
 }
 
+export async function updateSessionTrainerAction(formData: FormData) {
+  const actorId = await requireActor();
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const trainerId = String(formData.get('primaryTrainerId') ?? '').trim() || null;
+  const supabase = createAdminClient();
+  const { error } = await supabase
+    .from('training_sessions')
+    .update({ primary_trainer_id: trainerId, updated_at: new Date().toISOString() })
+    .eq('id', sessionId);
+  if (error) throw new Error(error.message);
+  const { logSessionActivity } = await import('@/lib/training-ops/activity');
+  await logSessionActivity({
+    sessionId,
+    actorId,
+    action: 'trainer_updated',
+    details: { primary_trainer_id: trainerId },
+  });
+  const { refreshSessionChecklist } = await import('@/lib/training-ops/checklist');
+  await refreshSessionChecklist(sessionId);
+  await syncExtranetMissionFromSession(sessionId, actorId).catch((e) => {
+    console.error('[sync-mission] trainer', e);
+  });
+  revalidateSession(sessionId);
+}
+
 export async function updateSessionFieldsAction(formData: FormData) {
   await requireActor();
   const sessionId = String(formData.get('sessionId') ?? '');
@@ -432,7 +530,7 @@ export async function updateSessionFieldsAction(formData: FormData) {
       name: String(formData.get('name') ?? '').trim(),
       company_id: String(formData.get('companyId') ?? '').trim() || null,
       primary_trainer_id: String(formData.get('primaryTrainerId') ?? '').trim() || null,
-      modality: String(formData.get('modality') ?? 'presentiel'),
+      modality: 'presentiel',
       starts_on: String(formData.get('startsOn') ?? '').trim() || null,
       ends_on: String(formData.get('endsOn') ?? '').trim() || null,
       schedule_text: String(formData.get('scheduleText') ?? '').trim() || null,
@@ -454,5 +552,86 @@ export async function updateSessionFieldsAction(formData: FormData) {
   if (error) throw new Error(error.message);
   const { refreshSessionChecklist } = await import('@/lib/training-ops/checklist');
   await refreshSessionChecklist(sessionId);
+  const actorId = await requireActor();
+  await syncExtranetMissionFromSession(sessionId, actorId).catch((e) => {
+    console.error('[sync-mission] fields', e);
+  });
+  revalidateSession(sessionId);
+}
+
+export async function uploadSessionDocumentAction(formData: FormData) {
+  const actorId = await requireActor();
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const categoryRaw = String(formData.get('category') ?? 'autre');
+  const file = formData.get('file');
+  if (!(file instanceof File) || file.size === 0) {
+    throw new Error('Fichier manquant');
+  }
+  const result = await uploadSessionDocument({
+    sessionId,
+    actorId,
+    title: String(formData.get('title') ?? ''),
+    category: isDocumentCategory(categoryRaw) ? categoryRaw : 'autre',
+    file,
+  });
+  if (!result.ok) throw new Error(result.error);
+  revalidateSession(sessionId);
+}
+
+export async function downloadSessionDocumentAction(formData: FormData) {
+  await requireActor();
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const documentId = String(formData.get('documentId') ?? '');
+  const signed = await signedSessionDocumentUrl({ sessionId, documentId });
+  if (!signed.ok) throw new Error(signed.error);
+  redirect(signed.url);
+}
+
+export async function importSessionParticipantsAction(formData: FormData) {
+  const actorId = await requireActor();
+  const sessionId = String(formData.get('sessionId') ?? '');
+  const companyId = String(formData.get('companyId') ?? '').trim() || null;
+  const csv = String(formData.get('csv') ?? '');
+  const lines = csv
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length === 0) throw new Error('CSV vide');
+  const header = lines[0].toLowerCase();
+  const start = header.includes('email') ? 1 : 0;
+  const errors: string[] = [];
+  let imported = 0;
+  for (let i = start; i < lines.length; i += 1) {
+    const cols = lines[i].split(/[;,]/).map((c) => c.trim());
+    const [firstName, lastName, email] = cols;
+    if (!firstName || !lastName || !email || !email.includes('@')) {
+      errors.push(`Ligne ${i + 1} : colonnes prénom, nom, e-mail requises`);
+      continue;
+    }
+    try {
+      const person = await upsertPerson({
+        firstName,
+        lastName,
+        email,
+        companyId,
+        actorId,
+      });
+      await addParticipantToSession({
+        sessionId,
+        personId: person.id,
+        actorId,
+      });
+      imported += 1;
+    } catch (e) {
+      errors.push(`Ligne ${i + 1} : ${e instanceof Error ? e.message : 'erreur'}`);
+    }
+  }
+  const { logSessionActivity } = await import('@/lib/training-ops/activity');
+  await logSessionActivity({
+    sessionId,
+    actorId,
+    action: 'participants_imported',
+    details: { imported, errors },
+  });
   revalidateSession(sessionId);
 }

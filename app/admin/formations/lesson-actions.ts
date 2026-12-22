@@ -123,6 +123,7 @@ export async function publishLessonAction(input: {
   lessonId: string;
   blocks?: unknown;
   expectedUpdatedAt?: string | null;
+  scheduledPublishAt?: string | null;
 }): Promise<{ ok: true; updatedAt: string } | { ok: false; error: string; conflict?: boolean }> {
   const access = await requireAdminAccess();
   if (!access.ok) return { ok: false, error: 'Accès refusé' };
@@ -146,12 +147,18 @@ export async function publishLessonAction(input: {
     blocks: current.publishedBlocks,
   };
 
+  const scheduled =
+    input.scheduledPublishAt && Date.parse(input.scheduledPublishAt) > Date.now()
+      ? input.scheduledPublishAt
+      : null;
   const next: OfcLessonDocument = {
     __ofcLesson: 1,
-    publishedBlocks: draft,
+    publishedBlocks: scheduled ? current.publishedBlocks : draft,
     draftBlocks: draft,
     versions: [...current.versions, version].slice(-30),
     updatedAt,
+    scheduledPublishAt: scheduled,
+    pendingPublishedBlocks: scheduled ? draft : undefined,
   };
 
   const admin = createAdminClient();
