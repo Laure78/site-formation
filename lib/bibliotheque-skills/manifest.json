@@ -6,7 +6,7 @@
     {
       "id": "3dmanager-cr-chantier",
       "name": "3dmanager-cr-chantier",
-      "description": "Rédige et met en forme les comptes rendus de réunion de chantier de 3D MANAGER (bureau d'études TCE / maîtrise d'œuvre d'exécution, agence Île-de-France) à partir de notes brutes, d'une dictée en vrac ou d'un vocal transcrit, et d'un historique de CR. Produit un .docx à la charte graphique 3D MANAGER — structure par corps d'état, observations numérotées en continu, reprise et mise à jour des points non soldés du CR précédent (statut Levé / En cours / En attente), bandeau logoté et pied de page légal ISO 9001. Déclencher dès que l'utilisateur écrit « rédige le CR de la visite », « génère le compte rendu de chantier », « mets en forme mes notes de chantier », « CR à la charte 3D Manager », « compte rendu chantier », « nouveau CR à partir du précédent », ou dès qu'il fournit, dicte ou colle des constats de visite avec ou sans le CR précédent. Compatible tous lots TCE. Toujours utiliser ce skill plutôt que de rédiger un CR à la main quand un compte rendu de chantier 3D MANAGER est demandé.",
+      "description": "Rédige et met en forme les comptes rendus de réunion de chantier de MOE TCE (bureau d'études TCE / maîtrise d'œuvre d'exécution, agence Île-de-France) à partir de notes brutes, d'une dictée en vrac ou d'un vocal transcrit, et d'un historique de CR. Produit un .docx à la charte graphique MOE TCE — structure par corps d'état, observations numérotées en continu, reprise et mise à jour des points non soldés du CR précédent (statut Levé / En cours / En attente), bandeau logoté et pied de page légal ISO 9001. Déclencher dès que l'utilisateur écrit « rédige le CR de la visite », « génère le compte rendu de chantier », « mets en forme mes notes de chantier », « CR à la charte MOE TCE », « compte rendu chantier », « nouveau CR à partir du précédent », ou dès qu'il fournit, dicte ou colle des constats de visite avec ou sans le CR précédent. Compatible tous lots TCE. Toujours utiliser ce skill plutôt que de rédiger un CR à la main quand un compte rendu de chantier MOE TCE est demandé.",
       "mdUrl": "/ressources/skills/3dmanager-cr-chantier/3dmanager-cr-chantier.md",
       "skillMdUrl": "/ressources/skills/3dmanager-cr-chantier/SKILL.md",
       "skillUrl": "/ressources/skills/3dmanager-cr-chantier/3dmanager-cr-chantier.skill",
@@ -24,7 +24,7 @@
     {
       "id": "balas-analyser-dce-mh",
       "name": "balas-analyser-dce-mh",
-      "description": "\"Analyse un DCE Monument Historique pour le Groupe Balas (BALAS SAS, CCR, Ateliers Uni-Marbres). Extrait les 18 informations critiques d'un AO MH : pondération valeur technique vs prix, qualifications Qualibat MH éliminatoires (3194, 3163, 2194, 6593), références ACMH < 5 ans exigées, visite obligatoire, contraintes ABF, sujétions patrimoniales cachées (parapluie M1, mock-ups, échantillons, DOE enrichi, plomb d'art). Produit une fiche d'analyse spécialisée MH exploitable par les chargés d'affaires Balas/CCR. Déclencher ce skill dès qu'un utilisateur Balas/CCR mentionne : analyser un DCE Monument Historique, lire un AO patrimoine, décortiquer un CCTP ACMH, points de vigilance ABF, exigences Qualibat MH, références ACMH, ou colle un DCE de restauration patrimoniale (Ville de Paris DCPA, OPPIC, DRAC, CMN, Région IDF). Compatible tous corps d'état Balas : couverture-zinguerie-plomb d'art, maçonnerie-pierre, ravalement chaux, taille de pierre, plâtres, modénatures.\"",
+      "description": "\"Analyse un DCE Monument Historique pour l'entreprise patrimoine (couverture, pierre, plâtre et taille de pierre). Extrait les 18 informations critiques d'un AO MH : pondération valeur technique vs prix, qualifications Qualibat MH éliminatoires (3194, 3163, 2194, 6593), références ACMH < 5 ans exigées, visite obligatoire, contraintes ABF, sujétions patrimoniales cachées (parapluie M1, mock-ups, échantillons, DOE enrichi, plomb d'art). Produit une fiche d'analyse spécialisée MH exploitable par les chargés d'affaires d'une entreprise patrimoine. Déclencher ce skill dès qu'un chargé d'affaires patrimoine mentionne : analyser un DCE Monument Historique, lire un AO patrimoine, décortiquer un CCTP ACMH, points de vigilance ABF, exigences Qualibat MH, références ACMH, ou colle un DCE de restauration patrimoniale (Ville de Paris DCPA, OPPIC, DRAC, CMN, Région IDF). Compatible tous corps d'état du patrimoine : couverture-zinguerie-plomb d'art, maçonnerie-pierre, ravalement chaux, taille de pierre, plâtres, modénatures.\"",
       "mdUrl": "/ressources/skills/balas-analyser-dce-mh/balas-analyser-dce-mh.md",
       "skillMdUrl": "/ressources/skills/balas-analyser-dce-mh/SKILL.md",
       "skillUrl": "/ressources/skills/balas-analyser-dce-mh/balas-analyser-dce-mh.skill",
@@ -33,7 +33,7 @@
     {
       "id": "balas-gonogo-mh",
       "name": "balas-gonogo-mh",
-      "description": "\"Décision Go/No Go argumentée en 30 minutes pour les appels d'offres Monument Historique du Groupe Balas (BALAS SAS, CCR, Ateliers Uni-Marbres). Applique une grille pondérée à 9 critères calibrée pour les marchés MH : zone géographique, type chantier, qualifications Qualibat MH détenues, références ACMH disponibles, plan de charge équipes patrimoine, marge cible (≥ 8%), MO connu, délai de réponse, solvabilité. Donne un score /100, une recommandation Go / Go conditionnel / No Go et les 5 risques majeurs chiffrés. Déclencher ce skill dès qu'un utilisateur Balas/CCR mentionne : décision Go/No Go, faut-il répondre à cet AO, vaut-il la peine de répondre, rentabilité prévisionnelle AO MH, marge cible patrimoine, on y va ou pas, risque appel d'offres, analyse opportunité commerciale, grille de décision, faire un Go/No Go. Compatible tous corps d'état Balas : couverture-plomb d'art, maçonnerie-pierre, taille de pierre, ravalement chaux, plâtres, modénatures.\"",
+      "description": "\"Décision Go/No Go argumentée en 30 minutes pour les appels d'offres Monument Historique de l'entreprise patrimoine (couverture, pierre, plâtre et taille de pierre). Applique une grille pondérée à 9 critères calibrée pour les marchés MH : zone géographique, type chantier, qualifications Qualibat MH détenues, références ACMH disponibles, plan de charge équipes patrimoine, marge cible (≥ 8%), MO connu, délai de réponse, solvabilité. Donne un score /100, une recommandation Go / Go conditionnel / No Go et les 5 risques majeurs chiffrés. Déclencher ce skill dès qu'un chargé d'affaires patrimoine mentionne : décision Go/No Go, faut-il répondre à cet AO, vaut-il la peine de répondre, rentabilité prévisionnelle AO MH, marge cible patrimoine, on y va ou pas, risque appel d'offres, analyse opportunité commerciale, grille de décision, faire un Go/No Go. Compatible tous corps d'état du patrimoine : couverture-plomb d'art, maçonnerie-pierre, taille de pierre, ravalement chaux, plâtres, modénatures.\"",
       "mdUrl": "/ressources/skills/balas-gonogo-mh/balas-gonogo-mh.md",
       "skillMdUrl": "/ressources/skills/balas-gonogo-mh/SKILL.md",
       "skillUrl": "/ressources/skills/balas-gonogo-mh/balas-gonogo-mh.skill",
@@ -123,7 +123,7 @@
     {
       "id": "promotech-analyse-dce",
       "name": "promotech-analyse-dce",
-      "description": "Analyse un DCE (RC, CCAP, CCTP, DPGF) du point de vue d'un maître d'œuvre d'exécution PROMOTECH sur des opérations de logements collectifs en Île-de-France. Produit une fiche d'analyse structurée. Déclencher dès que l'utilisateur écrit : analyse ce DCE, décrypte ce dossier de consultation, synthèse du DCE, que dit ce dossier, analyse le marché, points de vigilance du DCE, ou colle / dépose un RC, CCAP, CCTP ou DPGF.",
+      "description": "Analyse un DCE (RC, CCAP, CCTP, DPGF) du point de vue d'un maître d'œuvre d'exécution MOE logements collectifs sur des opérations de logements collectifs en Île-de-France. Produit une fiche d'analyse structurée. Déclencher dès que l'utilisateur écrit : analyse ce DCE, décrypte ce dossier de consultation, synthèse du DCE, que dit ce dossier, analyse le marché, points de vigilance du DCE, ou colle / dépose un RC, CCAP, CCTP ou DPGF.",
       "mdUrl": "/ressources/skills/promotech-analyse-dce/promotech-analyse-dce.md",
       "skillMdUrl": "/ressources/skills/promotech-analyse-dce/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-analyse-dce/promotech-analyse-dce.skill",
@@ -132,7 +132,7 @@
     {
       "id": "promotech-comparatif-offres",
       "name": "promotech-comparatif-offres",
-      "description": "Compare les offres d'un lot et prépare la recommandation d'attribution au maître d'ouvrage pour un PROMOTECH. Produit un tableau comparatif multi-critères, l'analyse des prix anormalement bas, les questions de mise au point et une trame de rapport d'analyse des offres (RAO). Déclencher dès que l'utilisateur écrit : compare ces offres, tableau comparatif des offres, classer les offres, quelle entreprise retenir, recommandation d'attribution, rapport d'analyse des offres, RAO, mise au point, prix anormalement bas.",
+      "description": "Compare les offres d'un lot et prépare la recommandation d'attribution au maître d'ouvrage pour un MOE logements collectifs. Produit un tableau comparatif multi-critères, l'analyse des prix anormalement bas, les questions de mise au point et une trame de rapport d'analyse des offres (RAO). Déclencher dès que l'utilisateur écrit : compare ces offres, tableau comparatif des offres, classer les offres, quelle entreprise retenir, recommandation d'attribution, rapport d'analyse des offres, RAO, mise au point, prix anormalement bas.",
       "mdUrl": "/ressources/skills/promotech-comparatif-offres/promotech-comparatif-offres.md",
       "skillMdUrl": "/ressources/skills/promotech-comparatif-offres/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-comparatif-offres/promotech-comparatif-offres.skill",
@@ -141,7 +141,7 @@
     {
       "id": "promotech-conformite-offre",
       "name": "promotech-conformite-offre",
-      "description": "Vérifie la conformité d'une offre d'entreprise au CCTP pour un maître d'œuvre d'exécution PROMOTECH. Détecte non-conformités, variantes, postes manquants ou sous-évalués, incohérences mémoire/prix. Déclencher dès que l'utilisateur écrit : vérifie la conformité de cette offre, cette offre respecte-t-elle le CCTP, analyse l'offre de [entreprise], non-conformités, variantes proposées, postes oubliés dans l'offre, cohérence de l'offre — ou colle le mémoire technique / la proposition d'une entreprise.",
+      "description": "Vérifie la conformité d'une offre d'entreprise au CCTP pour un maître d'œuvre d'exécution MOE logements collectifs. Détecte non-conformités, variantes, postes manquants ou sous-évalués, incohérences mémoire/prix. Déclencher dès que l'utilisateur écrit : vérifie la conformité de cette offre, cette offre respecte-t-elle le CCTP, analyse l'offre de [entreprise], non-conformités, variantes proposées, postes oubliés dans l'offre, cohérence de l'offre — ou colle le mémoire technique / la proposition d'une entreprise.",
       "mdUrl": "/ressources/skills/promotech-conformite-offre/promotech-conformite-offre.md",
       "skillMdUrl": "/ressources/skills/promotech-conformite-offre/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-conformite-offre/promotech-conformite-offre.skill",
@@ -150,7 +150,7 @@
     {
       "id": "promotech-courrier-moe",
       "name": "promotech-courrier-moe",
-      "description": "Rédige les courriers de maîtrise d'œuvre d'un PROMOTECH (logements collectifs IDF) — relance entreprise, mise en demeure, courrier au maître d'ouvrage, note de diffusion, certificat administratif. Au bon format, traçable et opposable. Déclencher dès que l'utilisateur écrit : rédige un courrier, relance entreprise, mise en demeure, courrier au MOA, note aux entreprises, certificat administratif, lettre recommandée chantier.",
+      "description": "Rédige les courriers de maîtrise d'œuvre d'un MOE logements collectifs (logements collectifs IDF) — relance entreprise, mise en demeure, courrier au maître d'ouvrage, note de diffusion, certificat administratif. Au bon format, traçable et opposable. Déclencher dès que l'utilisateur écrit : rédige un courrier, relance entreprise, mise en demeure, courrier au MOA, note aux entreprises, certificat administratif, lettre recommandée chantier.",
       "mdUrl": "/ressources/skills/promotech-courrier-moe/promotech-courrier-moe.md",
       "skillMdUrl": "/ressources/skills/promotech-courrier-moe/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-courrier-moe/promotech-courrier-moe.skill",
@@ -159,7 +159,7 @@
     {
       "id": "promotech-cr-chantier",
       "name": "promotech-cr-chantier",
-      "description": "Rédige le compte rendu d'une réunion de chantier pour un maître d'œuvre d'exécution PROMOTECH (logements collectifs IDF), à partir de notes ou d'une dictée en vrac. Structure par corps d'état, numérote les observations, reprend les points non soldés du CR précédent. Déclencher dès que l'utilisateur écrit : rédige le CR de la visite, génère le compte rendu de chantier, mets en forme mes notes de chantier, CR de réunion de chantier — ou dicte / colle des constats de visite.",
+      "description": "Rédige le compte rendu d'une réunion de chantier pour un maître d'œuvre d'exécution MOE logements collectifs (logements collectifs IDF), à partir de notes ou d'une dictée en vrac. Structure par corps d'état, numérote les observations, reprend les points non soldés du CR précédent. Déclencher dès que l'utilisateur écrit : rédige le CR de la visite, génère le compte rendu de chantier, mets en forme mes notes de chantier, CR de réunion de chantier — ou dicte / colle des constats de visite.",
       "mdUrl": "/ressources/skills/promotech-cr-chantier/promotech-cr-chantier.md",
       "skillMdUrl": "/ressources/skills/promotech-cr-chantier/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-cr-chantier/promotech-cr-chantier.skill",
@@ -168,7 +168,7 @@
     {
       "id": "promotech-ordre-de-service",
       "name": "promotech-ordre-de-service",
-      "description": "Rédige des ordres de service (OS) conformes pour un maître d'œuvre d'exécution PROMOTECH (logements collectifs IDF) — prolongation de délai, arrêt/reprise, prescription technique. Garantit les mentions obligatoires et l'opposabilité. Déclencher dès que l'utilisateur écrit : rédige un OS, ordre de service, OS de prolongation, OS d'arrêt, OS de reprise, prescription par OS, prolonger le délai du lot, suspendre les travaux.",
+      "description": "Rédige des ordres de service (OS) conformes pour un maître d'œuvre d'exécution MOE logements collectifs (logements collectifs IDF) — prolongation de délai, arrêt/reprise, prescription technique. Garantit les mentions obligatoires et l'opposabilité. Déclencher dès que l'utilisateur écrit : rédige un OS, ordre de service, OS de prolongation, OS d'arrêt, OS de reprise, prescription par OS, prolonger le délai du lot, suspendre les travaux.",
       "mdUrl": "/ressources/skills/promotech-ordre-de-service/promotech-ordre-de-service.md",
       "skillMdUrl": "/ressources/skills/promotech-ordre-de-service/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-ordre-de-service/promotech-ordre-de-service.skill",
@@ -177,7 +177,7 @@
     {
       "id": "promotech-pv-reserves",
       "name": "promotech-pv-reserves",
-      "description": "Produit les PV de réception et listes de réserves d'un PROMOTECH (logements collectifs IDF), classés par lot, et assure le suivi de leur levée. Déclencher dès que l'utilisateur écrit : fais le PV de réception, liste des réserves, PV de réception avec réserves, OPR, pré-réception, tableau de suivi des réserves, constat de levée, relance de réserves.",
+      "description": "Produit les PV de réception et listes de réserves d'un MOE logements collectifs (logements collectifs IDF), classés par lot, et assure le suivi de leur levée. Déclencher dès que l'utilisateur écrit : fais le PV de réception, liste des réserves, PV de réception avec réserves, OPR, pré-réception, tableau de suivi des réserves, constat de levée, relance de réserves.",
       "mdUrl": "/ressources/skills/promotech-pv-reserves/promotech-pv-reserves.md",
       "skillMdUrl": "/ressources/skills/promotech-pv-reserves/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-pv-reserves/promotech-pv-reserves.skill",
@@ -186,7 +186,7 @@
     {
       "id": "promotech-suivi-acquereurs",
       "name": "promotech-suivi-acquereurs",
-      "description": "Gère la relation acquéreurs en VEFA pour un PROMOTECH (logements collectifs IDF) — réponses aux réclamations, réserves acquéreurs à la livraison, courriers de levée, suivi de la garantie de parfait achèvement. Déclencher dès que l'utilisateur écrit : réponds à l'acquéreur, réclamation acquéreur, réserves acquéreur, courrier de livraison, levée acquéreur, suivi GPA, désordre en GPA, parfait achèvement.",
+      "description": "Gère la relation acquéreurs en VEFA pour un MOE logements collectifs (logements collectifs IDF) — réponses aux réclamations, réserves acquéreurs à la livraison, courriers de levée, suivi de la garantie de parfait achèvement. Déclencher dès que l'utilisateur écrit : réponds à l'acquéreur, réclamation acquéreur, réserves acquéreur, courrier de livraison, levée acquéreur, suivi GPA, désordre en GPA, parfait achèvement.",
       "mdUrl": "/ressources/skills/promotech-suivi-acquereurs/promotech-suivi-acquereurs.md",
       "skillMdUrl": "/ressources/skills/promotech-suivi-acquereurs/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-suivi-acquereurs/promotech-suivi-acquereurs.skill",
@@ -195,7 +195,7 @@
     {
       "id": "promotech-suivi-observations",
       "name": "promotech-suivi-observations",
-      "description": "Pilote le suivi des observations de chantier d'un PROMOTECH d'une réunion à l'autre. Construit le tableau de suivi des points ouverts, repère les retards, prépare les relances entreprises et l'ordre du jour de la prochaine réunion. Déclencher dès que l'utilisateur écrit : tableau de suivi des observations, points en attente, points en retard, qu'est-ce qui n'est pas levé, relancer les entreprises, ordre du jour de la réunion, suivi des réserves de chantier.",
+      "description": "Pilote le suivi des observations de chantier d'un MOE logements collectifs d'une réunion à l'autre. Construit le tableau de suivi des points ouverts, repère les retards, prépare les relances entreprises et l'ordre du jour de la prochaine réunion. Déclencher dès que l'utilisateur écrit : tableau de suivi des observations, points en attente, points en retard, qu'est-ce qui n'est pas levé, relancer les entreprises, ordre du jour de la réunion, suivi des réserves de chantier.",
       "mdUrl": "/ressources/skills/promotech-suivi-observations/promotech-suivi-observations.md",
       "skillMdUrl": "/ressources/skills/promotech-suivi-observations/SKILL.md",
       "skillUrl": "/ressources/skills/promotech-suivi-observations/promotech-suivi-observations.skill",

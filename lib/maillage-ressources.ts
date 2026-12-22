@@ -505,7 +505,7 @@ export const MAILLAGE_RESSOURCES_BY_PATH: Readonly<Record<string, MaillageRessou
     soeurs: [
       {
         href: LINKS.skillsClaudeBtp,
-        label: '5 skills Claude gratuits pour le BTP',
+        label: 'Skills Claude gratuits pour le BTP',
       },
       {
         href: LINKS.guideDirigeantBtpOfc,

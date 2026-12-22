@@ -617,20 +617,28 @@ export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
     a: 'Un assistant conversationnel répond quand vous posez une question. Un agent autonome enchaîne des actions sur un déclencheur (email reçu, date atteinte, ligne ajoutée) selon un scénario que vous avez configuré — avec des points où vous validez avant envoi.',
   },
   {
+    q: 'Que vais-je réaliser concrètement pendant la formation agents IA BTP ?',
+    a: 'Vous choisissez un processus (relances de devis, actions de CR de chantier ou demandes d’intervention), rédigez la fiche de mission, construisez un prototype Make en environnement de test, puis vérifiez cinq situations. Vous repartez avec la grille de tests et un plan de supervision. Aucun envoi client n’est automatique : vous validez.',
+  },
+  {
+    q: 'Comment se déroulent les deux jours de formation ?',
+    a: '14 h sur 2 jours, dont 10 h de pratique, en présentiel en Île-de-France (session collective ou intra). Jour 1 : cadrer le processus et construire le prototype. Jour 2 : tester, corriger les règles, mesurer le temps et préparer la supervision par l’équipe.',
+  },
+  {
     q: 'Quelle différence entre un assistant IA personnalisé et un agent IA pour le BTP ?',
-    a: `La <a href="${LINKS.formationAssistantsIaPersonnalisesBtp}">formation assistants IA personnalisés</a> (7 h) crée projets, instructions et skills dans ChatGPT ou Claude — à la demande. Cette formation agents (14 h) prototype un agent Make sur un processus (relances, CR, demandes) avec scénario documenté. La session <a href="${LINKS.formationAutomatiserTachesIaBtp}">automatiser ses tâches IA BTP</a> cible un scénario Make unique pour l’équipe.`,
+    a: 'La formation assistants IA personnalisés (7 h) crée projets, instructions et skills dans ChatGPT ou Claude — à la demande. Cette formation agents (14 h) prototype un agent Make sur un processus (relances, CR, demandes) avec scénario documenté. La session automatiser ses tâches IA BTP cible un scénario Make unique pour l’équipe.',
   },
   {
     q: 'Faut-il savoir programmer pour utiliser Make ?',
-    a: 'Non. L’interface Make est visuelle : modules, connexions et tests pas à pas. La formation cible dirigeants et conducteurs de travaux du BTP, sans compétence développeur.',
+    a: 'Non pour le cœur du flux Make : l’interface est visuelle (modules, connexions, tests). Selon le prototype, Claude Code ou Codex peut compléter la construction. La session reste orientée métier BTP, avec validation humaine sur chaque livrable sensible.',
+  },
+  {
+    q: 'Quelle différence entre un Skill Claude et un agent IA BTP ?',
+    a: `Un Skill Claude est une procédure réutilisable dans une conversation — voir les <a href="${LINKS.skillsClaudeBtp}">Skills Claude pour le BTP</a>. Cette formation agents (14 h) prototype un scénario Make qui se déclenche tout seul (email, date, fichier), avec validation humaine avant envoi.`,
   },
   {
     q: 'Quel cas pratique choisir en atelier ?',
     a: 'Trois cas au choix : relances de devis (dirigeant ou chargé d’affaires), extraction d’actions depuis un CR de chantier (conducteur de travaux) ou qualification de demandes d’intervention (fonctions support). Chaque participant travaille sur des exemples anonymisés ou fictifs.',
-  },
-  {
-    q: 'Faut-il savoir programmer ?',
-    a: 'Non pour le cœur du flux Make. Selon le prototype, Claude Code ou Codex peut compléter la construction — la session reste orientée métier BTP, avec validation humaine sur chaque livrable sensible.',
   },
   {
     q: 'Make remplace-t-il mes outils de gestion ?',
@@ -762,7 +770,7 @@ export const FAQ_MAITRISER_CLAUDE_NIV04: FAQItem[] = [
   },
   {
     q: 'Quels skills Claude sont abordés pendant la formation ?',
-    a: `Selon vos besoins et dossiers réels : la session installe une bibliothèque de skills BTP réutilisables (Projet chantier, dossier d'AO, suivi de travaux, automatisation administrative). Chaque skill est créé, testé et partagé sur les postes pendant la session NIV-04.`,
+    a: `Selon vos besoins et dossiers réels : la session installe une bibliothèque de skills BTP réutilisables (Projet chantier, dossier d'AO, suivi de travaux, automatisation administrative). Chaque skill est créé, testé et partagé sur les postes pendant la session NIV-04. Des exemples gratuits existent pour s’entraîner avant la session ; cette fiche reste la formation 7 h pour industrialiser vos propres Skills.`,
   },
 ];
 

@@ -1,12 +1,12 @@
 ---
 name: promotech-analyse-dce
-description: Analyse un DCE (RC, CCAP, CCTP, DPGF) du point de vue d'un maître d'œuvre d'exécution PROMOTECH sur des opérations de logements collectifs en Île-de-France. Produit une fiche d'analyse structurée. Déclencher dès que l'utilisateur écrit : analyse ce DCE, décrypte ce dossier de consultation, synthèse du DCE, que dit ce dossier, analyse le marché, points de vigilance du DCE, ou colle / dépose un RC, CCAP, CCTP ou DPGF.
+description: Analyse un DCE (RC, CCAP, CCTP, DPGF) du point de vue d'un maître d'œuvre d'exécution MOE logements collectifs sur des opérations de logements collectifs en Île-de-France. Produit une fiche d'analyse structurée. Déclencher dès que l'utilisateur écrit : analyse ce DCE, décrypte ce dossier de consultation, synthèse du DCE, que dit ce dossier, analyse le marché, points de vigilance du DCE, ou colle / dépose un RC, CCAP, CCTP ou DPGF.
 ---
 
-# Skill PROMOTECH — Analyse de DCE 
+# Skill MOE logements collectifs — Analyse de DCE 
 
 ## Contexte
-PROMOTECH — maîtrise d'œuvre d'exécution , logements collectifs Île-de-France.
+MOE logements collectifs — maîtrise d'œuvre d'exécution , logements collectifs Île-de-France.
 L'objectif est de comprendre vite un dossier et de préparer l'analyse des offres, PAS de chiffrer.
 
 ## Déclencheurs

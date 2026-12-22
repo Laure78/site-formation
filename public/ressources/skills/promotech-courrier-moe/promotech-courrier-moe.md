@@ -1,12 +1,12 @@
 ---
 name: promotech-courrier-moe
-description: Rédige les courriers de maîtrise d'œuvre d'un PROMOTECH (logements collectifs IDF) — relance entreprise, mise en demeure, courrier au maître d'ouvrage, note de diffusion, certificat administratif. Au bon format, traçable et opposable. Déclencher dès que l'utilisateur écrit : rédige un courrier, relance entreprise, mise en demeure, courrier au MOA, note aux entreprises, certificat administratif, lettre recommandée chantier.
+description: Rédige les courriers de maîtrise d'œuvre d'un MOE logements collectifs (logements collectifs IDF) — relance entreprise, mise en demeure, courrier au maître d'ouvrage, note de diffusion, certificat administratif. Au bon format, traçable et opposable. Déclencher dès que l'utilisateur écrit : rédige un courrier, relance entreprise, mise en demeure, courrier au MOA, note aux entreprises, certificat administratif, lettre recommandée chantier.
 ---
 
-# Skill PROMOTECH — Courriers de maîtrise d'œuvre 
+# Skill MOE logements collectifs — Courriers de maîtrise d'œuvre 
 
 ## Contexte
-PROMOTECH — logements collectifs Île-de-France. Chaque écrit engage la maîtrise d'œuvre : il doit être daté, tracé et proportionné.
+MOE logements collectifs — logements collectifs Île-de-France. Chaque écrit engage la maîtrise d'œuvre : il doit être daté, tracé et proportionné.
 
 ## Déclencheurs
 « rédige un courrier », « relance entreprise », « mise en demeure », « courrier au MOA », « note aux entreprises », « certificat administratif ».
@@ -14,7 +14,7 @@ PROMOTECH — logements collectifs Île-de-France. Chaque écrit engage la maît
 ## Workflow
 1. Identifier le type de courrier (relance, mise en demeure, courrier MOA, note de diffusion, certificat).
 2. Récupérer le contexte : destinataire, objet, faits, dates, historique (relances antérieures).
-3. Rédiger à l'en-tête PROMOTECH, ton adapté à l'escalade :
+3. Rédiger à l'en-tête MOE logements collectifs, ton adapté à l'escalade :
  - relance : ferme et courtois ;
  - mise en demeure : ferme, juridique, mesuré, appuyé sur l'historique et la clause contractuelle ;
  - courrier MOA : factuel, avec demande de décision claire et échéance.

@@ -125,6 +125,23 @@ const FORMATION_PRACTICE_RESOURCES: Partial<
       description: 'Packager une méthode MOE réutilisable.',
     },
   ],
+  'NIV-13': [
+    {
+      href: LINKS.bibliothequeSkills,
+      title: 'Bibliothèque de skills Claude BTP',
+      description: 'Modèles métier à importer avant d’automatiser un processus.',
+    },
+    {
+      href: LINKS.claudeAiBtp,
+      title: 'Guide Claude AI BTP',
+      description: 'Interfaces, Projects et Skills — complément de la fiche agents.',
+    },
+    {
+      href: LINKS.guideClaudeBtpOfc,
+      title: 'Guide Claude BTP OFC (PDF)',
+      description: 'Projets, Skills et connecteurs — téléchargement gratuit.',
+    },
+  ],
   'NIV-11': [
     {
       href: LINKS.blogIaAmoAssistantMaitriseOuvrage,

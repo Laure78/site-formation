@@ -1,12 +1,12 @@
 ---
 name: 3dmanager-cr-chantier
-description: Rédige et met en forme les comptes rendus de réunion de chantier de 3D MANAGER (bureau d'études TCE / maîtrise d'œuvre d'exécution, agence Île-de-France) à partir de notes brutes, d'une dictée en vrac ou d'un vocal transcrit, et d'un historique de CR. Produit un .docx à la charte graphique 3D MANAGER — structure par corps d'état, observations numérotées en continu, reprise et mise à jour des points non soldés du CR précédent (statut Levé / En cours / En attente), bandeau logoté et pied de page légal ISO 9001. Déclencher dès que l'utilisateur écrit « rédige le CR de la visite », « génère le compte rendu de chantier », « mets en forme mes notes de chantier », « CR à la charte 3D Manager », « compte rendu chantier », « nouveau CR à partir du précédent », ou dès qu'il fournit, dicte ou colle des constats de visite avec ou sans le CR précédent. Compatible tous lots TCE. Toujours utiliser ce skill plutôt que de rédiger un CR à la main quand un compte rendu de chantier 3D MANAGER est demandé.
+description: Rédige et met en forme les comptes rendus de réunion de chantier de MOE TCE (bureau d'études TCE / maîtrise d'œuvre d'exécution, agence Île-de-France) à partir de notes brutes, d'une dictée en vrac ou d'un vocal transcrit, et d'un historique de CR. Produit un .docx à la charte graphique MOE TCE — structure par corps d'état, observations numérotées en continu, reprise et mise à jour des points non soldés du CR précédent (statut Levé / En cours / En attente), bandeau logoté et pied de page légal ISO 9001. Déclencher dès que l'utilisateur écrit « rédige le CR de la visite », « génère le compte rendu de chantier », « mets en forme mes notes de chantier », « CR à la charte MOE TCE », « compte rendu chantier », « nouveau CR à partir du précédent », ou dès qu'il fournit, dicte ou colle des constats de visite avec ou sans le CR précédent. Compatible tous lots TCE. Toujours utiliser ce skill plutôt que de rédiger un CR à la main quand un compte rendu de chantier MOE TCE est demandé.
 ---
 
-# 3D MANAGER — Compte rendu de chantier ( charte graphique)
+# MOE TCE — Compte rendu de chantier ( charte graphique)
 
 ## Contexte
-3D MANAGER est un bureau d'études pluridisciplinaire TCE, maître d'œuvre d'exécution , certifié ISO 9001, agence Île-de-France. Les réunions de chantier sont hebdomadaires et le CR doit être diffusable sous 24 h. **Le CR fait foi** : il doit être factuel, neutre, exhaustif et traçable. Le client constate et valide ; l'outil met en forme.
+MOE TCE est un bureau d'études pluridisciplinaire TCE, maître d'œuvre d'exécution , certifié ISO 9001, agence Île-de-France. Les réunions de chantier sont hebdomadaires et le CR doit être diffusable sous 24 h. **Le CR fait foi** : il doit être factuel, neutre, exhaustif et traçable. Le client constate et valide ; l'outil met en forme.
 
 ## Workflow
 
@@ -31,7 +31,7 @@ python3 scripts/generate_cr.py cr_data.json /chemin/sortie/CR.docx
 
 Sur BeWork, le script est invoqué automatiquement après production du JSON ; chemin skill : `skills/3dmanager-cr-chantier/`.
 
-Le rendu (couleurs, logo, polices, mentions légales) est centralisé dans le **bloc CHARTE** en tête de `scripts/generate_cr.py`. La charte officielle 3D MANAGER y est intégrée : anthracite `#2A2A2A` (bandeaux foncés, texte fort), rouge de marque `#CC2A2A` (le « D », accents), fonds clairs `#F2F2F2`. Le logo officiel détouré (fond transparent) est dans `assets/logo_3dmanager.png` et s'affiche en blanc sur le bandeau anthracite. **Un bandeau noir `#000000` pleine largeur (≈ 0,25 cm) court sous le bandeau logo + titre** comme liséré d'accent (hauteur réglable via `LISERE_HEIGHT_CM` / `set_row_height` dans `add_charte_banner`). Le pied de page reprend la qualification (BET TCE · ISO 9001) et le réseau d'agences (Siège · Atlantique · Aquitaine · Méditerranée · Île-de-France). Seules les coordonnées (email / site) sont en repli à confirmer avec la société.
+Le rendu (couleurs, logo, polices, mentions légales) est centralisé dans le **bloc CHARTE** en tête de `scripts/generate_cr.py`. La charte officielle MOE TCE y est intégrée : anthracite `#2A2A2A` (bandeaux foncés, texte fort), rouge d'accent `#CC2A2A`, fonds clairs `#F2F2F2`. Le logo de l'entreprise, s'il est fourni, s'affiche sur le bandeau ; sinon le nom de la société est utilisé en repli. **Un bandeau noir `#000000` pleine largeur (≈ 0,25 cm) court sous le bandeau logo + titre** comme liséré d'accent (hauteur réglable via `LISERE_HEIGHT_CM` / `set_row_height` dans `add_charte_banner`). Le pied de page reprend la qualification (BET TCE · ISO 9001) et les mentions de l'entreprise à renseigner. Seules les coordonnées (email / site) sont en repli à confirmer avec la société.
 
 ## Schéma `cr_data.json`
 
@@ -39,13 +39,13 @@ Le rendu (couleurs, logo, polices, mentions légales) est centralisé dans le **
 {
  "operation": "38 logements collectifs + local commercial · R+5 / 1 niveau de sous-sol",
  "adresse": "[n°, rue] — [Commune] (94)",
- "moex": "3D MANAGER · Agence Île-de-France",
+ "moex": "MOE TCE · Agence Île-de-France",
  "architecte": "[ATELIER]",
  "bureau_controle": "[BC]",
  "csps": "CSPS [coordonnateur]",
  "cr_numero": 25,
  "date_visite": "jeudi 04 juin 2026, 9 h 30",
- "redacteur": "[Prénom NOM], 3D MANAGER",
+ "redacteur": "[Prénom NOM], MOE TCE",
  "diffusion": "sous 24 h, par voie dématérialisée",
  "meteo": "pluie en matinée, 16 °C",
   "presents": ["MOA", "MOE", "Architecte", "BC", "Lot 02 GO", "Lot 14 CVC"],

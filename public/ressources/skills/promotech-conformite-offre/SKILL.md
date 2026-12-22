@@ -1,12 +1,12 @@
 ---
 name: promotech-conformite-offre
-description: Vérifie la conformité d'une offre d'entreprise au CCTP pour un maître d'œuvre d'exécution PROMOTECH. Détecte non-conformités, variantes, postes manquants ou sous-évalués, incohérences mémoire/prix. Déclencher dès que l'utilisateur écrit : vérifie la conformité de cette offre, cette offre respecte-t-elle le CCTP, analyse l'offre de [entreprise], non-conformités, variantes proposées, postes oubliés dans l'offre, cohérence de l'offre — ou colle le mémoire technique / la proposition d'une entreprise.
+description: Vérifie la conformité d'une offre d'entreprise au CCTP pour un maître d'œuvre d'exécution MOE logements collectifs. Détecte non-conformités, variantes, postes manquants ou sous-évalués, incohérences mémoire/prix. Déclencher dès que l'utilisateur écrit : vérifie la conformité de cette offre, cette offre respecte-t-elle le CCTP, analyse l'offre de [entreprise], non-conformités, variantes proposées, postes oubliés dans l'offre, cohérence de l'offre — ou colle le mémoire technique / la proposition d'une entreprise.
 ---
 
-# Skill PROMOTECH — Conformité d'une offre au CCTP 
+# Skill MOE logements collectifs — Conformité d'une offre au CCTP 
 
 ## Contexte
-PROMOTECH — logements collectifs Île-de-France. On analyse UNE offre à la fois face au CCTP du DCE (le comparatif entre entreprises se fait avec le skill dédié).
+MOE logements collectifs — logements collectifs Île-de-France. On analyse UNE offre à la fois face au CCTP du DCE (le comparatif entre entreprises se fait avec le skill dédié).
 
 ## Déclencheurs
 « vérifie la conformité de cette offre », « analyse l'offre de [entreprise] », « non-conformités », « variantes », « postes oubliés », dépôt d'une offre / mémoire technique.

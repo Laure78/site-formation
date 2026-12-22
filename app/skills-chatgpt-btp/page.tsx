@@ -1,9 +1,12 @@
 import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { Metadata } from 'next';
+import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Download, Package } from 'lucide-react';
+import { contactDevisHref } from '@/lib/contact-href';
+import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { CopyPromptButton } from '@/components/CopyPromptButton';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { JsonLd } from '@/components/JsonLd';
@@ -13,6 +16,7 @@ import { SCHEMA_ORGANIZATION_OFC, SCHEMA_PERSON_LAURE } from '@/lib/schema-const
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
+  PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_EYEBROW,
   PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
@@ -62,11 +66,15 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const btnPrimary =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2d66d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2d66d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 const btnSecondary =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#377CF3] bg-white px-5 py-3 text-sm font-semibold text-[#377CF3] transition-colors hover:bg-[#EFF6FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] border border-[#377CF3] bg-white px-5 py-3 text-sm font-semibold text-[#377CF3] transition-colors hover:bg-[#EFF6FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 const btnPack =
-  'inline-flex min-h-12 w-full max-w-xl items-center justify-center gap-2 rounded-xl bg-[#377CF3] px-8 py-4 text-base font-semibold text-white shadow-[0_10px_28px_-10px_rgba(55,124,243,0.35)] transition-colors hover:bg-[#2d66d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] sm:text-lg';
+  'inline-flex min-h-12 w-full max-w-xl items-center justify-center gap-2 rounded-[8px] bg-[#377CF3] px-8 py-4 text-base font-semibold text-white shadow-[0_10px_28px_-10px_rgba(55,124,243,0.35)] transition-colors hover:bg-[#2d66d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] sm:text-lg';
+const DEVIS_HREF = contactDevisHref({
+  formation: 'assistants-ia-personnalises-btp',
+  src: 'skills-chatgpt-btp',
+});
 const linkClass =
   'font-medium text-[#377CF3] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]';
 
@@ -159,6 +167,10 @@ export default function SkillsChatgptBtpPage() {
             <h1 className={PUBLIC_HERO_H1}>
               <PublicHeroTitleText title={SKILLS_CHATGPT_BTP_META.h1} />
             </h1>
+            <ContentUpdatedLine
+              date="2026-12-22"
+              className="mt-3 max-w-3xl text-xs text-slate-500"
+            />
             <p className={PUBLIC_HERO_LEAD}>
               {SKILLS_CHATGPT_BTP_INTRO.lead}
             </p>
@@ -168,15 +180,19 @@ export default function SkillsChatgptBtpPage() {
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
               {SKILLS_CHATGPT_BTP_INTRO.auteur}
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={SKILLS_CHATGPT_DOWNLOADS.tutorielPdf} className={btnPrimary} download>
-                <Download size={16} aria-hidden />
+            <div className={PUBLIC_HERO_ACTIONS}>
+              <CtaVisio src="skills-chatgpt-btp-hero" />
+              <CtaDevis href={DEVIS_HREF} variant="secondary" />
+            </div>
+            <p className="mt-3">
+              <a href={SKILLS_CHATGPT_DOWNLOADS.tutorielPdf} className={linkClass} download>
                 Télécharger le tutoriel PDF
               </a>
-              <a href="#six-skills" className={btnSecondary}>
+              {' · '}
+              <a href="#six-skills" className={linkClass}>
                 Découvrir les 6 Skills BTP
               </a>
-            </div>
+            </p>
           </div>
           <figure className={`${PUBLIC_HERO_IMAGE_FRAME} ofc-no-media-zoom bg-white`}>
             <Image
@@ -530,11 +546,11 @@ export default function SkillsChatgptBtpPage() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href={LINKS.formationMaitriserClaudeAiBtp}
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-8 py-4 text-base font-semibold text-[#377CF3] transition-colors hover:bg-[#F2F2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-[8px] bg-white px-8 py-4 text-base font-semibold text-[#377CF3] transition-colors hover:bg-[#F2F2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Découvrir la formation Maîtriser Claude AI
               </Link>
-              <CtaVisio src="skills-chatgpt-btp-page" className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-white px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+              <CtaVisio src="skills-chatgpt-btp-page" className="inline-flex min-h-12 items-center justify-center rounded-[8px] border-2 border-white px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
             </div>
           </div>
         </section>

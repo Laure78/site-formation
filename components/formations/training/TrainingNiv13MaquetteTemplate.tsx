@@ -1,4 +1,3 @@
-import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import {
   TrainingDeliverables,
   TrainingFAQ,
@@ -31,6 +30,7 @@ import { buildFormationPageMaillageBlocks } from '@/lib/page-maillage-blocks';
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
 import { TrainingPracticalInfo } from '@/components/formations/training/TrainingPracticalInfo';
 import { TrainingSection } from '@/components/formations/training/TrainingSection';
+import { SkillVsAgentDiagram } from '@/components/illustrations/SkillVsAgentDiagram';
 import { Clock, Coins, Layers, MapPin, Users } from 'lucide-react';
 import { formatNumberFr } from '@/lib/format-number-fr';
 import { TARIF_PARTICIPANT_NIV13_HT } from '@/lib/tarifs-catalogue-participant';
@@ -58,6 +58,49 @@ const SLOT_BEFORE_PROGRAMME = (
   <div className="space-y-14">
     <Niv13AgentsCasPratiques />
     <Niv13PrototypePiloteSection />
+    <section
+      id="skill-ou-agent"
+      className="scroll-mt-24"
+      aria-labelledby="niv13-skill-ou-agent-title"
+    >
+      <div className="mx-auto max-w-[80rem] ofc-px">
+        <h2
+          id="niv13-skill-ou-agent-title"
+          className="font-display text-xl font-bold text-slate-900 md:text-2xl"
+        >
+          Skill Claude ou agent IA : que choisir ?
+        </h2>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+          Un Skill Claude prépare un livrable quand vous le demandez. Un agent IA enchaîne des
+          actions sur un déclencheur, dans un scénario que vous configurez. Dans les deux cas,
+          l’IA prépare, le dirigeant, le conducteur de travaux ou le référent métier valide.
+        </p>
+        <SkillVsAgentDiagram className="mt-6" />
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          <li className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-base font-semibold text-slate-900">Skill Claude</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Procédure réutilisable dans une conversation : CCTP, CR, devis, courrier. Adapté
+              lorsque vous restez dans l’outil conversationnel.
+            </p>
+          </li>
+          <li className="rounded-2xl border border-slate-200 bg-[#EFF6FF] p-5 shadow-sm">
+            <h3 className="font-display text-base font-semibold text-slate-900">Agent IA BTP</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Prototype Make sur un processus : relance de devis, actions de CR ou demande
+              d’intervention, avec points de validation humaine.
+            </p>
+          </li>
+          <li className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-display text-base font-semibold text-slate-900">Quelle session ?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Cette formation 14 h conçoit le prototype d’agent. Un Skill se teste d’abord en
+              ressource gratuite ; industrialiser Claude ou ChatGPT se fait en session 7 h.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
   </div>
 );
 
@@ -107,7 +150,7 @@ export async function TrainingNiv13MaquetteTemplate({
         programModules={modules}
         programmeHeading={content.programmeHeading}
         indicatorItems={NIV13_KEY_FACTS}
-        ctaMode="programme-devis"
+        ctaMode="visio-programme"
         enBref={seo.enBref}
         slotBeforeProgramme={SLOT_BEFORE_PROGRAMME}
       />

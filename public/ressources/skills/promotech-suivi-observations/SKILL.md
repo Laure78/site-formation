@@ -1,12 +1,12 @@
 ---
 name: promotech-suivi-observations
-description: Pilote le suivi des observations de chantier d'un PROMOTECH d'une réunion à l'autre. Construit le tableau de suivi des points ouverts, repère les retards, prépare les relances entreprises et l'ordre du jour de la prochaine réunion. Déclencher dès que l'utilisateur écrit : tableau de suivi des observations, points en attente, points en retard, qu'est-ce qui n'est pas levé, relancer les entreprises, ordre du jour de la réunion, suivi des réserves de chantier.
+description: Pilote le suivi des observations de chantier d'un MOE logements collectifs d'une réunion à l'autre. Construit le tableau de suivi des points ouverts, repère les retards, prépare les relances entreprises et l'ordre du jour de la prochaine réunion. Déclencher dès que l'utilisateur écrit : tableau de suivi des observations, points en attente, points en retard, qu'est-ce qui n'est pas levé, relancer les entreprises, ordre du jour de la réunion, suivi des réserves de chantier.
 ---
 
-# Skill PROMOTECH — Suivi des observations 
+# Skill MOE logements collectifs — Suivi des observations 
 
 ## Contexte
-PROMOTECH — logements collectifs Île-de-France. Vient après le CR (skill promotech-cr-chantier). Objectif : qu'aucun point ouvert ne se perde entre deux réunions, et préparer la suivante.
+MOE logements collectifs — logements collectifs Île-de-France. Vient après le CR (skill promotech-cr-chantier). Objectif : qu'aucun point ouvert ne se perde entre deux réunions, et préparer la suivante.
 
 ## Déclencheurs
 « tableau de suivi des observations », « points en retard », « ce qui n'est pas levé », « relancer les entreprises », « ordre du jour de la réunion », « suivi des réserves ».

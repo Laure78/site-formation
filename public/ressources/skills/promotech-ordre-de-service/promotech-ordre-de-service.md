@@ -1,12 +1,12 @@
 ---
 name: promotech-ordre-de-service
-description: Rédige des ordres de service (OS) conformes pour un maître d'œuvre d'exécution PROMOTECH (logements collectifs IDF) — prolongation de délai, arrêt/reprise, prescription technique. Garantit les mentions obligatoires et l'opposabilité. Déclencher dès que l'utilisateur écrit : rédige un OS, ordre de service, OS de prolongation, OS d'arrêt, OS de reprise, prescription par OS, prolonger le délai du lot, suspendre les travaux.
+description: Rédige des ordres de service (OS) conformes pour un maître d'œuvre d'exécution MOE logements collectifs (logements collectifs IDF) — prolongation de délai, arrêt/reprise, prescription technique. Garantit les mentions obligatoires et l'opposabilité. Déclencher dès que l'utilisateur écrit : rédige un OS, ordre de service, OS de prolongation, OS d'arrêt, OS de reprise, prescription par OS, prolonger le délai du lot, suspendre les travaux.
 ---
 
-# Skill PROMOTECH — Ordre de service 
+# Skill MOE logements collectifs — Ordre de service 
 
 ## Contexte
-PROMOTECH — logements collectifs Île-de-France. L'OS est un acte qui engage : il n'est opposable que complet et notifié dans les formes.
+MOE logements collectifs — logements collectifs Île-de-France. L'OS est un acte qui engage : il n'est opposable que complet et notifié dans les formes.
 
 ## Déclencheurs
 « rédige un OS », « OS de prolongation / d'arrêt / de reprise », « prescription par OS », « prolonger le délai », « suspendre les travaux ».
@@ -14,7 +14,7 @@ PROMOTECH — logements collectifs Île-de-France. L'OS est un acte qui engage :
 ## Workflow
 1. Identifier la nature de l'OS (prolongation de délai, arrêt, reprise, prescription technique).
 2. Récupérer le contexte : marché/lot, entreprise, motif, dates, fondement (plan / CCTP / décision MOA).
-3. Rédiger l'OS à la trame PROMOTECH avec toutes les mentions obligatoires.
+3. Rédiger l'OS à la trame MOE logements collectifs avec toutes les mentions obligatoires.
 4. Calculer et indiquer l'incidence sur le délai et le prix (« sans incidence » si applicable).
 5. Signaler toute mention manquante au lieu de l'inventer.
 

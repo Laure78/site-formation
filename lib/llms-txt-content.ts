@@ -29,7 +29,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-21';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-22';
 /** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
@@ -96,6 +96,10 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Formation IA maîtrise d'œuvre (MOE)](${BASE}/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](${BASE}/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.
+- [Formation Claude AI BTP](${BASE}/formations/maitriser-claude-ai-btp) : Projects, Skills, Cowork et connecteurs — 7 h, présentiel Île-de-France.
+- [Créer ses assistants IA BTP](${BASE}/formations/assistants-ia-personnalises-btp) : projets et skills ChatGPT / Claude — 7 h, présentiel Île-de-France.
+- [Formation agents IA BTP](${BASE}/formations/agents-ia-autonomes-btp) : prototype Make sur un processus réel — 14 h, présentiel Île-de-France.
+- [Automatiser ses tâches IA BTP](${BASE}/formations/automatiser-ses-taches-ia-btp) : un scénario Make pour l’équipe — 14 h, présentiel Île-de-France.
 - [Créer et héberger une application métier BTP avec l'IA](${BASE}/formations/developpement-web-ia-sans-coder) : fiche NIV-10, 14 h sur 2 jours, 620 € HT / participant, minimum 3 100 € HT par session, présentiel.
 - [Formation IA marchés publics](${BASE}/formation-ia-marche-public-travaux) : spécificités de la commande publique de travaux.
 - [IA pour le BTP](${BASE}/blog/ia-pour-le-btp) : guide informationnel usages, outils et limites.
@@ -118,6 +122,9 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Guide IA BTP (${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas, ${GUIDE_IA_BTP.consignes} prompts) : ${BASE}${LINKS.guideIaBtp}
 - Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}
 - Bibliothèque de skills Claude : ${BASE}/ressources/bibliotheque-skills
+- Skills Claude BTP (exemples ZIP + méthode) : ${BASE}/skills-claude-btp
+- Skills ChatGPT BTP (tutoriel + 6 modèles) : ${BASE}/skills-chatgpt-btp
+- Créer un skill ChatGPT et Claude : ${BASE}/ressources/creer-skill-chatgpt-claude-btp
 
 ## Veille appels d'offres
 - [Appels d'offres travaux BTP et maîtrise d'œuvre en cours](${BASE}/appels-offres) : veille gratuite des marchés publics de travaux (CPV 45) et d'architecture-ingénierie (CPV 71), mise à jour deux fois par jour à partir du BOAMP, de TED et des DECP (data.gouv.fr).

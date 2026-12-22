@@ -1,14 +1,14 @@
 ---
 name: balas-analyser-dce-mh
-description: "Analyse un DCE Monument Historique pour le Groupe Balas (BALAS SAS, CCR, Ateliers Uni-Marbres). Extrait les 18 informations critiques d'un AO MH : pondération valeur technique vs prix, qualifications Qualibat MH éliminatoires (3194, 3163, 2194, 6593), références ACMH < 5 ans exigées, visite obligatoire, contraintes ABF, sujétions patrimoniales cachées (parapluie M1, mock-ups, échantillons, DOE enrichi, plomb d'art). Produit une fiche d'analyse spécialisée MH exploitable par les chargés d'affaires Balas/CCR. Déclencher ce skill dès qu'un utilisateur Balas/CCR mentionne : analyser un DCE Monument Historique, lire un AO patrimoine, décortiquer un CCTP ACMH, points de vigilance ABF, exigences Qualibat MH, références ACMH, ou colle un DCE de restauration patrimoniale (Ville de Paris DCPA, OPPIC, DRAC, CMN, Région IDF). Compatible tous corps d'état Balas : couverture-zinguerie-plomb d'art, maçonnerie-pierre, ravalement chaux, taille de pierre, plâtres, modénatures."
+description: "Analyse un DCE Monument Historique pour l'entreprise patrimoine (couverture, pierre, plâtre et taille de pierre). Extrait les 18 informations critiques d'un AO MH : pondération valeur technique vs prix, qualifications Qualibat MH éliminatoires (3194, 3163, 2194, 6593), références ACMH < 5 ans exigées, visite obligatoire, contraintes ABF, sujétions patrimoniales cachées (parapluie M1, mock-ups, échantillons, DOE enrichi, plomb d'art). Produit une fiche d'analyse spécialisée MH exploitable par les chargés d'affaires d'une entreprise patrimoine. Déclencher ce skill dès qu'un chargé d'affaires patrimoine mentionne : analyser un DCE Monument Historique, lire un AO patrimoine, décortiquer un CCTP ACMH, points de vigilance ABF, exigences Qualibat MH, références ACMH, ou colle un DCE de restauration patrimoniale (Ville de Paris DCPA, OPPIC, DRAC, CMN, Région IDF). Compatible tous corps d'état du patrimoine : couverture-zinguerie-plomb d'art, maçonnerie-pierre, ravalement chaux, taille de pierre, plâtres, modénatures."
 license: Proprietary
 ---
 
-# Skill — Analyser un DCE Monument Historique (Groupe Balas)
+# Skill — Analyser un DCE Monument Historique (entreprise patrimoine)
 
 ## Contexte
 
-Skill spécialisé pour le **Groupe Balas** (BALAS SAS Gennevilliers + CCR Champagne-sur-Oise + Ateliers Uni-Marbres + B'Bath) et leurs chargés d'affaires sur les appels d'offres de restauration de Monuments Historiques.
+Skill spécialisé pour une entreprise de restauration du patrimoine et ses chargés d'affaires, sur les appels d'offres de Monuments Historiques.
 
 Différences avec l'analyse DCE classique :
 - Pondération typique 60/40 ou 70/30 en faveur de la valeur technique
@@ -20,7 +20,7 @@ Différences avec l'analyse DCE classique :
 
 ## Public cible
 
-Chargés d'affaires, conducteurs de travaux, dirigeants, BRH du Groupe Balas (BALAS SAS, CCR, Uni-Marbres).
+Chargés d'affaires, conducteurs de travaux, dirigeants, BRH de l'entreprise patrimoine (couverture, pierre, plâtre et taille de pierre).
 Métiers concernés : couverture / plomb d'art / zinguerie / maçonnerie MH / pierre de taille / ravalement chaux / plâtres et chaux / sculpture d'attributs / modénatures.
 
 ---
@@ -39,7 +39,7 @@ Récupérer les pièces standard du DCE :
 
 ### Étape 2 — Importer dans Claude Project « AO-[Nom chantier]-MH »
 
-Créer un Project dédié, uploader les 6 à 12 pièces. Activer ce skill + `balas-references-chantiers` pour avoir les références du Groupe Balas disponibles en réponse.
+Créer un Project dédié, uploader les 6 à 12 pièces. Activer ce skill + `balas-references-chantiers` pour avoir les références de l'entreprise patrimoine disponibles en réponse.
 
 ### Étape 3 — Lancer le prompt principal
 
@@ -55,7 +55,7 @@ Sauvegarder le résultat dans le Project ou exporter en Word :
 ## Prompt principal — « Auditeur AO Patrimoine MH »
 
 ```
-Tu es expert en appels d'offres BTP, spécialisé dans la restauration de Monuments Historiques en France. Tu travailles pour le Groupe Balas (BALAS SAS et CCR Champagne Construction Rénovation), qui répond aux marchés publics MH en Île-de-France et au-delà.
+Tu es expert en appels d'offres BTP, spécialisé dans la restauration de Monuments Historiques en France. Tu travailles pour l'entreprise patrimoine (métiers patrimoine), qui répond aux marchés publics MH en Île-de-France et au-delà.
 
 Analyse ce DCE et produis une FICHE D'ANALYSE PATRIMOINE structurée comportant les 18 informations critiques :
 
@@ -64,7 +64,7 @@ Analyse ce DCE et produis une FICHE D'ANALYSE PATRIMOINE structurée comportant 
 - Maîtrise d'œuvre : nom de l'ACMH mandataire + co-traitants BET
 - ABF de référence si mentionné
 - Numéro de marché et n° d'inscription / classement MH
-- Lot(s) concernés Balas/CCR et estimation HT
+- Lot(s) concernés patrimoine/filiale patrimoine et estimation HT
 
 ## 2. CADRE LÉGAL ET PATRIMONIAL
 - Statut MH : inscrit / classé / secteur sauvegardé / site patrimonial remarquable
@@ -135,10 +135,10 @@ Analyse ce DCE et produis une FICHE D'ANALYSE PATRIMOINE structurée comportant 
 - Pondération QSE / déchets
 - Variantes ou options à chiffrer séparément
 
-## 10. POINTS DE VIGILANCE GROUPE BALAS
-- Coactivité possible avec un autre lot Balas/CCR (penser à demander la liste des titulaires des autres lots)
-- Co-traitance / sous-traitance opportune (taille de pierre vers CCR, plomb d'art vers BALAS, etc.)
-- Pré-positionnement Groupe Balas si plusieurs lots (interlocuteur unique = argument fort)
+## 10. POINTS DE VIGILANCE ENTREPRISE PATRIMOINE
+- Coactivité possible avec un autre lot patrimoine/filiale patrimoine (penser à demander la liste des titulaires des autres lots)
+- Co-traitance / sous-traitance opportune (taille de pierre vers filiale patrimoine, plomb d'art vers le lot principal, etc.)
+- Pré-positionnement entreprise patrimoine si plusieurs lots (interlocuteur unique = argument fort)
 - Capacité à mobiliser les compagnons (plan de charge sur la période)
 
 ## 11. SYNTHÈSE GO / NO GO PRÉLIMINAIRE
@@ -156,7 +156,7 @@ Repère dans ce DCE les 5 clauses les plus risquées pour le titulaire. Pour cha
 
 ### Vérification des qualifications
 ```
-Liste toutes les qualifications Qualibat, certifications et habilitations exigées dans ce DCE. Pour chacune : code précis, niveau exigé (obligatoire / souhaité / valorisé), où elle apparaît (article du RC). Croise ensuite avec les qualifications connues du Groupe Balas pour identifier d'éventuelles lacunes.
+Liste toutes les qualifications Qualibat, certifications et habilitations exigées dans ce DCE. Pour chacune : code précis, niveau exigé (obligatoire / souhaité / valorisé), où elle apparaît (article du RC). Croise ensuite avec les qualifications connues de l'entreprise patrimoine pour identifier d'éventuelles lacunes.
 ```
 
 ### Extraction des références exigées
@@ -178,11 +178,11 @@ L'analyse doit produire un tableau structuré exportable en Word. Le formatage M
 Le document de référence est :
 `FICHE-DCE-MH_[NOM-CHANTIER]_[AAAAMMJJ].docx`
 
-Couleurs Balas (groupe-balas.com) : bleu marine + accent doré patrimoine — à appliquer si export pour usage interne.
+Couleurs patrimoine (groupe-balas.com) : bleu marine + accent doré patrimoine — à appliquer si export pour usage interne.
 
 ---
 
-## Liens avec les autres skills Balas
+## Liens avec les autres skills patrimoine
 
 - Après l'analyse DCE → `balas-gonogo-mh` pour décider Go/No Go
 - Si Go → `balas-memoire-technique-mh` pour structurer la réponse

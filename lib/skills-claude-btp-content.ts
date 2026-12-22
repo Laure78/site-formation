@@ -16,7 +16,7 @@ import {
 } from '@/lib/site-config';
 
 /** Date de fraîcheur éditoriale — UI « Mis à jour le … » + JSON-LD `dateModified`. */
-export const SKILLS_CLAUDE_BTP_CONTENT_UPDATED_AT = '2026-11-02' as const satisfies ContentUpdatedDate;
+export const SKILLS_CLAUDE_BTP_CONTENT_UPDATED_AT = '2026-12-22' as const satisfies ContentUpdatedDate;
 
 export const SKILLS_CLAUDE_BTP_LICENSE_URL =
   'https://creativecommons.org/licenses/by/4.0/' as const;
@@ -29,9 +29,9 @@ export const SKILLS_CLAUDE_BTP_EN_BREF =
   'Six skills Claude gratuits pour le BTP, créés par Laure Olivié (organisme de formation Laure Olivié, organisme certifié Qualiopi), téléchargeables en .zip. Chaque archive contient un SKILL.md prêt à importer sur claude.ai. Licence Creative Commons Attribution 4.0 (CC BY 4.0).';
 
 export const SKILLS_CLAUDE_BTP_META = {
-  title: 'Skills Claude BTP : créer ses assistants métier | Laure Olivié',
+  title: 'Skills Claude BTP : créer ses assistants | Laure Olivié',
   description:
-    'Skills Claude pour le BTP : CCTP, comptes rendus et courriers. Exemples téléchargeables et méthode pas à pas — Laure Olivié, organisme Qualiopi.',
+    'Skills Claude BTP : six exemples à télécharger pour CCTP, comptes rendus et devis. Méthode d’import, présentiel Île-de-France, Qualiopi. Prenez RDV.',
   h1: 'Skills Claude pour le BTP. Créez vos assistants métier.',
   schemaName: 'Skills Claude BTP : créer ses assistants métier',
   eyebrow: 'Ressources gratuites · Skills Claude BTP',
@@ -76,6 +76,8 @@ export const ANTHROPIC_SKILLS_DOCS = {
 export type SkillClaudeBtpCard = {
   slug: string;
   title: string;
+  /** Libellé humain affiché sur la carte. */
+  label: string;
   /** Description courte — JSON-LD ItemList. */
   description: string;
   metier: string;
@@ -89,6 +91,7 @@ export const SKILLS_CLAUDE_BTP_CARDS: readonly SkillClaudeBtpCard[] = [
   {
     slug: 'analyse-cctp-gros-oeuvre',
     title: 'analyse-cctp-gros-oeuvre',
+    label: 'Analyse d’un CCTP gros œuvre',
     description:
       'Skill Claude pour extraire exigences, risques et questions MOE à partir d’un CCTP gros œuvre (PDF ou Word).',
     metier: "Chargé d'études, conducteur de travaux",
@@ -101,6 +104,7 @@ export const SKILLS_CLAUDE_BTP_CARDS: readonly SkillClaudeBtpCard[] = [
   {
     slug: 'actions-compte-rendu-chantier',
     title: 'actions-compte-rendu-chantier',
+    label: 'Actions d’un compte rendu de chantier',
     description:
       'Skill Claude pour transformer un compte rendu de chantier en tableau d’actions qui / quoi / quand avec responsables et échéances.',
     metier: 'Conducteur de travaux',
@@ -113,6 +117,7 @@ export const SKILLS_CLAUDE_BTP_CARDS: readonly SkillClaudeBtpCard[] = [
   {
     slug: 'controle-devis-oublis',
     title: 'controle-devis-oublis',
+    label: 'Contrôle d’un devis avant envoi',
     description:
       'Skill Claude pour repérer oublis et incohérences sur un devis ou DPGF avant envoi client.',
     metier: "Chargé d'études de prix, dirigeant",
@@ -125,6 +130,7 @@ export const SKILLS_CLAUDE_BTP_CARDS: readonly SkillClaudeBtpCard[] = [
   {
     slug: 'courriers-relances-btp',
     title: 'courriers-relances-btp',
+    label: 'Courriers et relances BTP',
     description:
       'Skill Claude pour rédiger un projet de courrier ou de relance BTP à partir d’éléments factuels (facture, échanges MOE).',
     metier: 'Assistante, comptable, conducteur',
@@ -137,6 +143,7 @@ export const SKILLS_CLAUDE_BTP_CARDS: readonly SkillClaudeBtpCard[] = [
   {
     slug: 'methodologie-execution-gros-oeuvre',
     title: 'methodologie-execution-gros-oeuvre',
+    label: 'Méthodologie d’exécution gros œuvre',
     description:
       'Skill Claude pour structurer une méthodologie d’exécution gros œuvre à partir de notes chantier ou CCTP.',
     metier: 'Directeur technique',
@@ -149,6 +156,7 @@ export const SKILLS_CLAUDE_BTP_CARDS: readonly SkillClaudeBtpCard[] = [
   {
     slug: 'compte-rendu-chantier-btp',
     title: 'compte-rendu-chantier-btp',
+    label: 'Compte rendu de chantier',
     description:
       'Skill Claude pour passer d’une dictée vocale (ou notes) à un compte rendu de chantier Word au format entreprise, plus un mail d’envoi.',
     metier: 'Conducteur de travaux',
@@ -182,6 +190,14 @@ export const SKILLS_CLAUDE_BTP_FAQ: readonly { q: string; a: string }[] = [
     q: 'Puis-je modifier un skill ?',
     a: 'Oui : éditez le SKILL.md après décompression ou adaptez les consignes dans Claude. Si vous republiez une version dérivée, citez Laure Olivié — organisme de formation Laure Olivié (licence CC BY 4.0).',
   },
+  {
+    q: 'Existe-t-il une formation pour créer ses Skills Claude BTP ?',
+    a: 'Oui. La formation Maîtriser Claude AI pour le BTP (7 h) industrialise Projets, Skills, Cowork et connecteurs. La formation assistants IA personnalisés (7 h) couvre ChatGPT et Claude. Les deux se déroulent en présentiel en Île-de-France, en session collective ou en intra. Cette page reste une ressource gratuite, distincte des fiches catalogue.',
+  },
+  {
+    q: 'Quelle différence entre un Skill Claude et un agent IA BTP ?',
+    a: 'Un Skill Claude est une procédure réutilisable que vous déclenchez dans une conversation. Un agent IA, travaillé en formation 14 h, enchaîne des actions sur un déclencheur (email, date, fichier) selon un scénario Make, avec validation humaine avant envoi. Le Skill prépare un livrable ; l’agent relie des outils.',
+  },
 ];
 
 function stripJsonLdContext(node: Record<string, unknown>): Record<string, unknown> {
@@ -205,7 +221,7 @@ function buildSkillsClaudeBtpItemListNode(
       position: index + 1,
       item: {
         '@type': 'SoftwareSourceCode',
-        name: skill.title,
+        name: skill.label,
         description: skill.description,
         url: `${base}/skills/${skill.slug}.zip`,
         encodingFormat: 'application/zip',
@@ -303,12 +319,48 @@ export function buildSkillsClaudeBtpPageJsonLd(input: {
 
 export const SKILLS_CLAUDE_BTP_IMAGE = {
   src: '/images/ressources/miniatures/miniature-skills-claude-btp.jpg',
-  alt: 'Tuto offert Skills Claude BTP — créer ses assistants métier, PDF gratuit formation IA bâtiment',
+  alt: 'Tuto offert Skills Claude BTP — créer ses assistants métier',
   width: 1024,
   height: 1024,
   caption:
-    'Tuto offert — Skills Claude BTP : créer ses assistants métier (exemples ZIP et PDF gratuit).',
+    'Tuto offert — Skills Claude BTP : créer ses assistants métier (exemples ZIP).',
 } as const;
+
+/** Visuel métier — distinct de la miniature Open Graph. */
+export const SKILLS_CLAUDE_BTP_HERO_PHOTO = {
+  src: '/images/header-formateurs-btp.webp',
+  alt: 'Plan de chantier, casque et ordinateur portable — Skills Claude BTP',
+  width: 739,
+  height: 436,
+} as const;
+
+export const SKILLS_CLAUDE_BTP_PARCOURS = [
+  {
+    hrefKey: 'skillsClaudeBtp' as const,
+    title: 'Tester gratuitement',
+    text: 'Téléchargez un Skill Claude BTP, importez-le et vérifiez le résultat sur un document anonymisé.',
+    cta: 'Voir les six exemples',
+    anchor: '#usages-btp',
+  },
+  {
+    hrefKey: 'formationMaitriserClaudeAiBtp' as const,
+    title: 'Industrialiser Claude',
+    text: 'Formation 7 h : Projets, Skills, Cowork et connecteurs sur vos dossiers BTP, en présentiel en Île-de-France.',
+    cta: 'Voir la formation Claude AI BTP',
+  },
+  {
+    hrefKey: 'formationAssistantsIaPersonnalisesBtp' as const,
+    title: 'Créer des assistants ChatGPT et Claude',
+    text: 'Formation 7 h pour concevoir projets, skills et modèles d’entreprise, avec relecture humaine.',
+    cta: 'Voir la formation assistants IA',
+  },
+  {
+    hrefKey: 'formationAgentsIaAutonomesBtp' as const,
+    title: 'Passer à un agent IA',
+    text: 'Formation 14 h : prototype Make sur un processus réel (relances, CR, demandes), validation avant envoi.',
+    cta: 'Voir la formation agents IA BTP',
+  },
+] as const;
 
 export const SKILLS_CLAUDE_BTP_INSTALL_STEPS = [
   {

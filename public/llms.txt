@@ -48,6 +48,10 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 - [Formation IA maîtrise d'œuvre (MOE)](https://www.laureolivie.fr/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](https://www.laureolivie.fr/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](https://www.laureolivie.fr/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.
+- [Formation Claude AI BTP](https://www.laureolivie.fr/formations/maitriser-claude-ai-btp) : Projects, Skills, Cowork et connecteurs — 7 h, présentiel Île-de-France.
+- [Créer ses assistants IA BTP](https://www.laureolivie.fr/formations/assistants-ia-personnalises-btp) : projets et skills ChatGPT / Claude — 7 h, présentiel Île-de-France.
+- [Formation agents IA BTP](https://www.laureolivie.fr/formations/agents-ia-autonomes-btp) : prototype Make sur un processus réel — 14 h, présentiel Île-de-France.
+- [Automatiser ses tâches IA BTP](https://www.laureolivie.fr/formations/automatiser-ses-taches-ia-btp) : un scénario Make pour l’équipe — 14 h, présentiel Île-de-France.
 - [Créer et héberger une application métier BTP avec l'IA](https://www.laureolivie.fr/formations/developpement-web-ia-sans-coder) : fiche NIV-10, 14 h sur 2 jours, 620 € HT / participant, minimum 3 100 € HT par session, présentiel.
 - [Formation IA marchés publics](https://www.laureolivie.fr/formation-ia-marche-public-travaux) : spécificités de la commande publique de travaux.
 - [IA pour le BTP](https://www.laureolivie.fr/blog/ia-pour-le-btp) : guide informationnel usages, outils et limites.
@@ -70,6 +74,9 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 - Guide IA BTP (27 pages, 9 cas, 31 prompts) : https://www.laureolivie.fr/ressources/guide-ia-btp
 - Guide AO BTP 2026, v4 du 6 décembre 2026, 24 pages, Claude et ChatGPT : https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026
 - Bibliothèque de skills Claude : https://www.laureolivie.fr/ressources/bibliotheque-skills
+- Skills Claude BTP (exemples ZIP + méthode) : https://www.laureolivie.fr/skills-claude-btp
+- Skills ChatGPT BTP (tutoriel + 6 modèles) : https://www.laureolivie.fr/skills-chatgpt-btp
+- Créer un skill ChatGPT et Claude : https://www.laureolivie.fr/ressources/creer-skill-chatgpt-claude-btp
 
 ## Veille appels d'offres
 - [Appels d'offres travaux BTP et maîtrise d'œuvre en cours](https://www.laureolivie.fr/appels-offres) : veille gratuite des marchés publics de travaux (CPV 45) et d'architecture-ingénierie (CPV 71), mise à jour deux fois par jour à partir du BOAMP, de TED et des DECP (data.gouv.fr).
@@ -131,4 +138,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-21
+Dernière mise à jour : 2026-12-22

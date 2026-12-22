@@ -40,8 +40,8 @@ export const SKILL_CATEGORY_BY_ID: Record<string, SkillLibraryCategoryId> = {
 /** Libellés lisibles (catalogue BeWork). */
 export const SKILL_DISPLAY_NAMES: Record<string, string> = {
   'verification-dtu-bework': 'Vérification DTU × devis',
-  '3dmanager-cr-chantier': 'CR chantier — charte 3D MANAGER',
-  'promotech-cr-chantier': 'CR chantier — MOE PROMOTECH',
+  '3dmanager-cr-chantier': 'CR chantier — charte MOE TCE',
+  'promotech-cr-chantier': 'CR chantier — MOE logements collectifs',
   'promotech-suivi-observations': 'Suivi des observations',
   'promotech-courrier-moe': 'Courriers MOA / relances entreprises',
   'promotech-pv-reserves': 'PV de réception & réserves',
@@ -65,8 +65,8 @@ export const SKILL_DISPLAY_NAMES: Record<string, string> = {
 /** Descriptif court affiché sur les cartes (1 phrase). */
 export const SKILL_SHORT_DESCRIPTIONS: Record<string, string> = {
   'verification-dtu-bework': 'Compare un devis aux DTU et signale les écarts à corriger.',
-  '3dmanager-cr-chantier': 'Rédige un CR chantier au format .docx charte 3D MANAGER.',
-  'promotech-cr-chantier': 'Compte rendu de chantier logements collectifs, format PROMOTECH.',
+  '3dmanager-cr-chantier': 'Rédige un CR chantier au format .docx selon une charte MOE TCE.',
+  'promotech-cr-chantier': 'Compte rendu de chantier logements collectifs, format MOE.',
   'promotech-suivi-observations': 'Tableau de suivi des points ouverts entre deux réunions.',
   'promotech-courrier-moe': 'Relances, courriers MOA et notes de diffusion chantier.',
   'promotech-pv-reserves': 'PV de réception et liste de réserves par lot.',

@@ -41,7 +41,7 @@ import {
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG,
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
-import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
+import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata } from '@/lib/seo';
 
@@ -175,7 +175,13 @@ export default function FormationIaConducteurDeTravauxPage() {
           actions={
             <>
               <CtaVisio src="landing-conducteur-hero" variant="primary" />
-              <CtaDevis variant="secondary" href={LINKS.contact} />
+              <CtaDevis
+                variant="secondary"
+                href={contactDevisHref({
+                  formation: 'ia-conduite-travaux-suivi-chantier',
+                  src: 'landing-conducteur-hero',
+                })}
+              />
             </>
           }
           footer={
@@ -185,14 +191,8 @@ export default function FormationIaConducteurDeTravauxPage() {
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
               />
               <p className="mt-5 rounded-xl border border-[#377CF3]/30 bg-white/80 px-4 py-4 text-base leading-relaxed text-slate-800">
-                <Link
-                  href={LINKS.formationConduiteTravauxSuiviChantier}
-                  className="font-semibold text-[#377CF3] underline hover:no-underline"
-                >
-                  Voir la formation IA conducteur de travaux ({dureeCatalogueParCode('NIV-03')})
-                </Link>
-                {' '}
-                — fiche catalogue Qualiopi, intention inscription et financement.
+                Guide métier : usages, prompts et choix de parcours. La fiche catalogue Qualiopi
+                (inscription, durée, financement) est présentée plus bas.
               </p>
             </>
           }
@@ -290,26 +290,6 @@ export default function FormationIaConducteurDeTravauxPage() {
             })}
           </section>
 
-          <section
-            id="cta-milieu"
-            className="scroll-mt-24 mt-14 rounded-2xl border border-[#377CF3]/30 bg-[#377CF3] p-8 text-white"
-          >
-            <h2 className="font-display text-xl font-bold md:text-2xl">
-              Prioriser vos usages conducteur de travaux
-            </h2>
-            <p className="mt-3 leading-relaxed text-blue-100">
-              En visio découverte gratuite, nous cadrons CR, suivi sous-traitants ou réception — avant
-              devis catalogue ou intra.
-            </p>
-            <div className="mt-6">
-              <CtaVisio
-                src="landing-conducteur"
-                variant="primary"
-                className="!bg-white !text-[#377CF3] hover:!bg-slate-50"
-              />
-            </div>
-          </section>
-
           <section id="choisir-formation" className="scroll-mt-24 mt-14">
             <h2 className={METIER_H2}>
               Quelle formation choisir selon votre niveau ?
@@ -338,14 +318,7 @@ export default function FormationIaConducteurDeTravauxPage() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-slate-600">
-              Fiche catalogue officielle :{' '}
-              <Link
-                href={LINKS.formationConduiteTravauxSuiviChantier}
-                className="font-medium text-[#377CF3] underline hover:no-underline"
-              >
-                formation IA conducteur de travaux (7 h)
-              </Link>
-              .
+              La fiche catalogue porte l’intention inscription : programme, durée et financement.
             </p>
           </section>
 
@@ -410,7 +383,6 @@ export default function FormationIaConducteurDeTravauxPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <CtaVisio src="landing-conducteur-fin" variant="primary" />
-              <CtaDevis href={LINKS.contact} variant="secondary" />
             </div>
           </section>
 

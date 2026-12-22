@@ -1,12 +1,12 @@
 ---
 name: promotech-cr-chantier
-description: Rédige le compte rendu d'une réunion de chantier pour un maître d'œuvre d'exécution PROMOTECH (logements collectifs IDF), à partir de notes ou d'une dictée en vrac. Structure par corps d'état, numérote les observations, reprend les points non soldés du CR précédent. Déclencher dès que l'utilisateur écrit : rédige le CR de la visite, génère le compte rendu de chantier, mets en forme mes notes de chantier, CR de réunion de chantier — ou dicte / colle des constats de visite.
+description: Rédige le compte rendu d'une réunion de chantier pour un maître d'œuvre d'exécution MOE logements collectifs (logements collectifs IDF), à partir de notes ou d'une dictée en vrac. Structure par corps d'état, numérote les observations, reprend les points non soldés du CR précédent. Déclencher dès que l'utilisateur écrit : rédige le CR de la visite, génère le compte rendu de chantier, mets en forme mes notes de chantier, CR de réunion de chantier — ou dicte / colle des constats de visite.
 ---
 
-# Skill PROMOTECH — Compte rendu de chantier 
+# Skill MOE logements collectifs — Compte rendu de chantier 
 
 ## Contexte
-PROMOTECH — logements collectifs Île-de-France. Réunions de chantier hebdomadaires, CR à diffuser sous 24h. Le CR fait foi : il doit être factuel, neutre et exhaustif.
+MOE logements collectifs — logements collectifs Île-de-France. Réunions de chantier hebdomadaires, CR à diffuser sous 24h. Le CR fait foi : il doit être factuel, neutre et exhaustif.
 
 ## Déclencheurs
 « rédige le CR de la visite », « génère le compte rendu de chantier », « mets en forme mes notes de chantier », dictée / collage de constats.

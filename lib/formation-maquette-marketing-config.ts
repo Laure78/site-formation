@@ -284,10 +284,10 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     ],
   },
   'NIV-13': {
-    heroBadge: 'Formation IA BTP · Niveau 3 · Approfondi',
+    heroBadge: 'Formation agents IA BTP · 14 h · présentiel IDF',
     keyFactsLevel: 'Niveau 3 · Approfondi',
     heroLead:
-      'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME. Vous choisissez les actions qui nécessitent votre validation.',
+      'Un agent IA BTP enchaîne des actions sur un déclencheur (email, date, fichier) selon un scénario que vous configurez. En deux jours, vous construisez et testez un prototype Make sur un processus de votre PME — relances de devis, actions de CR ou demandes d’intervention — avec validation humaine avant envoi.',
     heroDescription:
       'Make pour relier vos outils · Claude Code ou Codex selon le prototype · présentiel en session collective ou intra en Île-de-France.',
     heroRepartezAvec:
@@ -320,7 +320,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       '8 modules : concevoir le prototype le jour 1, tester cinq situations et préparer la supervision le jour 2.',
     finalCtaTitle: 'Quel processus voulez-vous confier à un agent ?',
     finalCtaDescription:
-      'Téléchargez le programme ou demandez un devis en précisant votre cas d’usage et le nombre de participants.',
+      'Prenez RDV pour cadrer le cas d’usage, ou téléchargez le programme 14 h. Présentiel en Île-de-France, session collective ou intra.',
     ctaSrcPrefix: 'formation-niv13-agents-ia',
     programmeTitleDefault: 'Programme détaillé — 8 modules · 14 h sur 2 jours',
     programmeFootnote14h: 'Durée totale : 14 h sur 2 jours (dont 10 h de pratique)',

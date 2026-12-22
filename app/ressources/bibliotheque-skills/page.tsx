@@ -1,11 +1,14 @@
+import Link from 'next/link';
 import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
-import { CtaButton } from '@/components/CtaButton';
-import { BookOpen, Download, Package, Calendar } from 'lucide-react';
+import { CtaDevis } from '@/components/CtaDevis';
+import { CtaVisio } from '@/components/CtaVisio';
+import { BookOpen, Download, Package } from 'lucide-react';
 import type { Metadata } from 'next';
 import { BibliothequeSkillsContent } from '@/components/ressources/BibliothequeSkillsContent';
 import { JsonLd } from '@/components/JsonLd';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
+import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { SKILL_INSTALL_TUTORIAL } from '@/lib/bibliotheque-skills/tutorial';
@@ -28,7 +31,7 @@ const PATH = LINKS.bibliothequeSkills;
 const CANONICAL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 
 const PAGE_META_DESCRIPTION =
-  'Bibliothèque skills Claude gratuits pour le BTP : CR, DCE, mémoire, PPSPS et DOE (.skill). Téléchargement gratuit, organisme Qualiopi.';
+  'Bibliothèque de skills Claude BTP : CR, DCE, mémoire, PPSPS et DOE à importer. Téléchargement gratuit, organisme Qualiopi, présentiel IDF. Prenez RDV.';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Bibliothèque skills Claude BTP',
@@ -105,6 +108,7 @@ export default function BibliothequeSkillsPage() {
             </h1>
           <p className={`${PUBLIC_HERO_LEAD} max-w-2xl`}>
             Skills métier prêts à importer et tutos pas à pas pour le BTP. Gratuit, sans inscription.
+            Pour la méthode Claude et six exemples commentés, voir la page Skills Claude pour le BTP.
           </p>
 
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -149,7 +153,23 @@ export default function BibliothequeSkillsPage() {
             Installer ces skills sur vos dossiers réels en présentiel Île-de-France — Qualiopi, Constructys selon
             éligibilité.
           </p>
-          <CtaButton origin="ressources-bibliotheque-skills-final" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2d66d6]" />
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <CtaVisio src="ressources-bibliotheque-skills-final" />
+            <CtaDevis
+              href={contactDevisHref({
+                formation: 'maitriser-claude-ai-btp',
+                src: 'ressources-bibliotheque-skills',
+              })}
+              variant="secondary"
+            />
+          </div>
+          <p className="mt-4 text-sm text-slate-600">
+            Méthode Claude :{' '}
+            <Link href={LINKS.skillsClaudeBtp} className="font-medium text-[#377CF3] underline-offset-2 hover:underline">
+              Skills Claude pour le BTP
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

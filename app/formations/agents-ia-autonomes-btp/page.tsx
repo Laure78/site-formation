@@ -23,7 +23,6 @@ export const metadata = createPageMetadata({
     'agent IA autonome BTP',
     'Make AI Agents BTP',
     'automatisation BTP sans code',
-    'formation IA conducteur de travaux',
     'formation IA dirigeant BTP',
     'workflow automatisé chantier',
   ],

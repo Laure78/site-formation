@@ -1,12 +1,12 @@
 ---
 name: promotech-suivi-acquereurs
-description: Gère la relation acquéreurs en VEFA pour un PROMOTECH (logements collectifs IDF) — réponses aux réclamations, réserves acquéreurs à la livraison, courriers de levée, suivi de la garantie de parfait achèvement. Déclencher dès que l'utilisateur écrit : réponds à l'acquéreur, réclamation acquéreur, réserves acquéreur, courrier de livraison, levée acquéreur, suivi GPA, désordre en GPA, parfait achèvement.
+description: Gère la relation acquéreurs en VEFA pour un MOE logements collectifs (logements collectifs IDF) — réponses aux réclamations, réserves acquéreurs à la livraison, courriers de levée, suivi de la garantie de parfait achèvement. Déclencher dès que l'utilisateur écrit : réponds à l'acquéreur, réclamation acquéreur, réserves acquéreur, courrier de livraison, levée acquéreur, suivi GPA, désordre en GPA, parfait achèvement.
 ---
 
-# Skill PROMOTECH — Suivi acquéreurs & GPA 
+# Skill MOE logements collectifs — Suivi acquéreurs & GPA 
 
 ## Contexte
-PROMOTECH — logements collectifs VEFA. À la livraison, chaque acquéreur signale ses réserves ; pendant l'année de garantie de parfait achèvement (GPA), il signale les désordres. Les réponses doivent être rapides, claires et tracées.
+MOE logements collectifs — logements collectifs VEFA. À la livraison, chaque acquéreur signale ses réserves ; pendant l'année de garantie de parfait achèvement (GPA), il signale les désordres. Les réponses doivent être rapides, claires et tracées.
 
 ## Déclencheurs
 « réponds à l'acquéreur », « réclamation acquéreur », « réserves acquéreur », « courrier de livraison », « levée acquéreur », « suivi GPA », « désordre en GPA ».

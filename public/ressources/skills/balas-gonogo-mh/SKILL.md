@@ -1,16 +1,16 @@
 ---
 name: balas-gonogo-mh
-description: "Décision Go/No Go argumentée en 30 minutes pour les appels d'offres Monument Historique du Groupe Balas (BALAS SAS, CCR, Ateliers Uni-Marbres). Applique une grille pondérée à 9 critères calibrée pour les marchés MH : zone géographique, type chantier, qualifications Qualibat MH détenues, références ACMH disponibles, plan de charge équipes patrimoine, marge cible (≥ 8%), MO connu, délai de réponse, solvabilité. Donne un score /100, une recommandation Go / Go conditionnel / No Go et les 5 risques majeurs chiffrés. Déclencher ce skill dès qu'un utilisateur Balas/CCR mentionne : décision Go/No Go, faut-il répondre à cet AO, vaut-il la peine de répondre, rentabilité prévisionnelle AO MH, marge cible patrimoine, on y va ou pas, risque appel d'offres, analyse opportunité commerciale, grille de décision, faire un Go/No Go. Compatible tous corps d'état Balas : couverture-plomb d'art, maçonnerie-pierre, taille de pierre, ravalement chaux, plâtres, modénatures."
+description: "Décision Go/No Go argumentée en 30 minutes pour les appels d'offres Monument Historique de l'entreprise patrimoine (couverture, pierre, plâtre et taille de pierre). Applique une grille pondérée à 9 critères calibrée pour les marchés MH : zone géographique, type chantier, qualifications Qualibat MH détenues, références ACMH disponibles, plan de charge équipes patrimoine, marge cible (≥ 8%), MO connu, délai de réponse, solvabilité. Donne un score /100, une recommandation Go / Go conditionnel / No Go et les 5 risques majeurs chiffrés. Déclencher ce skill dès qu'un chargé d'affaires patrimoine mentionne : décision Go/No Go, faut-il répondre à cet AO, vaut-il la peine de répondre, rentabilité prévisionnelle AO MH, marge cible patrimoine, on y va ou pas, risque appel d'offres, analyse opportunité commerciale, grille de décision, faire un Go/No Go. Compatible tous corps d'état du patrimoine : couverture-plomb d'art, maçonnerie-pierre, taille de pierre, ravalement chaux, plâtres, modénatures."
 license: Proprietary
 ---
 
-# Skill — Décision Go/No Go sur AO Monument Historique (Groupe Balas)
+# Skill — Décision Go/No Go sur AO Monument Historique (entreprise patrimoine)
 
 ## Contexte
 
-Skill de décision commerciale pour le Groupe Balas (BALAS SAS, CCR, Uni-Marbres). Permet de répondre en **30 minutes** à la question « vaut-il la peine d'investir 50 à 80 heures pour répondre à cet AO MH ? ».
+Skill de décision commerciale pour l'entreprise patrimoine (couverture, pierre, plâtre et taille de pierre). Permet de répondre en **30 minutes** à la question « vaut-il la peine d'investir 50 à 80 heures pour répondre à cet AO MH ? ».
 
-> **Repère économique** : un MT MH loupé = ~8 000 € de coût interne sec (50 h × salaire chargé d'affaires). Avec une discipline Go/No Go, le taux de transformation post-grille est multiplié par 3.
+> **Repère économique** : un mémoire technique MH mobilise souvent plusieurs dizaines d'heures. Une grille Go/No Go aide à décider avant d'engager ce temps. Les montants restent à recalculer selon l'entreprise.
 
 Spécificités MH par rapport au BTP courant :
 - Marge brute cible plus élevée (8-12 % vs 5-7 % en courant) compte tenu de la sujétion technique
@@ -21,7 +21,7 @@ Spécificités MH par rapport au BTP courant :
 
 ## Public cible
 
-Dirigeants, BRH, responsables études de prix, chargés d'affaires Groupe Balas.
+Dirigeants, BRH, responsables études de prix, chargés d'affaires entreprise patrimoine.
 
 ---
 
@@ -38,12 +38,12 @@ Le rendu produit par Claude est un support de discussion en réunion commerciale
 
 ---
 
-## Prompt principal — « Grille Go/No Go MH Balas »
+## Prompt principal — « Grille Go/No Go MH patrimoine »
 
 ```
-Tu es directeur commercial du Groupe Balas. Tu dois prendre la décision Go/No Go pour cet appel d'offres de restauration de Monument Historique.
+Tu es directeur commercial de l'entreprise patrimoine. Tu dois prendre la décision Go/No Go pour cet appel d'offres de restauration de Monument Historique.
 
-Applique la GRILLE GO/NO GO BALAS — 9 critères pondérés sur 100 points :
+Applique la GRILLE GO/NO GO PATRIMOINE — 9 critères pondérés sur 100 points :
 
 ## CRITÈRE 1 — Zone géographique (20 pts)
 - Paris intra-muros : 20 pts
@@ -66,10 +66,7 @@ Applique la GRILLE GO/NO GO BALAS — 9 critères pondérés sur 100 points :
 - 1 qualif manquante non récupérable à temps : 3 pts (No Go probable)
 - Plusieurs qualifs manquantes : 0 pt (No Go)
 
-Référentiel Qualibat MH Groupe Balas (à vérifier) :
-- BALAS : 3194 (couverture MH), 3163 mention ornement (plomb d'art), 3193, 5413
-- CCR : 2194 (pierre de taille MH), 6593 (plâtres-chaux MH), 2183, 2192
-- Uni-Marbres : 2171 (taille pierre), 6342, 6583 (sculpture attributs)
+Référentiel Qualibat MH : renseigner les qualifications réellement détenues par l'entreprise avant usage.
 
 ## CRITÈRE 4 — Références ACMH < 5 ans (15 pts)
 Nombre de références patrimoine récentes mobilisables sur ce type de chantier :
@@ -79,16 +76,7 @@ Nombre de références patrimoine récentes mobilisables sur ce type de chantier
 - 1-2 références : 4 pts
 - 0 référence : 0 pt (No Go probable)
 
-Références fortes Groupe Balas mobilisables (cf. skill `balas-references-chantiers`) :
-- Hôtel National des Invalides (OPPIC) — BALAS — façades, couverture plomb, ardoise
-- BNF Richelieu / Tolbiac — CCR — pierre de taille, ravalement
-- Église Saint-Julien-le-Pauvre 5ᵉ — BALAS — couverture tuiles plates 12ᵉ
-- CNAM Landy 2 Saint-Denis — BALAS — CVC + plomberie
-- Église Saint-Pierre-Saint-Paul Montreuil — CCR — restauration façade + structure
-- Abbaye de Royaumont — CCR
-- École Nationale des Chartes — CCR
-- Tour Carpe Diem La Défense — BALAS
-- Magasins Généraux + Grands Moulins de Pantin — BALAS
+Références ACMH : renseigner uniquement les références réelles de l'entreprise, sans en inventer.
 
 ## CRITÈRE 5 — Plan de charge équipes patrimoine (10 pts)
 Période d'exécution du chantier croisée avec la charge prévisionnelle :
@@ -107,7 +95,7 @@ Estimation préliminaire de la marge brute atteignable :
 - Marge < 5 % : 0 pt (No Go financier)
 
 ## CRITÈRE 7 — Maître d'ouvrage connu (5 pts)
-- MO récurrent Groupe Balas, relation excellente : 5 pts
+- MO récurrent entreprise patrimoine, relation excellente : 5 pts
 - MO institutionnel reconnu (OPPIC, DRAC, Ville Paris, CMN) : 4 pts
 - MO institutionnel inconnu : 3 pts
 - MO privé reconnu et solvable : 3 pts
@@ -157,7 +145,7 @@ Pour cet AO, identifie les 5 clauses du CCAP qui ont l'impact le plus négatif s
 
 ### Analyse de la trésorerie
 ```
-Simule l'évolution de la trésorerie nette du Groupe Balas sur ce chantier, mois par mois, depuis la notification jusqu'au paiement de la DGD. Intègre : avance forfaitaire 5%, retenue de garantie 5%, délai de paiement 30 jours, échéancier d'avancement physique réaliste, DGD versée [X mois] après réception. Identifie le point bas trésorerie et son montant.
+Simule l'évolution de la trésorerie nette de l'entreprise patrimoine sur ce chantier, mois par mois, depuis la notification jusqu'au paiement de la DGD. Intègre : avance forfaitaire 5%, retenue de garantie 5%, délai de paiement 30 jours, échéancier d'avancement physique réaliste, DGD versée [X mois] après réception. Identifie le point bas trésorerie et son montant.
 ```
 
 ### Comparaison de 2 AO concurrents
@@ -167,7 +155,7 @@ Compare ces 2 AO MH sur lesquels nous pourrions répondre. Pour chacun : score G
 
 ### Stratégie de groupement
 ```
-Pour cet AO, identifie les co-traitants pertinents en complément du Groupe Balas. Quels lots/savoir-faire seraient à externaliser ? Quels partenaires connus du marché MH (taille pierre, ferronnerie, vitrail, sculpture) seraient à solliciter ? Quelle est la répartition financière optimale ?
+Pour cet AO, identifie les co-traitants pertinents en complément de l'entreprise patrimoine. Quels lots/savoir-faire seraient à externaliser ? Quels partenaires connus du marché MH (taille pierre, ferronnerie, vitrail, sculpture) seraient à solliciter ? Quelle est la répartition financière optimale ?
 ```
 
 ---
@@ -181,7 +169,7 @@ Le résultat est un document structuré exportable en Word :
 
 ---
 
-## Liens avec les autres skills Balas
+## Liens avec les autres skills patrimoine
 
 - Pré-requis : `balas-analyser-dce-mh` (la fiche DCE alimente la grille)
 - Si Go : passer à `balas-memoire-technique-mh` et `balas-chiffrage-mh`
