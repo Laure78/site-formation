@@ -3,15 +3,12 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
-import { AccueilParcoursMetiersAlerteTally } from './AccueilParcoursMetiersAlerteTally';
 import { getAccueilChoixMetierCards } from '@/lib/accueil-config';
-import { libelleDisponibiliteParcoursMetier } from '@/lib/catalogue-2027/parcours-commercial-copy';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { getFormateursHubIaProfiles } from '@/lib/formateurs';
 import { LINKS } from '@/lib/internal-links';
 import { getAccueilZonesInterventionCartes } from '@/lib/service-areas';
-import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 import {
   POSITIONNEMENT_EQUIPE_FORMATEURS,
   POSITIONNEMENT_EQUIPE_SECTION,
@@ -235,25 +232,11 @@ export function AccueilContact() {
         <div>
           <h2 id="accueil-cta-final">Quel document prend le plus de temps à votre équipe ?</h2>
           <p>Indiquez-nous le métier concerné, le nombre de participants, la ville et la tâche à travailler.</p>
-          <p>Exemple de demande — « Je souhaite former six conducteurs de travaux à la rédaction de comptes rendus de chantier, dans nos locaux à Versailles. »</p>
         </div>
         <div className={styles.closeActions}>
           <CtaVisio src="accueil-cta-final" className={styles.whiteBtn} />
         </div>
       </div>
-      <aside className={styles.extra} aria-label="Autres accès">
-        {isParcoursMetiers2027Visible() && (
-          <div className={styles.links} id="accueil-parcours-metiers">
-            <Link href={LINKS.parcoursMetiers}>{libelleDisponibiliteParcoursMetier()}</Link>
-            <AccueilParcoursMetiersAlerteTally className={styles.alert} />
-          </div>
-        )}
-        <div className={styles.links} id="accueil-ressources">
-          <Link href={LINKS.ressources}>Guides et ressources</Link>
-          <Link id="accueil-diagnostic-ia" href={LINKS.diagnostic}>Diagnostic IA gratuit</Link>
-          <Link href={LINKS.appelsOffres}>Veille appels d’offres</Link>
-        </div>
-      </aside>
     </section>
   );
 }
