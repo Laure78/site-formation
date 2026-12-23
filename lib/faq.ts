@@ -782,7 +782,7 @@ export const FAQ_CONDUITE_TRAVAUX_NIV03: FAQItem[] = [
   },
   {
     q: 'Faut-il avoir fait le niveau 1 avant la formation conduite de travaux ?',
-    a: `Oui, c'est le parcours recommandé : avoir suivi la <a href="${LINKS.formationIaBtpNiveau1BatimentTp}">formation niveau 1</a> ou pratiquer déjà une IA générative. Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l'entreprise, non incluse dans le tarif. Sans ces bases, les skills chantier sont difficiles à paramétrer correctement.`,
+    a: `Oui, c'est le parcours recommandé : avoir suivi la <a href="${LINKS.formationIaBtpNiveau1BatimentTp}">formation niveau 1</a> ou pratiquer déjà une IA générative. Licence IA payante obligatoire, Claude (Pro ou Team) ou ChatGPT (Plus ou Business), une par participant, payée par l'entreprise, non incluse dans le tarif. Sans ces bases, les skills chantier sont difficiles à paramétrer correctement.`,
   },
   {
     q: 'Un PPSPS généré par l\'IA est-il directement utilisable sur chantier ?',

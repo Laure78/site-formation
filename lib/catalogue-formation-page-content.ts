@@ -458,7 +458,7 @@ const NIV_03: CatalogueFormationPageContent = {
       'Vous activez et testez les skills sur le fil rouge.',
       'Vous repartez avec des skills personnalisés.',
     ],
-    note: 'Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l’entreprise, non incluse dans le tarif.',
+    note: 'Licence IA payante obligatoire, Claude (Pro ou Team) ou ChatGPT (Plus ou Business), une par participant, payée par l’entreprise, non incluse dans le tarif.',
   },
   deliverables: [
     'Accès à la bibliothèque 20+ skills Claude BTP (par phase de chantier)',

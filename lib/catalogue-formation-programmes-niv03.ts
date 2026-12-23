@@ -80,5 +80,5 @@ export const NIV03_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
 export const NIV03_PEDAGOGICAL_METHODS = [
   '70 % pratique / 30 % théorie',
   'Présentiel en Île-de-France — outils enseignés : Claude et ChatGPT.',
-  'Un ordinateur portable par participant, connexion internet. Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l’entreprise, non incluse dans le tarif. Documents de chantier anonymisés : CCTP, DPGF, CR, modèles de courriers',
+  'Un ordinateur portable par participant, connexion internet. Licence IA payante obligatoire, Claude (Pro ou Team) ou ChatGPT (Plus ou Business), une par participant, payée par l’entreprise, non incluse dans le tarif. Documents de chantier anonymisés : CCTP, DPGF, CR, modèles de courriers',
 ] as const;
