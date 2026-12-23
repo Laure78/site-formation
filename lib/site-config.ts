@@ -281,18 +281,50 @@ export const SITE_FINANCEMENT = {
   constructysDepotJoursCalendairesAvant: 15,
 } as const;
 
+/**
+ * Taux d’acompte catalogue / conventions B2B — source unique.
+ * Calculs : `lib/paiement-acompte.ts`. Ne pas recoder 0,30 ailleurs.
+ */
+const TAUX_ACOMPTE_CATALOGUE = 0.3;
+
+export const SITE_PAIEMENT = {
+  tauxAcompte: TAUX_ACOMPTE_CATALOGUE,
+  tauxSolde: 1 - TAUX_ACOMPTE_CATALOGUE,
+  tauxAcomptePourcent: Math.round(TAUX_ACOMPTE_CATALOGUE * 100),
+  tauxSoldePourcent: Math.round((1 - TAUX_ACOMPTE_CATALOGUE) * 100),
+} as const;
+
 /** Modalités de paiement formations — source unique (CGV, llms, infos pratiques). */
 export const SITE_PAYMENT_COPY = {
   acompteSolde:
-    "Acompte de 30 % du montant total à la signature de la convention de formation ; la date de session est confirmée à réception de l'acompte. Solde à réception de la facture, après la formation, par virement.",
+    `Un acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % est demandé à la commande. Le solde de ${SITE_PAIEMENT.tauxSoldePourcent} % est payable selon les modalités prévues au devis. Pour les formations catalogue, l’acompte est versé à la signature de la convention de formation ; la date de session est confirmée à réception de l’acompte. Le solde est réglé à réception de la facture, après la formation, par virement.`,
+  acompteSoldeCourt:
+    `Un acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % est demandé à la commande. Le solde de ${SITE_PAIEMENT.tauxSoldePourcent} % est payable selon les modalités prévues au devis.`,
+  acompteSoldePdf:
+    `Un acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % est demandé à la commande (signature de la convention). Le solde de ${SITE_PAIEMENT.tauxSoldePourcent} % est payable selon le devis : facture après la formation, par virement.`,
+  inscriptionDefinitive:
+    `L’inscription est définitive à réception de la convention signée et de l’acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} %. Les places en sessions collectives sont attribuées dans l’ordre d’arrivée des inscriptions complètes.`,
+  moyensPaiement:
+    'virement bancaire. Tout autre moyen n’est accepté que s’il est indiqué au devis.',
+  defautPaiement:
+    `si l’acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % n’est pas reçu, la session n’est pas confirmée et l’Organisme peut refuser l’accès des Stagiaires à la formation. Si le solde n’est pas réglé à réception de la facture, les pénalités de retard s’appliquent.`,
+  financementClientRegle:
+    `L’Organisme ne pratique pas la subrogation de paiement : le Client règle l’acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % puis le solde de ${SITE_PAIEMENT.tauxSoldePourcent} % selon le devis, puis se fait rembourser par son financeur selon éligibilité.`,
+  annulationMoins15Jours:
+    `L’acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % reste acquis à l’Organisme à titre de dédit. Si des sommes supérieures à cet acompte ont été versées, le surplus est remboursé.`,
+  cgvVersionEnVigueur: '23 décembre 2026',
   subrogationOpco:
     "Pas de subrogation de paiement par l'OPCO, sauf accord écrit d'OFC Création d'Entreprise : l'entreprise règle OFC puis se fait rembourser par son OPCO, selon éligibilité.",
   retardPaiement:
     "Tout retard de paiement entraîne des pénalités au taux légal en vigueur ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (art. L.441-10 du Code de commerce).",
+  /**
+   * Conservé pour relecture juridique : les CGV B2B (art. 8) écartent le Code de la consommation.
+   * L’article 3.2 cité n’existe pas dans les CGV publiées — ne pas afficher tant que non tranché.
+   */
   retractationAcompte:
-    "L'acompte de 30 % n'est exigible qu'à l'issue du délai de rétractation prévu à l'article 3.2, sauf exercice de la rétractation dans ce délai.",
+    `L'acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % n'est exigible qu'à l'issue du délai de rétractation prévu à l'article 3.2, sauf exercice de la rétractation dans ce délai.`,
   annulationEntreprise:
-    "À l'initiative de l'entreprise : en cas d'annulation ou de report à moins de quinze (15) jours de la date de session, l'acompte reste acquis à OFC Création d'Entreprise à titre de dédommagement. Cette somme ne constitue pas le prix d'une action de formation et ne peut faire l'objet d'une prise en charge par l'OPCO.",
+    `À l'initiative de l'entreprise : en cas d'annulation ou de report à moins de quinze (15) jours de la date de session, l'acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % reste acquis à OFC Création d'Entreprise à titre de dédommagement. Cette somme ne constitue pas le prix d'une action de formation et ne peut faire l'objet d'une prise en charge par l'OPCO.`,
   annulationOfc:
     "À l'initiative d'OFC Création d'Entreprise : l'acompte est intégralement remboursé ou reporté sur une nouvelle date, au choix de l'entreprise.",
 } as const;
@@ -300,7 +332,7 @@ export const SITE_PAYMENT_COPY = {
 /** Formulations financement — source éditoriale unique (pages, FAQ, llms). */
 export const SITE_FUNDING_COPY = {
   opcoConstructysSelonEligibilite:
-    'Prise en charge OPCO/Constructys selon éligibilité, plafonds et accord de financement.',
+    'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, plafonds et accord de financement.',
   opcoAtlasEtEpSelonEligibilite:
     'Prise en charge OPCO Atlas ou OPCO EP selon votre convention collective et les critères du financeur.',
   cpfIneligible: 'Non éligible au CPF',

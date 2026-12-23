@@ -369,7 +369,7 @@ de prescription, et rédige le courrier correspondant prêt à signer.`,
     eyebrow: "ENVIE D'ALLER PLUS LOIN ?",
     title: 'On le construit ensemble',
     subtitle:
-      'Formation en présentiel en Île-de-France — prise en charge OPCO/Constructys selon éligibilité',
+      'Formation en présentiel en Île-de-France — prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité',
     programTitle: 'Formation « Maîtriser Claude pour le BTP — Projects, Cowork et Skills »',
     programItems: [
       'On construit ton skill recouvrement & RG sur tes propres contrats et dossiers',

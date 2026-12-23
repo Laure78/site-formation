@@ -474,7 +474,7 @@ export function Fse2027BlogArticle() {
             ))}
             <div className="mt-2 rounded-[10px] bg-[#EEF4FF] p-3 text-[15px]">
               Prise en charge
-              <strong className="mt-0.5 block text-[18px] text-[#2563EB]">OPCO/Constructys selon éligibilité</strong>
+              <strong className="mt-0.5 block text-[18px] text-[#2563EB]">OPCO (Atlas, Constructys, OPCO EP) selon éligibilité</strong>
             </div>
             <p className="mt-2 text-[11.5px] text-[#64748B]">Exonéré de TVA (art. 261-4-4°-a du CGI).</p>
           </aside>
@@ -665,7 +665,7 @@ export function Fse2027BlogArticle() {
           ))}
         </ul>
         <p className="mt-3 text-sm italic text-[#64748B]">
-          Prise en charge OPCO/Constructys selon éligibilité. Conditions susceptibles d&apos;évoluer : seule la
+          Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité. Conditions susceptibles d&apos;évoluer : seule la
           validation de votre conseiller OPCO fait foi.
         </p>
       </footer>

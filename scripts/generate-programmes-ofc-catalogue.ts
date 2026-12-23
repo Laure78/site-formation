@@ -16,6 +16,7 @@ import { getInfosPratiquesForCatalogue } from '@/lib/infos-pratiques-catalogue';
 import { ASSISTANTS_IA_MODULES } from '@/lib/formation-assistants-ia-personnalises-btp-content';
 import { getDevWebIaCatalogueProgramModules14h } from '@/lib/dev-web-ia-programme-catalogue';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-info';
+import { SITE_PAYMENT_COPY } from '@/lib/site-config';
 import { SCHEMA_CONTACT, SCHEMA_GEO } from '@/lib/schema-constants';
 import {
   bodyText,
@@ -114,7 +115,7 @@ function renderPdf(ref: string, buildBody: (doc: PDFKit.PDFDocument, y: number) 
   y = sectionTitle(doc, 'Informations générales', y);
   y = bodyText(
     doc,
-    `Durée : ${infos.duree}\nEffectif : ${formation.effectifMin} à ${formation.effectifMax} participants\nPublic : ${formation.public}\nTarif : ${infos.tarif}\nModalité : ${infos.modalitePedagogique.split('\n')[0] ?? infos.modalitePedagogique}`,
+    `Durée : ${infos.duree}\nEffectif : ${formation.effectifMin} à ${formation.effectifMax} participants\nPublic : ${formation.public}\nTarif : ${infos.tarif}\nRèglement : ${SITE_PAYMENT_COPY.acompteSoldePdf}\nModalité : ${infos.modalitePedagogique.split('\n')[0] ?? infos.modalitePedagogique}`,
     y,
   );
 

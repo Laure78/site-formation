@@ -465,7 +465,7 @@ export default function SkillsClaudeBtpPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/95 md:text-lg">
               Session collective ou intra en présentiel en Île-de-France. Prise en charge
-              OPCO/Constructys selon éligibilité. Organisme certifié Qualiopi.
+              OPCO (Atlas, Constructys, OPCO EP) selon éligibilité. Organisme certifié Qualiopi.
             </p>
             <div className="mt-8 flex justify-center">
               <CtaVisio

@@ -30,7 +30,7 @@ const PATH = '/formation-ia-pisciniste-btp';
 export const metadata = createMetierBtpPageMetadata('pisciniste', {
   title: 'Formation IA Pisciniste BTP Île-de-France',
   description:
-    'Formation IA pisciniste BTP : devis, fiches techniques et relances avec l’IA. Présentiel IDF, Qualiopi, OPCO/Constructys selon éligibilité. Visio gratuite.',
+    'Formation IA pisciniste BTP : devis, fiches techniques et relances IA. Présentiel IDF, Qualiopi, OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
   path: PATH,
   keywords: [
     'formation IA pisciniste BTP',

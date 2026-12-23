@@ -67,7 +67,7 @@ export function buildCatalogueFormationCoreFaq(ref: string): FAQItem[] {
     },
     {
       q: 'Quel est le tarif ?',
-      a: `${infos.tarif} ${MENTIONS_TVA_REGIMES_COURT} Une prise en charge OPCO/Constructys est possible selon éligibilité — voir <a href="${LINKS.financement}">financement formation IA BTP</a>.`,
+      a: `${infos.tarif} ${MENTIONS_TVA_REGIMES_COURT} Une prise en charge OPCO (Atlas, Constructys, OPCO EP) est possible selon éligibilité — voir <a href="${LINKS.financement}">financement formation IA BTP</a>.`,
     },
     {
       q: 'Comment demander un devis ou s’inscrire ?',

@@ -712,7 +712,7 @@ export function RetoursFormationsEstpLandingPage() {
                 'Formations en présentiel en Île-de-France',
                 'Formations intra et sessions collectives',
                 'Cas pratiques adaptés aux métiers du BTP',
-                'Prise en charge OPCO/Constructys selon éligibilité',
+                'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité',
               ].map((item) => (
                 <li key={item} className="flex gap-2">
                   <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#377CF3]" aria-hidden />

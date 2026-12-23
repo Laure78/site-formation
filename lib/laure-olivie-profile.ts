@@ -142,7 +142,7 @@ export const LAURE_OLIVIE_PARCOURS_CONDENSE = LAURE_OLIVIE_PARCOURS_TIMELINE.map
 
 /** Bio courte — encart formations (E-E-A-T, angle pédagogie & terrain). */
 export function getLaureOlivieFormationPortraitParagraph(contextLine?: string): string {
-  const base = `${LAURE_OLIVIE_BIO_REFERENCE} Elle s’appuie aussi sur une expérience de chargée de formation au CNFPT (2009-2019) et le rôle d’instructrice LinkedIn Learning. ${formatNoteSatisfactionAffichageComplet()} sur les sessions OFC (${getStatsFreshnessLabel()}). Outils enseignés : ${LAURE_OLIVIE_IA_TOOLS.join(' et ')} — devis, DCE, CCTP, CR chantier et mémoires techniques. L’organisme de formation Laure Olivié est certifié Qualiopi (NDA ${SCHEMA_CONTACT.nda}), financement OPCO/Constructys selon éligibilité.`;
+  const base = `${LAURE_OLIVIE_BIO_REFERENCE} Elle s’appuie aussi sur une expérience de chargée de formation au CNFPT (2009-2019) et le rôle d’instructrice LinkedIn Learning. ${formatNoteSatisfactionAffichageComplet()} sur les sessions OFC (${getStatsFreshnessLabel()}). Outils enseignés : ${LAURE_OLIVIE_IA_TOOLS.join(' et ')} — devis, DCE, CCTP, CR chantier et mémoires techniques. L’organisme de formation Laure Olivié est certifié Qualiopi (NDA ${SCHEMA_CONTACT.nda}), financement OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.`;
   return contextLine ? `${contextLine} ${base}` : base;
 }
 

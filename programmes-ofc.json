@@ -10,7 +10,7 @@
     "tarif": "150 € HT / participant",
     "effectif": "8 à 12 participants (session maintenue à partir de 8)",
     "pratique": "70 % pratique / 30 % théorie",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Dirigeants BTP (gros œuvre, second œuvre, étanchéité, bardage, couverture, électricité, plomberie, peinture, VRD, TP), chargés d'affaires, conducteurs de travaux, techniciens bureau d'études, assistant(e)s administratives et fonctions support",
     "prerequis": "Savoir utiliser un ordinateur et un smartphone. Bonne maîtrise du français écrit et oral. Aucune pratique préalable de l'IA ni abonnement payant : les versions gratuites suffisent. Un compte payant (Claude Pro, ChatGPT Plus) est seulement recommandé pour la suite — non inclus dans le tarif.",
     "objectifs": [
@@ -163,7 +163,7 @@
     "tarif": "310 € HT / participant",
     "effectif": "5 à 12 participants",
     "pratique": "75 % pratique / 25 % théorie",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Dirigeants de PME du BTP, responsables d'affaires, chargés d'études, conducteurs de travaux, responsables appels d'offres et entreprises répondant déjà à des consultations",
     "prerequis": "Bases d'une IA générative acquises, ou avoir suivi « Les bases de l'IA pour les professionnels du BTP » (niveau 1). Connaître le fonctionnement général d'un appel d'offres. Abonnement professionnel à l'outil utilisé (Claude Pro avec Cowork installé) — non inclus dans le tarif. En intra : dossier fil rouge sélectionné avec l'entreprise (DCE représentatif, ancien devis, trame de mémoire technique), documents anonymisés.",
     "objectifs": [
@@ -307,9 +307,9 @@
     "tarif": "310 € HT / participant",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % théorie",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Conducteurs de travaux, chefs de chantier, responsables travaux, assistant(e)s travaux",
-    "prerequis": "Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. Compte Claude Pro recommandé (non inclus dans le tarif).",
+    "prerequis": "Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l'entreprise, non incluse dans le tarif.",
     "objectifs": [
       "Utiliser, adapter et créer des skills Claude à partir de la bibliothèque BTP mise à disposition",
       "Préparer le démarrage d'un chantier : analyse du CCTP et de la DPGF, DICT, ordre de service, planning",
@@ -472,7 +472,7 @@
     "tarif": "310 € HT / participant",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % théorie",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Référents IA, dirigeants, responsables digitaux, chargés d'affaires et conducteurs de travaux souhaitant industrialiser l'usage de Claude dans l'entreprise",
     "prerequis": "Utilisation régulière de Claude déjà acquise. Abonnement Claude Pro actif (à la charge de l'entreprise, non inclus dans le tarif) avec l'option « Exécution de code » activée. Chaque participant apporte ses propres pièces de chantier (CCTP, CCAP, modèles, dossiers), anonymisées.",
     "objectifs": [
@@ -924,7 +924,7 @@
     "tarif": "310 € HT / participant",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % théorie",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Professionnels du BTP : dirigeants, conducteurs de travaux, chefs d'équipe, chargés d'affaires, assistant(e)s administratifs et travaux, conjoints collaborateurs, fonctions support",
     "prerequis": "Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise. Savoir utiliser un ordinateur et naviguer sur internet. Utilisation courante de l'IA (ChatGPT ou Claude).",
     "objectifs": [
@@ -1074,7 +1074,7 @@
     "tarif": "620 € HT / participant — minimum 5 participants (tarif minimum : 3 100 € HT par session)",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % apports méthodologiques",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Dirigeants de TPE et PME du BTP, conducteurs et directeurs de travaux, chargés d'affaires, assistant(e)s travaux et fonctions support",
     "prerequis": "Aucun prérequis en programmation ; niveaux 1 et 2 suivis ou usage de Claude ou ChatGPT. Abonnement payant Claude Team ou ChatGPT Business, non inclus. Ordinateur récent (8 Go de RAM) avec droits administrateur, internet sans blocage, téléphone, email professionnel. Documents internes liés au projet fournis en amont, anonymisés le cas échéant.",
     "objectifs": [
@@ -1268,7 +1268,7 @@
     "tarif": "620 € HT / participant",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % apports méthodologiques",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Dirigeants, conducteurs de travaux, chargés d'affaires et fonctions support des PME du bâtiment et des travaux publics",
     "prerequis": "Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils : Make ; Claude Code ou Codex selon le prototype — accès et licences vérifiés avant la session, non inclus dans le tarif.",
     "objectifs": [
@@ -1426,7 +1426,7 @@
     "tarif": "620 € HT / participant",
     "effectif": "5 à 12 participants",
     "pratique": "70 % pratique / 30 % apports méthodologiques",
-    "financement": "OPCO/Constructys selon éligibilité, sans subrogation",
+    "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Dirigeants et chargés d'affaires, conducteurs de travaux, assistants administratifs et fonctions support des PME du bâtiment et des travaux publics",
     "prerequis": "Savoir utiliser ChatGPT ou Claude et identifier clairement une tâche répétitive à automatiser. Apporter un ordinateur, une description de processus et des exemples anonymisés ou fictifs. Outils : compte Make actif — accès vérifiés avant la session, non inclus dans le tarif.",
     "objectifs": [

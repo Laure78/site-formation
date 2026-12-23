@@ -339,7 +339,7 @@ d'une page par rendez-vous. N'envoie aucun mail sans mon accord.`,
     eyebrow: "ENVIE D'ALLER PLUS LOIN ?",
     title: 'On le construit ensemble',
     subtitle:
-      'Formation en présentiel en Île-de-France — prise en charge OPCO/Constructys selon éligibilité',
+      'Formation en présentiel en Île-de-France — prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité',
     programTitle: 'Formation Niveau 1 — Devis, e-mails et productivité',
     programItems: [
       'On construit ton skill « RDV client » sur tes propres dossiers',

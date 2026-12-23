@@ -97,7 +97,7 @@ export default function AProposPage() {
                 { href: LINKS.formations, label: 'Catalogue des formations IA BTP' },
                 { href: LINKS.formateurs, label: 'Notre équipe de formateurs' },
                 { href: LINKS.formationIaBtp, label: 'Formation IA pour le BTP' },
-                { href: LINKS.financement, label: 'Financement OPCO Constructys' },
+                { href: LINKS.financement, label: 'Financement OPCO' },
                 { href: LINKS.contact, label: 'Demander un devis' },
               ]}
             />

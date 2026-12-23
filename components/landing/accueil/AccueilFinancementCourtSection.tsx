@@ -33,7 +33,7 @@ export function AccueilFinancementCourtSection() {
           </li>
           <li>
             <strong className="font-semibold text-ofc-ink">Financement</strong> — prise en charge
-            OPCO/Constructys selon éligibilité, plafonds et accord du financeur. La certification
+            OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, plafonds et accord du financeur. La certification
             Qualiopi ne garantit pas la prise en charge.
           </li>
         </ul>

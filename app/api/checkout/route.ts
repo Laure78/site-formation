@@ -63,6 +63,7 @@ export async function POST(request: Request) {
             name: course.title,
             images: course.image_url ? [course.image_url] : undefined,
           },
+          // LMS : paiement intégral du prix du cours. Hors acompte 30 % B2B (SITE_PAIEMENT).
           unit_amount: Math.round((course.price as number) * 100),
         },
         quantity: 1,

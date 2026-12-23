@@ -29,7 +29,7 @@ const PATH = '/formation-ia-cloturiste-btp';
 export const metadata = createMetierBtpPageMetadata('clôturiste', {
   title: 'Formation IA Clôturiste BTP Île-de-France',
   description:
-    'Formation IA clôturiste BTP : devis clôtures, portails et grillages, sous relecture métier. Présentiel IDF, Qualiopi, OPCO/Constructys selon éligibilité.',
+    'Formation IA clôturiste BTP : devis clôtures et portails, sous relecture métier. Présentiel IDF, Qualiopi, OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
   descriptionFinal: true,
   path: PATH,
   keywords: [

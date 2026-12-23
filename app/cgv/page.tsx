@@ -10,6 +10,7 @@ import {
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { SITE_PAYMENT_COPY } from '@/lib/site-config';
 
 export const revalidate = 3600;
 
@@ -63,7 +64,7 @@ export default function CGVPage() {
           Conditions générales de vente
         </h1>
         <p className="mt-2 text-sm font-medium text-slate-600">
-          Version en vigueur au 7 décembre 2026
+          Version en vigueur au {SITE_PAYMENT_COPY.cgvVersionEnVigueur}
         </p>
         <p className="mt-6">
           <a
@@ -223,8 +224,7 @@ export default function CGVPage() {
             </li>
           </ol>
           <p className="mt-4">
-            L&apos;inscription est définitive à réception de la convention signée et du paiement. Les places en
-            sessions collectives sont attribuées dans l&apos;ordre d&apos;arrivée des inscriptions complètes.
+            {SITE_PAYMENT_COPY.inscriptionDefinitive}
           </p>
         </section>
 
@@ -286,16 +286,13 @@ export default function CGVPage() {
           <h2 className="font-display text-xl font-bold text-slate-900">Article 6 — Conditions de paiement</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
-              <strong>Paiement</strong> : 100 % du prix, au plus tard 10 jours avant le début de la formation, à
-              réception de la facture.
+              <strong>Paiement</strong> : {SITE_PAYMENT_COPY.acompteSolde}
             </li>
             <li>
-              <strong>Moyens de paiement</strong> : virement bancaire (de préférence), chèque à l&apos;ordre d&apos;OFC
-              Création d&apos;Entreprise, ou carte bancaire via un lien de paiement en ligne.
+              <strong>Moyens de paiement</strong> : {SITE_PAYMENT_COPY.moyensPaiement}
             </li>
             <li>
-              <strong>Défaut de paiement</strong> : si le paiement n&apos;est pas reçu 10 jours avant la session,
-              l&apos;Organisme peut refuser l&apos;accès des Stagiaires à la formation.
+              <strong>Défaut de paiement</strong> : {SITE_PAYMENT_COPY.defautPaiement}
             </li>
           </ul>
           <p className="mt-4">Tout retard de paiement entraîne de plein droit, sans rappel préalable :</p>
@@ -333,8 +330,7 @@ export default function CGVPage() {
               début de la formation, et de vérifier son accord.
             </li>
             <li>
-              L&apos;Organisme ne pratique pas la subrogation de paiement : le Client règle la totalité du prix puis se
-              fait rembourser par son financeur.
+              {SITE_PAYMENT_COPY.financementClientRegle}
             </li>
             <li>
               L&apos;Organisme transmet au Client les documents utiles à son dossier de financement : programme, devis,
@@ -447,7 +443,7 @@ export default function CGVPage() {
               <tr>
                 <td className={tdClass}>Moins de 15 jours calendaires avant la session</td>
                 <td className={tdClass}>
-                  30 % du prix reste acquis à l&apos;Organisme à titre de dédit ; le reste est remboursé
+                  {SITE_PAYMENT_COPY.annulationMoins15Jours}
                 </td>
               </tr>
               <tr>

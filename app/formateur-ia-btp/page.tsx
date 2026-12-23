@@ -272,7 +272,7 @@ export default function FormateurIaBtpPage() {
                 </li>
                 <li>
                   <Link href={LINKS.financement} className={OFC_LINK}>
-                    Financement OPCO Constructys
+                    Financement OPCO
                   </Link>
                 </li>
               </ul>

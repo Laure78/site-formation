@@ -9,7 +9,7 @@ import {
   OPCO_EP_ARCHITECTURE_2026,
 } from '@/lib/financement-formation-baremes';
 import { LINKS } from '@/lib/internal-links';
-import { SITE, SITE_FINANCEMENT } from '@/lib/site-config';
+import { SITE, SITE_FINANCEMENT, SITE_PAIEMENT, SITE_PAYMENT_COPY } from '@/lib/site-config';
 
 export const FINANCEMENT_FORMATION_PATH = '/financement-formation' as const;
 
@@ -134,7 +134,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Pratiquez-vous la subrogation ?',
-    a: `Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte à la signature de la convention, solde après la formation) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur. Voir aussi les <a href="${LINKS.cgv}">CGV</a>.`,
+    a: `Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % à la commande, solde de ${SITE_PAIEMENT.tauxSoldePourcent} % selon le devis) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. ${SITE_PAYMENT_COPY.acompteSoldeCourt} Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur. Voir aussi les <a href="${LINKS.cgv}">CGV</a>.`,
   },
   {
     q: 'Vos formations sont-elles éligibles au CPF ?',

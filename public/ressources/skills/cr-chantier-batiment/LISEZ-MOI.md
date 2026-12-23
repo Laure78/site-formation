@@ -26,5 +26,5 @@ Règle d'or : relire avant envoi (noms propres, dates, montants).
 
 ## Aller plus loin
 Formation « Niveau 2 — Skills BTP » : on calibre le skill sur vos vrais chantiers.
-Organisme certifié Qualiopi · Prise en charge OPCO/Constructys selon éligibilité
+Organisme certifié Qualiopi · Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité
 contact@laureolivie.fr · 06 95 66 18 18 · www.laureolivie.fr/formations

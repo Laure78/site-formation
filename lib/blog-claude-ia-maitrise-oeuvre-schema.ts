@@ -75,7 +75,7 @@ export const BLOG_CLAUDE_MOE_FAQ_JSON_LD = {
       name: 'Comment financer cette formation ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Prise en charge OPCO/Constructys selon éligibilité, sans subrogation : l'entreprise règle la formation puis se fait rembourser par son OPCO. Non éligible au CPF.",
+        text: "Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation : l'entreprise règle la formation puis se fait rembourser par son OPCO. Non éligible au CPF.",
       },
     },
   ],

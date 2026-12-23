@@ -28,7 +28,7 @@ export const metadata = createMetierBtpPageMetadata('vitrier', {
   preferCustomTitle: true,
   title: 'IA vitrier : devis vitrage et relevés',
   description:
-    'Formation IA vitrier BTP : devis vitrage, relevés et réponses clients, sous contrôle métier. Présentiel IDF, Qualiopi, OPCO/Constructys selon éligibilité.',
+    'Formation IA vitrier BTP : devis vitrage et relevés, sous contrôle métier. Présentiel IDF, Qualiopi, OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
   descriptionFinal: true,
   path: PATH,
   keywords: [
@@ -444,7 +444,7 @@ export default function FormationIaVitrierBtpPage() {
         <section className="mt-14">
           <h2 className="font-display text-lg font-bold text-slate-900">organisme de formation Laure Olivié</h2>
           <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-            {SITE_CONFIG.identifiantsOrganismeLine} · Organisme certifié Qualiopi · Financement OPCO Constructys selon éligibilité
+            {SITE_CONFIG.identifiantsOrganismeLine} · Organisme certifié Qualiopi · Financement OPCO selon éligibilité
             règles en vigueur · {SITE_CONFIG.geo.streetAddress}, {SITE_CONFIG.geo.postalCode} {SITE_CONFIG.geo.city} ·{' '}
             {SITE_CONFIG.email}{sitePhoneDisplaySuffix()} ·{' '}
             <a href={SITE_CONFIG.url} className="text-[var(--accent)] hover:underline">

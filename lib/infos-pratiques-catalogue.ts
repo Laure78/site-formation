@@ -134,8 +134,11 @@ export const MODALITES_ACCES_NIV02 = MODALITES_ACCES_CATALOGUE;
 
 export const DELAI_ACCES_NIV02 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
+export const LICENCE_CLAUDE_NIV03 =
+  'Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l\'entreprise, non incluse dans le tarif.';
+
 export const PREREQUIS_NIV03 =
-  'Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d\'IA générative. Compte Claude Pro recommandé (non inclus dans le tarif).';
+  `Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. ${LICENCE_CLAUDE_NIV03}`;
 
 export const MODALITE_PEDAGOGIQUE_NIV03 =
   'Action de formation — Présentiel — 70 % pratique / 30 % théorie';
@@ -570,7 +573,7 @@ export function getFormationOutilsAbonnementsAvantDevis(ref: string): string {
     case 'NIV-02':
       return 'Outils : abonnement professionnel à l’outil utilisé (Claude AI Pro avec Cowork selon le programme) — non inclus dans le tarif, à la charge de l’entreprise.';
     case 'NIV-03':
-      return 'Outils : ordinateur portable et connexion Internet. Ateliers skills : compte Claude Pro actif recommandé ; pour la session, un abonnement ChatGPT Plus ou Claude Pro suffit — un des deux ; non inclus dans le tarif.';
+      return `Outils : ordinateur portable et connexion Internet. ${LICENCE_CLAUDE_NIV03}`;
     case 'NIV-04':
       return 'Outils : abonnement Claude Pro actif (environ 18 € HT / mois, à la charge de l’entreprise) avec l’option « Exécution de code » — non inclus dans le tarif.';
     case 'NIV-05':

@@ -49,7 +49,7 @@ export const CONDUCTEUR_TRAVAUX_HERO_PROOF_ITEMS: readonly ProofStatItem[] = [
     href: LINKS.indicateursResultats,
   },
   { value: 'Organisme certifié Qualiopi', href: LINKS.qualiopi },
-  { value: 'Prise en charge OPCO/Constructys selon éligibilité' },
+  { value: 'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité' },
 ];
 
 /**

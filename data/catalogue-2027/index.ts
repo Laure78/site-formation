@@ -39,7 +39,7 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   positionnement: 'Positionnement et évaluation des acquis',
   attestations: 'Attestation de fin de formation et certificat de réalisation',
   financement:
-    'Prise en charge OPCO/Constructys selon éligibilité — une prise en charge peut être étudiée selon votre situation et les critères du financeur.',
+    'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité — une prise en charge peut être étudiée selon votre situation et les critères du financeur.',
   modalitesPaiement: SITE_PAYMENT_COPY.acompteSolde,
   subrogation: SITE_PAYMENT_COPY.subrogationOpco,
   intraTarif:

@@ -14,6 +14,7 @@
     "llms:sync": "node scripts/sync-llms-txt.mjs",
     "audit:generated-forbidden": "node scripts/audit-generated-forbidden.mjs",
     "test:robots-txt": "npx tsx scripts/assert-robots-txt.ts",
+    "test:paiement-acompte": "npx tsx scripts/assert-paiement-acompte.ts",
     "test:llms-txt": "node scripts/assert-llms-txt.mjs",
     "audit:cta-labels": "node scripts/audit-cta-labels.mjs",
     "audit:formateur-seo": "node scripts/audit-formateur-profile-seo.mjs",

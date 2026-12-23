@@ -282,7 +282,7 @@ Trois niveaux pour monter en compétences :
 • Approfondi — 14 h
 Le contenu détaillé de chaque niveau figure sur le catalogue en ligne.
 
-Prise en charge OPCO/Constructys selon éligibilité.
+Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.
 Tarifs et programmes à jour : https://www.laureolivie.fr/formations
 Contact : contact@laureolivie.fr · 06 95 66 18 18`;
 }

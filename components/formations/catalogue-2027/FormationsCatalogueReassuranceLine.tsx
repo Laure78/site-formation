@@ -5,7 +5,7 @@ const ITEMS = [
   'Qualiopi',
   SITE_FORMATION_MODALITE_ENCART,
   `${formatNoteSatisfactionSur5()} de satisfaction`,
-  'Prise en charge OPCO/Constructys selon éligibilité',
+  'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité',
 ] as const;
 
 /** Ligne de réassurance sous la recherche catalogue. */

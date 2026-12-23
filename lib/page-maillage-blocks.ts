@@ -207,7 +207,7 @@ const FORMATION_PRACTICE_RESOURCES: Partial<
     {
       href: LINKS.financement,
       title: 'Financement formation IA BTP',
-      description: 'Prise en charge OPCO/Constructys selon éligibilité.',
+      description: 'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
     },
   ],
 };
@@ -271,7 +271,7 @@ export function getFormationIntraTeamBlock(): PageMaillageBlock {
       },
       {
         href: LINKS.financement,
-        title: 'Financement OPCO Constructys',
+        title: 'Financement OPCO',
         description: 'Prise en charge possible selon éligibilité — dossier et convention.',
       },
     ],

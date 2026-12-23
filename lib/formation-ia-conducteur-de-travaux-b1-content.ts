@@ -161,7 +161,7 @@ export const CONDUCTEUR_LANDING_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Quel financement pour l’entreprise ?',
-    a: `Prise en charge OPCO/Constructys selon éligibilité. ${FINANCEMENT_FORMULATION_PRUDENTE} Sans subrogation : l’entreprise règle puis se fait rembourser selon barèmes. Non éligible au CPF. Voir <a href="${LINKS.financement}">financement Constructys</a>.`,
+    a: `Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité. ${FINANCEMENT_FORMULATION_PRUDENTE} Sans subrogation : l’entreprise règle puis se fait rembourser selon barèmes. Non éligible au CPF. Voir <a href="${LINKS.financement}">financement Constructys</a>.`,
   },
   {
     q: 'Peut-on former toute l’équipe travaux en intra ?',

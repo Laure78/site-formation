@@ -166,7 +166,7 @@ export function FormationIaMetierBody({
       </p>
 
       <h2 className="font-display text-xl font-semibold text-slate-900">
-        Financement OPCO Constructys — organisme certifié Qualiopi
+        Financement OPCO — organisme certifié Qualiopi
       </h2>
       <p>
         Laure Olivié, organisme certifié <QualiopiWordmark /> (organisme de formation Laure Olivié). Selon votre branche et
