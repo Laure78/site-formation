@@ -107,7 +107,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     dureeReponse: '',
     livrables: ['Bibliothèque de skills BTP (mise à disposition)', 'CR et checklists sur vos dossiers', 'Méthode de suivi documentaire'],
     debutants:
-      'Bases IA recommandées (niveau 1 ou pratique régulière). Compte Claude Pro recommandé pour les skills.',
+      'Bases IA recommandées (niveau 1 ou pratique régulière). Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l\'entreprise, non incluse dans le tarif.',
     propresDossiers: COMMON_PROPRES_DOSSIERS,
     iaRemplacePro: COMMON_IA_NON,
     deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — 4 modules phasés chantier (installation → sécurité → gestion → administratif).`,

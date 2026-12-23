@@ -71,7 +71,7 @@ const ESSENTIEL = [
   'Entreprises de gros œuvre en Île-de-France : DCE, planning et coordination des lots — présentiel uniquement.',
   `${phraseSessionCatalogueMetierQualiopi()} : brouillons encadrés, relecture humaine — l’IA ne tranche pas la conformité.`,
   `${formatNoteSatisfactionAffichageComplet()}.`,
-  'Financement OPCO Constructys possible selon éligibilité — sessions en présentiel uniquement.',
+  'Financement OPCO possible selon éligibilité — sessions en présentiel uniquement.',
 ] as const;
 
 export default function FormationIaGrosOeuvreBtpPage() {

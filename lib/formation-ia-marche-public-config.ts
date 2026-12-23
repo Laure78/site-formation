@@ -354,7 +354,7 @@ Structure CR : zones, observations factuelles, réserves, demandes de précision
     },
     {
       q: 'Où se déroule la formation et comment la financer ?',
-      a: 'Présentiel uniquement en Île-de-France. Financement OPCO Constructys possible selon éligibilité — jamais « garanti ». Tarif et programme : fiche NIV-02 ; hub cluster : formation IA marché public de travaux (liens dans le corps de page).',
+      a: 'Présentiel uniquement en Île-de-France. Financement OPCO possible selon éligibilité — jamais « garanti ». Tarif et programme : fiche NIV-02 ; hub cluster : formation IA marché public de travaux (liens dans le corps de page).',
     },
   ],
   inlineLinkHrefs: [

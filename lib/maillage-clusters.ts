@@ -1425,7 +1425,7 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
         },
         {
           href: LINKS.financement,
-          label: 'Financement OPCO Constructys',
+          label: 'Financement OPCO',
           description: 'Prise en charge possible selon éligibilité.',
         },
       ]),

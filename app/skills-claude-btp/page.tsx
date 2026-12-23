@@ -397,7 +397,7 @@ export default function SkillsClaudeBtpPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/95 md:text-lg">
               Formation intra ou en session collective en présentiel en Île-de-France. Prise en charge
-              OPCO/Constructys selon éligibilité. Organisme certifié Qualiopi. Assistants IA
+              OPCO (Atlas, Constructys, OPCO EP) selon éligibilité. Organisme certifié Qualiopi. Assistants IA
               pour le bâtiment&nbsp;: programmes catalogue pour créer et industrialiser vos
               Skills.
             </p>

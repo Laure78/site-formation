@@ -10,6 +10,7 @@ import {
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { SITE_PAYMENT_COPY } from '@/lib/site-config';
 
 export const revalidate = 3600;
 
@@ -63,7 +64,7 @@ export default function CGVPage() {
           Conditions générales de vente
         </h1>
         <p className="mt-2 text-sm font-medium text-slate-600">
-          Version en vigueur au 7 décembre 2026
+          Version en vigueur au {SITE_PAYMENT_COPY.cgvVersionEnVigueur}
         </p>
         <p className="mt-6">
           <a
@@ -214,7 +215,7 @@ export default function CGVPage() {
             </li>
             <li>Le Client retourne le devis signé, avec cachet de l&apos;entreprise.</li>
             <li>
-              L&apos;Organisme établit une convention de formation (articles L6353-1 et L6353-2 du Code du travail).
+              L&apos;Organisme établit une convention de formation (articles L6353-1 et D6353-1 du Code du travail).
             </li>
             <li>La convention signée doit être retournée avant le début de la formation.</li>
             <li>
@@ -223,8 +224,7 @@ export default function CGVPage() {
             </li>
           </ol>
           <p className="mt-4">
-            L&apos;inscription est définitive à réception de la convention signée et du paiement. Les places en
-            sessions collectives sont attribuées dans l&apos;ordre d&apos;arrivée des inscriptions complètes.
+            {SITE_PAYMENT_COPY.inscriptionDefinitive}
           </p>
         </section>
 
@@ -263,7 +263,8 @@ export default function CGVPage() {
             </tbody>
           </CgvTable>
           <p className="mt-4">
-            Niveaux 2 et 3 : {libelleRegleTarifJourneeNiveau23()}
+            Niveaux 2 et 3, en intra-entreprise : {libelleRegleTarifJourneeNiveau23()} En session collective, le prix est dû
+            par personne inscrite, sans minimum.
           </p>
           <p className="mt-4">
             La grille publiée sur www.laureolivie.fr fait foi à la date de la commande. Les formations sur mesure font
@@ -272,12 +273,12 @@ export default function CGVPage() {
           <p className="mt-4">
             Les prix comprennent l&apos;animation, les supports pédagogiques et les documents de suivi (feuilles
             d&apos;émargement, évaluations, certificat de réalisation). Les repas et frais annexes des Stagiaires
-            (déplacements, hébergement) ne sont pas compris dans le prix. Pour une formation intra hors
-            Île-de-France, les frais de déplacement, d&apos;hébergement et de repas du ou des formateurs de l&apos;équipe
+            (déplacements, hébergement) ne sont pas compris dans le prix. Pour toute formation intra, y
+            compris en Île-de-France, les frais de déplacement, d&apos;hébergement et de repas du ou des formateurs de l&apos;équipe
             Laure Olivié qui interviennent font l&apos;objet d&apos;une enveloppe de frais indiquée au devis. Ils sont
             refacturés aux frais réels, sur justificatifs, dans la limite de cette enveloppe ; tout dépassement nécessite
-            l&apos;accord écrit préalable du Client. Ils restent inclus dans le prix pour les formations en
-            Île-de-France. La mise à disposition de la salle et du matériel en intra (vidéoprojecteur, connexion
+            l&apos;accord écrit préalable du Client. Aucuns frais de déplacement du formateur ne sont facturés en session
+            collective. La mise à disposition de la salle et du matériel en intra (vidéoprojecteur, connexion
             Internet, postes ou ordinateurs portables des Stagiaires) reste à la charge du Client.
           </p>
         </section>
@@ -286,16 +287,13 @@ export default function CGVPage() {
           <h2 className="font-display text-xl font-bold text-slate-900">Article 6 — Conditions de paiement</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
-              <strong>Paiement</strong> : 100 % du prix, au plus tard 10 jours avant le début de la formation, à
-              réception de la facture.
+              <strong>Paiement</strong> : {SITE_PAYMENT_COPY.reglementCgv}
             </li>
             <li>
-              <strong>Moyens de paiement</strong> : virement bancaire (de préférence), chèque à l&apos;ordre d&apos;OFC
-              Création d&apos;Entreprise, ou carte bancaire via un lien de paiement en ligne.
+              <strong>Moyens de paiement</strong> : {SITE_PAYMENT_COPY.moyensPaiement}
             </li>
             <li>
-              <strong>Défaut de paiement</strong> : si le paiement n&apos;est pas reçu 10 jours avant la session,
-              l&apos;Organisme peut refuser l&apos;accès des Stagiaires à la formation.
+              <strong>Défaut de paiement</strong> : {SITE_PAYMENT_COPY.defautPaiement}
             </li>
           </ul>
           <p className="mt-4">Tout retard de paiement entraîne de plein droit, sans rappel préalable :</p>
@@ -322,8 +320,8 @@ export default function CGVPage() {
             Article 7 — Financement par un OPCO ou un tiers financeur
           </h2>
           <p className="mt-4">
-            Les formations peuvent faire l&apos;objet d&apos;une prise en charge OPCO/Constructys selon éligibilité
-            (Constructys, OPCO Atlas, FAF ou autre financeur), dans la limite des plafonds, de l&apos;effectif de
+            Les formations peuvent faire l&apos;objet d&apos;une prise en charge selon éligibilité (OPCO Atlas,
+            Constructys, OPCO EP, FAF ou autre financeur), dans la limite des plafonds, de l&apos;effectif de
             l&apos;entreprise et des critères du financeur. La certification Qualiopi de l&apos;Organisme ne garantit pas
             le financement.
           </p>
@@ -333,8 +331,7 @@ export default function CGVPage() {
               début de la formation, et de vérifier son accord.
             </li>
             <li>
-              L&apos;Organisme ne pratique pas la subrogation de paiement : le Client règle la totalité du prix puis se
-              fait rembourser par son financeur.
+              {SITE_PAYMENT_COPY.financementClientRegle}
             </li>
             <li>
               L&apos;Organisme transmet au Client les documents utiles à son dossier de financement : programme, devis,
@@ -353,7 +350,9 @@ export default function CGVPage() {
           </h2>
           <p className="mt-4">
             Les formations s&apos;adressent exclusivement aux entreprises et aux professionnels, qui les commandent pour
-            les besoins de leur activité. Les dispositions du Code de la consommation ne s&apos;appliquent pas.
+            les besoins de leur activité. Les dispositions du Code de la consommation ne s&apos;appliquent pas,
+            sauf lorsque la loi les étend à certains professionnels. Si la loi accorde au Client un droit de rétractation,
+            ce droit est conservé et l&apos;acompte n&apos;est exigible qu&apos;à la fin du délai correspondant.
           </p>
           <p className="mt-4">
             Chaque Stagiaire est inscrit par l&apos;entreprise cliente, qui signe la convention de formation et règle le
@@ -397,7 +396,7 @@ export default function CGVPage() {
             Les Stagiaires respectent le règlement intérieur de l&apos;Organisme, ou celui du Client lorsque la formation
             a lieu dans ses locaux. Les comptes aux outils d&apos;IA utilisés pendant la formation (ChatGPT, Claude ou
             autres) sont créés par les Stagiaires, à partir des consignes transmises avec la convocation ; les
-            abonnements éventuels restent à leur charge.
+            abonnements requis sont à la charge du Client.
           </p>
           <p className="mt-4">
             Le Client s&apos;assure que chaque Stagiaire remplit les prérequis indiqués dans le programme. L&apos;Organisme
@@ -447,7 +446,7 @@ export default function CGVPage() {
               <tr>
                 <td className={tdClass}>Moins de 15 jours calendaires avant la session</td>
                 <td className={tdClass}>
-                  30 % du prix reste acquis à l&apos;Organisme à titre de dédit ; le reste est remboursé
+                  {SITE_PAYMENT_COPY.annulationMoins15Jours}
                 </td>
               </tr>
               <tr>
@@ -606,7 +605,7 @@ export default function CGVPage() {
           <p className="mt-4">Les présentes CGV sont soumises au droit français. En cas de différend, les parties recherchent d&apos;abord une solution amiable.</p>
           <p className="mt-4">
             À défaut d&apos;accord amiable, tout litige relève de la compétence exclusive du tribunal de commerce de
-            Paris, y compris en cas de pluralité de défendeurs ou d&apos;appel en garantie.
+            Paris, ou de la juridiction qui le remplace, y compris en cas de pluralité de défendeurs ou d&apos;appel en garantie.
           </p>
         </section>
 

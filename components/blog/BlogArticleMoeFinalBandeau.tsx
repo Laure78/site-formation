@@ -18,7 +18,7 @@ export function BlogArticleMoeFinalBandeau() {
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-white/90 md:text-base">
           Présentiel en Île-de-France · Qualiopi n° {qualiopi} · {note} · prise en charge
-          OPCO/Constructys selon éligibilité
+          OPCO (Atlas, Constructys, OPCO EP) selon éligibilité
         </p>
         <div className="mt-8 flex justify-center">
           <CtaVisio

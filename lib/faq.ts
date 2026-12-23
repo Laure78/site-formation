@@ -48,7 +48,7 @@ import {
 } from '@/lib/financement-copy';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { formatNoteSatisfactionAffichageComplet, formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
-import { siteSiegeCourt } from '@/lib/site-config';
+import { SITE_FUNDING_COPY, SITE_PAYMENT_COPY, siteSiegeCourt } from '@/lib/site-config';
 
 export type FAQItem = { q: string; a: string };
 
@@ -378,7 +378,7 @@ export const FAQ_TARIFS: FAQItem[] = [
   },
   {
     q: "Faut-il avancer des frais ?",
-    a: 'Un acompte de 30 % est demandé à la signature de la convention ; la date de session est confirmée à réception de cet acompte. Le solde est réglé à réception de la facture, après la formation. Prise en charge OPCO/Constructys selon éligibilité : l’entreprise règle OFC puis peut se faire rembourser selon l’accord de financement (pas de subrogation, sauf accord écrit d’OFC). Détails : <a href="/cgv">conditions générales de vente</a> et <a href="/financement-formation">financement</a>.',
+    a: `${SITE_PAYMENT_COPY.acompteSolde} ${SITE_FUNDING_COPY.opcoConstructysSelonEligibilite} L’entreprise règle OFC puis peut se faire rembourser selon l’accord de financement (pas de subrogation, sauf accord écrit d’OFC). Détails : <a href="/cgv">conditions générales de vente</a> et <a href="/financement-formation">financement</a>.`,
   },
 ];
 
@@ -782,7 +782,7 @@ export const FAQ_CONDUITE_TRAVAUX_NIV03: FAQItem[] = [
   },
   {
     q: 'Faut-il avoir fait le niveau 1 avant la formation conduite de travaux ?',
-    a: `Oui, c'est le parcours recommandé : avoir suivi la <a href="${LINKS.formationIaBtpNiveau1BatimentTp}">formation niveau 1</a> ou pratiquer déjà une IA générative. Un compte Claude Pro est recommandé. Sans ces bases, les skills chantier sont difficiles à paramétrer correctement.`,
+    a: `Oui, c'est le parcours recommandé : avoir suivi la <a href="${LINKS.formationIaBtpNiveau1BatimentTp}">formation niveau 1</a> ou pratiquer déjà une IA générative. Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l'entreprise, non incluse dans le tarif. Sans ces bases, les skills chantier sont difficiles à paramétrer correctement.`,
   },
   {
     q: 'Un PPSPS généré par l\'IA est-il directement utilisable sur chantier ?',

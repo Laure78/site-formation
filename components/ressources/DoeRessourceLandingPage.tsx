@@ -655,7 +655,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
           <p className="mt-4 text-sm text-ofc-ink-muted">
             Atelier en groupe — Qualiopi ·{' '}
             <Link href={LINKS.financement} className={OFC_LINK}>
-              financement OPCO/Constructys selon éligibilité
+              financement OPCO (Atlas, Constructys, OPCO EP) selon éligibilité
             </Link>
             .
           </p>

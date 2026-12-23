@@ -15,6 +15,7 @@ import {
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
 } from '@/lib/tarifs-catalogue-participant';
+import { SITE_PAIEMENT } from '@/lib/site-config';
 
 export const FINANCEMENT_PAGE_SCHEMA_NAME =
   'Financer votre formation IA BTP avec Constructys' as const;
@@ -223,7 +224,7 @@ export const FINANCEMENT_ENTREPRISE_REALISE = [
   'Vérification de son OPCO et de son éligibilité',
   'Dépôt du dossier dans eGestion',
   'Suivi de l’accord de prise en charge',
-  'Versement de l’acompte (30 %) à la signature de la convention et règlement du solde à réception de la facture après la formation',
+  `Versement de l’acompte (${SITE_PAIEMENT.tauxAcomptePourcent} %) à la commande, à la signature de la convention, et règlement du solde (${SITE_PAIEMENT.tauxSoldePourcent} %) à réception de la facture après la formation, selon le devis`,
   'Demande de remboursement auprès de Constructys avec les justificatifs',
 ] as const;
 

@@ -59,7 +59,7 @@ export const DEV_WEB_IA_TARIF_LABEL = 'Tarif' as const;
 export const DEV_WEB_IA_PRIX_LANCEMENT_LABEL = DEV_WEB_IA_TARIF_LABEL;
 
 export const DEV_WEB_IA_FINANCEMENT_MENTION =
-  'Prise en charge OPCO/Constructys selon éligibilité — un reste à charge peut s’appliquer.' as const;
+  'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité — un reste à charge peut s’appliquer.' as const;
 
 export const DEV_WEB_IA_SUBTITLE =
   'Concevez une application adaptée à votre entreprise, sans savoir coder.' as const;

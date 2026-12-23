@@ -10,8 +10,14 @@ import { QuestionnaireSatisfactionLien } from '@/components/formation/Questionna
 import { AvisGoogleLien } from '@/components/formation/AvisGoogleLien';
 import {
   financementFichePourRef,
+  FRAIS_DEPLACEMENT_FORMATEUR,
   REGLEMENT_FICHE_CATALOGUE,
 } from '@/lib/financement-copy';
+
+function phraseAvecPoint(texte: string): string {
+  const trimmed = texte.trim();
+  return trimmed.endsWith('.') ? trimmed : `${trimmed}.`;
+}
 
 export type { InfosPratiquesFormation } from '@/lib/infos-pratiques-types';
 
@@ -136,13 +142,14 @@ export function InfosPratiques({
 
         <DlItem term={labels.tarif}>
           <p>{tarif}</p>
+          <p className="mt-2 text-slate-700">{FRAIS_DEPLACEMENT_FORMATEUR}</p>
           <p className="mt-2 text-slate-700">
             <span className="font-medium text-slate-900">Financement — </span>
-            {financementFichePourRef(programmeRef)}.
+            {phraseAvecPoint(financementFichePourRef(programmeRef))}
           </p>
           <p className="mt-2 text-slate-700">
             <span className="font-medium text-slate-900">Règlement — </span>
-            {formation.reglement ?? REGLEMENT_FICHE_CATALOGUE}.
+            {phraseAvecPoint(formation.reglement ?? REGLEMENT_FICHE_CATALOGUE)}
           </p>
         </DlItem>
 

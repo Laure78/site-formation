@@ -7,7 +7,7 @@ const ITEMS = [
   { icon: MapPin, label: SITE_FORMATION_MODALITE_ENCART },
   {
     icon: Wallet,
-    label: 'Prise en charge OPCO/Constructys selon éligibilité',
+    label: 'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité',
   },
 ] as const;
 

@@ -348,8 +348,10 @@ export const NIV10_TARIFS_SECTION = {
     `Minimum de facturation par session : ${formatNumberFr(NIV10_TARIF_MINIMUM_SESSION_HT)} € HT. Pour un groupe inférieur à 5 participants, le tarif minimum de 5 participants reste applicable, selon les conditions du programme. Ce montant n’est pas le prix d’une inscription individuelle.`,
   identique: 'Tarif identique en session collective et en intra.',
   tva: 'TVA exonérée, article 261-4-4°-a du CGI.',
+  fraisDeplacement:
+    'Frais de déplacement du formateur en intra : frais réels, sur justificatifs, dans la limite du plafond indiqué au devis, en Île-de-France comme à Lyon, Bordeaux, Rennes et Nantes.',
   financement:
-    'Prise en charge OPCO/Constructys selon éligibilité, sans subrogation : l’entreprise règle OFC puis se fait rembourser par son OPCO.',
+    'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation : l’entreprise règle OFC puis se fait rembourser par son OPCO.',
   reglement: SITE_PAYMENT_COPY.acompteSolde,
   geo: 'Présentiel en Île-de-France. Sessions collectives : lieu communiqué à la convocation. Intra dans vos locaux en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes.',
 } as const;
@@ -385,7 +387,7 @@ export const NIV10_FAQ = [
   },
   {
     q: 'Quel est le tarif et quelles sont les possibilités de financement ?',
-    a: `${NIV10_TARIF_PARTICIPANT_LABEL} — ${NIV10_DUREE_LABEL}, présentiel. ${NIV10_TARIF_MINIMUM_LABEL}. Prise en charge OPCO/Constructys selon éligibilité. ${NIV10_TARIFS_SECTION.tva}`,
+    a: `${NIV10_TARIF_PARTICIPANT_LABEL} — ${NIV10_DUREE_LABEL}, présentiel. ${NIV10_TARIF_MINIMUM_LABEL}. Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité. ${NIV10_TARIFS_SECTION.tva}`,
   },
 ] as const;
 

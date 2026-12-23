@@ -28,7 +28,7 @@ const REF_TABLE = [
     value: 'Publiés sur /indicateurs-resultats',
   },
   {
-    label: 'Financement OPCO Constructys',
+    label: 'Financement OPCO',
     value: 'Prise en charge partielle selon barème et éligibilité',
   },
   { label: 'Partenaires institutionnels', value: '8+' },

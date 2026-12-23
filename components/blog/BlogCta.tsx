@@ -13,7 +13,7 @@ export function BlogCta() {
         </h2>
         <p className="blog-index-cta__subtitle">
           Formations IA pour le BTP, en présentiel en Île-de-France et en intra à Bordeaux, Lyon,
-          Nantes et Rennes. Prise en charge OPCO/Constructys selon éligibilité.
+          Nantes et Rennes. Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.
         </p>
         <div className="blog-index-cta__actions">
           <Link

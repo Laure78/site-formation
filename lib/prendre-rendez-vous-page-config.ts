@@ -10,7 +10,7 @@ import {
   CALENDLY_BOOKING_URL,
 } from '@/lib/calendly';
 import { LINKS } from '@/lib/internal-links';
-import { siteAdresseLigne } from '@/lib/site-config';
+import { SITE_PAYMENT_COPY, siteAdresseLigne } from '@/lib/site-config';
 
 export type PrendreRdvFaqItem = { q: string; a: string };
 
@@ -91,7 +91,7 @@ export const PRENDRE_RDV_CALENDLY_SECTION_SUBTITLE =
   'Accès direct à mon agenda Calendly — choisissez le jour et l’heure qui vous conviennent.';
 
 /** Bloc SSR au-dessus du widget — visio + financement (SEO / no-JS). */
-export const PRENDRE_RDV_CALENDLY_EN_BREF = `Visio découverte gratuite de ${PRENDRE_RDV_DUREE_MINUTES} minutes pour cadrer votre besoin de formation IA BTP en présentiel (Île-de-France) et les pistes de prise en charge OPCO/Constructys selon éligibilité.` as const;
+export const PRENDRE_RDV_CALENDLY_EN_BREF = `Visio découverte gratuite de ${PRENDRE_RDV_DUREE_MINUTES} minutes pour cadrer votre besoin de formation IA BTP en présentiel (Île-de-France) et les pistes de prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.` as const;
 
 /** Conservé pour FAQ / SEO bas de page — plus affiché avant le formulaire. */
 export const PRENDRE_RDV_AGENDA_POINTS = PRENDRE_RDV_PROCESS_STEPS.map((s) => ({
@@ -182,7 +182,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'La formation est-elle finançable ?',
-    a: `Prise en charge OPCO/Constructys selon éligibilité. Acompte de 30 % à la signature de la convention ; solde après la formation. Pas de subrogation, sauf accord écrit d'OFC : l'entreprise règle OFC puis se fait rembourser. Non éligible au CPF. Voir <a href="${LINKS.financement}">le financement</a> et les <a href="${LINKS.cgv}">CGV</a>.`,
+    a: `Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité. ${SITE_PAYMENT_COPY.acompteSoldeCourt} Pas de subrogation, sauf accord écrit d'OFC : l'entreprise règle OFC puis se fait rembourser. Non éligible au CPF. Voir <a href="${LINKS.financement}">le financement</a> et les <a href="${LINKS.cgv}">CGV</a>.`,
   },
   {
     q: 'Que faire si aucun créneau ne me convient ?',

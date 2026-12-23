@@ -343,7 +343,7 @@ export const GUIDE_CLAUDE_BTP_FAQ: readonly GuideFaqItem[] = [
   {
     question: 'Existe-t-il une formation Claude dédiée au BTP ?',
     answer:
-      'Oui : la formation « Maîtriser Claude AI pour le BTP » (7 h, présentiel en Île-de-France) est dispensée par l’organisme de formation Laure Olivié, certifié Qualiopi. Prise en charge OPCO/Constructys selon éligibilité.',
+      'Oui : la formation « Maîtriser Claude AI pour le BTP » (7 h, présentiel en Île-de-France) est dispensée par l’organisme de formation Laure Olivié, certifié Qualiopi. Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
   },
 ] as const;
 

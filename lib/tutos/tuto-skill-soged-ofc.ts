@@ -337,7 +337,7 @@ d'ouvrage. Ne modifie rien sans mon accord.`,
     eyebrow: "ENVIE D'ALLER PLUS LOIN ?",
     title: 'On le construit ensemble',
     subtitle:
-      'Formation en présentiel en Île-de-France — prise en charge OPCO/Constructys selon éligibilité',
+      'Formation en présentiel en Île-de-France — prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité',
     programTitle: 'Formation Niveau 2 — Conducteurs de travaux',
     programItems: [
       'On construit ton skill SOGED sur tes propres chantiers et filières',

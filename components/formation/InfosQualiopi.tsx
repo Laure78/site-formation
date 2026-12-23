@@ -36,6 +36,7 @@ import { QuestionnaireSatisfactionLien } from '@/components/formation/Questionna
 import { AvisGoogleLien } from '@/components/formation/AvisGoogleLien';
 import {
   financementFichePourRef,
+  FRAIS_DEPLACEMENT_FORMATEUR,
   REGLEMENT_FICHE_CATALOGUE,
 } from '@/lib/financement-copy';
 
@@ -152,6 +153,7 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
               <strong>Tarif :</strong> {validated.tarifIntra}
               <MentionTvaAsterisque />
             </p>
+            <p className="mt-2 text-slate-700">{FRAIS_DEPLACEMENT_FORMATEUR}</p>
             <MentionTVA className="mt-3" />
             <p className="mt-2 text-slate-700">
               <strong>Financement — </strong>
@@ -159,7 +161,7 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
             </p>
             <p className="mt-2 text-slate-700">
               <strong>Règlement — </strong>
-              {REGLEMENT_FICHE_CATALOGUE}.
+              {REGLEMENT_FICHE_CATALOGUE}
             </p>
           </QualiopiItem>
 

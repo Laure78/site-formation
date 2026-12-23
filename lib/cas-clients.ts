@@ -435,7 +435,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         question: 'Est-il possible d’organiser une formation dans les locaux de l’entreprise ?',
         answer:
-          'Oui, en intra-entreprise en Île-de-France (présentiel). Les tarifs catalogue sont identiques en session collective et en intra. Prise en charge OPCO/Constructys selon éligibilité.',
+          'Oui, en intra-entreprise en Île-de-France (présentiel). Les tarifs catalogue sont identiques en session collective et en intra. Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
       },
     ],
     formationsLiees: [
@@ -871,7 +871,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         question: 'Comment financer ?',
         answer:
-          'Prise en charge OPCO/Constructys selon éligibilité, sans subrogation ; formation non éligible au CPF.',
+          'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation ; formation non éligible au CPF.',
       },
     ],
     formationsLiees: [

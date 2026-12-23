@@ -165,7 +165,7 @@ export default function RessourcesTutosIndexPage() {
               </>
             )}{' '}
             <Link href={LINKS.financement} className="font-medium text-[#377CF3] hover:underline">
-              Financement OPCO Constructys
+              Financement OPCO
             </Link>{' '}
             — selon éligibilité.
           </p>

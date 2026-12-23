@@ -4,7 +4,7 @@
  */
 
 import { LINKS } from '@/lib/internal-links';
-import { SITE_FUNDING_COPY } from '@/lib/site-config';
+import { SITE_FUNDING_COPY, SITE_PAYMENT_COPY } from '@/lib/site-config';
 
 /**
  * Ancien libellé « 100 % » — conservé comme alias vers la formulation prudente
@@ -72,9 +72,9 @@ export const FINANCEMENT_CONSTRUCTYS_PLAFONDS_COURT = FINANCEMENT_CONSTRUCTYS_PL
 export const FINANCEMENT_FAQ_PARTIELLE_CORPS =
   `Oui : ${FINANCEMENT_PRISE_EN_CHARGE_100_SELON_ELIGIBILITE} ${FINANCEMENT_CONSTRUCTYS_PLAFONDS_RENVOI}`;
 
-/** Fiches catalogue — OPCO Constructys (hors MOE / AMO). */
+/** Fiches catalogue — OPCO (hors précision Atlas des fiches MOE / AMO). */
 export const FINANCEMENT_FICHE_CONSTRUCTYS =
-  'Prise en charge OPCO/Constructys selon éligibilité';
+  'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité';
 
 /** Fiches NIV-05 et NIV-11 — OPCO Atlas (bureaux d’études, ingénierie, maîtrise d’œuvre). */
 export const FINANCEMENT_FICHE_ATLAS =
@@ -84,9 +84,12 @@ export const FINANCEMENT_FICHE_ATLAS =
 export const FINANCEMENT_SANS_SUBROGATION =
   "sans subrogation : l'entreprise règle OFC puis se fait rembourser par son OPCO";
 
-/** Règlement — aligné CGV article 6. */
-export const REGLEMENT_FICHE_CATALOGUE =
-  '100 % du prix au plus tard 10 jours avant la formation, à réception de la facture (virement, chèque ou carte bancaire)';
+/** Règlement fiches — source unique `SITE_PAYMENT_COPY.acompteSolde`. */
+export const REGLEMENT_FICHE_CATALOGUE = SITE_PAYMENT_COPY.acompteSolde;
+
+/** Frais de déplacement du formateur — affiché sous le tarif des fiches catalogue. */
+export const FRAIS_DEPLACEMENT_FORMATEUR =
+  'Frais de déplacement du formateur en intra : frais réels, sur justificatifs, dans la limite du plafond indiqué au devis, en Île-de-France comme à Lyon, Bordeaux, Rennes et Nantes.';
 
 export function financementFichePourRef(ref: string): string {
   const base =

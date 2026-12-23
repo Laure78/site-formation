@@ -266,7 +266,7 @@ export const PREREQUIS_NIVEAU_2 = [
 ] as const;
 
 export const COMPTES_IA_GRATUITS_NIVEAU_DEBUTANT =
-  'Niveau 1 : un compte gratuit Claude AI ou ChatGPT suffit. Niveaux 2 : un abonnement Claude AI Pro par participant est requis (non inclus dans le tarif).';
+  'Niveau 1 : un compte gratuit Claude AI ou ChatGPT suffit. Niveau 2 : une licence IA payante par participant est obligatoire, payée par l\'entreprise (Claude Pro ou Team, ChatGPT Plus ou Business selon la formation), non incluse dans le tarif.';
 
 export function getEncartTarifsCommerciaux(at: Date = new Date()): string {
   const count = getCatalogueFormationsCount(at);

@@ -18,6 +18,7 @@ export function Niv10TarifsSection() {
       <div className="mt-6 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFC] p-6 shadow-sm">
         <p className="font-display text-2xl font-bold text-[#101936]">{NIV10_TARIF_PARTICIPANT_LABEL}</p>
         <p className="mt-2 text-sm font-medium text-slate-700">{NIV10_DUREE_LABEL} · Présentiel</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-700">{NIV10_TARIFS_SECTION.fraisDeplacement}</p>
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
           <li>{NIV10_TARIFS_SECTION.effectif}</li>
           <li>{NIV10_TARIFS_SECTION.minimum}</li>
