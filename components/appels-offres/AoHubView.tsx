@@ -12,12 +12,7 @@ import { PHOTOS } from '@/lib/photos';
 import { faqVeilleAo } from '@/lib/ao/faq';
 import type { AoHubSnapshot, AoListPage } from '@/lib/ao/queries';
 import { formatDateFr } from '@/lib/ao/display';
-import {
-  AO_CTA_SRC,
-  aoPathBarometre,
-  aoPathHub,
-  aoPathSources,
-} from '@/lib/ao';
+import { AO_CTA_SRC, aoPathBarometre, aoPathHub } from '@/lib/ao';
 import { buildAoCollectionJsonLd } from '@/lib/ao/schema';
 import { getFAQSchema } from '@/lib/seo';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
@@ -38,7 +33,7 @@ export const AO_HUB_SCHEMA_NAME =
   "Appels d'offres BTP et maîtrise d'œuvre" as const;
 
 export const AO_HUB_H1 =
-  'Des appels d’offres BTP. Une veille à partir des avis officiels.';
+  'Appels d’offres BTP en Île-de-France. Une veille à partir des avis officiels.';
 
 export function AoHubView({
   snap,
@@ -122,8 +117,8 @@ export function AoHubView({
               <PublicHeroTitleText title={AO_HUB_H1} />
             </h1>
             <p className={PUBLIC_HERO_LEAD}>
-              Identifiez les marchés publics adaptés à votre entreprise, en Île-de-France et
-              partout en France.
+              Identifiez les consultations ouvertes adaptées à votre entreprise, d’abord en
+              Île-de-France. Élargissez à toute la France avec le filtre de zone.
             </p>
             <AoSourceBadges />
             <p className="mt-2 text-xs text-ofc-ink-subtle">
@@ -139,7 +134,7 @@ export function AoHubView({
               </p>
             ) : null}
           </div>
-          <figure className={`${PUBLIC_HERO_MEDIA} hidden md:block`}>
+          <figure className={PUBLIC_HERO_MEDIA}>
             <div className={PUBLIC_HERO_IMAGE_FRAME}>
               <Image
                 src={heroPhoto.src}
@@ -147,7 +142,7 @@ export function AoHubView({
                 width={heroPhoto.width}
                 height={heroPhoto.height}
                 className="ofc-media-zoom h-auto w-full object-cover"
-                sizes="440px"
+                sizes="(max-width: 768px) 100vw, 440px"
                 priority
                 quality={75}
               />
@@ -158,14 +153,31 @@ export function AoHubView({
         <div className="relative border-t border-ofc-border bg-white/80 backdrop-blur-sm">
           <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px sm:grid-cols-4">
             {[
-              { label: 'Consultations ouvertes', value: String(snap.enCours) },
-              { label: 'Dont Île-de-France', value: String(snap.idfEnCours) },
-              { label: 'Travaux (CPV 45)', value: String(snap.travaux) },
-              { label: 'Archi. / ingénierie (CPV 71)', value: String(snap.archi) },
+              {
+                label: 'Consultations ouvertes',
+                shortLabel: 'Ouvertes',
+                value: String(snap.enCours),
+              },
+              {
+                label: 'Dont Île-de-France',
+                shortLabel: 'En IDF',
+                value: String(snap.idfEnCours),
+              },
+              {
+                label: 'Travaux (CPV 45)',
+                shortLabel: 'Travaux',
+                value: String(snap.travaux),
+              },
+              {
+                label: 'Archi. / ingénierie (CPV 71)',
+                shortLabel: 'Archi. / ingé.',
+                value: String(snap.archi),
+              },
             ].map((item) => (
-              <div key={item.label} className="px-4 py-4 sm:px-5 sm:py-5">
+              <div key={item.label} className="px-3 py-4 sm:px-5 sm:py-5">
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ofc-ink-subtle">
-                  {item.label}
+                  <span className="sm:hidden">{item.shortLabel}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
                 </dt>
                 <dd className="mt-1 font-display text-lg font-bold tabular-nums text-ofc-ink sm:text-xl">
                   {item.value}
@@ -191,9 +203,6 @@ export function AoHubView({
             </p>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ofc-ink-subtle">
-            <Link href={aoPathSources()} className={OFC_LINK}>
-              Sources et licences
-            </Link>
             <Link href={aoPathBarometre()} className={OFC_LINK}>
               Baromètre IDF
             </Link>

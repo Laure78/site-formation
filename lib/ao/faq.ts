@@ -1,5 +1,4 @@
 import type { FAQItem } from '@/lib/faq';
-import { LINKS } from '@/lib/internal-links';
 import { aoPathHub } from '@/lib/ao/routes';
 
 export function faqVeilleAo(opts: {
@@ -10,13 +9,16 @@ export function faqVeilleAo(opts: {
     ? `en ${opts.departementLabel}`
     : 'en Île-de-France et en France';
   const maj = opts.majLabel || 'deux fois par jour';
+  const hubAnswer = opts.departementLabel
+    ? `Sur <a href="${aoPathHub()}">la veille appels d'offres</a>, alimentée par le BOAMP, TED et les DECP (data.gouv.fr), pour les marchés CPV 45 (travaux) et 71 (architecture / ingénierie). Seul l'avis officiel fait foi.`
+    : `Sur cette veille, alimentée par le BOAMP, TED et les DECP (data.gouv.fr), pour les marchés CPV 45 (travaux) et 71 (architecture / ingénierie). Seul l'avis officiel fait foi.`;
 
   return [
     {
       q: opts.departementLabel
         ? `Où trouver les appels d'offres de travaux en ${opts.departementLabel} ?`
         : `Où trouver les appels d'offres de travaux ${ou} ?`,
-      a: `Sur <a href="${aoPathHub()}">la veille appels d'offres</a>, alimentée par le BOAMP, TED et les DECP (data.gouv.fr), pour les marchés CPV 45 (travaux) et 71 (architecture / ingénierie). Seul l'avis officiel fait foi.`,
+      a: hubAnswer,
     },
     {
       q: 'Quelle différence entre BOAMP et TED ?',
@@ -24,11 +26,11 @@ export function faqVeilleAo(opts: {
     },
     {
       q: 'Comment analyser un DCE plus vite ?',
-      a: `L'IA peut aider à extraire exigences, délais et points de vigilance d'un DCE ; la décision GO/NO GO reste humaine. Méthode : <a href="${LINKS.iaAnalyseDce}">analyser un DCE avec l'IA</a>.`,
+      a: "L'IA peut aider à extraire exigences, délais et points de vigilance d'un DCE ; la décision GO/NO GO reste humaine.",
     },
     {
       q: "L'IA peut-elle aider à rédiger un mémoire technique ?",
-      a: `Oui pour structurer et relire un brouillon ; chaque engagement doit être validé par un humain. Formation dédiée : <a href="${LINKS.formationAO}">IA appels d'offres BTP</a>.`,
+      a: "Oui pour structurer et relire un brouillon ; chaque engagement doit être validé par un humain.",
     },
     {
       q: 'À quelle fréquence la veille est-elle mise à jour ?',
@@ -40,7 +42,7 @@ export function faqVeilleAo(opts: {
     },
     {
       q: 'Quelles sont les limites de cette veille ?',
-      a: 'Le périmètre couvre surtout les CPV 45 (travaux) et 71 (architecture / ingénierie). Les lieux d’exécution manquants ne sont pas inventés à partir du siège acheteur. Les catégories métiers sont estimées (non officielles). Consultez toujours l’avis et le profil acheteur avant de répondre.',
+      a: 'Le périmètre couvre surtout les CPV 45 (travaux) et 71 (architecture / ingénierie). Un même marché publié au BOAMP et sur TED n’apparaît qu’une fois dans la liste. Les lieux d’exécution manquants ne sont pas inventés à partir du siège acheteur. Les catégories métiers sont estimées (non officielles). Consultez toujours l’avis et le profil acheteur avant de répondre.',
     },
   ];
 }

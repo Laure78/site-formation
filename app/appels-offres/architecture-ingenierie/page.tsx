@@ -9,7 +9,11 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const [count, avis] = await Promise.all([
-    countAvis({ famille: 'archi_inge', statut: 'en_cours' }),
+    countAvis({
+      famille: 'archi_inge',
+      statut: 'en_cours',
+      collapseListingDuplicates: true,
+    }),
     listAvis({ famille: 'archi_inge', statut: 'en_cours', limit: 1 }),
   ]);
   const maj = avis[0]?.maj_le || avis[0]?.date_publication;

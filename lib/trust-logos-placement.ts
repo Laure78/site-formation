@@ -10,9 +10,12 @@ export function normalizeTrustLogosPath(pathname: string | null | undefined): st
   return pathname.replace(/\/$/, '') || '/';
 }
 
-/** Pages publiques : le bandeau suit le hero. */
+/** Pages publiques : le bandeau suit le hero. Veille AO : outil, filtres d’abord. */
 export function isTrustLogosAfterHeroRoute(pathname: string | null | undefined): boolean {
-  return shouldShowPublicSiteChrome(pathname);
+  if (!shouldShowPublicSiteChrome(pathname)) return false;
+  const path = normalizeTrustLogosPath(pathname);
+  if (path === '/appels-offres' || path.startsWith('/appels-offres/')) return false;
+  return true;
 }
 
 /** Header sticky : plus de bandeau logos. */

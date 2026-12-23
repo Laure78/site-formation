@@ -51,6 +51,7 @@ export async function AoDepartementPage({
     statut: 'en_cours',
     orderByLimite: true,
     limit: 50,
+    collapseListingDuplicates: true,
   });
   const stats = await statsDepartement(code);
   const maj = await getLastMajLe();

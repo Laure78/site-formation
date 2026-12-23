@@ -13,6 +13,7 @@ import { displayAvisTitre } from '@/lib/ao/localized';
 import { avisPublicId, aoPathAvis, aoPathHub } from '@/lib/ao/routes';
 import { resolveLienOfficiel } from '@/lib/ao/lien-officiel';
 import { AoAvisOfficielLink } from '@/components/appels-offres/AoAvisOfficielLink';
+import { AoUrgenceBadge } from '@/components/appels-offres/AoUrgenceBadge';
 
 function StatutBadge({ statut }: { statut: string }) {
   return (
@@ -29,6 +30,29 @@ function SourceBadge({ source }: { source: string }) {
     <span className="inline-flex rounded-full bg-ofc-canvas px-2 py-0.5 text-xs font-medium text-ofc-ink-muted ring-1 ring-inset ring-ofc-border">
       {aoSourceLabel(source)}
     </span>
+  );
+}
+
+function SourcesBadges({
+  source,
+  sourcesLiees,
+}: {
+  source: string;
+  sourcesLiees?: string[];
+}) {
+  const extras = (sourcesLiees || []).filter((s) => s !== source);
+  return (
+    <>
+      <SourceBadge source={source} />
+      {extras.map((s) => (
+        <span
+          key={s}
+          className="inline-flex rounded-full bg-ofc-canvas px-2 py-0.5 text-xs font-medium text-ofc-ink-subtle ring-1 ring-inset ring-ofc-border"
+        >
+          aussi {aoSourceLabel(s)}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -76,7 +100,10 @@ export function AoResultsTable({
             <li key={`${a.source}-${a.id_source}`} className="px-4 py-4">
               <div className="flex flex-wrap items-center gap-2">
                 <StatutBadge statut={a.statut} />
-                <SourceBadge source={a.source} />
+                <SourcesBadges source={a.source} sourcesLiees={a.sources_liees} />
+                {a.statut === 'en_cours' ? (
+                  <AoUrgenceBadge dateLimite={a.date_limite} />
+                ) : null}
                 {a.departement ? (
                   <span className="text-xs font-medium text-ofc-ink-subtle">
                     Dép. {a.departement}
@@ -167,14 +194,21 @@ export function AoResultsTable({
                     {a.departement || '—'}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5 text-ofc-ink-muted">
-                    {dateValue
-                      ? formatDateFr(dateValue)
-                      : a.statut === 'attribue'
-                        ? '—'
-                        : 'Échéance inconnue'}
+                    <span className="inline-flex items-center gap-1.5">
+                      {dateValue
+                        ? formatDateFr(dateValue)
+                        : a.statut === 'attribue'
+                          ? '—'
+                          : 'Échéance inconnue'}
+                      {a.statut === 'en_cours' ? (
+                        <AoUrgenceBadge dateLimite={a.date_limite} />
+                      ) : null}
+                    </span>
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5">
-                    <SourceBadge source={a.source} />
+                    <div className="flex flex-col items-start gap-1">
+                      <SourcesBadges source={a.source} sourcesLiees={a.sources_liees} />
+                    </div>
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5">
                     <div className="flex flex-col items-start gap-1.5">

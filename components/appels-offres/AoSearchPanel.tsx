@@ -173,24 +173,21 @@ export function AoSearchPanel({
   return (
     <div className="overflow-hidden rounded-ofc-lg border border-ofc-border bg-white shadow-ofc-sm">
       <div className="border-b border-ofc-border bg-ofc-canvas/80 px-3 py-3 sm:px-4">
-        <div
+        <nav
           className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center"
-          role="tablist"
           aria-label="Famille d'appels d'offres"
         >
           <Link
             href={buildHref({ famille: 'all' })}
             className={tabClass(famille === 'all')}
-            role="tab"
-            aria-selected={famille === 'all'}
+            aria-current={famille === 'all' ? 'page' : undefined}
           >
             Tous (BTP)
           </Link>
           <Link
             href={buildHref({ famille: 'travaux' })}
             className={tabClass(famille === 'travaux')}
-            role="tab"
-            aria-selected={famille === 'travaux'}
+            aria-current={famille === 'travaux' ? 'page' : undefined}
           >
             <HardHat className="h-4 w-4 shrink-0" aria-hidden />
             Travaux BTP
@@ -198,8 +195,7 @@ export function AoSearchPanel({
           <Link
             href={buildHref({ famille: 'archi_inge' })}
             className={tabClass(famille === 'archi_inge')}
-            role="tab"
-            aria-selected={famille === 'archi_inge'}
+            aria-current={famille === 'archi_inge' ? 'page' : undefined}
           >
             <Ruler className="h-4 w-4 shrink-0" aria-hidden />
             Architecture &amp; ingénierie
@@ -213,7 +209,7 @@ export function AoSearchPanel({
               Page archi / ingé
             </Link>
           </span>
-        </div>
+        </nav>
       </div>
 
       <form onSubmit={onSubmit} className="grid gap-3 p-4 md:grid-cols-12 md:gap-3" role="search">
@@ -239,7 +235,12 @@ export function AoSearchPanel({
           <span className="mb-1.5 block text-xs font-semibold text-ofc-ink-muted">
             Zone géographique
           </span>
-          <select name="zone" defaultValue={zoneDefault} className={fieldClass}>
+          <select
+            name="zone"
+            defaultValue={zoneDefault}
+            aria-label="Zone géographique"
+            className={fieldClass}
+          >
             <option value="idf">Île-de-France (8 dép.)</option>
             <option value="france">Toute la France</option>
             {AO_IDF_DEPARTEMENTS.map((code) => (
@@ -251,7 +252,12 @@ export function AoSearchPanel({
         </label>
         <label className="block md:col-span-2">
           <span className="mb-1.5 block text-xs font-semibold text-ofc-ink-muted">Statut</span>
-          <select name="statut" defaultValue={initialStatut} className={fieldClass}>
+          <select
+            name="statut"
+            defaultValue={initialStatut}
+            aria-label="Statut des consultations"
+            className={fieldClass}
+          >
             <option value="en_cours">Consultations ouvertes</option>
             <option value="cloture">Consultations clôturées</option>
             <option value="attribue">Marchés attribués</option>

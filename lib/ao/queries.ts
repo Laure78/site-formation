@@ -18,6 +18,7 @@ import {
 } from '@/lib/ao/text-search';
 import type { AoAvisNormalized } from '@/lib/ao/types';
 import { avisPublicId } from '@/lib/ao/routes';
+import { collapseAvisForListing } from '@/lib/ao/collapse-listing';
 
 /** Tag Next.js Data Cache — invalidé en fin d’import via revalidateTag('avis'). */
 export const AO_AVIS_CACHE_TAG = 'avis';
@@ -27,6 +28,8 @@ export const AO_AVIS_CACHE_REVALIDATE = 3600;
 export type AoAvisRow = AoAvisNormalized & {
   id?: string;
   maj_le?: string | null;
+  /** Sources fusionnées à l’affichage (ex. boamp + ted). */
+  sources_liees?: string[];
 };
 
 export type AoListFilters = {
@@ -50,6 +53,11 @@ export type AoListFilters = {
   offset?: number;
   /** Tri par date limite croissante (avis en cours). Ignoré pour attributions / clôtures. */
   orderByLimite?: boolean;
+  /**
+   * Fusionne BOAMP/TED et republications pour l’affichage liste.
+   * Ne pas activer pour le sitemap ni le baromètre (comptages sources).
+   */
+  collapseListingDuplicates?: boolean;
 };
 
 /** Taille de page hub /appels-offres. */
@@ -279,6 +287,13 @@ export async function listAvis(filters: AoListFilters = {}): Promise<AoAvisRow[]
   let out = await loadAllRows();
   out = out.filter((r) => matchesFilters(r, filters));
   out = sortAvis(out, filters);
+  if (filters.collapseListingDuplicates) {
+    out = collapseAvisForListing(out, {
+      keepSourcesSplit: Boolean(filters.source),
+    });
+    // Le vainqueur peut avoir une échéance plus récente (rectificatif).
+    out = sortAvis(out, filters);
+  }
   if (limit != null) out = out.slice(offset, offset + limit);
   return out;
 }
@@ -294,7 +309,12 @@ export async function listAvisPaginated(
   } = {}
 ): Promise<AoListPage> {
   const pageSize = Math.max(1, filters.pageSize ?? AO_LIST_PAGE_SIZE);
-  const all = await listAvis({ ...filters, limit: undefined, offset: undefined });
+  const all = await listAvis({
+    ...filters,
+    collapseListingDuplicates: filters.collapseListingDuplicates ?? true,
+    limit: undefined,
+    offset: undefined,
+  });
   const total = all.length;
   const pageCount = Math.max(1, Math.ceil(total / pageSize) || 1);
   const page = Math.min(Math.max(1, Math.floor(filters.page ?? 1)), pageCount);
@@ -389,7 +409,9 @@ export async function statsDepartement(departement: string): Promise<{
   montantTotalHt: number | null;
 }> {
   const rows = (await loadAllRows()).filter((r) => r.departement === departement);
-  const enCours = rows.filter((r) => r.statut === 'en_cours').length;
+  const enCours = collapseAvisForListing(
+    rows.filter((r) => r.statut === 'en_cours')
+  ).length;
   const since = new Date();
   since.setFullYear(since.getFullYear() - 1);
   const sinceStr = since.toISOString().slice(0, 10);
@@ -430,7 +452,7 @@ export type AoHubSnapshot = {
 };
 
 function computeHubSnapshotFromRows(rows: AoAvisRow[]): AoHubSnapshot {
-  const enCours = rows.filter((r) => r.statut === 'en_cours');
+  const enCours = collapseAvisForListing(rows.filter((r) => r.statut === 'en_cours'));
   const idf = new Set(AO_IDF_DEPARTEMENTS as readonly string[]);
   let maj: string | null = null;
   for (const r of rows) {
@@ -476,7 +498,12 @@ export const getCachedHubDefaultBundle = unstable_cache(
       orderByLimite: true,
     };
     const filtered = sortAvis(
-      rows.filter((r) => matchesFilters(r, filters)),
+      collapseAvisForListing(
+        sortAvis(
+          rows.filter((r) => matchesFilters(r, filters)),
+          filters
+        )
+      ),
       filters
     );
     const pageSize = AO_LIST_PAGE_SIZE;
@@ -493,7 +520,7 @@ export const getCachedHubDefaultBundle = unstable_cache(
       },
     };
   },
-  ['ao-hub-default-bundle-v2-idf'],
+  ['ao-hub-default-bundle-v3-idf-collapsed'],
   { revalidate: AO_AVIS_CACHE_REVALIDATE, tags: [AO_AVIS_CACHE_TAG] }
 );
 

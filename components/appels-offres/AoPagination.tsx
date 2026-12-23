@@ -26,7 +26,7 @@ export function AoPagination({
       aria-label="Pagination des avis"
     >
       <p className="text-sm text-ofc-ink-muted">
-        Page {page} sur {pageCount} · {total} avis
+        Page {page} sur {pageCount} · {total} consultation{total > 1 ? 's' : ''}
       </p>
       <div className="flex items-center gap-2">
         {prevHref ? (

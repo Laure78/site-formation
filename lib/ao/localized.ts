@@ -50,6 +50,20 @@ export function pickLocalized(
   return null;
 }
 
+/**
+ * TED préfixe souvent le titre : « France – {libellé CPV} – {objet} ».
+ * On n’affiche que l’objet, plus lisible dans les listes et les fiches.
+ */
+export function stripTedCountryCpvPrefix(titre: string): string {
+  const raw = titre.replace(/\s+/g, ' ').trim();
+  const parts = raw.split(/\s+[-–—]\s+/);
+  if (parts.length >= 3 && /^france$/i.test(parts[0] || '')) {
+    const rest = parts.slice(2).join(' – ').trim();
+    if (rest.length >= 8) return rest;
+  }
+  return raw;
+}
+
 /** Titre affichable — secours si la BDD contient encore un titre TED cassé (« F »). */
 export function displayAvisTitre(input: {
   titre: string | null | undefined;
@@ -59,7 +73,7 @@ export function displayAvisTitre(input: {
   resume?: string | null;
 }): string {
   const titre = (input.titre || '').trim();
-  if (titre.length >= 3) return titre;
+  if (titre.length >= 3) return stripTedCountryCpvPrefix(titre);
 
   const resume = (input.resume || '').trim();
   // Ancien résumé généré : « Avis de travaux : F Acheteur : … »
@@ -67,7 +81,7 @@ export function displayAvisTitre(input: {
     /^Avis de [^:]+:\s*(.+?)(?:\s+Acheteur\s*:|$)/i,
   );
   if (fromResume?.[1] && fromResume[1].trim().length >= 3) {
-    return fromResume[1].trim();
+    return stripTedCountryCpvPrefix(fromResume[1].trim());
   }
 
   if (input.acheteur?.trim()) {

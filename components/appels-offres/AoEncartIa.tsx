@@ -22,7 +22,7 @@ export function AoEncartIa({ src = AO_CTA_SRC }: { src?: string }) {
             fill
             className="ofc-media-zoom object-cover object-[78%_40%] md:object-[68%_38%]"
             sizes="(max-width: 768px) 100vw, 380px"
-            quality={78}
+            quality={75}
           />
         </div>
 

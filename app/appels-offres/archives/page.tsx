@@ -55,6 +55,7 @@ export default async function ArchivesPage({ searchParams }: { searchParams: Sea
     departement,
     statut,
     limit: 40,
+    collapseListingDuplicates: true,
   });
 
   return (

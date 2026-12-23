@@ -34,8 +34,9 @@ export async function AoFamillePage({ famille }: { famille: AoFamille }) {
       statut: 'en_cours',
       orderByLimite: true,
       limit: 50,
+      collapseListingDuplicates: true,
     }),
-    countAvis({ famille, statut: 'en_cours' }),
+    countAvis({ famille, statut: 'en_cours', collapseListingDuplicates: true }),
     getLastMajLe(),
   ]);
   const label = AO_FAMILLE_LABEL[famille];

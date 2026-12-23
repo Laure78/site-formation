@@ -14,3 +14,4 @@ export * from '@/lib/ao/metiers';
 export * from '@/lib/ao/delai-restant';
 export * from '@/lib/ao/deadline';
 export * from '@/lib/ao/boamp-eforms';
+export * from '@/lib/ao/collapse-listing';

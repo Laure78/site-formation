@@ -34,7 +34,7 @@ const AO_HUB_TITLE =
   "Appels d'offres BTP et MOE en Île-de-France | Laure Olivié" as const;
 
 const AO_HUB_DESCRIPTION =
-  "Trouvez les appels d'offres publics du BTP et de la maîtrise d'œuvre en Île-de-France. Consultez les marchés et préparez vos réponses avec l'IA." as const;
+  "Trouvez les appels d'offres publics du BTP et de la maîtrise d'œuvre en Île-de-France. Consultez les marchés ouverts et préparez vos réponses avec l'IA." as const;
 
 export async function generateMetadata() {
   return buildMetadata({

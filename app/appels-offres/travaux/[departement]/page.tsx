@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Props) {
     famille: 'travaux' as const,
     departement: resolved.code,
     statut: 'en_cours' as const,
+    collapseListingDuplicates: true,
   };
   const [count, avis] = await Promise.all([
     countAvis(filters),
