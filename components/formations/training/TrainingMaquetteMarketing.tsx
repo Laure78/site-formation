@@ -76,6 +76,8 @@ type Props = {
   heroFacts?: readonly string[];
   /** Lien textuel sous les CTA, ex. ancre programme. */
   heroTextLink?: { href: string; label: string };
+  /** Second lien textuel (ex. ancre vers les démos d’application). */
+  heroAppLink?: { href: string; label: string };
   /** Libellé bouton PDF. */
   programmeCtaLabel?: string;
   /**
@@ -108,6 +110,7 @@ export function TrainingMaquetteMarketing({
   heroAccroche,
   heroFacts,
   heroTextLink,
+  heroAppLink,
   programmeCtaLabel,
   hideMarketingSections = false,
 }: Props) {
@@ -191,11 +194,18 @@ export function TrainingMaquetteMarketing({
               programmeCtaLabel={programmeCtaLabel}
               className={PUBLIC_HERO_ACTIONS}
             />
-            {heroTextLink ? (
-              <p className="mt-4 text-sm">
-                <a href={heroTextLink.href} className="font-medium text-[#377CF3] underline-offset-2 hover:underline">
-                  {heroTextLink.label}
-                </a>
+            {heroTextLink || heroAppLink ? (
+              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                {heroTextLink ? (
+                  <a href={heroTextLink.href} className="font-medium text-[#377CF3] underline-offset-2 hover:underline">
+                    {heroTextLink.label}
+                  </a>
+                ) : null}
+                {heroAppLink ? (
+                  <a href={heroAppLink.href} className="font-medium text-[#377CF3] underline-offset-2 hover:underline">
+                    {heroAppLink.label}
+                  </a>
+                ) : null}
               </p>
             ) : null}
             {heroFacts && heroFacts.length > 0 ? (

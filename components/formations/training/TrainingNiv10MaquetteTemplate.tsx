@@ -86,6 +86,10 @@ export async function TrainingNiv10MaquetteTemplate({
         heroFacts={NIV10_HERO_FACTS}
         programmeCtaLabel={NIV10_PROGRAMME_PDF_CTA}
         heroTextLink={{ href: '#programme', label: NIV10_PROGRAMME_LINK }}
+        heroAppLink={{
+          href: '#tester-applications-avant-formation',
+          label: 'Tester l’application',
+        }}
         indicatorItems={[
           { icon: Layers, sub: 'Niveau 3 · Approfondi' },
           { icon: Clock, sub: '14 heures · 2 jours' },
@@ -96,9 +100,9 @@ export async function TrainingNiv10MaquetteTemplate({
       />
 
       <div className="mx-auto max-w-[80rem] space-y-14 ofc-px py-12 sm:space-y-16">
+        <Niv10ApplicationsDemoSection />
         <Niv10ApplicationsSection />
         <Niv10RelevesHeuresCasSection />
-        <Niv10ApplicationsDemoSection />
       </div>
 
       <TrainingPageLayout sidebar={null}>

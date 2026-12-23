@@ -1,4 +1,3 @@
-import { Niv10ReleveHeuresDemoCta } from '@/components/formations/training/niv10-maquette/Niv10ApplicationsDemoSection';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
 import {
   NIV10_RELEVES_HEURES_CAS,
@@ -151,7 +150,6 @@ export function Niv10RelevesHeuresCasSection() {
         </RevealShell>
         <RevealShell delay={80}>
           <p className="text-sm leading-relaxed text-slate-600 md:text-base">{c.productionNote}</p>
-          <Niv10ReleveHeuresDemoCta />
         </RevealShell>
       </div>
 
