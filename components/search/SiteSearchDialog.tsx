@@ -14,7 +14,6 @@ import {
   Search,
   UserRound,
   Wallet,
-  LayoutGrid,
   Wrench,
   X,
 } from 'lucide-react';
@@ -43,7 +42,7 @@ const KIND_ICON: Record<SiteSearchKind, typeof Search> = {
   'cas-client': Briefcase,
   financement: Wallet,
   outil: Wrench,
-  demo: LayoutGrid,
+  demo: Wrench,
 };
 
 const PAGE_SIZE = 8;
@@ -379,7 +378,7 @@ export function SiteSearchDialog({
               </p>
               <ul className="space-y-1" role="listbox" aria-label="Résultats de recherche">
                 {visibleResults.map((item, index) => {
-                  const Icon = KIND_ICON[item.kind];
+                  const Icon = KIND_ICON[item.kind] ?? Search;
                   const active = index === activeIndex;
                   return (
                     <li key={item.id} role="option" aria-selected={active}>
