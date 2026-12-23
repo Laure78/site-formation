@@ -1,5 +1,6 @@
 import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, HardHat, Landmark, PencilRuler } from 'lucide-react';
 import { Fragment } from 'react';
@@ -46,12 +47,18 @@ import {
 } from '@/lib/site-config';
 import { FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL } from '@/lib/financement-formation-baremes';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
+import { PHOTOS } from '@/lib/photos';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
   PUBLIC_HERO_ACTIONS,
+  PUBLIC_HERO_COPY,
+  PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
   PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 
 function FinancementFormationCtaBand({ id }: { id: string }) {
@@ -73,36 +80,49 @@ export function FinancementFormationPageView() {
   const tarifNiv2 = libelleTarifParticipantCatalogue(SITE_TARIFS.participant4hNiveau2);
   const tarifNiv3 = libelleTarifParticipantCatalogue(SITE_TARIFS.participant14hApprofondi);
   const joursConstructys = SITE_FINANCEMENT.constructysDepotJoursCalendairesAvant;
+  const heroPhoto = PHOTOS.financementFormationHero2026;
 
   return (
     <div className={FF_PAGE}>
       {/* Hero */}
-      <PublicHeroFrame>
-        <div className={PUBLIC_HERO_INNER}>
-          <div className="max-w-3xl">
-            <div className="min-w-0">
-              <h1 className={PUBLIC_HERO_H1}>
+      <PublicHeroFrame labelledBy="financement-formation-hero-h1">
+        <div className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
+          <div className={PUBLIC_HERO_COPY}>
+            <h1 id="financement-formation-hero-h1" className={PUBLIC_HERO_H1}>
               <PublicHeroTitleText title={FINANCEMENT_FORMATION_PAGE_H1} />
             </h1>
-              <p className={PUBLIC_HERO_LEAD}>
-                {FINANCEMENT_FORMATION_HERO_SUBTITLE}
-              </p>
-              <div className={PUBLIC_HERO_ACTIONS}>
-                <CtaVisio src="financement" className="w-full sm:w-auto" />
-                <Link href={LINKS.formations} className={`${FC_CTA_SECONDARY} w-full sm:w-auto`}>
-                  Voir le catalogue
-                </Link>
-              </div>
-              <ContentUpdatedLine
-                date={FINANCEMENT_FORMATION_DATE_MODIFIED}
-                className="mt-5 text-sm text-[#64748B]"
-              />
-              <p className="mt-1 text-xs text-[#64748B]">
-                Informations financement vérifiées le {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}{' '}
-                (sources OPCO officielles).
-              </p>
+            <p className={PUBLIC_HERO_LEAD}>
+              {FINANCEMENT_FORMATION_HERO_SUBTITLE}
+            </p>
+            <div className={PUBLIC_HERO_ACTIONS}>
+              <CtaVisio src="financement" className="w-full sm:w-auto" />
+              <Link href={LINKS.formations} className={`${FC_CTA_SECONDARY} w-full sm:w-auto`}>
+                Voir le catalogue
+              </Link>
             </div>
+            <ContentUpdatedLine
+              date={FINANCEMENT_FORMATION_DATE_MODIFIED}
+              className="mt-5 text-sm text-[#64748B]"
+            />
+            <p className="mt-1 text-xs text-[#64748B]">
+              Informations financement vérifiées le {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}{' '}
+              (sources OPCO officielles).
+            </p>
           </div>
+
+          <figure className={PUBLIC_HERO_MEDIA}>
+            <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                title={heroPhoto.title}
+                fill
+                priority
+                className={PUBLIC_HERO_IMAGE}
+                sizes="(max-width: 1024px) 90vw, 480px"
+              />
+            </div>
+          </figure>
         </div>
       </PublicHeroFrame>
 

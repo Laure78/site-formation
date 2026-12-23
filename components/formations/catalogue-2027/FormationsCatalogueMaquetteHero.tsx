@@ -1,5 +1,7 @@
 import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
+import Image from 'next/image';
 import { ArrowRight, BarChart3, CalendarDays, MapPin, ShieldCheck } from 'lucide-react';
+import { PHOTOS } from '@/lib/photos';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { CtaVisio } from '@/components/CtaVisio';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
@@ -7,9 +9,13 @@ import {
   PUBLIC_HERO_ACTIONS,
   PUBLIC_HERO_COPY,
   PUBLIC_HERO_EYEBROW,
+  PUBLIC_HERO_GRID,
   PUBLIC_HERO_H1,
-  PUBLIC_HERO_INNER_COMPACT,
+  PUBLIC_HERO_IMAGE,
+  PUBLIC_HERO_IMAGE_FRAME,
+  PUBLIC_HERO_INNER,
   PUBLIC_HERO_LEAD,
+  PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 
 const REASSURANCE = [
@@ -31,9 +37,11 @@ const REASSURANCE = [
 ] as const;
 
 export function FormationsCatalogueMaquetteHero() {
+  const visual = PHOTOS.formationsCatalogueHero2026;
+
   return (
     <PublicHeroFrame labelledBy="formations-catalogue-hero-h1">
-      <div id="formations-catalogue-hero" className={PUBLIC_HERO_INNER_COMPACT}>
+      <div id="formations-catalogue-hero" className={`${PUBLIC_HERO_INNER} ${PUBLIC_HERO_GRID}`}>
         <div className={PUBLIC_HERO_COPY}>
           <p className={PUBLIC_HERO_EYEBROW}>Formations IA pour le BTP</p>
           <h1 id="formations-catalogue-hero-h1" className={PUBLIC_HERO_H1}>
@@ -73,6 +81,20 @@ export function FormationsCatalogueMaquetteHero() {
             ))}
           </ul>
         </div>
+
+        <figure className={PUBLIC_HERO_MEDIA}>
+          <div className={`${PUBLIC_HERO_IMAGE_FRAME} aspect-[16/10] w-full`}>
+            <Image
+              src={visual.src}
+              alt={visual.alt}
+              title={visual.title}
+              fill
+              className={`${PUBLIC_HERO_IMAGE} object-[center_35%]`}
+              sizes="(max-width: 1024px) 90vw, 480px"
+              priority
+            />
+          </div>
+        </figure>
       </div>
     </PublicHeroFrame>
   );
