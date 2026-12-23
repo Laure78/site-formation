@@ -158,7 +158,7 @@ export const DELAI_ACCES_NIV04 = DELAI_ACCES_CATALOGUE_15_JOURS;
 export const EVALUATION_NIV04 = [
   'Évaluation en amont : vérification des prérequis, recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.',
   'Évaluation des acquis : livrables (Projet chantier, skills testés + journal, dossier Cowork avec jalons, matrice connecteurs) — critères : instructions claires, sorties contrôlées sur sources, validation humaine tracée, alternative documentée si une fonction est indisponible. Remédiation : reprise de la configuration Projet / skill.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à 3 mois. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 /** Évaluations parcours applications métier — distinctes de NIV-04 (Claude). */
@@ -166,7 +166,7 @@ export const EVALUATION_NIV06 = [
   'Évaluation en amont : vérification des prérequis, recueil des attentes et identification du problème métier à traiter.',
   'Évaluation des acquis : mise en situation continue — cadrage du besoin, cahier des charges, conception d’interface et prototype fonctionnel, avec validation individuelle par la formatrice.',
   'Auto-positionnement de sortie permettant de mesurer la progression sur chacun des objectifs.',
-  'Évaluation de la satisfaction : questionnaire à chaud en fin de session, suivi d’un questionnaire à froid à J+30.',
+  'Évaluation de la satisfaction : questionnaire à chaud en fin de session, suivi d’un questionnaire à froid à 3 mois.',
   'Feuille d’émargement signée par demi-journée ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
@@ -174,7 +174,7 @@ export const EVALUATION_NIV07 = [
   'Évaluation en amont : vérification des prérequis (prototype / cahier des charges) et recueil des attentes.',
   'Évaluation des acquis : mise en situation continue — structuration des données métier, utilisateurs et rôles, workflow, connexion de services, tests et validation du fonctionnement, avec feedback de la formatrice.',
   'Auto-positionnement de sortie permettant de mesurer la progression sur chacun des objectifs.',
-  'Évaluation de la satisfaction : questionnaire à chaud en fin de session, suivi d’un questionnaire à froid à J+30.',
+  'Évaluation de la satisfaction : questionnaire à chaud en fin de session, suivi d’un questionnaire à froid à 3 mois.',
   'Feuille d’émargement signée par demi-journée ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
@@ -182,7 +182,7 @@ export const EVALUATION_NIV08 = [
   'Évaluation en amont : vérification des prérequis (application connectée / autonomie technique) et recueil des attentes.',
   'Évaluation des acquis : mise en situation continue — intégration de briques IA, workflows avec contrôle humain, automatisations, sécurisation et préparation au déploiement, avec validation individuelle par la formatrice.',
   'Auto-positionnement de sortie permettant de mesurer la progression sur chacun des objectifs.',
-  'Évaluation de la satisfaction : questionnaire à chaud en fin de session, suivi d’un questionnaire à froid à J+30.',
+  'Évaluation de la satisfaction : questionnaire à chaud en fin de session, suivi d’un questionnaire à froid à 3 mois.',
   'Feuille d’émargement signée par demi-journée ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
@@ -244,7 +244,7 @@ const METHODES_NIV09 = [
 const EVALUATION_NIV09 = [
   'Questionnaire de recueil des attentes et de positionnement adressé avant la session ; positionnement initial en début de session.',
   'Validation des acquis sur les livrables produits en atelier (assistant, skills testés, grille d\'auto-évaluation).',
-  'Questionnaire de satisfaction à chaud. Feuille d\'émargement ; attestation individuelle de fin de formation et certificat de réalisation.',
+  'Questionnaire de satisfaction à chaud ; questionnaire à froid à 3 mois. Feuille d\'émargement ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
 export const PREREQUIS_NIV10 =
@@ -286,7 +286,7 @@ export const EVALUATION_NIV12 = [
   'Évaluation en amont : questionnaire de positionnement et recueil des attentes.',
   'Auto-positionnement en début et en fin de session sur les objectifs.',
   'Évaluation des acquis sur les livrables produits (trame de CCTP, DPGF et comparatif, CR, planning, bibliothèque de réponses) — critères : quantités et prix contrôlés, références exactes et sourcées, aucune validation réglementaire confiée à l’IA.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à 3 mois.',
   'Feuille d\'émargement signée ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
@@ -296,25 +296,25 @@ export const MODALITE_PEDAGOGIQUE_NIV11 =
 export const EVALUATION_NIV11 = [
   'Évaluation en amont : questionnaire de positionnement et recueil des attentes ; auto-positionnement en début et en fin de session.',
   'Évaluation des acquis sur les livrables produits (grille et rapport d\'analyse des offres, CR de pilotage, assistant IA) — critères : références exactes et sourcées, distinction observation / hypothèse, aucune validation réglementaire ou contractuelle confiée à l\'IA. Remédiation : retour aux pièces d\'origine.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée ; attestation individuelle et certificat de réalisation.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à 3 mois. Feuille d\'émargement signée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 export const EVALUATION_NIV05 = [
   'Évaluation en amont : vérification des prérequis et recueil des attentes ; auto-positionnement en début et en fin de session sur les objectifs opérationnels.',
   'Évaluation des acquis : livrables (fiche DCE sourcée, CR MOE contrôlé, OS / courrier vérifié, tableau de réserves) — critères : références exactes, distinction observation / hypothèse / constat, aucune conformité réglementaire déclarée par l\'IA. Remédiation : reprise du contrôle sur pièces d\'origine.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à 3 mois. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 export const EVALUATION_NIV03 = [
   'Questionnaire de positionnement avant la session ; recueil des attentes et auto-positionnement en début de session ; auto-positionnement de sortie.',
   'Évaluation des acquis : livrables par module (synthèse démarrage, CR + tableau d\'actions, ordre du jour / écarts, documents de réception contrôlés) — critères : extractions sourcées, actions traçables, aucune décision inventée. Remédiation : re-test du skill ou reprise du CR si le critère n\'est pas atteint.',
-  'Satisfaction : questionnaire à chaud, distinct de l\'évaluation des acquis. Feuille d\'émargement ; attestation individuelle de fin de formation et certificat de réalisation.',
+  'Satisfaction : questionnaire à chaud, distinct de l\'évaluation des acquis ; questionnaire à froid à 3 mois. Feuille d\'émargement ; attestation individuelle de fin de formation et certificat de réalisation.',
 ] as const;
 
 export const EVALUATION_NIV02 = [
   'Évaluation en amont : vérification des prérequis et questionnaire de positionnement adressé avant la session ; auto-positionnement en début et en fin de session.',
   'Évaluation des acquis : livrables du fil rouge (tableau d\'exigences sourcé, tableau d\'écarts CCTP–DPGF, plan de mémoire + grille d\'audit, checklist chiffrage) — critères : références exactes, distinction faits / hypothèses, échantillon contrôlé dans les pièces d\'origine. Remédiation sur un sous-jeu de pièces si les références sont inexactes.',
-  'Satisfaction : questionnaire à chaud ; questionnaire à froid à J+30. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
+  'Satisfaction : questionnaire à chaud ; questionnaire à froid à 3 mois. Feuille d\'émargement signée par demi-journée ; attestation individuelle et certificat de réalisation.',
 ] as const;
 
 const EVALUATION_NIV01 = [
