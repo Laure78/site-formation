@@ -122,7 +122,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Diagnostic IA BTP gratuit : ${BASE}${LINKS.diagnostic}
 - Guide IA BTP (${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas, ${GUIDE_IA_BTP.consignes} prompts) : ${BASE}${LINKS.guideIaBtp}
 - Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}
-- Bibliothèque de skills Claude : ${BASE}/ressources/bibliotheque-skills
+- Bibliothèque de Skills IA BTP pour Claude et ChatGPT : ${BASE}/ressources/bibliotheque-skills
 - Skills Claude BTP (exemples ZIP + méthode) : ${BASE}/skills-claude-btp
 - Skills ChatGPT BTP (tutoriel + 6 modèles) : ${BASE}/skills-chatgpt-btp
 - Créer un skill ChatGPT et Claude : ${BASE}/ressources/creer-skill-chatgpt-claude-btp

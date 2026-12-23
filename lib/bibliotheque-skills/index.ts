@@ -1,15 +1,37 @@
-import manifest from './manifest.json';
-import {
-  getSkillCategory,
-  getSkillDisplayName,
-  getSkillShortDescription,
-  SKILL_LIBRARY_CATEGORIES,
-  type SkillLibraryCategoryId,
-} from './categories';
-import { RESSOURCES_TUTO_SKILLS } from './tutos-catalog';
+import { LIBRARY_MODELS, LIBRARY_TUTORIALS } from './catalog-tutorials';
+import { LIBRARY_SKILLS } from './catalog-skills';
+import { getSkillCategory, SKILL_LIBRARY_CATEGORIES } from './categories';
 import { SKILL_INSTALL_TUTORIAL } from './tutorial';
+import type { LibraryResource, SkillLibraryCategoryId } from './types';
 
 export type BibliothequeSkillSource = 'bework' | 'tuto-ofc';
+
+export const LIBRARY_RESOURCES: LibraryResource[] = [
+  ...LIBRARY_SKILLS,
+  ...LIBRARY_TUTORIALS,
+  ...LIBRARY_MODELS,
+];
+
+export const BIBLIOTHEQUE_DISTINCT_SKILLS_COUNT = LIBRARY_SKILLS.length;
+export const BIBLIOTHEQUE_TUTORIALS_COUNT = LIBRARY_TUTORIALS.length;
+export const BIBLIOTHEQUE_DOWNLOADABLE_COUNT = LIBRARY_RESOURCES.reduce((count, resource) => {
+  const urls = new Set(
+    [
+      resource.claude?.fileUrl,
+      resource.claude?.instructionsUrl,
+      resource.chatgpt?.instructionsUrl,
+      resource.tutorialFileUrl,
+    ].filter((url): url is string => Boolean(url)),
+  );
+  return count + urls.size;
+}, 0);
+
+/** @deprecated Utiliser BIBLIOTHEQUE_DISTINCT_SKILLS_COUNT. Conservé pour les imports existants. */
+export const BIBLIOTHEQUE_SKILLS_COUNT = BIBLIOTHEQUE_DISTINCT_SKILLS_COUNT;
+/** @deprecated Les fichiers .skill ne sont plus assimilés à des « skills BeWork ». */
+export const BIBLIOTHEQUE_BEWORK_COUNT = LIBRARY_SKILLS.filter((skill) => skill.claude?.fileUrl).length;
+/** @deprecated Utiliser BIBLIOTHEQUE_TUTORIALS_COUNT. */
+export const BIBLIOTHEQUE_TUTO_COUNT = BIBLIOTHEQUE_TUTORIALS_COUNT;
 
 export type BibliothequeSkillEntry = {
   id: string;
@@ -25,37 +47,27 @@ export type BibliothequeSkillEntry = {
   hasAssets?: boolean;
 };
 
-const BEWORK_SKILLS: BibliothequeSkillEntry[] = manifest.skills.map((s) => ({
-  id: s.id,
-  name: getSkillDisplayName(s.id, s.name),
-  summary: getSkillShortDescription(s.id, s.description.slice(0, 120) + '…'),
-  category: getSkillCategory(s.id),
-  source: 'bework' as const,
-  mdUrl: s.mdUrl,
-  skillMdUrl: s.skillMdUrl,
-  skillUrl: s.skillUrl,
-  hasAssets: s.hasAssets,
+export const BIBLIOTHEQUE_SKILLS: BibliothequeSkillEntry[] = LIBRARY_RESOURCES.map((resource) => ({
+  id: resource.id,
+  name: resource.title,
+  summary: resource.description,
+  category: resource.category,
+  source: resource.kind === 'skill' ? 'bework' : 'tuto-ofc',
+  mdUrl: resource.claude?.instructionsUrl,
+  skillMdUrl: resource.claude?.instructionsUrl,
+  skillUrl: resource.claude?.fileUrl,
+  tutoUrl: resource.tutorialUrl,
+  pdfUrl: resource.tutorialFileUrl,
+  hasAssets: resource.hasScripts,
 }));
 
-const TUTO_SKILLS: BibliothequeSkillEntry[] = RESSOURCES_TUTO_SKILLS.map((t) => ({
-  id: t.id,
-  name: t.name,
-  summary: t.summary,
-  category: t.category,
-  source: t.source,
-  tutoUrl: t.tutoUrl,
-  pdfUrl: t.pdfUrl,
-}));
-
-export const BIBLIOTHEQUE_SKILLS: BibliothequeSkillEntry[] = [...BEWORK_SKILLS, ...TUTO_SKILLS];
-
-export const BIBLIOTHEQUE_SKILLS_COUNT = BIBLIOTHEQUE_SKILLS.length;
-export const BIBLIOTHEQUE_BEWORK_COUNT = BEWORK_SKILLS.length;
-export const BIBLIOTHEQUE_TUTO_COUNT = TUTO_SKILLS.length;
-
-export { SKILL_LIBRARY_CATEGORIES, SKILL_INSTALL_TUTORIAL, getSkillCategory };
-export type { SkillLibraryCategoryId };
+export { SKILL_LIBRARY_CATEGORIES, SKILL_INSTALL_TUTORIAL, LIBRARY_SKILLS, LIBRARY_TUTORIALS, LIBRARY_MODELS, getSkillCategory };
+export type { SkillLibraryCategoryId, LibraryResource };
 
 export function getSkillsByCategory(categoryId: SkillLibraryCategoryId): BibliothequeSkillEntry[] {
-  return BIBLIOTHEQUE_SKILLS.filter((s) => s.category === categoryId);
+  return BIBLIOTHEQUE_SKILLS.filter((skill) => skill.category === categoryId);
+}
+
+export function getLibraryResource(id: string): LibraryResource | undefined {
+  return LIBRARY_RESOURCES.find((resource) => resource.id === id);
 }

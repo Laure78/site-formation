@@ -280,6 +280,31 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/ressources/skills/3dmanager-cr-chantier',
+        destination: '/ressources/skills/compte-rendu-chantier/compte-rendu-chantier.skill',
+        permanent: true,
+      },
+      {
+        source: '/ressources/skills/3dmanager-cr-chantier/3dmanager-cr-chantier.skill',
+        destination: '/ressources/skills/compte-rendu-chantier/compte-rendu-chantier.skill',
+        permanent: true,
+      },
+      {
+        source: '/ressources/skills/3dmanager-cr-chantier/SKILL.md',
+        destination: '/ressources/skills/compte-rendu-chantier/SKILL.md',
+        permanent: true,
+      },
+      {
+        source: '/ressources/skills/3dmanager-cr-chantier/3dmanager-cr-chantier.md',
+        destination: '/ressources/skills/compte-rendu-chantier/compte-rendu-chantier.md',
+        permanent: true,
+      },
+      {
+        source: '/ressources/skills/3dmanager-cr-chantier/:path*',
+        destination: '/ressources/bibliotheque-skills',
+        permanent: true,
+      },
+      {
         source: '/evenements/repondre-appel-offres-btp-5-etapes',
         destination: '/formations/ia-appels-offre-btp',
         permanent: true,

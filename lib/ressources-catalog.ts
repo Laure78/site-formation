@@ -468,8 +468,8 @@ function buildSpecialEntries(): RessourceCatalogEntry[] {
     },
     {
       id: 'bibliotheque-skills',
-      title: 'Bibliothèque skills Claude BTP',
-      shortDescription: `${BIBLIOTHEQUE_SKILLS_COUNT} skills (.skill) et ${BIBLIOTHEQUE_TUTO_COUNT} tutos OFC pour CR, DCE, mémoire technique, PPSPS et DOE.`,
+      title: 'Bibliothèque de Skills IA pour le BTP',
+      shortDescription: `${BIBLIOTHEQUE_SKILLS_COUNT} Skills métier et ${BIBLIOTHEQUE_TUTO_COUNT} tutoriels pour Claude et ChatGPT : CR, DCE, mémoire technique, PPSPS et DOE.`,
       resourceType: 'skill',
       format: 'Archive .skill',
       topic: 'Assistants IA métier',

@@ -39,6 +39,7 @@ function listSkillDirs() {
     .readdirSync(BEWORK_SKILLS_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(BEWORK_SKILLS_DIR, d.name, 'SKILL.md')))
     .map((d) => d.name)
+    .filter((id) => id !== '3dmanager-cr-chantier')
     .sort();
 }
 
@@ -154,10 +155,31 @@ function build() {
       mdUrl: `/ressources/skills/${id}/${mdFile}`,
       skillMdUrl: `/ressources/skills/${id}/SKILL.md`,
       skillUrl: `/ressources/skills/${id}/${skillFile}`,
+      chatgptUrl: `/ressources/skills/${id}/chatgpt-instructions.md`,
       hasAssets,
     });
 
     console.log(`✓ ${id}`);
+  }
+
+  const genericId = 'compte-rendu-chantier';
+  const genericDir = path.join(OUT_DIR, genericId);
+  const genericSkillMd = path.join(genericDir, 'SKILL.md');
+  if (fs.existsSync(genericSkillMd) && !skills.some((skill) => skill.id === genericId)) {
+    const mdContent = fs.readFileSync(genericSkillMd, 'utf8');
+    const { name, description } = parseFrontmatter(mdContent);
+    skills.push({
+      id: genericId,
+      name: name || genericId,
+      description,
+      mdUrl: `/ressources/skills/${genericId}/${genericId}.md`,
+      skillMdUrl: `/ressources/skills/${genericId}/SKILL.md`,
+      skillUrl: `/ressources/skills/${genericId}/${genericId}.skill`,
+      chatgptUrl: `/ressources/skills/${genericId}/chatgpt-instructions.md`,
+      hasAssets: true,
+    });
+    skills.sort((a, b) => a.id.localeCompare(b.id));
+    console.log(`✓ ${genericId} (générique, hors source BeWork)`);
   }
 
   const manifest = {
