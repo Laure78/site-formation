@@ -633,7 +633,7 @@
     "pratique": "70 % pratique / 30 % théorie",
     "financement": "OPCO (notamment Atlas pour les bureaux d'études, l'ingénierie et la maîtrise d'œuvre) selon éligibilité, sans subrogation",
     "public": "Maîtres d'œuvre de conception et d'exécution (MOE), bureaux d'études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux",
-    "prerequis": "Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise. Aisance avec les outils numériques courants — aucun prérequis IA. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels, anonymisés.",
+    "prerequis": "Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise. Aisance avec les outils numériques courants. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels, anonymisés.",
     "objectifs": [
       "Intégrer ChatGPT et Claude dans les missions quotidiennes MOE en respectant la confidentialité des dossiers",
       "Structurer des CCTP et des trames de DPGF, avec contrôle des quantités et références par le professionnel",
@@ -765,7 +765,7 @@
     "pratique": "70 % pratique / 30 % théorie",
     "financement": "OPCO (notamment Atlas pour les bureaux d'études, l'ingénierie et la maîtrise d'œuvre) selon éligibilité, sans subrogation",
     "public": "Ingénieurs, chefs de projet et chargés d'opération en assistance à maîtrise d'ouvrage, conduite d'opération, programmation et maîtrise d'ouvrage déléguée",
-    "prerequis": "Aisance avec les outils numériques courants — aucun prérequis IA. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d'opération réels, anonymisés si besoin.",
+    "prerequis": "Aisance avec les outils numériques courants. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d'opération réels, anonymisés si besoin.",
     "objectifs": [
       "Identifier les risques de l'IA générative et appliquer les règles de confidentialité aux données des consultations et des opérations",
       "Appliquer une charte de bonnes pratiques IA dans son usage quotidien",

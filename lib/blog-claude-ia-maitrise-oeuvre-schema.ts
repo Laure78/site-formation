@@ -67,7 +67,7 @@ export const BLOG_CLAUDE_MOE_FAQ_JSON_LD = {
       name: "Existe-t-il une formation IA dédiée aux maîtres d'œuvre ?",
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Oui. La formation « L'IA au service des maîtres d'œuvre » dure 4 heures, en présentiel en Île-de-France, en session collective à Paris 12e ou dans vos locaux.",
+        text: "Oui. La formation « IA et maîtrise d'œuvre BTP : CCTP, DPGF et suivi de chantier » dure 7 heures, en présentiel en Île-de-France, en session collective à Paris 12e ou dans vos locaux.",
       },
     },
     {

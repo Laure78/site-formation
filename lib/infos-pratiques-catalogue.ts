@@ -219,10 +219,10 @@ export const PREREQUIS_MATERIEL_ABONNEMENT_CHATGPT_OU_CLAUDE =
   "Prérequis matériel : disposer d'un ordinateur portable avec connexion Internet et d'un abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l'entreprise.";
 
 export const PREREQUIS_NIV05 =
-  'Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l\'entreprise. Aisance avec les outils numériques courants — aucun prérequis IA. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels, anonymisés.';
+  'Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l\'entreprise. Aisance avec les outils numériques courants. Avoir suivi le niveau 1 ou pratiquer déjà un outil d\'IA générative. Chaque participant apporte ses dossiers techniques, OS, CR et DCE réels, anonymisés.';
 
 export const PREREQUIS_NIV11 =
-  'Aisance avec les outils numériques courants — aucun prérequis IA. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l\'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l\'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d\'opération réels, anonymisés si besoin.';
+  'Aisance avec les outils numériques courants. Avoir suivi le niveau 1 ou pratiquer déjà un outil d\'IA générative. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l\'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l\'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d\'opération réels, anonymisés si besoin.';
 
 /** Prérequis NIV-09 — assistants IA (lien initiation via URL interne). */
 export const PREREQUIS_NIV09 =

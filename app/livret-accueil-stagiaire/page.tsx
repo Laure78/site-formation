@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { FileDown } from 'lucide-react';
 import { JsonLd } from '@/components/JsonLd';
 import {
   QUALIOPI_MENTION_PERIMETRE,
@@ -58,10 +57,6 @@ const SOMMAIRE = [
   { id: 'une-remarque-une-difficulte', label: 'Une remarque, une difficulté ?' },
   { id: 'vos-contacts', label: 'Vos contacts' },
 ] as const;
-
-/** Délai d'accès — extrait canonique (2 à 4 semaines). */
-const DELAI_ACCES_COURT =
-  "Délai d'accès : entrée en formation sous 2 à 4 semaines après signature de la convention.";
 
 const RECLAMATIONS_RESUME =
   `Accusé de réception sous ${QUALIOPI_RECLAMATIONS.delaiAccuseReception}, réponse de fond sous ${QUALIOPI_RECLAMATIONS.delaiReponse}.`;
@@ -213,10 +208,7 @@ export default function LivretAccueilStagiairePage() {
               <strong>Inscription :</strong> devis puis convention de formation signée.
             </li>
             <li>
-              <strong>Délai d&apos;accès :</strong> {DELAI_ACCES_COURT}
-              <span className="mt-1 block text-sm text-[#1A1A1A]/80">
-                {QUALIOPI_DELAI_ACCES_EXACT.replace(DELAI_ACCES_COURT, '').trim()}
-              </span>
+              <strong>Délai d&apos;accès :</strong> {QUALIOPI_DELAI_ACCES_EXACT}
             </li>
             <li>
               <strong>Convocation</strong> adressée par courriel, précisant la date, l&apos;horaire, le lieu
@@ -391,14 +383,6 @@ export default function LivretAccueilStagiairePage() {
         <p className="text-sm text-[#1A1A1A]/80">
           Livret d&apos;accueil — version 1, mise à jour le 22/08/2026
         </p>
-        <a
-          href={LINKS.livretAccueilStagiairePdf}
-          className="mt-4 inline-flex items-center gap-2 font-semibold text-[#377CF3] hover:underline"
-          download
-        >
-          <FileDown className="h-5 w-5" aria-hidden />
-          Télécharger le livret d&apos;accueil (PDF)
-        </a>
       </footer>
     </div>
   );
