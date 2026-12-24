@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { TrustLogosAfterHero } from '@/components/landing/TrustLogosAfterHero';
 import { GlobalRecruitmentBanner } from '@/components/layout/GlobalRecruitmentBanner';
+import { ChatWidget } from '@/components/ChatWidget';
 import { DeferredLayoutWidgets } from '@/components/layout/DeferredLayoutWidgets';
 // Banner réactivé ci-dessous (contenu inline, sans import campagne lourde).
 import { SITE_CONFIG, OG_SITE_NAME, GOOGLE_SITE_VERIFICATION } from '@/lib/seo';
@@ -187,6 +188,7 @@ export default function RootLayout({
           <FormationCalendlyInlineGate />
         </main>
         <Footer />
+        <ChatWidget />
         <DeferredLayoutWidgets />
       </body>
     </html>

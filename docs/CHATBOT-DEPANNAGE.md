@@ -1,5 +1,7 @@
 # Dépannage du chatbot « Assistant Laure »
 
+Le widget est affiché en bas des pages publiques. L’API `/api/chat` répond d’abord avec les faits officiels du site. OpenAI et la base RAG améliorent la réponse lorsqu’ils sont configurés. Le texte des questions n’est pas enregistré.
+
 ---
 
 ## Erreur : « Désolé, une erreur est survenue »
@@ -14,9 +16,9 @@ Dans Railway → votre projet → **Variables** :
 
 | Variable | Obligatoire |
 |----------|-------------|
-| `OPENAI_API_KEY` | Oui |
-| `SUPABASE_SERVICE_ROLE_KEY` | Oui |
-| `NEXT_PUBLIC_SUPABASE_URL` | Oui |
+| `OPENAI_API_KEY` | Non — sans cette clé, l’assistant répond avec les faits officiels du site |
+| `SUPABASE_SERVICE_ROLE_KEY` | Non — utile seulement pour la recherche RAG |
+| `NEXT_PUBLIC_SUPABASE_URL` | Non — utile seulement pour la recherche RAG |
 
 - **SUPABASE_SERVICE_ROLE_KEY** : Supabase → Settings → API → `service_role` (Reveal)
 - **OPENAI_API_KEY** : platform.openai.com → API keys
@@ -61,6 +63,6 @@ Cela remplit la base. En production, les chunks sont dans Supabase, donc une ind
 
 ## Résumé des vérifications
 
-1. Railway : `OPENAI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
-2. Supabase : migration 010 appliquée, extension vector activée
-3. Indexation : `npm run agent:index` exécuté au moins une fois
+1. Le widget répond déjà sans OpenAI, à partir des faits officiels.
+2. Pour des réponses enrichies : `OPENAI_API_KEY`, puis migration 010, extension vector et `npm run agent:index`.
+3. Le texte des questions n’est pas enregistré par le site.
