@@ -157,7 +157,7 @@ Hub : ${BASE}/blog
 - Financement OPCO → ${BASE}/blog/categorie/financement-opco
   - [Financer une formation IA (Constructys / Atlas)](${BASE}/blog/financer-formation-ia-constructys)
   - [Formation IA session collective ou intra BTP](${BASE}/blog/formation-ia-inter-intra-btp)
-  - [Subrogation Constructys](${BASE}/blog/subrogation-constructys-financement-formation-ia-btp-2026)
+  - [Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser](${BASE}/blog/subrogation-constructys-financement-formation-ia-btp-2026)
 - Productivité & emails → ${BASE}/blog/categorie/productivite-emails
   - [Courriers et mails de chantier](${BASE}/blog/ia-courriers-mails-chantier)
   - [Excel et IA pour le BTP](${BASE}/blog/ia-excel-btp)

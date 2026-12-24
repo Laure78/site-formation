@@ -14,6 +14,8 @@ import { getFormationIaEntry } from '@/lib/seo-formation-ia-hub-data';
 /** Libellés fil d’Ariane blog — slug conservé, libellé public sans jargon. */
 const BLOG_CRUMB_LABELS: Record<string, string> = {
   'formation-ia-inter-intra-btp': 'Formation IA session collective ou intra BTP',
+  'subrogation-constructys-financement-formation-ia-btp-2026':
+    'Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser',
 };
 
 /** Libellés courts fil d’Ariane — sans importer `lib/cas-clients` (bundle client). */

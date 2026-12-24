@@ -109,7 +109,7 @@ Hub : https://www.laureolivie.fr/blog
 - Financement OPCO → https://www.laureolivie.fr/blog/categorie/financement-opco
   - [Financer une formation IA (Constructys / Atlas)](https://www.laureolivie.fr/blog/financer-formation-ia-constructys)
   - [Formation IA session collective ou intra BTP](https://www.laureolivie.fr/blog/formation-ia-inter-intra-btp)
-  - [Subrogation Constructys](https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026)
+  - [Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser](https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026)
 - Productivité & emails → https://www.laureolivie.fr/blog/categorie/productivite-emails
   - [Courriers et mails de chantier](https://www.laureolivie.fr/blog/ia-courriers-mails-chantier)
   - [Excel et IA pour le BTP](https://www.laureolivie.fr/blog/ia-excel-btp)

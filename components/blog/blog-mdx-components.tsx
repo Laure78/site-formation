@@ -1,5 +1,6 @@
 import type { MDXComponents } from 'mdx/types';
 import Image from 'next/image';
+import Link from 'next/link';
 import { CitationSentence } from '@/components/seo/CitationSentence';
 import { CTAInline } from '@/components/blog/CTAInline';
 import { CharteIaBtpDownloadButton } from '@/components/blog/CharteIaBtpDownloadButton';
@@ -14,6 +15,10 @@ import { BlogArticleValuePropsRow } from '@/components/blog/BlogArticleValueProp
 import { BlogArticleRessourcesTrio } from '@/components/blog/BlogArticleRessourcesTrio';
 import { BlogFormationsEquipeCta } from '@/components/blog/BlogFormationsEquipeCta';
 import { BlogFormationAssocieeMoe } from '@/components/blog/BlogFormationAssocieeMoe';
+import {
+  ExempleRemboursementConstructys,
+  PlafondsConstructys2027Tableau,
+} from '@/components/blog/ConstructysRemboursementBlocs';
 import {
   SKILL_CHATGPT_EDITOR_EXAMPLE,
   SKILL_CR_PLOMBERIE_EXAMPLE,
@@ -81,6 +86,13 @@ export function getBlogMdxComponents(): MDXComponents {
     p: ({ className, ...props }) => <p className={proseP} {...props} />,
     a: ({ href, className, ...props }) => {
       const ext = typeof href === 'string' && href.startsWith('http');
+      if (typeof href === 'string' && href.startsWith('/')) {
+        return (
+          <Link href={href} className={proseA}>
+            {props.children}
+          </Link>
+        );
+      }
       return (
         <a
           href={href}
@@ -133,6 +145,8 @@ export function getBlogMdxComponents(): MDXComponents {
     BlogArticleRessourcesTrio,
     BlogFormationsEquipeCta,
     BlogFormationAssocieeMoe,
+    ExempleRemboursementConstructys,
+    PlafondsConstructys2027Tableau,
     BlogMdxFigure,
     table: (props) => (
       <div className="my-6 overflow-x-auto rounded-xl border border-slate-200">
