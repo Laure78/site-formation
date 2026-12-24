@@ -36,7 +36,7 @@ export const TUTO_SKILL_ANALYSE_CCTP_OFC: TutoData = {
     'Créer un skill Analyse CCTP — tuto offert PDF gratuit, formation IA pour le BTP',
 
   publishedAt: '2026-09-29',
-  updatedAt: '2026-09-29',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     'Crée un skill Claude qui dépouille un CCTP : exigences article par article, prescriptions produit, normes, points d’arrêt et croisement DPGF — 20 minutes au lieu d’une lecture en diagonale.',
@@ -350,7 +350,7 @@ Sors-moi :
     },
     {
       q: 'Mes données restent-elles confidentielles ?',
-      a: 'Sur les plans professionnels, tes conversations ne servent pas à entraîner les modèles.',
+      a: 'Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d’amélioration des modèles est désactivé. S’il est activé, tes conversations peuvent servir à entraîner les modèles. Avec l’offre Team, tes contenus ne servent pas à entraîner les modèles par défaut.',
       aDetail:
         'Évite malgré tout d’y coller des pièces strictement confidentielles non nécessaires au dépouillement.',
     },

@@ -36,7 +36,7 @@ export const TUTO_SKILL_ANALYSE_CCAP_OFC: TutoData = {
     'Créer un skill Analyse CCAP — tuto offert PDF gratuit, formation IA pour le BTP',
 
   publishedAt: '2026-09-28',
-  updatedAt: '2026-09-28',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     'Crée un skill Claude qui applique la grille des 9 familles de clauses, chiffre l’impact (pénalités, RG, paiement, révision) et produit une fiche Go / sous conditions / No Go — 20 minutes au lieu de 2 à 3 heures de lecture.',
@@ -318,7 +318,7 @@ Livre-moi la synthèse en Word.`,
     },
     {
       q: 'Mes données restent-elles confidentielles ?',
-      a: 'Sur les plans professionnels, tes conversations ne servent pas à entraîner les modèles.',
+      a: 'Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d’amélioration des modèles est désactivé. S’il est activé, tes conversations peuvent servir à entraîner les modèles. Avec l’offre Team, tes contenus ne servent pas à entraîner les modèles par défaut.',
       aDetail:
         'Évite malgré tout d’y coller des données strictement confidentielles non nécessaires à l’analyse.',
     },

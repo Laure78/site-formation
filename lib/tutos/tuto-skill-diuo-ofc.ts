@@ -39,7 +39,7 @@ export const TUTO_SKILL_DIUO_OFC: TutoData = {
   ogImageAlt: RESSOURCES_MINIATURES.tutoDiuo.alt,
 
   publishedAt: '2026-07-24',
-  updatedAt: '2026-07-24',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     'Prépare ta liasse DIUO pour le coordonnateur SPS : plans de récolement, sécurité permanente, accès, notices et checklist fourni / manquant — 30 minutes au lieu d’une demi-journée.',
@@ -260,7 +260,7 @@ précautions d’intervention en toiture, et liste ce qui me manque.`,
     },
     {
       q: 'Mes données sont-elles confidentielles ?',
-      a: 'Sur les plans professionnels, tes échanges ne servent pas à entraîner les modèles. Vérifie toutefois les conditions de l’éditeur, et évite de déposer des pièces couvertes par une clause de confidentialité sans l’accord de ton client.',
+      a: 'Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d’amélioration des modèles est désactivé. S’il est activé, tes conversations peuvent servir à entraîner les modèles. Avec l’offre Team, tes contenus ne servent pas à entraîner les modèles par défaut. Vérifie toutefois les conditions de l’éditeur, et évite de déposer des pièces couvertes par une clause de confidentialité sans l’accord de ton client.',
     },
     {
       q: 'Et si je livre mes pièces en retard ?',
