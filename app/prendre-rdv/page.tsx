@@ -3,13 +3,16 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FAQSection } from '@/components/landing/FAQSection';
-import { RdvBookingFlowIsland } from '@/components/prendre-rendez-vous/RdvBookingFlowIsland';
+import { BookingWidget } from '@/components/booking/BookingWidget';
 import { PrendreRdvAgenda } from '@/components/prendre-rendez-vous/PrendreRdvAgenda';
+import { isNativeBookingReady } from '@/lib/booking/ready';
+import {
+  buildPrendreRdvCalendlyBookingUrl,
+  buildPrendreRdvCalendlyIframeSrc,
+} from '@/lib/prendre-rendez-vous-page-config';
 import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreRdvLeadTracker';
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
 import { RdvStickyMobileCta } from '@/components/prendre-rendez-vous/RdvStickyMobileCta';
-import { CalendlyBookingServerIntro } from '@/components/calendly/CalendlyBookingServerIntro';
-import { PrendreRdvCalendlyServerFallback } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyServerFallback';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata, getFAQSchema } from '@/lib/seo';
@@ -19,16 +22,11 @@ import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { PrendreRdvCalendlyEmbedPrefetch } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyEmbedPrefetch';
 import {
-  buildPrendreRdvCalendlyBookingUrl,
-  buildPrendreRdvCalendlyIframeSrc,
   FAQ_PRENDRE_RDV_PAGE,
   PRENDRE_RDV_APRES,
   PRENDRE_RDV_AUDIENCE_CARDS,
   PRENDRE_RDV_AUDIENCE_TITLE,
-  PRENDRE_RDV_CALENDLY_EN_BREF,
-  PRENDRE_RDV_CALENDLY_SECTION_TITLE,
   PRENDRE_RDV_CONTACT_HREF,
   PRENDRE_RDV_CTA_SECONDARY,
   PRENDRE_RDV_HOST_BIO,
@@ -37,25 +35,20 @@ import {
   PRENDRE_RDV_DEVIS_FORMULATION,
   PRENDRE_RDV_EMAIL,
   PRENDRE_RDV_FORM_ANCHOR,
-  PRENDRE_RDV_FORM_SUBTITLE,
-  PRENDRE_RDV_FORM_TITLE,
   PRENDRE_RDV_FORMATIONS_HREF,
   PRENDRE_RDV_GEO_NOTE,
   PRENDRE_RDV_H1,
   PRENDRE_RDV_META_DESCRIPTION,
-  PRENDRE_RDV_NATIVE_FORM_ANCHOR,
   PRENDRE_RDV_PAGE_TITLE,
   PRENDRE_RDV_PRIVACY_HREF,
   PRENDRE_RDV_PROCESS_STEPS,
   PRENDRE_RDV_PROCESS_TITLE,
   PRENDRE_RDV_PROOFS,
-  PRENDRE_RDV_REASSURANCE,
-  PRENDRE_RDV_SECOURS_ANCHOR,
   PRENDRE_RDV_SUBTITLE,
 } from '@/lib/prendre-rendez-vous-page-config';
 import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
 
-export const revalidate = 3600;
+export const revalidate = 0;
 
 const baseUrl = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 const pageUrl = `${baseUrl}/prendre-rdv`;
@@ -81,12 +74,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type PrendreRendezVousPageProps = {
-  searchParams: Promise<{ src?: string }>;
+  searchParams: Promise<{ src?: string; start?: string; widget?: string }>;
 };
 
 export default async function PrendreRendezVousPage({ searchParams }: PrendreRendezVousPageProps) {
   const params = await searchParams;
   const trackingSrc = params.src?.trim() || undefined;
+  const presetStartAt = params.start?.trim() || undefined;
+  const previewWidget = params.widget === '1' && process.env.NODE_ENV !== 'production';
+  const nativeReady = previewWidget || (await isNativeBookingReady());
   const calendlyBookingUrl = buildPrendreRdvCalendlyBookingUrl(trackingSrc);
   const calendlyIframeSrc = buildPrendreRdvCalendlyIframeSrc(trackingSrc);
 
@@ -99,18 +95,8 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
         itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Accueil',
-            item: baseUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Prendre RDV',
-            item: pageUrl,
-          },
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: baseUrl },
+          { '@type': 'ListItem', position: 2, name: 'Prendre RDV', item: pageUrl },
         ],
       },
       {
@@ -145,82 +131,82 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
     <main className="min-h-[80vh] pb-20 md:pb-0">
       <JsonLd id="schema-prendre-rdv" data={pageGraph} />
 
-      {/* ——— Hero : titre minimal + calendrier prioritaire ——— */}
       <header
         id={PRENDRE_RDV_FORM_ANCHOR}
-        className="scroll-mt-[calc(var(--site-header-height,4rem)+0.25rem)] border-b border-slate-100 bg-white ofc-px pb-4 pt-2 lg:pb-5 lg:pt-3"
-        aria-labelledby="rdv-calendly-heading"
+        className="scroll-mt-[calc(var(--site-header-height,4rem)+0.25rem)] border-b border-slate-100 bg-white ofc-px pb-5 pt-3"
+        aria-labelledby="rdv-heading"
       >
         <div className="mx-auto w-full max-w-[80rem]">
           <h1
-            id="rdv-calendly-heading"
+            id="rdv-heading"
             className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-tight text-slate-900"
           >
-              <PublicHeroTitleText title={PRENDRE_RDV_H1} />
-            </h1>
-          <p className="mt-1 max-w-2xl text-sm leading-snug text-slate-600 sm:text-[0.9375rem]">
+            <PublicHeroTitleText title={PRENDRE_RDV_H1} />
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {PRENDRE_RDV_SUBTITLE}
           </p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700">
+            <li>30 minutes</li>
+            <li>Visioconférence Google Meet</li>
+            <li>Gratuit et sans engagement</li>
+          </ul>
 
-          <div className="mt-2 w-full sm:mt-3">
-            <CalendlyBookingServerIntro
-              titleId="rdv-calendly-booking-title"
-              title={PRENDRE_RDV_CALENDLY_SECTION_TITLE}
-              enBref={PRENDRE_RDV_CALENDLY_EN_BREF}
-              className="mb-3"
-            />
-            <PrendreRdvAgenda
-              compactFooter
-              utmContent={trackingSrc}
-              bookingUrl={calendlyBookingUrl}
-              iframeSrc={calendlyIframeSrc}
-            />
-            <PrendreRdvCalendlyEmbedPrefetch href={calendlyIframeSrc} />
-            <PrendreRdvCalendlyServerFallback className="mt-3" />
-          </div>
-
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 sm:mt-5">
-            <div className="flex gap-3 sm:gap-4">
-              <Image
-                src={PHOTOS.profileBlue.src}
-                alt={PHOTOS.profileBlue.alt}
-                width={56}
-                height={62}
-                className="h-[62px] w-14 shrink-0 rounded-full object-cover"
-              />
-              <div className="min-w-0 text-sm leading-snug text-slate-600">
-                <p className="font-semibold text-slate-900">
-                  Vous échangez avec {PRENDRE_RDV_HOST_NAME}
+          <div className="mt-4 w-full">
+            {nativeReady ? (
+              <BookingWidget src={trackingSrc} presetStartAt={presetStartAt} preview={previewWidget} />
+            ) : (
+              <div className="space-y-3">
+                <p className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-700">
+                  L&apos;agenda intégré sera proposé dès que la connexion Google Agenda sera active.
+                  En attendant, vous pouvez réserver via l&apos;agenda actuellement en service.
                 </p>
-                <p className="mt-0.5">{PRENDRE_RDV_HOST_BIO}</p>
+                <PrendreRdvAgenda
+                  compactFooter
+                  utmContent={trackingSrc}
+                  bookingUrl={calendlyBookingUrl}
+                  iframeSrc={calendlyIframeSrc}
+                />
               </div>
-            </div>
-            <p className="text-xs font-medium text-slate-600 sm:text-sm">{PRENDRE_RDV_REASSURANCE}</p>
-            <ul className="flex flex-col gap-1.5 text-xs text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:text-sm">
-              {PRENDRE_RDV_PROOFS.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs text-slate-600 sm:text-sm">
-              {PRENDRE_RDV_REFERENCES_LINE}{' '}
-              <Link href={LINKS.indicateursResultats} className={OFC_LINK}>
-                Voir nos indicateurs ({PREUVES.satisfaction})
-              </Link>
-            </p>
-            <TrainingDeliveryInfo variant="inline" className="text-slate-600" />
-            <p className="text-sm text-slate-600">
-              <Link href={PRENDRE_RDV_FORMATIONS_HREF} className={OFC_LINK}>
-                {PRENDRE_RDV_CTA_SECONDARY}
-              </Link>
-            </p>
+            )}
           </div>
+
+          <div className={`mt-5 flex gap-3 border-t border-slate-100 pt-4 ${nativeReady ? 'lg:hidden' : ''}`}>
+            <Image
+              src={PHOTOS.portraitPro2026.src}
+              alt={PHOTOS.portraitPro2026.alt}
+              width={56}
+              height={62}
+              className="h-[62px] w-14 shrink-0 rounded-full object-cover lg:hidden"
+            />
+            <div className="min-w-0 text-sm leading-snug text-slate-600">
+              <p className="font-semibold text-slate-900">Vous échangez avec {PRENDRE_RDV_HOST_NAME}</p>
+              <p className="mt-0.5">{PRENDRE_RDV_HOST_BIO}</p>
+            </div>
+          </div>
+          <ul className="mt-3 flex flex-col gap-1.5 text-xs text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-5 sm:text-sm">
+            {PRENDRE_RDV_PROOFS.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-slate-600 sm:text-sm">
+            {PRENDRE_RDV_REFERENCES_LINE}{' '}
+            <Link href={LINKS.indicateursResultats} className={OFC_LINK}>
+              Voir nos indicateurs ({PREUVES.satisfaction})
+            </Link>
+          </p>
+          <TrainingDeliveryInfo variant="inline" className="mt-2 text-slate-600" />
+          <p className="mt-2 text-sm text-slate-600">
+            <Link href={PRENDRE_RDV_FORMATIONS_HREF} className={OFC_LINK}>
+              {PRENDRE_RDV_CTA_SECONDARY}
+            </Link>
+          </p>
         </div>
       </header>
 
-      {/* ——— À qui ——— */}
       <section className="border-t border-slate-100 bg-[#F2F2F2]" aria-labelledby="rdv-audience">
         <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-16`}>
           <h2 id="rdv-audience" className="font-display text-xl font-bold text-slate-900 md:text-2xl">
@@ -230,7 +216,7 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
             {PRENDRE_RDV_AUDIENCE_CARDS.map((card) => (
               <li
                 key={card.title}
-                className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 transition-colors hover:border-[var(--accent)]/40"
+                className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5"
               >
                 <p className="font-semibold text-slate-900">{card.title}</p>
                 <p className="mt-0.5 text-sm text-slate-600">{card.text}</p>
@@ -240,7 +226,6 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         </div>
       </section>
 
-      {/* ——— Ce que vous obtenez ——— */}
       <section className="bg-white" aria-labelledby="rdv-process">
         <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-16`}>
           <h2 id="rdv-process" className="font-display text-xl font-bold text-slate-900 md:text-2xl">
@@ -265,39 +250,9 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         </div>
       </section>
 
-      {/* ——— Formulaire RDV natif (secondaire) ——— */}
-      <section
-        className="scroll-mt-24 border-t border-slate-100 bg-white"
-        id={PRENDRE_RDV_NATIVE_FORM_ANCHOR}
-        aria-labelledby="rdv-agenda"
-      >
+      <section className="border-t border-slate-100 bg-[#F8FAFC]" aria-labelledby="rdv-apres">
         <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-14`}>
-          <h2 id="rdv-agenda" className="font-display text-lg font-bold text-slate-900 md:text-xl">
-            {PRENDRE_RDV_FORM_TITLE}
-          </h2>
-          <p className="mt-2 max-w-prose text-sm text-slate-600">{PRENDRE_RDV_FORM_SUBTITLE}</p>
-          <p className="mt-3 text-sm">
-            <a href={`#${PRENDRE_RDV_FORM_ANCHOR}`} className={OFC_LINK}>
-              Revenir à l&apos;agenda
-            </a>
-          </p>
-          <div className="mx-auto mt-8 max-w-[720px]">
-            <RdvBookingFlowIsland />
-          </div>
-          <PrendreRdvCalendlyServerFallback className="mt-4" />
-        </div>
-      </section>
-
-      {/* ——— Après / secours ——— */}
-      <section
-        className="border-t border-slate-100 bg-[#F8FAFC]"
-        aria-labelledby={PRENDRE_RDV_SECOURS_ANCHOR}
-      >
-        <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-14`}>
-          <h2
-            id={PRENDRE_RDV_SECOURS_ANCHOR}
-            className="font-display text-lg font-bold text-slate-900 md:text-xl"
-          >
+          <h2 id="rdv-apres" className="font-display text-lg font-bold text-slate-900 md:text-xl">
             Après la réservation
           </h2>
           <ul className="mt-4 list-inside list-disc space-y-1.5 text-sm text-slate-700">
@@ -321,10 +276,7 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
               >
                 Envoyer une demande
               </Link>
-              <a
-                href={`mailto:${PRENDRE_RDV_EMAIL}`}
-                className={`${OFC_LINK} inline-flex min-h-11 items-center text-sm`}
-              >
+              <a href={`mailto:${PRENDRE_RDV_EMAIL}`} className={`${OFC_LINK} inline-flex min-h-11 items-center text-sm`}>
                 {PRENDRE_RDV_EMAIL}
               </a>
             </div>
@@ -332,7 +284,6 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         </div>
       </section>
 
-      {/* ——— FAQ bas de page (SEO) ——— */}
       <section className="border-t border-slate-100 bg-[#F2F2F2]">
         <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-14`}>
           <FAQSection
@@ -340,9 +291,7 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
             title="Questions fréquentes"
             subtitle="Gratuité, déroulement, tarif, financement, absence de créneau."
           />
-          <p className="mt-8 max-w-prose text-xs leading-relaxed text-slate-500">
-            {PRENDRE_RDV_GEO_NOTE}
-          </p>
+          <p className="mt-8 max-w-prose text-xs leading-relaxed text-slate-500">{PRENDRE_RDV_GEO_NOTE}</p>
           <p className="mt-4 text-xs text-slate-500">
             Vos données servent uniquement à préparer l’échange.{' '}
             <Link href={PRENDRE_RDV_PRIVACY_HREF} className={OFC_LINK}>

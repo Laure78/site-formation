@@ -33,6 +33,7 @@ export type BreadcrumbHrefCrumb = { label: string; href: string; link?: boolean 
 
 const EXACT: Record<string, string> = {
   '/formation-ia-intra-entreprise-btp': 'Formation IA intra-entreprise BTP',
+  '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
   '/ressources/creer-skill-chatgpt-claude-btp': 'Créer un skill ChatGPT et Claude',
   '/formations/ia-batiment-travaux-publics': 'Formation IA BTP',
   '/formations/ia-appels-offre-btp': 'Formation IA appels d’offres BTP',
@@ -119,6 +120,7 @@ const STATIC_PAGE_TITLES: Record<string, string> = {
   '/ia-devis-batiment': 'IA devis bâtiment',
   '/diagnostic-ia-btp': 'Diagnostic IA BTP',
   '/prendre-rdv': 'Prendre RDV',
+  '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
   '/contact': 'Contact',
   '/a-propos': 'À propos',
   '/formateurs': 'Formateurs',

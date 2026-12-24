@@ -30,7 +30,14 @@ export async function createAppointment(data: CreateAppointmentInput) {
 }
 
 export async function getBusySlots(startDate: string, endDate: string) {
-  const supabase = await createClient();
+  const { createAdminClient } = await import('@/lib/supabase/admin');
+  const { BOOKING_ACTIVE_STATUSES } = await import('@/lib/booking/constants');
+  let supabase;
+  try {
+    supabase = createAdminClient();
+  } catch {
+    supabase = await createClient();
+  }
   const start = `${startDate}T00:00:00.000Z`;
   const end = `${endDate}T23:59:59.999Z`;
   const { data, error } = await supabase
@@ -44,6 +51,8 @@ export async function getBusySlots(startDate: string, endDate: string) {
     return [];
   }
   return (data ?? [])
-    .filter((r) => !r.status || r.status === 'demande' || r.status === 'confirme')
+    .filter((r) =>
+      BOOKING_ACTIVE_STATUSES.includes(String(r.status || 'demande') as (typeof BOOKING_ACTIVE_STATUSES)[number]),
+    )
     .map((r) => r.start_at);
 }

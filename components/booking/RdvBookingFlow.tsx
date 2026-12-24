@@ -189,15 +189,18 @@ export function RdvBookingFlow() {
   const [typeRdv, setTypeRdv] = useState<'visio' | 'telephone'>('visio');
 
   useEffect(() => {
-    try {
-      const pre = sessionStorage.getItem('rdv_besoin_preselect');
-      if (pre === 'outils-sur-mesure') {
-        setBesoins((cur) => (cur.length ? cur : ['outils-sur-mesure']));
-        sessionStorage.removeItem('rdv_besoin_preselect');
+    const timer = window.setTimeout(() => {
+      try {
+        const pre = sessionStorage.getItem('rdv_besoin_preselect');
+        if (pre === 'outils-sur-mesure') {
+          setBesoins((cur) => (cur.length ? cur : ['outils-sur-mesure']));
+          sessionStorage.removeItem('rdv_besoin_preselect');
+        }
+      } catch {
+        /* ignore */
       }
-    } catch {
-      /* ignore */
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const showPersonnes = besoins.includes('former-equipes');

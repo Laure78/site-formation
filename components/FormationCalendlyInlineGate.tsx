@@ -29,7 +29,7 @@ export function FormationCalendlyInlineGate() {
           {CTA_RDV_LABEL}
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-600 md:text-lg">
-          Rendez-vous découverte de 30 minutes, en visioconférence si vous le souhaitez, pour cadrer
+          Rendez-vous découverte de 30 minutes, en visioconférence Google Meet, pour cadrer
           votre besoin. Le catalogue IA BTP est en présentiel, en session collective ou dans vos locaux.
         </p>
         <div className="mt-8 flex justify-center">

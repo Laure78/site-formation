@@ -18,6 +18,7 @@ import { GlobalSiteJsonLd } from '@/components/schema/GlobalSiteJsonLd';
 import { GlobalBreadcrumbs } from '@/components/layout/GlobalBreadcrumbs';
 import { DeferredScrollToHashOnLoad } from '@/components/navigation/DeferredScrollToHashOnLoad';
 import { SiteSearchProvider } from '@/components/search/SiteSearchProvider';
+import { BookingModalProvider } from '@/components/booking/BookingModalProvider';
 const FormationCalendlyInlineGate = dynamic(
   () =>
     import('@/components/FormationCalendlyInlineGate').then((mod) => ({
@@ -177,6 +178,7 @@ export default function RootLayout({
         >
           Aller au contenu principal
         </a>
+        <BookingModalProvider>
         <SiteSearchProvider>
           <GlobalRecruitmentBanner />
           <Header />
@@ -190,6 +192,7 @@ export default function RootLayout({
         <Footer />
         <ChatWidget />
         <DeferredLayoutWidgets />
+        </BookingModalProvider>
       </body>
     </html>
   );

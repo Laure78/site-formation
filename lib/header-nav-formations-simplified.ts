@@ -71,6 +71,11 @@ const FORMATIONS_FORMAT_LINKS: readonly HeaderNavLink[] = [
     title: 'Dates des sessions collectives — présentiel Île-de-France',
   },
   {
+    href: LINKS.simulateurCoutFormation,
+    label: 'Simulateur de tarif',
+    title: 'Estimer le coût d’une formation IA BTP',
+  },
+  {
     href: LINKS.formationIaBtpIdfZones,
     label: 'Zones d’intervention',
     title: 'Formation IA BTP en Île-de-France et intra sur demande',

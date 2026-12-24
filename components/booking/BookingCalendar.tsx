@@ -113,7 +113,7 @@ export function BookingCalendar({
   const [busySlots, setBusySlots] = useState<string[]>([]);
   const [availabilities, setAvailabilities] = useState<{ jour: number; heure_debut: string; heure_fin: string }[]>([]);
   const [bookingSettings, setBookingSettings] = useState<{ booking_window_days: number; blocked_dates: string[] } | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getAvailabilities().then(setAvailabilities);
@@ -173,7 +173,6 @@ export function BookingCalendar({
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     const timeout = window.setTimeout(() => {
       if (!cancelled) {
         setLoading(false);

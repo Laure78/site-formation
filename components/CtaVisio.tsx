@@ -5,9 +5,9 @@ import { usePathname } from 'next/navigation';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { CTA_RDV_ARIA_LABEL, CTA_RDV_LABEL } from '@/lib/cta-rdv-label';
 import { trackClicVisio } from '@/lib/ga4-analytics';
-import { ensureCalendlyPreconnect } from '@/lib/calendly-preconnect';
 import { buildPrendreRdvHref } from '@/lib/prendre-rdv-href';
 import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { useBookingModal } from '@/components/booking/BookingModalProvider';
 
 /** Primary : fond #377CF3, texte blanc, radius 8px (charte OFC). */
 const CTA_VISIO_PRIMARY_CLASS =
@@ -60,6 +60,7 @@ export function CtaVisio({
   ...rest
 }: CtaVisioProps) {
   const pathname = usePathname();
+  const bookingModal = useBookingModal();
   const trackingSrc = (src || origin || 'unspecified').trim() || 'unspecified';
   const href = buildPrendreRdvHref(trackingSrc);
   const styleClass = VARIANT_CLASS[variant];
@@ -72,10 +73,19 @@ export function CtaVisio({
       typeof window !== 'undefined' ? window.location.pathname : pathname || 'unknown';
     trackClicVisio(trackingSrc, pagePath);
     onClick?.(event);
-  };
-
-  const warmCalendlyNetwork = () => {
-    ensureCalendlyPreconnect();
+    if (
+      bookingModal?.nativeReady &&
+      !event.defaultPrevented &&
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey &&
+      pathname !== '/prendre-rdv'
+    ) {
+      event.preventDefault();
+      bookingModal.openBooking({ src: trackingSrc });
+    }
   };
 
   return (
@@ -84,14 +94,8 @@ export function CtaVisio({
       data-cta="visio"
       className={mergedClassName || undefined}
       onClick={handleClick}
-      onPointerEnter={(event) => {
-        warmCalendlyNetwork();
-        onPointerEnter?.(event);
-      }}
-      onFocus={(event) => {
-        warmCalendlyNetwork();
-        onFocus?.(event);
-      }}
+      onPointerEnter={onPointerEnter}
+      onFocus={onFocus}
       prefetch
       aria-label={accessibleName}
       {...rest}

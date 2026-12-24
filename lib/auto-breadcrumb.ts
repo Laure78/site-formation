@@ -18,6 +18,7 @@ const EXACT: Record<string, string> = {
   '/skills-chatgpt-btp': 'Skills ChatGPT pour le BTP',
   '/ressources/creer-skill-chatgpt-claude-btp': 'Créer un skill ChatGPT et Claude (BTP)',
   '/formation-ia-intra-entreprise-btp': 'Guide intra-entreprise IA BTP',
+  '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
   '/parcours-metiers': 'Parcours métiers',
   '/communaute-formateurs': 'Communauté formateurs',
   '/ressources/ia-btp': 'Ressources IA BTP',

@@ -19,13 +19,13 @@ export const PRENDRE_RDV_DUREE_MINUTES = 30;
 export const PRENDRE_RDV_PAGE_TITLE = 'Prendre rendez-vous | Formation IA BTP';
 
 export const PRENDRE_RDV_META_DESCRIPTION =
-  "Réservez 30 min avec Laure Olivié : formations IA BTP, devis, chantiers et appels d'offres. Visio découverte gratuite, sans engagement. Qualiopi.";
+  "Réservez 30 minutes avec Laure Olivié : formations IA BTP, devis, chantiers et appels d'offres. Visio découverte gratuite et sans engagement. Qualiopi.";
 
 export const PRENDRE_RDV_H1 =
-  'Une visio découverte. Un projet de formation IA BTP à cadrer.';
+  'Échangeons sur votre projet de formation IA BTP';
 
 export const PRENDRE_RDV_SUBTITLE =
-  '30 minutes avec Laure Olivié pour repérer vos tâches chronophages et choisir la bonne formation. Gratuit, sans engagement.';
+  "En 30 minutes, identifions les usages de l'intelligence artificielle adaptés à vos métiers et les formations pertinentes pour vos équipes.";
 
 export const PRENDRE_RDV_HOST_NAME = 'Laure Olivié';
 
@@ -37,7 +37,7 @@ export const PRENDRE_RDV_REFERENCES_LINE = PREUVES_FEDERATIONS_OPCO;
 export const PRENDRE_RDV_USE_CASES_LINE =
   'Devis · Chantiers · Appels d’offres · Administratif · Commercial';
 
-/** CTA principal — ancre vers l’agenda Calendly intégré (#calendly). */
+/** CTA principal — ancre vers l’agenda intégré (#agenda). */
 export const PRENDRE_RDV_CTA_PRIMARY = 'Choisir mon créneau' as const;
 export const PRENDRE_RDV_CTA_SECONDARY = 'Voir les formations' as const;
 export const PRENDRE_RDV_CTA_NATIVE = 'Réserver via le formulaire du site' as const;
@@ -107,7 +107,7 @@ export const PRENDRE_RDV_CHECKLIST = [
 ] as const;
 
 export const PRENDRE_RDV_APRES = [
-  'Confirmation et lien visio (ou appel) par email.',
+  'Confirmation par email, avec invitation Google Agenda et lien Google Meet.',
   'Modification ou annulation via les liens de l’email.',
   'Rappel la veille à 15 h (heure de Paris), sauf réservation le jour même.',
 ] as const;
@@ -149,8 +149,8 @@ export const PRENDRE_RDV_FORMATIONS_HREF = LINKS.formations;
 
 export const PRENDRE_RDV_PRIVACY_HREF = LINKS.politiqueConfidentialite;
 
-/** Ancre agenda Calendly (CTA principal). */
-export const PRENDRE_RDV_FORM_ANCHOR = 'calendly';
+/** Ancre agenda (CTA principal). */
+export const PRENDRE_RDV_FORM_ANCHOR = 'agenda';
 
 /** Ancre formulaire natif (option secondaire). */
 export const PRENDRE_RDV_NATIVE_FORM_ANCHOR = 'agenda-site';
@@ -170,7 +170,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'Comment se déroule l’échange ?',
-    a: `Vous choisissez un créneau sur Calendly (ou via le formulaire du site), puis nous échangeons en visioconférence (${PRENDRE_RDV_DUREE_MINUTES} minutes) ou par téléphone. Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
+    a: `Vous choisissez un créneau sur cette page, puis nous échangeons en visioconférence Google Meet (${PRENDRE_RDV_DUREE_MINUTES} minutes). Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
   },
   {
     q: 'Proposez-vous des formations hors Île-de-France ou à distance ?',

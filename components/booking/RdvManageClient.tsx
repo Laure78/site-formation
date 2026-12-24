@@ -2,15 +2,13 @@
 
 import { useState, useTransition } from 'react';
 import { CtaVisio } from '@/components/CtaVisio';
-import Link from 'next/link';
 import {
   cancelAppointmentByToken,
   rescheduleAppointmentByToken,
   type ManagedAppointment,
 } from '@/app/actions/rdv-manage';
-import { BookingCalendar } from '@/components/booking/BookingCalendar';
+import { BookingWidget } from '@/components/booking/BookingWidget';
 import { formatRdvDateTimeLong } from '@/lib/rdv-datetime';
-import { LINKS } from '@/lib/internal-links';
 
 type Props = {
   token: string;
@@ -120,30 +118,34 @@ export function RdvManageClient({ token, appointment, initialAction }: Props) {
       </div>
 
       {mode === 'modifier' && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
           <h2 className="font-display text-lg font-bold text-slate-900">Choisir un nouveau créneau</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Le rappel automatique suivra la nouvelle date (veille à 15 h, Europe/Paris).
+            L’ancien créneau reste bloqué jusqu’à la confirmation du nouveau. Le rappel suivra la nouvelle date
+            (veille à 15 h, Europe/Paris).
           </p>
           <div className="mt-6">
-            <BookingCalendar
-              mode="confirm"
-              submitting={pending}
-              onConfirmSlot={async (start, end) => {
+            <BookingWidget
+              mode="reschedule"
+              onReschedule={async (start, end) => {
                 setError(null);
-                startTransition(async () => {
-                  const res = await rescheduleAppointmentByToken({
-                    token,
-                    start_at: start,
-                    end_at: end,
+                await new Promise<void>((resolve) => {
+                  startTransition(async () => {
+                    const res = await rescheduleAppointmentByToken({
+                      token,
+                      start_at: start,
+                      end_at: end,
+                    });
+                    if (!res.ok) {
+                      setError(res.error || 'Report impossible');
+                      resolve();
+                      return;
+                    }
+                    setStartAt(start);
+                    setMode('view');
+                    setMessage(`Nouveau créneau confirmé : ${formatRdvDateTimeLong(start)}`);
+                    resolve();
                   });
-                  if (!res.ok) {
-                    setError(res.error || 'Report impossible');
-                    return;
-                  }
-                  setStartAt(start);
-                  setMode('view');
-                  setMessage(`Nouveau créneau confirmé : ${formatRdvDateTimeLong(start)}`);
                 });
               }}
             />

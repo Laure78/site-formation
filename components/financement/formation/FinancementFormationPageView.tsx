@@ -48,6 +48,7 @@ import {
 import { FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL } from '@/lib/financement-formation-baremes';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
 import { PHOTOS } from '@/lib/photos';
+import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
   PUBLIC_HERO_ACTIONS,
@@ -369,6 +370,21 @@ export function FinancementFormationPageView() {
                 Prise en charge OPCO selon éligibilité — un reste à charge peut s’appliquer.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-12" aria-labelledby="financement-simulateur-title">
+        <div className={FF_SECTION_INNER}>
+          <h2 id="financement-simulateur-title" className={FF_H2}>
+            Estimer le budget avant une demande de prise en charge
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#475569] md:text-base">
+            Le simulateur calcule le budget pédagogique catalogue. Une prise en charge OPCO reste
+            soumise à éligibilité et à accord. Le montant affiché n’est pas un reste à charge.
+          </p>
+          <div className="mt-6">
+            <FormationCostCalculatorSection variant="compact" showTitle={false} />
           </div>
         </div>
       </section>

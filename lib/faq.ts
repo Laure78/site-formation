@@ -182,7 +182,7 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
   },
   {
     q: 'Où se déroulent les formations catalogue ?',
-    a: `Catalogue IA BTP : ${MODALITE_FORMATIONS_STANDARD} L'échange préalable de 30 min (visio ou téléphone) sert uniquement à cadrer votre projet — voir <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
+    a: `Catalogue IA BTP : ${MODALITE_FORMATIONS_STANDARD} L'échange préalable de 30 min en visioconférence Google Meet sert uniquement à cadrer votre projet — voir <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
   },
   {
     q: "Comment mesurer le ROI de la formation IA ?",
@@ -506,7 +506,7 @@ export const FAQ_PRENDRE_RDV: FAQItem[] = [
   },
   {
     q: 'Comment se déroule l’échange ?',
-    a: 'Vous choisissez un créneau, puis nous échangeons en visioconférence ou par téléphone. Nous précisons votre besoin et la suite possible. Aucun document confidentiel n’est nécessaire pour ce premier échange.',
+    a: 'Vous choisissez un créneau, puis nous échangeons en visioconférence Google Meet. Nous précisons votre besoin et la suite possible. Aucun document confidentiel n’est nécessaire pour ce premier échange.',
   },
   {
     q: 'Que faire si aucun créneau ne me convient ?',

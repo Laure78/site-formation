@@ -13,6 +13,8 @@ export const LINKS = {
   // Tier 1 — Pages principales
   home: '/',
   formations: '/formations',
+  /** Simulateur de coût de formation IA BTP — estimation indicative. */
+  simulateurCoutFormation: '/simulateur-cout-formation-ia-btp',
   /** Calendrier public — sessions collectives confirmées (présentiel IDF). */
   datesEtLieux: '/dates-et-lieux',
   /** Pilier SEO — formation IA BTP (ex-hub `/formation-ia` → 301) */
@@ -90,6 +92,7 @@ export const LINKS = {
   financementConstructys: '/financement-constructys-formation-ia-btp',
   /** Canonique RDV — URL courte ; `/prendre-rendez-vous` → 301. */
   prendreRdv: '/prendre-rdv',
+  adminRendezVous: '/admin/rendez-vous',
   /** @deprecated Alias — utiliser `prendreRdv`. */
   accueilRdv: '/prendre-rdv',
   /** @deprecated Ancienne URL longue — 301 vers `prendreRdv`. */

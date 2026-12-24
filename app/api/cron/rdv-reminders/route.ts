@@ -27,6 +27,9 @@ import {
 } from '@/lib/rdv-datetime';
 import { labelsForBesoins } from '@/lib/rdv-form-options';
 import { assertCronAuthorized } from '@/lib/cron-auth';
+import { manageTokenFromRow } from '@/lib/booking/reservations';
+import { loadBookingSettings } from '@/lib/booking/settings';
+import { sendBookingReminderEmail } from '@/lib/booking/emails';
 
 export const maxDuration = 60;
 
@@ -58,8 +61,10 @@ export async function GET(req: NextRequest) {
   }
 
   const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-  if (!resend) {
-    return NextResponse.json({ error: 'RESEND_API_KEY manquant' }, { status: 500 });
+
+  const bookingSettings = await loadBookingSettings();
+  if (!bookingSettings.reminderJ1Enabled) {
+    return NextResponse.json({ ok: true, skipped: true, reason: 'Rappel J-1 désactivé' });
   }
 
   const tomorrowKey = parisTomorrowDateKey(now);
@@ -85,7 +90,9 @@ export async function GET(req: NextRequest) {
       meet_link,
       type_rdv,
       manage_token,
+      manage_token_encrypted,
       reminder_sent_at,
+      topic,
       prospect_id,
       prospects (
         prenom,
@@ -106,7 +113,7 @@ export async function GET(req: NextRequest) {
     .gte('start_at', startIso)
     .lt('start_at', endIso)
     .is('reminder_sent_at', null)
-    .neq('status', 'annule');
+    .in('status', ['demande', 'confirme', 'attente_meet']);
 
   if (error) {
     console.error('[rdv-reminders]', error);
@@ -167,7 +174,7 @@ export async function GET(req: NextRequest) {
     const nom = p?.nom || nameParts.slice(1).join(' ') || '';
     const besoins = meta?.besoins || p?.besoins || [];
 
-    const manageToken = (row as { manage_token?: string }).manage_token;
+    const manageToken = manageTokenFromRow(row as unknown as Record<string, unknown>);
     const meetLink = row.meet_link as string | null;
     const googleCalUrl = buildGoogleCalendarUrl({
       title: 'Rendez-vous Laure Olivié — Formation IA BTP',
@@ -199,23 +206,39 @@ export async function GET(req: NextRequest) {
       googleCalUrl,
     };
 
-    const mail = buildClientReminderEmail(ctx);
-    const { error: sendErr } = await resend.emails.send({
-      from: FROM_EMAIL,
-      replyTo: CONTACT.email,
-      to: row.client_email,
-      subject: mail.subject,
-      html: mail.html,
-    });
+    const manageUrl = manageToken ? `${baseUrl}/rdv/${manageToken}` : null;
+    const sendResult = manageUrl
+      ? await sendBookingReminderEmail(
+          {
+            prenom,
+            nom,
+            email: row.client_email,
+            entreprise: p?.entreprise || '—',
+            startAt: row.start_at,
+            meetLink,
+            topic: (row as { topic?: string | null }).topic ?? null,
+            manageUrl,
+          },
+          'j1',
+        )
+      : await (async () => {
+          if (!resend) return { ok: false as const, error: 'RESEND_API_KEY manquant' };
+          const mail = buildClientReminderEmail(ctx);
+          const { error: sendErr } = await resend.emails.send({
+            from: FROM_EMAIL,
+            replyTo: CONTACT.email,
+            to: row.client_email,
+            subject: mail.subject,
+            html: mail.html,
+          });
+          return sendErr ? { ok: false as const, error: sendErr.message } : { ok: true as const };
+        })();
 
-    if (sendErr) {
-      errors.push(`${row.id}: ${sendErr.message}`);
-      // Libérer le claim pour retry le lendemain… non : le RDV est demain, retry inutile après 15h.
-      // On laisse reminder_sent_at pour éviter spam ; log l'erreur.
-      console.error('[rdv-reminders] send', row.id, sendErr);
+    if (!sendResult.ok) {
+      errors.push(`${row.id}: ${'error' in sendResult ? sendResult.error : 'envoi impossible'}`);
+      console.error('[rdv-reminders] send', row.id);
     } else {
       sent += 1;
-      // Log utile debug (sans PII email)
       console.info('[rdv-reminders] sent', row.id, labelsForBesoins(besoins).join(','));
     }
   }

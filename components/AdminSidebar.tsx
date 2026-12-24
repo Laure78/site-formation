@@ -75,6 +75,7 @@ const NAV_ORG = [
 ] as const;
 
 const NAV_SETTINGS = [
+  { href: '/admin/rendez-vous', label: 'Rendez-vous', icon: CalendarDays },
   { href: '/admin/disponibilites', label: 'Disponibilités', icon: Clock },
   { href: LINKS.adminMfa, label: 'Sécurité / MFA', icon: Smartphone },
 ] as const;

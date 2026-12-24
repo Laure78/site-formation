@@ -50,6 +50,10 @@ type ContactFormProps = {
   initialLocation?: string | null;
   /** Message prérempli (sélection modules parcours). */
   initialMessage?: string | null;
+  initialParticipants?: string | null;
+  initialFormat?: string | null;
+  simulateurSlug?: string | null;
+  simulateurDuree?: string | null;
   messagePlaceholder?: string | null;
   needExample?: string | null;
   density?: 'default' | 'compact';
@@ -63,6 +67,10 @@ export function ContactForm({
   initialMetier,
   initialLocation,
   initialMessage,
+  initialParticipants,
+  initialFormat,
+  simulateurSlug,
+  simulateurDuree,
   messagePlaceholder,
   needExample,
   density = 'default',
@@ -153,6 +161,8 @@ export function ContactForm({
       period: fd.get('period') || '',
       formationTheme: fd.get('formationTheme') || '',
       formationHint: formationHintParam || fd.get('formationHint') || '',
+      simulateurSlug: simulateurSlug || fd.get('simulateurSlug') || '',
+      simulateurDuree: simulateurDuree || fd.get('simulateurDuree') || '',
       website: fd.get('website') || '',
       fax: fd.get('fax') || '',
       formStartedAt: formStartedAtRef.current,
@@ -449,9 +459,10 @@ export function ContactForm({
               id={`${formId}-participants`}
               name="participants"
               type="number"
-              min={2}
-              max={50}
+              min={1}
+              max={200}
               inputMode="numeric"
+              defaultValue={initialParticipants ?? ''}
               className={fieldClass}
               placeholder="Ex. 6"
             />
@@ -460,7 +471,16 @@ export function ContactForm({
             <label htmlFor={`${formId}-format`} className="block text-sm font-medium text-[#0F172A]">
               Format
             </label>
-            <select id={`${formId}-format`} name="format" className={fieldClass} defaultValue="">
+            <select
+              id={`${formId}-format`}
+              name="format"
+              className={fieldClass}
+              defaultValue={
+                initialFormat === 'intra' || initialFormat === 'inter' || initialFormat === 'indetermine'
+                  ? initialFormat
+                  : ''
+              }
+            >
               <option value="">Choisir…</option>
               {FORMATION_FORMAT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -470,6 +490,13 @@ export function ContactForm({
             </select>
           </div>
         </div>
+
+        {simulateurSlug ? (
+          <>
+            <input type="hidden" name="simulateurSlug" value={simulateurSlug} />
+            <input type="hidden" name="simulateurDuree" value={simulateurDuree ?? ''} />
+          </>
+        ) : null}
 
         <div>
           <label htmlFor={`${formId}-message`} className="block text-sm font-medium text-[#0F172A]">
@@ -503,7 +530,7 @@ export function ContactForm({
 
         <details
           className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4"
-          open={steppedCatalogue ? true : undefined}
+          open={steppedCatalogue || Boolean(simulateurSlug) ? true : undefined}
         >
           <summary className="cursor-pointer text-sm font-medium text-[#0F172A]">
             Informations complémentaires (facultatif)
