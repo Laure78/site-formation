@@ -16,6 +16,8 @@ import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
 type Props = {
   formationTitle: string;
   formationSlug: string;
+  /** Sans enveloppe de section — déjà placé dans un volet. */
+  embedded?: boolean;
 };
 
 function SessionRow({ session, formationTitle }: { session: CataloguePublicSession; formationTitle: string }) {
@@ -40,18 +42,16 @@ function SessionRow({ session, formationTitle }: { session: CataloguePublicSessi
 /**
  * Sessions collectives — dates issues du LMS (`courses.session_ends_on`) lorsqu’elles sont publiées.
  */
-export async function TrainingSessionsSection({ formationTitle, formationSlug }: Props) {
+export async function TrainingSessionsSection({
+  formationTitle,
+  formationSlug,
+  embedded = false,
+}: Props) {
   const sessions = await getCataloguePublicSessionsForSlug(formationSlug);
   const devisHref = trainingDevisHref(formationTitle);
 
-  return (
-    <TrainingSection
-      id={TRAINING_ANCHOR.sessions}
-      title="Sessions et inscription"
-      description="Dates en présentiel en Île-de-France — inscription après confirmation des places."
-      tone="white"
-      icon={CalendarDays}
-    >
+  const body = (
+    <>
       {sessions.length > 0 ? (
         <ul className="space-y-3">
           {sessions.map((s) => (
@@ -69,6 +69,22 @@ export async function TrainingSessionsSection({ formationTitle, formationSlug }:
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (embedded) {
+    return <div id={TRAINING_ANCHOR.sessions}>{body}</div>;
+  }
+
+  return (
+    <TrainingSection
+      id={TRAINING_ANCHOR.sessions}
+      title="Sessions et inscription"
+      description="Dates en présentiel en Île-de-France — inscription après confirmation des places."
+      tone="white"
+      icon={CalendarDays}
+    >
+      {body}
     </TrainingSection>
   );
 }

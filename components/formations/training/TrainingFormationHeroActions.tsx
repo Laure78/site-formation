@@ -19,7 +19,7 @@ type Props = {
   /** Encadré format court : bouton programme seul (réf. NIV-02). */
   variant?: 'full' | 'programme-only';
   /** Hero catalogue : visio + programme (défaut), programme + devis, ou devis + PDF (NIV-02). */
-  ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
+  ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme' | 'devis-visio';
   /** Libellé du bouton PDF — défaut : « Télécharger le programme ». */
   programmeCtaLabel?: string;
 };
@@ -60,6 +60,22 @@ export function TrainingFormationHeroActions({
 
   if (variant === 'programme-only') {
     return <div className={cn('flex', className)}>{programmeButton}</div>;
+  }
+
+  if (ctaMode === 'devis-visio') {
+    return (
+      <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap', className)}>
+        <CtaDevis
+          href={trainingDevisHref(formationTitle)}
+          className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 w-full items-center justify-center px-5 py-3 sm:w-auto`}
+        />
+        <CtaVisio
+          src={ctaSrc}
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 sm:w-auto"
+          leadingAdornment={<Calendar className="h-4 w-4 shrink-0" aria-hidden />}
+        />
+      </div>
+    );
   }
 
   if (ctaMode === 'devis-programme') {

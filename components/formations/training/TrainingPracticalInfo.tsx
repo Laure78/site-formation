@@ -6,13 +6,20 @@ type Props = {
   programmeRef: string;
   publicCible?: string;
   className?: string;
+  /** Si false, le simulateur reste affiché et le bloc Qualiopi est rendu ailleurs (fiche courte). */
+  showInfosPratiques?: boolean;
 };
 
 /**
  * Informations réglementaires Qualiopi — délègue à CatalogueInfosPratiques
  * (aucune section réglementaire n’est retirée).
  */
-export function TrainingPracticalInfo({ programmeRef, publicCible, className }: Props) {
+export function TrainingPracticalInfo({
+  programmeRef,
+  publicCible,
+  className,
+  showInfosPratiques = true,
+}: Props) {
   const formation = getFormationByCode(programmeRef);
   return (
     <>
@@ -26,12 +33,14 @@ export function TrainingPracticalInfo({ programmeRef, publicCible, className }: 
           </div>
         </section>
       ) : null}
-      <CatalogueInfosPratiques
-        programmeRef={programmeRef}
-        compact
-        publicCible={publicCible}
-        className={className}
-      />
+      {showInfosPratiques ? (
+        <CatalogueInfosPratiques
+          programmeRef={programmeRef}
+          compact
+          publicCible={publicCible}
+          className={className}
+        />
+      ) : null}
     </>
   );
 }

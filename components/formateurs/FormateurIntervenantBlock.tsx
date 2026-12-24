@@ -18,6 +18,8 @@ type Props = {
   /** Code catalogue NIV-* de la fiche. */
   formationCode: string;
   title?: string;
+  /** Sans enveloppe de section — déjà placé dans un volet. */
+  embedded?: boolean;
 };
 
 function IntervenantRow({ formateur }: { formateur: FormateurProfile }) {
@@ -53,12 +55,13 @@ function IntervenantRow({ formateur }: { formateur: FormateurProfile }) {
 export function FormateurIntervenantBlock({
   formationCode,
   title = 'Les formateurs qui peuvent animer cette formation',
+  embedded = false,
 }: Props) {
   const formateurs = getFormateursForFormationCode(formationCode);
   if (formateurs.length === 0) return null;
 
-  return (
-    <TrainingSection id={TRAINING_ANCHOR.formateurs} title={title} tone="white">
+  const body = (
+    <>
       <p className="mb-8 text-sm leading-relaxed text-ofc-ink-muted">
         Selon les dates et lieux, l’un de ces intervenants peut animer votre session — confirmation
         lors de la planification, sans engagement sur une affectation précise à l’avance.
@@ -75,6 +78,14 @@ export function FormateurIntervenantBlock({
           Nos formateurs
         </Link>
       </p>
+    </>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <TrainingSection id={TRAINING_ANCHOR.formateurs} title={title} tone="white">
+      {body}
     </TrainingSection>
   );
 }

@@ -15,6 +15,7 @@ import {
   QUALIOPI_EVALUATION_STANDARD,
   QUALIOPI_METHODES_STANDARD,
 } from '@/lib/qualiopi-info';
+import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
 import { getFormationCatalogueByRef } from '@/lib/formations-catalogue-display';
 import type { InfosPratiquesFormation } from '@/lib/infos-pratiques-types';
 import { assertInfosPratiquesCompletes } from '@/lib/assert-infos-pratiques';
@@ -133,6 +134,14 @@ export const PREREQUIS_NIV02 =
 export const MODALITES_ACCES_NIV02 = MODALITES_ACCES_CATALOGUE;
 
 export const DELAI_ACCES_NIV02 = DELAI_ACCES_CATALOGUE_15_JOURS;
+
+/** Méthodes NIV-02 — moyens techniques alignés sur le prérequis d’abonnement professionnel. */
+export const METHODES_NIV02 = [
+  `Formation animée en présentiel par une formatrice experte IA × BTP — ${MODALITE_FORMATIONS_PRESENTIEL}`,
+  'Pédagogie active : exposés courts, démonstrations, exercices guidés et cas concrets sur documents métier.',
+  'Supports pédagogiques remis selon convention (PDF, trames, prompts).',
+  'Moyens techniques : ordinateur par participant, connexion internet, abonnement professionnel à l’outil utilisé pendant la session (Claude Pro avec Cowork installé) — non inclus dans le tarif.',
+] as const;
 
 export const LICENCE_CLAUDE_NIV03 =
   'Licence Claude payante obligatoire (Pro ou Team), une par participant, payée par l\'entreprise, non incluse dans le tarif.';
@@ -495,7 +504,9 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
         ? [...METHODES_NIV10]
         : code === 'NIV-09'
           ? [...METHODES_NIV09]
-          : [...QUALIOPI_METHODES_STANDARD],
+          : code === 'NIV-02'
+            ? [...METHODES_NIV02]
+            : [...QUALIOPI_METHODES_STANDARD],
     modalitesEvaluation:
       code === 'NIV-12'
         ? [...EVALUATION_NIV12]

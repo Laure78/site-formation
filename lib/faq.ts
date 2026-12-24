@@ -864,7 +864,7 @@ export const FAQ_FORMATION_IA_APPELS_OFFRES_LANDING: FAQItem[] = [
   {
     q: "La formation est-elle adaptée aux TPE (moins de 10 salariés) ?",
     a:
-      "Oui. Les exemples et cas pratiques sont calibrés pour des PME de 5 à 50 salariés. Les participants de très petites entreprises apportent souvent leurs propres DCE en cours pour travailler directement sur leur situation réelle. Principe : 100 % pratique, zéro théorie inutile.",
+      `Oui. Les exemples et cas pratiques sont calibrés pour des PME de 5 à 50 salariés. Les participants de très petites entreprises apportent souvent leurs propres DCE en cours pour travailler directement sur leur situation réelle. La session est un atelier pratique de ${dureeCatalogueParCode('NIV-02')} sur un dossier fil rouge.`,
   },
   {
     q: "Combien de temps après la formation peut-on appliquer la méthode ?",

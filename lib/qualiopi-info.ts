@@ -214,7 +214,14 @@ export function getInfosQualiopiForCatalogue(ref: string): InfosQualiopiProps {
     delaiAcces: QUALIOPI_DELAI_ACCES_EXACT,
     tarifInter: tarifs.inter,
     tarifIntra: tarifs.intra,
-    methodes: QUALIOPI_METHODES_STANDARD,
+    methodes: isNiv02
+      ? [
+          QUALIOPI_METHODES_STANDARD[0],
+          QUALIOPI_METHODES_STANDARD[1],
+          QUALIOPI_METHODES_STANDARD[2],
+          'Moyens techniques : ordinateur par participant, connexion internet, abonnement professionnel à l’outil utilisé pendant la session (Claude Pro avec Cowork installé) — non inclus dans le tarif.',
+        ]
+      : QUALIOPI_METHODES_STANDARD,
     evaluation: [...evaluationPourCatalogue(code)],
     handicap: QUALIOPI_HANDICAP_STANDARD,
     lastUpdated: formation.programmeUpdatedAt,
