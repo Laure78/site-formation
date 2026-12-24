@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/AccueilHeroSection';
+import { AvisAccueil } from '@/components/landing/accueil/AvisAccueil';
 import {
   AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
@@ -85,6 +86,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <AccueilHeroSection />
+      <AvisAccueil />
       <NextAvailabilityBlock />
       <AccueilChoixSection />
       <AccueilExemple />
