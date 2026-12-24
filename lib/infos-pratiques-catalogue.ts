@@ -98,7 +98,7 @@ const PREREQUIS_NIV01 =
   'Savoir utiliser un ordinateur et un smartphone. Bonne maîtrise du français écrit et oral. Aucune pratique préalable de l\'IA ni abonnement payant : les versions gratuites suffisent. Un compte payant (Claude Pro, ChatGPT Plus) est seulement recommandé pour la suite — non inclus dans le tarif.';
 
 export const PREREQUIS_NIV13 =
-  'Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils : Make ; Claude Code ou Codex selon le prototype — accès et licences vérifiés avant la session, non inclus dans le tarif.';
+  'Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils, non inclus dans le tarif : un abonnement payant à Claude ou à ChatGPT (Claude Code ou Codex selon le prototype) et un compte Make. Accès vérifiés avant la session.';
 
 export const PREREQUIS_NIV14 =
   'Savoir utiliser ChatGPT ou Claude et identifier clairement une tâche répétitive à automatiser. Apporter un ordinateur, une description de processus et des exemples anonymisés ou fictifs. Outils : compte Make actif — accès vérifiés avant la session, non inclus dans le tarif.';
@@ -565,7 +565,7 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
 export function getFormationOutilsAbonnementsAvantDevis(ref: string): string {
   switch (ref) {
     case 'NIV-13':
-      return 'Outils : ordinateur, compte Make, accès Claude Code ou Codex selon le prototype — non inclus dans le tarif, à vérifier avant la session. Atelier sur données anonymisées ou fictives ; validation humaine avant tout envoi ou engagement.';
+      return 'Outils : ordinateur, compte Make, abonnement payant à Claude ou à ChatGPT (Claude Code ou Codex selon le prototype) — non inclus dans le tarif, accès vérifiés avant la session. Atelier sur données anonymisées ou fictives ; validation humaine avant tout envoi ou engagement.';
     case 'NIV-14':
       return 'Outils : ordinateur, messagerie professionnelle, compte Make actif (modules utilisés en session) — non inclus dans le tarif. Atelier sur données anonymisées ; validation humaine avant tout envoi ou mise à jour automatisée.';
     case 'NIV-01':

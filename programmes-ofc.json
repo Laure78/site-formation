@@ -1270,7 +1270,7 @@
     "pratique": "70 % pratique / 30 % apports méthodologiques",
     "financement": "OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation",
     "public": "Dirigeants, conducteurs de travaux, chargés d'affaires et fonctions support des PME du bâtiment et des travaux publics",
-    "prerequis": "Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils : Make ; Claude Code ou Codex selon le prototype — accès et licences vérifiés avant la session, non inclus dans le tarif.",
+    "prerequis": "Savoir utiliser ChatGPT ou Claude et avoir déjà construit ou testé une automatisation simple. Apporter un ordinateur, un processus décrit et quelques exemples anonymisés ou fictifs. Outils, non inclus dans le tarif : un abonnement payant à Claude ou à ChatGPT (Claude Code ou Codex selon le prototype) et un compte Make. Accès vérifiés avant la session.",
     "objectifs": [
       "Choisir un processus répétitif et déterminer son niveau d'autonomie",
       "Définir la mission de l'agent, ses sources, ses outils et ses limites",
@@ -1413,7 +1413,7 @@
       "Évaluation des acquis à travers le projet réalisé par le participant (cadrage, prototype, tests et corrections) ; présentation de la production en fin de formation.",
       "Questionnaire de satisfaction en fin de formation ; enquête à froid à 3 mois. Feuille d'émargement ; certificat de réalisation."
     ],
-    "mise_a_jour": "14/12/2026"
+    "mise_a_jour": "24/12/2026"
   },
   {
     "reference": "NIV-14",

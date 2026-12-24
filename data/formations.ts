@@ -151,7 +151,7 @@ export const FORMATIONS: readonly Formation[] = [
     casUsage: 'Agents IA — relances devis, actions CR, demandes d’intervention',
     pdfProgramme: '/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf',
     programmeVersion: 'Référence NIV-13',
-    programmeUpdatedAt: '14/12/2026',
+    programmeUpdatedAt: '24/12/2026',
     image: '/images/formations/carte-agents-ia-autonomes-btp.webp',
   },
   {
