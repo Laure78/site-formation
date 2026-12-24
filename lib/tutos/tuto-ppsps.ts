@@ -41,7 +41,7 @@ export const TUTO_PPSPS: TutoData = {
     'Créer un skill PPSPS — tuto offert PDF gratuit, formation IA pour le BTP',
 
   publishedAt: '2026-05-09',
-  updatedAt: '2026-05-09',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     "Génère ton PPSPS BTP complet (30-40 pages) à partir de 10 lignes de description chantier : 8 chapitres réglementaires R4532-56 à R4532-77, EPI, EPC, procédures d'urgence, prêt pour le coordinateur SPS.",
@@ -314,7 +314,7 @@ Génère le PPSPS complet en Word. Inclus la table des matières, l'organigramme
     },
     {
       q: 'Mes données chantier sont-elles confidentielles ?',
-      a: "Sur le plan Claude Pro, Anthropic ne réutilise pas tes données pour entraîner ses modèles. Les éléments sensibles que tu uploades (organigramme, coordonnées, anciens PPSPS) restent dans ton compte. Pour les données client très sensibles, tu peux anonymiser dans le prompt et compléter manuellement dans le Word généré.",
+      a: "Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d'amélioration des modèles est désactivé. S'il est activé, tes conversations peuvent servir à entraîner les modèles. Pour les éléments sensibles (organigramme, coordonnées, anciens PPSPS, données client), anonymise dans le prompt et complète à la main dans le Word généré.",
     },
   ],
 

@@ -40,7 +40,7 @@ export const TUTO_TRI_DCE_CLAUDE_CHROME: TutoData = {
     'Tuto Claude in Chrome — veille DCE BOAMP automatique chaque matin, par Laure Olivié',
 
   publishedAt: '2026-05-09',
-  updatedAt: '2026-05-09',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     "Installe Claude in Chrome et programme une veille DCE automatique chaque matin sur BOAMP, PLACE, AWS. Tu reçois 3 à 5 DCE pertinents par jour au lieu d'en filtrer 50 à la main.",
@@ -292,7 +292,7 @@ Ré-enregistre la nouvelle version sous le même nom.`,
     },
     {
       q: 'Mes données BOAMP sont-elles confidentielles ?',
-      a: "Le BOAMP est une plateforme publique — toutes les fiches que Claude lit sont accessibles à n'importe qui. Aucun risque de confidentialité particulier. Pour les plateformes privées (extranet client), Claude lit ce que tu vois avec ta session, mais Anthropic ne réutilise pas ces données pour entraîner ses modèles sur les plans payants.",
+      a: "Le BOAMP est une plateforme publique — toutes les fiches que Claude lit sont accessibles à n'importe qui. Aucun risque de confidentialité particulier. Pour les plateformes privées (extranet client), Claude lit ce que tu vois avec ta session : vérifie que le client et la plateforme l'autorisent. Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d'amélioration des modèles est désactivé. S'il est activé, tes conversations peuvent servir à entraîner les modèles.",
     },
     {
       q: 'Et si la plateforme change son interface ?',

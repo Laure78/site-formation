@@ -136,7 +136,7 @@ export function buildClaudeAiBtpJsonLdGraph(): Record<string, unknown> {
         name: 'Les données de chantier confiées à Claude sont-elles confidentielles ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "L'abonnement Claude Pro ne transmet pas les données des conversations pour l'entraînement des modèles. Désactivez l'option Améliorer le modèle dans les paramètres. Pour les données sensibles, anonymisez les éléments confidentiels avant soumission.",
+          text: "Cela dépend de votre offre et de vos réglages. Avec un compte gratuit, Pro ou Max, vos conversations peuvent servir à améliorer les modèles si le réglage correspondant est activé : désactivez-le dans les paramètres de confidentialité. Avec l'offre Team, vos contenus ne servent pas à entraîner les modèles par défaut. Pour les données sensibles (prix de revient, marges, données personnelles de sous-traitants), anonymisez les éléments confidentiels avant soumission.",
         },
       },
       {

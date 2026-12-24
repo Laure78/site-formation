@@ -37,7 +37,7 @@ export const TUTO_SKILL_METRE_EXCEL_OFC: TutoData = {
     'Créer un skill métré Excel — tuto offert PDF gratuit, formation IA pour le BTP',
 
   publishedAt: '2026-09-02',
-  updatedAt: '2026-09-02',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     'Crée un skill Claude qui produit un classeur Excel de métré par lot : formules visibles, coefficients de pertes, récap DPGF et onglet points à vérifier — 45 minutes au lieu de 1 à 2 jours.',
@@ -317,7 +317,7 @@ onglet « points à vérifier » avec les quantités estimées et les incohéren
     },
     {
       q: 'Mes plans et mes ratios sont-ils confidentiels ?',
-      a: 'Avec un abonnement Claude Pro ou Team, tes conversations ne servent pas à entraîner les modèles par défaut, et tu peux supprimer les échanges à tout moment. Bonne pratique : anonymise le maître d\'ouvrage sur les dossiers sensibles, et ne mets jamais de données personnelles (salariés, sous-traitants) dans un métré.',
+      a: 'Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d\'amélioration des modèles est désactivé. S\'il est activé, tes conversations peuvent servir à entraîner les modèles. Avec l\'offre Team, tes contenus ne servent pas à entraîner les modèles par défaut. Bonne pratique : anonymise le maître d\'ouvrage sur les dossiers sensibles, et ne mets jamais de données personnelles (salariés, sous-traitants) dans un métré.',
     },
     {
       q: 'Mon métier a plusieurs types de chantiers très différents : un seul skill ?',

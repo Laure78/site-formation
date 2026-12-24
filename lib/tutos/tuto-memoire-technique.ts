@@ -40,7 +40,7 @@ export const TUTO_MEMOIRE_TECHNIQUE: TutoData = {
     'Tuto Skill Mémoire Technique BTP — assistant rédaction Claude appels d\'offres, par Laure Olivié',
 
   publishedAt: '2026-05-09',
-  updatedAt: '2026-05-09',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     "Crée un skill Claude qui rédige automatiquement tes mémoires techniques BTP : 11 sections classiques, méthodologie, QSE, références. Divise ton temps de rédaction par 5.",
@@ -328,7 +328,7 @@ Et change le ton de la section "valeur ajoutée" : je ne veux pas du tout sonner
     },
     {
       q: 'Mes données sont-elles confidentielles ?',
-      a: "Anthropic, l'éditeur de Claude, ne réutilise pas tes données pour entraîner ses modèles si tu es en plan payant. Évite quand même d'y mettre des données nominatives sensibles (numéros de sécu, infos médicales).",
+      a: "Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d'amélioration des modèles est désactivé. S'il est activé, tes conversations peuvent servir à entraîner les modèles. Dans tous les cas, évite d'y mettre des données nominatives sensibles (numéros de sécu, infos médicales).",
     },
     {
       q: 'Combien de temps ça prend pour créer le skill ?',

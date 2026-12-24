@@ -40,7 +40,7 @@ export const TUTO_ANALYSE_DCE: TutoData = {
     'Tuto Skill Analyse DCE — fiche standardisée 220 pages en 3 min avec Claude, par Laure Olivié',
 
   publishedAt: '2026-05-09',
-  updatedAt: '2026-05-09',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     "Analyse complète d'un DCE en 3 minutes au lieu de 4 heures : fiche standardisée 8 rubriques, critères, pénalités, qualifications + avis Go / No Go argumenté. Pour décider vite et bien.",
@@ -290,7 +290,7 @@ Génère ma fiche d'analyse standardisée. Cite la page exacte du DCE pour chaqu
     },
     {
       q: 'Mes données sont-elles confidentielles ?',
-      a: "Sur Claude Pro, Anthropic ne réutilise pas tes données pour entraîner ses modèles. Pour les DCE de marchés sensibles (défense, santé, sites SEVESO), vérifie quand même que le règlement de consultation autorise l'usage d'outils IA externes — certains MOA l'interdisent explicitement.",
+      a: "Avec Claude Pro, vérifie dans les paramètres de confidentialité que le réglage d'amélioration des modèles est désactivé. S'il est activé, tes conversations peuvent servir à entraîner les modèles. Pour les DCE de marchés sensibles (défense, santé, sites SEVESO), vérifie quand même que le règlement de consultation autorise l'usage d'outils IA externes — certains MOA l'interdisent explicitement.",
     },
     {
       q: 'Combien de DCE puis-je analyser par mois ?',
