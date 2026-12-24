@@ -145,7 +145,7 @@ export function ClaudeMoeArticleBody() {
           <strong className="text-[#1A1A1A]">Aller plus loin ?</strong> Ces méthodes sont
           travaillées sur vos propres dossiers en formation.{' '}
           <Link href={`${LINKS.prendreRdv}?src=blog-moe`} className={OFC_LINK}>
-            Prenez RDV
+            Prendre RDV
           </Link>
         </p>
       </blockquote>
@@ -246,7 +246,7 @@ export function ClaudeMoeArticleBody() {
           </Link>{' '}
           met en pratique ces usages en présentiel, en Île-de-France.{' '}
           <Link href={`${LINKS.prendreRdv}?src=blog-moe`} className={OFC_LINK}>
-            Prenez RDV
+            Prendre RDV
           </Link>
         </p>
       </blockquote>

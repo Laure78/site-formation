@@ -116,7 +116,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Exploitez l’écosystème Claude (Projects, Cowork, Skills, connecteurs) sur vos documents BTP — formation avancée distincte du parcours applications métier.',
     metaDescription:
-      `Formation Claude AI BTP (${dureeCatalogueParCode('NIV-04')}) : Projects, Skills métier, Cowork et connecteurs sur vos dossiers chantier. Présentiel IDF, Qualiopi. Prenez RDV.`,
+      `Formation Claude AI BTP (${dureeCatalogueParCode('NIV-04')}) : Projects, Skills métier, Cowork et connecteurs sur vos dossiers chantier. Présentiel IDF, Qualiopi. Prendre RDV.`,
     enBref: `La Formation Claude AI BTP apprend à structurer des Projets Claude, créer des Skills métier, déléguer la production documentaire à Cowork et connecter Claude à la messagerie et au drive. ${dureeCatalogueParCode('NIV-04')} en présentiel — ${QUALIOPI_MENTION}. Distincte du parcours applications métier BTP.`,
     publicTargets: [
       'Référents IA et responsables digitaux',
@@ -136,7 +136,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'CCTP, DPGF, DCE, comptes rendus, ordres de service, visas, situations, OPR et réserves : ChatGPT et Claude sur vos dossiers, en présentiel en Île-de-France.',
     metaDescription:
-      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour BET, économistes, MOE et OPC. Présentiel en IDF, Qualiopi. Prenez RDV.',
+      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour BET, économistes, MOE et OPC. Présentiel en IDF, Qualiopi. Prendre RDV.',
     enBref: formationMoeNiv05EnBref(),
     publicTargets: [
       'Maîtres d’œuvre de conception et d’exécution (MOE)',
@@ -280,7 +280,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME.',
     metaDescription:
-      'Formation agents IA BTP (14 h) : prototype Make testé en atelier sur relances de devis, CR chantier ou demandes. Présentiel IDF, Qualiopi. Prenez RDV.',
+      'Formation agents IA BTP (14 h) : prototype Make testé en atelier sur relances de devis, CR chantier ou demandes. Présentiel IDF, Qualiopi. Prendre RDV.',
     enBref: `Laure Olivié forme les PME du BTP au Niveau 3 · Approfondi (14 h sur 2 jours, dont 10 h de pratique, présentiel Île-de-France) : construire et tester un prototype d’agent IA (Make, Claude Code ou Codex) sur relances de devis, actions de CR ou demandes d’intervention, avec validation humaine. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV13_HT)} en session collective comme en intra.`,
     publicTargets: [
       'Dirigeants et chargés d’affaires de PME du BTP',

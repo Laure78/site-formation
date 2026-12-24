@@ -75,7 +75,7 @@ const SOMMAIRE = [
   { href: '#methode', label: 'Méthode en 3 étapes + 3 prompts' },
   { href: '#controle', label: 'Contrôle humain et confidentialité' },
   { href: '#faq', label: 'Questions fréquentes' },
-  { href: LINKS.prendreRdv, label: 'Prenez RDV' },
+  { href: LINKS.prendreRdv, label: 'Prendre RDV' },
 ];
 
 function CtaVisioBlock({

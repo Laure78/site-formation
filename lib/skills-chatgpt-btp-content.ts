@@ -9,7 +9,7 @@
 export const SKILLS_CHATGPT_BTP_META = {
   title: 'Skills ChatGPT BTP : tutoriel et 6 modèles | Laure Olivié',
   description:
-    'Skills ChatGPT BTP : tutoriel PDF et 6 modèles pour budget, fournisseurs, factures et sécurité. Présentiel Île-de-France, Qualiopi. Prenez RDV.',
+    'Skills ChatGPT BTP : tutoriel PDF et 6 modèles pour budget, fournisseurs, factures et sécurité. Présentiel Île-de-France, Qualiopi. Prendre RDV.',
   h1: 'Créez vos Skills ChatGPT pour le BTP. Des modèles prêts à adapter.',
   schemaName: 'Skills ChatGPT BTP : tutoriel et 6 modèles',
   eyebrow: 'Ressources gratuites · Skills ChatGPT BTP',

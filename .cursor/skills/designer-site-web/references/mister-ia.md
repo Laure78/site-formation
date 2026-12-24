@@ -12,7 +12,7 @@ Relire cette page (accueil + une fiche formation) avant une refonte hero / landi
 
 - Plein viewport, **dégradé sombre → bleu**, typo blanche très grande (poids 400, éditorial).
 - Nav **transparente** sur le hero (logo + liens clairs), qui passe **navy sur fond blanc** au scroll.
-- Accroche courte + paragraphe + **un** CTA fort (« Prendre rendez-vous » chez eux → chez nous : `CtaVisio` « Prenez RDV »).
+- Accroche courte + paragraphe + **un** CTA fort (« Prendre rendez-vous » chez eux → chez nous : `CtaVisio` « Prendre RDV »).
 - **Décision Laure (13/12/2026) :** le hero OFC reste **clair** (dégradé `#EAF3FF` → blanc). On reprend l’air et la typo, **pas** le fond sombre cinématique. Animer mieux le hero existant.
 
 ### Chiffres + confiance

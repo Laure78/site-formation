@@ -12,7 +12,7 @@ Routes typiques : `/espace-apprenant`, `/admin`, `/espace-formateurs`, auth.
 - **Couleur** : mêmes tokens OFC (`#377CF3`), fond canvas, cartes bordées — pas de hero dégradé, pas de photo chantier.
 - **Motion** : minimale (hover, drawer, toasts). Pas de reveal au scroll sur chaque ligne.
 - **SEO** : pages souvent `noindex` — loaders client OK ; tableaux paginés OK.
-- **CTA marketing** (`CtaVisio` / « Prenez RDV ») : **absents** de l’outil.
+- **CTA marketing** (`CtaVisio` / « Prendre RDV ») : **absents** de l’outil.
 
 ## À faire
 

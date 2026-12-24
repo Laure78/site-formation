@@ -33,7 +33,7 @@ const PAGE_INNER = OFC_SECTION_INNER;
 const META_TITLE = 'Formateur IA BTP sur vos documents';
 /** 149 car. — intention « choisir un formateur / une session », distincte de /a-propos */
 const META_DESCRIPTION =
-  'Formateur IA BTP en Île-de-France : sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Méthode et documents réels. Prenez RDV découverte.';
+  'Formateur IA BTP en Île-de-France : sessions sur devis, DCE et chantier. Qualiopi OFC, présentiel. Méthode et documents réels. Prendre RDV découverte.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

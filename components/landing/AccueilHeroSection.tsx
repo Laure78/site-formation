@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
 import { LINKS } from '@/lib/internal-links';
@@ -33,35 +34,33 @@ export function AccueilHeroSection() {
           {' '}
           <span className={styles.heroTitleLine2}>{ACCUEIL_HERO_H1_LINE2}</span>
         </h1>
-        <div className={styles.heroGrid}>
-          <div>
-            <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
-            <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
-            <div className={styles.actions}>
-              <Link className={styles.mainBtn} href={LINKS.formations} data-cta="voir-formations">
-                Découvrir les formations
-              </Link>
-              <CtaVisio
-                src="accueil-hero"
-                variant="secondary"
-                className={styles.outline}
-              />
-            </div>
-          </div>
-          <div className={`${styles.heroMedia} ofc-media-frame overflow-hidden rounded-[12px]`}>
-            <Image
-              className={`${styles.heroImage} ofc-media-zoom`}
-              src={photo.src}
-              width={photo.width}
-              height={photo.height}
-              alt={photo.alt}
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 899px) 94vw, (max-width: 1280px) 44vw, 610px"
+        <div className={styles.heroCopy}>
+          <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
+          <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
+          <div className={`${styles.actions} ${styles.heroActions}`}>
+            <CtaDevis className={styles.mainBtn} />
+            <CtaVisio
+              src="accueil-hero"
+              variant="secondary"
+              className={styles.outline}
             />
           </div>
         </div>
-        <HeroReassuranceBanner />
+        <div className={styles.heroProof}>
+          <HeroReassuranceBanner />
+        </div>
+        <div className={`${styles.heroMedia} ofc-media-frame overflow-hidden rounded-[12px]`}>
+          <Image
+            className={`${styles.heroImage} ofc-media-zoom`}
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 899px) 94vw, (max-width: 1280px) 44vw, 610px"
+          />
+        </div>
       </div>
     </section>
   );

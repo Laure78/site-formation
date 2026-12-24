@@ -278,7 +278,7 @@ export const FORMATION_IA_METIER_PEINTRE: FormationIaMetierBtpConfig = {
   h1: 'Formation IA peintre bâtiment. Des usages concrets sur finitions et DTU 59.',
   metaTitle: 'Formation IA peintre bâtiment — devis, supports, DTU 59',
   metaDescription:
-    'Formation IA peintre BTP en présentiel IDF : devis par pièce, DTU 59 et mémoires techniques. Qualiopi, Constructys selon éligibilité. Prenez RDV découverte.',
+    'Formation IA peintre BTP en présentiel IDF : devis par pièce, DTU 59 et mémoires techniques. Qualiopi, Constructys selon éligibilité. Prendre RDV découverte.',
   keywords: [
     'formation IA peintre bâtiment',
     'formation IA peintre BTP',
@@ -539,7 +539,7 @@ export const FORMATION_IA_METIER_MENUISIER: FormationIaMetierBtpConfig = {
   metaTitle: 'Formation IA menuiserie ext. et agencement',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA menuiserie extérieure : devis, CCTP, offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Prenez RDV.',
+    'Formation IA menuiserie extérieure : devis, CCTP, offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Prendre RDV.',
   keywords: [
     'formation IA entreprise de menuiserie',
     'formation IA menuiserie intérieure',

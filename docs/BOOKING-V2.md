@@ -12,7 +12,7 @@
 5. Admin → Rendez-vous → Paramètres → Connecter Google Agenda.
 6. Vérifier les horaires dans `/admin/disponibilites` (ne pas inventer de plages).
 
-Tant que la migration **et** Google ne sont pas prêts, `/prendre-rdv` conserve l’agenda Calendly déjà en service. Les boutons « Prenez RDV » restent des liens HTML vers `/prendre-rdv`.
+Tant que la migration **et** Google ne sont pas prêts, `/prendre-rdv` conserve l’agenda Calendly déjà en service. Les boutons « Prendre RDV » restent des liens HTML vers `/prendre-rdv`.
 
 Aperçu local de l’interface (jamais en production) : `/prendre-rdv?widget=1`. Aucune réservation réelle n’est créée dans cet aperçu.
 

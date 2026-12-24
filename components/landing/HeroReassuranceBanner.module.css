@@ -1,6 +1,6 @@
 /* Bandeau hero — grille filets 1 px, fond blanc, sans cartes. */
 .banner {
-  margin-top: clamp(1.35rem, 3vw, 2rem);
+  margin-top: 0;
   overflow: hidden;
   background: #fff;
   border: 1px solid #d5deea;
@@ -223,9 +223,20 @@
   }
 }
 
+@media (max-width: 767px) {
+  .cell {
+    min-height: 0;
+    padding: 0.75rem 0.7rem;
+  }
+
+  .googleLink {
+    gap: 0.35rem;
+  }
+}
+
 @media (max-width: 374px) {
   .cell {
-    padding: 0.9rem 0.7rem;
+    padding: 0.7rem 0.65rem;
   }
 
   .figure {

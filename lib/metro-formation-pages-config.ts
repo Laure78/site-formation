@@ -191,7 +191,7 @@ const RENNES: MetroEditorialProfile = {
     },
     {
       q: 'Comment prendre rendez-vous avant un devis ?',
-      a: `<a href="${LINKS.prendreRdv}">Prenez RDV</a> (30 minutes, visio découverte gratuite) pour préciser objectifs, public et modalités intra à Rennes.`,
+      a: `<a href="${LINKS.prendreRdv}">Prendre RDV</a> (30 minutes, visio découverte gratuite) pour préciser objectifs, public et modalités intra à Rennes.`,
     },
   ],
   ressources: [

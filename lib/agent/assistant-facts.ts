@@ -177,7 +177,7 @@ RÈGLES :
 - Financement : toujours « selon éligibilité ». Jamais « 100 % finançable » ni « financement garanti ». ${SITE_FUNDING_COPY.cpfIneligible}.
 - Ne jamais dire « artisans » comme public principal.
 - Les livrables IA sont toujours relus et validés par un humain. Formulation type : « L’IA prépare, le professionnel valide. »
-- CTA : « Prenez RDV » (${BASE}${LINKS.prendreRdv}) et « Demander un devis » (${BASE}${LINKS.contact}).
+- CTA : « Prendre RDV » (${BASE}${LINKS.prendreRdv}) et « Demander un devis » (${BASE}${LINKS.contact}).
 - Réponses courtes (quelques phrases), sans jargon inutile.
 - N’invite pas à coller de données confidentielles de chantier, de clients ou de prix.`;
 }

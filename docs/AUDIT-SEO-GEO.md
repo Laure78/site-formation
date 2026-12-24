@@ -71,7 +71,7 @@ ACCUEIL (/)
 ├── Ressources (/ressources, /blog, tutos, guides, veille AO)
 ├── Expertise (/a-propos, /formateurs, /retours-formations)
 ├── Financement (/financement-formation + Constructys)
-└── Contact / Prenez RDV
+└── Contact / Prendre RDV
 ```
 
 **Arborescence « optimisée » :** inchangée structurellement — renforcement du maillage thématique MOE + présence sitemap des satellites, sans créer de nouvelles catégories.

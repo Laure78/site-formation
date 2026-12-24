@@ -320,7 +320,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       '8 modules : concevoir le prototype le jour 1, tester cinq situations et préparer la supervision le jour 2.',
     finalCtaTitle: 'Quel processus voulez-vous confier à un agent ?',
     finalCtaDescription:
-      'Prenez RDV pour cadrer le cas d’usage, ou téléchargez le programme 14 h. Présentiel en Île-de-France, session collective ou intra.',
+      'Prendre RDV pour cadrer le cas d’usage, ou téléchargez le programme 14 h. Présentiel en Île-de-France, session collective ou intra.',
     ctaSrcPrefix: 'formation-niv13-agents-ia',
     programmeTitleDefault: 'Programme détaillé — 8 modules · 14 h sur 2 jours',
     programmeFootnote14h: 'Durée totale : 14 h sur 2 jours (dont 10 h de pratique)',

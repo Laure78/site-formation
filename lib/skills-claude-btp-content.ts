@@ -31,7 +31,7 @@ export const SKILLS_CLAUDE_BTP_EN_BREF =
 export const SKILLS_CLAUDE_BTP_META = {
   title: 'Skills Claude BTP : créer ses assistants | Laure Olivié',
   description:
-    'Skills Claude BTP : six exemples à télécharger pour CCTP, comptes rendus et devis. Méthode d’import, présentiel Île-de-France, Qualiopi. Prenez RDV.',
+    'Skills Claude BTP : six exemples à télécharger pour CCTP, comptes rendus et devis. Méthode d’import, présentiel Île-de-France, Qualiopi. Prendre RDV.',
   h1: 'Skills Claude pour le BTP. Créez vos assistants métier.',
   schemaName: 'Skills Claude BTP : créer ses assistants métier',
   eyebrow: 'Ressources gratuites · Skills Claude BTP',
