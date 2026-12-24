@@ -36,7 +36,7 @@ function getDropdownPanelWidthPx(
   if (opts.hasMega && opts.formationsGridDual) return Math.min(usable, 640);
   if (opts.formationsPanel && opts.hasMega) return Math.min(usable, 896);
   if (opts.formationsPanel) return Math.min(usable, 448);
-  return Math.min(usable, 352);
+  return Math.min(usable, 392);
 }
 
 function triggerClass({

@@ -66,9 +66,9 @@ export function RessourcesGuidesPdfLibrary({
             id="ressources-featured-heading"
             className="mb-6"
             title="Les ressources à la une"
-            description="Trois guides incontournables pour utiliser l’IA au quotidien dans le BTP."
+            description="Guides conducteur de travaux, maîtrise d’œuvre, ChatGPT BTP et Claude BTP."
           />
-          <ul className="grid list-none gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <ul className="grid list-none gap-5 md:grid-cols-2 lg:gap-6">
             {featuredVisible.map((guide) => (
               <li key={`featured-${guide.href}`} className="min-w-0">
                 <RessourceGuideLibraryCard guide={guide} variant="featured" />

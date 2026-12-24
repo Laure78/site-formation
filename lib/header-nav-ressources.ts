@@ -11,6 +11,26 @@ import { LINKS } from '@/lib/internal-links';
 /** Entrées du menu déroulant Ressources (ordre d’affichage desktop + mobile). */
 export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
   {
+    href: LINKS.guideConducteurTravauxIaBtp,
+    label: 'Le guide du conducteur de travaux',
+    title: 'Guide IA conducteur de travaux — skills Claude et tutoriels chantier',
+  },
+  {
+    href: LINKS.guideMaitriseOeuvreIa,
+    label: 'Le guide du maître d’œuvre',
+    title: 'Guide maîtrise d’œuvre × IA — 12 missions classées IA, mixte ou humain',
+  },
+  {
+    href: LINKS.guideChatgptBtpConducteur,
+    label: 'Le guide ChatGPT BTP',
+    title: 'Le guide ChatGPT BTP — V9, 24 pages, prompts chantier',
+  },
+  {
+    href: LINKS.guideClaudeBtpConducteur,
+    label: 'Le guide Claude BTP',
+    title: 'Le guide Claude BTP — V9, 25 pages, CR, CCTP et skills',
+  },
+  {
     href: LINKS.ressourcesGuidesMetiers,
     label: 'Guides métier',
     title: 'Guides PDF et outils — section Tous les guides et outils',

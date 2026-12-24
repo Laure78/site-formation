@@ -12,7 +12,7 @@ function guideIdFromHref(href: string): string {
     .replace(/\//g, '-');
 }
 
-/** Trois guides « à la une » — ordre stable du hub. */
+/** Quatre guides « à la une » — ordre stable du hub. */
 export function getHubFeaturedGuides(): readonly RessourceGuideEntry[] {
   const guides = getGuidesLibraryEntries();
   const picked: RessourceGuideEntry[] = [];

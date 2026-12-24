@@ -139,18 +139,18 @@ export function getRessourcesGuidesByFonction(): readonly RessourceGuidesByFonct
 
 /**
  * Ordre d’affichage commercial — section hub `#guides-pdf` (« Tous les guides et outils »).
- * Les 3 premiers = première ligne desktop + ressources à la une.
+ * Les 4 premiers = ressources à la une.
  */
 export const GUIDE_LIBRARY_DISPLAY_ORDER = [
-  LINKS.guideIaBtp,
+  LINKS.guideConducteurTravauxIaBtp,
+  LINKS.guideMaitriseOeuvreIa,
   LINKS.guideChatgptBtpConducteur,
   LINKS.guideClaudeBtpConducteur,
-  LINKS.guideConducteurTravauxIaBtp,
+  LINKS.guideIaBtp,
   LINKS.guideRepondreAoBtpOfc2026,
   LINKS.guideChargeAffairesOfc,
   LINKS.guideDirigeantBtpOfc,
   LINKS.guideChefDeChantierOfc,
-  LINKS.guideMaitriseOeuvreIa,
   LINKS.guideAssistantsTravauxOfc,
   LINKS.guideRhBtpIaOfc,
   LINKS.guideClaudeBtpOfc,
@@ -179,7 +179,8 @@ export function getGuidesLibraryEntries(): readonly RessourceGuideEntry[] {
 
 /** Identifiants stables (`guideIdFromHref`) — bloc « Ressources à la une » (`#guides-pdf`). */
 export const RESSOURCES_GUIDES_FEATURED_IDS = [
-  'guide-ia-btp',
+  'guide-conducteur-de-travaux',
+  'guide-maitrise-oeuvre-ia',
   'guide-chatgpt-btp',
   'guide-claude-btp',
 ] as const;
@@ -285,7 +286,7 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
   {
     href: LINKS.guideConducteurTravauxIaBtp,
     pdfHref: LINKS.pdfPackConducteurTravauxOfc,
-    title: 'Guide conducteur de travaux',
+    title: 'Le guide du conducteur de travaux',
     promise:
       'Méthodes et prompts pour DCE, PPSPS, comptes rendus et DOE — à adapter à vos chantiers.',
     description:
@@ -375,7 +376,7 @@ export const RESSOURCES_GUIDES: readonly RessourceGuideEntry[] = [
   {
     href: LINKS.guideMaitriseOeuvreIa,
     pdfHref: LINKS.pdfGuideMoeIa,
-    title: 'Guide Maître d’Œuvre × IA',
+    title: 'Le guide du maître d’œuvre',
     promise:
       'Pilotez les missions MOE avec une méthode skills Claude — chaque livrable reste sous validation professionnelle.',
     description: '12 missions MOE classées IA, mixte ou humain — méthode skills Claude.',
