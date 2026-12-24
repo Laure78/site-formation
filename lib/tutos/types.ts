@@ -55,7 +55,14 @@ export const TUTO_CATEGORY_META: Record<
 
 /** Bloc de contenu rendu dans une section ou une étape de tuto. */
 export type TutoBlock =
-  | { kind: 'paragraph'; text: string }
+  | {
+      kind: 'paragraph';
+      text: string;
+      /** Lien interne optionnel, rendu avec next/link après `text`. */
+      link?: { href: string; label: string };
+      /** Texte après le lien, par exemple un point final. */
+      textAfter?: string;
+    }
   | { kind: 'h3'; text: string }
   | { kind: 'list'; items: string[] }
   | { kind: 'numberedList'; items: string[] }

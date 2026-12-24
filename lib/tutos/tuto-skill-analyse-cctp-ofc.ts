@@ -1,5 +1,6 @@
 import type { TutoData } from './types';
 import { RESSOURCES_MINIATURES } from '@/lib/ressources-miniatures';
+import { LINKS } from '@/lib/internal-links';
 
 export const TUTO_SKILL_ANALYSE_CCTP_OFC: TutoData = {
   slug: 'tuto-skill-analyse-cctp-ofc',
@@ -36,7 +37,7 @@ export const TUTO_SKILL_ANALYSE_CCTP_OFC: TutoData = {
     'Créer un skill Analyse CCTP — tuto offert PDF gratuit, formation IA pour le BTP',
 
   publishedAt: '2026-09-29',
-  updatedAt: '2026-09-29',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     'Crée un skill Claude qui dépouille un CCTP : exigences article par article, prescriptions produit, normes, points d’arrêt et croisement DPGF — 20 minutes au lieu d’une lecture en diagonale.',
@@ -58,6 +59,12 @@ export const TUTO_SKILL_ANALYSE_CCTP_OFC: TutoData = {
       kind: 'paragraph',
       text:
         'Le CCTP est la pièce qui dit ce que tu dois faire, avec quels produits et selon quelles règles. C’est aussi celle qui sera ressortie le jour où quelque chose ne va pas. Le devis fixe un prix ; le CCTP fixe une obligation.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Ce skill traite le CCTP. Pour croiser RC, CCAP et DPGF, consultez ',
+      link: { href: LINKS.iaAnalyseDce, label: "le guide d'analyse des pièces du DCE" },
+      textAfter: '.',
     },
     {
       kind: 'paragraph',

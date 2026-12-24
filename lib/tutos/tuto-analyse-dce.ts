@@ -1,5 +1,6 @@
 import type { TutoData } from './types';
 import { PHOTOS } from '@/lib/photos';
+import { LINKS } from '@/lib/internal-links';
 
 export const TUTO_ANALYSE_DCE: TutoData = {
   slug: 'tuto-analyse-dce',
@@ -40,7 +41,7 @@ export const TUTO_ANALYSE_DCE: TutoData = {
     'Tuto Skill Analyse DCE — fiche standardisée 220 pages en 3 min avec Claude, par Laure Olivié',
 
   publishedAt: '2026-05-09',
-  updatedAt: '2026-05-09',
+  updatedAt: '2026-12-24',
 
   cardSummary:
     "Analyse complète d'un DCE en 3 minutes au lieu de 4 heures : fiche standardisée 8 rubriques, critères, pénalités, qualifications + avis Go / No Go argumenté. Pour décider vite et bien.",
@@ -62,6 +63,12 @@ export const TUTO_ANALYSE_DCE: TutoData = {
       kind: 'paragraph',
       text:
         "Un DCE de 220 pages, c'est 4 heures de lecture. Et tu as déjà 3 autres dossiers en cours. Sur les 47 DCE qui sortent dans le mois, tu ne peux pas tous les lire.",
+    },
+    {
+      kind: 'paragraph',
+      text: 'Avant de créer votre skill, relisez ',
+      link: { href: LINKS.iaAnalyseDce, label: "les étapes d'une analyse de DCE avec l'IA" },
+      textAfter: '.',
     },
     {
       kind: 'paragraph',

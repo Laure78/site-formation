@@ -1637,7 +1637,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       'Analyser un CCTP avec l’IA : méthode en 20 minutes pour extraire normes, risques et manques. ChatGPT BTP, sous relecture. Réservez votre visio découverte.',
     date: '2026-04-10',
-    dateModified: '2026-12-18',
+    dateModified: '2026-12-24',
     keywords: [
       'analyse CCTP IA',
       'CCTP appel d\'offres BTP',
@@ -1668,6 +1668,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         title: 'La réalité du terrain',
         content:
           'Un CCTP courant compte souvent entre 30 et 150 pages. Sur les marchés publics volumineux, le DCE complet (CCTP, CCAP, règlement de consultation, plans, annexes) dépasse fréquemment 400 à 500 pages. Beaucoup de chargés d’affaires et de conducteurs de travaux lisent le CCTP de façon linéaire : efficace pour se faire une culture du projet, moins pour repérer vite les points qui impactent chiffrage et risques.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Le CCTP se lit avec les autres pièces du marché : voyez comment [analyser un DCE complet avec l\'IA](/ia-analyse-dce-btp).',
       },
       {
         type: 'list',
