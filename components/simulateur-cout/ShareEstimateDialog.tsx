@@ -28,15 +28,21 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const recapRef = useRef<HTMLTextAreaElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const texte = buildDirectionShareText(resultat);
   const dateLabel = new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'long',
   }).format(new Date());
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setCopied(false);
+      setCopyFailed(false);
+      return;
+    }
     previouslyFocused.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
@@ -154,6 +160,7 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
           <label className="block">
             <span className="mb-1 block font-medium text-[#0b1f4d]">Récapitulatif</span>
             <textarea
+              ref={recapRef}
               readOnly
               value={texte}
               className="min-h-48 w-full rounded-lg border border-[#cbd5e1] p-3 text-sm"
@@ -166,12 +173,40 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
             type="button"
             className="inline-flex min-h-11 items-center justify-center rounded-[8px] bg-[#377cf3] px-4 text-sm font-semibold text-white"
             onClick={async () => {
-              await navigator.clipboard.writeText(texte);
-              setCopied(true);
+              const markCopied = () => {
+                setCopied(true);
+                setCopyFailed(false);
+              };
+              try {
+                await navigator.clipboard.writeText(texte);
+                markCopied();
+                return;
+              } catch {
+                const field = recapRef.current;
+                if (field) {
+                  field.focus();
+                  field.select();
+                  try {
+                    if (document.execCommand('copy')) {
+                      markCopied();
+                      return;
+                    }
+                  } catch {
+                    /* copie manuelle via le champ */
+                  }
+                }
+                setCopyFailed(true);
+              }
             }}
           >
             {copied ? 'Récapitulatif copié' : 'Copier le récapitulatif'}
           </button>
+          {copyFailed ? (
+            <p className="w-full text-sm text-[#0b1f4d]" role="status">
+              La copie automatique n’a pas abouti. Sélectionnez le récapitulatif ci-dessus pour le
+              copier.
+            </p>
+          ) : null}
           <a
             href={buildDirectionMailto(resultat)}
             className="inline-flex min-h-11 items-center justify-center rounded-[8px] border border-[#0b1f4d] px-4 text-sm font-semibold text-[#0b1f4d]"
