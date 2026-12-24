@@ -16,8 +16,6 @@ import { FormationsCatalogueFaqSection } from '@/components/formations/catalogue
 import { FormationsCatalogueTerrainBar } from '@/components/formations/catalogue-2027/FormationsCatalogueTerrainBar';
 import { FormationsCatalogueBottomCta } from '@/components/formations/catalogue-2027/FormationsCatalogueBottomCta';
 import { buildFormationsPageUnifiedGraphJsonLd } from '@/lib/schema-formations-page-graph';
-import Link from 'next/link';
-import { LINKS } from '@/lib/internal-links';
 import { FormationsCatalogueMobileBarDeferred } from '@/components/formations/catalogue-2027/FormationsCatalogueMobileBarDeferred';
 import { GuideIaBtpEncart } from '@/components/guides/GuideIaBtpEncart';
 import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
@@ -68,13 +66,6 @@ export default function FormationsPage() {
       <FormationsCatalogueMaquetteHero />
 
       <div className="mx-auto max-w-[80rem] space-y-12 ofc-px pb-10 pt-8 md:space-y-14 lg:pb-12">
-        <p className="text-center text-sm text-slate-600">
-          <Link href={LINKS.datesEtLieux} className="font-semibold text-[#377CF3] hover:underline">
-            Dates et lieux des sessions collectives
-          </Link>
-          {' '}
-          — présentiel en Île-de-France.
-        </p>
         <FormationsIaDisponibles />
         <section aria-labelledby="catalogue-simulateur-title">
           <h2 id="catalogue-simulateur-title" className="sr-only">
