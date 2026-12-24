@@ -3,7 +3,7 @@ import { NIV13_PROGRAMME_MODULES } from '@/lib/formation-agents-ia-autonomes-btp
 
 export const NIV13_PEDAGOGICAL_METHODS = [
   '10 h de pratique sur 14 h — démonstrations courtes et ateliers guidés',
-  'Cas au choix : devis, CR de chantier ou demandes d’intervention',
+  'Cas au choix : devis, CR de chantier, demandes d’intervention ou factures fournisseurs',
   'Make pour relier les outils · Claude Code ou Codex selon le prototype',
   'Validation humaine avant toute action envoyée ou engagement contractuel',
 ] as const;

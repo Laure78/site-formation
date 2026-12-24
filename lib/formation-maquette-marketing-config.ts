@@ -297,7 +297,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       {
         icon: Zap,
         titre: 'Prototype testé',
-        texte: 'Un agent opérationnel sur votre cas (devis, CR ou demande d’intervention) dans un environnement de test.',
+        texte: 'Un agent opérationnel sur votre cas (devis, CR, demande d’intervention ou facture) dans un environnement de test.',
       },
       {
         icon: ClipboardList,

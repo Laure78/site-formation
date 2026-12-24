@@ -121,7 +121,7 @@ export const FORMATIONS: readonly Formation[] = [
     slug: 'agents-ia-autonomes-btp',
     titre: 'Construire ses agents IA pour le BTP',
     promesse:
-      'Construire et tester un prototype d’agent IA sur un processus BTP : relances de devis, actions de CR ou demandes d’intervention — validation humaine à chaque étape sensible.',
+      'Construire et tester un prototype d’agent IA sur un processus BTP : relances de devis, actions de CR, demandes d’intervention ou contrôle des factures — validation humaine à chaque étape sensible.',
     casUsageCourts: [
       'Relances de devis',
       'Actions extraites d’un CR',

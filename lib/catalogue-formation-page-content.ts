@@ -847,7 +847,7 @@ const NIV_13: CatalogueFormationPageContent = {
     },
   ],
   programIntro:
-    '14 h sur 2 jours (dont 10 h de pratique) · Make pour relier les outils · Claude Code ou Codex selon le prototype · un cas au choix parmi devis, CR ou demandes d’intervention.',
+    '14 h sur 2 jours (dont 10 h de pratique) · Make pour relier les outils · Claude Code ou Codex selon le prototype · un cas au choix parmi devis, CR, demandes d’intervention ou factures fournisseurs.',
   pdfHref: LINKS.pdfProgrammeAgentsIaBtpNiv13,
   programmeMethodsBullets: [...NIV13_PEDAGOGICAL_METHODS],
   programModules: programmeModulesFromOfc('NIV-13'),

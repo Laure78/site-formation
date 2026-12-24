@@ -281,7 +281,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME.',
     metaDescription:
       'Formation agents IA BTP (14 h, Niveau 3) : prototype Make testé en atelier, fiche de mission, grille de tests. Présentiel IDF, 620 € HT, Qualiopi.',
-    enBref: `Laure Olivié forme les PME du BTP au Niveau 3 · Approfondi (14 h sur 2 jours, dont 10 h de pratique, présentiel Île-de-France) : construire et tester un prototype d’agent IA (Make, Claude Code ou Codex) sur relances de devis, actions de CR ou demandes d’intervention, avec validation humaine. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV13_HT)} en session collective comme en intra.`,
+    enBref: `Laure Olivié forme les PME du BTP au Niveau 3 · Approfondi (14 h sur 2 jours, dont 10 h de pratique, présentiel Île-de-France) : construire et tester un prototype d’agent IA (Make, Claude Code ou Codex) sur relances de devis, actions de CR, demandes d’intervention ou contrôle des factures, avec validation humaine. ${QUALIOPI_MENTION}. ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV13_HT)} en session collective comme en intra.`,
     publicTargets: [
       'Dirigeants et chargés d’affaires de PME du BTP',
       'Conducteurs de travaux',

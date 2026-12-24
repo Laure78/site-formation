@@ -1,10 +1,11 @@
-import { Briefcase, HardHat, Headphones } from 'lucide-react';
+import { Briefcase, HardHat, Headphones, ReceiptText } from 'lucide-react';
 import { AGENTS_IA_METIER_CARDS } from '@/lib/formation-agents-ia-autonomes-btp-content';
 
 const ICONS: Record<(typeof AGENTS_IA_METIER_CARDS)[number]['id'], typeof Briefcase> = {
   devis: Briefcase,
   chantier: HardHat,
   support: Headphones,
+  factures: ReceiptText,
 };
 
 export function Niv13AgentsMetierCards() {

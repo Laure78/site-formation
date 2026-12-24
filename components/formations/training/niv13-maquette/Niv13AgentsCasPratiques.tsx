@@ -16,11 +16,11 @@ export function Niv13AgentsCasPratiques() {
     >
       <div className="mx-auto max-w-[80rem] ofc-px">
         <h2 id="niv13-cas-pratiques-title" className="ofc-type-h2 text-[#101936]">
-          Trois cas pratiques au choix
+          Quatre cas pratiques au choix
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
           Chaque participant approfondit un cas sur des exemples anonymisés ou fictifs — devis,
-          compte rendu de chantier ou demande d’intervention.
+          compte rendu de chantier, demande d’intervention ou facture fournisseur.
         </p>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">

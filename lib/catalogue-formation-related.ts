@@ -27,7 +27,7 @@ function card(code: FormationCatalogueCode, teaser: string): RelatedCatalogueFor
 const RELATED_BY_REF: Record<FormationCatalogueCode, readonly RelatedCatalogueFormation[]> = {
   'NIV-01': [
     card('NIV-02', 'Analyser un DCE et structurer un mémoire technique.'),
-    card('NIV-13', 'Prototype d’agent IA testé — devis, CR de chantier ou demandes d’intervention.'),
+    card('NIV-13', 'Prototype d’agent IA testé — devis, CR de chantier, demandes d’intervention ou factures.'),
     card('NIV-04', 'Skills Claude, Projects et Cowork sur vos dossiers BTP.'),
     card('NIV-03', 'Suivi chantier, comptes rendus et DOE avec l’IA.'),
   ],

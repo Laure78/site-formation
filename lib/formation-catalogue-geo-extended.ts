@@ -359,7 +359,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     propresDossiers:
       'Oui — données d’exemple ou documents anonymisés. Aucun envoi client automatisé sans validation explicite.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 14 h sur 2 jours, dont 10 h de pratique — prototype d’agent testé (devis, CR ou demandes d’intervention au choix).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 14 h sur 2 jours, dont 10 h de pratique — prototype d’agent testé (devis, CR, demandes d’intervention ou factures au choix).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationAgentsIaAutonomesBtp, label: 'Formation agents IA autonomes BTP' },

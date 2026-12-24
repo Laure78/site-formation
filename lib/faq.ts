@@ -626,7 +626,7 @@ export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
   },
   {
     q: 'Quel cas pratique choisir en atelier ?',
-    a: 'Trois cas au choix : relances de devis (dirigeant ou chargé d’affaires), extraction d’actions depuis un CR de chantier (conducteur de travaux) ou qualification de demandes d’intervention (fonctions support). Chaque participant travaille sur des exemples anonymisés ou fictifs.',
+    a: 'Quatre cas au choix : relances de devis (dirigeant ou chargé d’affaires), extraction d’actions depuis un CR de chantier (conducteur de travaux), qualification de demandes d’intervention (fonctions support) ou contrôle des factures fournisseurs (administratif et comptabilité). Chaque participant travaille sur des exemples anonymisés ou fictifs.',
   },
   {
     q: 'Faut-il savoir programmer ?',

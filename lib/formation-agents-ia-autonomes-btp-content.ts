@@ -80,6 +80,27 @@ export const AGENTS_IA_CAS_METIER = [
       },
     ],
   },
+  {
+    id: 'factures',
+    label: 'Contrôle des factures',
+    title: 'Administratif et comptabilité',
+    summary:
+      'Comparer chaque facture fournisseur à la commande et au bon de livraison, puis signaler les écarts et les doublons.',
+    steps: [
+      {
+        label: 'Comparaison',
+        text: 'L’agent rapproche le produit, la quantité et le prix de la facture, de la commande et du bon de livraison.',
+      },
+      {
+        label: 'Alerte',
+        text: 'Il signale les écarts, les doublons, les pièces manquantes et tout changement de RIB, sans rien modifier.',
+      },
+      {
+        label: 'Validation',
+        text: 'Le responsable vérifie et décide. L’agent ne valide et ne paie aucune facture.',
+      },
+    ],
+  },
 ] as const;
 
 /** @deprecated Remplacé par `AGENTS_IA_CAS_METIER` — conservé pour imports historiques. */
