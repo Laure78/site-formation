@@ -346,7 +346,11 @@ export default function GuideMaitriseOeuvreIaPage() {
 
       <div className="ofc-band">
         <div className="ofc-section-inner">
-          <ProfilLandingComplements profile="moe-amo" src="guide-moe" variant="full" />
+          <ProfilLandingComplements
+            profile="moe-amo"
+            src="guide-moe"
+            variant="formations-cta"
+          />
         </div>
       </div>
 

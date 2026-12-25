@@ -225,6 +225,17 @@ function collectDocuments(): SiteSearchDocument[] {
   });
 
   pushDoc(docs, {
+    id: 'page-simulateur-roi',
+    title: 'Simulateur ROI formation IA BTP',
+    description:
+      'Estimer le temps potentiellement libéré par l’IA et le comparer aux coûts de formation et de déploiement.',
+    href: LINKS.simulateurRoiFormationIaBtp,
+    kind: 'outil',
+    keywords: 'simulateur roi retour investissement formation ia btp',
+    geo: 'Île-de-France',
+  });
+
+  pushDoc(docs, {
     id: 'page-chatgpt',
     title: FORMATION_CHATGPT_BTP_CONFIG.h1,
     description: FORMATION_CHATGPT_BTP_CONFIG.seo.description,

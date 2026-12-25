@@ -81,6 +81,14 @@ export default function SimulateurCoutFormationPage() {
 
       <div className="mx-auto max-w-6xl px-4 pt-8">
         <FormationCostCalculatorSection variant="full" headingLevel="h2" showTitle={false} />
+        <p className="mt-6 text-sm text-[#42526b]">
+          Après avoir estimé le budget pédagogique, vous pouvez le comparer à une valorisation
+          indicative du temps dans le{' '}
+          <Link href={LINKS.simulateurRoiFormationIaBtp} className={OFC_LINK}>
+            simulateur ROI
+          </Link>
+          . Aucun montant n’est transmis dans l’adresse de la page.
+        </p>
 
         <section className="mt-10 rounded-2xl border border-[#d7e5f7] bg-white p-5 md:p-7">
           <h2 className="font-display text-xl font-bold text-[#0b1f4d]">

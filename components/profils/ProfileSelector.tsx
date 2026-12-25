@@ -7,22 +7,23 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { ProfileSelectorAnalytics } from '@/components/profils/ProfileSelectorAnalytics';
-import { PROFILS_IA_BTP, type ProfilIaBtpIcon } from '@/lib/profils-ia-btp';
+import { Container } from '@/components/ui/Container';
+import { PROFILS_IA_BTP } from '@/lib/profils-ia-btp';
 import {
   OFC_CARD,
   OFC_CARD_ARROW,
+  OFC_EYEBROW,
   OFC_TYPE_H2,
   OFC_TYPE_H3,
   OFC_TYPE_LEAD,
 } from '@/lib/ofc-interaction-classes';
-import { OFC_EYEBROW } from '@/lib/ofc-interaction-classes';
 
-const ICONS: Record<ProfilIaBtpIcon, typeof Building2> = {
+const ICONS = {
   building2: Building2,
   usersRound: UsersRound,
   hardHat: HardHat,
   draftingCompass: DraftingCompass,
-};
+} as const;
 
 /** Section d’accueil — 4 cartes profil, contenu SEO rendu côté serveur. */
 export function ProfileSelector() {
@@ -33,7 +34,7 @@ export function ProfileSelector() {
       aria-labelledby="accueil-profils-title"
     >
       <ProfileSelectorAnalytics />
-      <div className="mx-auto w-[min(100%-2rem,var(--ofc-site-max-width,80rem))] py-[clamp(1.75rem,4vw,3rem)]">
+      <Container className="py-[clamp(1.75rem,4vw,3rem)]">
         <p className={`${OFC_EYEBROW} text-ofc-accent`}>Des formations adaptées à vos enjeux</p>
         <h2 id="accueil-profils-title" className={`${OFC_TYPE_H2} mt-3`}>
           Quel est votre projet IA ?
@@ -43,7 +44,7 @@ export function ProfileSelector() {
           votre entreprise.
         </p>
 
-        <ul className="mt-10 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 xl:grid-cols-4">
           {PROFILS_IA_BTP.map((profil) => {
             const Icon = ICONS[profil.icon];
             return (
@@ -51,7 +52,8 @@ export function ProfileSelector() {
                 <Link
                   href={profil.href}
                   data-profil-card={profil.id}
-                  className={`${OFC_CARD} group flex h-full min-h-[16.5rem] flex-col p-6 motion-reduce:transform-none motion-reduce:transition-none`}
+                  className={`${OFC_CARD} profil-selector-card group flex h-full flex-col p-6 motion-reduce:transform-none motion-reduce:transition-none`}
+                  style={{ minHeight: '20rem' }}
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] bg-ofc-accent-soft text-ofc-accent">
                     <Icon className="h-5 w-5" aria-hidden />
@@ -69,7 +71,7 @@ export function ProfileSelector() {
             );
           })}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

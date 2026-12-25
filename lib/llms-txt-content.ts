@@ -108,6 +108,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Pages clés
 - [Simulateur de tarif formation IA BTP](${BASE}${LINKS.simulateurCoutFormation}) : estimation indicative du budget pédagogique selon le programme, la durée et le nombre de participants. Présentiel. Le devis confirme le montant.
+- [Simulateur ROI formation IA BTP](${BASE}${LINKS.simulateurRoiFormationIaBtp}) : estimation indicative du temps potentiellement libéré et de sa valorisation, comparée aux coûts de formation, d’abonnement et de déploiement. Calcul local, sans garantie de résultat.
 - [Guide IA BTP gratuit](${BASE}${LINKS.guideIaBtp}) : guide de ${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas pratiques, ${GUIDE_IA_BTP.consignes} prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](${BASE}${LINKS.pdfGuideIaBtp})
 - [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France

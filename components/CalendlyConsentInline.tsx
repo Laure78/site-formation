@@ -16,6 +16,7 @@ import { CalendlyWidgetSkeleton } from '@/components/calendly/CalendlyWidgetSkel
 import { CALENDLY_INLINE_DEFAULT_HEIGHT_PX } from '@/lib/calendly-embed-config';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { isPrendreRdvPath } from '@/lib/prendre-rdv-href';
 
 const IFRAME_LOAD_TIMEOUT_MS = 12000;
 
@@ -26,6 +27,7 @@ function CalendlyLoadedIframe({
   heightPx,
   frameStyle,
   prioritizeLoad,
+  hideExternalCalendlyLink = false,
 }: {
   iframeSrc: string;
   bookingUrl: string;
@@ -33,6 +35,7 @@ function CalendlyLoadedIframe({
   heightPx: number;
   frameStyle: CSSProperties;
   prioritizeLoad: boolean;
+  hideExternalCalendlyLink?: boolean;
 }) {
   const [iframeReady, setIframeReady] = useState(false);
   const [iframeFailed, setIframeFailed] = useState(false);
@@ -54,16 +57,18 @@ function CalendlyLoadedIframe({
           L’agenda n’a pas pu s’afficher. Ouvrez-le dans un nouvel onglet ou envoyez une demande écrite.
         </p>
         <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-            data-calendly
-            data-cta-position="inline"
-          >
-            Ouvrir l’agenda Calendly
-          </a>
+          {hideExternalCalendlyLink ? null : (
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              data-calendly
+              data-cta-position="inline"
+            >
+              Ouvrir l’agenda Calendly
+            </a>
+          )}
           <Link href={contactHref} className={`${OFC_LINK} text-sm font-semibold`}>
             Demander un devis
           </Link>
@@ -139,6 +144,7 @@ export function CalendlyConsentInline({
   };
   const consent = useCookieConsent();
   const pathname = usePathname() ?? '';
+  const isPrendreRdvPage = isPrendreRdvPath(pathname);
   const isClient = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -147,10 +153,14 @@ export function CalendlyConsentInline({
 
   useEffect(() => {
     if (!isClient) return;
+    if (isPrendreRdvPage) {
+      if (consent === 'accepted') ensureCalendlyPreconnect();
+      return;
+    }
     if (consent === 'accepted' || consent === null) {
       ensureCalendlyPreconnect();
     }
-  }, [isClient, consent]);
+  }, [isClient, consent, isPrendreRdvPage]);
 
   const bookingUrl =
     bookingUrlProp ??
@@ -168,6 +178,13 @@ export function CalendlyConsentInline({
     : `${LINKS.contact}?src=calendly-fallback`;
 
   if (!isClient) {
+    if (isPrendreRdvPage) {
+      return (
+        <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+          L’agenda intégré s’affiche après acceptation des cookies et services tiers.
+        </p>
+      );
+    }
     return (
       <CalendlyWidgetSkeleton heightPx={heightPx} containerStyle={frameStyle} />
     );
@@ -190,16 +207,18 @@ export function CalendlyConsentInline({
           >
             Accepter et afficher l’agenda
           </button>
-          <a
-            href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-semibold text-[var(--accent)] hover:underline"
-            data-calendly
-            data-cta-position="inline"
-          >
-            Ouvrir Calendly dans un nouvel onglet
-          </a>
+          {isPrendreRdvPage ? null : (
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-[var(--accent)] hover:underline"
+              data-calendly
+              data-cta-position="inline"
+            >
+              Ouvrir Calendly dans un nouvel onglet
+            </a>
+          )}
         </div>
         <p className="mt-4 text-sm text-slate-600">
           Vous pouvez aussi{' '}
@@ -221,6 +240,7 @@ export function CalendlyConsentInline({
       heightPx={heightPx}
       frameStyle={frameStyle}
       prioritizeLoad={prioritizeLoad}
+      hideExternalCalendlyLink={isPrendreRdvPage}
     />
   );
 }

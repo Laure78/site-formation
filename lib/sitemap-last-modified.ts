@@ -321,6 +321,14 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/formateur-ia-btp': ['app/formateur-ia-btp/page.tsx'],
   '/prendre-rdv': ['app/prendre-rdv/page.tsx'],
   '/diagnostic-ia-btp': ['app/diagnostic-ia-btp/page.tsx'],
+  '/simulateur-cout-formation-ia-btp': [
+    'app/simulateur-cout-formation-ia-btp/page.tsx',
+    'lib/simulateur-cout/copy.ts',
+  ],
+  '/simulateur-roi-formation-ia-btp': [
+    'app/simulateur-roi-formation-ia-btp/page.tsx',
+    'lib/simulateur-roi/copy.ts',
+  ],
   '/checklist-ia-btp': ['app/checklist-ia-btp/page.tsx'],
   '/skills-claude-btp': [
     'app/skills-claude-btp/page.tsx',

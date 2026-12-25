@@ -113,6 +113,11 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
     label: 'Simulateur de tarif',
     title: 'Estimer le coût d’une formation IA BTP',
   },
+  {
+    href: LINKS.simulateurRoiFormationIaBtp,
+    label: 'Simulateur ROI',
+    title: 'Estimer le retour sur investissement d’une formation IA BTP',
+  },
 ];
 
 export function getNavFooterColFormations(at: Date = new Date()): readonly NavFooterItem[] {
@@ -187,6 +192,11 @@ export const NAV_FOOTER_COL_RESSOURCES: readonly NavFooterItem[] = [
     href: LINKS.diagnostic,
     label: 'Diagnostic IA BTP',
     title: 'Diagnostic maturité IA — PME BTP',
+  },
+  {
+    href: LINKS.simulateurRoiFormationIaBtp,
+    label: 'Simulateur ROI',
+    title: 'Estimer le retour sur investissement d’une formation IA BTP',
   },
 ];
 

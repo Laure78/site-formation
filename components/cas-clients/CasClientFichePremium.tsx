@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CtaVisio } from '@/components/CtaVisio';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
+import { CasClientStructureCommune } from '@/components/cas-clients/CasClientStructureCommune';
 import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { HomeFaqDetailsList } from '@/components/landing/HomeFaqDetailsList';
 import {
@@ -319,6 +320,8 @@ export function CasClientFichePremium({ fiche }: Props) {
         </section>
       ) : null}
 
+      <CasClientStructureCommune fiche={fiche} />
+
       {/* —— 3. Enjeux / solution —— */}
       {(premium.enjeux.length > 0 || premium.reponse.length > 0) && (
         <section className={OFC_SEC.muted} aria-labelledby="cas-enjeux-reponse">
@@ -330,7 +333,7 @@ export function CasClientFichePremium({ fiche }: Props) {
               {premium.enjeux.length > 0 ? (
                 <div className="rounded-[12px] border border-[#DAE3F0] bg-white p-6 sm:p-8">
                   <h3 className={`${OFC_TYPE_H3} text-[#081A3D]`}>
-                    {premium.enjeuxTitle ?? 'Les enjeux métier'}
+                    {premium.enjeuxTitle ?? 'Problématiques métiers'}
                   </h3>
                   <ul className="mt-5 space-y-3">
                     {premium.enjeux.map((item) => (
@@ -378,7 +381,7 @@ export function CasClientFichePremium({ fiche }: Props) {
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
             <div className="max-w-3xl">
               <h2 id="cas-programme-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
-                {premium.programme.title ?? 'Programme de formation sur mesure'}
+                {premium.programme.title ?? 'Exercices réalisés'}
               </h2>
               <p className="mt-2 text-sm text-ofc-ink-subtle md:text-base">{premium.programme.meta}</p>
               {premium.programme.distinctionCatalogue ? (
@@ -441,7 +444,7 @@ export function CasClientFichePremium({ fiche }: Props) {
         <section className={OFC_SEC.white} aria-labelledby="cas-livrables-titre">
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
             <h2 id="cas-livrables-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
-              Les livrables opérationnels
+              Livrables
             </h2>
             <ul className="mt-8 grid gap-5 md:grid-cols-3">
               {premium.livrableCards.map((card) => (
@@ -578,7 +581,7 @@ export function CasClientFichePremium({ fiche }: Props) {
                 id="cas-fiche-cta-titre"
                 className="font-display text-xl font-bold text-white md:text-2xl"
               >
-                {premium.ctaTitle ?? 'Construisons votre formation IA sur mesure'}
+                {premium.ctaTitle ?? 'Demande de formation similaire'}
               </h2>
               {premium.ctaDescription ? (
                 <p className="mt-3 text-sm leading-relaxed text-white/85 md:text-base">

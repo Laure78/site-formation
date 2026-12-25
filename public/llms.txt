@@ -60,6 +60,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 
 ## Pages clés
 - [Simulateur de tarif formation IA BTP](https://www.laureolivie.fr/simulateur-cout-formation-ia-btp) : estimation indicative du budget pédagogique selon le programme, la durée et le nombre de participants. Présentiel. Le devis confirme le montant.
+- [Simulateur ROI formation IA BTP](https://www.laureolivie.fr/simulateur-roi-formation-ia-btp) : estimation indicative du temps potentiellement libéré et de sa valorisation, comparée aux coûts de formation, d’abonnement et de déploiement. Calcul local, sans garantie de résultat.
 - [Guide IA BTP gratuit](https://www.laureolivie.fr/ressources/guide-ia-btp) : guide de 27 pages, 9 cas pratiques, 31 prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](https://www.laureolivie.fr/guides/guide-ia-btp-laure-olivie.pdf)
 - [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France

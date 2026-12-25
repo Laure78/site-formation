@@ -45,6 +45,10 @@ export function AccueilHeroSection() {
               className={styles.outline}
             />
           </div>
+          <p className={styles.links}>
+            <Link href={`${LINKS.formations}#catalogue-formations`}>Découvrir les formations</Link>
+            <Link href={LINKS.formationIaIntraEntrepriseBtp}>Organiser une formation intra-entreprise</Link>
+          </p>
         </div>
         <div className={styles.heroProof}>
           <HeroReassuranceBanner />

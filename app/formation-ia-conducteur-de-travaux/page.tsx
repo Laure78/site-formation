@@ -41,8 +41,8 @@ import {
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG,
   FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH,
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
-import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
+import { contactProfilDevisHref } from '@/lib/profils-contact';
 import { ProfilLandingComplements } from '@/components/profils/ProfilLandingComplements';
 import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
 import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
@@ -180,8 +180,9 @@ export default function FormationIaConducteurDeTravauxPage() {
               <CtaVisio src="landing-conducteur-hero" variant="primary" />
               <CtaDevis
                 variant="secondary"
-                href={contactDevisHref({
-                  formation: 'ia-conduite-travaux-suivi-chantier',
+                href={contactProfilDevisHref({
+                  profile: 'conducteur-travaux',
+                  formation: 'IA et conduite de travaux',
                   src: 'landing-conducteur-hero',
                 })}
               />
@@ -358,6 +359,7 @@ export default function FormationIaConducteurDeTravauxPage() {
             profile="conducteur-travaux"
             src="page-conducteur"
             variant="formations-cta"
+            showConversionCtas={false}
           />
 
           <section id="faq" className="scroll-mt-24 mt-14">

@@ -13,15 +13,17 @@ import {
   MetierLandingPage,
 } from '@/components/formation-ia-metier/MetierLandingLayout';
 import { ProfilLandingComplements } from '@/components/profils/ProfilLandingComplements';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { PHOTOS } from '@/lib/photos';
-import { getFAQSchema } from '@/lib/seo';
+import { getFAQSchema, siteAbsoluteUrl } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { contactProfilDevisHref } from '@/lib/profils-contact';
 import {
   FORMATION_IA_RH_H1,
   FORMATION_IA_RH_INTRO,
+  FORMATION_IA_RH_PATH,
   formationIaRhMetadata,
   getFormationIaRhFaq,
 } from '@/lib/formation-ia-rh-responsable-formation-btp-config';
@@ -41,13 +43,24 @@ export default function FormationIaRhResponsableFormationBtpPage() {
   return (
     <MetierLandingPage>
       <JsonLd id="schema-faq-rh-formation" schema={faqSchema} />
+      <BreadcrumbJsonLd
+        id="schema-breadcrumb-rh-formation"
+        items={[
+          { name: 'Accueil', url: siteAbsoluteUrl('/') },
+          { name: 'Formations', url: siteAbsoluteUrl(LINKS.formations) },
+          {
+            name: 'Formation IA RH et responsable formation BTP',
+            url: siteAbsoluteUrl(FORMATION_IA_RH_PATH),
+          },
+        ]}
+      />
       <MetierLandingHero
         h1Id="rh-formation-h1"
         title={FORMATION_IA_RH_H1}
         eyebrow={<MetierIdfPresentielLine className="text-sm font-medium text-[#377CF3]" />}
         meta={<ContentUpdatedLine date="2026-12-25" />}
         lead={FORMATION_IA_RH_INTRO}
-        media={PHOTOS.formationIARH2026}
+        media={PHOTOS.btpFormationSalleIntervention2026}
         actions={
           <>
             <CtaDevis href={devisHref} />
@@ -60,22 +73,22 @@ export default function FormationIaRhResponsableFormationBtpPage() {
       <MetierLandingBody>
         <article>
           <p className="mt-8 text-slate-600 leading-relaxed">
-            Intention distincte : le{' '}
+            Pour les usages RH hors catalogue (recrutement, onboarding), consultez le{' '}
             <Link href={LINKS.guideRhBtpIaOfc} className={OFC_LINK}>
               guide RH BTP et IA
-            </Link>{' '}
-            traite des usages RH (recrutement, onboarding). La page{' '}
+            </Link>
+            . L’organisation d’une session dédiée est décrite sur la page{' '}
             <Link href={LINKS.formationIaIntraEntrepriseBtp} className={OFC_LINK}>
-              intra-entreprise
-            </Link>{' '}
-            décrit l’organisation d’une session dédiée. Ici, l’enjeu est le plan de formation IA
-            des équipes BTP.
+              formation IA intra-entreprise BTP
+            </Link>
+            . Ici, l’objectif est de composer un plan de formation IA par métier et par niveau.
           </p>
 
           <ProfilLandingComplements
             profile="responsable-formation"
             src="page-rh"
             variant="full"
+            showConversionCtas={false}
           />
 
           <section id="faq" className="scroll-mt-24 mt-14">
@@ -104,6 +117,10 @@ export default function FormationIaRhResponsableFormationBtpPage() {
             {' · '}
             <Link href={LINKS.simulateurCoutFormation} className={OFC_LINK}>
               simulateur de tarif
+            </Link>
+            {' · '}
+            <Link href={LINKS.simulateurRoiFormationIaBtp} className={OFC_LINK}>
+              simulateur ROI
             </Link>
           </p>
         </article>

@@ -12,6 +12,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formation-ia-btp': '2026-12-21',
   '/formations': '2026-12-22',
   '/simulateur-cout-formation-ia-btp': '2026-12-24',
+  '/simulateur-roi-formation-ia-btp': '2026-12-25',
   '/formations/ia-batiment-travaux-publics': '2026-12-24',
   '/formation-ia-btp-ile-de-france': '2026-12-21',
   '/formation-ia-construction': '2026-12-21',

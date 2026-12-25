@@ -125,7 +125,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Génération et envoi des comptes rendus de chantier en 10 minutes grâce à la dictée vocale sur le terrain.',
       'Traitement et traçabilité des réserves acquéreurs VEFA accélérés de 50 %.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'MOEX, OPC ou cabinet de maîtrise d’œuvre : une demi-journée en présentiel sur vos dossiers, en Île-de-France.',
     relatedCasSlugs: [
@@ -233,7 +233,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Diffusion des comptes rendus de chantier sous 24 h (moins de 15 minutes de mise en forme post-visite).',
       'Complétude du DOE portée à 100 % dès la réception des ouvrages.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Cabinets de maîtrise d’œuvre et bureaux d’études : une session en présentiel sur vos pièces, en Île-de-France.',
     relatedCasSlugs: [
@@ -349,7 +349,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       disclaimer:
         'La formation et la charte interne aident à cadrer les usages ; elles ne remplacent pas un conseil juridique, un DPO ou un audit de conformité.',
     },
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Formez vos fonctions support aux usages concrets de l’IA, en présentiel en Île-de-France.',
     relatedCasSlugs: [
@@ -456,7 +456,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Identification systématique avant remise des offres des 5 clauses les plus pénalisantes (intempéries, pénalités, révision de prix).',
       'Temps de rédaction du mémoire technique réduit de 90 %, avec relecture humaine pour la conformité technique aux DTU.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Études de prix, chargés d’affaires et dirigeants : une demi-journée sur vos consultations, en présentiel.',
     relatedCasSlugs: [
@@ -548,7 +548,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 % par les chargés d’affaires.',
       'Pré-remplissage accéléré des documents administratifs de chantier (PPSPS, DOE, fiches qualité).',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Dirigeants, conducteurs de travaux et fonctions support : un parcours intra en présentiel en Île-de-France.',
     relatedCasSlugs: [
@@ -658,7 +658,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Top 5 des prompts de l’entreprise et guide de 10 prompts par profil.',
       'Assistant IA configuré avec les modèles de l’entreprise, prêt à être réutilisé en poste.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Deux demi-journées avec intersession pour ancrer les usages sur le terrain.',
     relatedCasSlugs: [
@@ -765,7 +765,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Repères partagés de vérification et de confidentialité.',
       'Plan d’action individuel et attestation de fin de formation pour chaque participant.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Embarquez tous vos services sur un socle commun, en présentiel en Île-de-France.',
     relatedCasSlugs: [
@@ -872,7 +872,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Trames DOE, PV de réception et CR adaptées aux entreprises du bois.',
       'Calendrier éditorial type pour la visibilité avant/après chantier.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Chambres syndicales et entreprises du bois : sessions collectives ou intra en présentiel.',
     relatedCasSlugs: [
@@ -979,7 +979,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Trame de grille tarifaire (déboursé + frais + marge) pour structurer le chiffrage.',
       'Plan d’action individuel à 30 jours pour ancrer les premiers usages.',
     ],
-    ctaTitle: 'Construisons votre formation IA sur mesure',
+    ctaTitle: 'Demande de formation similaire',
     ctaDescription:
       'Une personne ou toute une équipe : sessions collectives FFB ou intra sur mesure, en présentiel.',
     relatedCasSlugs: [

@@ -12,7 +12,6 @@ import {
 } from '@/lib/prendre-rendez-vous-page-config';
 import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreRdvLeadTracker';
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
-import { RdvStickyMobileCta } from '@/components/prendre-rendez-vous/RdvStickyMobileCta';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata, getFAQSchema } from '@/lib/seo';
@@ -21,13 +20,15 @@ import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
-import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { SITE } from '@/lib/site-config';
 import {
   FAQ_PRENDRE_RDV_PAGE,
   PRENDRE_RDV_APRES,
   PRENDRE_RDV_AUDIENCE_CARDS,
   PRENDRE_RDV_AUDIENCE_TITLE,
   PRENDRE_RDV_CONTACT_HREF,
+  PRENDRE_RDV_CTA_PRIMARY,
   PRENDRE_RDV_CTA_SECONDARY,
   PRENDRE_RDV_HOST_BIO,
   PRENDRE_RDV_HOST_NAME,
@@ -128,11 +129,10 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
   };
 
   return (
-    <main className="min-h-[80vh] pb-20 md:pb-0">
+    <div className="min-h-[80vh]">
       <JsonLd id="schema-prendre-rdv" data={pageGraph} />
 
       <header
-        id={PRENDRE_RDV_FORM_ANCHOR}
         className="scroll-mt-[calc(var(--site-header-height,4rem)+0.25rem)] border-b border-slate-100 bg-white ofc-px pb-5 pt-3"
         aria-labelledby="rdv-heading"
       >
@@ -146,13 +146,44 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {PRENDRE_RDV_SUBTITLE}
           </p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            {nativeReady ? (
+              <a
+                href={`#${PRENDRE_RDV_FORM_ANCHOR}`}
+                className={`${OFC_CTA_PRIMARY} w-full sm:w-auto`}
+                data-cta-position="hero"
+              >
+                {PRENDRE_RDV_CTA_PRIMARY}
+              </a>
+            ) : (
+              <a
+                href={calendlyBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${OFC_CTA_PRIMARY} w-full sm:w-auto`}
+                data-calendly
+                data-cta-position="hero"
+              >
+                {PRENDRE_RDV_CTA_PRIMARY}
+              </a>
+            )}
+            <a
+              href={`tel:${SITE.contact.telIntl}`}
+              className={`${OFC_LINK} inline-flex min-h-11 items-center text-base font-semibold`}
+            >
+              {SITE.contact.tel}
+            </a>
+          </div>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700">
             <li>30 minutes</li>
             <li>Visioconférence Google Meet</li>
             <li>Gratuit et sans engagement</li>
           </ul>
 
-          <div className="mt-4 w-full">
+          <div
+            id={PRENDRE_RDV_FORM_ANCHOR}
+            className="mt-4 w-full scroll-mt-[calc(var(--site-header-height,4rem)+0.25rem)]"
+          >
             {nativeReady ? (
               <BookingWidget src={trackingSrc} presetStartAt={presetStartAt} preview={previewWidget} />
             ) : (
@@ -302,9 +333,8 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         </div>
       </section>
 
-      <RdvStickyMobileCta />
       <PrendreRdvLeadTracker trackingSrc={trackingSrc ?? 'direct'} />
       <RdvBookingTracker trackingSrc={trackingSrc ?? 'direct'} />
-    </main>
+    </div>
   );
 }

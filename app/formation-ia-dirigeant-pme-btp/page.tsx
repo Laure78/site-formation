@@ -561,6 +561,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
 
         <AllerPlusLoin
           links={[
+            { href: LINKS.simulateurRoiFormationIaBtp, label: 'Simulateur ROI formation IA BTP' },
             { href: LINKS.formations, label: 'Catalogue formations IA appliquées au bâtiment' },
             { href: LINKS.financement, label: 'Financement Constructys' },
             { href: LINKS.prendreRdv, label: CTA_RDV_LABEL },

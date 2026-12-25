@@ -19,6 +19,8 @@ type ProfilLandingComplementsProps = {
   src: string;
   /** Affiche enjeux, tâches, cas, modalités — utile si la page n’a pas déjà ces blocs. */
   variant?: 'full' | 'formations-cta';
+  /** Masque la paire devis / RDV si le hero de la page l’affiche déjà. */
+  showConversionCtas?: boolean;
 };
 
 /** Blocs catalogue + CTA profil — tarifs et durées lus depuis les fiches publiées. */
@@ -26,6 +28,7 @@ export function ProfilLandingComplements({
   profile,
   src,
   variant = 'full',
+  showConversionCtas = true,
 }: ProfilLandingComplementsProps) {
   const profil = getProfilIaBtp(profile);
   const formations = getProfilFormationsPubliees(profile);
@@ -145,13 +148,16 @@ export function ProfilLandingComplements({
                   </ul>
                   {formation.pdfProgramme ? (
                     <p className="mt-3">
-                      <a
+                      <ProfilCtaLink
                         href={formation.pdfProgramme}
+                        event="profile_training_click"
+                        profile={profile}
+                        src={src}
+                        cta={`${formation.code}-programme`}
                         className={OFC_LINK}
-                        rel="noopener"
                       >
                         Télécharger le programme
-                      </a>
+                      </ProfilCtaLink>
                     </p>
                   ) : null}
                 </li>
@@ -267,12 +273,14 @@ export function ProfilLandingComplements({
             </li>
           ) : null}
         </ul>
-        <ProfilConversionCtas
-          devisHref={devisHref}
-          bookingSrc={bookingSrc}
-          profile={profile}
-          src={src}
-        />
+        {showConversionCtas ? (
+          <ProfilConversionCtas
+            devisHref={devisHref}
+            bookingSrc={bookingSrc}
+            profile={profile}
+            src={src}
+          />
+        ) : null}
       </section>
     </>
   );

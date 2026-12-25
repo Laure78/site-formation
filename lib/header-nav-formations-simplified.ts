@@ -4,6 +4,7 @@
 import { getCatalogueFormationsNavLinks } from '@/lib/catalogue-formations-nav';
 import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
 import { buildParcoursNavChildren } from '@/lib/header-nav-parcours';
+import { METIERS_NAV_CHILDREN } from '@/lib/header-nav-metiers';
 import { LINKS } from '@/lib/internal-links';
 import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibility';
 
@@ -16,44 +17,18 @@ function buildCatalogueFormationLinks(at: Date = new Date()): readonly HeaderNav
 }
 
 /** Landings métier — URLs distinctes des fiches catalogue. */
-const FORMATIONS_METIER_LINKS: readonly HeaderNavLink[] = [
-  {
-    href: LINKS.formationConducteurTravaux,
-    label: 'Conducteur de travaux',
-    title: 'IA conducteur de travaux : usages, prompts et formation',
-  },
-  {
-    href: LINKS.formationChargeAffairesBtp,
-    label: "Chargé d'affaires",
-    title: "Formation IA chargé d'affaires BTP",
-  },
-  {
-    href: LINKS.formationIaDirigeantPmeBtp,
-    label: 'Dirigeant PME BTP',
-    title: 'Formation IA dirigeant PME du bâtiment',
-  },
-  {
-    href: LINKS.formationIaRhResponsableFormationBtp,
-    label: 'RH et responsable formation',
-    title: 'Formation IA pour RH et responsables formation BTP',
-  },
-  {
-    href: LINKS.formationIaAssistanteTravaux,
-    label: 'Assistante travaux',
-    title: 'Formation IA assistante travaux BTP',
-  },
-  {
-    href: LINKS.guideMaitriseOeuvreIa,
-    label: 'Maîtrise d’œuvre — usages IA',
-    title: 'Guide des usages IA pour la maîtrise d’œuvre',
-  },
-];
+const FORMATIONS_METIER_LINKS: readonly HeaderNavLink[] = METIERS_NAV_CHILDREN;
 
 const FORMATIONS_FORMAT_LINKS: readonly HeaderNavLink[] = [
   {
     href: LINKS.formations,
-    label: 'Toutes les formations IA BTP',
+    label: 'Toutes les formations',
     title: 'Catalogue des formations IA BTP — présentiel Île-de-France',
+  },
+  {
+    href: LINKS.formationIaBtpNiveau1BatimentTp,
+    label: 'Fondamentaux IA',
+    title: "Les bases de l'IA pour les professionnels du BTP",
   },
   {
     href: `${LINKS.formations}#catalogue-niveaux`,
@@ -79,6 +54,11 @@ const FORMATIONS_FORMAT_LINKS: readonly HeaderNavLink[] = [
     href: LINKS.simulateurCoutFormation,
     label: 'Simulateur de tarif',
     title: 'Estimer le coût d’une formation IA BTP',
+  },
+  {
+    href: LINKS.simulateurRoiFormationIaBtp,
+    label: 'Simulateur ROI',
+    title: 'Estimer le ROI d’une formation IA BTP',
   },
   {
     href: LINKS.formationIaBtpIdfZones,

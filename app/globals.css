@@ -1304,6 +1304,11 @@
     border-color: rgba(55, 124, 243, 0.45);
   }
 
+  /** Cartes profil accueil — hauteur homogène, CTA alignés. */
+  .profil-selector-card {
+    min-height: 20rem;
+  }
+
   /** Flèche discrète — glisse à droite au survol de la carte parente. */
   .ofc-card__arrow {
     transition: transform var(--ofc-duration-base) var(--ofc-ease-out);

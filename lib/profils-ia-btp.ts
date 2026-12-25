@@ -12,7 +12,7 @@ import { LINKS } from '@/lib/internal-links';
 import { type ProfilIaBtpId } from '@/lib/profils-ids';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
 
-export { isProfilIaBtpId, PROFIL_IA_BTP_IDS, type ProfilIaBtpId };
+export type { ProfilIaBtpId };
 
 export type ProfilIaBtpIcon = 'building2' | 'usersRound' | 'hardHat' | 'draftingCompass';
 

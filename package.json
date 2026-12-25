@@ -16,6 +16,7 @@
     "test:robots-txt": "npx tsx scripts/assert-robots-txt.ts",
     "test:paiement-acompte": "npx tsx scripts/assert-paiement-acompte.ts",
     "test:simulateur-cout": "npx tsx scripts/assert-simulateur-cout.ts",
+    "test:simulateur-roi": "npx tsx scripts/assert-simulateur-roi.ts",
     "test:llms-txt": "node scripts/assert-llms-txt.mjs",
     "audit:cta-labels": "node scripts/audit-cta-labels.mjs",
     "audit:formateur-seo": "node scripts/audit-formateur-profile-seo.mjs",

@@ -36,6 +36,7 @@ export const SITEMAP_CORE_STATIC_PATHS = [
   ...(isParcoursMetiers2027Visible() ? [LINKS.parcoursMetiers] : []),
   LINKS.formations,
   LINKS.simulateurCoutFormation,
+  LINKS.simulateurRoiFormationIaBtp,
   LINKS.datesEtLieux,
   LINKS.financement,
   LINKS.aPropos,

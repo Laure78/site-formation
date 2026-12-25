@@ -3,9 +3,14 @@ import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/Ac
 import { ProfileSelector } from '@/components/profils/ProfileSelector';
 import { AvisAccueil } from '@/components/landing/accueil/AvisAccueil';
 import {
-  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilSimulateurSection, AccueilVeilleAoEncart, AccueilQuestions, AccueilContact,
+  AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilSimulateurSection, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
+import { AccueilVeilleAoSection } from '@/components/landing/accueil/AccueilVeilleAoSection';
 import { AccueilApplicationsMetierSection } from '@/components/landing/accueil/AccueilApplicationsMetierSection';
+import { AccueilDemonstrateursIa } from '@/components/landing/accueil/AccueilDemonstrateursIa';
+import { AccueilCasClientsSection } from '@/components/landing/accueil/AccueilCasClientsSection';
+import { AccueilParcoursMonteeSection } from '@/components/landing/accueil/AccueilParcoursMonteeSection';
+import { AccueilOutilsGratuitsSection } from '@/components/landing/accueil/AccueilOutilsGratuitsSection';
 import { NextAvailabilityBlock } from '@/components/booking/NextAvailabilityBlock';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
@@ -90,14 +95,17 @@ export default function HomePage() {
       <NextAvailabilityBlock />
       <ProfileSelector />
       <AccueilChoixSection />
-      <AccueilExemple />
+      <AccueilVeilleAoSection />
+      <AccueilDemonstrateursIa />
+      <AccueilCasClientsSection />
+      <AccueilParcoursMonteeSection />
+      <AccueilOutilsGratuitsSection />
+      <AccueilSimulateurSection />
       <AccueilApplicationsMetierSection />
       <AccueilTerrain />
       <AccueilEquipe />
       <AccueilZones />
       <AccueilFormats />
-      <AccueilSimulateurSection />
-      <AccueilVeilleAoEncart />
       <AccueilQuestions />
       <AccueilContact />
 

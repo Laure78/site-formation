@@ -26,7 +26,7 @@ export function contactProfilDevisHref(opts: {
     objet: opts.objet ?? 'devis',
     formation: opts.formation ?? null,
     metier: profil.contactRoleLabel,
-    src: sanitizeContactSrc(opts.src) ?? opts.src,
+    src: sanitizeContactSrc(opts.src) ?? 'profil-parcours',
     profile: opts.profile,
   });
 }

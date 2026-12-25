@@ -9,6 +9,7 @@ import styles from '@/components/simulateur-cout/FormationCostCalculator.module.
 import { sendGa4Event } from '@/lib/ga4-analytics';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { enregistrerBudgetPourRoi } from '@/lib/simulateur-roi/budget-handoff';
 import { SIMULATEUR_FORMATS } from '@/lib/simulateur-cout/catalogue';
 import {
   SIMULATEUR_DISCLAIMER,
@@ -556,6 +557,15 @@ export function FormationCostCalculator({
               >
                 Transmettre à ma direction
               </button>
+            ) : null}
+            {variant === 'full' && resultat.budgetDisponible && resultat.budgetCentimes != null ? (
+              <Link
+                href={LINKS.simulateurRoiFormationIaBtp}
+                className={OFC_LINK}
+                onClick={() => enregistrerBudgetPourRoi(resultat.budgetCentimes!)}
+              >
+                Comparer ce budget dans le simulateur ROI
+              </Link>
             ) : null}
             {variant === 'full' ? (
               <CtaVisio

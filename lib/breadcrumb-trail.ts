@@ -38,6 +38,7 @@ export type BreadcrumbHrefCrumb = { label: string; href: string; link?: boolean 
 const EXACT: Record<string, string> = {
   '/formation-ia-intra-entreprise-btp': 'Formation IA intra-entreprise BTP',
   '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
+  '/simulateur-roi-formation-ia-btp': 'Simulateur ROI',
   '/ressources/creer-skill-chatgpt-claude-btp': 'Créer un skill ChatGPT et Claude',
   '/formations/ia-batiment-travaux-publics': 'Formation IA BTP',
   '/formations/ia-appels-offre-btp': 'Formation IA appels d’offres BTP',
@@ -125,6 +126,7 @@ const STATIC_PAGE_TITLES: Record<string, string> = {
   '/diagnostic-ia-btp': 'Diagnostic IA BTP',
   '/prendre-rdv': 'Prendre RDV',
   '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
+  '/simulateur-roi-formation-ia-btp': 'Simulateur ROI',
   '/contact': 'Contact',
   '/a-propos': 'À propos',
   '/formateurs': 'Formateurs',
@@ -529,6 +531,14 @@ export function buildBreadcrumbTrail(pathname: string): BreadcrumbHrefCrumb[] {
       { label: 'Accueil', href: '/' },
       { label: 'Ressources', href: LINKS.ressources },
       { label: 'Diagnostic IA BTP', href: LINKS.diagnostic },
+    ];
+  }
+
+  if (pathNorm === LINKS.simulateurRoiFormationIaBtp) {
+    return [
+      { label: 'Accueil', href: '/' },
+      { label: 'Entreprises', href: LINKS.formationIaIntraEntrepriseBtp },
+      { label: 'Simulateur ROI', href: LINKS.simulateurRoiFormationIaBtp },
     ];
   }
 

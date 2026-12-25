@@ -103,6 +103,7 @@ export default function DiagnosticIABTPPage() {
           <AllerPlusLoin
             variant="compact"
             links={[
+              { href: LINKS.simulateurRoiFormationIaBtp, label: 'Simulateur ROI formation IA BTP' },
               { href: LINKS.formations, label: 'Formation IA appliquée au bâtiment' },
               { href: LINKS.formationAO, label: "Formation IA appels d'offres BTP" },
               { href: LINKS.formationConduiteTravauxSuiviChantier, label: 'Formation IA conduite de travaux' },

@@ -1,6 +1,9 @@
+import Link from 'next/link';
 import { CatalogueInfosPratiques } from '@/components/InfosPratiques';
 import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
 import { getFormationByCode } from '@/data/formations';
+import { LINKS } from '@/lib/internal-links';
+import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 type Props = {
   programmeRef: string;
@@ -30,6 +33,13 @@ export function TrainingPracticalInfo({
               variant="fiche"
               initialSlug={formation.slug}
             />
+            <p className="mt-4 text-sm text-[#42526b]">
+              Pour comparer ce budget à une valorisation indicative du temps, ouvrez le{' '}
+              <Link href={LINKS.simulateurRoiFormationIaBtp} className={OFC_LINK}>
+                simulateur ROI
+              </Link>
+              . Simulation indicative, sans garantie de résultat.
+            </p>
           </div>
         </section>
       ) : null}

@@ -15,6 +15,8 @@ export const LINKS = {
   formations: '/formations',
   /** Simulateur de coût de formation IA BTP — estimation indicative. */
   simulateurCoutFormation: '/simulateur-cout-formation-ia-btp',
+  /** Simulateur ROI formation IA BTP — valorisation indicative du temps, calcul local. */
+  simulateurRoiFormationIaBtp: '/simulateur-roi-formation-ia-btp',
   /** Calendrier public — sessions collectives confirmées (présentiel IDF). */
   datesEtLieux: '/dates-et-lieux',
   /** Pilier SEO — formation IA BTP (ex-hub `/formation-ia` → 301) */

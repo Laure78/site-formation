@@ -1,12 +1,14 @@
 /**
  * Navigation du header — source unique des rubriques et sous-menus.
- * Rubriques : Formations · Cas clients · Financement · Ressources · L’équipe.
+ * Rubriques : Formations · Entreprises · Cas clients · Ressources · L’équipe.
  */
 import { catalogueFormationNavContainsPath } from '@/lib/catalogue-formations-nav';
 import {
   buildFormationsIaMobileNavGroups,
   buildFormationsIaNavMegaColumns,
 } from '@/lib/header-nav-formations-simplified';
+import { CAS_CLIENTS_NAV_CHILDREN } from '@/lib/header-nav-cas-clients';
+import { ENTREPRISES_NAV_CHILDREN } from '@/lib/header-nav-entreprises';
 import { FINANCEMENT_NAV_CHILDREN } from '@/lib/header-nav-financement';
 import {
   buildOrganismeMobileNavGroups,
@@ -92,6 +94,17 @@ function financementNavActive(pathname: string): boolean {
   );
 }
 
+function entreprisesNavActive(pathname: string): boolean {
+  return (
+    financementNavActive(pathname) ||
+    pathname === LINKS.formationIaIntraEntrepriseBtp ||
+    pathname === LINKS.diagnostic ||
+    pathname === LINKS.simulateurCoutFormation ||
+    pathname === LINKS.simulateurRoiFormationIaBtp ||
+    pathname === LINKS.contact
+  );
+}
+
 function formateursNavActive(pathname: string): boolean {
   return (
     pathname === LINKS.formateurs || pathname.startsWith(`${LINKS.formateurs}/`)
@@ -107,7 +120,10 @@ function casClientsNavActive(pathname: string): boolean {
     pathname === LINKS.casClients ||
     pathname.startsWith(`${LINKS.casClients}/`) ||
     pathname === LINKS.etudesCasHub ||
-    pathname.startsWith(`${LINKS.etudesCasHub}/`)
+    pathname.startsWith(`${LINKS.etudesCasHub}/`) ||
+    pathname === LINKS.retoursFormations ||
+    pathname.startsWith(`${LINKS.retoursFormations}/`) ||
+    pathname === LINKS.avisClients
   );
 }
 
@@ -150,17 +166,20 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       dropdownPanelFormations: true,
     },
     {
+      id: 'entreprises',
+      label: 'Entreprises',
+      href: LINKS.formationIaIntraEntrepriseBtp,
+      isActive: entreprisesNavActive,
+      children: [...ENTREPRISES_NAV_CHILDREN, ...FINANCEMENT_NAV_CHILDREN.filter((link) => link.href !== LINKS.financement)],
+      hideDropdownHeading: true,
+      dropdownAlign: 'start',
+    },
+    {
       id: 'cas-clients',
       label: 'Cas clients',
       href: LINKS.casClients,
       isActive: casClientsNavActive,
-    },
-    {
-      id: 'financement',
-      label: 'Financement',
-      href: LINKS.financement,
-      isActive: financementNavActive,
-      children: FINANCEMENT_NAV_CHILDREN,
+      children: CAS_CLIENTS_NAV_CHILDREN,
       hideDropdownHeading: true,
       dropdownAlign: 'start',
     },

@@ -32,6 +32,7 @@ const EXACT: Record<string, string> = {
   '/formation-ia-intra-entreprise-btp': 'Guide intra-entreprise IA BTP',
   '/formation-ia-rh-responsable-formation-btp': 'Formation IA RH et responsable formation BTP',
   '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
+  '/simulateur-roi-formation-ia-btp': 'Simulateur ROI',
   '/parcours-metiers': 'Parcours métiers',
   '/communaute-formateurs': 'Communauté formateurs',
   '/ressources/ia-btp': 'Ressources IA BTP',
