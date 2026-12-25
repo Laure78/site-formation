@@ -7,7 +7,7 @@ import { CONTACT } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 import { shouldShowStickyMobileCalendlyBar } from '@/lib/sticky-mobile-calendly-path';
 
-/** Bandeau fixe mobile — Appeler + visio découverte (après le hero). */
+/** Bandeau fixe mobile — Appeler + rendez-vous découverte (après le hero). */
 export function StickyMobileCalendlyCta() {
   const pathname = usePathname();
   const eligible = useMemo(() => shouldShowStickyMobileCalendlyBar(pathname), [pathname]);

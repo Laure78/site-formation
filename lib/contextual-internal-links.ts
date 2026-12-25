@@ -256,7 +256,7 @@ export const FORMATION_NIV03_RELATED: ContextualLinkCard[] = [
   {
     href: LINKS.formationConducteurTravaux,
     title: 'Formation IA pour conducteurs de travaux',
-    description: 'Cas d’usage terrain, prompts et visio découverte.',
+    description: 'Cas d’usage terrain, prompts et rendez-vous découverte.',
   },
   {
     href: LINKS.formationAO,
@@ -337,7 +337,7 @@ export function getSiteNavHubItems(at: Date = new Date()): ContextualLinkCard[] 
     {
       href: LINKS.prendreRdv,
       title: 'Prendre RDV',
-      description: 'Visio découverte gratuite — 30 min',
+      description: 'Rendez-vous découverte gratuit — 15 min',
     },
   ];
 }

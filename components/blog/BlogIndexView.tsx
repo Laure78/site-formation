@@ -191,7 +191,7 @@ export function BlogIndexView({
         <CTABlock
           variant="compact"
           title="Prêt à vous former à l'IA ?"
-          description="Réservez un échange de 30 minutes gratuit pour discuter de votre projet. Formation dispensée par un organisme certifié Qualiopi · Financement possible selon éligibilité."
+          description="Réservez un échange de 15 minutes gratuit pour discuter de votre projet. Formation dispensée par un organisme certifié Qualiopi · Financement possible selon éligibilité."
           primaryHref={LINKS.prendreRdv}
           primaryOrigin="blog-index-block-top"
           secondaryLabel="Découvrir les formations"
@@ -396,7 +396,7 @@ export function BlogIndexView({
         <CTABlock
           variant="compact"
           title="Prêt à vous former à l'IA ?"
-          description="Réservez un échange de 30 minutes gratuit. Devis personnalisé sous 24h. Formation Financement possible selon éligibilité."
+          description="Réservez un échange de 15 minutes gratuit. Devis personnalisé sous 24h. Formation Financement possible selon éligibilité."
           primaryHref={LINKS.prendreRdv}
           primaryOrigin="blog-index-block-bottom"
           secondaryLabel="Voir le financement"

@@ -131,7 +131,7 @@ export const blogArticlesLsrAoModules: BlogArticle[] = [
     title:
       'Décision Go / No Go sur un appel d’offres BTP : rentabilité, 5 critères et prompts Claude',
     description:
-      'Décider Go ou No Go avant d’engager des moyens : cinq critères, rentabilité, synthèse direction. OFC Qualiopi ; Constructys. Diagnostic gratuit 30 min.',
+      'Décider Go ou No Go avant d’engager des moyens : cinq critères, rentabilité, synthèse direction. OFC Qualiopi ; Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-07',
     dateModified: '2026-04-12',
     keywords: [
@@ -287,7 +287,7 @@ export const blogArticlesLsrAoModules: BlogArticle[] = [
     title:
       'Chiffrage d’une réponse marché avec l’IA : du CCTP au BPU et contrôle de cohérence',
     description:
-      'CCTP vers BPU : extraire ouvrages, estimer temps unitaires et contrôler cohérence prix au m² avant dépôt. Qualiopi, Constructys. Diagnostic gratuit 30 min.',
+      'CCTP vers BPU : extraire ouvrages, estimer temps unitaires et contrôler cohérence prix au m² avant dépôt. Qualiopi, Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-07',
     keywords: [
       'chiffrage CCTP BPU',

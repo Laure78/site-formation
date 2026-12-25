@@ -32,7 +32,7 @@ const PAGE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${PATH}`;
 const META_TITLE_ABSOLUTE = 'Formation intelligence artificielle Paris | Laure Olivié';
 /** ~155 car. */
 const META_DESCRIPTION =
-  'Formation IA Paris en présentiel (61 rue de Lyon, Paris 12e) : ChatGPT et Claude pour le BTP. Qualiopi. Visio découverte pour cadrer votre projet.';
+  'Formation IA Paris en présentiel (61 rue de Lyon, Paris 12e) : ChatGPT et Claude pour le BTP. Qualiopi. Rendez-vous découverte pour cadrer votre projet.';
 
 const GEO_DEPT_LINKS = [
   { href: LINKS.formationIaBtpYvelines78, label: 'Formation IA BTP Yvelines (78)' },
@@ -133,7 +133,7 @@ const FAQ_PARIS: FAQItem[] = [
   },
   {
     q: 'La formation est-elle finançable pour une entreprise parisienne ?',
-    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Le barème n’est pas spécifique à Paris. Un devis et une estimation de prise en charge sont préparés après la visio découverte, selon votre statut — jamais présentés comme acquis. Les délais de dépôt côté OPCO restent à votre charge.`,
+    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Le barème n’est pas spécifique à Paris. Un devis et une estimation de prise en charge sont préparés après le rendez-vous découverte, selon votre statut — jamais présentés comme acquis. Les délais de dépôt côté OPCO restent à votre charge.`,
   },
   {
     q: 'Combien de professionnels avez-vous déjà formés ?',
@@ -380,7 +380,7 @@ export default function FormationIaParisPage() {
               Cadrer votre session présentielle à Paris
             </h2>
             <p className="mt-3 text-blue-100">
-              30 minutes de visio découverte : format intra ou en session collective, documents à apporter, financement
+              15 minutes de rendez-vous découverte : format intra ou en session collective, documents à apporter, financement
               Constructys selon éligibilité — sans engagement.
             </p>
             <div className="mt-6">
@@ -486,7 +486,7 @@ export default function FormationIaParisPage() {
               dépendent de votre dossier — aucune prise en charge n&apos;est présentée comme garantie.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-              En pratique, la visio découverte sert à clarifier le format intra-entreprise, le public interne et
+              En pratique, le rendez-vous découverte sert à clarifier le format intra-entreprise, le public interne et
               les pièces à préparer pour Constructys ou votre OPCO. Vous repartez avec une estimation
               d&apos;éligibilité, pas avec une promesse de couverture totale.
             </p>
@@ -531,7 +531,7 @@ export default function FormationIaParisPage() {
               Prendre RDV
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-              30 minutes pour cadrer une formation IA à Paris adaptée à votre équipe : documents à apporter,
+              15 minutes pour cadrer une formation IA à Paris adaptée à votre équipe : documents à apporter,
               format intra ou en session collective, financement selon éligibilité. Sans engagement.
             </p>
             <div className="mt-8">

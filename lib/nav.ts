@@ -265,7 +265,7 @@ export const NAV_FOOTER_RESSOURCES: readonly NavItem[] = [
   {
     href: LINKS.prendreRdv,
     label: CTA_RDV_LABEL,
-    title: 'Prendre RDV — visio découverte gratuite, cadrage de votre projet IA BTP',
+    title: 'Prendre RDV — rendez-vous découverte gratuit, cadrage de votre projet IA BTP',
   },
 ];
 

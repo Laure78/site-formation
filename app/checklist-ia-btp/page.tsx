@@ -25,7 +25,7 @@ const CANONICAL = `${BASE}${PATH}`;
 
 const META_TITLE = 'Checklist 10 prompts ChatGPT BTP gratuite';
 const META_DESCRIPTION =
-  'Checklist IA pour le BTP : 10 prompts ChatGPT gratuits (devis, emails, CR) par Laure Olivié. Qualiopi, présentiel IDF. Téléchargez et réservez une visio.';
+  'Checklist IA pour le BTP : 10 prompts ChatGPT gratuits (devis, emails, CR) par Laure Olivié. Qualiopi, présentiel IDF. Téléchargez et réservez un rendez-vous.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

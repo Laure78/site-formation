@@ -50,7 +50,7 @@ export function AccueilCtaFinalSection() {
               </h2>
               <p className="mt-3 text-base leading-relaxed text-white/90">
                 Formons vos équipes sur vos propres documents — devis, DCE, comptes rendus, mémoires
-                techniques. Visio découverte gratuite ou devis écrit.
+                techniques. Rendez-vous découverte gratuit ou devis écrit.
               </p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <CtaVisio

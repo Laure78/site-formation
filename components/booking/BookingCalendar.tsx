@@ -6,8 +6,9 @@ import { getBusySlots } from '@/app/actions/appointments';
 import { getAvailabilities } from '@/app/actions/availabilities';
 import { getBookingSettings } from '@/app/actions/booking-settings';
 import { QualificationForm } from './QualificationForm';
+import { SITE_RDV_DUREE_MINUTES } from '@/lib/site-config';
 
-export const DUREE_CRENEAU_MINUTES = 30;
+export const DUREE_CRENEAU_MINUTES = SITE_RDV_DUREE_MINUTES;
 const INTERVALLE_MINUTES = 0;
 
 function formatDateISO(d: Date): string {
@@ -20,7 +21,7 @@ function parseTime(t: string): { h: number; m: number } {
   return { h: h ?? 0, m: m ?? 0 };
 }
 
-/** Génère les créneaux 30 min avec 5 min d'intervalle dans une plage horaire */
+/** Génère les créneaux de la durée du rendez-vous découverte dans une plage horaire */
 function getTimeSlotsForDate(
   date: Date,
   availabilities: { jour: number; heure_debut: string; heure_fin: string }[]

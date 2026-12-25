@@ -252,7 +252,7 @@ export default function IaRedactionCctpPage() {
               Cadrer une session CCTP / MOE
             </h2>
             <p className="mt-3 text-blue-100">
-              Visio découverte gratuite — puis formation en présentiel en Île-de-France sur vos trames.
+              Rendez-vous découverte gratuit — puis formation en présentiel en Île-de-France sur vos trames.
             </p>
             <div className="mt-6">
               <CtaVisio
@@ -320,7 +320,7 @@ export default function IaRedactionCctpPage() {
           <div className="ofc-section-inner max-w-4xl text-center">
             <h2 className="font-display text-2xl font-bold md:text-2xl">{CTA_RDV_LABEL}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-              30 minutes pour cadrer CCTP, DPGF et usages MOE — présentiel Île-de-France.
+              15 minutes pour cadrer CCTP, DPGF et usages MOE — présentiel Île-de-France.
             </p>
             <div className="mt-8">
               <CtaVisio

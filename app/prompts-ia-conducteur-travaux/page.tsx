@@ -108,8 +108,8 @@ export default function PromptsIaConducteurTravauxPage() {
             Échanger sur vos usages IA en conduite de travaux
           </h2>
           <p className="mt-3 leading-relaxed text-blue-100">
-            30 minutes pour cadrer vos priorités : CR, documents réglementaires, communication MOE ou sous-traitants.
-            Visio découverte gratuite, sans engagement.
+            15 minutes pour cadrer vos priorités : CR, documents réglementaires, communication MOE ou sous-traitants.
+            Rendez-vous découverte gratuit, sans engagement.
           </p>
           <div className="mt-6">
             <CalendlyEmbed

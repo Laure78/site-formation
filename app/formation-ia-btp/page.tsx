@@ -173,7 +173,7 @@ function BlocCtaHaut() {
         Votre formation IA pour le BTP, financement possible selon éligibilité.
       </p>
       <p className="mt-2 text-slate-700">
-        Prendre RDV — 30 min pour savoir si la formation vous convient.
+        Prendre RDV — 15 min pour savoir si la formation vous convient.
       </p>
       <div className="mt-4">
         <PilierRdvCta origin="formation-ia-btp-bloc-haut" />
@@ -187,7 +187,7 @@ function BlocCtaMilieu() {
     <div className="not-prose rounded-2xl border-2 border-[var(--accent)] bg-white p-6 shadow-md">
       <p className="font-display text-lg font-bold text-slate-900">Pas sûr(e) du financement Constructys ?</p>
       <p className="mt-2 text-slate-700">
-        En 30 minutes de visio, nous vérifions votre situation et vous expliquons ce que Constructys peut prendre en
+        En 15 minutes, visio ou téléphone, nous vérifions votre situation et vous expliquons ce que Constructys peut prendre en
         charge selon votre dossier et les barèmes en vigueur.
       </p>
       <div className="mt-4">
@@ -778,11 +778,11 @@ export default function FormationIaBtpPillarPage() {
         <section id="rdv" className="not-prose mt-10 scroll-mt-24">
           <Reveal as="div" className="space-y-4 text-center text-slate-700">
           <h2 className="font-display text-2xl font-bold text-slate-900">
-            Prochaine étape — visio découverte gratuite (30 min)
+            Prochaine étape — rendez-vous découverte gratuit (15 min)
           </h2>
           <p className="mx-auto max-w-2xl text-left md:text-center">
             Vous avez lu jusqu&apos;ici — c&apos;est que le sujet vous intéresse. La meilleure façon d&apos;avancer est
-            de prendre <strong>30 minutes de visio gratuite</strong> avec Laure.
+            de prendre <strong>15 minutes, visio ou téléphone</strong> avec Laure.
           </p>
           <p className="mx-auto max-w-2xl text-left md:text-center">Lors de cet appel, vous obtenez :</p>
           <ul className="mx-auto max-w-xl list-inside list-disc space-y-1 text-left">

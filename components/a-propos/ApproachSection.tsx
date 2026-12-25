@@ -29,7 +29,7 @@ export function ApproachSection({ paragraphs, quote, calendlyHref, formationsHre
               rel="noopener noreferrer"
               className="rounded-xl border border-[#377CF3] bg-white px-6 py-3 text-sm font-semibold text-[#377CF3] hover:bg-[#EFF6FF]"
             >
-              Réserver une visio
+              Réserver un rendez-vous
             </a>
           </div>
         </div>

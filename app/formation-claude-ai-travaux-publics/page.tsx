@@ -14,7 +14,7 @@ export const revalidate = 3600;
 const PATH = '/formation-claude-ai-travaux-publics';
 const TITLE = 'Formation Claude AI TP — DCE, CCTP, PPSPS';
 const DESCRIPTION =
-  'Formation Claude AI pour les travaux publics : DCE, CCTP de marché public, PPSPS et métrés. Présentiel Île-de-France, Qualiopi. Visio découverte.';
+  'Formation Claude AI pour les travaux publics : DCE, CCTP de marché public, PPSPS et métrés. Présentiel Île-de-France, Qualiopi. Rendez-vous découverte.';
 
 export const metadata = createPageMetadata({
   title: TITLE,

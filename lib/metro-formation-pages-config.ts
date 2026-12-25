@@ -103,7 +103,7 @@ const LYON: MetroEditorialProfile = {
     },
     {
       q: 'Comment demander un devis pour la métropole lyonnaise ?',
-      a: `<a href="${LINKS.contact}">Demandez un devis</a> ou réservez une <a href="${LINKS.prendreRdv}">visio découverte gratuite</a> pour cadrer effectif, niveau et financement.`,
+      a: `<a href="${LINKS.contact}">Demandez un devis</a> ou réservez une <a href="${LINKS.prendreRdv}">rendez-vous découverte gratuit</a> pour cadrer effectif, niveau et financement.`,
     },
   ],
   ressources: [
@@ -191,7 +191,7 @@ const RENNES: MetroEditorialProfile = {
     },
     {
       q: 'Comment prendre rendez-vous avant un devis ?',
-      a: `<a href="${LINKS.prendreRdv}">Prenez RDV</a> (30 minutes, visio découverte gratuite) pour préciser objectifs, public et modalités intra à Rennes.`,
+      a: `<a href="${LINKS.prendreRdv}">Prenez RDV</a> (15 minutes, rendez-vous découverte gratuit) pour préciser objectifs, public et modalités intra à Rennes.`,
     },
   ],
   ressources: [

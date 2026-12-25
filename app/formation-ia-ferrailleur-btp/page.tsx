@@ -360,7 +360,7 @@ export default function FormationIaFerrailleurBtpPage() {
 
         <LaureOlivieFormationPortrait />
 <section id="rdv" className="scroll-mt-24 mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10">
-          <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
+          <h2 className="font-display text-2xl font-bold">Rendez-vous découverte gratuit (15 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Ferrailleur, armaturier ou chef de ferraillage en Île-de-France : vérifier si l’IA vous fait gagner du temps sur
             la structuration des plans, devis et bons de commande — sans engagement.

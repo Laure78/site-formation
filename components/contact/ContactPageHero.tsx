@@ -55,7 +55,7 @@ export function ContactPageHero({ compact = false }: Props) {
               className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3`}
             >
               <Calendar className="h-5 w-5 shrink-0" aria-hidden />
-              Réserver un échange de 30 minutes
+              Réserver un échange de 15 minutes
             </Link>
           </div>
         ) : (
@@ -66,7 +66,7 @@ export function ContactPageHero({ compact = false }: Props) {
               className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ofc-accent hover:underline"
             >
               <Calendar className="h-4 w-4 shrink-0" aria-hidden />
-              Préférez un échange de 30 minutes ?
+              Préférez un échange de 15 minutes ?
             </Link>
           </p>
         )}

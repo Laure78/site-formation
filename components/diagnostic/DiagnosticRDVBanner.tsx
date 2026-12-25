@@ -26,7 +26,7 @@ export function DiagnosticRDVBanner() {
               : 'Planifiez un diagnostic IA personnalisé avec Laure Olivié.'}
           </p>
           <p className="mt-2 text-sm text-slate-600">
-            Choisissez un créneau pour échanger 30 minutes et construire ensemble votre projet de formation IA.
+            Choisissez un créneau pour échanger 15 minutes et construire ensemble votre projet de formation IA.
           </p>
         </div>
       </div>

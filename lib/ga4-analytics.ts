@@ -103,7 +103,7 @@ export function trackPrendreRdvPageLead(src: string, metier: string, pagePath?: 
   });
 }
 
-/** Clic CTA visio découverte — paramètre `src` (query `?src=` sur `/prendre-rdv`). */
+/** Clic CTA rendez-vous découverte — paramètre `src` (query `?src=` sur `/prendre-rdv`). */
 export function trackClicVisio(src: string, pagePath?: string): void {
   const metier = deduceRdvMetierFromSrc(src);
   const page_path = pagePath ?? getPagePath();

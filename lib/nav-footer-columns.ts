@@ -301,6 +301,6 @@ export const NAV_FOOTER_COL_FINANCEMENT_CONTACT: readonly NavFooterItem[] = [
   {
     href: LINKS.prendreRdv,
     label: CTA_RDV_LABEL,
-    title: 'Visio découverte gratuite',
+    title: 'Rendez-vous découverte gratuit',
   },
 ];

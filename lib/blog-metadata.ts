@@ -108,7 +108,7 @@ export function getBlogCategoryMetadata(
   /** Descriptions manuelles 140–160 car. — mot-clé en tête + CTA éditorial. */
   const categoryDescriptions: Record<BlogCategoryId, string> = {
     chatgpt:
-      'ChatGPT et bonnes pratiques BTP : fiabilité, RGPD, DTU et premiers pas IA. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio gratuite.',
+      'ChatGPT et bonnes pratiques BTP : fiabilité, RGPD, DTU et premiers pas IA. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Rendez-vous découverte gratuit.',
     devis:
       'IA devis et chiffrage BTP : comparer offres, structurer un devis, contrôler les totaux. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.',
     'appels-offres':
@@ -119,9 +119,9 @@ export function getBlogCategoryMetadata(
       'IA par métier BTP : conducteur de travaux, MOE, AMO, entreprises spécialisées. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.',
     rh: 'RH et recrutement BTP avec l’IA : offres d’emploi, annonces et sourcing. Guides Laure Olivié (OFC) pour les PME du bâtiment, Qualiopi, présentiel IDF.',
     productivite:
-      'Productivité BTP avec l’IA : mails, Excel, relances, DOE et échéances. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio gratuite.',
+      'Productivité BTP avec l’IA : mails, Excel, relances, DOE et échéances. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Rendez-vous découverte gratuit.',
     management:
-      'IA et management BTP : adoption, dirigeants et retours d’équipes. Articles Laure Olivié, Qualiopi, présentiel Île-de-France. Visio découverte.',
+      'IA et management BTP : adoption, dirigeants et retours d’équipes. Articles Laure Olivié, Qualiopi, présentiel Île-de-France. Rendez-vous découverte.',
   };
 
   const categoryDescription = categoryDescriptions[categoryId];

@@ -74,7 +74,7 @@ export const SERVICE_AREAS: Record<ServiceAreaId, ServiceArea> = {
     seo: {
       metaTitle: 'Formation IA BTP Île-de-France',
       metaDescription:
-        'Formation IA pour le BTP en Île-de-France : devis, DCE et CR en présentiel. Qualiopi, financement OPCO possible selon éligibilité. Visio découverte 30 min.',
+        'Formation IA pour le BTP en Île-de-France : devis, DCE et CR en présentiel. Qualiopi, financement OPCO possible selon éligibilité. Rendez-vous découverte 15 min.',
       keywords: [
         'formation IA bâtiment Île-de-France',
         'formation IA construction Île-de-France',

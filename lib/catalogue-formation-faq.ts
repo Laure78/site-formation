@@ -71,7 +71,7 @@ export function buildCatalogueFormationCoreFaq(ref: string): FAQItem[] {
     },
     {
       q: 'Comment demander un devis ou s’inscrire ?',
-      a: `Pour cadrer votre besoin : <a href="${LINKS.prendreRdv}">réserver une visio découverte gratuite</a>. Pour un devis intra ou une session sur mesure : <a href="${devisHref}">demander un devis</a> ou écrire via la <a href="${LINKS.contact}">page contact</a> (objet inscription ou devis). Les dates des sessions collectives ouvertes, le cas échéant, sont indiquées sur la fiche ; inscription par contact en précisant la formation « ${formation.titre} ».`,
+      a: `Pour cadrer votre besoin : <a href="${LINKS.prendreRdv}">réserver un rendez-vous découverte gratuit</a>. Pour un devis intra ou une session sur mesure : <a href="${devisHref}">demander un devis</a> ou écrire via la <a href="${LINKS.contact}">page contact</a> (objet inscription ou devis). Les dates des sessions collectives ouvertes, le cas échéant, sont indiquées sur la fiche ; inscription par contact en précisant la formation « ${formation.titre} ».`,
     },
   ];
 }

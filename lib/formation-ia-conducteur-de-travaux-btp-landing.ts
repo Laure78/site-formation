@@ -21,7 +21,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_BTP_PATH =
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_BTP_SEO = {
   title: 'Formation IA conducteur de travaux BTP',
   description:
-    'Formation IA conducteur de travaux BTP : CR, CCTP, PPSPS et mails chantier. Présentiel IDF, Qualiopi, Constructys selon éligibilité. Visio découverte.',
+    'Formation IA conducteur de travaux BTP : CR, CCTP, PPSPS et mails chantier. Présentiel IDF, Qualiopi, Constructys selon éligibilité. Rendez-vous découverte.',
   h1: 'Formation IA pour conducteurs de travaux. Des usages concrets dans le BTP.',
   openGraphTitle: 'Formation IA conducteur de travaux BTP — CR, CCTP, PPSPS',
 } as const;

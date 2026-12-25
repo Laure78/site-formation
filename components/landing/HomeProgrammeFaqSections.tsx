@@ -443,7 +443,7 @@ export function HomeProgrammeFaqSections() {
               Une autre question ?
             </h3>
             <p className="mt-3 text-slate-600">
-              Écrivez-moi ou prenez rendez-vous pour un échange de 30 minutes gratuit.
+              Écrivez-moi ou prenez rendez-vous pour un échange de 15 minutes gratuit.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               <a
@@ -480,11 +480,11 @@ export function HomeProgrammeFaqSections() {
                 id="rdv-creneau-heading"
                 className="mt-4 font-display text-2xl font-bold text-slate-900 md:text-[1.75rem]"
               >
-                Réservez un créneau de visio découverte
+                Réservez un créneau de rendez-vous découverte
               </h3>
               <p className="mt-3 text-slate-600">
                 Choisissez le jour et l&apos;heure qui vous conviennent pour un échange
-                de 30 minutes. Devis personnalisé sous 24h après l&apos;échange.
+                de 15 minutes. Devis personnalisé sous 24h après l&apos;échange.
               </p>
               <p className="mt-4 text-sm text-slate-600">
                 Email :{' '}

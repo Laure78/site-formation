@@ -180,7 +180,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       'Six modules pour 7 heures de formation effective (420 min) : de l’intégration de l’IA en MOE jusqu’aux réserves et à la réception, sur vos dossiers anonymisés si besoin.',
     finalCtaTitle: 'Vous souhaitez former votre équipe MOE à l’IA ?',
     finalCtaDescription:
-      'Réservez une visio découverte ou demandez un devis pour une session intra ou une session collective — réponse sous 48 h ouvrées.',
+      'Réservez un rendez-vous découverte ou demandez un devis pour une session intra ou une session collective — réponse sous 48 h ouvrées.',
     ctaSrcPrefix: 'fiche-moe',
     programmeTitleDefault: 'Programme — 6 modules (7 h · 420 min)',
     programmeFootnote4h: 'Durée totale : 7 h (6 modules, 420 min)',
@@ -228,7 +228,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
       '14 h sur 2 jours (2 × 7 h) — 70 % de pratique : cadrage du besoin, consignes IA, tests et corrections sur votre projet.',
     finalCtaTitle: 'Lancez votre première application métier BTP',
     finalCtaDescription:
-      'Réservez une visio découverte pour cadrer votre besoin avant la session.',
+      'Réservez un rendez-vous découverte pour cadrer votre besoin avant la session.',
     ctaSrcPrefix: 'formation-niv10-dev-web',
     programmeTitleDefault: 'Programme — 14 heures (2 jours · 2 × 7 h)',
     programmeFootnote14h: 'Durée totale : 14 h sur 2 jours (ateliers inclus)',

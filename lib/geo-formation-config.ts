@@ -102,7 +102,7 @@ export const GEO_FORMATION_PARIS_75: GeoFormationPageProps = {
   seo: {
     title: 'Formation IA bâtiment Paris | Laure Olivié',
     description:
-      `Formation IA pour le BTP à Paris : devis, DCE et comptes rendus sur vos documents. Présentiel intra, Qualiopi. Visio découverte.`,
+      `Formation IA pour le BTP à Paris : devis, DCE et comptes rendus sur vos documents. Présentiel intra, Qualiopi. Rendez-vous découverte.`,
   },
   h1: 'Des sessions IA à Paris. Un présentiel pour vos équipes.',
   heroIntro:

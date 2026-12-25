@@ -6,7 +6,7 @@ type Props = Omit<CtaRdvProps, 'origin'> & {
   origin?: string;
 };
 
-/** CTA « Visio découverte gratuite » — vers `/prendre-rdv`. */
+/** CTA « Rendez-vous découverte gratuit » — vers `/prendre-rdv`. */
 export function VisioDecouverteCalendlyLink({
   className = '',
   origin = 'visio-decouverte-link',

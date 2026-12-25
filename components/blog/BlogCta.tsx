@@ -21,7 +21,7 @@ export function BlogCta() {
             className="blog-index-cta__btn blog-index-cta__btn--primary"
             data-cta="visio"
           >
-            Réserver une visio de 30 min
+            Réserver un rendez-vous de 15 min
           </Link>
           <Link
             href={LINKS.formations}

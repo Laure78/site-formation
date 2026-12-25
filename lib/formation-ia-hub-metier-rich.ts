@@ -140,7 +140,7 @@ Ne pas inventer de décisions absentes des notes : marquer [à confirmer] si bes
     },
     {
       q: 'Intervention en Île-de-France ?',
-      a: 'Oui pour le présentiel intra ou en session collective : déplacements depuis Paris (75012). Visio découverte pour cadrer le besoin avant devis de session.',
+      a: 'Oui pour le présentiel intra ou en session collective : déplacements depuis Paris (75012). Rendez-vous découverte pour cadrer le besoin avant devis de session.',
     },
   ],
   courseName: 'Formation IA plâtrerie, cloisons et faux plafonds BTP',

@@ -79,13 +79,6 @@ export function CasClientHubCard({ card, priority = false }: Props) {
                   </dt>
                   <dd className="mt-0.5 font-medium text-[#0B1220]">{card.resultat}</dd>
                 </div>
-              ) : card.contexte ? (
-                <div>
-                  <dt className="text-[0.7rem] font-semibold uppercase tracking-wide text-[#377CF3]">
-                    Contexte
-                  </dt>
-                  <dd className="mt-0.5">{card.contexte}</dd>
-                </div>
               ) : null}
             </dl>
           ) : (

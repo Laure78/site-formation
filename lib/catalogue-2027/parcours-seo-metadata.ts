@@ -10,7 +10,7 @@ import { buildTitle, META_DESCRIPTION_MAX_LENGTH } from '@/utils/metadata';
 export const PARCOURS_METIERS_HUB_SEO = {
   titleSegment: 'Parcours métiers IA BTP pour PME',
   description:
-    'Parcours métiers IA BTP en IDF : formation PME bâtiment et travaux publics, modules à la carte ou parcours complet. Visio découverte gratuite.',
+    'Parcours métiers IA BTP en IDF : formation PME bâtiment et travaux publics, modules à la carte ou parcours complet. Rendez-vous découverte gratuit.',
 } as const;
 
 export type ParcoursSeoPack = {
@@ -43,7 +43,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
   'conducteur-de-travaux': {
     titleSegment: 'Parcours IA conducteur de travaux 24 h',
     description:
-      'Parcours IA conducteur de travaux : 6 modules, 24 h en présentiel Île-de-France. Planning, CR, réception. Ouverture 2027. Visio découverte gratuite.',
+      'Parcours IA conducteur de travaux : 6 modules, 24 h en présentiel Île-de-France. Planning, CR, réception. Ouverture 2027. Rendez-vous découverte gratuit.',
     keywords:
       'parcours IA conducteur de travaux, planning chantier IA, compte rendu chantier, réception travaux, BTP',
     schemaDescription:
@@ -79,7 +79,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
   'amo-btp': {
     titleSegment: 'Parcours IA AMO BTP · Île-de-France',
     description:
-      'Parcours IA AMO BTP : initiation, assistance maîtrise d’ouvrage et appels d’offres. Présentiel IDF — réservez votre visio découverte gratuite.',
+      'Parcours IA AMO BTP : initiation, assistance maîtrise d’ouvrage et appels d’offres. Présentiel IDF — réservez votre rendez-vous découverte gratuit.',
     keywords:
       'formation IA AMO, assistance maîtrise d’ouvrage, IA BTP, appels d’offres, MOA, présentiel Île-de-France',
     schemaDescription:

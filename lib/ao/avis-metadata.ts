@@ -153,7 +153,7 @@ const AO_LISTE_DESC_MAX = 160;
 
 /**
  * Meta description hubs / départements AO (phrase complète, sans slice mid-mot).
- * Ex. « 42 AO travaux en Hauts-de-Seine. Mise à jour 18/03/2026. Visio découverte. »
+ * Ex. « 42 AO travaux en Hauts-de-Seine. Mise à jour 18/03/2026. Rendez-vous découverte. »
  */
 export function buildAoListeMetaDescription(input: {
   count: number;
@@ -168,11 +168,11 @@ export function buildAoListeMetaDescription(input: {
       ? `${input.count} AO architecture/ingénierie en ${scope}.`
       : `${input.count} AO travaux BTP en ${scope}.`;
   const withMaj = maj ? `${base} Mise à jour ${maj}.` : base;
-  const full = `${withMaj} Visio découverte gratuite.`;
+  const full = `${withMaj} Rendez-vous découverte gratuit.`;
   if (full.length <= AO_LISTE_DESC_MAX) return full;
   const shorter = maj
-    ? `${base} MAJ ${maj}. Visio découverte.`
-    : `${base} Visio découverte gratuite.`;
+    ? `${base} MAJ ${maj}. Rendez-vous découverte.`
+    : `${base} Rendez-vous découverte gratuit.`;
   if (shorter.length <= AO_LISTE_DESC_MAX) return shorter;
   return truncateAtWord(shorter, AO_LISTE_DESC_MAX - 1).replace(/[.]*$/, '') + '.';
 }

@@ -375,7 +375,7 @@ export default function FormationIATravauxPublicsLandingPage() {
       >
         <div className="mx-auto flex max-w-3xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-slate-700">
-            Écrivez à OFC ou réservez une visio découverte — sans engagement.
+            Écrivez à OFC ou réservez un rendez-vous découverte — sans engagement.
           </p>
 </div>
       </section>

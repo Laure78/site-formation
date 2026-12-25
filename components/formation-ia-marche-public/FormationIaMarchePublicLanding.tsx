@@ -204,7 +204,7 @@ export function FormationIaMarchePublicLanding({
               id="rdv-1"
               campaign={`${utmBase}-rdv-1`}
               title="Premier rendez-vous — Calendly"
-              subtitle="30 minutes pour cadrer votre besoin (intra dans vos locaux ou en sessions collectives, présentiel Île-de-France) et voir si l’angle marché public de travaux correspond à votre équipe."
+              subtitle="15 minutes pour cadrer votre besoin (intra dans vos locaux ou en sessions collectives, présentiel Île-de-France) et voir si l’angle marché public de travaux correspond à votre équipe."
             />
           </div>
 
@@ -340,7 +340,7 @@ export function FormationIaMarchePublicLanding({
               campaign={`${utmBase}-rdv-2`}
               showFinancementLink
               title="Deuxième appel — Calendly"
-              subtitle="Visio découverte : cas type marché public, questions financement Constructys / OPCO selon éligibilité."
+              subtitle="Rendez-vous découverte : cas type marché public, questions financement Constructys / OPCO selon éligibilité."
             />
           </div>
 
@@ -395,7 +395,7 @@ export function FormationIaMarchePublicLanding({
               id="rdv-3"
               campaign={`${utmBase}-rdv-3`}
               title="Troisième appel — Calendly"
-              subtitle="Dernière occasion de réserver un créneau : visio découverte formation IA marché public de travaux (30 min)."
+              subtitle="Dernière occasion de réserver un créneau : rendez-vous découverte formation IA marché public de travaux (15 min)."
             />
           </div>
 

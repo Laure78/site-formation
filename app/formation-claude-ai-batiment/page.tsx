@@ -14,7 +14,7 @@ export const revalidate = 3600;
 const PATH = '/formation-claude-ai-batiment';
 const TITLE = 'Formation Claude AI bâtiment — devis, CR, DOE';
 const DESCRIPTION =
-  'Formation Claude AI pour le bâtiment. Des usages concrets sur vos documents. : devis, comptes rendus de chantier et DOE sur vos documents. Présentiel Île-de-France, Qualiopi. Visio découverte.';
+  'Formation Claude AI pour le bâtiment. Des usages concrets sur vos documents. : devis, comptes rendus de chantier et DOE sur vos documents. Présentiel Île-de-France, Qualiopi. Rendez-vous découverte.';
 
 export const metadata = createPageMetadata({
   title: TITLE,

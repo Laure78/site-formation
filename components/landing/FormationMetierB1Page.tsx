@@ -156,7 +156,7 @@ export function FormationMetierB1Page({
         <aside className="mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10">
           <h2 className="font-display text-2xl font-bold">Prendre RDV</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
-            30 minutes pour analyser vos besoins et bâtir un plan de formation IA adapté à votre activité.
+            15 minutes pour analyser vos besoins et bâtir un plan de formation IA adapté à votre activité.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <RdvLink

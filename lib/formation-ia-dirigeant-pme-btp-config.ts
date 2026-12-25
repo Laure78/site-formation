@@ -142,7 +142,7 @@ export function getFormationIaPmeBtpFaq(): FAQItem[] {
     },
     {
       q: 'Où se déroulrent les formations ?',
-      a: `Présentiel uniquement · Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra ou sessions collectives. Pas de distanciel pour les parcours catalogue — seule la visio découverte de cadrage est à distance. Détail : <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
+      a: `Présentiel uniquement · Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra ou sessions collectives. Pas de distanciel pour les parcours catalogue — seule le rendez-vous découverte de cadrage est à distance. Détail : <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
     },
     {
       q: 'Comment financer la formation pour mon entreprise ?',

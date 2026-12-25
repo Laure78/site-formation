@@ -352,7 +352,7 @@ export default function FormationIaChargeAffairesBtpPage() {
           </ul>
           <blockquote className="mt-8 rounded-xl border-l-4 border-[#377CF3] bg-slate-50 p-6 text-slate-700">
             <p className="font-medium text-slate-900">
-              Réservez votre diagnostic IA commercial gratuit — 30 minutes en visio.
+              Réservez votre diagnostic IA commercial gratuit — 15 minutes, visio ou téléphone.
             </p>
             <RdvLink
               origin="formation-ia-charge-affaires-btp-contact-rdv-page-calendly"
@@ -579,7 +579,7 @@ export default function FormationIaChargeAffairesBtpPage() {
             Réservez votre diagnostic IA commercial gratuit
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
-            30 minutes en visio pour identifier les leviers avant-vente (devis, AO, relances) qui
+            15 minutes, visio ou téléphone, pour identifier les leviers avant-vente (devis, AO, relances) qui
             augmenteront le plus votre taux de transformation. Gratuit, sans engagement.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">

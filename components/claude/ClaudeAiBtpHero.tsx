@@ -31,7 +31,7 @@ export function ClaudeAiBtpHero() {
       }
       metaLine={`Temps de lecture estimé : environ ${READING_MINUTES} minutes`}
       tags={['ClaudeAI', 'BTP', 'Guide', 'IA chantier', 'Qualiopi', 'Constructys']}
-      primaryCta={{ href: calendlyClaudeBtpGuideUrl('hero'), label: 'Visio découverte gratuite' }}
+      primaryCta={{ href: calendlyClaudeBtpGuideUrl('hero'), label: 'Rendez-vous découverte gratuit' }}
       secondaryCta={{ href: LINKS.formationMaitriserClaudeAiBtp, label: 'Formation Claude AI BTP en Île-de-France', external: false }}
       sideImage={{
         src: HERO_VISUAL.src,

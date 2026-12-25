@@ -207,7 +207,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
         </section>
 
         <section className="scroll-mt-24 mt-14 rounded-2xl border border-[#377CF3]/30 bg-[#377CF3] p-8 text-white">
-          <h2 className="font-display text-xl font-bold md:text-2xl">Visio découverte gratuite — 30 minutes</h2>
+          <h2 className="font-display text-xl font-bold md:text-2xl">Rendez-vous découverte gratuit — 15 minutes</h2>
           <p className="mt-3 leading-relaxed text-blue-100">
             Cadrons vos usages IA sur DPGF, métrés, DQE et BPU : nous vous orientons vers la session catalogue adaptée (NIV-02
             appels d&apos;offres ou parcours sur mesure intra).
@@ -314,7 +314,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
 
         <section id="rdv" className="scroll-mt-24 mt-14 rounded-2xl border border-[#377CF3]/30 bg-[#F2F2F2] p-8">
           <h2 className="font-display text-2xl font-bold text-slate-900">
-            Prendre RDV — 30 min
+            Prendre RDV — 15 min
           </h2>
           <p className="mt-4 leading-relaxed text-slate-600">
             Identifions ensemble vos dossiers DPGF, DQE et métrés où l&apos;IA vous fera gagner le plus de temps.

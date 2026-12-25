@@ -22,7 +22,7 @@ export const revalidate = 3600;
 export const metadata = createPageMetadata({
   title: 'Certification Qualiopi — actions de formation',
   description:
-    'Qualiopi OFC Laure Olivié : certificat actions de formation, NDA et preuve publique. Organisme IA BTP — réservez votre visio découverte.',
+    'Qualiopi OFC Laure Olivié : certificat actions de formation, NDA et preuve publique. Organisme IA BTP — réservez votre rendez-vous découverte.',
   descriptionFinal: true,
   path: LINKS.qualiopi,
 });

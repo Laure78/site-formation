@@ -38,5 +38,5 @@ export const DEPARTEMENT_TEMOIGNAGES_PARTAGES = TEMOIGNAGES_REGION_IDF;
 /** Bloc formatrice — déplacements depuis le siège (Paris 12e). */
 export const DEPARTEMENT_FORMATRICE_SIEGE = {
   title: `Formatrice basée à ${siteAdresseLigne()}`,
-  body: `Laure Olivié forme les équipes BTP à ChatGPT et Claude AI depuis ${siteAdresseLigne()}. Sessions en présentiel uniquement, en Île-de-France — intra-entreprise (dans vos locaux) ou ${SITE_INTER_LIEU_COURT}. L’intra est aussi proposé sur demande à Rennes, Nantes, Lyon et Bordeaux. Déplacements et logistique sont précisés au devis, après un échange découverte de 30 minutes.`,
+  body: `Laure Olivié forme les équipes BTP à ChatGPT et Claude AI depuis ${siteAdresseLigne()}. Sessions en présentiel uniquement, en Île-de-France — intra-entreprise (dans vos locaux) ou ${SITE_INTER_LIEU_COURT}. L’intra est aussi proposé sur demande à Rennes, Nantes, Lyon et Bordeaux. Déplacements et logistique sont précisés au devis, après un échange découverte de 15 minutes.`,
 } as const;

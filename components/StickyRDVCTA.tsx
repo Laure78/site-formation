@@ -43,7 +43,7 @@ export function StickyRDVCTA() {
         <p className="text-sm font-medium text-slate-700">
           {isContactPage
             ? 'Prêt à échanger sur votre projet de formation ?'
-            : 'RDV gratuit de 30 min — Devis personnalisé sous 24h'}
+            : 'RDV gratuit de 15 min — Devis personnalisé sous 24h'}
         </p>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:gap-3">
           <Link

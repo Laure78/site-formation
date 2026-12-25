@@ -77,6 +77,10 @@ export async function createCalendarEvent(params: CreateCalendarEventParams): Pr
     },
   };
 
+  if (params.typeRdv === 'telephone' && params.clientPhone) {
+    event.location = params.clientPhone;
+  }
+
   if (params.typeRdv === 'visio') {
     (event as { conferenceData?: { createRequest?: { requestId: string; conferenceSolutionKey?: { type: string } } } }).conferenceData = {
       createRequest: {

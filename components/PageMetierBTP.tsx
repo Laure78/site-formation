@@ -282,7 +282,7 @@ export function PageMetierBTP({
             {CALENDLY_DEFAULT_BUTTON_TEXT}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-blue-100 md:text-base">
-            30 minutes pour cadrer une session {metier} en présentiel en Île-de-France — sur un
+            15 minutes pour cadrer une session {metier} en présentiel en Île-de-France — sur un
             cas type (devis, CR, mémoire).{' '}
             <Link href={LINKS.financement} className="font-semibold underline hover:no-underline">
               Financement Constructys — formation IA BTP

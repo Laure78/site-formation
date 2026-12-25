@@ -39,7 +39,7 @@ export const MENUISERIE_SEO = {
   /** ≤ 60 car. avec suffixe marque — priorité menuiserie extérieure, int./agencement conservés dans le contenu */
   title: 'Formation IA menuiserie ext. et agencement',
   description:
-    "Formation IA menuiserie et agencement : devis, CCTP et comparaison d'offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Visio découverte.",
+    "Formation IA menuiserie et agencement : devis, CCTP et comparaison d'offres fournisseurs. ChatGPT et Claude, présentiel IDF, Qualiopi. Rendez-vous découverte.",
   h1: 'Formation IA pour les entreprises de menuiserie. Des usages concrets sur vos devis.',
   openGraphTitle: 'Formation IA menuiserie ext. et agencement',
   heroAccroche:
@@ -286,7 +286,7 @@ Pas de prix, pas de délais inventés, pas de cotes inventées.`;
 export const MENUISERIE_FAQ: readonly FAQItem[] = [
   {
     q: 'Quelle formation IA choisir pour une entreprise de menuiserie extérieure ?',
-    a: `Commencez par le programme catalogue NIV-01 (bases documentaires sur vos devis et relevés), puis NIV-02 si vous répondez aux appels d’offres (DCE, CCTP, DPGF) et NIV-03 pour le suivi chantier. Cette page regroupe les cas d’usage menuiserie extérieure, intérieure et agencement — présentiel Île-de-France, organisme Qualiopi. Réservez une visio découverte gratuite pour cadrer le parcours.`,
+    a: `Commencez par le programme catalogue NIV-01 (bases documentaires sur vos devis et relevés), puis NIV-02 si vous répondez aux appels d’offres (DCE, CCTP, DPGF) et NIV-03 pour le suivi chantier. Cette page regroupe les cas d’usage menuiserie extérieure, intérieure et agencement — présentiel Île-de-France, organisme Qualiopi. Réservez un rendez-vous découverte gratuit pour cadrer le parcours.`,
   },
   {
     q: 'Comment utiliser ChatGPT pour préparer un devis de menuiserie ?',
@@ -298,7 +298,7 @@ export const MENUISERIE_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Où former une équipe de menuisiers à l’IA en Île-de-France ?',
-    a: `${SCHEMA_ORGANIZATION_OFC.name} (marque ${SCHEMA_PERSON_LAURE.name}) intervient en présentiel en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) — sessions collectives ou intra-entreprise dans vos locaux. Contact : visio découverte via la page <a href="${LINKS.prendreRdv}">prendre rendez-vous</a>.`,
+    a: `${SCHEMA_ORGANIZATION_OFC.name} (marque ${SCHEMA_PERSON_LAURE.name}) intervient en présentiel en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) — sessions collectives ou intra-entreprise dans vos locaux. Contact : rendez-vous découverte via la page <a href="${LINKS.prendreRdv}">prendre rendez-vous</a>.`,
   },
   {
     q: 'Peut-on travailler sur nos devis et relevés ?',

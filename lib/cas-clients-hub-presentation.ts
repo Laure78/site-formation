@@ -258,7 +258,11 @@ function buildCard(fiche: CasClientFiche): CasClientHubCardView | null {
   const solution = cardExcerpt(
     sectionText(fiche, ['Solution IA déployée', 'Le programme construit'], 'any'),
   );
-  const resultat = cardExcerpt(sectionText(fiche, ['Résultats opérationnels'], 'bullet'), 160);
+  const resultat = cardExcerpt(
+    sectionText(fiche, ['Résultats opérationnels'], 'bullet') ||
+      (fiche.livrables[0] ?? '').replace(/\*\*/g, ''),
+    160,
+  );
   return {
     slug: fiche.slug,
     href: casClientPath(fiche.slug),

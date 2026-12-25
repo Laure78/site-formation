@@ -298,7 +298,7 @@ export default function FormationIaConducteurDeTravauxPage() {
               Prioriser vos usages conducteur de travaux
             </h2>
             <p className="mt-3 leading-relaxed text-blue-100">
-              En visio découverte gratuite, nous cadrons CR, suivi sous-traitants ou réception — avant
+              En rendez-vous découverte gratuit, nous cadrons CR, suivi sous-traitants ou réception — avant
               devis catalogue ou intra.
             </p>
             <div className="mt-6">

@@ -15,6 +15,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 import { CONTACT } from '@/lib/constants';
+import { SITE_RDV_DUREE_MINUTES } from '@/lib/site-config';
 import {
   buildClientReminderEmail,
   type RdvEmailContext,
@@ -169,12 +170,18 @@ export async function GET(req: NextRequest) {
 
     const manageToken = (row as { manage_token?: string }).manage_token;
     const meetLink = row.meet_link as string | null;
+    const typeRdv = row.type_rdv === 'telephone' ? 'telephone' : 'visio';
     const googleCalUrl = buildGoogleCalendarUrl({
       title: 'Rendez-vous Laure Olivié — Formation IA BTP',
       startIso: row.start_at,
       endIso: row.end_at,
-      details: meetLink ? `Visio : ${meetLink}` : '',
-      location: meetLink || undefined,
+      details:
+        typeRdv === 'telephone'
+          ? `Appel téléphonique${row.client_phone ? ` — ${row.client_phone}` : ''}`
+          : meetLink
+            ? `Visio : ${meetLink}`
+            : '',
+      location: typeRdv === 'telephone' ? row.client_phone || undefined : meetLink || undefined,
     });
 
     const ctx: RdvEmailContext = {
@@ -192,9 +199,9 @@ export async function GET(req: NextRequest) {
       probleme: p?.projet || (row.client_message as string | null),
       startAt: row.start_at,
       endAt: row.end_at,
-      dureeMinutes: 30,
+      dureeMinutes: SITE_RDV_DUREE_MINUTES,
       meetLink,
-      typeRdv: row.type_rdv === 'telephone' ? 'telephone' : 'visio',
+      typeRdv,
       manageUrl: manageToken ? `${baseUrl}/rdv/${manageToken}` : null,
       googleCalUrl,
     };

@@ -229,10 +229,10 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
         <div className="mx-auto max-w-4xl">
           <div className="rounded-2xl border border-[#377CF3]/25 bg-[#F2F2F2] p-6 md:p-8">
             <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">
-              Visio découverte gratuite — {deptLabel}
+              Rendez-vous découverte gratuit — {deptLabel}
             </h2>
             <p className="mt-3 text-base text-slate-700 md:text-lg">
-              30 minutes pour cadrer votre besoin {locatif} : devis, CR, AO, financement Constructys.
+              15 minutes pour cadrer votre besoin {locatif} : devis, CR, AO, financement Constructys.
               Présentiel en Île-de-France.
             </p>
             <RdvLink
@@ -311,7 +311,7 @@ export function DepartementPage({ data }: { data: DepartementPageData }) {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-2xl font-bold md:text-2xl">Réserver un créneau découverte</h2>
           <p className="mt-4 text-lg text-blue-100 md:text-xl">
-            30 minutes pour cadrer votre besoin {locatif} ({data.code}) — en présentiel, intra (dans vos locaux) ou en session collective
+            15 minutes pour cadrer votre besoin {locatif} ({data.code}) — en présentiel, intra (dans vos locaux) ou en session collective
             selon vos contraintes.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

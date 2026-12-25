@@ -30,7 +30,7 @@ const FILE_URL = `${SITE_CONFIG.url.replace(/\/$/, '')}${FILE_HREF}`;
 
 const META_TITLE = 'Guide Claude BTP : Projets, Skills, MCP';
 const META_DESCRIPTION =
-  'Guide PDF Claude BTP : Projets, Skills, MCP et Cowork pour l’admin chantier. PDF gratuit Qualiopi. Formation IA BTP en présentiel IDF — réservez une visio.';
+  'Guide PDF Claude BTP : Projets, Skills, MCP et Cowork pour l’admin chantier. PDF gratuit Qualiopi. Formation IA BTP en présentiel IDF — réservez un rendez-vous.';
 
 export const metadata = buildMetadata({
   title: META_TITLE,

@@ -233,7 +233,7 @@ export default function IaAnalyseOffresMoePage() {
               Cadrer une session ACT / comparatif d&apos;offres
             </h2>
             <p className="mt-3 text-blue-100">
-              Visio découverte gratuite — formation MOE en présentiel Île-de-France sur vos consultations.
+              Rendez-vous découverte gratuit — formation MOE en présentiel Île-de-France sur vos consultations.
             </p>
             <div className="mt-6">
               <CtaVisio
@@ -265,7 +265,7 @@ export default function IaAnalyseOffresMoePage() {
           <div className="ofc-section-inner max-w-4xl text-center">
             <h2 className="font-display text-2xl font-bold md:text-2xl">{CTA_RDV_LABEL}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-              30 minutes pour cadrer dépouillement, DPGF et formation MOE — présentiel Île-de-France.
+              15 minutes pour cadrer dépouillement, DPGF et formation MOE — présentiel Île-de-France.
             </p>
             <div className="mt-8">
               <CtaVisio

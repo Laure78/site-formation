@@ -6,6 +6,7 @@ import { isSlotWithinBookingWindow } from '@/app/actions/booking-settings';
 import { Resend } from 'resend';
 import { CONTACT } from '@/lib/constants';
 import { formatRdvDateTimeLong } from '@/lib/rdv-datetime';
+import { SITE_RDV_DUREE_MINUTES } from '@/lib/site-config';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL?.trim() || 'Laure Olivié <noreply@laureolivie.fr>';
@@ -111,6 +112,8 @@ export async function rescheduleAppointmentByToken(params: {
     return { ok: false, error: 'Ce créneau n’est plus disponible.' };
   }
 
+  const endAt = new Date(new Date(params.start_at).getTime() + SITE_RDV_DUREE_MINUTES * 60_000).toISOString();
+
   try {
     const supabase = admin();
 
@@ -119,7 +122,7 @@ export async function rescheduleAppointmentByToken(params: {
       .from('appointments')
       .update({
         start_at: params.start_at,
-        end_at: params.end_at,
+        end_at: endAt,
         reminder_sent_at: null,
         status: 'confirme',
         updated_at: new Date().toISOString(),
@@ -132,7 +135,7 @@ export async function rescheduleAppointmentByToken(params: {
       await updateCalendarEvent({
         eventId: appt.google_event_id,
         startAt: params.start_at,
-        endAt: params.end_at,
+        endAt,
       });
     }
 

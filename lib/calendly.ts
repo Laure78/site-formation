@@ -2,7 +2,7 @@ import { CALENDLY_URL } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
 
 /**
- * Prise de RDV via Calendly — visio découverte.
+ * Prise de RDV via Calendly — rendez-vous découverte.
  * Source unique : `CALENDLY_URL` dans `lib/constants.ts`.
  * Usage interne : réservé à `/prendre-rdv` (embed Calendly).
  */

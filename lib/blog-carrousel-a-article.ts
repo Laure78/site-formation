@@ -17,7 +17,7 @@ export const carrouselAFormationArticle: BlogArticle = {
   title:
     '« L’IA au service du bâtiment » : présentation complète (infos pratiques, programme, livrables)',
   description:
-    'Programme 4 h, 70 % pratique : fondamentaux IA, devis, administratif chantier, visibilité. Qualiopi ; financement Constructys. Diagnostic gratuit 30 min.',
+    'Programme 4 h, 70 % pratique : fondamentaux IA, devis, administratif chantier, visibilité. Qualiopi ; financement Constructys. Diagnostic gratuit 15 min.',
   date: '2026-04-07',
   keywords: [
     'formation IA équipes BTP',

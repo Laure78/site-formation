@@ -26,7 +26,7 @@ const PREREQUIS_NIV01_IA_DEVIS =
 export const IA_DEVIS_SEO = {
   title: 'IA devis BTP : structurer vos devis avec l’IA',
   description:
-    'IA devis bâtiment : structurez descriptifs, postes et variantes, puis validez chaque ligne. Présentiel Île-de-France, Qualiopi. Visio découverte.',
+    'IA devis bâtiment : structurez descriptifs, postes et variantes, puis validez chaque ligne. Présentiel Île-de-France, Qualiopi. Rendez-vous découverte.',
   h1: 'Créer et structurer ses devis BTP. Une méthode IA, avec relecture humaine.',
 } as const;
 

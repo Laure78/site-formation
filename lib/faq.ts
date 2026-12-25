@@ -24,6 +24,7 @@ import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { getCatalogueFormationsCount } from '@/lib/formations-catalogue-display';
 import { isFormationCataloguePublished } from '@/lib/formation-catalogue-visibility';
 import { SOCIAL_PROOF, IDF_ZONE_INTERVENTION, CONTACT } from '@/lib/constants';
+import { SITE_RDV_DUREE_COURTE, SITE_RDV_DUREE_LONGUE, SITE_RDV_MODE_LABEL } from '@/lib/site-config';
 import { getLaureOlivieSchemaPersonDescription } from '@/lib/laure-olivie-profile';
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -182,7 +183,7 @@ export const FAQ_ITEMS: readonly FAQItem[] = [
   },
   {
     q: 'Où se déroulent les formations catalogue ?',
-    a: `Catalogue IA BTP : ${MODALITE_FORMATIONS_STANDARD} L'échange préalable de 30 min (visio ou téléphone) sert uniquement à cadrer votre projet — voir <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
+    a: `Catalogue IA BTP : ${MODALITE_FORMATIONS_STANDARD} L'échange préalable de ${SITE_RDV_DUREE_COURTE} (${SITE_RDV_MODE_LABEL}) sert uniquement à cadrer votre projet — voir <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
   },
   {
     q: "Comment mesurer le ROI de la formation IA ?",
@@ -309,7 +310,7 @@ export const FAQ_FORMATIONS: FAQItem[] = [
   },
   {
     q: 'Comment choisir la bonne formation IA pour le BTP pour mon entreprise ?',
-    a: `Le choix dépend de votre fonction et de votre niveau. L&apos;équipe débute ou couvre à la fois chantier bâtiment et travaux publics : <a href="${LINKS.formationIaBtpNiveau1BatimentTp}">Les bases de l’IA pour les professionnels du BTP</a>. Pour la réponse aux marchés, mémoires techniques et dossier de consultation des entreprises (DCE) : <a href="${LINKS.formationAO}">L&apos;IA appliquée aux appels d&apos;offres BTP</a>. Pour piloter vos chantiers (CCTP, CR, plan particulier de sécurité, réception) : <a href="${LINKS.formationConduiteTravauxSuiviChantier}">L&apos;IA appliquée à la conduite de travaux</a>. Pour industrialiser Claude (Projets, Skills, Cowork, connecteurs, Claude Code) : <a href="${LINKS.formationMaitriserClaudeAiBtp}">Maîtriser Claude AI pour le BTP</a>. Pour la maîtrise d&apos;œuvre (CCTP, DPGF, DCE, CR, OS, réserves) : <a href="${LINKS.formationIaMaitriseOeuvre}">Formation IA maîtrise d&apos;œuvre BTP</a>. Pour l&apos;assistance à maîtrise d&apos;ouvrage : <a href="${LINKS.formationIaAssistanceMaitriseOuvrage}">formation IA et assistance à maîtrise d&apos;ouvrage</a>. Pour construire un premier outil métier sans coder : <a href="${LINKS.formationDeveloppementWebIaSansCoder}">Créer et héberger une application métier BTP avec l&apos;IA</a> (14 h). Une visio découverte gratuite permet de cibler le parcours — <a href="${LINKS.prendreRdv}">réserver une visio découverte gratuite</a> ou <a href="${LINKS.contact}">demander un devis</a>.`,
+    a: `Le choix dépend de votre fonction et de votre niveau. L&apos;équipe débute ou couvre à la fois chantier bâtiment et travaux publics : <a href="${LINKS.formationIaBtpNiveau1BatimentTp}">Les bases de l’IA pour les professionnels du BTP</a>. Pour la réponse aux marchés, mémoires techniques et dossier de consultation des entreprises (DCE) : <a href="${LINKS.formationAO}">L&apos;IA appliquée aux appels d&apos;offres BTP</a>. Pour piloter vos chantiers (CCTP, CR, plan particulier de sécurité, réception) : <a href="${LINKS.formationConduiteTravauxSuiviChantier}">L&apos;IA appliquée à la conduite de travaux</a>. Pour industrialiser Claude (Projets, Skills, Cowork, connecteurs, Claude Code) : <a href="${LINKS.formationMaitriserClaudeAiBtp}">Maîtriser Claude AI pour le BTP</a>. Pour la maîtrise d&apos;œuvre (CCTP, DPGF, DCE, CR, OS, réserves) : <a href="${LINKS.formationIaMaitriseOeuvre}">Formation IA maîtrise d&apos;œuvre BTP</a>. Pour l&apos;assistance à maîtrise d&apos;ouvrage : <a href="${LINKS.formationIaAssistanceMaitriseOuvrage}">formation IA et assistance à maîtrise d&apos;ouvrage</a>. Pour construire un premier outil métier sans coder : <a href="${LINKS.formationDeveloppementWebIaSansCoder}">Créer et héberger une application métier BTP avec l&apos;IA</a> (14 h). Un rendez-vous découverte gratuit permet de cibler le parcours — <a href="${LINKS.prendreRdv}">réserver un rendez-vous découverte gratuit</a> ou <a href="${LINKS.contact}">demander un devis</a>.`,
   },
   {
     q: 'Qu\'apporte la formation Maîtriser Claude AI pour le BTP (niveau 2) ?',
@@ -502,7 +503,7 @@ export const FAQ_A_PROPOS: FAQItem[] = [
 export const FAQ_PRENDRE_RDV: FAQItem[] = [
   {
     q: 'Le rendez-vous est-il gratuit ?',
-    a: 'Oui. L’échange de 30 minutes est gratuit et sans engagement d’achat.',
+    a: `Oui. L’échange de ${SITE_RDV_DUREE_LONGUE} (${SITE_RDV_MODE_LABEL}) est gratuit et sans engagement d’achat.`,
   },
   {
     q: 'Comment se déroule l’échange ?',
@@ -946,7 +947,7 @@ export const FAQ_FORMATION_VILLE: FAQItem[] = [
   },
   {
     q: "La formation est-elle finançable ?",
-    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Devis après visio découverte — <a href="${LINKS.financement}">financement Constructys formation IA appliquée au bâtiment</a>.`,
+    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Devis après le rendez-vous découverte (${SITE_RDV_MODE_LABEL}) — <a href="${LINKS.financement}">financement Constructys formation IA appliquée au bâtiment</a>.`,
   },
   {
     q: "Faut-il des compétences techniques ?",
@@ -990,7 +991,7 @@ export const FAQ_CHECKLIST_PROMPTS: FAQItem[] = [
   },
   {
     q: "La formation est-elle finançable ?",
-    a: `${FINANCEMENT_FORMULATION_PRUDENTE} <a href="${LINKS.prendreRdv}">Visio découverte gratuite</a> pour cadrer le devis.`,
+    a: `${FINANCEMENT_FORMULATION_PRUDENTE} <a href="${LINKS.prendreRdv}">Rendez-vous découverte gratuit</a> pour cadrer le devis.`,
   },
 ];
 

@@ -105,7 +105,7 @@ export const FORMATION_CHATGPT_BTP_CONFIG: SeoClusterPageConfig = {
   primaryCtaLabel: 'Demander un devis ChatGPT BTP pour mon équipe',
   midCtaTitle: 'Parler de votre besoin ChatGPT BTP',
   midCtaSubtitle:
-    '30 minutes pour identifier vos cas d\'usage prioritaires : devis, CR, administratif ou appels d\'offres.',
+    '15 minutes pour identifier vos cas d\'usage prioritaires : devis, CR, administratif ou appels d\'offres.',
   finalCtaTitle: 'Organiser une formation intra ChatGPT',
   finalCtaSubtitle:
     'Session intra (dans vos locaux) ou en session collective — contenu adapté à vos process et à vos équipes.',

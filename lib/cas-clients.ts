@@ -214,7 +214,7 @@ export const CAS_CLIENTS_HUB = {
   finalCtaFinancement:
     "Formations en présentiel. Prise en charge possible selon l'éligibilité de l'entreprise et l'accord du financeur.",
   ctaSrc: 'cas-clients-hub',
-  dateModified: CAS_CLIENTS_DATE_MODIFIED,
+  dateModified: '2026-12-25',
 } as const;
 
 export const CAS_CLIENTS: readonly CasClientFiche[] = [
@@ -410,6 +410,14 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         afterNote:
           'Les bénéfices attendus portent sur le gain de temps et la régularité des livrables administratifs, avec relecture humaine systématique. Aucun résultat chiffré propre à cette entreprise n’est publié ici faute de mesure documentée.',
       },
+      {
+        title: 'Résultats opérationnels',
+        bullets: [
+          '→ Charte de confidentialité des données formalisée pour l’équipe.',
+          '→ Bibliothèque de 12 compétences métiers adaptée aux tâches administratives.',
+          '→ Assistant métier configuré et testé sur une tâche réelle (courrier, relance ou compte rendu).',
+        ],
+      },
     ],
     livrables: [
       'Charte de confidentialité des données.',
@@ -447,7 +455,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       },
     ],
     ctaSrc: 'cas-etancheite-77',
-    dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    dateModified: '2026-12-25',
     showGainsDisclaimer: false,
     hub: {
       metier: 'Étanchéité toitures-terrasses (77)',

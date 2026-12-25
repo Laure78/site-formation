@@ -42,7 +42,7 @@ export const DEPARTEMENT_ESSONNE_91: DepartementPageData = {
     },
     {
       q: 'Quel niveau choisir pour démarrer ?',
-      a: "Le niveau 1 pour les bases (devis, mails, CR) ; le niveau 2 (appels d'offres) si la priorité est la réponse aux marchés. Le choix se cadre en 30 minutes lors de l’échange découverte.",
+      a: "Le niveau 1 pour les bases (devis, mails, CR) ; le niveau 2 (appels d'offres) si la priorité est la réponse aux marchés. Le choix se cadre en 15 minutes lors de l’échange découverte.",
     },
   ],
   metierPertinent: {

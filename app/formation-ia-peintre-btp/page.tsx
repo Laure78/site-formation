@@ -149,7 +149,7 @@ Ton calme et professionnel. Ne pas diagnostiquer un défaut de produit ou un non
         },
         {
           q: 'Où se déroulent les sessions pour les peintres ?',
-          r: 'En présentiel en Île-de-France, sur vos cas anonymisés (devis, CR, SAV). La visio découverte sert à cadrer le besoin, pas à remplacer la session.',
+          r: 'En présentiel en Île-de-France, sur vos cas anonymisés (devis, CR, SAV). Le rendez-vous découverte sert à cadrer le besoin, pas à remplacer la session.',
         },
         {
           q: 'Le financement Constructys est-il possible ?',

@@ -263,7 +263,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'Adoption IA BTP : chiffres, freins, leviers',
     title: 'Adoption de l\'IA dans le BTP en 2026 : chiffres clés, freins et leviers',
     description:
-      'Moins de 10 % des PME BTP utilisent l’IA ; 621 répondants 2026 : freins, usages, leviers formation. Qualiopi, Constructys. Diagnostic gratuit 30 min.',
+      'Moins de 10 % des PME BTP utilisent l’IA ; 621 répondants 2026 : freins, usages, leviers formation. Qualiopi, Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-06',
     keywords: [
       'IA BTP',
@@ -489,7 +489,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'ChatGPT vs Claude vs Gemini : lequel choisir quand on est dans le BTP ?',
     seoTitle: 'ChatGPT, Claude, Gemini BTP : lequel ouvrir ?',
     description:
-      'Quel outil pour devis, mails ou AO : repères terrain sans tout tester au hasard. Sessions Qualiopi ; réseaux FFB, CSFE. Diagnostic gratuit 30 min.',
+      'Quel outil pour devis, mails ou AO : repères terrain sans tout tester au hasard. Sessions Qualiopi ; réseaux FFB, CSFE. Diagnostic gratuit 15 min.',
     date: '2026-04-08',
     dateModified: '2026-04-12',
     keywords: [
@@ -796,7 +796,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle:
       'Mémoire technique BTP : IA et dossiers AO',
     description:
-      'Aligner mémoire et critères du RC : DCE, plan, brouillon IA, passes terrain, relecture équipe. Qualiopi, Constructys. Diagnostic gratuit 30 min.',
+      'Aligner mémoire et critères du RC : DCE, plan, brouillon IA, passes terrain, relecture équipe. Qualiopi, Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-10',
     keywords: [
       'mémoire technique BTP IA',
@@ -1270,7 +1270,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Compte-rendu de chantier et IA : comment automatiser vos CR pour gagner 5 h par semaine',
     seoTitle: 'Compte rendu chantier IA : automatiser vos CR',
     description:
-      'Notes transformées en CR pro avec prompts BTP ; relecture humaine avant diffusion. Formation Qualiopi ; Constructys. Diagnostic gratuit 30 min.',
+      'Notes transformées en CR pro avec prompts BTP ; relecture humaine avant diffusion. Formation Qualiopi ; Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-10',
     dateModified: '2026-04-10',
     keywords: [
@@ -1590,7 +1590,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         title: '',
         content: `<div class="rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-6 my-2">
 <p class="font-semibold text-slate-900">Vous voulez voir la méthode en action ?</p>
-<p class="mt-2 text-slate-700"><a href="${LINKS.prendreRdv}" class="ofc-link">Prendre RDV</a> — en 30 min, nous vous montrons comment l'adapter à vos devis.</p>
+<p class="mt-2 text-slate-700"><a href="${LINKS.prendreRdv}" class="ofc-link">Prendre RDV</a> — en 15 min, nous vous montrons comment l'adapter à vos devis.</p>
 </div>`,
       },
       {
@@ -1635,7 +1635,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Analyser un CCTP avec l\'IA : la méthode complète pour décortiquer un cahier des charges en 20 minutes',
     seoTitle: 'Analyse CCTP avec IA : méthode en 20 minutes',
     description:
-      'Analyser un CCTP avec l’IA : méthode en 20 minutes pour extraire normes, risques et manques. ChatGPT BTP, sous relecture. Réservez votre visio découverte.',
+      'Analyser un CCTP avec l’IA : méthode en 20 minutes pour extraire normes, risques et manques. ChatGPT BTP, sous relecture. Réservez votre rendez-vous découverte.',
     date: '2026-04-10',
     dateModified: '2026-12-18',
     keywords: [
@@ -1858,7 +1858,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'Mémoire technique BTP : structure et exemples',
     title: 'Exemple de mémoire technique BTP : structure et bonnes pratiques',
     description:
-      'Structure type de mémoire : entreprise, méthode, moyens ; première passe IA puis validation terrain. Qualiopi, Constructys. Diagnostic gratuit 30 min.',
+      'Structure type de mémoire : entreprise, méthode, moyens ; première passe IA puis validation terrain. Qualiopi, Constructys. Diagnostic gratuit 15 min.',
     date: '2025-03-16',
     keywords: ['mémoire technique BTP', 'exemple mémoire technique', 'réponse appel d\'offre BTP', 'structure mémoire technique'],
     sections: [

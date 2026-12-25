@@ -89,7 +89,7 @@ const FAQ_ITEMS = [
   {
     q: 'Comment aller plus loin après les cours ?',
     aDirect:
-      'Réserver une visio découverte pour une formation OFC en présentiel en Île-de-France (organisme certifié Qualiopi, finançable Constructys selon éligibilité).',
+      'Réserver un rendez-vous découverte pour une formation OFC en présentiel en Île-de-France (organisme certifié Qualiopi, finançable Constructys selon éligibilité).',
     aMore:
       'La visio clarifie ton contexte (équipe, documents, objectifs) et propose le format présentiel adapté à ton entreprise.',
   },
@@ -527,7 +527,7 @@ export default function FormationsLinkedInLearningPage() {
         >
           <div className="mx-auto max-w-3xl px-4 text-center">
             <h2 id="rdv-heading" className="font-display text-2xl font-bold md:text-2xl">
-              Prochaine étape : visio découverte gratuite
+              Prochaine étape : rendez-vous découverte gratuit
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/90 md:text-lg">
               Tu as suivi les bases sur LinkedIn Learning ? Passe au présentiel en Île-de-France pour travailler sur

@@ -11,6 +11,7 @@ import {
 import { BookingCalendar } from '@/components/booking/BookingCalendar';
 import { formatRdvDateTimeLong } from '@/lib/rdv-datetime';
 import { LINKS } from '@/lib/internal-links';
+import { siteRdvChoixLabel } from '@/lib/site-config';
 
 type Props = {
   token: string;
@@ -46,7 +47,13 @@ export function RdvManageClient({ token, appointment, initialAction }: Props) {
           Créneau actuel :{' '}
           <strong className="capitalize text-slate-900">{formatRdvDateTimeLong(startAt)}</strong>
         </p>
-        {appointment.meet_link && (
+        <p className="mt-2 text-sm text-slate-600">
+          Mode : {siteRdvChoixLabel(appointment.type_rdv === 'telephone' ? 'telephone' : 'visio')}
+          {appointment.type_rdv === 'telephone' && appointment.client_phone
+            ? ` — ${appointment.client_phone}`
+            : null}
+        </p>
+        {appointment.type_rdv !== 'telephone' && appointment.meet_link && (
           <p className="mt-2 text-sm">
             <a href={appointment.meet_link} className="font-medium text-[var(--accent)] underline">
               Lien visio

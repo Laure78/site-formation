@@ -650,7 +650,7 @@ export const APPLICATION_METIER_NIVEAU_2: ApplicationMetierNiveauConfig = {
     ctaFinal: {
       title: 'Vous avez déjà un prototype à faire évoluer ?',
       text: 'Présentez-moi votre outil et le processus que vous souhaitez connecter.',
-      label: 'Réserver une visio de 30 minutes',
+      label: 'Réserver un rendez-vous de 15 minutes',
     },
   },
 };

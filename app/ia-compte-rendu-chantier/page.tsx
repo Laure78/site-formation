@@ -23,7 +23,7 @@ const PATH = '/ia-compte-rendu-chantier';
 const META_TITLE = "Compte rendu de chantier avec l'IA";
 /** 151 car. — brief à 162, allégée pour ≤160 */
 const META_DESCRIPTION =
-  "Rédigez vos comptes rendus de chantier avec l'IA à partir de notes ou d'une dictée : méthode et prompts BTP. Vous validez. Présentiel IDF. Visio gratuite.";
+  "Rédigez vos comptes rendus de chantier avec l'IA à partir de notes ou d'une dictée : méthode et prompts BTP. Vous validez. Présentiel IDF. Rendez-vous découverte gratuit.";
 
 export const metadata = buildMetadata({
   title: META_TITLE,
@@ -410,7 +410,7 @@ export default function IaCompteRenduChantierPage() {
               Former vos équipes chantier à cette méthode
             </h2>
             <p className="mt-3 text-blue-100">
-              Prendre RDV (30 min) — sessions présentiel Île-de-France sur vos cas réels.
+              Prendre RDV (15 min) — sessions présentiel Île-de-France sur vos cas réels.
             </p>
             <div className="mt-6">
               <CtaVisio
@@ -500,7 +500,7 @@ export default function IaCompteRenduChantierPage() {
               {CTA_RDV_LABEL}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-              30 minutes pour cadrer votre besoin — présentiel Île-de-France.
+              15 minutes pour cadrer votre besoin — présentiel Île-de-France.
             </p>
             <div className="mt-8">
               <CtaVisio

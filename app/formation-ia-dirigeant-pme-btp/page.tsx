@@ -306,7 +306,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
             les places et le calendrier conviennent.
           </p>
           <p className="mt-4 text-slate-600 leading-relaxed">
-            Pour cadrer effectifs, dates et financement OPCO, une visio découverte ou un message suffit — détail des
+            Pour cadrer effectifs, dates et financement OPCO, un rendez-vous découverte ou un message suffit — détail des
             modalités intra :{' '}
             <Link
               href={LINKS.formationIaIntraEntrepriseBtp}
@@ -394,7 +394,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
           <p className="font-medium text-slate-900">Aller plus loin</p>
           <p className="mt-2 text-slate-600">
             <CtaRdv variant="inline" origin="page-inline-rdv" className="font-semibold text-[var(--accent)] underline hover:no-underline" />{' '}
-            — 30 minutes pour voir comment adapter ces usages à votre PME BTP.
+            — 15 minutes pour voir comment adapter ces usages à votre PME BTP.
           </p>
         </aside>
 
@@ -515,7 +515,7 @@ export default function FormationIaDirigeantPmeBtpPage() {
 
         <LaureOlivieFormationPortrait />
 <section id="rdv" className="scroll-mt-24 mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10">
-          <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
+          <h2 className="font-display text-2xl font-bold">Rendez-vous découverte gratuit (15 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Voir en direct comment structurer un devis, des mails de prospection et une synthèse d’activité — sans
             engagement. Vous repartez avec des idées de prompts à adapter à votre entreprise.

@@ -19,7 +19,7 @@ export function FormationsCatalogueMidCta() {
               Pas sûr(e) de la formation qui convient à votre équipe ?
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">
-              Réservez un échange gratuit de 30 minutes en visio avec Laure Olivié. On identifie ensemble la formation la
+              Réservez un échange gratuit de 15 minutes, visio ou téléphone avec Laure Olivié. On identifie ensemble la formation la
               plus adaptée à votre équipe — devis personnalisé sous 24 heures.
             </p>
             <p className="mt-6 flex flex-wrap gap-x-3 gap-y-2 text-sm text-white/70">

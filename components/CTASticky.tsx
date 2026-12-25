@@ -8,7 +8,7 @@ import { CTACalendly } from '@/components/CTACalendly';
 import { OFC_CTA_COMPACT } from '@/lib/ofc-interaction-classes';
 
 /**
- * Barre CTA fixe en bas après ~30 % de scroll — visio découverte Calendly (charte OFC).
+ * Barre CTA fixe en bas après ~30 % de scroll — rendez-vous découverte Calendly (charte OFC).
  */
 export function CTASticky() {
   const pathname = usePathname();
@@ -43,7 +43,7 @@ export function CTASticky() {
       className="fixed bottom-0 left-0 right-0 z-[45] border-t border-white/10 bg-[#377CF3] pb-[env(safe-area-inset-bottom,0px)] transition-opacity duration-300"
       style={{ opacity: visible ? 1 : 0 }}
       role="region"
-      aria-label="Visio découverte gratuite"
+      aria-label="Rendez-vous découverte gratuit"
     >
       <div className="relative mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:py-3.5">
         <button
@@ -55,9 +55,9 @@ export function CTASticky() {
           <X size={20} strokeWidth={1.5} />
         </button>
         <p className="hidden pr-10 text-sm font-medium text-white md:block md:pr-12 md:text-base">
-          🎯 Visio découverte gratuite — 30 min pour voir si l&apos;IA vous fait gagner du temps
+          🎯 Rendez-vous découverte gratuit — 15 min pour voir si l&apos;IA vous fait gagner du temps
         </p>
-        <p className="text-center text-sm font-semibold text-white md:hidden">Visio découverte gratuite</p>
+        <p className="text-center text-sm font-semibold text-white md:hidden">Rendez-vous découverte gratuit</p>
         <div className="flex shrink-0 justify-center md:justify-end">
           <CTACalendly
             page={pathname}

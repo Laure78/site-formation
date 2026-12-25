@@ -39,7 +39,7 @@ function AuditCalendlyBlock({ id }: { id: string }) {
     >
       <h2 className="font-display text-xl font-bold md:text-2xl">Audit IA gratuit de votre entreprise</h2>
       <p className="mt-3 text-sm leading-relaxed text-blue-100 md:text-base">
-        Créneau 30 minutes : cadrage de votre contexte (taille, enjeux, fonctions), pistes de priorisation et
+        Créneau 15 minutes : cadrage de votre contexte (taille, enjeux, fonctions), pistes de priorisation et
         questions financement. Même lien Calendly que les autres prises de rendez-vous — framing « audit » pour les
         décideurs.
       </p>

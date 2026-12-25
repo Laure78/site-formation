@@ -13,6 +13,7 @@ import {
   TARIF_PARTICIPANT_NIV09_HT,
 } from '@/lib/tarifs-catalogue-participant';
 import { DEV_WEB_IA_EFFECTIF_LABEL } from '@/lib/formation-developpement-web-ia-content';
+import { SITE_RDV_DUREE_COURTE } from '@/lib/site-config';
 import {
   NIV10_LIVRABLES_GROUPES,
   NIV10_OBJECTIFS,
@@ -152,7 +153,7 @@ export type CatalogueFormationPageContent = {
     /** @deprecated Préférer `primaryHref` (visio) et `secondaryHref` (devis). */
     devisHref?: string;
     secondaryHref?: string;
-    /** Note discrète sous les CTA (ex. « Rendez-vous découverte · 30 min »). */
+    /** Note discrète sous les CTA (ex. « Rendez-vous découverte · 15 min »). */
     note?: string;
   };
   pdfHref?: string;
@@ -184,7 +185,7 @@ const DEFAULT_FINAL_CTA = {
   primaryHref: LINKS.prendreRdv,
   secondaryLabel: 'Demander un devis',
   secondaryHref: LINKS.contact,
-  note: 'Rendez-vous découverte · 30 min',
+  note: `Rendez-vous découverte · ${SITE_RDV_DUREE_COURTE}`,
 } as const;
 
 const NIV_01_FORMATION = getFormationByCode('NIV-01')!;
@@ -279,7 +280,7 @@ const NIV_01: CatalogueFormationPageContent = {
     primaryHref: LINKS.prendreRdv,
     secondaryLabel: 'Demander un devis',
     secondaryHref: LINKS.contact,
-    note: 'Rendez-vous découverte · 30 min',
+    note: `Rendez-vous découverte · ${SITE_RDV_DUREE_COURTE}`,
   },
   pdfHref: LINKS.pdfProgrammeIaBtpNiveau1BatimentTp,
 };
@@ -719,7 +720,7 @@ const NIV_05: CatalogueFormationPageContent = {
     ...DEFAULT_FINAL_CTA,
     title: 'Vous souhaitez former votre équipe MOE à l’IA ?',
     description:
-      'Réservez une visio découverte ou demandez un devis pour une session intra ou une session collective — réponse sous 48 h ouvrées.',
+      'Réservez un rendez-vous découverte ou demandez un devis pour une session intra ou une session collective — réponse sous 48 h ouvrées.',
   },
 };
 

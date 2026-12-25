@@ -40,7 +40,7 @@ export function candidatureSpontaneeRecruitmentMailtoHref(): string {
 }
 
 /**
- * URL Calendly — visio découverte.
+ * URL Calendly — rendez-vous découverte.
  * TODO (Laure) : remplacer par le nouvel événement sans « artisans » dès création Calendly.
  * Surcharge possible : NEXT_PUBLIC_CALENDLY_URL
  */

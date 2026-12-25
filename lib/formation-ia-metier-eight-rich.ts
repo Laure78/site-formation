@@ -43,7 +43,7 @@ export const FORMATION_IA_METIER_MACON: FormationIaMetierBtpConfig = {
   metaTitle: 'Formation IA maçon BTP : devis, DTU 20.1',
   skipIdfTitleOverride: true,
   metaDescription:
-    'Formation IA maçons BTP : devis, métrés et DTU 20.1 (pas le lot gros œuvre). Présentiel Île-de-France, Qualiopi. Visio découverte.',
+    'Formation IA maçons BTP : devis, métrés et DTU 20.1 (pas le lot gros œuvre). Présentiel Île-de-France, Qualiopi. Rendez-vous découverte.',
   keywords: [
     'formation IA maçon BTP',
     'formation IA maçonnerie',

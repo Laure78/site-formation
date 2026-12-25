@@ -4,7 +4,11 @@
 import { CONTACT, IDF_ZONE_INTERVENTION } from '@/lib/constants';
 import { contactDevisHref } from '@/lib/contact-href';
 import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
-import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
+import {
+  SITE_FORMATION_MODALITE_ENCART,
+  SITE_RDV_DUREE_LONGUE,
+  SITE_RDV_MODE_LABEL,
+} from '@/lib/site-config';
 import { LINKS } from '@/lib/internal-links';
 
 export const CONTACT_PAGE_H1 = 'Un projet de formation IA BTP. Un échange pour le cadrer.' as const;
@@ -53,14 +57,14 @@ export const CONTACT_CALENDLY_TITLE = 'Vous préférez en parler directement ?' 
 export const CONTACT_CALENDLY_INLINE_TITLE = 'Choisissez votre créneau de rendez-vous' as const;
 
 export const CONTACT_CALENDLY_INLINE_HINT =
-  'Visio découverte gratuite · 30 minutes · Sans engagement' as const;
+  `Rendez-vous découverte gratuit · ${SITE_RDV_DUREE_LONGUE} · ${SITE_RDV_MODE_LABEL} · Sans engagement` as const;
 
 export const CONTACT_CALENDLY_TEXT =
-  'Réservez un échange de 30 minutes pour présenter votre contexte et identifier la suite pertinente.' as const;
+  `Réservez un échange de ${SITE_RDV_DUREE_LONGUE} (${SITE_RDV_MODE_LABEL}) pour présenter votre contexte et identifier la suite pertinente.` as const;
 
-/** Bloc SSR au-dessus du widget — visio + financement (SEO / no-JS). */
+/** Bloc SSR au-dessus du widget — rendez-vous + financement (SEO / no-JS). */
 export const CONTACT_CALENDLY_EN_BREF =
-  'Visio découverte gratuite de 30 minutes pour cadrer votre besoin de formation et les pistes de financement OPCO selon éligibilité, avant un devis écrit si besoin.' as const;
+  `Rendez-vous découverte gratuit de ${SITE_RDV_DUREE_LONGUE} (${SITE_RDV_MODE_LABEL}) pour cadrer votre besoin de formation et les pistes de financement OPCO selon éligibilité, avant un devis écrit si besoin.` as const;
 
 export const CONTACT_COORDINATES_INTRO =
   `Si vous préférez un contact direct, voici les coordonnées professionnelles. Formations en présentiel — ${IDF_ZONE_INTERVENTION}.` as const;
@@ -82,7 +86,7 @@ export const CONTACT_PATH_CARDS = [
   {
     id: 'rdv',
     title: 'Vous souhaitez être conseillé',
-    text: 'Réservez un échange de 30 minutes pour identifier le parcours pertinent.',
+    text: `Réservez un échange de ${SITE_RDV_DUREE_LONGUE} (${SITE_RDV_MODE_LABEL}) pour identifier le parcours pertinent.`,
     cta: 'Voir les créneaux',
     href: '#contact-rdv',
     track: 'path_rdv' as const,

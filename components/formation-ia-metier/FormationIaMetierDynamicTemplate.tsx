@@ -121,7 +121,7 @@ export function FormationIaMetierDynamicTemplate({
       <section className="border-b border-slate-200 bg-[#377CF3] px-4 py-12 text-white">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-lg font-medium text-blue-100">
-            30 minutes pour cadrer votre besoin — formation IA pour les pros du BTP, financement, calendrier.
+            15 minutes pour cadrer votre besoin — formation IA pour les pros du BTP, financement, calendrier.
           </p>
           <div className="mt-6 flex justify-center">
             <SectionCtaVisio />
@@ -268,7 +268,7 @@ export function FormationIaMetierDynamicTemplate({
       <section className="bg-[#377CF3] px-4 py-16 text-white">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="font-display text-2xl font-bold md:text-2xl">
-            Prochaine étape : visio découverte gratuite
+            Prochaine étape : rendez-vous découverte gratuit
           </h2>
           <p className="mt-4 text-lg text-blue-100">
             Choisissez un créneau sur la page rendez-vous : nous détaillons le programme, les formats intra /

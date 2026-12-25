@@ -61,7 +61,7 @@ const cards = [
   {
     href: CTA_RDV_HREF,
     title: CTA_RDV_LABEL,
-    desc: 'Devis personnalisé après échange de 30 minutes',
+    desc: 'Devis personnalisé après échange de 15 minutes',
     Icon: Calendar,
   },
 ] as const;

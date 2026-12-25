@@ -395,7 +395,7 @@ export async function TrainingPageTemplate({
         secondaryLabel={content.finalCta.secondaryLabel}
         title={content.finalCta.title}
         description={content.finalCta.description}
-        note={content.finalCta.note ?? 'Rendez-vous découverte · 30 min'}
+        note={content.finalCta.note ?? 'Rendez-vous découverte · 15 min'}
       />
     </div>
   );

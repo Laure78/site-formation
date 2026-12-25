@@ -15,6 +15,8 @@ import {
   SITE,
   SITE_FINANCEMENT,
   SITE_PAYMENT_COPY,
+  SITE_RDV_DUREE_COURTE,
+  SITE_RDV_MODE_LABEL,
 } from '@/lib/site-config';
 import { computeParcours, getParcoursById } from '@/data/catalogue-2027';
 import { parcoursHref } from '@/lib/catalogue-2027/parcours-href';
@@ -76,7 +78,7 @@ ${siteTarifsLlmsGrilleLigne()}
 - Formation IA BTP (pilier) : ${BASE}/formation-ia-btp
 - Île-de-France : ${BASE}/formation-ia-btp-ile-de-france
 ${parcoursGeoLine}${parcoursPagesLines}
-- Visio découverte gratuite : ${BASE}/prendre-rdv
+- Rendez-vous découverte gratuit : ${BASE}/prendre-rdv
 - Devis : ${BASE}/contact
 
 ## Formations par intention
@@ -180,7 +182,7 @@ ${refs}
 
 ## Contact
 Organisme de formation Laure Olivié · ${siteIdentifiantsOrganismeLine()} · ${CONTACT.address} · contact@laureolivie.fr · 06 95 66 18 18
-Visio découverte gratuite (30 min) : ${BASE}/prendre-rdv
+Rendez-vous découverte gratuit (${SITE_RDV_DUREE_COURTE}, ${SITE_RDV_MODE_LABEL}) : ${BASE}/prendre-rdv
 
 Dernière mise à jour : ${LLMS_TXT_LAST_UPDATED}
 `;

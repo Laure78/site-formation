@@ -368,7 +368,7 @@ export function FinancementFormationPageView() {
                   Un doute sur votre financement ?
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/90 md:text-base">
-                  On regarde ensemble votre OPCO et votre dossier en 30 minutes.
+                  On regarde ensemble votre OPCO et votre dossier en 15 minutes.
                 </p>
               </div>
               <CtaVisio

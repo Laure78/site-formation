@@ -7,7 +7,7 @@ type Props = {
   className?: string;
 };
 
-/** Encart conversion bleu — visio découverte. */
+/** Encart conversion bleu — rendez-vous découverte. */
 export function CtaBox({
   title,
   description,

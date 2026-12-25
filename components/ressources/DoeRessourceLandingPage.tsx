@@ -680,7 +680,7 @@ export function DoeRessourceLandingPage({ tuto }: { tuto: TutoData }) {
                 Pas le temps de tout lire ?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-white/90 md:text-[0.9375rem]">
-                Téléchargez le PDF ou réservez une visio découverte pour cadrer votre formation IA BTP en présentiel
+                Téléchargez le PDF ou réservez un rendez-vous découverte pour cadrer votre formation IA BTP en présentiel
                 Île-de-France.
               </p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">

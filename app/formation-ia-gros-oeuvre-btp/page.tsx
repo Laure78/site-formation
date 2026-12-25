@@ -310,10 +310,10 @@ export default function FormationIaGrosOeuvreBtpPage() {
             className="scroll-mt-24 mt-14 rounded-2xl border border-slate-200 bg-[#377CF3] px-6 py-10 text-white shadow-sm md:px-10"
           >
             <h2 className="font-display text-xl font-bold md:text-2xl">
-              Prochaine étape : visio découverte gratuite
+              Prochaine étape : rendez-vous découverte gratuit
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-blue-100 md:text-base">
-              30 minutes pour cadrer votre besoin gros œuvre (devis, DCE, suivi), le format présentiel en Île-de-France
+              15 minutes pour cadrer votre besoin gros œuvre (devis, DCE, suivi), le format présentiel en Île-de-France
               et le montage Constructys selon éligibilité — sans engagement.
             </p>
             <div className="mt-6">

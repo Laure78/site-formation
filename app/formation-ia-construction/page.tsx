@@ -296,7 +296,7 @@ export default function FormationIaConstructionPage() {
             ) : (
               <> Le catalogue aide à choisir selon la fonction ;</>
             )}{' '}
-            la visio découverte permet de cadrer une session intra ou une inscription en session collective.
+            le rendez-vous découverte permet de cadrer une session intra ou une inscription en session collective.
           </p>
           <ul className="mt-6 space-y-5">
             {CONSTRUCTION_PROGRAMMES_ORIENTATION.map((item) => (
@@ -344,7 +344,7 @@ export default function FormationIaConstructionPage() {
         <div className="mt-14">
           <CtaVisioBlock
             id="cta-milieu"
-            title="Visio découverte gratuite — 30 minutes"
+            title="Rendez-vous découverte gratuit — 15 minutes"
             subtitle="Échangeons sur vos DCE, mémoires techniques et processus chiffrage : identifions les usages IA qui feront gagner le plus de temps à vos équipes études et travaux."
             campaign="formation-ia-construction-milieu"
           />
@@ -424,7 +424,7 @@ export default function FormationIaConstructionPage() {
         <section id="rdv" className="scroll-mt-24 mt-14">
           <CtaVisioBlock
             id="cta-final"
-            title="Prendre RDV — 30 min"
+            title="Prendre RDV — 15 min"
             subtitle="Cadrons ensemble vos enjeux DCE, chiffrage et coordination : format intra (dans vos locaux) ou en session collective, éligibilité Constructys, profils à former. Sans engagement."
             campaign="formation-ia-construction-final"
           />

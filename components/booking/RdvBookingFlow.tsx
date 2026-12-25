@@ -267,6 +267,9 @@ export function RdvBookingFlow() {
     if (!taille) return 'Indiquez la taille de l’entreprise.';
     if (!niveauIa) return 'Indiquez votre niveau d’usage de l’IA.';
     if (!echeance) return 'Indiquez votre échéance.';
+    if (typeRdv === 'telephone' && !telephone.trim()) {
+      return 'Indiquez un numéro de téléphone pour un rendez-vous par téléphone.';
+    }
     return null;
   };
 
@@ -417,7 +420,10 @@ export function RdvBookingFlow() {
 
           <div>
             <label htmlFor="rdv-tel" className="mb-1.5 block text-sm font-semibold text-slate-900">
-              Téléphone <span className="font-normal text-slate-500">(facultatif)</span>
+              Téléphone{' '}
+              <span className="font-normal text-slate-500">
+                {typeRdv === 'telephone' ? '(obligatoire)' : '(facultatif)'}
+              </span>
             </label>
             <input
               id="rdv-tel"

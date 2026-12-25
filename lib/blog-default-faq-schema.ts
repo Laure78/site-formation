@@ -35,7 +35,7 @@ const DEFAULT_BLOG_FAQ_ITEMS = [
   },
   {
     q: "Laure Olivié intervient-elle en présentiel en Île-de-France ?",
-    a: `Oui. Les sessions OFC sont en présentiel : sessions collectives en Île-de-France (${IDF_ZONE_INTERVENTION}) et intra dans vos locaux, y compris sur demande à Rennes, Nantes, Lyon et Bordeaux. L'échange préalable de cadrage (30 min) peut se faire en visio.`,
+    a: `Oui. Les sessions OFC sont en présentiel : sessions collectives en Île-de-France (${IDF_ZONE_INTERVENTION}) et intra dans vos locaux, y compris sur demande à Rennes, Nantes, Lyon et Bordeaux. L'échange préalable de cadrage (15 min) peut se faire en visio ou par téléphone.`,
   },
 ] as const;
 

@@ -135,7 +135,7 @@ const FAQ_ITEMS = [
   {
     question: 'La formation est-elle finançable via Constructys ?',
     answer:
-      "organisme de formation Laure Olivié est certifié Qualiopi. Les entreprises cotisant à Constructys (ou à leur OPCO) peuvent demander une prise en charge selon statut, branche et conditions en vigueur — financement OPCO possible selon éligibilité, jamais présenté comme acquis. Le dossier se prépare après la visio découverte.",
+      "organisme de formation Laure Olivié est certifié Qualiopi. Les entreprises cotisant à Constructys (ou à leur OPCO) peuvent demander une prise en charge selon statut, branche et conditions en vigueur — financement OPCO possible selon éligibilité, jamais présenté comme acquis. Le dossier se prépare après le rendez-vous découverte.",
   },
   {
     question: 'Quelle durée et quel format ?',
@@ -360,13 +360,13 @@ export default function FormationIaAssistanteTravauxPage() {
 
         <aside
           className="mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10"
-          aria-label="Réserver une visio découverte"
+          aria-label="Réserver un rendez-vous découverte"
         >
           <h2 className="font-display text-2xl font-bold">
             Adapter ces usages à votre poste d&apos;assistante travaux
           </h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
-            30 minutes en visio pour cadrer un PPSPS, un CR ou un suivi DC4/OS. Sans engagement.
+            15 minutes, visio ou téléphone, pour cadrer un PPSPS, un CR ou un suivi DC4/OS. Sans engagement.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <RdvLink
@@ -463,7 +463,7 @@ export default function FormationIaAssistanteTravauxPage() {
           id="rdv"
           className="scroll-mt-24 mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10"
         >
-          <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
+          <h2 className="font-display text-2xl font-bold">Rendez-vous découverte gratuit (15 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Apportez un PPSPS, un CR ou une checklist DC4 : on cadre la session sur votre poste.
             Présentiel en Île-de-France.

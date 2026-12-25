@@ -21,7 +21,7 @@ export function ContactDirect({ formationHint }: ContactDirectProps) {
       ) : null}
       <p className="text-sm text-slate-600">
         Pour échanger sur votre projet de formation IA pour le BTP, écrivez-moi, appelez-moi ou
-        réservez un créneau de 30 minutes.
+        réservez un créneau de 15 minutes.
       </p>
       <a
         href={`mailto:${SITE_CONFIG.email}`}

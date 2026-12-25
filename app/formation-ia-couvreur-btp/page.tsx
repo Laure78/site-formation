@@ -29,7 +29,7 @@ const PATH = '/formation-ia-couvreur-btp';
 /** Segment avant suffixe — total avec « | Laure Olivié » = 53 car. (≤ 60). */
 const SEO_TITLE = 'Formation IA couvreur-zingueur BTP IDF';
 const SEO_DESCRIPTION =
-  "Formation IA couvreur-zingueur BTP en IDF : devis toiture, CR chantier, DTU et appels d'offres. Présentiel Qualiopi. Visio découverte 30 min.";
+  "Formation IA couvreur-zingueur BTP en IDF : devis toiture, CR chantier, DTU et appels d'offres. Présentiel Qualiopi. Rendez-vous découverte 15 min.";
 
 export const metadata = createPageMetadata({
   title: SEO_TITLE,
@@ -130,7 +130,7 @@ const FAQ_ITEMS = [
   {
     question: 'La formation est-elle finançable via Constructys ?',
     answer:
-      "organisme de formation Laure Olivié est certifié Qualiopi. Les entreprises de couverture cotisant à Constructys (ou à leur OPCO) peuvent demander une prise en charge selon statut, branche et conditions en vigueur — financement OPCO possible selon éligibilité, jamais présenté comme acquis. Le dossier se prépare après la visio découverte.",
+      "organisme de formation Laure Olivié est certifié Qualiopi. Les entreprises de couverture cotisant à Constructys (ou à leur OPCO) peuvent demander une prise en charge selon statut, branche et conditions en vigueur — financement OPCO possible selon éligibilité, jamais présenté comme acquis. Le dossier se prépare après le rendez-vous découverte.",
   },
   {
     question: 'Quelle durée et quel format ?',
@@ -326,13 +326,13 @@ export default function FormationIaCouvreurBtpPage() {
 
         <aside
           className="mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10"
-          aria-label="Réserver une visio découverte"
+          aria-label="Réserver un rendez-vous découverte"
         >
           <h2 className="font-display text-2xl font-bold">
             Adapter ces usages à votre entreprise de couverture
           </h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
-            30 minutes en visio pour cadrer un devis toiture, un CR après intempéries ou un AO lot
+            15 minutes, visio ou téléphone pour cadrer un devis toiture, un CR après intempéries ou un AO lot
             couverture. Sans engagement.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -430,7 +430,7 @@ export default function FormationIaCouvreurBtpPage() {
           id="rdv"
           className="scroll-mt-24 mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10"
         >
-          <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
+          <h2 className="font-display text-2xl font-bold">Rendez-vous découverte gratuit (15 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Apportez un devis toiture, un CR ou un extrait de CCTP : on cadre la session sur votre
             entreprise de couverture. Présentiel en Île-de-France.

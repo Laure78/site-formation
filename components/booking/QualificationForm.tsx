@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Calendar, Phone, Video } from 'lucide-react';
 import { createProspectAndAppointment, type QualificationFormData } from '@/app/actions/prospects';
+import { SITE_RDV_DUREE_COURTE } from '@/lib/site-config';
 
 const SECTEURS = [
   { value: 'btp', label: 'BTP' },
@@ -58,13 +59,19 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
     setError(null);
 
     const typeRdv = (fd.get('type_rdv') as string) === 'telephone' ? 'telephone' : 'visio';
+    const telephone = (fd.get('telephone') as string)?.trim() || '';
+    if (typeRdv === 'telephone' && !telephone) {
+      setSubmitting(false);
+      setError('Merci d’indiquer un numéro de téléphone pour un rendez-vous par téléphone.');
+      return;
+    }
     const result = await createProspectAndAppointment({
       start_at: slotIso,
       end_at: endAtIso,
       prenom: (fd.get('prenom') as string)?.trim() || '',
       nom: (fd.get('nom') as string)?.trim() || '',
       email: (fd.get('email') as string)?.trim() || '',
-      telephone: (fd.get('telephone') as string)?.trim() || undefined,
+      telephone: telephone || undefined,
       entreprise: (fd.get('entreprise') as string)?.trim() || undefined,
       secteur: (fd.get('secteur') as string) || undefined,
       taille_entreprise: (fd.get('taille_entreprise') as string) || undefined,
@@ -138,6 +145,7 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
             <label htmlFor="telephone" className="block text-sm font-medium text-slate-700">Téléphone</label>
             <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78"
               className="mt-1 w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]" />
+            <p className="mt-1 text-xs text-slate-500">Obligatoire si vous choisissez un rendez-vous par téléphone.</p>
           </div>
         </div>
         <div className="mt-4">
@@ -211,7 +219,7 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
       <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
         <div className="flex items-center gap-2 text-slate-700">
           <Calendar size={20} strokeWidth={1.5} />
-          <span>Rendez-vous : {time} (30 min)</span>
+          <span>Rendez-vous : {time} ({SITE_RDV_DUREE_COURTE})</span>
         </div>
         <button
           type="submit"

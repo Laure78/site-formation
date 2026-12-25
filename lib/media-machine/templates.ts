@@ -42,7 +42,7 @@ export function getArticleTemplate(idea: {
       { q: 'Faut-il des compétences techniques pour utiliser l\'IA en BTP ?', a: 'Non. Une formation de 4 h en présentiel en Île-de-France suffit. On travaille sur vos vrais documents (devis, emails, CR), sans code ni logiciel complexe. Méthode 100% pratique.' },
       { q: 'La formation IA pour le BTP est-elle finançable ?', a: 'Oui, éligible à une prise en charge par Constructys ou votre OPCO selon statut, branche et conditions en vigueur. Consultez nos tarifs et prenez rendez-vous pour un devis personnalisé.' },
       { q: 'Combien de temps un professionnel du BTP gagne-t-il avec l\'IA ?', a: 'En moyenne 3 à 5h par semaine sur les devis, emails et comptes rendus. Les gains sont mesurables dès la première semaine.' },
-      { q: 'Comment prendre rendez-vous pour une formation ?', a: 'Réservez un créneau de 30 minutes gratuit sur notre page Prendre RDV. Vous recevrez un devis personnalisé sous 24h.' },
+      { q: 'Comment prendre rendez-vous pour une formation ?', a: 'Réservez un créneau de 15 minutes gratuit sur notre page Prendre RDV. Vous recevrez un devis personnalisé sous 24h.' },
     ],
   };
 }

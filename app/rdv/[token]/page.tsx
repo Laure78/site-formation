@@ -8,7 +8,7 @@ import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 export const metadata: Metadata = createPageMetadata({
   title: 'Gérer mon rendez-vous',
   description:
-    'Modifiez ou annulez votre rendez-vous visio découverte avec Laure Olivié (formation IA BTP, présentiel Île-de-France). Lien personnel reçu par e-mail.',
+    'Modifiez ou annulez votre rendez-vous découverte avec Laure Olivié (formation IA BTP, présentiel Île-de-France). Lien personnel reçu par e-mail.',
   path: '/rdv',
   robots: { index: false, follow: false },
 });

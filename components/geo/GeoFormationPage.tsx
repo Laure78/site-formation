@@ -178,7 +178,7 @@ export function GeoFormationPage(props: GeoFormationPageProps) {
             Villes et bassins couverts {deptPreposition} ({code})
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-700 md:text-lg">
-            Liste indicative — intra (dans vos locaux) ou en session collective ou sur site. Échange gratuit de 30 min pour
+            Liste indicative — intra (dans vos locaux) ou en session collective ou sur site. Échange gratuit de 15 min pour
             confirmer la logistique.
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -227,7 +227,7 @@ export function GeoFormationPage(props: GeoFormationPageProps) {
             title="Prendre RDV"
             description={
               <>
-                30 minutes pour cadrer vos besoins {deptPreposition} : devis, CR, AO, financement
+                15 minutes pour cadrer vos besoins {deptPreposition} : devis, CR, AO, financement
                 Constructys. Formation dispensée par un organisme certifié Qualiopi — présentiel uniquement.
               </>
             }

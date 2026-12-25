@@ -219,7 +219,7 @@ export default function IaDpgfQuantitatifsPage() {
               Cadrer DPGF, métré et formation MOE
             </h2>
             <p className="mt-3 text-blue-100">
-              Visio découverte gratuite — session sur vos bordereaux en présentiel Île-de-France.
+              Rendez-vous découverte gratuit — session sur vos bordereaux en présentiel Île-de-France.
             </p>
             <div className="mt-6">
               <CtaVisio
@@ -251,7 +251,7 @@ export default function IaDpgfQuantitatifsPage() {
           <div className="ofc-section-inner max-w-4xl text-center">
             <h2 className="font-display text-2xl font-bold md:text-2xl">{CTA_RDV_LABEL}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-              30 minutes pour cadrer DPGF, consultation et formation — présentiel Île-de-France.
+              15 minutes pour cadrer DPGF, consultation et formation — présentiel Île-de-France.
             </p>
             <div className="mt-8">
               <CtaVisio

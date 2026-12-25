@@ -15,7 +15,7 @@ export const FORMATION_IA_ENTREPRISE_BATIMENT_PARIS_CONFIG: SeoClusterPageConfig
     title: 'Formation IA Entreprise Bâtiment Paris | BTP',
     titleAbsolute: 'Formation IA Entreprise Bâtiment Paris | BTP et ChatGPT',
     description:
-      'Formation IA intra entreprise bâtiment à Paris et IDF : ChatGPT, Claude, AO et chantier. Qualiopi, présentiel locaux client. Visio découverte.',
+      'Formation IA intra entreprise bâtiment à Paris et IDF : ChatGPT, Claude, AO et chantier. Qualiopi, présentiel locaux client. Rendez-vous découverte.',
     openGraphTitle: 'Formation IA Entreprise Bâtiment Paris | BTP et ChatGPT',
     keywords: [
       'formation IA entreprise bâtiment Paris',
@@ -107,7 +107,7 @@ export const FORMATION_IA_ENTREPRISE_BATIMENT_PARIS_CONFIG: SeoClusterPageConfig
   ],
   primaryCtaLabel: 'Organiser une formation IA dans mon entreprise',
   midCtaTitle: 'Parler de votre projet intra Paris / IDF',
-  midCtaSubtitle: 'Effectif, profils, thématiques et calendrier — visio découverte 30 min.',
+  midCtaSubtitle: 'Effectif, profils, thématiques et calendrier — rendez-vous découverte 15 min.',
   finalCtaTitle: 'Demander un devis formation intra',
   finalCtaSubtitle: 'Devis personnalisé — Paris et Île-de-France.',
   campaignSlug: 'formation-ia-entreprise-batiment-paris',

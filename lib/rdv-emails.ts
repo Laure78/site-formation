@@ -14,6 +14,7 @@ import {
   labelsForBesoins,
 } from '@/lib/rdv-form-options';
 import { formatRdvDateLong, formatRdvTime } from '@/lib/rdv-datetime';
+import { SITE_RDV_DUREE_MINUTES } from '@/lib/site-config';
 
 const ACCENT = '#377CF3';
 const TEXT = '#0f172a';
@@ -94,7 +95,7 @@ ${pre}
 function slotBox(ctx: RdvEmailContext): string {
   const date = formatRdvDateLong(ctx.startAt);
   const time = formatRdvTime(ctx.startAt);
-  const duree = ctx.dureeMinutes ?? 30;
+  const duree = ctx.dureeMinutes ?? SITE_RDV_DUREE_MINUTES;
   const lieu =
     ctx.typeRdv === 'telephone'
       ? `Appel téléphonique${ctx.telephone ? ` — ${esc(ctx.telephone)}` : ''}`

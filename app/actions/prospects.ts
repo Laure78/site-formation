@@ -23,6 +23,7 @@ import {
 } from '@/lib/rdv-qualification';
 import { labelFor, RDV_PRIORITE_AO } from '@/lib/rdv-form-options';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { SITE_RDV_DUREE_MINUTES } from '@/lib/site-config';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
@@ -88,7 +89,7 @@ function toEmailContext(
     probleme: q.probleme,
     startAt: extras.startAt,
     endAt: extras.endAt,
-    dureeMinutes: 30,
+    dureeMinutes: SITE_RDV_DUREE_MINUTES,
     meetLink: extras.meetLink,
     typeRdv: q.type_rdv === 'telephone' ? 'telephone' : 'visio',
     manageUrl: extras.manageUrl,
@@ -151,6 +152,9 @@ export async function createProspectAndAppointment(
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { ok: false, error: 'Adresse email invalide.' };
+  }
+  if (normalized.type_rdv === 'telephone' && !normalized.telephone?.trim()) {
+    return { ok: false, error: 'Merci d’indiquer un numéro de téléphone pour un rendez-vous par téléphone.' };
   }
   if (!normalized.besoins?.length) {
     return { ok: false, error: 'Sélectionnez au moins un besoin.' };
@@ -310,7 +314,7 @@ async function finalizeAppointment(
   const typeRdv = normalized.type_rdv === 'telephone' ? 'telephone' : 'visio';
   const clientName = `${prenom} ${nom}`;
   const startAt = normalized.start_at;
-  const endAt = normalized.end_at;
+  const endAt = new Date(new Date(startAt).getTime() + SITE_RDV_DUREE_MINUTES * 60_000).toISOString();
 
   let googleEventId: string | null = null;
   let meetLink: string | undefined;

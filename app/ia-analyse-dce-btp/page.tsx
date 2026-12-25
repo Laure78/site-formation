@@ -327,7 +327,7 @@ Format : 1 page, tableau puis liste.`}
               Cadrer une session sur vos DCE
             </h2>
             <p className="mt-3 text-blue-100">
-              Prendre RDV (30 min) — présentiel Île-de-France ensuite, sur vos dossiers.
+              Prendre RDV (15 min) — présentiel Île-de-France ensuite, sur vos dossiers.
             </p>
             <div className="mt-6">
               <CtaVisio
@@ -480,7 +480,7 @@ Format : 1 page, tableau puis liste.`}
               {CTA_RDV_LABEL}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-              30 minutes pour cadrer votre besoin — formation en présentiel en Île-de-France.
+              15 minutes pour cadrer votre besoin — formation en présentiel en Île-de-France.
             </p>
             <div className="mt-8">
               <CtaVisio

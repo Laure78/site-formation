@@ -30,7 +30,7 @@ export function ConversionHero({ emailDisplay, emailHref }: Props) {
               Formons ensemble vos équipes BTP à l&apos;IA
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-white/90 md:text-[15px]">
-              Diagnostic 30 minutes gratuit en visio. On identifie ensemble la formation adaptée à votre entreprise, on
+              Diagnostic 15 minutes gratuit, visio ou téléphone. On identifie ensemble la formation adaptée à votre entreprise, on
               cadre le financement Constructys, et vous recevez un devis personnalisé sous 24 heures.
             </p>
             <p className="mt-3 text-xs leading-snug text-white/65 md:text-sm">

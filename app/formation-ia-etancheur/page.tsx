@@ -328,13 +328,13 @@ export default function FormationIaEtancheurPage() {
         {/* Bandeau CTA milieu de page */}
         <aside
           className="mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10"
-          aria-label="Réserver une visio découverte"
+          aria-label="Réserver un rendez-vous découverte"
         >
           <h2 className="font-display text-2xl font-bold">
             Adapter ces usages à votre entreprise d&apos;étanchéité
           </h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
-            30 minutes en visio pour analyser vos cas concrets : un devis bicouche en cours, un CCTP
+            15 minutes, visio ou téléphone, pour analyser vos cas concrets : un devis bicouche en cours, un CCTP
             difficile, ou une réponse à un marché public. Sans engagement.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -502,7 +502,7 @@ export default function FormationIaEtancheurPage() {
           id="rdv"
           className="scroll-mt-24 mt-14 rounded-2xl bg-[var(--accent)] p-8 text-white md:p-10"
         >
-          <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
+          <h2 className="font-display text-2xl font-bold">Rendez-vous découverte gratuit (15 min)</h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
             Démonstration sur un cas type d&apos;étanchéité : devis bicouche, analyse CCTP, ou structure de
             mémoire technique. Apportez un document réel, on travaille dessus en direct. Sans engagement.

@@ -127,7 +127,7 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
   ],
   primaryCtaLabel: 'Former mon équipe appels d\'offres',
   midCtaTitle: 'Parler de votre process appels d\'offres',
-  midCtaSubtitle: '30 minutes pour cadrer vos enjeux : DCE, chiffrage, mémoire technique ou assistants IA.',
+  midCtaSubtitle: '15 minutes pour cadrer vos enjeux : DCE, chiffrage, mémoire technique ou assistants IA.',
   finalCtaTitle: 'Organiser une formation intra appels d\'offres',
   finalCtaSubtitle: 'Session sur vos DCE, devis et trames mémoire — présentiel Île-de-France.',
   campaignSlug: 'formation-ia-appels-offres-btp',

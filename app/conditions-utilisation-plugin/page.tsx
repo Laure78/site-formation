@@ -216,7 +216,7 @@ export default function ConditionsUtilisationPluginPage() {
               formulaire de contact
             </Link>
             . Pour les demandes commerciales de formation IA BTP en présentiel (Île-de-France), même
-            canal ou visio découverte via le site.
+            canal ou rendez-vous découverte via le site.
           </p>
         </section>
 

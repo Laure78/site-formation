@@ -227,6 +227,24 @@ export const SITE_PERSON_JOB_TITLE = 'Formatrice IA spécialisée BTP' as const;
 export const SITE_AREA_SERVED_LABEL = 'Île-de-France' as const;
 
 /**
+ * Rendez-vous découverte — durée et mode (source unique).
+ * Avant réservation : visio ou téléphone. Après réservation : selon le choix.
+ */
+export const SITE_RDV_DECOUVERTE = {
+  dureeMinutes: 15,
+  modeLabel: 'visio ou téléphone',
+} as const;
+
+export const SITE_RDV_DUREE_MINUTES = SITE_RDV_DECOUVERTE.dureeMinutes;
+export const SITE_RDV_DUREE_COURTE = `${SITE_RDV_DUREE_MINUTES} min` as const;
+export const SITE_RDV_DUREE_LONGUE = `${SITE_RDV_DUREE_MINUTES} minutes` as const;
+export const SITE_RDV_MODE_LABEL = SITE_RDV_DECOUVERTE.modeLabel;
+
+export function siteRdvChoixLabel(typeRdv: 'visio' | 'telephone'): string {
+  return typeRdv === 'telephone' ? 'téléphone' : 'visio';
+}
+
+/**
  * Grille tarifaire catalogue OFC — source unique (validée le 12/11/2026).
  * Importer ces constantes plutôt que coder un montant en dur (pages, JSON-LD, llms.txt).
  */

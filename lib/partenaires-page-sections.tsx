@@ -260,7 +260,7 @@ export const PARTENAIRES_PAGE_SECTIONS: PartenairePageSection[] = [
 export const PARTENAIRES_PAGE_CLOSING: ReactNode[] = [
   <>
     Si vous représentez une fédération, un syndicat, un institut ou une entreprise du BTP
-    en Île-de-France, la visio découverte sert à cadrer une session sur vos documents —
+    en Île-de-France, le rendez-vous découverte sert à cadrer une session sur vos documents —
     pas à « vendre un partenariat ». Vous pouvez aussi lire{' '}
     <Link href={LINKS.aPropos} className={OFC_LINK}>
       qui je suis et comment je forme

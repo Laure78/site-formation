@@ -33,7 +33,7 @@ export const MEDIA_CONFIG = {
   },
   ctaPhrases: [
     'Découvrez ma formation IA appliquée au bâtiment — Financement possible selon éligibilité.',
-    'Réservez un échange de 30 minutes gratuit pour une formation sur-mesure.',
+    'Réservez un échange de 15 minutes gratuit pour une formation sur-mesure.',
     'Prise en charge possible par votre OPCO selon éligibilité. Gagnez du temps sur vos devis et emails.',
   ],
 } as const;

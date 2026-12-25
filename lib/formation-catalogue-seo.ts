@@ -136,7 +136,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'CCTP, DPGF, DCE, comptes rendus, ordres de service, visas, situations, OPR et réserves : ChatGPT et Claude sur vos dossiers, en présentiel en Île-de-France.',
     metaDescription:
-      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour BET, économistes, MOE et OPC. Présentiel IDF, Qualiopi. Visio découverte.',
+      'Formation IA maîtrise d’œuvre (7 h) : CCTP, DPGF, offres, CR et OS pour BET, économistes, MOE et OPC. Présentiel IDF, Qualiopi. Rendez-vous découverte.',
     enBref: formationMoeNiv05EnBref(),
     publicTargets: [
       'Maîtres d’œuvre de conception et d’exécution (MOE)',
@@ -238,7 +238,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Charte IA, analyse des consultations, rapport d’analyse des offres et pilotage des intervenants avec ChatGPT et Claude — présentiel en Île-de-France.',
     metaDescription:
-      'Formation IA pour AMO bâtiment : analyse des offres et reporting au maître d’ouvrage. Présentiel Île-de-France, Qualiopi. Visio découverte 30 min.',
+      'Formation IA pour AMO bâtiment : analyse des offres et reporting au maître d’ouvrage. Présentiel Île-de-France, Qualiopi. Rendez-vous découverte 15 min.',
     enBref: `Cette formation vise l’AMO d’opérations de construction et de programmation immobilière — pas l’AMOA informatique (assistance maîtrise d’ouvrage des systèmes d’information). Laure Olivié, via l’organisme de formation Laure Olivié (${QUALIOPI_MENTION}), forme les professionnels à analyser les consultations, structurer le rapport d’analyse des offres et le reporting au maître d’ouvrage avec ChatGPT et Claude. Session de ${dureeCatalogueParCode('NIV-11')} en présentiel — ${SITE_FORMATION_MODALITE_ENCART}.`,
     publicTargets: [
       'AMO indépendants et sociétés d’AMO',

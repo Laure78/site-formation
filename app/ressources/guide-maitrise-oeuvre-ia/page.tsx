@@ -265,7 +265,7 @@ export default function GuideMaitriseOeuvreIaPage() {
             Un doute sur la mission à automatiser en premier&nbsp;?
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-[#666666]">
-            En 30&nbsp;minutes de visio découverte, on cible votre plus grosse douleur MOE (souvent les CR de chantier ou le
+            En 30&nbsp;minutes de rendez-vous découverte, on cible votre plus grosse douleur MOE (souvent les CR de chantier ou le
             suivi administratif) et on vérifie l&apos;éligibilité Constructys / OPCO pour une{' '}
             <Link href={LINKS.formationIaMaitriseOeuvre} className="font-semibold text-[#377CF3] hover:underline">
               formation IA maîtrise d&apos;œuvre

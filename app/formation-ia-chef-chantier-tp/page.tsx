@@ -254,7 +254,7 @@ export default function FormationIaChefChantierTpPage() {
           <p className="font-medium text-slate-900">Aller plus loin</p>
           <p className="mt-2 text-slate-600">
             <CtaRdv variant="inline" origin="page-inline-rdv" className="font-semibold text-[#377CF3] underline hover:no-underline" />{' '}
-            — 30 minutes pour adapter ces usages à votre chantier TP.
+            — 15 minutes pour adapter ces usages à votre chantier TP.
           </p>
         </aside>
 
@@ -380,7 +380,7 @@ export default function FormationIaChefChantierTpPage() {
           id="rdv"
           className="scroll-mt-24 mt-14 rounded-2xl bg-[#377CF3] p-8 text-white md:p-10"
         >
-          <h2 className="font-display text-2xl font-bold">Visio découverte gratuite (30 min)</h2>
+          <h2 className="font-display text-2xl font-bold">Rendez-vous découverte gratuit (15 min)</h2>
           <p className="mt-4 leading-relaxed text-blue-100">
             Rapports, mails, variations : démonstration sur un cas type. Vous repartez avec des prompts à adapter à
             votre organisation.

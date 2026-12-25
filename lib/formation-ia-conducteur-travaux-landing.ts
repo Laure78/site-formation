@@ -20,7 +20,7 @@ export const FORMATION_IA_CONDUCTEUR_TRAVAUX_SEO = {
   description:
     'Formation IA conducteurs de travaux : CR, PPSPS et suivi de chantier avec ChatGPT et Claude. Présentiel IDF, Qualiopi, OPCO selon éligibilité.',
   h1: 'Formation IA pour conducteurs de travaux. Des usages concrets sur le suivi de chantier.',
-  calendlyCtaLabel: 'Visio découverte conducteur de travaux — 30 min gratuit',
+  calendlyCtaLabel: 'Rendez-vous découverte conducteur de travaux — 15 min gratuit',
 } as const;
 
 export const CONDUCTEUR_TRAVAUX_USE_CASES = [

@@ -29,7 +29,7 @@ export const METREUR_ECONOMISTE_SEO = {
 export const METREUR_ECONOMISTE_EN_BREF = [
   'Session en présentiel Île-de-France : ChatGPT et Claude pour structurer métrés, quantitatifs, minutes de métré, contrôles DPGF/DQE et vérification de bordereaux BPU — sans remplacer votre responsabilité chiffrage.',
   'Angle métreur : quantités et contrôles de bordereaux. Lecture DCE / exigences → page bureau d’études. Programme catalogue chiffrage → landing études de prix.',
-  'Organisme certifié Qualiopi — financement OPCO possible selon éligibilité ; visio découverte gratuite pour cadrer votre besoin.',
+  'Organisme certifié Qualiopi — financement OPCO possible selon éligibilité ; rendez-vous découverte gratuit pour cadrer votre besoin.',
 ] as const;
 
 export const METREUR_ECONOMISTE_METHODE_ETAPES = [
@@ -125,7 +125,7 @@ export const METREUR_ECONOMISTE_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'La formation se déroule-t-elle en visio ?',
-    a: 'Non — présentiel uniquement (intra dans vos locaux ou session collective). La visio découverte sert uniquement au cadrage commercial, pas à la session certifiante.',
+    a: 'Non — présentiel uniquement (intra dans vos locaux ou session collective). Le rendez-vous découverte sert uniquement au cadrage commercial, pas à la session certifiante.',
   },
   {
     q: 'Quelle différence avec le bureau d’études ou le programme études de prix ?',

@@ -46,7 +46,7 @@ function sommaireForConfig(config: FormationIaMetierBtpConfig) {
     { href: '#temoignage', label: 'Témoignage' },
     { href: '#faq', label: 'FAQ' },
     { href: '#liens-internes', label: 'Liens utiles' },
-    { href: '#rdv-1', label: 'Visio découverte gratuite' },
+    { href: '#rdv-1', label: 'Rendez-vous découverte gratuit' },
     { href: '#rdv-2', label: 'Financement et inscription' },
   ];
   if (config.showAuthorBio) {
@@ -259,7 +259,7 @@ export function FormationIaMetierBtpLanding({ config }: { config: FormationIaMet
               id="rdv-1"
               metierId={config.id}
               title="Premier rendez-vous — Calendly"
-              subtitle="30 minutes pour cadrer votre besoin (intra dans vos locaux ou en sessions collectives, en présentiel) et voir si la formation IA appliquée au bâtiment correspond à votre équipe."
+              subtitle="15 minutes pour cadrer votre besoin (intra dans vos locaux ou en sessions collectives, en présentiel) et voir si la formation IA appliquée au bâtiment correspond à votre équipe."
             />
           </div>
 
@@ -362,7 +362,7 @@ export function FormationIaMetierBtpLanding({ config }: { config: FormationIaMet
               id="rdv-2"
               metierId={config.id}
               title="Deuxième appel à l’action — Calendly"
-              subtitle="Réservez un créneau pour une visio découverte gratuite : démonstration sur un cas type et questions financement (Constructys, OPCO)."
+              subtitle="Réservez un créneau pour un rendez-vous découverte gratuit : démonstration sur un cas type et questions financement (Constructys, OPCO)."
             />
           </div>
 
@@ -378,7 +378,7 @@ export function FormationIaMetierBtpLanding({ config }: { config: FormationIaMet
                   id="rdv-3"
                   metierId={config.id}
                   title="Troisième appel à l’action — Calendly"
-                  subtitle="Une dernière occasion de réserver un créneau : visio découverte formation IA pour le BTP (30 min)."
+                  subtitle="Une dernière occasion de réserver un créneau : rendez-vous découverte formation IA pour le BTP (15 min)."
                 />
               </div>
 

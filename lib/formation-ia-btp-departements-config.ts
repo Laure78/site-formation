@@ -38,11 +38,11 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '78': [
     {
       q: 'Quelle formation IA choisir pour une PME yvelinoise qui débute ?',
-      a: `NIV-01 (4 h) pour devis, emails et CR — puis NIV-02 (7 h) si les appels d’offres dominent. Orientation : <a href="${LINKS.formations}">catalogue formations</a> ou <a href="${LINKS.prendreRdv}">visio découverte</a>.`,
+      a: `NIV-01 (4 h) pour devis, emails et CR — puis NIV-02 (7 h) si les appels d’offres dominent. Orientation : <a href="${LINKS.formations}">catalogue formations</a> ou <a href="${LINKS.prendreRdv}">rendez-vous découverte</a>.`,
     },
     {
       q: 'Les frais de déplacement sont-ils facturés en intra dans les Yvelines ?',
-      a: 'Précisés au devis après la visio découverte — rien n’est engagé sans convention signée.',
+      a: 'Précisés au devis après le rendez-vous découverte — rien n’est engagé sans convention signée.',
     },
   ],
   '91': [
@@ -52,7 +52,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
     },
     {
       q: 'Combien de temps à l’avance réserver une date en Essonne ?',
-      a: `Agendas intra souvent complets 3 à 6 semaines en IDF. Urgence : le signaler lors de la <a href="${LINKS.prendreRdv}">visio découverte</a>.`,
+      a: `Agendas intra souvent complets 3 à 6 semaines en IDF. Urgence : le signaler lors de la <a href="${LINKS.prendreRdv}">rendez-vous découverte</a>.`,
     },
   ],
   '92': [
@@ -82,7 +82,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
     },
     {
       q: 'Faut-il réserver longtemps à l’avance pour une intra en 94 ?',
-      a: `Comptez souvent 3 à 6 semaines pour caler une intra IDF. Contact : <a href="${LINKS.prendreRdv}">visio découverte gratuite</a>.`,
+      a: `Comptez souvent 3 à 6 semaines pour caler une intra IDF. Contact : <a href="${LINKS.prendreRdv}">rendez-vous découverte gratuit</a>.`,
     },
   ],
   '95': [
@@ -119,7 +119,7 @@ function faqGeoBase(grammar: DeptGrammar, code: string, villes: string): FAQItem
     },
     {
       q: 'Combien de temps à l’avance réserver une date ?',
-      a: `Agendas intra souvent pleins 3 à 6 semaines à l'avance en IDF. Date urgente ? Indiquez-le lors de la <a href="${LINKS.prendreRdv}">visio découverte</a>.`,
+      a: `Agendas intra souvent pleins 3 à 6 semaines à l'avance en IDF. Date urgente ? Indiquez-le lors de la <a href="${LINKS.prendreRdv}">rendez-vous découverte</a>.`,
     },
   ];
   return [...core, ...(DEPT_GEO_FAQ_EXTRA[code] ?? [])];
@@ -201,7 +201,7 @@ export const FORMATION_IA_BTP_YVELINES_78: FormationIaBtpDeptLandingConfig = {
     `Directions multi-chantiers : volet standardisation des consignes — mêmes prompts CR, mêmes grilles de relecture.`,
   ],
   villesTitle: 'Villes et bassins des Yvelines couverts (liste indicative)',
-  villesIntro: `Intra chez vous ou sur site. Villes et bassins fréquents dans le 78 — liste non exhaustive. Échange 30 min pour confirmer faisabilité.`,
+  villesIntro: `Intra chez vous ou sur site. Villes et bassins fréquents dans le 78 — liste non exhaustive. Échange 15 min pour confirmer faisabilité.`,
   villesFooter: [
     `Versailles, SQY, Vélizy : exemples adaptés tertiaire, rénovation, réseaux ou gros œuvre — pas de one size fits all.`,
     `Entreprises actives aussi à Paris ou en petite couronne : voir la fiche formation IA Paris du catalogue.`,
@@ -408,7 +408,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   ],
   villesTitle: "Villes et bassins d'emploi de la Seine-et-Marne (77) (indicatif)",
   villesIntro:
-    'Intra dans vos locaux ou en session collective. Villes et bassins fréquents dans le 77 — liste non exhaustive. Échange 30 min pour confirmer faisabilité et logistique.',
+    'Intra dans vos locaux ou en session collective. Villes et bassins fréquents dans le 77 — liste non exhaustive. Échange 15 min pour confirmer faisabilité et logistique.',
   villesFooter: [
     `Enjeux locaux : pôle de Marne-la-Vallée / Val d'Europe, logistique de Sénart, rénovation énergétique, logements collectifs, marchés publics des intercommunalités (Melun Val de Seine, Marne et Gondoire, Paris-Vallée de la Marne, Grand Paris Sud). Ateliers adaptés à votre mix public / privé.`,
     `Vue régionale : page formation IA Île-de-France et catalogue des formations.`,

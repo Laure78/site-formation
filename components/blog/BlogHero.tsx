@@ -18,7 +18,7 @@ export function BlogHero({ children }: BlogHeroProps) {
         </h1>
         <p className="blog-index__lead">
           Devis, DCE, mémoire technique, comptes rendus de chantier : des articles concrets pour
-          passer de la curiosité à la pratique — puis réserver une visio découverte si vous voulez
+          passer de la curiosité à la pratique — puis réserver un rendez-vous découverte si vous voulez
           former votre équipe en présentiel en Île-de-France.
         </p>
         {children}

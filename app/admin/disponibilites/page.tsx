@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import { DisponibilitesForm } from './DisponibilitesForm';
 import { BookingSettingsForm } from './BookingSettingsForm';
 import { TestGoogleCalendar } from './TestGoogleCalendar';
+import { SITE_RDV_DUREE_LONGUE } from '@/lib/site-config';
 
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 
@@ -28,7 +29,7 @@ export default async function DisponibilitesPage() {
     <div className="p-4 md:p-8">
       <h1 className="font-display text-2xl font-bold text-slate-900">Disponibilités</h1>
       <p className="mt-2 text-slate-600">
-        Définissez les jours et horaires disponibles pour les rendez-vous. Les créneaux sont générés automatiquement (30 min).
+        Définissez les jours et horaires disponibles pour les rendez-vous. Les créneaux sont générés automatiquement ({SITE_RDV_DUREE_LONGUE}).
       </p>
 
       <TestGoogleCalendar />

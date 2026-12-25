@@ -217,10 +217,10 @@ export default function FormateurIaBtpPage() {
           <div className={`${PAGE_INNER} rounded-2xl border border-[#377CF3]/25 bg-[#377CF3] px-6 py-8 text-white md:px-10 md:py-10 lg:flex lg:items-center lg:justify-between lg:gap-10`}>
             <div className="min-w-0 lg:max-w-2xl">
               <h2 className="font-display text-xl font-bold md:text-2xl">
-                Échanger 30 min sur votre besoin de formation
+                Échanger 15 min sur votre besoin de formation
               </h2>
               <p className="mt-3 text-blue-100">
-                Visio découverte gratuite — public, format intra / session collective, financement OPCO possible selon
+                Rendez-vous découverte gratuit — public, format intra / session collective, financement OPCO possible selon
                 éligibilité.
               </p>
             </div>
@@ -333,7 +333,7 @@ export default function FormateurIaBtpPage() {
             <div className="min-w-0 text-center lg:text-left">
               <h2 className="font-display text-2xl font-bold md:text-2xl">Prendre RDV</h2>
               <p className="mx-auto mt-4 max-w-2xl text-blue-100 lg:mx-0">
-                30 minutes pour vérifier que Laure Olivié est le bon prestataire formateur / formatrice IA
+                15 minutes pour vérifier que Laure Olivié est le bon prestataire formateur / formatrice IA
                 pour votre équipe bâtiment ou construction.
               </p>
             </div>

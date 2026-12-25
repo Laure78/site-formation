@@ -20,7 +20,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
     title:
       '7 cas d’usage concrets de l’IA dans le BTP (devis, chantier, appels d’offres, sécurité…)',
     description:
-      'Sept usages IA sur le terrain BTP : chiffrage, chantier, AO, sécurité, planning, client, veille. Qualiopi, Constructys. Diagnostic gratuit 30 min.',
+      'Sept usages IA sur le terrain BTP : chiffrage, chantier, AO, sécurité, planning, client, veille. Qualiopi, Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-07',
     keywords: [
       'cas d’usage IA BTP',
@@ -240,7 +240,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
     title:
       'Claude IA pour le BTP : Code, Projects, Skills et MCP — guide pratique pour dirigeants et équipes',
     description:
-      'Claude Code, Projects, Skills, MCP : exécuter tâches fichiers et outils BTP. Qualiopi ; Constructys selon branche. Diagnostic gratuit 30 min.',
+      'Claude Code, Projects, Skills, MCP : exécuter tâches fichiers et outils BTP. Qualiopi ; Constructys selon branche. Diagnostic gratuit 15 min.',
     date: '2026-04-07',
     dateModified: '2026-04-12',
     keywords: [
@@ -437,7 +437,7 @@ export const blogArticlesClaudeBtp2026: BlogArticle[] = [
     title:
       'MCP (Model Context Protocol) : connecter Claude à Google Drive, Gmail et vos outils métier dans le BTP',
     description:
-      'MCP : relier Claude à Drive ou Gmail avec traçabilité. Cadre données et validation terrain OFC, Qualiopi. Constructys. Diagnostic gratuit 30 min.',
+      'MCP : relier Claude à Drive ou Gmail avec traçabilité. Cadre données et validation terrain OFC, Qualiopi. Constructys. Diagnostic gratuit 15 min.',
     date: '2026-04-07',
     dateModified: '2026-04-12',
     keywords: [

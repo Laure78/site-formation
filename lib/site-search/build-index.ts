@@ -360,7 +360,7 @@ function collectDocuments(): SiteSearchDocument[] {
   pushDoc(docs, {
     id: 'page-rdv',
     title: 'Prendre rendez-vous',
-    description: 'Visio découverte pour un projet de formation IA BTP.',
+    description: 'Rendez-vous découverte pour un projet de formation IA BTP.',
     href: LINKS.prendreRdv,
     kind: 'page',
     keywords: 'rdv visio calendly',

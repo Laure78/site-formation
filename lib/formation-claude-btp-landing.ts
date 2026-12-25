@@ -14,7 +14,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
     title: 'Formation Claude BTP | Claude AI bâtiment',
     titleAbsolute: 'Formation Claude BTP | Claude AI pour le bâtiment',
     description:
-      'Formation Claude BTP : analyse PDF, DCE, Projects et mémoire technique. Présentiel IDF, Qualiopi, OPCO selon éligibilité. Visio découverte gratuite.',
+      'Formation Claude BTP : analyse PDF, DCE, Projects et mémoire technique. Présentiel IDF, Qualiopi, OPCO selon éligibilité. Rendez-vous découverte gratuit.',
     openGraphTitle: 'Formation Claude BTP | Claude AI pour le bâtiment',
     keywords: [
       'formation Claude BTP',
@@ -103,7 +103,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
   ],
   primaryCtaLabel: 'Découvrir la formation Claude pour le BTP',
   midCtaTitle: 'Parler de votre usage Claude BTP',
-  midCtaSubtitle: 'DCE, Projects, Cowork ou conducteur de travaux — cadrons vos priorités en 30 minutes.',
+  midCtaSubtitle: 'DCE, Projects, Cowork ou conducteur de travaux — cadrons vos priorités en 15 minutes.',
   finalCtaTitle: 'Demander le programme NIV-04',
   finalCtaSubtitle: 'Maîtriser Claude AI pour le BTP — session catalogue 4 h.',
   campaignSlug: 'formation-claude-btp',

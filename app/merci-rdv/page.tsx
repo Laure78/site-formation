@@ -4,6 +4,7 @@ import { createPageMetadata } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
 import { buildGoogleCalendarUrl, formatRdvDateLong, formatRdvTime } from '@/lib/rdv-datetime';
 import { CONTACT } from '@/lib/constants';
+import { SITE_RDV_DUREE_LONGUE, SITE_RDV_DUREE_MINUTES } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
   title: 'Rendez-vous confirmé',
@@ -27,7 +28,7 @@ export default async function MerciRDVPage({
   const dateLabel = startIso ? formatRdvDateLong(startIso) : '';
   const timeLabel = startIso ? formatRdvTime(startIso) : '';
   const endIso = startIso
-    ? new Date(new Date(startIso).getTime() + 30 * 60_000).toISOString()
+    ? new Date(new Date(startIso).getTime() + SITE_RDV_DUREE_MINUTES * 60_000).toISOString()
     : '';
 
   const googleCalUrl = startIso
@@ -66,7 +67,7 @@ export default async function MerciRDVPage({
                 {dateLabel}
               </p>
               <p className="mt-1 font-display text-lg font-bold text-slate-900">à {timeLabel}</p>
-              <p className="mt-1 text-sm text-slate-600">(30 minutes)</p>
+              <p className="mt-1 text-sm text-slate-600">({SITE_RDV_DUREE_LONGUE})</p>
             </div>
           )}
 
