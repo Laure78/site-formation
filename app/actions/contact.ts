@@ -109,12 +109,12 @@ export async function submitContactFormAction(
 
   const data = parsed.data;
   const simulateurBudgetServeur = (() => {
-    if (!data.simulateurSlug?.trim()) return undefined;
+    if (!data.simulateurSlug?.trim() && !data.simulateurDuree?.trim()) return undefined;
     const modalite: SimulateurModalite | null =
       data.format === 'intra' ? 'intra' : data.format === 'inter' ? 'collective' : null;
     const duree = data.simulateurDuree ? Number(data.simulateurDuree) : null;
     const resultat = recalculerCoutFormationServeur(getSimulateurProgrammes(), {
-      programmeId: data.simulateurSlug,
+      programmeId: data.simulateurSlug?.trim() || null,
       participants: data.participants,
       modalite,
       dureeHeures: Number.isFinite(duree) ? duree : null,

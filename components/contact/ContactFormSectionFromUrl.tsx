@@ -6,17 +6,28 @@ import { ContactFormSection } from '@/components/contact/ContactFormSection';
 import {
   profilContactPrefillMessage,
   profilContactRoleLabel,
+  sanitizeContactDate,
   sanitizeContactFormation,
   sanitizeContactMetier,
   sanitizeContactObjet,
   sanitizeContactProfile,
   sanitizeContactSrc,
 } from '@/lib/profils-contact-params';
+import { formatSessionDateFr } from '@/lib/session-date-format';
+import { buildSimulateurDevisPrefillMessage } from '@/lib/simulateur-cout/devis';
+import {
+  libelleSimulateurActivite,
+  libelleSimulateurEffectifEntreprise,
+  parseSimulateurActivite,
+  parseSimulateurEffectifEntreprise,
+} from '@/lib/simulateur-cout/opco-activite';
 
 function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }) {
   const searchParams = useSearchParams();
   const initialObjet = sanitizeContactObjet(searchParams.get('objet'));
   const formationHint = sanitizeContactFormation(searchParams.get('formation'));
+  const sessionDate = sanitizeContactDate(searchParams.get('date'));
+  const sessionDateLabel = sessionDate ? formatSessionDateFr(sessionDate) : null;
   const profile = sanitizeContactProfile(searchParams.get('profile'));
   const src = sanitizeContactSrc(searchParams.get('src'));
   const metierFromUrl = sanitizeContactMetier(searchParams.get('metier'));
@@ -26,7 +37,24 @@ function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }
   const initialFormat = searchParams.get('format');
   const simulateurSlug = searchParams.get('simulateur');
   const simulateurDuree = searchParams.get('duree');
-  const fromSimulateur = searchParams.get('src') === 'simulateur-cout' && Boolean(simulateurSlug);
+  const simulateurModalite = searchParams.get('modalite');
+  const activite = parseSimulateurActivite(searchParams.get('activite'));
+  const effectifEntreprise = parseSimulateurEffectifEntreprise(searchParams.get('effectif'));
+  const fromSimulateur =
+    searchParams.get('src') === 'simulateur-cout' &&
+    Boolean(simulateurSlug || simulateurDuree || activite || effectifEntreprise);
+  const modalitePrefill =
+    simulateurModalite === 'intra' || initialFormat === 'intra'
+      ? 'intra-entreprise'
+      : simulateurModalite === 'collective' || initialFormat === 'inter'
+        ? 'session collective'
+        : null;
+  const opcoPrefill = buildSimulateurDevisPrefillMessage({
+    activiteLabel: activite ? libelleSimulateurActivite(activite) : null,
+    effectifLabel: effectifEntreprise
+      ? libelleSimulateurEffectifEntreprise(effectifEntreprise)
+      : null,
+  });
 
   const initialMessage = fromSimulateur
     ? [
@@ -34,18 +62,17 @@ function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }
         formationHint ? `Formation : ${formationHint}` : null,
         simulateurDuree ? `Durée : ${simulateurDuree} h` : null,
         initialParticipants ? `Participants : ${initialParticipants}` : null,
-        initialFormat === 'intra'
-          ? 'Modalité : intra-entreprise'
-          : initialFormat === 'inter'
-            ? 'Modalité : session collective'
-            : null,
+        modalitePrefill ? `Modalité : ${modalitePrefill}` : null,
+        opcoPrefill,
         'Le budget pédagogique sera recalculé à partir du catalogue. Cette estimation n’est pas un devis.',
       ]
         .filter(Boolean)
         .join('\n')
     : profile
       ? profilContactPrefillMessage(profile)
-      : null;
+      : formationHint && sessionDateLabel
+        ? `Inscription à la formation « ${formationHint} » — session du ${sessionDateLabel}.`
+        : null;
 
   return (
     <ContactFormSection
@@ -54,6 +81,7 @@ function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }
       initialMetier={initialMetier}
       initialLocation={initialLocation}
       initialMessage={initialMessage}
+      initialPeriod={sessionDateLabel}
       initialProfile={profile}
       initialSrc={src}
       initialParticipants={initialParticipants}

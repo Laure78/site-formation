@@ -10,6 +10,9 @@ import { FormationsFaqSection } from '@/components/formations/FormationsFaqSecti
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { FinancementBaremesSections } from '@/components/financement/formation/FinancementBaremesSections';
+import { FinancementEssentiel30sSection } from '@/components/financement/formation/FinancementEssentiel30sSection';
+import { FinancementExemplesSection } from '@/components/financement/formation/FinancementExemplesSection';
+import { FinancementSimulateurSection } from '@/components/financement/formation/FinancementSimulateurSection';
 import { OpcoFranceCompetencesEmbed } from '@/components/financement/formation/OpcoFranceCompetencesEmbed';
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -107,6 +110,10 @@ export function FinancementFormationPageView() {
         </div>
       </PublicHeroFrame>
 
+      <FinancementEssentiel30sSection />
+      <FinancementSimulateurSection />
+      <FinancementExemplesSection />
+
       <TrustLogosBand />
 
       {/* OPCO — tableau + cartes */}
@@ -159,7 +166,7 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoBtp.nom}
               subtitle="Bâtiment et travaux publics"
               href={SITE_FINANCEMENT.opcoBtp.url}
-              body={`Plan de développement des compétences, selon éligibilité. Modalités 2027 publiées. Dossier via eGestion au moins ${joursConstructys} jours calendaires avant la formation.`}
+              body={`Plan de développement des compétences, selon éligibilité. Barème Constructys 2027, valable pour les formations démarrant dès le 1er janvier 2027. Dossier via eGestion au moins ${joursConstructys} jours calendaires avant la formation. Sous réserve d’accord de votre OPCO.`}
               link={{ href: LINKS.formationIaBtpNiveau1BatimentTp, label: 'Formation IA BTP Niveau 1' }}
               foot={
                 <Link href={LINKS.financementConstructys} className="text-[#377CF3] hover:underline">

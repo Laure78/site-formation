@@ -20,7 +20,7 @@ export const FINANCEMENT_FORMATION_PAGE_H1 =
 export const FINANCEMENT_FORMATION_META_TITLE = 'Financement formation IA BTP : OPCO';
 
 export const FINANCEMENT_FORMATION_META_DESCRIPTION =
-  'Plafonds Constructys 2027, critères Atlas et OPCO EP, process de dépôt. Prise en charge selon éligibilité. Formation IA BTP en présentiel, organisme Qualiopi.';
+  'Barème Constructys 2027 et critères Atlas 2026. Simulateur et exemples de reste à charge. Prise en charge selon éligibilité, formation IA BTP en présentiel.';
 
 /** Date de dernière vérification des informations (affichage + sitemap). */
 export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-25';
@@ -88,7 +88,7 @@ export const FINANCEMENT_FORMATION_ETAPES = [
   {
     n: 5,
     titre: 'Formation',
-    texte: 'Participer à la formation en présentiel en Île-de-France.',
+    texte: 'Participer à la formation en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris, ou intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
   },
   {
     n: 6,
@@ -106,7 +106,7 @@ const jours = SITE_FINANCEMENT.constructysDepotJoursCalendairesAvant;
 export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   {
     q: 'Quel OPCO finance les formations IA dans le BTP ?',
-    a: `Les entreprises du bâtiment et des travaux publics relèvent en principe de <a href="${btp.url}">${btp.nom}</a>, au titre du plan de développement des compétences, selon éligibilité et convention collective. Pour une formation qui démarre en 2027, le Bâtiment publie un plafond de ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire sous 11 salariés et de ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire de 11 à moins de 50 salariés. Les Travaux Publics publient ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, dans la limite d’un budget annuel. <a href="${btp.modalites2027Url}">Modalités Constructys 2027</a>. Dossier complet via eGestion au moins ${jours} jours calendaires avant la formation.`,
+    a: `Les entreprises du bâtiment et des travaux publics relèvent en principe de <a href="${btp.url}">${btp.nom}</a>, au titre du plan de développement des compétences, selon éligibilité et convention collective. Barème Constructys 2027, valable pour les formations démarrant dès le 1er janvier 2027 : le Bâtiment indique ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire sous 11 salariés (plafond intra ${CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt} € HT/h/groupe) et ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire de 11 à 49 salariés (plafond intra ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt} € HT/h/groupe). Les Travaux Publics indiquent ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, dans la limite d’un budget annuel de ${CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht} € HT. Sous réserve d’accord de votre OPCO. <a href="${btp.conditionsPriseEnChargeUrl}">Conditions Constructys</a>. Dossier complet via eGestion au moins ${jours} jours calendaires avant la formation.`,
   },
   {
     q: 'Quel financement pour les bureaux d’études ?',
@@ -138,15 +138,15 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Vos formations sont-elles éligibles au CPF ?',
-    a: 'Non. Nos formations s’adressent aux salariés d’entreprises en présentiel en Île-de-France ; elles ne sont pas éligibles au CPF.',
+    a: 'Non. Nos formations s’adressent aux salariés d’entreprises, en présentiel (sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux) ; elles ne sont pas éligibles au CPF.',
   },
   {
     q: 'Comment connaître le reste à charge de mon entreprise ?',
-    a: `Le reste à charge dépend des plafonds publiés, de votre effectif, du tarif de la formation et de l’accord du financeur. Les montants Constructys 2027 et les critères Atlas et OPCO EP encore affichés sont détaillés plus haut sur cette page. Votre conseiller ${btp.nom}, ${atlas.nom} ou ${ep.nom} reste référent. Nous préparons le devis et les pièces pédagogiques.`,
+    a: `Le reste à charge dépend des plafonds publiés, de votre effectif, du tarif de la formation et de l’accord du financeur. Le barème Constructys 2027 et les critères Atlas et OPCO EP encore affichés pour 2026 sont détaillés plus haut sur cette page. Sous réserve d’accord de votre OPCO. Votre conseiller ${btp.nom}, ${atlas.nom} ou ${ep.nom} reste référent. Nous préparons le devis et les pièces pédagogiques.`,
   },
 ];
 
-export const FINANCEMENT_FORMATION_EN_BREF = `${SITE.marque} dispense des formations IA en présentiel en Île-de-France, certifiées Qualiopi (n° ${SITE.qualiopi.numero}), condition requise pour une demande de prise en charge OPCO selon éligibilité. Selon votre convention collective, votre financeur est en général ${btp.nom} (BTP), ${atlas.nom} (bureaux d’études, ingénierie, économistes) ou ${ep.nom} (architecture). Aucune prise en charge n’est garantie.`;
+export const FINANCEMENT_FORMATION_EN_BREF = `${SITE.marque} dispense des formations IA en présentiel (sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux), certifiées Qualiopi (n° ${SITE.qualiopi.numero}), condition requise pour une demande de prise en charge OPCO selon éligibilité. Selon votre convention collective, votre financeur est en général ${btp.nom} (BTP), ${atlas.nom} (bureaux d’études, ingénierie, économistes) ou ${ep.nom} (architecture). Aucune prise en charge n’est garantie.`;
 
 export const FINANCEMENT_FORMATION_BLOG_FSE = LINKS.blogFse2027FormationIaBtp;
 

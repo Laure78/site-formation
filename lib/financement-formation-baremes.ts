@@ -88,6 +88,29 @@ export const OPCO_EP_ARCHITECTURE_2026 = {
   depotGarantieReponse: 'au moins un mois avant le début de la formation',
 } as const;
 
+/** Mention affichée tant que les critères Atlas 2027 ne sont pas publiés. */
+export const ATLAS_CRITERES_2027_A_CONFIRMER = 'critères 2027 à confirmer' as const;
+
+/**
+ * Année du barème selon l’OPCO — même source que `/financement-formation`.
+ * Constructys : 2027. Atlas : 2026, critères 2027 à confirmer.
+ */
+export function millesimeBaremeOpco(opco: 'Constructys' | 'Atlas'): {
+  readonly annee: number;
+  readonly mentionAnnee: string;
+} {
+  if (opco === 'Constructys') {
+    return {
+      annee: CONSTRUCTYS_2027.annee,
+      mentionAnnee: `barème Constructys ${CONSTRUCTYS_2027.annee}`,
+    };
+  }
+  return {
+    annee: ATLAS_CRITERES_AFFICHES.millesime,
+    mentionAnnee: `barème Atlas ${ATLAS_CRITERES_AFFICHES.millesime} (${ATLAS_CRITERES_2027_A_CONFIRMER})`,
+  };
+}
+
 export const FINANCEMENT_SOURCES = {
   constructysModalites2027: SITE_FINANCEMENT.opcoBtp.modalites2027Url,
   constructysConditions: SITE_FINANCEMENT.opcoBtp.conditionsPriseEnChargeUrl,

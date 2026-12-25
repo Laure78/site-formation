@@ -50,9 +50,12 @@
 
 .capsule:hover {
   background: #eff6ff;
+  color: #0b1f4d;
 }
 
-.capsuleSelected {
+.capsuleSelected,
+.capsuleSelected:hover,
+.capsuleSelected:focus-visible {
   background: #377cf3;
   border-color: #377cf3;
   color: #fff;
@@ -60,7 +63,8 @@
 
 .capsule:focus-visible,
 .circle:focus-visible,
-.manual:focus-visible {
+.manual:focus-visible,
+.plusBtn:focus-visible {
   outline: 2px solid #377cf3;
   outline-offset: 2px;
 }
@@ -91,7 +95,13 @@
   transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
-.circleSelected {
+.circle:hover {
+  background: #eff6ff;
+  color: #0b1f4d;
+}
+
+.circleSelected,
+.circleSelected:hover {
   background: #377cf3;
   border-color: #377cf3;
   color: #fff;
@@ -112,6 +122,18 @@
   background: #fff;
   color: #0b1f4d;
   font-weight: 600;
+}
+
+.plusBtn:hover {
+  background: #eff6ff;
+  color: #0b1f4d;
+}
+
+.plusBtn.capsuleSelected,
+.plusBtn.capsuleSelected:hover {
+  background: #377cf3;
+  border-color: #377cf3;
+  color: #fff;
 }
 
 .gauge {
@@ -137,6 +159,62 @@
   border: 1px solid #d7e5f7;
   border-radius: 14px;
   padding: 1.15rem 1.2rem;
+}
+
+.resultSticky {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .resultSticky {
+    position: sticky;
+    top: calc(var(--site-header-height, 6rem) + 1rem);
+  }
+}
+
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mobileBar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    z-index: 55;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #d7e5f7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    color: #0b1f4d;
+  }
+
+  .mobileBar p {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .mobileBar span {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #42526b;
+  }
+
+  .mobileBar strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0b1f4d;
+  }
 }
 
 .amount {

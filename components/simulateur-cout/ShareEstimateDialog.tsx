@@ -6,14 +6,21 @@ import { SITE } from '@/lib/site';
 import { SITE as SITE_CONFIG_PUBLIC, siteAdresseLigne } from '@/lib/site-config';
 import {
   SIMULATEUR_DISCLAIMER,
+  SIMULATEUR_OPCO_MENTION,
   SIMULATEUR_TVA,
 } from '@/lib/simulateur-cout/copy';
 import {
+  aideShareLabel,
   buildDirectionMailto,
   buildDirectionShareText,
   coutEffectifOuSurDevis,
   montantOuSurDevis,
+  resteShareLabel,
 } from '@/lib/simulateur-cout/share';
+import {
+  libelleSimulateurActivite,
+  libelleSimulateurEffectifEntreprise,
+} from '@/lib/simulateur-cout/opco-activite';
 import type { SimulateurResultat } from '@/lib/simulateur-cout/types';
 import styles from '@/components/simulateur-cout/FormationCostCalculator.module.css';
 
@@ -37,11 +44,7 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
   }).format(new Date());
 
   useEffect(() => {
-    if (!open) {
-      setCopied(false);
-      setCopyFailed(false);
-      return;
-    }
+    if (!open) return;
     previouslyFocused.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
@@ -133,13 +136,47 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
               <dd>{resultat.participants ?? 'À préciser'}</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">Budget pédagogique</dt>
+              <dt className="text-xs uppercase tracking-wide text-slate-500">Tarif de la formation</dt>
               <dd>{montantOuSurDevis(resultat)}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-slate-500">Coût par participant</dt>
               <dd>{coutEffectifOuSurDevis(resultat)}</dd>
             </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-slate-500">Modalité</dt>
+              <dd>
+                {resultat.modalite === 'intra'
+                  ? 'Intra-entreprise'
+                  : resultat.modalite === 'collective'
+                    ? 'Session collective'
+                    : 'À préciser'}
+              </dd>
+            </div>
+            {resultat.activite ? (
+              <div>
+                <dt className="text-xs uppercase tracking-wide text-slate-500">Activité</dt>
+                <dd>{libelleSimulateurActivite(resultat.activite)}</dd>
+              </div>
+            ) : null}
+            {resultat.effectifEntreprise ? (
+              <div>
+                <dt className="text-xs uppercase tracking-wide text-slate-500">Effectif</dt>
+                <dd>{libelleSimulateurEffectifEntreprise(resultat.effectifEntreprise)}</dd>
+              </div>
+            ) : null}
+            {resultat.activite && resultat.effectifEntreprise ? (
+              <>
+                <div>
+                  <dt className="text-xs uppercase tracking-wide text-slate-500">Aide estimée</dt>
+                  <dd>{aideShareLabel(resultat)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wide text-slate-500">Reste à charge</dt>
+                  <dd>{resteShareLabel(resultat)}</dd>
+                </div>
+              </>
+            ) : null}
           </dl>
           {resultat.programme ? (
             <p>
@@ -148,6 +185,9 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
                 {resultat.programme.titre}
               </a>
             </p>
+          ) : null}
+          {resultat.activite && resultat.effectifEntreprise ? (
+            <p>{SIMULATEUR_OPCO_MENTION}</p>
           ) : null}
           <p>{SIMULATEUR_DISCLAIMER}</p>
           <p>{SIMULATEUR_TVA}</p>

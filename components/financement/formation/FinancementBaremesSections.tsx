@@ -1,4 +1,5 @@
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
+import { FinancementCasParticulierDetails } from '@/components/financement/formation/FinancementCasParticulierDetails';
 import { formatNumberFr } from '@/lib/format-number-fr';
 import {
   ATLAS_CRITERES_AFFICHES,
@@ -64,7 +65,7 @@ export function FinancementBaremesSections() {
       <section className={`${FF_SECTION} bg-white`} aria-labelledby="constructys-detail-heading">
         <div className={FF_SECTION_INNER}>
           <h2 id="constructys-detail-heading" className={`${FF_H2} !text-left`}>
-            {SITE_FINANCEMENT.opcoBtp.nom} — montants 2027 et modalités
+            {SITE_FINANCEMENT.opcoBtp.nom} — montants {CONSTRUCTYS_2027.annee} et modalités
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#64748B]">
             Pour les actions du plan de développement des compétences qui démarrent à partir du{' '}
@@ -127,24 +128,6 @@ export function FinancementBaremesSections() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3">Négoce des matériaux, moins de 11 salariés</td>
-                  <td className="px-4 py-3 font-medium text-[#081943]">
-                    {euro(CONSTRUCTYS_2027.negoce.plafondHoraireHt)} HT / h / stagiaire
-                  </td>
-                  <td className="px-4 py-3">
-                    Budget annuel {euro(CONSTRUCTYS_2027.negoce.budgetAnnuelMoins11Ht)} HT
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3">Négoce des matériaux, 11 à moins de 50 salariés</td>
-                  <td className="px-4 py-3 font-medium text-[#081943]">
-                    {euro(CONSTRUCTYS_2027.negoce.plafondHoraireHt)} HT / h / stagiaire
-                  </td>
-                  <td className="px-4 py-3">
-                    Budget annuel {euro(CONSTRUCTYS_2027.negoce.budgetAnnuel11aMoins50Ht)} HT
-                  </td>
-                </tr>
-                <tr>
                   <td className="px-4 py-3">Bâtiment, 50 à moins de 300 salariés</td>
                   <td className="px-4 py-3 font-medium text-[#081943]">
                     jusqu’à {euro(batiment.de50aMoins300PlafondHoraireHt)} HT / h / stagiaire
@@ -157,57 +140,89 @@ export function FinancementBaremesSections() {
             </table>
           </div>
 
-          <ul className="mt-6 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569] md:text-base">
-            <li>
-              Bâtiment, moins de 50 salariés : durée limitée à {batiment.dureeNonQualifianteHeures} h
-              pour une action non qualifiante, sauf {batiment.dureeGp2sHeures} h pour une action du
-              GP2S, et à {formatNumberFr(batiment.dureeQualifianteHeures)} h par stagiaire pour une
-              action qualifiante, dans la limite de {batiment.dossiersQualifiantsMaxParAn} dossiers
-              par an et par entreprise.
-            </li>
-            <li>
-              Frais de salaires, fonds conventionnels : {euro(batiment.moins11.salairesHeureHt)} HT / h
-              / stagiaire pour les entreprises de moins de 11 salariés du Bâtiment. De 11 à moins de
-              50 salariés, {euro(batiment.de11aMoins50.salairesQualifianteHeureHt)} HT / h uniquement
-              pour une action qualifiante, ou {euro(batiment.de11aMoins50.salairesCertifiantOuAfestHeureHt)}{' '}
-              HT / h pour une action certifiante RNCP de création, reprise, transmission ou gestion
-              d’entreprise, ou pour les heures en AFEST.
-            </li>
-            <li>
-              Travaux publics : le document 2027 prévoit une participation à la rémunération plafonnée
-              à {euro(CONSTRUCTYS_2027.travauxPublics.salairesHeureHt)} HT / h / stagiaire, hors budget
-              annuel. L’article du 17 décembre 2026 la mentionne pour les entreprises de moins de 11
-              salariés.
-            </li>
-            <li>
-              Frais annexes du Bâtiment, moins de 50 salariés, uniquement pour une action
-              qualifiante : {batiment.fraisAnnexesQualifiantsPourcent} % des coûts pédagogiques pris
-              en charge, dans la limite de {euro(batiment.fraisAnnexesQualifiantsMaxHt)} HT par
-              stagiaire.
-            </li>
-            <li>
-              Documents officiels :{' '}
-              <SourceLink href={FINANCEMENT_SOURCES.constructysZipBatiment}>
-                modalités Bâtiment 2027
-              </SourceLink>
-              {' · '}
-              <SourceLink href={FINANCEMENT_SOURCES.constructysZipTp}>
-                modalités Travaux Publics 2027
-              </SourceLink>
-              {' · '}
-              <SourceLink href={FINANCEMENT_SOURCES.constructysZipNegoce}>
-                modalités Négoce 2027
-              </SourceLink>
-              .
-            </li>
-          </ul>
+          <div className="mt-6 space-y-3">
+            <FinancementCasParticulierDetails id="cas-negoce" title="Négoce des matériaux">
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  Moins de 11 salariés : {euro(CONSTRUCTYS_2027.negoce.plafondHoraireHt)} HT / h /
+                  stagiaire, budget annuel {euro(CONSTRUCTYS_2027.negoce.budgetAnnuelMoins11Ht)} HT.
+                </li>
+                <li>
+                  11 à moins de 50 salariés : {euro(CONSTRUCTYS_2027.negoce.plafondHoraireHt)} HT / h /
+                  stagiaire, budget annuel {euro(CONSTRUCTYS_2027.negoce.budgetAnnuel11aMoins50Ht)} HT.
+                </li>
+                <li>
+                  Source :{' '}
+                  <SourceLink href={FINANCEMENT_SOURCES.constructysZipNegoce}>
+                    modalités Négoce 2027
+                  </SourceLink>
+                  . Sous réserve d’accord de votre OPCO.
+                </li>
+              </ul>
+            </FinancementCasParticulierDetails>
+
+            <FinancementCasParticulierDetails id="cas-salaires" title="Frais de salaires">
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  Bâtiment, fonds conventionnels : {euro(batiment.moins11.salairesHeureHt)} HT / h /
+                  stagiaire pour les entreprises de moins de 11 salariés. De 11 à moins de 50
+                  salariés, {euro(batiment.de11aMoins50.salairesQualifianteHeureHt)} HT / h uniquement
+                  pour une action qualifiante, ou{' '}
+                  {euro(batiment.de11aMoins50.salairesCertifiantOuAfestHeureHt)} HT / h pour une
+                  action certifiante RNCP de création, reprise, transmission ou gestion d’entreprise,
+                  ou pour les heures en AFEST.
+                </li>
+                <li>
+                  Travaux publics : le document 2027 prévoit une participation à la rémunération
+                  plafonnée à {euro(CONSTRUCTYS_2027.travauxPublics.salairesHeureHt)} HT / h /
+                  stagiaire, hors budget annuel. L’article du 17 décembre 2026 la mentionne pour les
+                  entreprises de moins de 11 salariés.
+                </li>
+              </ul>
+            </FinancementCasParticulierDetails>
+
+            <FinancementCasParticulierDetails id="cas-frais-annexes" title="Frais annexes">
+              <p>
+                Frais annexes du Bâtiment, moins de 50 salariés, uniquement pour une action
+                qualifiante : {batiment.fraisAnnexesQualifiantsPourcent} % des coûts pédagogiques pris
+                en charge, dans la limite de {euro(batiment.fraisAnnexesQualifiantsMaxHt)} HT par
+                stagiaire. Sous réserve d’accord de votre OPCO.
+              </p>
+            </FinancementCasParticulierDetails>
+
+            <FinancementCasParticulierDetails id="cas-actions-qualifiantes" title="Actions qualifiantes">
+              <p>
+                Bâtiment, moins de 50 salariés : durée limitée à {batiment.dureeNonQualifianteHeures} h
+                pour une action non qualifiante, sauf {batiment.dureeGp2sHeures} h pour une action du
+                GP2S, et à {formatNumberFr(batiment.dureeQualifianteHeures)} h par stagiaire pour une
+                action qualifiante, dans la limite de {batiment.dossiersQualifiantsMaxParAn} dossiers
+                par an et par entreprise.
+              </p>
+            </FinancementCasParticulierDetails>
+          </div>
+
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#475569]">
+            Documents officiels :{' '}
+            <SourceLink href={FINANCEMENT_SOURCES.constructysZipBatiment}>
+              modalités Bâtiment 2027
+            </SourceLink>
+            {' · '}
+            <SourceLink href={FINANCEMENT_SOURCES.constructysZipTp}>
+              modalités Travaux Publics 2027
+            </SourceLink>
+            {' · '}
+            <SourceLink href={FINANCEMENT_SOURCES.constructysZipNegoce}>
+              modalités Négoce 2027
+            </SourceLink>
+            .
+          </p>
 
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#64748B]">
             Repère catalogue, hors accord OPCO : {euro(SITE_TARIFS.participant4hNiveau1)} HT pour 4 h,
             soit {euro(CATALOGUE_TARIFS_HORAIRES.debutant4h, 2)} HT / h ;{' '}
             {euro(SITE_TARIFS.participant4hNiveau2)} HT pour 7 h, soit{' '}
             {euro(CATALOGUE_TARIFS_HORAIRES.avance7h, 2)} HT / h. Ces montants horaires catalogue
-            dépassent les plafonds horaires 2027 du Bâtiment, des Travaux publics et du Négoce. Un
+            dépassent les plafonds horaires 2027 du Bâtiment et des Travaux publics. Un
             reste à charge est donc possible, même lorsque le plafond est appliqué.
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#64748B]">

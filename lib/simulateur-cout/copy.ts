@@ -19,7 +19,7 @@ export const SIMULATEUR_COUT_META_DESCRIPTION =
   'Estimez le budget de votre formation IA BTP selon le programme, la durée et le nombre de participants. Simulation gratuite, sans inscription, en présentiel.';
 
 export const SIMULATEUR_INTRO =
-  'Choisissez votre formation et le nombre de collaborateurs à former. Votre estimation s’affiche immédiatement.';
+  'Choisissez le format, le nombre de collaborateurs et, si vous le souhaitez, une formation. Votre estimation s’affiche immédiatement.';
 
 export const SIMULATEUR_MENTION_GRATUIT = 'Gratuit · Sans inscription · Sans engagement';
 
@@ -27,6 +27,19 @@ export const SIMULATEUR_DISCLAIMER =
   'Estimation indicative, hors éventuels frais de déplacement. Le montant définitif sera précisé dans votre devis.';
 
 export const SIMULATEUR_TVA = `TVA exonérée, ${SITE_TVA_FORMATION.articleLabel}.`;
+
+export const SIMULATEUR_OPCO_TITRE = 'Estimer ma prise en charge OPCO';
+
+export const SIMULATEUR_OPCO_AIDE_SALARIES =
+  'Estimation pour des participants salariés. Les dirigeants non salariés relèvent d’un autre financeur.';
+
+export const SIMULATEUR_OPCO_MENTION =
+  'Estimation indicative selon le barème Constructys 2027 (formations démarrant dès le 1er janvier 2027) ou le barème Atlas 2026 (critères 2027 à confirmer), sous réserve d’éligibilité, de fonds disponibles et d’accord de votre OPCO. Vous réglez la formation, puis demandez le remboursement à votre OPCO.';
+
+export const SIMULATEUR_RESTE_A_CONFIRMER =
+  'Selon votre budget annuel disponible, à confirmer avec votre OPCO';
+
+export const SIMULATEUR_FINANCEMENT_LIEN_AUTRE = 'Voir les possibilités de financement';
 
 export const SIMULATEUR_FINANCEMENT_TITRE = 'Une prise en charge est-elle possible ?';
 
@@ -50,7 +63,7 @@ export const SIMULATEUR_FAQ = [
   },
   {
     q: 'Peut-on former plus de 12 personnes ?',
-    a: 'Le format habituel d’une session catalogue est de 12 participants maximum. Au-delà, le simulateur calcule le nombre minimal de groupes. Si une répartition conforme aux seuils pédagogiques n’est pas possible, une organisation sur mesure est nécessaire. Aucune remise de volume n’est publiée : le budget se précise sur devis.',
+    a: 'Le format habituel d’une session catalogue est de 12 participants maximum. Au-delà, le budget se précise sur devis. Aucune remise de volume n’est publiée.',
   },
   {
     q: 'Les frais de déplacement sont-ils inclus ?',
@@ -58,7 +71,7 @@ export const SIMULATEUR_FAQ = [
   },
   {
     q: 'Une prise en charge OPCO est-elle possible ?',
-    a: 'Une prise en charge OPCO (Atlas, Constructys, OPCO EP) peut être envisagée selon éligibilité. Elle n’est pas automatique. Le montant affiché reste le budget pédagogique avant toute prise en charge éventuelle. Non éligible au CPF.',
+    a: 'Une prise en charge OPCO (Atlas, Constructys, OPCO EP) peut être envisagée selon éligibilité. Elle n’est pas automatique. Le simulateur peut estimer une prise en charge à partir des barèmes publiés, sous réserve d’accord de l’OPCO. Non éligible au CPF.',
   },
 ] as const;
 

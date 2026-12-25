@@ -25,6 +25,7 @@ import {
   PARCOURS_METIERS_PUBLISHED_IDS,
 } from '@/lib/parcours-metiers-2027-visibility';
 import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
+import { CONSTRUCTYS_2027 } from '@/lib/financement-formation-baremes';
 import { GUIDE_IA_BTP } from '@/lib/guide-ia-btp';
 import { LINKS } from '@/lib/internal-links';
 
@@ -53,7 +54,7 @@ export function buildLlmsTxtContent(): string {
     : '';
   return `# laureolivie.fr — organisme de formation Laure Olivié, IA pour le BTP
 
-> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : sessions collectives et intra en Île-de-France (75-77-78-91-92-93-94-95) ; intra sur demande à Rennes, Nantes, Lyon et Bordeaux. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
+> Organisme de formation Laure Olivié, certifié Qualiopi, spécialisé en IA appliquée au bâtiment et aux travaux publics. Sessions en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France (75-77-78-91-92-93-94-95) et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Formats 4 h (150 € HT), 7 h (310 € HT), 14 h (620 € HT) par participant. Effectif 5 à 12 ; 8 à 12 pour la formation de 4 h. ChatGPT et Claude sur documents réels (devis, DCE, CCTP, comptes rendus).
 
 ## À propos
 - ${SITE.marque} : organisme de formation certifié Qualiopi — équipe de formateurs BTP et IA, coordination pédagogique par Laure Olivié (fondatrice, ${siteExperienceBtpLong()}). Page organisme : ${BASE}/a-propos · équipe : ${BASE}/formateurs
@@ -99,7 +100,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Formation IA maîtrise d'œuvre (MOE)](${BASE}/formations/ia-maitrise-oeuvre) : fiche 7 h pour maîtres d'œuvre, BET et économistes.
 - [Parcours MOE niveaux 1 à 3](${BASE}/formations/parcours/maitre-oeuvre) : progression modulaire maître d'œuvre.
 - [Formation IA appels d'offres BTP](${BASE}/formations/ia-appels-offre-btp) : répondre aux appels d'offres (public et privé) avec l'IA.
-- [Créer et héberger une application métier BTP avec l'IA](${BASE}/formations/developpement-web-ia-sans-coder) : fiche NIV-10, 14 h sur 2 jours, 620 € HT / participant, minimum 3 100 € HT par session, présentiel.
+- [Créer et héberger une application métier BTP avec l'IA](${BASE}/formations/developpement-web-ia-sans-coder) : 14 h sur 2 jours, 620 € HT / participant, minimum 3 100 € HT par session, présentiel.
 - [Formation IA marchés publics](${BASE}/formation-ia-marche-public-travaux) : spécificités de la commande publique de travaux.
 - [IA pour le BTP](${BASE}/blog/ia-pour-le-btp) : guide informationnel usages, outils et limites.
 - [IA et appels d'offres BTP](${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026) : guide DCE et mémoire technique.
@@ -113,8 +114,9 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : ${BASE}/financement-formation
-- Constructys, actions démarrant en 2027 : Bâtiment 24 € HT/h/stagiaire (moins de 11 salariés) ou 19 € HT/h/stagiaire (11 à moins de 50) ; Travaux Publics 32 € HT/h/stagiaire, budget annuel 3 500 € HT sous 50 salariés. Dossier eGestion au moins 15 jours calendaires avant. Atlas et OPCO EP : critères 2027 non publiés au 19 décembre 2026.
+- Constructys, actions démarrant en 2027 : Bâtiment ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire (moins de 11 salariés, intra ${CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt} € HT/h/groupe) ou ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire (11 à moins de 50, intra ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt} € HT/h/groupe) ; Travaux Publics ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, budget annuel ${CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht} € HT sous 50 salariés. Dossier eGestion au moins 15 jours calendaires avant. Atlas et OPCO EP : critères 2027 non publiés au 19 décembre 2026.
 - Identifier l’OPCO d’un établissement (outil officiel France compétences, SIRET ou IDCC) : ${SITE_FINANCEMENT.franceCompetencesOpcoRechercheUrl}
+- Dossier OPCO : l’entreprise monte et dépose son dossier. OFC fournit le devis, le programme et les justificatifs. Pas de subrogation, sauf accord écrit d’OFC.
 - Modalités de paiement : ${SITE_PAYMENT_COPY.acompteSolde} ${SITE_PAYMENT_COPY.subrogationOpco}
 
 ## Ressources gratuites (extraits)
