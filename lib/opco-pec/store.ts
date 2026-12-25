@@ -70,6 +70,22 @@ export async function chargerReglageOpcoPec(): Promise<OpcoPecReglage> {
   }
 }
 
+function filtrerReglesPubliques(
+  regles: readonly OpcoPecRegle[],
+  reglage: OpcoPecReglage,
+): readonly OpcoPecRegle[] {
+  return regles.filter((regle) => {
+    if (regle.dispositif === 'fse-plus') return false;
+    if (regle.statut === 'validee') return true;
+    return (
+      reglage.atlas2026Valide &&
+      regle.opco === 'Atlas' &&
+      regle.annee === 2026 &&
+      regle.statut === 'brouillon'
+    );
+  });
+}
+
 export async function chargerContexteOpcoPecPublic(): Promise<{
   readonly regles: readonly OpcoPecRegle[];
   readonly reglage: OpcoPecReglage;
@@ -78,5 +94,5 @@ export async function chargerContexteOpcoPecPublic(): Promise<{
     chargerReglesOpcoPec(),
     chargerReglageOpcoPec(),
   ]);
-  return { regles, reglage };
+  return { regles: filtrerReglesPubliques(regles, reglage), reglage };
 }

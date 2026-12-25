@@ -836,7 +836,9 @@ export function FormationCostCalculator({
           <p>
             <span>Aide estimée</span>
             <strong>
-              {resultat.aide.statut === 'estimee'
+              {(resultat.aide.statut === 'estimee' ||
+                resultat.aide.statut === 'a_confirmer_delegation') &&
+              resultat.aide.aideCentimes != null
                 ? montantCompact(resultat.aide.aideCentimes, '—')
                 : '—'}
             </strong>
