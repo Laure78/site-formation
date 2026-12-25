@@ -15,6 +15,7 @@ import { CONTACT } from '@/lib/constants';
 import { SITE } from '@/lib/site';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
 import { LINKS } from '@/lib/internal-links';
+import { isPrendreRdvPath } from '@/lib/prendre-rdv-href';
 import { headerNavLinkIsActive, type HeaderNavItem } from '@/lib/header-nav';
 
 type HeaderMobileDrawerProps = {
@@ -226,13 +227,15 @@ export function HeaderMobileDrawer({
             </nav>
             <div className="shrink-0 border-t border-[#E2E8F0] bg-white px-4 py-4">
               <p className="mb-3 text-xs font-medium text-[#64748B]">{SITE_FORMATION_MODALITE_ENCART}</p>
-              <div className="flex flex-col gap-3">
-                <HeaderPrimaryCta
-                  origin="header-mobile-drawer"
-                  onClick={onClose}
-                  className="h-11 w-full max-w-none justify-center text-center text-sm"
-                />
-              </div>
+              {isPrendreRdvPath(pathname) ? null : (
+                <div className="flex flex-col gap-3">
+                  <HeaderPrimaryCta
+                    origin="header-mobile-drawer"
+                    onClick={onClose}
+                    className="h-11 w-full max-w-none justify-center text-center text-sm"
+                  />
+                </div>
+              )}
             </div>
           </motion.div>
         </motion.div>

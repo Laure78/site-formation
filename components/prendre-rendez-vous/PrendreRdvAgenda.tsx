@@ -48,28 +48,13 @@ export function PrendreRdvAgenda({
         containerStyle={calendlyViewportHeight}
         prioritizeLoad
       />
-      <p
-        className={`text-center text-slate-600 ${compactFooter ? 'text-xs leading-snug' : 'text-sm'}`}
-      >
-        <a
-          href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${OFC_LINK} font-semibold ${compactFooter ? '' : 'inline-flex min-h-11 items-center'}`}
-          data-calendly
-          data-cta-position="inline"
-        >
-          Ouvrir l’agenda dans un nouvel onglet
-        </a>
-        {compactFooter ? (
-          <>
-            {' · '}
-            <Link href={PRENDRE_RDV_PRIVACY_HREF} className={OFC_LINK}>
-              Confidentialité
-            </Link>
-          </>
-        ) : null}
-      </p>
+      {compactFooter ? (
+        <p className="text-center text-xs leading-snug text-slate-600">
+          <Link href={PRENDRE_RDV_PRIVACY_HREF} className={OFC_LINK}>
+            Confidentialité
+          </Link>
+        </p>
+      ) : null}
       {!compactFooter ? (
         <p className="text-center text-xs text-slate-500">
           Service tiers Calendly — voir la{' '}

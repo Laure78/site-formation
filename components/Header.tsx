@@ -24,6 +24,7 @@ import { isParcoursMetiersMaquetteRoute } from '@/lib/parcours-metiers-maquette-
 import { useHeaderNavDesktopHover } from '@/hooks/useHeaderNavDesktopHover';
 import { getHeaderNav, headerNavItemHasPanel } from '@/lib/header-nav';
 import { HeaderPrimaryCta } from '@/components/nav/HeaderPrimaryCta';
+import { isPrendreRdvPath } from '@/lib/prendre-rdv-href';
 import { ClientsLogosMarquee } from '@/components/landing/ClientsLogosMarquee';
 import { useSiteSearch } from '@/components/search/SiteSearchProvider';
 import { LINKS } from '@/lib/internal-links';
@@ -200,6 +201,7 @@ export function Header() {
     pathname === LINKS.espaceApprenant || pathname?.startsWith(`${LINKS.espaceApprenant}/`);
 
   const calendarIcon = <Calendar className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden />;
+  const hideHeaderRdvCta = isPrendreRdvPath(pathname);
 
   const mobileMenuButton = (
     <div className="site-header__menu-toggle flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
@@ -216,11 +218,13 @@ export function Header() {
       >
         <Search className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
       </button>
-      <HeaderPrimaryCta
-        src="header-mobile-bar"
-        leadingAdornment={calendarIcon}
-        className="site-header__rdv-compact"
-      />
+      {hideHeaderRdvCta ? null : (
+        <HeaderPrimaryCta
+          src="header-mobile-bar"
+          leadingAdornment={calendarIcon}
+          className="site-header__rdv-compact"
+        />
+      )}
       <button
         ref={menuButtonRef}
         type="button"
@@ -324,7 +328,9 @@ export function Header() {
 
             <div className="site-header__desktop-only-actions site-header__actions relative z-[55] hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
               {desktopTools}
-              <HeaderPrimaryCta origin="header-desktop" leadingAdornment={calendarIcon} />
+              {hideHeaderRdvCta ? null : (
+                <HeaderPrimaryCta origin="header-desktop" leadingAdornment={calendarIcon} />
+              )}
             </div>
 
             {mobileMenuButton}

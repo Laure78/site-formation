@@ -37,7 +37,7 @@ export const PRENDRE_RDV_REFERENCES_LINE = PREUVES_FEDERATIONS_OPCO;
 export const PRENDRE_RDV_USE_CASES_LINE =
   'Devis · Chantiers · Appels d’offres · Administratif · Commercial';
 
-/** CTA principal — ancre vers l’agenda Calendly intégré (#calendly). */
+/** CTA principal — ouvre Calendly dans un nouvel onglet, sans attendre les cookies. */
 export const PRENDRE_RDV_CTA_PRIMARY = 'Choisir mon créneau' as const;
 export const PRENDRE_RDV_CTA_SECONDARY = 'Voir les formations' as const;
 export const PRENDRE_RDV_CTA_NATIVE = 'Réserver via le formulaire du site' as const;

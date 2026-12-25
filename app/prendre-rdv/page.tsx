@@ -7,9 +7,6 @@ import { RdvBookingFlowIsland } from '@/components/prendre-rendez-vous/RdvBookin
 import { PrendreRdvAgenda } from '@/components/prendre-rendez-vous/PrendreRdvAgenda';
 import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreRdvLeadTracker';
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
-import { RdvStickyMobileCta } from '@/components/prendre-rendez-vous/RdvStickyMobileCta';
-import { CalendlyBookingServerIntro } from '@/components/calendly/CalendlyBookingServerIntro';
-import { PrendreRdvCalendlyServerFallback } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyServerFallback';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
 import { JsonLd } from '@/components/JsonLd';
 import { createPageMetadata, getFAQSchema } from '@/lib/seo';
@@ -18,8 +15,8 @@ import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
 import { SCHEMA_PUBLIC_SITE_URL } from '@/lib/schema-constants';
 import { OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
-import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
-import { PrendreRdvCalendlyEmbedPrefetch } from '@/components/prendre-rendez-vous/PrendreRdvCalendlyEmbedPrefetch';
+import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
+import { SITE } from '@/lib/site-config';
 import {
   buildPrendreRdvCalendlyBookingUrl,
   buildPrendreRdvCalendlyIframeSrc,
@@ -27,9 +24,9 @@ import {
   PRENDRE_RDV_APRES,
   PRENDRE_RDV_AUDIENCE_CARDS,
   PRENDRE_RDV_AUDIENCE_TITLE,
-  PRENDRE_RDV_CALENDLY_EN_BREF,
   PRENDRE_RDV_CALENDLY_SECTION_TITLE,
   PRENDRE_RDV_CONTACT_HREF,
+  PRENDRE_RDV_CTA_PRIMARY,
   PRENDRE_RDV_CTA_SECONDARY,
   PRENDRE_RDV_HOST_BIO,
   PRENDRE_RDV_HOST_NAME,
@@ -142,7 +139,7 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
   };
 
   return (
-    <main className="min-h-[80vh] pb-20 md:pb-0">
+    <div className="min-h-[80vh]">
       <JsonLd id="schema-prendre-rdv" data={pageGraph} />
 
       {/* ——— Hero : titre minimal + calendrier prioritaire ——— */}
@@ -161,22 +158,38 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
           <p className="mt-1 max-w-2xl text-sm leading-snug text-slate-600 sm:text-[0.9375rem]">
             {PRENDRE_RDV_SUBTITLE}
           </p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href={calendlyBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${OFC_CTA_PRIMARY} w-full sm:w-auto`}
+              data-calendly
+              data-cta-position="hero"
+            >
+              {PRENDRE_RDV_CTA_PRIMARY}
+            </a>
+            <a
+              href={`tel:${SITE.contact.telIntl}`}
+              className={`${OFC_LINK} inline-flex min-h-11 items-center text-base font-semibold`}
+            >
+              {SITE.contact.tel}
+            </a>
+          </div>
 
-          <div className="mt-2 w-full sm:mt-3">
-            <CalendlyBookingServerIntro
-              titleId="rdv-calendly-booking-title"
-              title={PRENDRE_RDV_CALENDLY_SECTION_TITLE}
-              enBref={PRENDRE_RDV_CALENDLY_EN_BREF}
-              className="mb-3"
-            />
+          <div className="mt-4 w-full sm:mt-5">
+            <h2
+              id="rdv-calendly-booking-title"
+              className="mb-3 font-display text-lg font-bold leading-snug text-slate-900 sm:text-xl"
+            >
+              {PRENDRE_RDV_CALENDLY_SECTION_TITLE}
+            </h2>
             <PrendreRdvAgenda
               compactFooter
               utmContent={trackingSrc}
               bookingUrl={calendlyBookingUrl}
               iframeSrc={calendlyIframeSrc}
             />
-            <PrendreRdvCalendlyEmbedPrefetch href={calendlyIframeSrc} />
-            <PrendreRdvCalendlyServerFallback className="mt-3" />
           </div>
 
           <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 sm:mt-5">
@@ -284,7 +297,6 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
           <div className="mx-auto mt-8 max-w-[720px]">
             <RdvBookingFlowIsland />
           </div>
-          <PrendreRdvCalendlyServerFallback className="mt-4" />
         </div>
       </section>
 
@@ -353,9 +365,8 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         </div>
       </section>
 
-      <RdvStickyMobileCta />
       <PrendreRdvLeadTracker trackingSrc={trackingSrc ?? 'direct'} />
       <RdvBookingTracker trackingSrc={trackingSrc ?? 'direct'} />
-    </main>
+    </div>
   );
 }
