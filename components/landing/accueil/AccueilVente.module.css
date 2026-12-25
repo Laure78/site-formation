@@ -320,7 +320,14 @@
   font-weight: 650;
   color: var(--ink);
 }
-.exempleTabs { margin-top: 1.15rem; }
+.exempleTabs { position: relative; margin-top: 1.15rem; }
+.exempleRadio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
 .exempleTablist {
   display: flex;
   flex-wrap: wrap;
@@ -346,19 +353,22 @@
   cursor: pointer;
 }
 .exempleTab:hover { background: #eaf3ff; }
-.exempleTab[aria-selected='true'] {
+.exempleRadioCr:checked ~ .exempleTablist .exempleTabCr,
+.exempleRadioDce:checked ~ .exempleTablist .exempleTabDce,
+.exempleRadioCctp:checked ~ .exempleTablist .exempleTabCctp {
   background: var(--action);
   color: white;
 }
-.exempleTab:focus-visible {
+.exempleRadioCr:focus-visible ~ .exempleTablist .exempleTabCr,
+.exempleRadioDce:focus-visible ~ .exempleTablist .exempleTabDce,
+.exempleRadioCctp:focus-visible ~ .exempleTablist .exempleTabCctp {
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
-.exemplePanel { margin-top: 1.05rem; }
-.exemplePanel[hidden] { display: none; }
-.exempleTabs:not([data-enhanced='true']) .exemplePanel + .exemplePanel {
-  display: none;
-}
+.exemplePanel { display: none; margin-top: 1.05rem; }
+.exempleRadioCr:checked ~ .exemplePanelCr,
+.exempleRadioDce:checked ~ .exemplePanelDce,
+.exempleRadioCctp:checked ~ .exemplePanelCctp { display: block; }
 .exempleSourceMeta {
   margin: .45rem 0 0;
   max-width: 54ch;
