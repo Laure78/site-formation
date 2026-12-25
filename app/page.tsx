@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
-import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/AccueilHeroSection';
+import {
+  AccueilHeroSection,
+  AccueilChoixSection,
+  AccueilCasClientsSection,
+} from '@/components/landing/AccueilHeroSection';
 import {
   AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilSimulateurSection, AccueilVeilleAoEncart, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
@@ -12,7 +16,7 @@ import { buildHomeUnifiedGraphJsonLd } from '@/lib/schema-home-unified-graph';
 
 /** Accueil = marque + conversion — ne pas reprendre le title exact du pilier `/formation-ia-btp`. */
 const HOME_META_TITLE_ABSOLUTE =
-  'Laure Olivié | Organisme de formation IA BTP Qualiopi';
+  'Laure Olivié | Formation IA BTP et maîtrise d’œuvre';
 const HOME_META_DESCRIPTION =
   'Formez vos équipes BTP à ChatGPT et Claude en présentiel. Sessions collectives en Île-de-France, intra à Paris, Rennes, Nantes, Lyon et Bordeaux.';
 
@@ -21,7 +25,7 @@ const HOME_FAQ_PAGE_JSON_LD = buildHomeFAQPageJsonLd();
 export const revalidate = 3600;
 
 const homeMetadata = buildMetadata({
-  title: 'Organisme de formation IA BTP Qualiopi',
+  title: 'Formation IA BTP et maîtrise d’œuvre',
   description: HOME_META_DESCRIPTION,
   descriptionFinal: true,
   path: '/',
@@ -83,6 +87,7 @@ export default function HomePage() {
     <div className={styles.page}>
       <AccueilHeroSection />
       <AccueilChoixSection />
+      <AccueilCasClientsSection />
       <AccueilExemple />
       <AccueilTerrain />
       <AccueilEquipe />

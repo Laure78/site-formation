@@ -218,6 +218,9 @@ export function AccueilFormats() {
           </div>
         </div>
       </div>
+      <p className={styles.links}>
+        <Link href={LINKS.simulateurCoutFormation}>Estimer le coût</Link>
+      </p>
     </section>
   );
 }

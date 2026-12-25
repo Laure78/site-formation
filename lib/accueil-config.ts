@@ -48,7 +48,18 @@ export const ACCUEIL_HERO_EYEBROW = 'En présentiel · BTP et maîtrise d’œuv
 
 export const ACCUEIL_HERO_GEO = siteMentionGeographiqueIntra();
 
-export const ACCUEIL_HERO_H1 = 'Des équipes du BTP. Une formation IA concrète.' as const;
+/** Accroche au-dessus du H1 — ancien titre de l’accueil. */
+export const ACCUEIL_HERO_ACCROCHE = 'Des équipes du BTP. Une formation IA concrète.' as const;
+
+export const ACCUEIL_HERO_H1 =
+  'La formation IA des équipes du BTP et de la maîtrise d’œuvre' as const;
+
+/** Cas clients mis en avant sur l’accueil — slugs du hub `/cas-clients`. */
+export const ACCUEIL_CAS_CLIENT_SLUGS = [
+  'ia-maitrise-oeuvre-tce-agencement',
+  'ia-entreprise-maconnerie-essonne',
+  'ia-administratif-chantier-essonne',
+] as const;
 
 export type AccueilChoixMetierCarte = {
   id: string;

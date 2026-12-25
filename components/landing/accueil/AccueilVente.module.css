@@ -74,6 +74,34 @@
   text-transform: uppercase;
   margin: 0 0 .65rem;
 }
+.accroche {
+  margin: 0 0 .55rem;
+  max-width: 36ch;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.casIntro { margin: .55rem 0 0; max-width: 62ch; }
+.casResultat {
+  margin: 0 0 .85rem;
+  font-size: .88rem;
+  color: var(--ink);
+}
+.intraInvite {
+  margin: 1.15rem 0 0;
+  max-width: 46ch;
+  font-size: .96rem;
+}
+.intraInvite a {
+  font-weight: 650;
+  color: var(--action);
+}
+.page .intraInvite a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .lead { font-size: 1.055rem; margin-top: .9rem; max-width: 51ch; }
 .heroGeo {
   margin: .7rem 0 0;

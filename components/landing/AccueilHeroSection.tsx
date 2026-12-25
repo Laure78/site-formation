@@ -2,12 +2,13 @@ import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
+import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanner';
-import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
 import {
+  ACCUEIL_CAS_CLIENT_SLUGS,
+  ACCUEIL_HERO_ACCROCHE,
   ACCUEIL_HERO_EYEBROW,
   ACCUEIL_HERO_GEO,
   ACCUEIL_HERO_H1,
@@ -15,6 +16,7 @@ import {
   getAccueilChoixMetierCards,
   getAccueilMoeFeatured,
 } from '@/lib/accueil-config';
+import { getCasClientHubCards } from '@/lib/cas-clients-hub-presentation';
 import { PHOTOS } from '@/lib/photos';
 import styles from './accueil/AccueilVente.module.css';
 
@@ -32,26 +34,18 @@ export function AccueilHeroSection() {
         <div className={styles.heroGrid}>
           <div>
             <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
+            <p className={styles.accroche}>{ACCUEIL_HERO_ACCROCHE}</p>
             <h1 id="titre-accueil">
               <PublicHeroTitleText title={ACCUEIL_HERO_H1} />
             </h1>
             <p className={styles.lead}>{ACCUEIL_HERO_LEAD}</p>
             <p className={styles.heroGeo}>{ACCUEIL_HERO_GEO}</p>
             <div className={styles.actions}>
-              <Link className={styles.mainBtn} href={LINKS.formations} data-cta="voir-formations">
+              <CtaVisio src="accueil-hero" variant="primary" className={styles.mainBtn} />
+              <Link className={styles.outline} href={LINKS.formations} data-cta="voir-formations">
                 Découvrir les formations
               </Link>
-              <CtaDevis
-                variant="secondary"
-                className={styles.outline}
-                href={contactDevisHref({ src: 'accueil-hero' })}
-              />
             </div>
-            <CtaVisio
-              src="accueil-hero"
-              variant="inline"
-              className={styles.textLink}
-            />
           </div>
           <div className={`${styles.heroMedia} ofc-media-frame overflow-hidden rounded-[12px]`}>
             <Image
@@ -121,6 +115,58 @@ export function AccueilChoixSection() {
         </ul>
       )}
       <Link className={styles.textLink} href={LINKS.datesEtLieux}>Voir les dates des sessions collectives</Link>
+    </section>
+  );
+}
+
+export function AccueilCasClientsSection() {
+  const bySlug = new Map(getCasClientHubCards().map((card) => [card.slug, card]));
+  const cards = ACCUEIL_CAS_CLIENT_SLUGS.map((slug) => bySlug.get(slug)).filter(
+    (card): card is NonNullable<typeof card> => card != null,
+  );
+  if (cards.length === 0) return null;
+  const showGains = cards.some((card) => /\d/.test(card.resultat));
+
+  return (
+    <section
+      id="accueil-cas-clients"
+      className={`${styles.tint}`}
+      aria-labelledby="accueil-cas-clients-title"
+    >
+      <div className={styles.inner}>
+        <div className={styles.heading}>
+          <h2 id="accueil-cas-clients-title">Cas clients</h2>
+          <Link className={styles.textLink} href={LINKS.casClients}>
+            Tous les cas clients <ArrowRight size={17} aria-hidden />
+          </Link>
+        </div>
+        <ul className={styles.cards}>
+          {cards.map((card) => (
+            <li key={card.slug}>
+              <Link href={card.href} className={styles.card}>
+                <span className={styles.kicker}>
+                  {[card.secteur, card.localisation].filter(Boolean).join(' · ')}
+                </span>
+                <h3>{card.title}</h3>
+                <p>{card.contexte}</p>
+                {card.resultat ? <p className={styles.casResultat}>{card.resultat}</p> : null}
+                <span className={styles.cardFoot}>
+                  <span>
+                    {[card.modalite, card.dureeLabel].filter(Boolean).join(' · ')}
+                  </span>
+                  <ArrowRight aria-hidden size={19} />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {showGains ? <DisclaimerGains className="mt-3" /> : null}
+        <p className={styles.intraInvite}>
+          <Link href={LINKS.formationIaIntraEntrepriseBtp}>
+            Dirigeant ou responsable formation ? Organisez une session dans vos locaux
+          </Link>
+        </p>
+      </div>
     </section>
   );
 }

@@ -13,7 +13,7 @@ const BRAND_SUFFIX = ' | Laure Olivié';
 const PAGES = [
   {
     path: '/',
-    titleSegment: 'Laure Olivié | Organisme de formation IA BTP Qualiopi',
+    titleSegment: 'Laure Olivié | Formation IA BTP et maîtrise d’œuvre',
     titleAbsolute: true,
     description:
       'Formez vos équipes BTP à ChatGPT et Claude en présentiel. Sessions collectives en Île-de-France, intra à Paris, Rennes, Nantes, Lyon et Bordeaux.',
