@@ -38,7 +38,7 @@ export const blogArticlesLsrAoModules: BlogArticle[] = [
     description:
       'Charger un DCE, isoler critères et clauses CCAP, produire une synthèse avec NotebookLM et Claude. Formation AO Qualiopi ; Constructys. Voir la méthode.',
     date: '2026-04-07',
-    dateModified: '2026-04-12',
+    dateModified: '2026-12-24',
     keywords: [
       'analyse DCE BTP',
       'NotebookLM appel d’offres',
@@ -71,6 +71,11 @@ export const blogArticlesLsrAoModules: BlogArticle[] = [
         title: 'Pourquoi NotebookLM pour un DCE ?',
         content:
           'Sur un DCE volumineux, l’enjeu est d’éviter les « réponses inventées ». NotebookLM travaille sur vos fichiers téléchargés, cite les passages sources et limite les hallucinations — utile pour comparer CCAP, CCTP et pièces annexes. En parallèle, le guide Claude rappelle comment choisir l’interface adaptée (Chat pour l’analyse rapide, Cowork pour des tâches plus longues sur dossiers, etc.).',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'NotebookLM et Claude sont des outils. Pour l’ordre des étapes, suivez [notre méthode d’analyse de DCE pour le BTP](/ia-analyse-dce-btp).',
       },
       {
         type: 'html',

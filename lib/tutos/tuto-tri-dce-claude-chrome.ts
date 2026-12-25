@@ -1,5 +1,6 @@
 import type { TutoData } from './types';
 import { PHOTOS } from '@/lib/photos';
+import { LINKS } from '@/lib/internal-links';
 
 export const TUTO_TRI_DCE_CLAUDE_CHROME: TutoData = {
   slug: 'tuto-tri-dce-claude-chrome',
@@ -67,6 +68,12 @@ export const TUTO_TRI_DCE_CLAUDE_CHROME: TutoData = {
       kind: 'paragraph',
       text:
         "Tu passes 4h par semaine à ouvrir des PDF un par un pour finalement n'en garder que 3. C'est un travail de filtrage que personne n'aime faire — et qui pourtant décide ta pipeline commerciale.",
+    },
+    {
+      kind: 'paragraph',
+      text: 'Une consultation vous intéresse ? Passez à ',
+      link: { href: LINKS.iaAnalyseDce, label: "l'analyse détaillée du DCE" },
+      textAfter: '.',
     },
     { kind: 'h3', text: 'Avec Claude in Chrome, voilà ce qui change' },
     {

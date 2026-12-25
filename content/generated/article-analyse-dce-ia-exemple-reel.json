@@ -4,7 +4,7 @@
   "seoTitle": "Analyser un DCE avec l'IA : exemple réel BTP de A à Z | Laure Olivié",
   "description": "Analyse complète d'un DCE bâtiment avec l'IA : de la réception du dossier à l'offre déposée. Exemple pas à pas, prompts inclus. Formation Qualiopi Constructys.",
   "date": "2026-05-28",
-  "dateModified": "2026-05-28",
+  "dateModified": "2026-12-24",
   "keywords": [
     "analyse DCE intelligence artificielle BTP",
     "analyser DCE ChatGPT",
@@ -26,6 +26,10 @@
         "Tous les prompts utilisés sont reproduits et commentés.",
         "Ce cas s'appuie sur la méthode enseignée en formation OFC avec la FFB Grand Paris et la CSFE (étanchéité)."
       ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Avant de suivre cet exemple, consultez [la méthode pour analyser un DCE avec l'IA](/ia-analyse-dce-btp)."
     },
     {
       "type": "html",

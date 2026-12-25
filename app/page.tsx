@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { ProfileSelector } from '@/components/profils/ProfileSelector';
+import { AvisAccueil } from '@/components/landing/accueil/AvisAccueil';
+import { NextAvailabilityBlock } from '@/components/booking/NextAvailabilityBlock';
 import {
   AccueilHeroSection,
   AccueilChoixSection,
@@ -86,6 +89,9 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <AccueilHeroSection />
+      <AvisAccueil />
+      <NextAvailabilityBlock />
+      <ProfileSelector />
       <AccueilChoixSection />
       <AccueilCasClientsSection />
       <AccueilTerrain />

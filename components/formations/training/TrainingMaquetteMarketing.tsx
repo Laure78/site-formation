@@ -71,7 +71,7 @@ type Props = {
   programmeMaxBullets?: number;
   /** @deprecated Plus affiché (règle supprimer-en-bref). */
   enBref?: string;
-  ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme';
+  ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme' | 'devis-visio';
   /** Inséré avant le bloc programme (ex. cas métier NIV-14). */
   slotBeforeProgramme?: ReactNode;
   /** Accroche sous le sous-titre (fiches qui le demandent). */
@@ -89,6 +89,11 @@ type Props = {
    * La fiche fournit alors ses propres sections (défaut : false).
    */
   hideMarketingSections?: boolean;
+  /**
+   * Fiche courte : H1 + une phrase + devis / visio.
+   * Masque la ligne durée-prix du hero (reprise dans le bandeau).
+   */
+  compactHero?: boolean;
 };
 
 const DEFAULT_PEDAGOGY_ICONS = [HardHat, FileText, Layers, Shield, Target] as const;
@@ -117,6 +122,7 @@ export function TrainingMaquetteMarketing({
   heroAppLink,
   programmeCtaLabel,
   hideMarketingSections = false,
+  compactHero = false,
 }: Props) {
   const slice = getFormationMaquetteMarketingSlice(programmeRef);
   const assets = getFormationMaquetteAssets(programmeRef);
@@ -178,7 +184,7 @@ export function TrainingMaquetteMarketing({
             <p className={PUBLIC_HERO_EYEBROW}>{heroBadge}</p>
             <PublicHeroTitle id={h1Id} title={heroH1} />
             <p className={`${PUBLIC_HERO_LEAD} text-balance`}>{slice.heroLead}</p>
-            {ctaMode === 'devis-programme' ? (
+            {compactHero ? null : ctaMode === 'devis-programme' ? (
               <p className="mt-3 text-sm font-semibold text-slate-800">
                 {durationKeyFact} · {tarifKeyFact}
                 <span className="mt-1 block font-medium text-slate-600">
@@ -246,6 +252,7 @@ export function TrainingMaquetteMarketing({
 
       <TrustLogosBand />
 
+      {compactHero ? null : (
       <div className="mx-auto max-w-[80rem] space-y-14 ofc-px sm:space-y-16">
         <section aria-labelledby={`${programmeRef}-indicateurs-title`} className="-mt-4 scroll-mt-24 pt-2 sm:pt-4">
           <h2 id={`${programmeRef}-indicateurs-title`} className="sr-only">
@@ -456,10 +463,11 @@ export function TrainingMaquetteMarketing({
         </>
         )}
       </div>
+      )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-[80rem] gap-2">
-          {ctaMode === 'devis-programme' ? (
+          {ctaMode === 'devis-programme' || ctaMode === 'devis-visio' ? (
             <>
               <CtaDevis
                 href={trainingDevisHref(formationTitle)}

@@ -1160,7 +1160,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Pourquoi se former à l’IA dans le BTP en 2026 ?',
-        content: `<p class="text-slate-600 leading-relaxed">L'IA générative est déjà utilisée sur le terrain et au bureau : mémoires techniques et synthèses de DCE, automatisation des devis et des pièces chiffrées, comptes rendus de chantier, relances et emails. Une formation courte et opérationnelle permet d'encadrer l'usage des outils, d'éviter les erreurs de fond et de gagner souvent plusieurs heures par semaine sur l'administratif — sous réserve de méthode et de relecture humaine. Une fois le budget cadré, choisissez dans le <a href="${LINKS.formations}" class="text-[var(--accent)] font-medium underline">catalogue des formations IA pour le BTP</a> ; pour la trésorerie et eGestion, lisez aussi la <a href="${LINKS.blogSubrogationConstructysFinancementIaBtp}" class="text-[var(--accent)] font-medium underline">subrogation Constructys 2026</a>. Les formations proposées par Laure Olivié sont pensées pour les professionnels du BTP, les PME, les conducteurs de travaux et les fonctions support.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">L'IA générative est déjà utilisée sur le terrain et au bureau : mémoires techniques et synthèses de DCE, automatisation des devis et des pièces chiffrées, comptes rendus de chantier, relances et emails. Une formation courte et opérationnelle permet d'encadrer l'usage des outils, d'éviter les erreurs de fond et de gagner souvent plusieurs heures par semaine sur l'administratif — sous réserve de méthode et de relecture humaine. Une fois le budget cadré, choisissez dans le <a href="${LINKS.formations}" class="text-[var(--accent)] font-medium underline">catalogue des formations IA pour le BTP</a> ; pour la trésorerie et eGestion, lisez aussi la <a href="${LINKS.blogSubrogationConstructysFinancementIaBtp}" class="text-[var(--accent)] font-medium underline">avancer les frais, puis se faire rembourser</a>. Les formations proposées par Laure Olivié sont pensées pour les professionnels du BTP, les PME, les conducteurs de travaux et les fonctions support.</p>`,
       },
       {
         type: 'list',
@@ -1637,7 +1637,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     description:
       'Analyser un CCTP avec l’IA : méthode en 20 minutes pour extraire normes, risques et manques. ChatGPT BTP, sous relecture. Réservez votre rendez-vous découverte.',
     date: '2026-04-10',
-    dateModified: '2026-12-18',
+    dateModified: '2026-12-24',
     keywords: [
       'analyse CCTP IA',
       'CCTP appel d\'offres BTP',
@@ -1668,6 +1668,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         title: 'La réalité du terrain',
         content:
           'Un CCTP courant compte souvent entre 30 et 150 pages. Sur les marchés publics volumineux, le DCE complet (CCTP, CCAP, règlement de consultation, plans, annexes) dépasse fréquemment 400 à 500 pages. Beaucoup de chargés d’affaires et de conducteurs de travaux lisent le CCTP de façon linéaire : efficace pour se faire une culture du projet, moins pour repérer vite les points qui impactent chiffrage et risques.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Le CCTP se lit avec les autres pièces du marché : voyez comment [analyser un DCE complet avec l\'IA](/ia-analyse-dce-btp).',
       },
       {
         type: 'list',

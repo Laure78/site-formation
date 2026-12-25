@@ -15,6 +15,7 @@ import {
   QUALIOPI_EVALUATION_STANDARD,
   QUALIOPI_METHODES_STANDARD,
 } from '@/lib/qualiopi-info';
+import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
 import { getFormationCatalogueByRef } from '@/lib/formations-catalogue-display';
 import type { InfosPratiquesFormation } from '@/lib/infos-pratiques-types';
 import { assertInfosPratiquesCompletes } from '@/lib/assert-infos-pratiques';
@@ -136,6 +137,14 @@ export const DELAI_ACCES_NIV02 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const LICENCE_IA_NIV03 =
   'Licence IA payante obligatoire, Claude (Pro ou Team) ou ChatGPT (Plus ou Business), une par participant, payée par l\'entreprise, non incluse dans le tarif.';
+
+/** Méthodes NIV-02 — moyens techniques alignés sur le prérequis d’abonnement professionnel. */
+export const METHODES_NIV02 = [
+  `Formation animée en présentiel par un membre de notre équipe de formateurs issus du BTP — ${MODALITE_FORMATIONS_PRESENTIEL}`,
+  'Pédagogie active : exposés courts, démonstrations, exercices guidés et cas concrets sur documents métier.',
+  'Supports pédagogiques remis selon convention (PDF, trames, prompts).',
+  'Moyens techniques : ordinateur par participant, connexion internet, abonnement professionnel à l’outil utilisé pendant la session (Claude Pro avec Cowork installé) — non inclus dans le tarif.',
+] as const;
 
 export const PREREQUIS_NIV03 =
   `Savoir utiliser un ordinateur. Bonne maîtrise du français écrit. Avoir suivi le niveau 1 ou pratiquer déjà un outil d'IA générative. ${LICENCE_IA_NIV03}`;
@@ -495,7 +504,14 @@ export function getInfosPratiquesForCatalogue(ref: string): InfosPratiquesFormat
         ? [...METHODES_NIV10]
         : code === 'NIV-09'
           ? [...METHODES_NIV09]
-          : [...QUALIOPI_METHODES_STANDARD],
+          : code === 'NIV-02'
+            ? [...METHODES_NIV02]
+            : code === 'NIV-01'
+              ? [...QUALIOPI_METHODES_STANDARD]
+              : [
+                  ...QUALIOPI_METHODES_STANDARD.slice(0, 3),
+                  'Moyens techniques : ordinateur par participant, connexion internet, abonnement payant à l’outil utilisé, à la charge de l’entreprise.',
+                ],
     modalitesEvaluation:
       code === 'NIV-12'
         ? [...EVALUATION_NIV12]

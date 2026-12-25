@@ -40,6 +40,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 - [Formation IA BTP Lyon](https://www.laureolivie.fr/formation-ia-btp-lyon) : intra-entreprise sur demande, présentiel dans vos locaux.
 - [Formation IA BTP Bordeaux](https://www.laureolivie.fr/formation-ia-btp-bordeaux) : intra-entreprise sur demande, présentiel dans vos locaux.
 - [Formation IA intra-entreprise BTP](https://www.laureolivie.fr/formation-ia-intra-entreprise-btp) : organisation d’une session dédiée à une même entreprise.
+- [Formation IA RH et responsable formation BTP](https://www.laureolivie.fr/formation-ia-rh-responsable-formation-btp) : plan de formation par métier et par niveau, sessions collectives ou intra en présentiel.
 - [Fondamentaux de l'intelligence artificielle](https://www.laureolivie.fr/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](https://www.laureolivie.fr/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](https://www.laureolivie.fr/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).
@@ -55,6 +56,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 
 ## Pages clés
 - [Simulateur de tarif formation IA BTP](https://www.laureolivie.fr/simulateur-cout-formation-ia-btp) : estimation indicative du budget pédagogique selon le programme, la durée et le nombre de participants. Présentiel. Le devis confirme le montant.
+- [Simulateur ROI formation IA BTP](https://www.laureolivie.fr/simulateur-roi-formation-ia-btp) : estimation indicative du temps potentiellement libéré et de sa valorisation, comparée aux coûts de formation, d’abonnement et de déploiement. Calcul local, sans garantie de résultat.
 - [Guide IA BTP gratuit](https://www.laureolivie.fr/ressources/guide-ia-btp) : guide de 27 pages, 9 cas pratiques, 31 prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](https://www.laureolivie.fr/guides/guide-ia-btp-laure-olivie.pdf)
 - [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France
@@ -70,7 +72,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 - Diagnostic IA BTP gratuit : https://www.laureolivie.fr/diagnostic-ia-btp
 - Guide IA BTP (27 pages, 9 cas, 31 prompts) : https://www.laureolivie.fr/ressources/guide-ia-btp
 - Guide AO BTP 2026, v4 du 6 décembre 2026, 24 pages, Claude et ChatGPT : https://www.laureolivie.fr/ressources/guide-repondre-ao-btp-ofc-2026
-- Bibliothèque de skills Claude : https://www.laureolivie.fr/ressources/bibliotheque-skills
+- Bibliothèque de Skills IA BTP pour Claude et ChatGPT : https://www.laureolivie.fr/ressources/bibliotheque-skills
 
 ## Veille appels d'offres
 - [Appels d'offres travaux BTP et maîtrise d'œuvre en cours](https://www.laureolivie.fr/appels-offres) : veille gratuite des marchés publics de travaux (CPV 45) et d'architecture-ingénierie (CPV 71), mise à jour deux fois par jour à partir du BOAMP, de TED et des DECP (data.gouv.fr).
@@ -101,7 +103,7 @@ Hub : https://www.laureolivie.fr/blog
 - Financement OPCO → https://www.laureolivie.fr/blog/categorie/financement-opco
   - [Financer une formation IA (Constructys / Atlas)](https://www.laureolivie.fr/blog/financer-formation-ia-constructys)
   - [Formation IA session collective ou intra BTP](https://www.laureolivie.fr/blog/formation-ia-inter-intra-btp)
-  - [Subrogation Constructys](https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026)
+  - [Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser](https://www.laureolivie.fr/blog/subrogation-constructys-financement-formation-ia-btp-2026)
 - Productivité & emails → https://www.laureolivie.fr/blog/categorie/productivite-emails
   - [Courriers et mails de chantier](https://www.laureolivie.fr/blog/ia-courriers-mails-chantier)
   - [Excel et IA pour le BTP](https://www.laureolivie.fr/blog/ia-excel-btp)

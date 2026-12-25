@@ -16,6 +16,8 @@ const BLOG_CRUMB_LABELS: Record<string, string> = {
   'formation-ia-inter-intra-btp': 'Formation IA session collective ou intra BTP',
   'ia-batiment-dirigeants-equipes':
     'IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes',
+  'subrogation-constructys-financement-formation-ia-btp-2026':
+    'Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser',
 };
 
 /** Libellés courts fil d’Ariane — sans importer `lib/cas-clients` (bundle client). */
@@ -121,6 +123,9 @@ const STATIC_PAGE_TITLES: Record<string, string> = {
   '/ia-devis-batiment': 'IA devis bâtiment',
   '/diagnostic-ia-btp': 'Diagnostic IA BTP',
   '/prendre-rdv': 'Prendre RDV',
+  '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
+  '/simulateur-roi-formation-ia-btp': 'Simulateur ROI',
+  '/ressources/bibliotheque-skills': 'Bibliothèque de Skills IA',
   '/contact': 'Contact',
   '/a-propos': 'À propos',
   '/formateurs': 'Formateurs',
@@ -171,6 +176,7 @@ const METIER_TITLES: Record<string, string> = {
   [LINKS.formationAO]: "Formation IA appels d'offres BTP",
   '/formation-ia-dirigeant-btp': 'Formation IA direction d’entreprise BTP',
   '/formation-ia-dirigeant-pme-btp': 'Formation IA pour les PME du BTP',
+  '/formation-ia-rh-responsable-formation-btp': 'Formation IA RH et responsable formation BTP',
   '/formation-ia-charge-affaires-btp': 'Formation IA chargé d\'affaires',
   '/formation-ia-assistante-administrative-btp': 'Formation IA assistante administrative & gestion BTP',
   '/formation-ia-assistante-travaux': 'Formation IA assistante travaux',

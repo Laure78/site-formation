@@ -43,6 +43,9 @@ import {
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { LINKS } from '@/lib/internal-links';
+import { ProfilLandingComplements } from '@/components/profils/ProfilLandingComplements';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 import { createPageMetadata } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -370,6 +373,20 @@ export default function FormationIaConducteurDeTravauxPage() {
             <FormationPartenairesMention className="mt-8" />
           </section>
 
+          <p className="mt-10 text-slate-600 leading-relaxed">
+            Vous êtes chargé d’affaires ? Voir aussi la{' '}
+            <Link href={LINKS.formationChargeAffairesBtp} className="font-medium text-[#377CF3] underline hover:no-underline">
+              formation IA chargé d’affaires BTP
+            </Link>
+            .
+          </p>
+
+          <ProfilLandingComplements
+            profile="conducteur-travaux"
+            src="page-conducteur"
+            variant="formations-cta"
+          />
+
           <section id="faq" className="scroll-mt-24 mt-14">
             <h2 className={METIER_H2}>Questions fréquentes</h2>
             <dl className="mt-8 space-y-8">
@@ -383,6 +400,8 @@ export default function FormationIaConducteurDeTravauxPage() {
               ))}
             </dl>
           </section>
+
+          <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.conducteurTravaux} />
 
           <section id="maillage" className="scroll-mt-24 mt-14 rounded-2xl border border-slate-200 bg-[#F2F2F2] p-6">
             <h2 className="font-display text-lg font-bold text-slate-900">Aller plus loin</h2>

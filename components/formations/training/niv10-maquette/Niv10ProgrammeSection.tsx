@@ -1,9 +1,9 @@
 import { NIV10_PROGRAMME_JOURS, niv10DureeTotaleMinutes } from '@/lib/formation-niv10';
 
-export function Niv10ProgrammeSection() {
+export function Niv10ProgrammeSection({ id = 'programme' }: { id?: string }) {
   return (
     <section
-      id="programme"
+      id={id}
       className="scroll-mt-24"
       aria-labelledby="niv10-programme-title"
     >

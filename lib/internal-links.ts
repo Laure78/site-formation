@@ -15,6 +15,8 @@ export const LINKS = {
   formations: '/formations',
   /** Simulateur de coût de formation IA BTP — estimation indicative. */
   simulateurCoutFormation: '/simulateur-cout-formation-ia-btp',
+  /** Simulateur ROI formation IA BTP — valorisation indicative d’un temps potentiellement libéré. */
+  simulateurRoiFormationIaBtp: '/simulateur-roi-formation-ia-btp',
   /** Calendrier public — sessions collectives confirmées (présentiel IDF). */
   datesEtLieux: '/dates-et-lieux',
   /** Pilier SEO — formation IA BTP (ex-hub `/formation-ia` → 301) */
@@ -336,6 +338,8 @@ export const LINKS = {
   formationIaDirigeantBtp: '/formation-ia-dirigeant-pme-btp',
   /** Chef TPE opérationnel — devis, admin quotidien */
   formationIaDirigeantPmeBtp: '/formation-ia-dirigeant-pme-btp',
+  /** RH / responsable formation — plan de formation IA BTP (distinct du guide RH et de l’intra). */
+  formationIaRhResponsableFormationBtp: '/formation-ia-rh-responsable-formation-btp',
   /** Landing SEO — assistante administrative & gestion BTP (courriers, facturation, DGD, RAF) */
   formationIaAssistanteBtp: '/formation-ia-assistante-administrative-btp',
   /** Landing SEO — assistante / assistant travaux BTP (marché, PPSPS, CR, DOE) */

@@ -90,6 +90,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Formation IA BTP Lyon](${BASE}/formation-ia-btp-lyon) : intra-entreprise sur demande, présentiel dans vos locaux.
 - [Formation IA BTP Bordeaux](${BASE}/formation-ia-btp-bordeaux) : intra-entreprise sur demande, présentiel dans vos locaux.
 - [Formation IA intra-entreprise BTP](${BASE}/formation-ia-intra-entreprise-btp) : organisation d’une session dédiée à une même entreprise.
+- [Formation IA RH et responsable formation BTP](${BASE}/formation-ia-rh-responsable-formation-btp) : plan de formation par métier et par niveau, sessions collectives ou intra en présentiel.
 - [Fondamentaux de l'intelligence artificielle](${BASE}/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](${BASE}/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](${BASE}/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).
@@ -105,6 +106,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Pages clés
 - [Simulateur de tarif formation IA BTP](${BASE}${LINKS.simulateurCoutFormation}) : estimation indicative du budget pédagogique selon le programme, la durée et le nombre de participants. Présentiel. Le devis confirme le montant.
+- [Simulateur ROI formation IA BTP](${BASE}${LINKS.simulateurRoiFormationIaBtp}) : estimation indicative du temps potentiellement libéré et de sa valorisation, comparée aux coûts de formation, d’abonnement et de déploiement. Calcul local, sans garantie de résultat.
 - [Guide IA BTP gratuit](${BASE}${LINKS.guideIaBtp}) : guide de ${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas pratiques, ${GUIDE_IA_BTP.consignes} prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](${BASE}${LINKS.pdfGuideIaBtp})
 - [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France
@@ -120,7 +122,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - Diagnostic IA BTP gratuit : ${BASE}${LINKS.diagnostic}
 - Guide IA BTP (${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas, ${GUIDE_IA_BTP.consignes} prompts) : ${BASE}${LINKS.guideIaBtp}
 - Guide AO BTP 2026, v${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.version} du 6 décembre 2026, ${GUIDE_REPONDRE_AO_BTP_OFC_2026.pdfPublic.pageCount} pages, Claude et ChatGPT : ${BASE}${LINKS.guideRepondreAoBtpOfc2026}
-- Bibliothèque de skills Claude : ${BASE}/ressources/bibliotheque-skills
+- Bibliothèque de Skills IA BTP pour Claude et ChatGPT : ${BASE}/ressources/bibliotheque-skills
 
 ## Veille appels d'offres
 - [Appels d'offres travaux BTP et maîtrise d'œuvre en cours](${BASE}/appels-offres) : veille gratuite des marchés publics de travaux (CPV 45) et d'architecture-ingénierie (CPV 71), mise à jour deux fois par jour à partir du BOAMP, de TED et des DECP (data.gouv.fr).
@@ -151,7 +153,7 @@ Hub : ${BASE}/blog
 - Financement OPCO → ${BASE}/blog/categorie/financement-opco
   - [Financer une formation IA (Constructys / Atlas)](${BASE}/blog/financer-formation-ia-constructys)
   - [Formation IA session collective ou intra BTP](${BASE}/blog/formation-ia-inter-intra-btp)
-  - [Subrogation Constructys](${BASE}/blog/subrogation-constructys-financement-formation-ia-btp-2026)
+  - [Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser](${BASE}/blog/subrogation-constructys-financement-formation-ia-btp-2026)
 - Productivité & emails → ${BASE}/blog/categorie/productivite-emails
   - [Courriers et mails de chantier](${BASE}/blog/ia-courriers-mails-chantier)
   - [Excel et IA pour le BTP](${BASE}/blog/ia-excel-btp)

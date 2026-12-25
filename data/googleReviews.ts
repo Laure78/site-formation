@@ -80,6 +80,8 @@ export type GoogleReviewEntry = {
   screenshotSrc?: string;
   screenshotAlt?: string;
   collectedAtIso?: string;
+  /** Fragment fidèle de `text`, affiché uniquement sur l’accueil. */
+  extraitAccueil?: string;
 };
 
 /** Avis Google saisis manuellement — ne pas inventer d’entrées. Import : `npm run import:google-reviews`. */
@@ -92,6 +94,8 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     rating: 5,
     date: "23 septembre 2026",
     text: "La formation sur l’IA que j'ai suivi avec Laure a été très intéressante et particulièrement bien menée, avec une dynamique rythmée qui a permis de maintenir notre attention tout au long de la matinée. Laure est une formatrice formidable : elle sait véritablement embarquer son auditoire dans un rythme qui donne envie de l’écouter et de la suivre. Elle favorise les échanges et la participation, tout en nous mettant en situation réelle grâce à des exercices réalisés en autonomie. Une formation vivante, concrète et enrichissante, qui donne envie d’aller plus loin dans la découverte et l’utilisation de l’IA. Merci Laure",
+    extraitAccueil:
+      "Une formation vivante, concrète et enrichissante, qui donne envie d’aller plus loin dans la découverte et l’utilisation de l’IA.",
     source: 'google',
     theme: "pedagogie",
     publicationStatus: "authorized",
@@ -105,6 +109,8 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     rating: 5,
     date: "16 septembre 2026",
     text: "Etant novice en la matière cette formation m'a permis d'aborder l'IA sur les outils principaux du marché CHATGPT CLAUDE GEMINI et comment en tirer partie pour mon usage professionnel et aussi finalement pour mon usage personnel.. je recommande fortement !",
+    extraitAccueil:
+      "cette formation m'a permis d'aborder l'IA sur les outils principaux du marché",
     source: 'google',
     optionalRole: "Menuiserie",
     theme: "chatgpt-claude",
@@ -132,6 +138,8 @@ export const GOOGLE_REVIEWS: GoogleReviewEntry[] = [
     rating: 5,
     date: "22 janvier 2025",
     text: "Je remercie Laure pour nous avoir accompagné mes collègues et moi sur l’utilisation, l’amélioration et l’optimisation des outils IA ainsi que pour nous en avoir fait découvrir de nouveaux. Merci aussi pour ce programme « sur mesure » adapté à notre organisme et ton travail en amont pour t’adapter à nos attentes et notre activité.",
+    extraitAccueil:
+      "Merci aussi pour ce programme « sur mesure » adapté à notre organisme et ton travail en amont pour t’adapter à nos attentes et notre activité.",
     source: 'google',
     theme: "formation-ia-btp",
     publicationStatus: "authorized",
@@ -221,4 +229,24 @@ export function getAuthorizedGoogleReviews(
   return getFilledGoogleReviews(list).filter(
     (r) => !r.publicationStatus || r.publicationStatus === 'authorized',
   );
+}
+
+/** Ordre d’affichage des 3 avis d’accueil — IDs du catalogue, sans duplication. */
+export const AVIS_ACCUEIL_IDS = [
+  'google-import-marc-gadby-16-septembre-2026-1',
+  'google-import-pascal-racordon-22-janvier-2025-3',
+  'google-import-doriane-lalami-23-septembre-2026-0',
+] as const;
+
+/** 3 avis d’accueil : catalogue autorisé + extrait présent tel quel dans `text`. */
+export function getAvisAccueilReviews(
+  list: readonly GoogleReviewEntry[] = GOOGLE_REVIEWS,
+): GoogleReviewEntry[] {
+  const byId = new Map(getAuthorizedGoogleReviews(list).map((review) => [review.id, review]));
+  return AVIS_ACCUEIL_IDS.flatMap((id) => {
+    const review = byId.get(id);
+    const extrait = review?.extraitAccueil?.trim() ?? '';
+    if (!review || !extrait || !review.text.includes(extrait)) return [];
+    return [review];
+  });
 }

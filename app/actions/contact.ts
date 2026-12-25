@@ -13,6 +13,10 @@ import {
 import { assessContactFormSpam } from '@/lib/contact-form-spam';
 import { SITE_CONFIG } from '@/lib/seo';
 import { CONTACT_FORM_SUCCESS } from '@/lib/contact-page-config';
+import { getSimulateurProgrammes } from '@/lib/simulateur-cout/catalogue';
+import { recalculerCoutFormationServeur } from '@/lib/simulateur-cout/engine';
+import { formatEuroHtFromCentimes } from '@/lib/simulateur-cout/money';
+import type { SimulateurModalite } from '@/lib/simulateur-cout/types';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
@@ -34,7 +38,10 @@ async function getClientIp(): Promise<string> {
   return 'unknown';
 }
 
-function buildNotificationHtml(data: ContactFormInput, meta: { pageUrl: string; submittedAt: string }): string {
+function buildNotificationHtml(
+  data: ContactFormInput & { simulateurBudgetServeur?: string },
+  meta: { pageUrl: string; submittedAt: string },
+): string {
   const optionalFields: [string, string | undefined][] = [
     ['Téléphone', data.phone],
     ['Participants (approx.)', data.participants],
@@ -44,6 +51,9 @@ function buildNotificationHtml(data: ContactFormInput, meta: { pageUrl: string; 
     ['Période envisagée', data.period],
     ['Formation / thème', data.formationTheme],
     ['Formation évoquée (URL)', data.formationHint],
+    ['Profil (parcours)', data.profile],
+    ['Source (src)', data.src],
+    ['Budget recalculé (simulateur)', data.simulateurBudgetServeur],
   ];
   const optionalRows = optionalFields
     .filter((entry): entry is [string, string] => Boolean(entry[1]?.trim()))
@@ -98,6 +108,23 @@ export async function submitContactFormAction(
   }
 
   const data = parsed.data;
+  const simulateurBudgetServeur = (() => {
+    if (!data.simulateurSlug?.trim()) return undefined;
+    const modalite: SimulateurModalite | null =
+      data.format === 'intra' ? 'intra' : data.format === 'inter' ? 'collective' : null;
+    const duree = data.simulateurDuree ? Number(data.simulateurDuree) : null;
+    const resultat = recalculerCoutFormationServeur(getSimulateurProgrammes(), {
+      programmeId: data.simulateurSlug,
+      participants: data.participants,
+      modalite,
+      dureeHeures: Number.isFinite(duree) ? duree : null,
+    });
+    if (resultat.budgetDisponible && resultat.budgetCentimes != null) {
+      return formatEuroHtFromCentimes(resultat.budgetCentimes);
+    }
+    return 'Tarif à confirmer sur devis';
+  })();
+  const dataAvecBudget = { ...data, simulateurBudgetServeur };
 
   const spam = assessContactFormSpam({
     name: data.name,
@@ -158,7 +185,9 @@ export async function submitContactFormAction(
       email: data.email,
       company: data.company,
       subject: data.subject,
-      message: data.message,
+      message: simulateurBudgetServeur
+        ? `${data.message}\n\nBudget recalculé côté serveur : ${simulateurBudgetServeur}`
+        : data.message,
       phone: data.phone?.trim() || null,
       participants: data.participants?.trim() || null,
       participant_role: data.participantRole?.trim() || null,
@@ -183,7 +212,7 @@ export async function submitContactFormAction(
     replyTo: data.email,
     to: SITE_CONFIG.email,
     subject: notificationSubject,
-    html: buildNotificationHtml(data, { pageUrl, submittedAt }),
+    html: buildNotificationHtml(dataAvecBudget, { pageUrl, submittedAt }),
   });
 
   if (notifyError) {

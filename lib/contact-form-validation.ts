@@ -73,6 +73,30 @@ export const contactFormSchema = z.object({
   period: z.string().trim().max(120, 'Valeur trop longue.').optional().or(z.literal('')),
   formationTheme: z.string().trim().max(200, 'Valeur trop longue.').optional().or(z.literal('')),
   formationHint: z.string().trim().max(200).optional().or(z.literal('')),
+  simulateurSlug: z.string().trim().max(120).optional().or(z.literal('')),
+  simulateurDuree: z.string().trim().max(8).optional().or(z.literal('')),
+  profile: z
+    .string()
+    .trim()
+    .max(80)
+    .optional()
+    .or(z.literal(''))
+    .refine(
+      (v) =>
+        !v ||
+        v === 'dirigeant-pme-btp' ||
+        v === 'responsable-formation' ||
+        v === 'conducteur-travaux' ||
+        v === 'moe-amo',
+      'Profil invalide.',
+    ),
+  src: z
+    .string()
+    .trim()
+    .max(80)
+    .optional()
+    .or(z.literal(''))
+    .refine((v) => !v || /^[a-z0-9][a-z0-9._-]{0,79}$/i.test(v), 'Source invalide.'),
   /** Honeypot — doit rester vide. */
   website: z.string().optional().default(''),
   /** Second honeypot — doit rester vide. */

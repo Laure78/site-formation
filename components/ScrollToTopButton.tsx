@@ -35,7 +35,7 @@ export function ScrollToTopButton() {
     <button
       type="button"
       onClick={scrollTop}
-      className="fixed right-4 z-[55] inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#377CF3] shadow-md transition hover:bg-[#F2F2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] motion-reduce:transition-none max-md:bottom-[calc(3.75rem+max(0px,env(safe-area-inset-bottom,0px))+0.5rem)] md:bottom-8 md:right-6 lg:bottom-10"
+      className="fixed right-4 z-[55] inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#377CF3] shadow-md transition hover:bg-[#F2F2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3] motion-reduce:transition-none max-md:bottom-[calc(8.25rem+max(0px,env(safe-area-inset-bottom,0px)))] md:bottom-[5.75rem] md:right-6"
       aria-label="Retour en haut de la page"
       title="Retour en haut"
     >

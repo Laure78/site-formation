@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { CTA_RDV_LABEL } from '@/components/CtaRdv';
 import { FAQAnswer } from '@/components/landing/FAQAnswer';
+import { BlogLinkedText } from '@/components/blog/BlogLinkedText';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import {
@@ -371,7 +372,7 @@ export default async function BlogArticlePage({ params }: Props) {
                       </h2>
                     )}
                     <p className="mt-2 text-slate-600 leading-relaxed text-pretty text-left">
-                      {contentStr}
+                      <BlogLinkedText text={contentStr} />
                     </p>
                   </>
                 )}

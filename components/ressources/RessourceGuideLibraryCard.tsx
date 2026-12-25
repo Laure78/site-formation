@@ -141,7 +141,7 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
             }`}
             sizes={
               isFeatured
-                ? '(max-width: 768px) 100vw, 33vw'
+                ? '(max-width: 768px) 100vw, 50vw'
                 : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
             }
             quality={75}

@@ -28,6 +28,9 @@ import { createPageMetadata } from '@/lib/seo';
 import { MaillageRessourceFromConfig } from '@/app/components/MaillageRessource';
 import { getMaillageRessourceConfig } from '@/lib/maillage-ressources';
 import { FormationAssocieeMoeLigne } from '@/components/FormationAssocieeMoeLigne';
+import { ProfilLandingComplements } from '@/components/profils/ProfilLandingComplements';
+import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
+import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
@@ -338,6 +341,18 @@ export default function GuideMaitriseOeuvreIaPage() {
       <div className="ofc-band border-t border-slate-200">
         <div className="ofc-section-inner">
           <FormationAssocieeMoeLigne />
+        </div>
+      </div>
+
+      <div className="ofc-band">
+        <div className="ofc-section-inner">
+          <ProfilLandingComplements profile="moe-amo" src="guide-moe" variant="full" />
+        </div>
+      </div>
+
+      <div className="ofc-band">
+        <div className="ofc-section-inner">
+          <ApplicationsMetierBtpCompact ids={APPLICATIONS_METIER_BTP_PAR_PAGE.maitriseOeuvre} />
         </div>
       </div>
 

@@ -80,7 +80,7 @@ export const QUALIOPI_REFERENT_HANDICAP = {
 export const QUALIOPI_MODALITES_ACCES = `${QUALIOPI_MODALITES_ACCES_EXACT} ${QUALIOPI_DELAI_ACCES_EXACT}`;
 
 export const QUALIOPI_METHODES_STANDARD = [
-  `Formation animée en présentiel par une formatrice experte IA × BTP — ${MODALITE_FORMATIONS_PRESENTIEL}`,
+  `Formation animée en présentiel par un membre de notre équipe de formateurs issus du BTP — ${MODALITE_FORMATIONS_PRESENTIEL}`,
   'Pédagogie active : exposés courts, démonstrations, exercices guidés et cas concrets sur documents métier.',
   'Supports pédagogiques remis selon convention (PDF, trames, prompts).',
   'Moyens techniques : ordinateur par participant, connexion internet, comptes IA (gratuits ou Pro selon parcours).',
@@ -214,7 +214,14 @@ export function getInfosQualiopiForCatalogue(ref: string): InfosQualiopiProps {
     delaiAcces: QUALIOPI_DELAI_ACCES_EXACT,
     tarifInter: tarifs.inter,
     tarifIntra: tarifs.intra,
-    methodes: QUALIOPI_METHODES_STANDARD,
+    methodes: isNiv02
+      ? [
+          QUALIOPI_METHODES_STANDARD[0],
+          QUALIOPI_METHODES_STANDARD[1],
+          QUALIOPI_METHODES_STANDARD[2],
+          'Moyens techniques : ordinateur par participant, connexion internet, abonnement professionnel à l’outil utilisé pendant la session (Claude Pro avec Cowork installé) — non inclus dans le tarif.',
+        ]
+      : QUALIOPI_METHODES_STANDARD,
     evaluation: [...evaluationPourCatalogue(code)],
     handicap: QUALIOPI_HANDICAP_STANDARD,
     lastUpdated: formation.programmeUpdatedAt,

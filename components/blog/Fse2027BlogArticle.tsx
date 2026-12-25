@@ -576,8 +576,7 @@ export function Fse2027BlogArticle() {
             <h2 className="text-lg font-bold text-[#0F172A]">Laure OLIVIÉ, formatrice IA spécialisée BTP</h2>
             <p className="mt-1 text-base leading-relaxed text-[#334155]">
               7 ans d&apos;expérience dans le BTP, ancienne dirigeante d&apos;une entreprise de travaux publics en
-              Île-de-France, formatrice LinkedIn Learning. Plus de 1 500 professionnels formés à l&apos;IA, note de
-              satisfaction de 4,45/5.
+              Île-de-France, formatrice LinkedIn Learning. Note de satisfaction de 4,45/5.
             </p>
             <ExternalLinkAnchor
               href={SCHEMA_LINKEDIN_PROFILE_URL}

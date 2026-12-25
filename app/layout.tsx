@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { TrustLogosAfterHero } from '@/components/landing/TrustLogosAfterHero';
 import { GlobalRecruitmentBanner } from '@/components/layout/GlobalRecruitmentBanner';
+import { ChatWidget } from '@/components/ChatWidget';
 import { DeferredLayoutWidgets } from '@/components/layout/DeferredLayoutWidgets';
 // Banner réactivé ci-dessous (contenu inline, sans import campagne lourde).
 import { SITE_CONFIG, OG_SITE_NAME, GOOGLE_SITE_VERIFICATION } from '@/lib/seo';
@@ -17,6 +18,7 @@ import { GlobalSiteJsonLd } from '@/components/schema/GlobalSiteJsonLd';
 import { GlobalBreadcrumbs } from '@/components/layout/GlobalBreadcrumbs';
 import { DeferredScrollToHashOnLoad } from '@/components/navigation/DeferredScrollToHashOnLoad';
 import { SiteSearchProvider } from '@/components/search/SiteSearchProvider';
+import { BookingModalProvider } from '@/components/booking/BookingModalProvider';
 const FormationCalendlyInlineGate = dynamic(
   () =>
     import('@/components/FormationCalendlyInlineGate').then((mod) => ({
@@ -176,6 +178,7 @@ export default function RootLayout({
         >
           Aller au contenu principal
         </a>
+        <BookingModalProvider>
         <SiteSearchProvider>
           <GlobalRecruitmentBanner />
           <Header />
@@ -187,7 +190,9 @@ export default function RootLayout({
           <FormationCalendlyInlineGate />
         </main>
         <Footer />
+        <ChatWidget />
         <DeferredLayoutWidgets />
+        </BookingModalProvider>
       </body>
     </html>
   );

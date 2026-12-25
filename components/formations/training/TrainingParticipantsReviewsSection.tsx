@@ -21,6 +21,8 @@ import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 type Props = {
   programmeRef: FormationCatalogueCode;
+  /** Sans enveloppe de section — déjà placé dans un volet. */
+  embedded?: boolean;
 };
 
 function CriterionBar({ criterion }: { criterion: FormationReviewCriterion }) {
@@ -78,7 +80,7 @@ function WavePanel({ wave, label }: { wave: FormationReviewWave; label: string }
   );
 }
 
-export function TrainingParticipantsReviewsSection({ programmeRef }: Props) {
+export function TrainingParticipantsReviewsSection({ programmeRef, embedded = false }: Props) {
   const data = getFormationParticipantReviews(programmeRef);
   const baseId = useId();
   const hasChaud = data.status === 'published' && Boolean(data.chaud);
@@ -89,13 +91,8 @@ export function TrainingParticipantsReviewsSection({ programmeRef }: Props) {
 
   const showTabs = hasChaud && hasFroid;
 
-  return (
-    <TrainingSection
-      id={TRAINING_ANCHOR.avis}
-      title="Avis des participants"
-      tone="muted"
-      icon={MessageSquareQuote}
-    >
+  const body = (
+    <>
       {data.status === 'published' && (hasChaud || hasFroid) ? (
         <>
           {showTabs ? (
@@ -201,6 +198,21 @@ export function TrainingParticipantsReviewsSection({ programmeRef }: Props) {
           </div>
         ) : null}
       </div>
+    </>
+  );
+
+  if (embedded) {
+    return <div id={TRAINING_ANCHOR.avis}>{body}</div>;
+  }
+
+  return (
+    <TrainingSection
+      id={TRAINING_ANCHOR.avis}
+      title="Avis des participants"
+      tone="muted"
+      icon={MessageSquareQuote}
+    >
+      {body}
     </TrainingSection>
   );
 }

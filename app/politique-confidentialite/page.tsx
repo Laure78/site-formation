@@ -27,7 +27,7 @@ export default function PolitiqueConfidentialitePage() {
           Politique de confidentialité
         </h1>
         <p className="mt-2 font-medium text-[var(--accent)]">
-          En vigueur au : 1er décembre 2026 (rubrique plugin ChatGPT)
+          En vigueur au : 23 décembre 2026 (assistant IA du site)
         </p>
         <div className="mt-6 space-y-1 text-slate-600">
           <p className="text-sm">
@@ -170,6 +170,18 @@ export default function PolitiqueConfidentialitePage() {
           <ul className="mt-1 list-disc space-y-1 pl-6 text-slate-600">
             <li>Adresse IP — Historique de connexion — Durée — Pages consultées</li>
           </ul>
+
+          <p className="mt-4 font-medium text-slate-700">
+            Lors de l&apos;utilisation de l&apos;assistant IA du site :
+          </p>
+          <ul className="mt-1 list-disc space-y-1 pl-6 text-slate-600">
+            <li>Texte de la question posée, uniquement pour produire la réponse</li>
+            <li>Adresse IP, de façon temporaire, pour limiter les abus (limitation du nombre de messages)</li>
+          </ul>
+          <p className="mt-2 text-sm text-slate-600">
+            Le site n&apos;enregistre pas le texte des questions. N&apos;y indiquez pas de données
+            confidentielles de chantier, de clients ou de prix.
+          </p>
 
           <p className="mt-4 font-medium text-slate-700">Données financières :</p>
           <ul className="mt-1 list-disc space-y-1 pl-6 text-slate-600">
@@ -323,6 +335,14 @@ export default function PolitiqueConfidentialitePage() {
                     Intérêt légitime
                   </td>
                 </tr>
+                <tr>
+                  <td className="border border-slate-200 px-4 py-3">
+                    Assistant IA du site : répondre aux questions des visiteurs sur les formations
+                  </td>
+                  <td className="border border-slate-200 px-4 py-3">
+                    Intérêt légitime (répondre à une demande d&apos;information)
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -384,7 +404,9 @@ export default function PolitiqueConfidentialitePage() {
             messagerie transactionnelle pour les formulaires de contact et de
             rendez-vous, CRM), autorités compétentes (DREETS, administration
             fiscale, Qualiopi, autorités judiciaires sur réquisition),
-            prestataires (expert-comptable, prestataires de paiement).
+            prestataires (expert-comptable, prestataires de paiement). Lorsque l&apos;assistant IA
+            du site utilise le service de génération OpenAI, le texte de la question est transmis
+            à OpenAI uniquement pour générer la réponse.
           </p>
 
           <h3 className="mt-6 text-base font-semibold text-[var(--accent)] underline">
@@ -401,10 +423,12 @@ export default function PolitiqueConfidentialitePage() {
             4.4 Transferts hors Union Européenne
           </h3>
           <p className="mt-2 text-slate-600">
-            Aucune donnée personnelle n&apos;est transférée en dehors de l&apos;Union
-            Européenne. Si un tel transfert devait s&apos;avérer nécessaire, nous
-            nous assurerions qu&apos;il respecte les garanties appropriées prévues
-            par le RGPD (clauses contractuelles types, décision d&apos;adéquation).
+            Les données de gestion courante restent traitées dans l&apos;Union européenne
+            lorsque nos prestataires le permettent. L&apos;assistant IA du site peut
+            transmettre le texte d&apos;une question à OpenAI, qui peut traiter des données
+            hors Union européenne. Ce transfert, lorsqu&apos;il a lieu, s&apos;appuie sur les
+            garanties prévues par le RGPD (clauses contractuelles types ou décision
+            d&apos;adéquation). Le site n&apos;enregistre pas le texte des questions.
           </p>
         </section>
 
@@ -443,6 +467,18 @@ export default function PolitiqueConfidentialitePage() {
                   </td>
                   <td className="border border-slate-200 px-4 py-3">
                     Prescription commerciale
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-slate-200 px-4 py-3">
+                    Questions posées à l&apos;assistant IA du site
+                  </td>
+                  <td className="border border-slate-200 px-4 py-3">
+                    Non conservées par le site après la réponse. Traitement éventuel par OpenAI
+                    selon ses propres durées.
+                  </td>
+                  <td className="border border-slate-200 px-4 py-3">
+                    Intérêt légitime
                   </td>
                 </tr>
                 <tr>

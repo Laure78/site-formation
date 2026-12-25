@@ -59,8 +59,9 @@ function FinancementFormationCtaBand({ id }: { id: string }) {
     <section className="bg-[#F2F2F2] py-8 md:py-10" aria-labelledby={id}>
       <div className={`${FF_SECTION_INNER} flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left`}>
         <p id={id} className="max-w-lg text-sm leading-relaxed text-[#475569] md:text-base">
-          Préparez votre dossier OPCO avec un rendez-vous découverte — sans engagement sur la prise
-          en charge.
+          Nous vous fournissons le devis, le programme et les justificatifs ; votre entreprise
+          dépose sa demande auprès de son OPCO. Un rendez-vous découverte permet de cadrer le
+          dossier — sans engagement sur la prise en charge.
         </p>
         <CtaVisio src="financement" className="w-full shrink-0 sm:w-auto" />
       </div>

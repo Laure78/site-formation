@@ -6,6 +6,7 @@ export type AutoBreadcrumbCrumb = { name: string; path: string };
 const EXACT: Record<string, string> = {
   '/formations': 'Formations',
   '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
+  '/simulateur-roi-formation-ia-btp': 'Simulateur ROI',
   '/contact': 'Contact',
   '/blog': 'Blog',
   '/a-propos': 'À propos',
@@ -19,6 +20,7 @@ const EXACT: Record<string, string> = {
   '/skills-chatgpt-btp': 'Skills ChatGPT pour le BTP',
   '/ressources/creer-skill-chatgpt-claude-btp': 'Créer un skill ChatGPT et Claude (BTP)',
   '/formation-ia-intra-entreprise-btp': 'Guide intra-entreprise IA BTP',
+  '/formation-ia-rh-responsable-formation-btp': 'Formation IA RH et responsable formation BTP',
   '/parcours-metiers': 'Parcours métiers',
   '/communaute-formateurs': 'Communauté formateurs',
   '/ressources/ia-btp': 'Ressources IA BTP',

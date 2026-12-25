@@ -10,6 +10,8 @@ type Props = {
   bundle: FormationIaApplicationsBundle;
   /** Ancre de section (nav sticky). */
   id?: string;
+  /** Sans enveloppe de section — déjà placé dans un volet. */
+  embedded?: boolean;
 };
 
 function UsageCard({ usage }: { usage: FormationIaUsage }) {
@@ -110,9 +112,10 @@ function UsageCard({ usage }: { usage: FormationIaUsage }) {
 export function FormationIaApplicationsSection({
   bundle,
   id = 'applications-ia',
+  embedded = false,
 }: Props) {
-  return (
-    <TrainingSection id={id} title={bundle.title} tone="muted">
+  const body = (
+    <>
       <p className="max-w-3xl text-base leading-relaxed text-slate-700">{bundle.intro}</p>
 
       <div className="mt-6 space-y-4">
@@ -120,6 +123,14 @@ export function FormationIaApplicationsSection({
           <UsageCard key={usage.id} usage={usage} />
         ))}
       </div>
+    </>
+  );
+
+  if (embedded) return <div id={id}>{body}</div>;
+
+  return (
+    <TrainingSection id={id} title={bundle.title} tone="muted">
+      {body}
     </TrainingSection>
   );
 }

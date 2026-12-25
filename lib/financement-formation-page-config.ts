@@ -23,10 +23,10 @@ export const FINANCEMENT_FORMATION_META_DESCRIPTION =
   'Plafonds Constructys 2027, critères Atlas et OPCO EP, process de dépôt. Prise en charge selon éligibilité. Formation IA BTP en présentiel, organisme Qualiopi.';
 
 /** Date de dernière vérification des informations (affichage + sitemap). */
-export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-19';
+export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-25';
 
 export const FINANCEMENT_FORMATION_HERO_SUBTITLE =
-  'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie, bureaux d’études et cabinets d’architecture : nous vous aidons à préparer votre dossier selon éligibilité — sans garantie de prise en charge.';
+  'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie, bureaux d’études et cabinets d’architecture : nous vous fournissons le devis, le programme et les justificatifs ; votre entreprise dépose sa demande auprès de son OPCO. Prise en charge selon éligibilité — sans garantie.';
 
 /** Formulation éditoriale unique — pages financement, FSE+ et FAQ associées. */
 export const FINANCEMENT_FORMATION_FSE_PLUS_FORMULATION =

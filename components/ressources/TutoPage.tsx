@@ -59,6 +59,14 @@ function Block({ block }: { block: TutoBlock }) {
       return (
         <p className="mt-4 text-slate-700 leading-relaxed text-pretty text-left">
           {block.text}
+          {block.link ? (
+            <>
+              <Link href={block.link.href} className="font-medium text-[#377CF3] underline">
+                {block.link.label}
+              </Link>
+              {block.textAfter ?? ''}
+            </>
+          ) : null}
         </p>
       );
     case 'h3':

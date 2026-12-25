@@ -25,7 +25,7 @@ export function FormationsCatalogueConversionRdv() {
           Parlons de vos besoins
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Rendez-vous découverte gratuit pour cadrer votre parcours, le format (4 h ou 14 h sur 2 jours) et les
+          Rendez-vous découverte gratuit pour cadrer votre parcours, le format (4 h, 7 h ou 14 h) et les
           options intra ou en session collective.
         </p>
         <CtaVisio
