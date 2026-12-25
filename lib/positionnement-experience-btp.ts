@@ -46,7 +46,7 @@ export type PositionnementFormateurCard = {
   };
 };
 
-/** Quatre expertises complémentaires — portraits réels, faits vérifiés. */
+/** Expertises de l’équipe publiée — portraits réels, faits vérifiés. */
 export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurCard[] = [
   {
     id: 'laure-olivie',
@@ -96,6 +96,18 @@ export const POSITIONNEMENT_EQUIPE_FORMATEURS: readonly PositionnementFormateurC
     ],
     href: LINKS.formateurLouisNdam,
     photo: PHOTOS.formateurLouisNdam,
+  },
+  {
+    id: 'marc-delcourt',
+    prenom: 'Marc',
+    nom: 'D.',
+    expertise: 'Gestion de PME, prix de revient et trésorerie',
+    bullets: [
+      'Ancien dirigeant d’entreprise de travaux publics.',
+      'Pilotage des marges et de la trésorerie.',
+    ],
+    href: LINKS.formateurMarcDelcourt,
+    photo: PHOTOS.formateurMarcDelcourt,
   },
 ] as const;
 

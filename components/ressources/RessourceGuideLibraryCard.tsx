@@ -2,10 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { RessourceGuideEntry } from '@/lib/ressources-guides';
 import { getRessourcesHubGuideCover } from '@/lib/ressources-hub-photos';
 import { getPagePath, sendGa4Event, trackDownloadGuide } from '@/lib/ga4-analytics';
+import { getRessourceFormationLink, guideIdFromHref } from '@/lib/ressources-formation';
+import { RessourceFormationLink } from '@/components/ressources/RessourceFormationLink';
+import { RessourceDownloadLink } from '@/components/ressources/RessourceDownloadLink';
 import {
   OFC_CARD,
   OFC_CARD_STATIC,
@@ -38,6 +41,8 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
   const formatLabel = formatFileLabel(guide);
   const isFeatured = variant === 'featured';
   const isRow = variant === 'row';
+  const resourceId = guideIdFromHref(guide.href);
+  const formation = getRessourceFormationLink(resourceId, guide.fonctionId);
 
   const onConsult = () => {
     sendGa4Event('ressource_guide_consult', {
@@ -98,6 +103,7 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
             {guide.promise}
           </p>
           <p className="mt-2 text-[11px] font-medium text-slate-500">{formatLabel}</p>
+          <RessourceFormationLink formation={formation} className="mt-1 text-[11px] leading-snug text-slate-600 sm:text-xs" />
           <div className="mt-2 flex flex-col gap-2 border-t border-slate-100 pt-2 sm:flex-row sm:items-center">
             <Link
               href={guide.href}
@@ -107,15 +113,14 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
               {guide.primaryActionLabel}
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
             </Link>
-            <a
+            <RessourceDownloadLink
               href={guide.pdfHref}
-              download
-              onClick={onDownload}
+              resourceId={resourceId}
+              label={guide.downloadLabel}
+              onDownloaded={onDownload}
+              iconClassName="h-3.5 w-3.5 shrink-0"
               className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-slate-700 underline-offset-2 hover:text-[#377CF3] hover:underline sm:ml-auto sm:text-sm"
-            >
-              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              {guide.downloadLabel}
-            </a>
+            />
           </div>
         </div>
       </article>
@@ -185,6 +190,7 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
         >
           {guide.promise}
         </p>
+        <RessourceFormationLink formation={formation} />
 
         {isFeatured ? (
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -196,15 +202,13 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
               {guide.primaryActionLabel}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
             </Link>
-            <a
+            <RessourceDownloadLink
               href={guide.pdfHref}
-              download
-              onClick={onDownload}
+              resourceId={resourceId}
+              label={guide.downloadLabel}
+              onDownloaded={onDownload}
               className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 text-sm sm:ml-auto`}
-            >
-              <Download className="h-4 w-4 shrink-0" aria-hidden />
-              {guide.downloadLabel}
-            </a>
+            />
           </div>
         ) : (
           <>
@@ -217,15 +221,13 @@ export function RessourceGuideLibraryCard({ guide, variant = 'compact' }: Props)
               >
                 {guide.primaryActionLabel}
               </Link>
-              <a
+              <RessourceDownloadLink
                 href={guide.pdfHref}
-                download
-                onClick={onDownload}
+                resourceId={resourceId}
+                label={guide.downloadLabel}
+                onDownloaded={onDownload}
                 className={`${OFC_CTA_PRIMARY} inline-flex min-h-11 flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm`}
-              >
-                <Download className="h-4 w-4 shrink-0" aria-hidden />
-                {guide.downloadLabel}
-              </a>
+              />
             </div>
           </>
         )}

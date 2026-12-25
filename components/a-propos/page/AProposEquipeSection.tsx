@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { FormateurCard } from '@/components/formateurs/FormateurCard';
-import { getFormateursHubProfiles } from '@/lib/formateurs';
+import { getEquipeFormateurs } from '@/lib/formateurs';
 import {
   A_PROPOS_EQUIPE_INTRO,
   A_PROPOS_LAURE_EQUIPE_ROLE,
@@ -10,7 +10,7 @@ import { LINKS } from '@/lib/internal-links';
 
 /** Équipe pédagogique publiée — cartes hub, sans liste formations. */
 export function AProposEquipeSection() {
-  const formateurs = getFormateursHubProfiles();
+  const formateurs = getEquipeFormateurs();
 
   return (
     <section id="equipe" className="scroll-mt-24" aria-labelledby="equipe-title">

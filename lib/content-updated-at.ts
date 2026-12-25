@@ -39,7 +39,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formation-ia-rh-responsable-formation-btp': '2026-12-25',
   '/formation-ia-dirigeant-pme-btp': '2026-12-25',
   '/ressources/guide-maitrise-oeuvre-ia': '2026-12-25',
-  '/formateurs': '2026-12-21',
+  '/formateurs': '2026-12-25',
   '/formateurs/marc-d': '2026-12-18',
   '/formateurs/manuel-g': '2026-12-18',
   '/formateurs/laure-olivie': '2026-12-18',

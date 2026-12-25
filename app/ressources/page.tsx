@@ -22,13 +22,13 @@ const PATH = LINKS.ressources;
 export const metadata: Metadata = createPageMetadata({
   title: 'Ressources IA BTP : guides et tutos',
   description:
-    'Guides, tutoriels et modèles IA gratuits pour le BTP : DCE, mémoire technique, devis et chantier. Qualiopi. Téléchargez ou réservez un rendez-vous gratuite.',
+    'Guides, tutoriels et modèles IA gratuits pour le BTP : DCE, mémoire technique, devis et chantier. Qualiopi. Téléchargez ou réservez un rendez-vous gratuit.',
   descriptionFinal: true,
   path: PATH,
   openGraphType: 'website',
   openGraphTitle: 'Ressources IA BTP : guides et tutos',
   openGraphDescription:
-    'Guides, tutoriels et modèles IA gratuits pour le BTP : DCE, mémoire technique, devis et chantier. Qualiopi. Téléchargez ou réservez un rendez-vous gratuite.',
+    'Guides, tutoriels et modèles IA gratuits pour le BTP : DCE, mémoire technique, devis et chantier. Qualiopi. Téléchargez ou réservez un rendez-vous gratuit.',
   appendAuthorSuffix: false,
   image: {
     url: '/images/ressources/ressources-hub-hero-2026.webp',

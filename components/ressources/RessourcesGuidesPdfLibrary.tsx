@@ -6,11 +6,13 @@ import { RessourceGuideLibraryCard } from '@/components/ressources/RessourceGuid
 import { RessourcesMaquetteSectionTitle } from '@/components/ressources/RessourcesMaquetteSectionTitle';
 import {
   GUIDE_LIBRARY_FILTERS,
+  RESSOURCES_GUIDES_FEATURED_IDS,
   type GuideLibraryFilterId,
   type RessourceGuideEntry,
 } from '@/lib/ressources-guides';
 import { LINKS } from '@/lib/internal-links';
-import { filterGuidesHub } from '@/lib/ressources-hub-utils';
+import { filterGuidesHub, groupGuidesByMetier } from '@/lib/ressources-hub-utils';
+import { guideIdFromHref } from '@/lib/ressources-formation';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 type Props = {
@@ -49,6 +51,18 @@ export function RessourcesGuidesPdfLibrary({
     return featuredGuides;
   }, [featuredGuides, visible, hubQuery, categoryFilter]);
 
+  const featuredIds = useMemo(
+    () => new Set<string>(RESSOURCES_GUIDES_FEATURED_IDS),
+    [],
+  );
+
+  const groupedVisible = useMemo(() => {
+    const others = visible.filter((guide) => !featuredIds.has(guideIdFromHref(guide.href)));
+    return groupGuidesByMetier(others);
+  }, [visible, featuredIds]);
+
+  const othersCount = groupedVisible.reduce((sum, group) => sum + group.items.length, 0);
+
   const filterLabel =
     categoryFilter !== 'tous'
       ? GUIDE_LIBRARY_FILTERS.find((f) => f.id === categoryFilter)?.label ?? categoryFilter
@@ -66,9 +80,9 @@ export function RessourcesGuidesPdfLibrary({
             id="ressources-featured-heading"
             className="mb-6"
             title="Les ressources à la une"
-            description="Guides conducteur de travaux, maîtrise d’œuvre, ChatGPT BTP et Claude BTP."
+            description="Guides appels d’offres, conducteur de travaux et maîtrise d’œuvre."
           />
-          <ul className="grid list-none gap-5 md:grid-cols-2 lg:gap-6">
+          <ul className="grid list-none gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {featuredVisible.map((guide) => (
               <li key={`featured-${guide.href}`} className="min-w-0">
                 <RessourceGuideLibraryCard guide={guide} variant="featured" />
@@ -87,10 +101,10 @@ export function RessourcesGuidesPdfLibrary({
           <RessourcesMaquetteSectionTitle
             id="ressources-all-guides-heading"
             title="Tous les guides et outils"
-            description="Consultez en ligne ou téléchargez directement — sans inscription."
+            description="Les autres ressources, regroupées par métier. Consultez en ligne ou téléchargez directement — sans inscription."
           />
           <span className="inline-flex items-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-1 text-sm font-semibold text-[#377CF3]">
-            {visible.length} ressource{visible.length > 1 ? 's' : ''}
+            {othersCount} ressource{othersCount > 1 ? 's' : ''}
           </span>
         </div>
 
@@ -101,7 +115,7 @@ export function RessourcesGuidesPdfLibrary({
           {hubQuery.trim() ? ` — recherche « ${hubQuery.trim()} »` : ''}
         </p>
 
-        {visible.length === 0 ? (
+        {othersCount === 0 && featuredVisible.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-200 bg-[#F8FAFC] px-6 py-12 text-center">
             <h3 className="font-medium text-slate-900">Aucun guide ne correspond à ces critères</h3>
             <p className="mt-2 text-sm text-slate-600">
@@ -122,11 +136,30 @@ export function RessourcesGuidesPdfLibrary({
             ) : null}
           </div>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-            {visible.map((guide) => (
-              <RessourceGuideLibraryCard key={guide.href} guide={guide} variant="row" />
+          othersCount === 0 ? (
+            <p className="text-sm text-slate-600">
+              Les guides correspondant à ces critères sont affichés dans « Les ressources à la une ».
+            </p>
+          ) : (
+          <div className="space-y-10">
+            {groupedVisible.map((group) => (
+              <section key={group.fonction.id} aria-labelledby={`guides-metier-${group.fonction.id}`}>
+                <h3
+                  id={`guides-metier-${group.fonction.id}`}
+                  className="font-display text-lg font-bold text-slate-900"
+                >
+                  {group.fonction.label}
+                </h3>
+                <p className="mt-1 max-w-3xl text-sm text-slate-600">{group.fonction.description}</p>
+                <div className="mt-4 grid gap-4 lg:grid-cols-3 lg:gap-5">
+                  {group.items.map((guide) => (
+                    <RessourceGuideLibraryCard key={guide.href} guide={guide} variant="row" />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
+          )
         )}
 
         <noscript>

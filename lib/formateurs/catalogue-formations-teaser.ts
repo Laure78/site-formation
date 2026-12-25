@@ -1,7 +1,7 @@
 /**
  * Teaser formateurs — page /formations uniquement (spécialité courte, sans dupliquer le hub).
  */
-import { getFormateursHubProfiles } from '@/lib/formateurs/get-formateurs';
+import { getEquipeFormateurs } from '@/lib/formateurs/equipe';
 import type { FormateurId, FormateurProfile } from '@/lib/formateurs/types';
 
 /** Spécialités courtes — alignées sur /formateurs (specialites / parcours), formulées pour le catalogue. */
@@ -14,7 +14,7 @@ export const FORMATEUR_CATALOGUE_TEASER_SPECIALTY: Record<FormateurId, string> =
 };
 
 export function getFormateursCatalogueTeaserProfiles(): readonly FormateurProfile[] {
-  return getFormateursHubProfiles();
+  return getEquipeFormateurs();
 }
 
 export function formateurCatalogueTeaserSpecialty(formateur: FormateurProfile): string {

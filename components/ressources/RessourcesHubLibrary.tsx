@@ -14,11 +14,10 @@ import {
   RESSOURCE_AUDIENCE_FILTERS,
   RESSOURCE_FORMAT_FILTERS,
   RESSOURCE_NEED_FILTERS,
-  RESSOURCES_HUB_INITIAL_VISIBLE,
-  RESSOURCES_HUB_LOAD_MORE_STEP,
   scoreRessourceSearch,
 } from '@/lib/ressources-catalog';
 import { LINKS } from '@/lib/internal-links';
+import { groupCatalogByMetier } from '@/lib/ressources-hub-utils';
 import { RessourcesMaquetteSectionTitle } from '@/components/ressources/RessourcesMaquetteSectionTitle';
 import { CtaVisio } from '@/components/CtaVisio';
 
@@ -191,7 +190,6 @@ export function RessourcesHubLibrary({
   const [audiences, setAudiences] = useState<Set<RessourceAudienceId>>(
     parsedInitial.audiences ?? new Set(),
   );
-  const [visibleCount, setVisibleCount] = useState(RESSOURCES_HUB_INITIAL_VISIBLE);
   const skipUrlSync = useRef(true);
 
   const filterState: FilterState = useMemo(
@@ -219,8 +217,7 @@ export function RessourcesHubLibrary({
       .map((item) => item.resource);
   }, [resources, query, needs, formats, audiences]);
 
-  const visible = filtered.slice(0, visibleCount);
-  const hasMore = filtered.length > visibleCount;
+  const grouped = useMemo(() => groupCatalogByMetier(filtered), [filtered]);
 
   const syncUrl = useCallback((state: FilterState) => {
     const next = buildUrlFromFilters(state);
@@ -238,10 +235,6 @@ export function RessourcesHubLibrary({
     }
     syncUrl(filterState);
   }, [filterState, syncUrl]);
-
-  useEffect(() => {
-    setVisibleCount(RESSOURCES_HUB_INITIAL_VISIBLE);
-  }, [query, needs, formats, audiences]);
 
   const toggleSet = <T,>(set: Set<T>, value: T, setter: (s: Set<T>) => void) => {
     const next = new Set(set);
@@ -303,7 +296,7 @@ export function RessourcesHubLibrary({
           <RessourcesMaquetteSectionTitle
             id="ressources-library-heading"
             title="Tutoriels, skills et outils"
-            description="Tutoriels étape par étape, skills Claude et outils pratiques. Les guides métier complets sont regroupés dans la section « Tous les guides et outils »."
+            description="Tutoriels, skills et outils regroupés par métier. Les guides métier complets sont dans la section « Tous les guides et outils »."
           />
           <span className="inline-flex w-fit items-center rounded-full border border-[#BFDBFE] bg-white px-3 py-1 text-sm font-semibold text-[#377CF3]">
             {resources.length} ressources
@@ -492,30 +485,28 @@ export function RessourcesHubLibrary({
           </div>
         ) : (
           <>
-            <ul className="mt-8 grid list-none gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {visible.map((resource) => (
-                <li key={resource.id}>
-                  <RessourceCard resource={resource} />
-                </li>
+            <div className="mt-8 space-y-10">
+              {grouped.map((group) => (
+                <section key={group.fonction.id} aria-labelledby={`library-metier-${group.fonction.id}`}>
+                  <h3
+                    id={`library-metier-${group.fonction.id}`}
+                    className={`font-display text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}
+                  >
+                    {group.fonction.label}
+                  </h3>
+                  <p className={`mt-1 max-w-3xl text-sm ${isDark ? 'text-white/75' : 'text-slate-600'}`}>
+                    {group.fonction.description}
+                  </p>
+                  <ul className="mt-4 grid list-none gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {group.items.map((resource) => (
+                      <li key={resource.id}>
+                        <RessourceCard resource={resource} headingLevel="h4" />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
-            {hasMore ? (
-              <div className="mt-8 text-center">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setVisibleCount((n) => n + RESSOURCES_HUB_LOAD_MORE_STEP)
-                  }
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-xl border px-6 py-2.5 text-sm font-semibold transition duration-200 motion-reduce:transition-none ${
-                    isDark
-                      ? 'border-white/25 bg-white/10 text-white hover:bg-white/15'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-[#377CF3]/40 hover:text-[#377CF3]'
-                  }`}
-                >
-                  Voir les {filtered.length} tutoriels ({filtered.length - visibleCount} restantes)
-                </button>
-              </div>
-            ) : null}
+            </div>
           </>
         )}
       </div>

@@ -139,7 +139,7 @@ export function getRessourcesGuidesByFonction(): readonly RessourceGuidesByFonct
 
 /**
  * Ordre d’affichage commercial — section hub `#guides-pdf` (« Tous les guides et outils »).
- * Les 4 premiers = ressources à la une.
+ * Les 3 ressources à la une sont listées dans `RESSOURCES_GUIDES_FEATURED_IDS`.
  */
 export const GUIDE_LIBRARY_DISPLAY_ORDER = [
   LINKS.guideConducteurTravauxIaBtp,
@@ -179,10 +179,9 @@ export function getGuidesLibraryEntries(): readonly RessourceGuideEntry[] {
 
 /** Identifiants stables (`guideIdFromHref`) — bloc « Ressources à la une » (`#guides-pdf`). */
 export const RESSOURCES_GUIDES_FEATURED_IDS = [
+  'guide-repondre-ao-btp-ofc-2026',
   'guide-conducteur-de-travaux',
   'guide-maitrise-oeuvre-ia',
-  'guide-chatgpt-btp',
-  'guide-claude-btp',
 ] as const;
 
 export function filterGuidesByCategory(

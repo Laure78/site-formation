@@ -11,6 +11,7 @@ import type { RessourceGuideEntry } from '@/lib/ressources-guides';
 import { GUIDE_LIBRARY_FILTERS } from '@/lib/ressources-guides';
 import type { GuideLibraryFilterId } from '@/lib/ressources-guides';
 import { getHubFeaturedGuides } from '@/lib/ressources-hub-utils';
+import { RessourceDownloadFollowupProvider } from '@/components/ressources/RessourceDownloadFollowup';
 
 type Props = {
   guides: readonly RessourceGuideEntry[];
@@ -31,7 +32,7 @@ export function RessourcesHubMain({ guides, libraryResources, initialSearch = ''
   };
 
   return (
-    <>
+    <RessourceDownloadFollowupProvider>
       <section
         aria-label="Recherche et filtres"
         className="border-b border-slate-100 bg-white py-6 md:py-8"
@@ -87,6 +88,6 @@ export function RessourcesHubMain({ guides, libraryResources, initialSearch = ''
         onHubQueryChange={setQuery}
         variant="default"
       />
-    </>
+    </RessourceDownloadFollowupProvider>
   );
 }

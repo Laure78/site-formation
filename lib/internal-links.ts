@@ -64,6 +64,7 @@ export const LINKS = {
   formateurManuelGomez: '/formateurs/manuel-g',
   formateurChristopheDelgery: '/formateurs/christophe-d',
   formateurLouisNdam: '/formateurs/louis-n',
+  formateurMarcDelcourt: '/formateurs/marc-d',
   /** Page preuve sociale — avis Google des clients BTP formés */
   avisClients: '/avis-clients',
   partenaires: '/partenaires',

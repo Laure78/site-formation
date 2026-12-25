@@ -398,7 +398,7 @@
   }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .zones { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .equipeFaces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .equipeFaces { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (max-width: 699px) {
   .formats > div + div { border-top: 1px solid var(--line); padding-top: 1.25rem; }

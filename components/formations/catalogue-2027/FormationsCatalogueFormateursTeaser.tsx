@@ -3,15 +3,13 @@ import { ArrowRight } from 'lucide-react';
 import { FormateurPortraitView } from '@/components/formateurs/FormateurPortrait';
 import {
   formateurCatalogueTeaserPortraitAlt,
-  formateurCatalogueTeaserSpecialty,
   getFormateursCatalogueTeaserProfiles,
 } from '@/lib/formateurs/catalogue-formations-teaser';
+import { getEquipeFormateurCarte } from '@/lib/formateurs/equipe';
 import { LINKS } from '@/lib/internal-links';
 
-const TEASER_LIMIT = 4;
-
 export function FormationsCatalogueFormateursTeaser() {
-  const formateurs = getFormateursCatalogueTeaserProfiles().slice(0, TEASER_LIMIT);
+  const formateurs = getFormateursCatalogueTeaserProfiles();
   if (formateurs.length === 0) return null;
 
   return (
@@ -30,10 +28,9 @@ export function FormationsCatalogueFormateursTeaser() {
         </p>
       </div>
 
-      <ul className="mt-8 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {formateurs.map((formateur) => {
-          const fullName = `${formateur.prenom} ${formateur.nom}`;
-          const specialty = formateurCatalogueTeaserSpecialty(formateur);
+          const carte = getEquipeFormateurCarte(formateur);
           const portrait =
             formateur.portrait.kind === 'photo'
               ? {
@@ -53,9 +50,21 @@ export function FormationsCatalogueFormateursTeaser() {
                   id={`catalogue-formateur-${formateur.id}-name`}
                   className="mt-3 font-display text-base font-bold leading-snug text-[#101936]"
                 >
-                  {fullName}
+                  {carte.nom}
                 </h3>
-                <p className="mt-1 flex-1 text-sm leading-snug text-slate-600">{specialty}</p>
+                <p className="mt-1 text-sm leading-snug text-slate-600">{carte.experienceBtp}</p>
+                <p className="mt-2 text-sm leading-snug text-slate-600">
+                  Formations animées : {carte.formationsAnimees.join(' · ') || 'Selon le programme'}
+                </p>
+                <p className="mt-1 text-sm leading-snug text-slate-600">Zone : {carte.zone}</p>
+                <p className="mt-3">
+                  <Link
+                    href={carte.profileHref}
+                    className="text-sm font-semibold text-[#377CF3] underline-offset-2 hover:underline"
+                  >
+                    Voir le profil
+                  </Link>
+                </p>
               </article>
             </li>
           );

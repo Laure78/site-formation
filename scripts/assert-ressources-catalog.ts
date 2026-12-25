@@ -15,7 +15,11 @@ import {
   getGuidesLibraryEntries,
   GUIDE_LIBRARY_DISPLAY_ORDER,
   RESSOURCES_GUIDES,
+  RESSOURCES_GUIDES_FEATURED_IDS,
 } from '../lib/ressources-guides';
+import { getHubFeaturedGuides } from '../lib/ressources-hub-utils';
+import { getRessourceFormationLink, getRessourceMetierId } from '../lib/ressources-formation';
+import { getFormationByCode } from '../data/formations';
 
 const catalog = getRessourcesCatalog();
 const counts = getRessourcesCounts();
@@ -26,6 +30,30 @@ assert.equal(new Set(catalog.map((r) => r.id)).size, catalog.length, 'ids dupliq
 assert.equal(counts.tutoriels, TUTOS.length, 'compteur tutoriels ≠ TUTOS');
 assert.ok(featured.length <= 3, 'plus de 3 featured');
 assert.ok(featured.length >= 1, 'aucun featured');
+assert.deepEqual(
+  [...RESSOURCES_GUIDES_FEATURED_IDS],
+  [
+    'guide-repondre-ao-btp-ofc-2026',
+    'guide-conducteur-de-travaux',
+    'guide-maitrise-oeuvre-ia',
+  ],
+  'à la une ≠ AO / CDT / MOE',
+);
+assert.equal(getHubFeaturedGuides().length, 3, 'hub à la une doit compter 3 guides');
+
+for (const entry of catalog) {
+  const formation = getRessourceFormationLink(
+    entry.id,
+    getRessourceMetierId({
+      id: entry.id,
+      audiences: entry.audiences,
+      needs: entry.needs,
+    }),
+  );
+  const catalogue = getFormationByCode(formation.code);
+  assert.ok(catalogue, `formation absente: ${entry.id}`);
+  assert.equal(formation.title, catalogue.titre, `nom catalogue ≠ titre: ${entry.id}`);
+}
 
 for (const entry of catalog) {
   assert.ok(entry.title.trim(), `titre manquant: ${entry.id}`);

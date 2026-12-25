@@ -1,9 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Download, ExternalLink, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ExternalLink, ShieldCheck } from 'lucide-react';
 import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import type { RessourceCatalogEntry } from '@/lib/ressources-catalog';
 import { getRessourcePrimaryCta } from '@/lib/ressources-catalog';
+import {
+  getRessourceFormationLink,
+  getRessourceMetierId,
+} from '@/lib/ressources-formation';
+import { RessourceFormationLink } from '@/components/ressources/RessourceFormationLink';
+import { RessourceDownloadLink } from '@/components/ressources/RessourceDownloadLink';
 import {
   OFC_CARD,
   OFC_CARD_STATIC,
@@ -42,6 +48,14 @@ export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardPr
   const primaryCta = getRessourcePrimaryCta(resource);
   const badgeLabel = FORMAT_BADGE[resource.resourceType] ?? resource.format;
   const isExternalView = resource.external;
+  const formation = getRessourceFormationLink(
+    resource.id,
+    getRessourceMetierId({
+      id: resource.id,
+      audiences: resource.audiences,
+      needs: resource.needs,
+    }),
+  );
 
   const titleLink = isExternalView ? (
     <ExternalLinkAnchor
@@ -124,6 +138,7 @@ export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardPr
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
           {resource.shortDescription}
         </p>
+        <RessourceFormationLink formation={formation} />
 
         {resource.audiences.length > 0 ? (
           <p className="mt-3 text-xs text-slate-500">
@@ -159,14 +174,12 @@ export function RessourceCard({ resource, headingLevel = 'h3' }: RessourceCardPr
         <div className="mt-5 space-y-2 border-t border-slate-100 pt-4">
           {primaryButton}
           {resource.downloadUrl && !resource.requiresRegistration ? (
-            <a
+            <RessourceDownloadLink
               href={resource.downloadUrl}
-              download
+              resourceId={resource.id}
+              label={resource.downloadLabel ?? 'Téléchargement direct'}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-[#377CF3]/40 hover:text-[#377CF3]"
-            >
-              <Download className="h-4 w-4 shrink-0" aria-hidden />
-              {resource.downloadLabel ?? 'Téléchargement direct'}
-            </a>
+            />
           ) : null}
         </div>
       </div>

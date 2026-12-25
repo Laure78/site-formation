@@ -251,11 +251,9 @@ const GUIDE_STATUS: Partial<Record<string, RessourceStatus>> = {
 };
 
 const FEATURED_IDS = new Set([
-  'appels-offres-btp',
-  'charte-ia-btp',
   'guide-repondre-ao-btp-ofc-2026',
   'guide-conducteur-de-travaux',
-  'guide-rh-btp-ia-ofc',
+  'guide-maitrise-oeuvre-ia',
 ]);
 
 function guideIdFromHref(href: string): string {
@@ -595,9 +593,9 @@ export const RESSOURCES_HUB_INTRO =
 
 /** Ressources du hero hub — ordre fixe, identifiants stables (catalogue unifié). */
 export const RESSOURCES_HUB_SPOTLIGHT_IDS = [
-  'appels-offres-btp',
   'guide-repondre-ao-btp-ofc-2026',
   'guide-conducteur-de-travaux',
+  'guide-maitrise-oeuvre-ia',
 ] as const;
 
 /** Phrase bénéfice hero — `promise` guide si disponible, sinon description hub. */

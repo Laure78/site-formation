@@ -13,6 +13,17 @@ export {
   CATALOGUE_FORMATEURS,
 } from '@/lib/formateurs/catalogue-formateurs-profiles';
 export { FORMATEUR_LAURE_OLIVIE, CONFIRMED_FORMATEURS } from '@/lib/formateurs/confirmed-profiles';
+export {
+  FORMATEURS_CHOIX_FORMATEUR,
+  FORMATEURS_SESSION_PHOTOS,
+  formateursZonesExactesLabel,
+  getEquipeFormateurCarte,
+  getEquipeFormateurs,
+  getEquipeFormateursCount,
+  getFormateursSessionPhotosPubliees,
+  type EquipeFormateurCarte,
+  type FormateurSessionPhoto,
+} from '@/lib/formateurs/equipe';
 export { isFormateurPublie } from '@/lib/formateurs/hub-display';
 export {
   formateurPublicProfileHref,

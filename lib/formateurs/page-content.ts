@@ -1,6 +1,7 @@
 import { LINKS } from '@/lib/internal-links';
 
 import { FORMATEURS_POSITIONNEMENT_INTRO } from '@/lib/positionnement-experience-btp';
+import { formateursZonesExactesLabel } from '@/lib/formateurs/equipe';
 
 /** Contenu éditorial — page institutionnelle /formateurs. */
 export const FORMATEURS_PAGE_HERO = {
@@ -32,7 +33,7 @@ export const FORMATEURS_INFO_STRIP = [
   { key: 'metier', label: 'Formations métier' },
   { key: 'cas', label: 'Cas concrets' },
   { key: 'presentiel', label: 'Présentiel' },
-  { key: 'idf', label: 'IDF · Lyon · Atlantique' },
+  { key: 'idf', label: formateursZonesExactesLabel() },
 ] as const;
 
 export const FORMATEURS_IA_TEAM_SECTION = {

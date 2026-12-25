@@ -11,7 +11,9 @@ import {
 import { JsonLd } from '@/components/JsonLd';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
-import { getFormateursHubProfiles } from '@/lib/formateurs';
+import { getEquipeFormateurs } from '@/lib/formateurs';
+import { FormateursChoixFormateurSection } from '@/components/formateurs/FormateursChoixFormateurSection';
+import { FormateursSessionPhotosSection } from '@/components/formateurs/FormateursSessionPhotosSection';
 import { formateurPublicProfileAbsoluteUrl } from '@/lib/formateurs/formateur-profile-href';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export default async function FormateursPage() {
-  const formateurs = getFormateursHubProfiles();
+  const formateurs = getEquipeFormateurs();
   const base = SITE_CONFIG.url.replace(/\/$/, '');
 
   const itemListSchema = {
@@ -101,6 +103,8 @@ export default async function FormateursPage() {
       <FormateursTrustStripSection />
       <TrustLogosBand />
       <FormateursDirectorySection formateurs={formateurs} />
+      <FormateursChoixFormateurSection />
+      <FormateursSessionPhotosSection />
       <FormateursNavyCtaSection />
       <FormateursRecrutementBandSection />
 

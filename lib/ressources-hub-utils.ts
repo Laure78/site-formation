@@ -1,9 +1,13 @@
 import {
   getGuidesLibraryEntries,
+  RESSOURCES_GUIDE_FONCTIONS,
   RESSOURCES_GUIDES_FEATURED_IDS,
   type GuideLibraryFilterId,
   type RessourceGuideEntry,
+  type RessourceGuideFonction,
 } from '@/lib/ressources-guides';
+import type { RessourceCatalogEntry } from '@/lib/ressources-catalog';
+import { getRessourceMetierId } from '@/lib/ressources-formation';
 
 function guideIdFromHref(href: string): string {
   return href
@@ -12,7 +16,7 @@ function guideIdFromHref(href: string): string {
     .replace(/\//g, '-');
 }
 
-/** Quatre guides « à la une » — ordre stable du hub. */
+/** Trois guides « à la une » — appels d’offres, conducteur de travaux, maîtrise d’œuvre. */
 export function getHubFeaturedGuides(): readonly RessourceGuideEntry[] {
   const guides = getGuidesLibraryEntries();
   const picked: RessourceGuideEntry[] = [];
@@ -65,4 +69,37 @@ export function filterGuidesHub(
     list = list.filter((g) => matchesGuideHubSearch(g, options.query));
   }
   return list;
+}
+
+export type RessourceMetierGroup<T> = {
+  readonly fonction: RessourceGuideFonction;
+  readonly items: readonly T[];
+};
+
+function groupsFromFonctions<T>(
+  items: readonly T[],
+  metierOf: (item: T) => RessourceGuideFonction['id'],
+): readonly RessourceMetierGroup<T>[] {
+  return RESSOURCES_GUIDE_FONCTIONS.map((fonction) => ({
+    fonction,
+    items: items.filter((item) => metierOf(item) === fonction.id),
+  })).filter((group) => group.items.length > 0);
+}
+
+export function groupGuidesByMetier(
+  guides: readonly RessourceGuideEntry[],
+): readonly RessourceMetierGroup<RessourceGuideEntry>[] {
+  return groupsFromFonctions(guides, (guide) => guide.fonctionId);
+}
+
+export function groupCatalogByMetier(
+  resources: readonly RessourceCatalogEntry[],
+): readonly RessourceMetierGroup<RessourceCatalogEntry>[] {
+  return groupsFromFonctions(resources, (resource) =>
+    getRessourceMetierId({
+      id: resource.id,
+      audiences: resource.audiences,
+      needs: resource.needs,
+    }),
+  );
 }

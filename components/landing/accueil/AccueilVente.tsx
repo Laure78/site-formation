@@ -7,7 +7,7 @@ import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
 import { contactDevisHref } from '@/lib/contact-href';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
-import { getFormateursHubIaProfiles } from '@/lib/formateurs';
+import { getEquipeFormateurs } from '@/lib/formateurs';
 import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
 import { LINKS } from '@/lib/internal-links';
 import { getAccueilZonesInterventionCartes } from '@/lib/service-areas';
@@ -24,7 +24,7 @@ const EXPERTISE_PAR_FORMATEUR = new Map(
 );
 
 function getAccueilEquipeFormateurs() {
-  const all = getFormateursHubIaProfiles();
+  const all = getEquipeFormateurs();
   const laure = all.find((formateur) => formateur.id === 'laure-olivie');
   const others = all.filter((formateur) => formateur.id !== 'laure-olivie');
   return laure ? [laure, ...others] : [...all];

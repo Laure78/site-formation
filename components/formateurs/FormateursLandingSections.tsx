@@ -145,7 +145,7 @@ export function FormateursTrustStripSection() {
       aria-label="Réassurance — formations métier, cas concrets, présentiel, zones"
     >
       <div className={`${OFC_SECTION_INNER}`}>
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
           {FORMATEURS_INFO_STRIP.map(({ key, label }) => {
             const Icon = TRUST_ICONS[key];
             return (
