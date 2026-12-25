@@ -694,6 +694,7 @@ export const LINKS = {
   blogIaRechercheBoiteMail: '/blog/ia-recherche-boite-mail',
   blogFormationIaInterIntraBtp: '/blog/formation-ia-inter-intra-btp',
   blogIaBtpParOuCommencer: '/blog/ia-btp-par-ou-commencer',
+  blogIaBatimentDirigeantsEquipes: '/blog/ia-batiment-dirigeants-equipes',
   blogIaTableauDeBordEcheancesBtp: '/blog/ia-tableau-de-bord-echeances-btp',
   blogIaRapportInterventionDoe: '/blog/ia-rapport-intervention-doe',
   blogIaDonneesChantierRgpd: '/blog/ia-donnees-chantier-rgpd',

@@ -29,7 +29,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-24';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-25';
 /** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
@@ -175,6 +175,8 @@ Hub : ${BASE}/blog
   - [ChatGPT ou Claude pour la MOE](${BASE}/blog/chatgpt-ou-claude-maitrise-oeuvre)
   - [Confidentialité données MOE](${BASE}/blog/ia-confidentialite-donnees-maitrise-oeuvre)
   - [Travaux modificatifs acquéreurs](${BASE}/blog/ia-travaux-modificatifs-acquereurs)
+- IA et management → ${BASE}/blog/categorie/ia-et-management
+  - [IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes](${BASE}/blog/ia-batiment-dirigeants-equipes)
 - Autres catégories : [RH](${BASE}/blog/categorie/rh-recrutement)
 
 

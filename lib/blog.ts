@@ -2079,6 +2079,7 @@ export const BLOG_CATEGORIES = {
   metiers: 'IA par métier',
   rh: 'RH & recrutement',
   productivite: 'Productivité & emails',
+  management: 'IA et management',
 } as const;
 
 export type BlogCategoryId = keyof typeof BLOG_CATEGORIES;
@@ -2197,6 +2198,7 @@ const BLOG_ARTICLE_CATEGORY_BY_SLUG: Partial<Record<string, BlogCategoryId>> = {
   'ia-recherche-boite-mail': 'productivite',
   'ia-tableau-de-bord-echeances-btp': 'productivite',
   'ia-rapport-intervention-doe': 'productivite',
+  'ia-batiment-dirigeants-equipes': 'management',
 };
 
 /** Détermine la catégorie d'un article à partir du slug */

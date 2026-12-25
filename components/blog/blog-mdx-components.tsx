@@ -15,6 +15,8 @@ import { BlogArticleValuePropsRow } from '@/components/blog/BlogArticleValueProp
 import { BlogArticleRessourcesTrio } from '@/components/blog/BlogArticleRessourcesTrio';
 import { BlogFormationsEquipeCta } from '@/components/blog/BlogFormationsEquipeCta';
 import { BlogFormationAssocieeMoe } from '@/components/blog/BlogFormationAssocieeMoe';
+import { BlogArticleShare } from '@/components/blog/BlogArticleShare';
+import { BlogArticleProjetCta } from '@/components/blog/BlogArticleProjetCta';
 import {
   ExempleRemboursementConstructys,
   PlafondsConstructys2027Tableau,
@@ -145,6 +147,8 @@ export function getBlogMdxComponents(): MDXComponents {
     BlogArticleRessourcesTrio,
     BlogFormationsEquipeCta,
     BlogFormationAssocieeMoe,
+    BlogArticleShare,
+    BlogArticleProjetCta,
     ExempleRemboursementConstructys,
     PlafondsConstructys2027Tableau,
     BlogMdxFigure,

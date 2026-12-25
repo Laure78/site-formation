@@ -110,6 +110,14 @@ const POOLS: Record<BlogCategoryId, PhotoKey[]> = {
     'formationEntreprise',
     'heroAccueilFormationIABtpEchange2026',
   ],
+  management: [
+    'blogFormationIaDansLeBtpSalle2026',
+    'blogBtpChantierEncadrement2026',
+    'blogFormationIaBtpHandshakeFlipchart2026',
+    'btpFormationSalleIntervention2026',
+    'heroAccueilFormationIABtpEchange2026',
+    'btpFormationBureauConseil2026',
+  ],
 };
 
 const DEFAULT_POOL: PhotoKey[] = [

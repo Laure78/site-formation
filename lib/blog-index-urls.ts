@@ -10,6 +10,7 @@ export const BLOG_CATEGORY_PATH_SLUGS: Record<BlogCategoryId, string> = {
   metiers: 'ia-par-metier',
   rh: 'rh-recrutement',
   productivite: 'productivite-emails',
+  management: 'ia-et-management',
 };
 
 const PATH_TO_ID = Object.fromEntries(

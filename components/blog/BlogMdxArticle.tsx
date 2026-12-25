@@ -47,6 +47,9 @@ export async function BlogMdxArticle({ slug, showTrustLogosBand = true }: Props)
     frontmatter.publishedAt,
     frontmatter.updatedAt
   );
+  const readingTimeLabel =
+    frontmatter.readingTime?.trim() ||
+    `${Math.max(1, Math.round(wordCount / 200))} min`;
   const sommaireItems = toc
     .filter((entry) => entry.depth === 2)
     .map((entry) => ({ label: entry.text, anchor: entry.id }));
@@ -147,16 +150,12 @@ export async function BlogMdxArticle({ slug, showTrustLogosBand = true }: Props)
                 {SITE_CONFIG.name}
               </Link>
             </address>
-            {frontmatter.readingTime ? (
-              <>
-                <span aria-hidden className="hidden sm:inline">
-                  ·
-                </span>
-                <span className="text-xs text-slate-400 sm:text-sm">
-                  Temps de lecture : {frontmatter.readingTime}
-                </span>
-              </>
-            ) : null}
+            <span aria-hidden className="hidden sm:inline">
+              ·
+            </span>
+            <span className="text-xs text-slate-400 sm:text-sm">
+              Temps de lecture : {readingTimeLabel}
+            </span>
           </div>
         </div>
 

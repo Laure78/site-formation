@@ -16,6 +16,8 @@ const BLOG_CRUMB_LABELS: Record<string, string> = {
   'formation-ia-inter-intra-btp': 'Formation IA session collective ou intra BTP',
   'subrogation-constructys-financement-formation-ia-btp-2026':
     'Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser',
+  'ia-batiment-dirigeants-equipes':
+    'IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes',
 };
 
 /** Libellés courts fil d’Ariane — sans importer `lib/cas-clients` (bundle client). */

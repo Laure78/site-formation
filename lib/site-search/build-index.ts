@@ -9,6 +9,8 @@
 import { createHash } from 'node:crypto';
 import { getAllArticles } from '@/lib/blog';
 import { getBlogArticleCanonicalPath } from '@/lib/blog-article-path';
+import { hasMdxBlogFile, readMdxBlogRaw } from '@/lib/blog-mdx-faq';
+import matter from 'gray-matter';
 import { getCasClientsOrdered, CAS_CLIENTS_HUB, casClientPath } from '@/lib/cas-clients';
 import { getFormationsCatalogue } from '@/lib/formations-catalogue-display';
 import { formationHref } from '@/data/formations';
@@ -156,6 +158,24 @@ function articleBody(article: ReturnType<typeof getAllArticles>[number]): {
       chunks.push(section.content.join(' '));
     }
     if (chunks.join(' ').length > 900) break;
+  }
+  if (chunks.length === 0 && hasMdxBlogFile(article.slug)) {
+    const raw = readMdxBlogRaw(article.slug);
+    if (raw) {
+      const { content } = matter(raw);
+      for (const line of content.split('\n')) {
+        const heading = /^#{2,3}\s+(.+)$/.exec(line.trim());
+        if (heading) headings.push(heading[1].replace(/\s+#+\s*$/, '').trim());
+      }
+      chunks.push(
+        content
+          .replace(/```[\s\S]*?```/g, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/[#>*_`[\]()]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim(),
+      );
+    }
   }
   return { headings: headings.join(' · '), body: chunks.join(' ') };
 }

@@ -1,7 +1,19 @@
 /**
  * Fil d'Ariane automatique à partir du chemin URL (libellés en français).
+ * Libellés catégories en local : ce module est importé côté client, sans `lib/blog.ts`.
  */
 export type AutoBreadcrumbCrumb = { name: string; path: string };
+
+const BLOG_CATEGORY_CRUMB_LABELS: Record<string, string> = {
+  'devis-chiffrage': 'Devis & chiffrage',
+  'appels-offres': "Appels d'offres",
+  'financement-opco': 'Financement OPCO',
+  'chatgpt-bonnes-pratiques': 'ChatGPT & bonnes pratiques',
+  'ia-par-metier': 'IA par métier',
+  'rh-recrutement': 'RH & recrutement',
+  'productivite-emails': 'Productivité & emails',
+  'ia-et-management': 'IA et management',
+};
 
 const EXACT: Record<string, string> = {
   '/formations': 'Formations',
@@ -56,7 +68,9 @@ export function autoBreadcrumbFromPathname(pathname: string): AutoBreadcrumbCrum
 
     if (seg === 'categorie' && parts[i + 1]) {
       acc += `/categorie/${parts[i + 1]}`;
-      items.push({ name: `Catégorie : ${humanizeSegment(parts[i + 1])}`, path: acc });
+      const categoryLabel =
+        BLOG_CATEGORY_CRUMB_LABELS[parts[i + 1]] ?? humanizeSegment(parts[i + 1]);
+      items.push({ name: `Catégorie : ${categoryLabel}`, path: acc });
       i += 1;
       continue;
     }

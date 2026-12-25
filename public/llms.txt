@@ -127,6 +127,8 @@ Hub : https://www.laureolivie.fr/blog
   - [ChatGPT ou Claude pour la MOE](https://www.laureolivie.fr/blog/chatgpt-ou-claude-maitrise-oeuvre)
   - [Confidentialité données MOE](https://www.laureolivie.fr/blog/ia-confidentialite-donnees-maitrise-oeuvre)
   - [Travaux modificatifs acquéreurs](https://www.laureolivie.fr/blog/ia-travaux-modificatifs-acquereurs)
+- IA et management → https://www.laureolivie.fr/blog/categorie/ia-et-management
+  - [IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes](https://www.laureolivie.fr/blog/ia-batiment-dirigeants-equipes)
 - Autres catégories : [RH](https://www.laureolivie.fr/blog/categorie/rh-recrutement)
 
 
@@ -140,4 +142,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-24
+Dernière mise à jour : 2026-12-25

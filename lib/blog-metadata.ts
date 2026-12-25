@@ -120,6 +120,8 @@ export function getBlogCategoryMetadata(
     rh: 'RH et recrutement BTP avec l’IA : offres d’emploi, annonces et sourcing. Guides Laure Olivié (OFC) pour les PME du bâtiment, Qualiopi, présentiel IDF.',
     productivite:
       'Productivité BTP avec l’IA : mails, Excel, relances, DOE et échéances. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio gratuite.',
+    management:
+      'IA et management BTP : adoption, dirigeants et retours d’équipes. Articles Laure Olivié, Qualiopi, présentiel Île-de-France. Visio découverte.',
   };
 
   const categoryDescription = categoryDescriptions[categoryId];
