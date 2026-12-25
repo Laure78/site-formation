@@ -33,6 +33,11 @@ const FORMATIONS_METIER_LINKS: readonly HeaderNavLink[] = [
     title: 'Formation IA dirigeant PME du bâtiment',
   },
   {
+    href: LINKS.formationIaRhResponsableFormationBtp,
+    label: 'RH et responsable formation',
+    title: 'Formation IA pour RH et responsables formation BTP',
+  },
+  {
     href: LINKS.formationIaAssistanteTravaux,
     label: 'Assistante travaux',
     title: 'Formation IA assistante travaux BTP',

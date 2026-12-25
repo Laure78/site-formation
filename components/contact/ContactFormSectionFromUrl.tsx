@@ -3,12 +3,24 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ContactFormSection } from '@/components/contact/ContactFormSection';
+import {
+  profilContactPrefillMessage,
+  profilContactRoleLabel,
+  sanitizeContactFormation,
+  sanitizeContactMetier,
+  sanitizeContactObjet,
+  sanitizeContactProfile,
+  sanitizeContactSrc,
+} from '@/lib/profils-contact-params';
 
 function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }) {
   const searchParams = useSearchParams();
-  const initialObjet = searchParams.get('objet');
-  const formationHint = searchParams.get('formation');
-  const initialMetier = searchParams.get('metier');
+  const initialObjet = sanitizeContactObjet(searchParams.get('objet'));
+  const formationHint = sanitizeContactFormation(searchParams.get('formation'));
+  const profile = sanitizeContactProfile(searchParams.get('profile'));
+  const src = sanitizeContactSrc(searchParams.get('src'));
+  const metierFromUrl = sanitizeContactMetier(searchParams.get('metier'));
+  const initialMetier = metierFromUrl ?? (profile ? profilContactRoleLabel(profile) : null);
   const initialLocation = searchParams.get('location');
   const initialParticipants = searchParams.get('participants');
   const initialFormat = searchParams.get('format');
@@ -31,7 +43,9 @@ function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }
       ]
         .filter(Boolean)
         .join('\n')
-    : null;
+    : profile
+      ? profilContactPrefillMessage(profile)
+      : null;
 
   return (
     <ContactFormSection
@@ -40,6 +54,8 @@ function ContactFormSectionInner({ density }: { density: 'default' | 'compact' }
       initialMetier={initialMetier}
       initialLocation={initialLocation}
       initialMessage={initialMessage}
+      initialProfile={profile}
+      initialSrc={src}
       initialParticipants={initialParticipants}
       initialFormat={initialFormat}
       simulateurSlug={simulateurSlug}

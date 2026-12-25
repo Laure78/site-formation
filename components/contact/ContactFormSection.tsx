@@ -12,6 +12,8 @@ type Props = {
   initialFormat?: string | null;
   simulateurSlug?: string | null;
   simulateurDuree?: string | null;
+  initialProfile?: string | null;
+  initialSrc?: string | null;
   /** Mise en page compacte — page Contact au-dessus du fold. */
   density?: 'default' | 'compact';
 };
@@ -27,9 +29,11 @@ export function ContactFormSection({
   initialFormat,
   simulateurSlug,
   simulateurDuree,
+  initialProfile,
+  initialSrc,
   density = 'default',
 }: Props) {
-  const key = `${initialObjet ?? 'devis'}-${formationHint ?? ''}-${initialMetier ?? ''}-${initialLocation ?? ''}-${simulateurSlug ?? ''}-${initialParticipants ?? ''}`;
+  const key = `${initialObjet ?? 'devis'}-${formationHint ?? ''}-${initialMetier ?? ''}-${initialLocation ?? ''}-${simulateurSlug ?? ''}-${initialParticipants ?? ''}-${initialProfile ?? ''}`;
   return (
     <ContactForm
       key={key}
@@ -42,6 +46,8 @@ export function ContactFormSection({
       initialFormat={initialFormat}
       simulateurSlug={simulateurSlug}
       simulateurDuree={simulateurDuree}
+      initialProfile={initialProfile}
+      initialSrc={initialSrc}
       density={density}
     />
   );

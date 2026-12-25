@@ -54,6 +54,8 @@ type ContactFormProps = {
   initialFormat?: string | null;
   simulateurSlug?: string | null;
   simulateurDuree?: string | null;
+  initialProfile?: string | null;
+  initialSrc?: string | null;
   messagePlaceholder?: string | null;
   needExample?: string | null;
   density?: 'default' | 'compact';
@@ -71,6 +73,8 @@ export function ContactForm({
   initialFormat,
   simulateurSlug,
   simulateurDuree,
+  initialProfile,
+  initialSrc,
   messagePlaceholder,
   needExample,
   density = 'default',
@@ -128,6 +132,7 @@ export function ContactForm({
   useEffect(() => {
     const ta = messageRef.current;
     if (!ta || initialMessage == null) return;
+    if (ta.value.trim()) return;
     ta.value = initialMessage;
   }, [initialMessage]);
 
@@ -163,6 +168,8 @@ export function ContactForm({
       formationHint: formationHintParam || fd.get('formationHint') || '',
       simulateurSlug: simulateurSlug || fd.get('simulateurSlug') || '',
       simulateurDuree: simulateurDuree || fd.get('simulateurDuree') || '',
+      profile: initialProfile || fd.get('profile') || '',
+      src: initialSrc || fd.get('src') || '',
       website: fd.get('website') || '',
       fax: fd.get('fax') || '',
       formStartedAt: formStartedAtRef.current,
@@ -596,6 +603,8 @@ export function ContactForm({
         {formationHintParam ? (
           <input type="hidden" name="formationHint" value={formationHintParam} />
         ) : null}
+        {initialProfile ? <input type="hidden" name="profile" value={initialProfile} /> : null}
+        {initialSrc ? <input type="hidden" name="src" value={initialSrc} /> : null}
 
         <p className="text-xs leading-relaxed text-[#64748B]">
           {CONTACT_FORM_RGPD_NOTICE.replace(' Consultez la politique de confidentialité.', '')}{' '}

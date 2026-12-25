@@ -51,6 +51,8 @@ function buildNotificationHtml(
     ['Période envisagée', data.period],
     ['Formation / thème', data.formationTheme],
     ['Formation évoquée (URL)', data.formationHint],
+    ['Profil (parcours)', data.profile],
+    ['Source (src)', data.src],
     ['Budget recalculé (simulateur)', data.simulateurBudgetServeur],
   ];
   const optionalRows = optionalFields

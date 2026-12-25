@@ -43,6 +43,7 @@ import {
 } from '@/lib/formation-ia-conducteur-de-travaux-landing';
 import { contactDevisHref } from '@/lib/contact-href';
 import { LINKS } from '@/lib/internal-links';
+import { ProfilLandingComplements } from '@/components/profils/ProfilLandingComplements';
 import { ApplicationsMetierBtpCompact } from '@/components/applications-btp/ApplicationsMetierBtpCompact';
 import { APPLICATIONS_METIER_BTP_PAR_PAGE } from '@/lib/applications-metier-btp';
 import { createPageMetadata } from '@/lib/seo';
@@ -344,6 +345,20 @@ export default function FormationIaConducteurDeTravauxPage() {
             <FormateurIntervenantBlock formationCode="NIV-03" title="Qui forme ?" />
             <FormationPartenairesMention className="mt-8" />
           </section>
+
+          <p className="mt-10 text-slate-600 leading-relaxed">
+            Vous êtes chargé d’affaires ? Voir aussi la{' '}
+            <Link href={LINKS.formationChargeAffairesBtp} className="font-medium text-[#377CF3] underline hover:no-underline">
+              formation IA chargé d’affaires BTP
+            </Link>
+            .
+          </p>
+
+          <ProfilLandingComplements
+            profile="conducteur-travaux"
+            src="page-conducteur"
+            variant="formations-cta"
+          />
 
           <section id="faq" className="scroll-mt-24 mt-14">
             <h2 className={METIER_H2}>Questions fréquentes</h2>

@@ -33,6 +33,7 @@ import { isParcoursMetiers2027Visible } from '@/lib/parcours-metiers-2027-visibi
 import { LaureOlivieFormationPortrait } from '@/components/laure-olivie/LaureOlivieFormationPortrait';
 import { MetierIdfPresentielLine } from '@/components/formation-ia-metier/MetierIdfPresentielLine';
 import { VousEtesPlutotEncart } from '@/components/landing/VousEtesPlutotEncart';
+import { ProfilLandingComplements } from '@/components/profils/ProfilLandingComplements';
 
 import { RenvoiFicheCatalogue } from '@/components/qualiopi/RenvoiFicheCatalogue';
 import { ParcoursEncadrerIaBlock } from '@/components/formations/ParcoursEncadrerIaBlock';
@@ -502,6 +503,12 @@ export default function FormationIaDirigeantPmeBtpPage() {
             </footer>
           </blockquote>
         </section>
+
+        <ProfilLandingComplements
+          profile="dirigeant-pme-btp"
+          src="page-dirigeant-pme"
+          variant="formations-cta"
+        />
 
         <section id="faq" className="scroll-mt-24 mt-14">
           <h2 className={METIER_H2}>FAQ — PME du BTP et IA</h2>

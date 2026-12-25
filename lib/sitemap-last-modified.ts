@@ -120,7 +120,7 @@ export function getBlogArticleLastModified(article: BlogArticle): Date {
 }
 
 const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
-  '/': ['app/page.tsx'],
+  '/': ['app/page.tsx', 'lib/profils-ia-btp.ts', 'components/profils/ProfileSelector.tsx'],
   '/formations': ['app/formations/page.tsx', 'src/data/formations.ts'],
   '/parcours-metiers': ['app/parcours-metiers/page.tsx', 'lib/parcours-metiers-orientation.ts'],
   '/a-propos': ['app/a-propos/page.tsx'],
@@ -162,6 +162,12 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'app/formation-ia-conducteur-de-travaux/page.tsx',
     'lib/formation-ia-conducteur-de-travaux-b1-content.ts',
     'lib/formation-ia-conducteur-de-travaux-landing.ts',
+    'lib/profils-ia-btp.ts',
+  ],
+  '/formation-ia-rh-responsable-formation-btp': [
+    'app/formation-ia-rh-responsable-formation-btp/page.tsx',
+    'lib/formation-ia-rh-responsable-formation-btp-config.ts',
+    'lib/profils-ia-btp.ts',
   ],
   '/formation-ia-conducteur-de-travaux-btp': [
     'app/formation-ia-conducteur-de-travaux-btp/page.tsx',

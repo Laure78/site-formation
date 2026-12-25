@@ -14,6 +14,8 @@ export type ContactDevisHrefOptions = {
   objet?: string | null;
   /** Valeur `FORMATION_LOCATION_OPTIONS` (`nantes`, `paris-idf`…) ou libellé. */
   location?: string | null;
+  /** Identifiant de profil non personnel (`dirigeant-pme-btp`, etc.). */
+  profile?: string | null;
 };
 
 function appendEncoded(parts: string[], key: string, value: string | null | undefined): void {
@@ -31,6 +33,7 @@ export function contactDevisHref(opts: ContactDevisHrefOptions = {}): string {
   appendEncoded(parts, 'metier', opts.metier);
   appendEncoded(parts, 'src', opts.src);
   appendEncoded(parts, 'location', opts.location);
+  appendEncoded(parts, 'profile', opts.profile);
   return `${LINKS.contact}?${parts.join('&')}#${CONTACT_FORM_ID}`;
 }
 
@@ -50,5 +53,6 @@ export function contactDevisHrefFromSearchParams(
     metier: overrides.metier ?? searchParams.get('metier'),
     src: overrides.src ?? searchParams.get('src'),
     location: overrides.location ?? searchParams.get('location'),
+    profile: overrides.profile ?? searchParams.get('profile'),
   });
 }

@@ -88,6 +88,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [Formation IA BTP Lyon](${BASE}/formation-ia-btp-lyon) : intra-entreprise sur demande, présentiel dans vos locaux.
 - [Formation IA BTP Bordeaux](${BASE}/formation-ia-btp-bordeaux) : intra-entreprise sur demande, présentiel dans vos locaux.
 - [Formation IA intra-entreprise BTP](${BASE}/formation-ia-intra-entreprise-btp) : organisation d’une session dédiée à une même entreprise.
+- [Formation IA RH et responsable formation BTP](${BASE}/formation-ia-rh-responsable-formation-btp) : plan de formation par métier et par niveau, sessions collectives ou intra en présentiel.
 - [Fondamentaux de l'intelligence artificielle](${BASE}/formations/ia-batiment-travaux-publics) : niveau débutant 4 h (bases IA).
 - [Formation IA travaux publics](${BASE}/formation-ia-travaux-publics) : angle TP, VRD et génie civil.
 - [Formation IA construction](${BASE}/formation-ia-construction) : secteur de la construction (EG, MOE, BET, économistes).

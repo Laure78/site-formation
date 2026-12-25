@@ -175,6 +175,7 @@ const METIER_TITLES: Record<string, string> = {
   [LINKS.formationAO]: "Formation IA appels d'offres BTP",
   '/formation-ia-dirigeant-btp': 'Formation IA direction d’entreprise BTP',
   '/formation-ia-dirigeant-pme-btp': 'Formation IA pour les PME du BTP',
+  '/formation-ia-rh-responsable-formation-btp': 'Formation IA RH et responsable formation BTP',
   '/formation-ia-charge-affaires-btp': 'Formation IA chargé d\'affaires',
   '/formation-ia-assistante-administrative-btp': 'Formation IA assistante administrative & gestion BTP',
   '/formation-ia-assistante-travaux': 'Formation IA assistante travaux',
