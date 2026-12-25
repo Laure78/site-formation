@@ -13,6 +13,8 @@ export const LINKS = {
   // Tier 1 — Pages principales
   home: '/',
   formations: '/formations',
+  /** Simulateur de coût de formation IA BTP — estimation indicative. */
+  simulateurCoutFormation: '/simulateur-cout-formation-ia-btp',
   /** Calendrier public — sessions collectives confirmées (présentiel IDF). */
   datesEtLieux: '/dates-et-lieux',
   /** Pilier SEO — formation IA BTP (ex-hub `/formation-ia` → 301) */
@@ -684,6 +686,7 @@ export const LINKS = {
   blogIaRechercheBoiteMail: '/blog/ia-recherche-boite-mail',
   blogFormationIaInterIntraBtp: '/blog/formation-ia-inter-intra-btp',
   blogIaBtpParOuCommencer: '/blog/ia-btp-par-ou-commencer',
+  blogIaBatimentDirigeantsEquipes: '/blog/ia-batiment-dirigeants-equipes',
   blogIaTableauDeBordEcheancesBtp: '/blog/ia-tableau-de-bord-echeances-btp',
   blogIaRapportInterventionDoe: '/blog/ia-rapport-intervention-doe',
   blogIaDonneesChantierRgpd: '/blog/ia-donnees-chantier-rgpd',

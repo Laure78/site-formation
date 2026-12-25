@@ -189,6 +189,17 @@ function collectDocuments(): SiteSearchDocument[] {
   });
 
   pushDoc(docs, {
+    id: 'page-simulateur-cout',
+    title: 'Simulateur de tarif formation IA BTP',
+    description:
+      'Estimer le budget pédagogique d’une formation IA BTP selon le programme, la durée et l’effectif.',
+    href: LINKS.simulateurCoutFormation,
+    kind: 'outil',
+    keywords: 'simulateur tarif cout formation ia btp budget',
+    geo: 'Île-de-France',
+  });
+
+  pushDoc(docs, {
     id: 'page-chatgpt',
     title: FORMATION_CHATGPT_BTP_CONFIG.h1,
     description: FORMATION_CHATGPT_BTP_CONFIG.seo.description,

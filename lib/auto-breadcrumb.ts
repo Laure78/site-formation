@@ -5,6 +5,7 @@ export type AutoBreadcrumbCrumb = { name: string; path: string };
 
 const EXACT: Record<string, string> = {
   '/formations': 'Formations',
+  '/simulateur-cout-formation-ia-btp': 'Simulateur de tarif',
   '/contact': 'Contact',
   '/blog': 'Blog',
   '/a-propos': 'À propos',

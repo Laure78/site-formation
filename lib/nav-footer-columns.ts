@@ -107,6 +107,11 @@ const NAV_FOOTER_COL_FORMATIONS_CATALOGUE: readonly NavFooterItem[] = [
     label: 'Formation IA intra-entreprise',
     title: 'Formation IA intra-entreprise BTP',
   },
+  {
+    href: LINKS.simulateurCoutFormation,
+    label: 'Simulateur de tarif',
+    title: 'Estimer le coût d’une formation IA BTP',
+  },
 ];
 
 export function getNavFooterColFormations(at: Date = new Date()): readonly NavFooterItem[] {

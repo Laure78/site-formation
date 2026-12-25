@@ -161,7 +161,13 @@ export const RESSOURCES_THEMATIC_BLOCKS: readonly RessourceThematicBlock[] = [
       { label: 'Diagnostic IA BTP (gratuit)', href: LINKS.diagnostic },
       { label: 'Tutoriel landing — Skill IA conducteur', href: LINKS.blogGuideSkillIaConducteurTravaux },
     ],
-    articles: [{ label: 'Guide — formation IA pour le BTP (article long)', href: LINKS.blogFormationIaBtpGuide2026 }],
+    articles: [
+      { label: 'Guide — formation IA pour le BTP (article long)', href: LINKS.blogFormationIaBtpGuide2026 },
+      {
+        label: 'IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes',
+        href: LINKS.blogIaBatimentDirigeantsEquipes,
+      },
+    ],
     blogCategory: 'financement',
   },
 ];
@@ -176,6 +182,7 @@ export function ressourcesBlogCategoryCta(category: BlogCategoryId): string {
     metiers: 'Tous les articles — IA par métier',
     rh: 'Tous les articles — RH & recrutement',
     productivite: 'Tous les articles — emails & productivité',
+    management: 'Tous les articles — IA et management',
   };
   return labels[category];
 }

@@ -14,6 +14,8 @@ import { BlogArticleValuePropsRow } from '@/components/blog/BlogArticleValueProp
 import { BlogArticleRessourcesTrio } from '@/components/blog/BlogArticleRessourcesTrio';
 import { BlogFormationsEquipeCta } from '@/components/blog/BlogFormationsEquipeCta';
 import { BlogFormationAssocieeMoe } from '@/components/blog/BlogFormationAssocieeMoe';
+import { BlogArticleShare } from '@/components/blog/BlogArticleShare';
+import { BlogArticleProjetCta } from '@/components/blog/BlogArticleProjetCta';
 import {
   SKILL_CHATGPT_EDITOR_EXAMPLE,
   SKILL_CR_PLOMBERIE_EXAMPLE,
@@ -133,6 +135,8 @@ export function getBlogMdxComponents(): MDXComponents {
     BlogArticleRessourcesTrio,
     BlogFormationsEquipeCta,
     BlogFormationAssocieeMoe,
+    BlogArticleShare,
+    BlogArticleProjetCta,
     BlogMdxFigure,
     table: (props) => (
       <div className="my-6 overflow-x-auto rounded-xl border border-slate-200">

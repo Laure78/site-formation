@@ -14,6 +14,8 @@ import { getFormationIaEntry } from '@/lib/seo-formation-ia-hub-data';
 /** Libellés fil d’Ariane blog — slug conservé, libellé public sans jargon. */
 const BLOG_CRUMB_LABELS: Record<string, string> = {
   'formation-ia-inter-intra-btp': 'Formation IA session collective ou intra BTP',
+  'ia-batiment-dirigeants-equipes':
+    'IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes',
 };
 
 /** Libellés courts fil d’Ariane — sans importer `lib/cas-clients` (bundle client). */

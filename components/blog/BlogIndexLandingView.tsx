@@ -88,6 +88,7 @@ const CATEGORY_FILTER_ICONS: Record<BlogCategoryId, typeof FileText> = {
   metiers: HardHat,
   rh: Users,
   productivite: Mail,
+  management: Users,
 };
 
 export type BlogIndexLandingViewProps = {

@@ -65,6 +65,8 @@ const BLOG_CATEGORY_INTROS: Record<BlogCategoryId, string> = {
   metiers:
     'Usages IA par métier : conducteurs de travaux, MOE, AMO et entreprises spécialisées du BTP.',
   rh: 'Recrutement et RH dans le BTP : annonces, sourcing et organisation assistés par l’IA.',
+  management:
+    'Dirigeants, retours d’équipes et adoption de l’IA : ce que le management change dans les entreprises du BTP.',
 };
 
 export type BlogIndexViewProps = {

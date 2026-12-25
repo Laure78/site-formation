@@ -29,7 +29,7 @@ import { LINKS } from '@/lib/internal-links';
 const BASE = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 
 /** Date ISO (YYYY-MM-DD) — mettre à jour à chaque modification de ce fichier. */
-export const LLMS_TXT_LAST_UPDATED = '2026-12-21';
+export const LLMS_TXT_LAST_UPDATED = '2026-12-25';
 /** @note blog FAQ prospects — synchroniser la sélection ci-dessous à chaque lot. */
 
 export function buildLlmsTxtContent(): string {
@@ -102,6 +102,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 - [IA et appels d'offres BTP](${BASE}/blog/ia-memoire-technique-appel-offres-guide-2026) : guide DCE et mémoire technique.
 
 ## Pages clés
+- [Simulateur de tarif formation IA BTP](${BASE}${LINKS.simulateurCoutFormation}) : estimation indicative du budget pédagogique selon le programme, la durée et le nombre de participants. Présentiel. Le devis confirme le montant.
 - [Guide IA BTP gratuit](${BASE}${LINKS.guideIaBtp}) : guide de ${GUIDE_IA_BTP.pages} pages, ${GUIDE_IA_BTP.casPratiques} cas pratiques, ${GUIDE_IA_BTP.consignes} prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](${BASE}${LINKS.pdfGuideIaBtp})
 - [Cas clients formation IA BTP](${BASE}/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France
@@ -166,6 +167,8 @@ Hub : ${BASE}/blog
   - [ChatGPT ou Claude pour la MOE](${BASE}/blog/chatgpt-ou-claude-maitrise-oeuvre)
   - [Confidentialité données MOE](${BASE}/blog/ia-confidentialite-donnees-maitrise-oeuvre)
   - [Travaux modificatifs acquéreurs](${BASE}/blog/ia-travaux-modificatifs-acquereurs)
+- IA et management → ${BASE}/blog/categorie/ia-et-management
+  - [IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes](${BASE}/blog/ia-batiment-dirigeants-equipes)
 - Autres catégories : [RH](${BASE}/blog/categorie/rh-recrutement)
 
 

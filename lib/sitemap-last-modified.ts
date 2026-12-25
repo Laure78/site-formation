@@ -435,6 +435,12 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/blog/ia-recherche-boite-mail': ['content/blog/ia-recherche-boite-mail.mdx'],
   '/blog/formation-ia-inter-intra-btp': ['content/blog/formation-ia-inter-intra-btp.mdx'],
   '/blog/ia-btp-par-ou-commencer': ['content/blog/ia-btp-par-ou-commencer.mdx'],
+  '/blog/ia-batiment-dirigeants-equipes': ['content/blog/ia-batiment-dirigeants-equipes.mdx'],
+  '/simulateur-cout-formation-ia-btp': [
+    'app/simulateur-cout-formation-ia-btp/page.tsx',
+    'lib/simulateur-cout/copy.ts',
+    'lib/simulateur-cout/catalogue.ts',
+  ],
   '/blog/ia-tableau-de-bord-echeances-btp': [
     'content/blog/ia-tableau-de-bord-echeances-btp.mdx',
   ],

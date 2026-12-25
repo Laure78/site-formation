@@ -41,6 +41,8 @@ export type BlogMdxFrontmatter = {
   updatedAt?: string;
   cover: string;
   coverAlt: string;
+  /** Image Open Graph 1200×630 si distincte de la couverture. */
+  ogImage?: string;
   keywords: string[];
   readingTime?: string;
   /** FAQ structurée — source JSON-LD FAQPage */
@@ -119,7 +121,7 @@ export function buildMdxBlogMetadata(slug: string, pathOverride?: string): Metad
   const fm = getMdxFrontmatter(slug);
   if (!fm) return null;
   const path = pathOverride ?? getBlogArticleCanonicalPathFromMdx(fm);
-  const coverUrl = resolveMdxCoverUrl(fm.cover);
+  const coverUrl = resolveMdxCoverUrl(fm.ogImage?.trim() || fm.cover);
   const metaTitle = fm.seoTitle ?? fm.title;
   const ogImageAlt =
     fm.coverAlt?.trim()
@@ -222,6 +224,7 @@ export const BLOG_MDX_INLINE_COVER_SLUGS = new Set([
   'ia-opr-levee-reserves',
   'chatgpt-ou-claude-maitrise-oeuvre',
   'cours-gratuits-claude-ai-conducteur-travaux-pme-btp',
+  'ia-batiment-dirigeants-equipes',
 ]);
 
 export function shouldShowMdxInlineCover(slug: string): boolean {

@@ -54,6 +54,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 - [IA et appels d'offres BTP](https://www.laureolivie.fr/blog/ia-memoire-technique-appel-offres-guide-2026) : guide DCE et mémoire technique.
 
 ## Pages clés
+- [Simulateur de tarif formation IA BTP](https://www.laureolivie.fr/simulateur-cout-formation-ia-btp) : estimation indicative du budget pédagogique selon le programme, la durée et le nombre de participants. Présentiel. Le devis confirme le montant.
 - [Guide IA BTP gratuit](https://www.laureolivie.fr/ressources/guide-ia-btp) : guide de 27 pages, 9 cas pratiques, 31 prompts ChatGPT et Claude pour les entreprises du BTP (décembre 2026)
 - [Guide IA BTP (PDF)](https://www.laureolivie.fr/guides/guide-ia-btp-laure-olivie.pdf)
 - [Cas clients formation IA BTP](https://www.laureolivie.fr/cas-clients) : 9 cas anonymisés (MOE, MOEX, étanchéité, patrimoine, gros œuvre, administratif, bases IA, CPB·FFB, FFB) + études de cas FFB/CSFE et CR chantier, présentiel Île-de-France
@@ -118,6 +119,8 @@ Hub : https://www.laureolivie.fr/blog
   - [ChatGPT ou Claude pour la MOE](https://www.laureolivie.fr/blog/chatgpt-ou-claude-maitrise-oeuvre)
   - [Confidentialité données MOE](https://www.laureolivie.fr/blog/ia-confidentialite-donnees-maitrise-oeuvre)
   - [Travaux modificatifs acquéreurs](https://www.laureolivie.fr/blog/ia-travaux-modificatifs-acquereurs)
+- IA et management → https://www.laureolivie.fr/blog/categorie/ia-et-management
+  - [IA dans le bâtiment : ce que les dirigeants ont à apprendre de leurs équipes](https://www.laureolivie.fr/blog/ia-batiment-dirigeants-equipes)
 - Autres catégories : [RH](https://www.laureolivie.fr/blog/categorie/rh-recrutement)
 
 
@@ -131,4 +134,4 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
 Visio découverte gratuite (30 min) : https://www.laureolivie.fr/prendre-rdv
 
-Dernière mise à jour : 2026-12-21
+Dernière mise à jour : 2026-12-25
