@@ -151,12 +151,6 @@ function ResultatPanel({
               {formatEuroHtFromCentimes(resultat.aide.resteAChargeCentimes ?? 0)}
             </p>
           )}
-          {resultat.aide.millesime != null && resultat.aide.opco ? (
-            <p className="text-[#42526b]">
-              Barème {resultat.aide.opco} {resultat.aide.millesime}
-              {resultat.aide.opco === 'Atlas' ? ' — critères 2027 à confirmer' : ''}
-            </p>
-          ) : null}
           {resultat.aide.formule ? (
             <details className="mt-2 text-sm text-[#334155]">
               <summary className="cursor-pointer font-semibold text-[#0b1f4d]">
@@ -178,12 +172,6 @@ function ResultatPanel({
               </Link>
             ) : null}
           </p>
-          {resultat.aide.millesime != null && resultat.aide.opco ? (
-            <p className="text-[#42526b]">
-              Barème {resultat.aide.opco} {resultat.aide.millesime}
-              {resultat.aide.opco === 'Atlas' ? ' — critères 2027 à confirmer' : ''}
-            </p>
-          ) : null}
         </div>
       ) : null}
 
@@ -621,7 +609,9 @@ export function FormationCostCalculator({
                   onChange={(event) => {
                     const next = event.target.value as SimulateurActivite | '';
                     setActivite(next === '' ? null : next);
-                    setBudgetOpcoSaisie('0');
+                    if (!budgetOpcoDejaUtiliseAutorise(next === '' ? null : next)) {
+                      setBudgetOpcoSaisie('0');
+                    }
                   }}
                 >
                   <option value="">Choisir une activité</option>

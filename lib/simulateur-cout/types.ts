@@ -86,7 +86,7 @@ export type SimulateurAideStatut =
   | 'pas_estimation'
   | 'autre';
 
-export type SimulateurPlafondAide = 'budget' | 'horaire' | 'heure_groupe' | 'budget_annuel';
+export type SimulateurPlafondAide = 'budget' | 'horaire' | 'jour_groupe' | 'budget_annuel';
 
 export type SimulateurAideResultat = {
   readonly statut: SimulateurAideStatut;

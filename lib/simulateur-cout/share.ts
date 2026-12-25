@@ -89,7 +89,7 @@ export function buildDirectionShareText(resultat: SimulateurResultat, origin = S
   if (resultat.activite && resultat.effectifEntreprise) {
     lignes.push(`Prise en charge estimée : ${aideShareLabel(resultat)}`);
     lignes.push(`Reste à charge estimé : ${resteShareLabel(resultat)}`);
-    lignes.push(resultat.aide.mentionBareme ?? SIMULATEUR_OPCO_MENTION);
+    lignes.push(SIMULATEUR_OPCO_MENTION);
     if (resultat.aide.mentionDepot) lignes.push(resultat.aide.mentionDepot);
   } else {
     lignes.push(

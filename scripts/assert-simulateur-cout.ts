@@ -128,8 +128,8 @@ assertCas({
   activite: 'batiment',
   effectif: '5-10',
   tarif: 1200,
-  aide: 480,
-  reste: 720,
+  aide: 768,
+  reste: 432,
 });
 assertCas({
   label: 'Bâtiment 11-24 intra 14 h 5 pers.',
@@ -172,11 +172,11 @@ assertCas({
   activite: 'travaux-publics',
   effectif: '25-49',
   tarif: 7440,
-  aide: 3500,
-  reste: 3940,
+  aide: 4000,
+  reste: 3440,
 });
 assertCas({
-  label: 'TP 25-49 intra 14 h 12 pers. déjà 3000',
+  label: 'TP 25-49 intra 14 h 12 pers. déjà 3500',
   dureeHeures: 14,
   participants: 12,
   modalite: 'intra',
@@ -185,7 +185,7 @@ assertCas({
   tarif: 7440,
   aide: 500,
   reste: 6940,
-  dejaUtilise: 3000,
+  dejaUtilise: 3500,
 });
 assertCas({
   label: 'Atlas 1486 5-10 intra 14 h 5 pers.',
@@ -256,26 +256,6 @@ assert.equal(apresChangementFormat.tarifParticipantCentimes, 15000);
 assert.equal(euros(apresChangementFormat.budgetCentimes), 1200);
 assert.notEqual(apresChangementFormat.tarifParticipantCentimes, niv02.tarifParticipantCentimes);
 
-const batimentMillesime = calc({
-  dureeHeures: 4,
-  participants: 8,
-  modalite: 'intra',
-  activite: 'batiment',
-  effectifEntreprise: '5-10',
-});
-assert.equal(batimentMillesime.aide.millesime, 2027);
-assert.match(batimentMillesime.aide.mentionBareme ?? '', /barème Constructys 2027/);
-
-const atlasMillesime = calc({
-  dureeHeures: 7,
-  participants: 5,
-  modalite: 'intra',
-  activite: 'bureau-etudes',
-  effectifEntreprise: '5-10',
-});
-assert.equal(atlasMillesime.aide.millesime, 2026);
-assert.match(atlasMillesime.aide.mentionBareme ?? '', /critères 2027 à confirmer/);
-
 const incompatible = calc({
   programmeId: 'NIV-02',
   dureeHeures: 4,
@@ -342,7 +322,7 @@ assert.match(share, /Bâtiment/);
 assert.match(share, /11 à 24 salariés/);
 assert.match(share, /Prise en charge estimée/);
 assert.match(share, /Reste à charge estimé/);
-assert.match(share, /barème Constructys 2027/);
+assert.match(share, /barèmes 2026/);
 assert.doesNotMatch(share, /devis n°/i);
 
 const shareDevis = buildDirectionShareText(treize);

@@ -1,14 +1,17 @@
 /**
  * Estimation d’aide OPCO — fonction pure, montants en centimes.
- * Barèmes : `lib/financement-formation-baremes.ts` (même source que `/financement-formation`).
+ * Barèmes : `config/opco-baremes.ts`.
  */
 
 import {
-  ATLAS_CRITERES_AFFICHES,
-  CONSTRUCTYS_2027,
-  millesimeBaremeOpco,
-} from '@/lib/financement-formation-baremes';
-import { SITE_FINANCEMENT } from '@/lib/site-config';
+  ATLAS_IDCC_1486_2026,
+  ATLAS_IDCC_3213_2026,
+  CONSTRUCTYS_BATIMENT_2026,
+  CONSTRUCTYS_TP_2026,
+  OPCO_BAREMES_ANNEE,
+} from '@/config/opco-baremes';
+import { SIMULATEUR_OPCO_MENTION } from '@/lib/simulateur-cout/copy';
+import { joursPedagogiques } from '@/lib/simulateur-cout/tarifs-format';
 import type {
   SimulateurActivite,
   SimulateurAideResultat,
@@ -60,24 +63,25 @@ function moinsDe50(effectif: SimulateurEffectifEntreprise): boolean {
   return moinsDe11(effectif) || de11a49(effectif);
 }
 
-function mentionConstructys(): Pick<SimulateurAideResultat, 'opco' | 'millesime' | 'mentionBareme' | 'mentionDepot'> {
-  const millesime = millesimeBaremeOpco('Constructys');
+function mentionConstructys(): Pick<
+  SimulateurAideResultat,
+  'opco' | 'millesime' | 'mentionBareme' | 'mentionDepot'
+> {
   return {
     opco: 'Constructys',
-    millesime: millesime.annee,
-    mentionBareme: `Estimation indicative selon le ${millesime.mentionAnnee}, valable pour les formations démarrant dès le ${CONSTRUCTYS_2027.applicableDes}, sous réserve d’éligibilité, de fonds disponibles et d’accord de votre OPCO. Vous réglez la formation, puis demandez le remboursement à votre OPCO.`,
-    mentionDepot: `Demande à déposer au moins ${SITE_FINANCEMENT.constructysDepotJoursCalendairesAvant} jours avant le début de la formation.`,
+    millesime: OPCO_BAREMES_ANNEE,
+    mentionBareme: SIMULATEUR_OPCO_MENTION,
+    mentionDepot: 'Demande à déposer au moins 15 jours avant le début de la formation.',
   };
 }
 
 function mentionAtlas(
   depot: string,
 ): Pick<SimulateurAideResultat, 'opco' | 'millesime' | 'mentionBareme' | 'mentionDepot'> {
-  const millesime = millesimeBaremeOpco('Atlas');
   return {
     opco: 'Atlas',
-    millesime: millesime.annee,
-    mentionBareme: `Estimation indicative selon le ${millesime.mentionAnnee}, sous réserve d’éligibilité, de fonds disponibles et d’accord de votre OPCO. Vous réglez la formation, puis demandez le remboursement à votre OPCO.`,
+    millesime: OPCO_BAREMES_ANNEE,
+    mentionBareme: SIMULATEUR_OPCO_MENTION,
     mentionDepot: depot,
   };
 }
@@ -159,22 +163,25 @@ export function estimerAideOpco(entree: {
       };
     }
     const bareme = moinsDe11(effectifEntreprise)
-      ? CONSTRUCTYS_2027.batiment.moins11
-      : CONSTRUCTYS_2027.batiment.de11aMoins50;
+      ? CONSTRUCTYS_BATIMENT_2026.moins11
+      : CONSTRUCTYS_BATIMENT_2026.de11a49;
     const horaire =
-      eurosVersCentimes(bareme.plafondHoraireHt) * entree.dureeHeures * entree.participants;
+      eurosVersCentimes(bareme.plafondHoraireHtParStagiaire) *
+      entree.dureeHeures *
+      entree.participants;
     const candidats: Candidat[] = [
       {
         id: 'horaire',
         centimes: horaire,
-        libelle: `plafond horaire (${bareme.plafondHoraireHt} € HT × ${entree.dureeHeures} h × ${entree.participants} stagiaire${entree.participants > 1 ? 's' : ''})`,
+        libelle: `plafond horaire (${bareme.plafondHoraireHtParStagiaire} € HT × ${entree.dureeHeures} h × ${entree.participants} stagiaire${entree.participants > 1 ? 's' : ''})`,
       },
     ];
     if (entree.modalite === 'intra') {
+      const jours = joursPedagogiques(entree.dureeHeures);
       candidats.push({
-        id: 'heure_groupe',
-        centimes: eurosVersCentimes(bareme.plafondIntraGroupeHeureHt) * entree.dureeHeures,
-        libelle: `plafond intra heure/groupe (${bareme.plafondIntraGroupeHeureHt} € HT × ${entree.dureeHeures} h)`,
+        id: 'jour_groupe',
+        centimes: eurosVersCentimes(bareme.plafondIntraHtParJourGroupe) * jours,
+        libelle: `plafond jour/groupe (${bareme.plafondIntraHtParJourGroupe} € HT × ${jours} jour${jours > 1 ? 's' : ''})`,
       });
     }
     return {
@@ -205,10 +212,10 @@ export function estimerAideOpco(entree: {
         message: 'Indiquez un budget OPCO déjà utilisé positif ou nul.',
       };
     }
-    const annuelHt = CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht;
+    const annuelHt = CONSTRUCTYS_TP_2026.moins50.budgetAnnuelHt;
     const restant = Math.max(0, eurosVersCentimes(annuelHt) - deja);
     const horaire =
-      eurosVersCentimes(CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt) *
+      eurosVersCentimes(CONSTRUCTYS_TP_2026.moins50.plafondHoraireHtParStagiaire) *
       entree.dureeHeures *
       entree.participants;
     return {
@@ -220,7 +227,7 @@ export function estimerAideOpco(entree: {
         {
           id: 'horaire',
           centimes: horaire,
-          libelle: `plafond horaire (${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT × ${entree.dureeHeures} h × ${entree.participants} stagiaire${entree.participants > 1 ? 's' : ''})`,
+          libelle: `plafond horaire (${CONSTRUCTYS_TP_2026.moins50.plafondHoraireHtParStagiaire} € HT × ${entree.dureeHeures} h × ${entree.participants} stagiaire${entree.participants > 1 ? 's' : ''})`,
         },
         {
           id: 'budget_annuel',
@@ -232,9 +239,7 @@ export function estimerAideOpco(entree: {
   }
 
   if (activite === 'bureau-etudes') {
-    const meta = mentionAtlas(
-      `Demande à déposer ${ATLAS_CRITERES_AFFICHES.bureauxEtudes.depot}.`,
-    );
+    const meta = mentionAtlas('Demande à déposer avant le début de la formation.');
     if (effectifEntreprise === '300-plus') {
       return {
         ...AIDE_VIDE,
@@ -243,17 +248,11 @@ export function estimerAideOpco(entree: {
         message: 'Pas d’estimation pour cet effectif.',
       };
     }
-    if (effectifEntreprise === '50-299') {
-      return {
-        ...AIDE_VIDE,
-        ...meta,
-        statut: 'a_confirmer_delegation',
-        message: 'Budget annuel à confirmer avec votre conseiller Atlas.',
-      };
-    }
     const annuelHt = moinsDe11(effectifEntreprise)
-      ? ATLAS_CRITERES_AFFICHES.bureauxEtudes.moins11PlafondAnnuelHt
-      : ATLAS_CRITERES_AFFICHES.bureauxEtudes.de11a49PlafondAnnuelHt;
+      ? ATLAS_IDCC_1486_2026.moins11BudgetAnnuelHt
+      : de11a49(effectifEntreprise)
+        ? ATLAS_IDCC_1486_2026.de11a49BudgetAnnuelHt
+        : ATLAS_IDCC_1486_2026.de50a299BudgetAnnuelHt;
     const deja = parseBudgetDejaUtiliseCentimes(entree.budgetOpcoDejaUtiliseHt);
     if (deja == null) {
       return {
@@ -280,7 +279,7 @@ export function estimerAideOpco(entree: {
   }
 
   const meta = mentionAtlas(
-    `Demande à déposer ${ATLAS_CRITERES_AFFICHES.economistes.depot.replace(/^1 semaine/, 'au moins une semaine')}.`,
+    'Demande à déposer au moins une semaine avant le début de la formation.',
   );
   if (effectifEntreprise === '50-299' || effectifEntreprise === '300-plus') {
     return {
@@ -292,10 +291,10 @@ export function estimerAideOpco(entree: {
   }
   const annuelHt =
     effectifEntreprise === '1-4'
-      ? ATLAS_CRITERES_AFFICHES.economistes.moins5PlafondAnnuelHt
+      ? ATLAS_IDCC_3213_2026.de1a4BudgetAnnuelHt
       : effectifEntreprise === '25-49'
-        ? ATLAS_CRITERES_AFFICHES.economistes.de25a49PlafondAnnuelHt
-        : ATLAS_CRITERES_AFFICHES.economistes.de5a24PlafondAnnuelHt;
+        ? ATLAS_IDCC_3213_2026.de25a49BudgetAnnuelHt
+        : ATLAS_IDCC_3213_2026.de5a24BudgetAnnuelHt;
   const deja = parseBudgetDejaUtiliseCentimes(entree.budgetOpcoDejaUtiliseHt);
   if (deja == null) {
     return {
@@ -306,8 +305,10 @@ export function estimerAideOpco(entree: {
     };
   }
   const restant = Math.max(0, eurosVersCentimes(annuelHt) - deja);
-  const plafondHoraire = ATLAS_CRITERES_AFFICHES.economistes.plafondHoraireNonPrioritaireHt;
-  const horaire = eurosVersCentimes(plafondHoraire) * entree.dureeHeures * entree.participants;
+  const horaire =
+    eurosVersCentimes(ATLAS_IDCC_3213_2026.plafondHoraireHtParStagiaire) *
+    entree.dureeHeures *
+    entree.participants;
   return {
     ...AIDE_VIDE,
     ...meta,
@@ -317,7 +318,7 @@ export function estimerAideOpco(entree: {
       {
         id: 'horaire',
         centimes: horaire,
-        libelle: `plafond horaire (${plafondHoraire} € HT × ${entree.dureeHeures} h × ${entree.participants} stagiaire${entree.participants > 1 ? 's' : ''}, hypothèse basse)`,
+        libelle: `plafond horaire (${ATLAS_IDCC_3213_2026.plafondHoraireHtParStagiaire} € HT × ${entree.dureeHeures} h × ${entree.participants} stagiaire${entree.participants > 1 ? 's' : ''}, hypothèse basse)`,
       },
       {
         id: 'budget_annuel',

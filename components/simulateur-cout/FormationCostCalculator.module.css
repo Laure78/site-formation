@@ -169,6 +169,8 @@
   .resultSticky {
     position: sticky;
     top: calc(var(--site-header-height, 6rem) + 1rem);
+    max-height: calc(100vh - var(--site-header-height, 6rem) - 2rem);
+    overflow: auto;
   }
 }
 
@@ -181,7 +183,7 @@
     position: fixed;
     left: 0.75rem;
     right: 0.75rem;
-    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
     z-index: 55;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
