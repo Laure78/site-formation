@@ -7,6 +7,7 @@ import { AccueilExerciceCrChantier } from './AccueilExerciceCrChantier';
 import { FAQ_ITEMS_HOME } from '@/lib/faq';
 import { CPB_NOM_COMPLET } from '@/lib/cpb';
 import { getFormateursHubIaProfiles } from '@/lib/formateurs';
+import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
 import { LINKS } from '@/lib/internal-links';
 import { getAccueilZonesInterventionCartes } from '@/lib/service-areas';
 import {
@@ -178,6 +179,38 @@ export function AccueilFormats() {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+export function AccueilSimulateurSection() {
+  return (
+    <section className={styles.inner} id="accueil-simulateur" aria-label="Simulateur de tarif">
+      <FormationCostCalculatorSection variant="full" headingLevel="h2" />
+    </section>
+  );
+}
+
+export function AccueilVeilleAoEncart() {
+  return (
+    <section className={styles.inner} id="accueil-veille-ao" aria-labelledby="accueil-veille-ao-title">
+      <Link href={LINKS.appelsOffres} className={styles.simulateurEncart}>
+        <div>
+          <p className={styles.kicker}>Veille appels d’offres</p>
+          <h2 id="accueil-veille-ao-title">Des appels d’offres BTP. Une veille à partir des avis officiels.</h2>
+          <p>
+            Identifiez les marchés publics de travaux et d’architecture / ingénierie, en Île-de-France
+            et partout en France. Informations indicatives : seul l’avis officiel fait foi.
+          </p>
+        </div>
+        <span className={styles.simulateurEncartCta}>
+          <span>Sources : BOAMP, TED, DECP</span>
+          <span className={styles.featuredCta}>
+            Consulter la veille
+            <ArrowRight aria-hidden size={18} />
+          </span>
+        </span>
+      </Link>
     </section>
   );
 }

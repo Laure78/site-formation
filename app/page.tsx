@@ -2,10 +2,9 @@ import type { Metadata } from 'next';
 import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/AccueilHeroSection';
 import { AvisAccueil } from '@/components/landing/accueil/AvisAccueil';
 import {
-  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilQuestions, AccueilContact,
+  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilSimulateurSection, AccueilVeilleAoEncart, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
 import { AccueilApplicationsMetierSection } from '@/components/landing/accueil/AccueilApplicationsMetierSection';
-import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
 import { NextAvailabilityBlock } from '@/components/booking/NextAvailabilityBlock';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
@@ -95,9 +94,8 @@ export default function HomePage() {
       <AccueilEquipe />
       <AccueilZones />
       <AccueilFormats />
-      <section className="mx-auto max-w-6xl px-4 py-8" aria-label="Simulateur de tarif">
-        <FormationCostCalculatorSection variant="compact" />
-      </section>
+      <AccueilSimulateurSection />
+      <AccueilVeilleAoEncart />
       <AccueilQuestions />
       <AccueilContact />
 
