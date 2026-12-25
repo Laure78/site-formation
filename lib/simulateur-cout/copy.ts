@@ -35,18 +35,6 @@ export const SIMULATEUR_FINANCEMENT_TEXTE =
 
 export const SIMULATEUR_FINANCEMENT_CTA = 'Découvrir les possibilités de financement';
 
-export const SIMULATEUR_MODALITE_INTRA = {
-  label: 'Dans mon entreprise',
-  detail:
-    'Une formation organisée dans vos locaux pour vos collaborateurs, avec des exercices adaptés à vos métiers.',
-} as const;
-
-export const SIMULATEUR_MODALITE_COLLECTIVE = {
-  label: 'Session collective',
-  detail:
-    'Une inscription individuelle ou en petit groupe sur une session disponible. Le nombre d’inscrits de votre entreprise n’est pas l’effectif total nécessaire pour maintenir une session.',
-} as const;
-
 export const SIMULATEUR_FAQ = [
   {
     q: 'Combien coûte une formation IA pour une entreprise ?',

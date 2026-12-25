@@ -10,18 +10,9 @@ export function buildSimulateurDevisMessage(resultat: SimulateurResultat): strin
     `Formation : ${programme?.titre ?? 'À préciser'}`,
     `Durée : ${resultat.dureeHeures != null ? `${resultat.dureeHeures} h` : 'À préciser'}`,
     `Participants : ${resultat.participants ?? 'À préciser'}`,
-    `Modalité : ${
-      resultat.modalite === 'intra'
-        ? 'Intra-entreprise'
-        : resultat.modalite === 'collective'
-          ? 'Session collective'
-          : 'À préciser'
-    }`,
+    'Modalité : à préciser (intra-entreprise ou session collective).',
     `Budget indicatif recalculé côté site : ${montantOuSurDevis(resultat)}`,
   ];
-  if (resultat.minimumFacturationApplique && resultat.minimumFacturationCentimes != null) {
-    lignes.push('Un minimum de facturation s’applique à cette configuration intra.');
-  }
   if (resultat.repartition) {
     lignes.push(
       `Organisation envisagée : ${resultat.repartition.groupes} groupe(s) minimum.`,
@@ -36,15 +27,13 @@ export function buildSimulateurDevisHref(resultat: SimulateurResultat): string {
   const base = contactDevisHref({
     formation: programme?.titre ?? null,
     src: 'simulateur-cout',
-    objet: resultat.modalite === 'intra' ? 'intra' : 'devis',
+    objet: 'devis',
   });
   const [pathAndQuery, hash] = base.split('#');
   const url = new URL(pathAndQuery, 'https://www.laureolivie.fr');
   if (resultat.participants != null) {
     url.searchParams.set('participants', String(resultat.participants));
   }
-  if (resultat.modalite === 'intra') url.searchParams.set('format', 'intra');
-  if (resultat.modalite === 'collective') url.searchParams.set('format', 'inter');
   if (programme?.slug) url.searchParams.set('simulateur', programme.slug);
   if (resultat.dureeHeures != null) {
     url.searchParams.set('duree', String(resultat.dureeHeures));

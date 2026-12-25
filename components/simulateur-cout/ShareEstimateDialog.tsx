@@ -12,7 +12,6 @@ import {
   buildDirectionMailto,
   buildDirectionShareText,
   coutEffectifOuSurDevis,
-  libelleModalite,
   montantOuSurDevis,
 } from '@/lib/simulateur-cout/share';
 import type { SimulateurResultat } from '@/lib/simulateur-cout/types';
@@ -132,10 +131,6 @@ export function ShareEstimateDialog({ open, resultat, onClose }: Props) {
             <div>
               <dt className="text-xs uppercase tracking-wide text-slate-500">Participants</dt>
               <dd>{resultat.participants ?? 'À préciser'}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">Modalité</dt>
-              <dd>{libelleModalite(resultat.modalite)}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-slate-500">Budget pédagogique</dt>

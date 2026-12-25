@@ -60,7 +60,6 @@
 
 .capsule:focus-visible,
 .circle:focus-visible,
-.modeBtn:focus-visible,
 .manual:focus-visible {
   outline: 2px solid #377cf3;
   outline-offset: 2px;
@@ -146,32 +145,6 @@
   color: #0b1f4d;
   letter-spacing: -0.03em;
   transition: opacity 180ms ease;
-}
-
-.modeGrid {
-  display: grid;
-  gap: 0.7rem;
-}
-
-@media (min-width: 640px) {
-  .modeGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.modeBtn {
-  text-align: left;
-  border-radius: 12px;
-  border: 1.5px solid #0b1f4d;
-  background: #fff;
-  padding: 0.85rem 1rem;
-  color: #0b1f4d;
-}
-
-.modeSelected {
-  border-color: #377cf3;
-  background: #377cf3;
-  color: #fff;
 }
 
 .actions {

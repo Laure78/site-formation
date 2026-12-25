@@ -106,24 +106,6 @@ export function calculerCoutFormation(
     });
   }
 
-  if (!entree.modalite) {
-    return resultat('incomplet', 'Choisissez une modalité : intra-entreprise ou session collective.', {
-      programme,
-      participants: parsed.value,
-      dureeHeures: programme.dureeHeures,
-      tarifParticipantCentimes: programme.tarifParticipantCentimes,
-    });
-  }
-
-  if (!programme.modalites.includes(entree.modalite)) {
-    return resultat('invalide', 'Cette modalité n’est pas proposée pour cette formation.', {
-      programme,
-      participants: parsed.value,
-      modalite: entree.modalite,
-      dureeHeures: programme.dureeHeures,
-    });
-  }
-
   if (programme.tarifParticipantCentimes == null || programme.tarifParticipantCentimes <= 0) {
     return resultat('devis', 'Tarif à confirmer sur devis.', {
       programme,
@@ -168,44 +150,11 @@ export function calculerCoutFormation(
     );
   }
 
-  if (entree.modalite === 'collective') {
-    const budgetCentimes = participants * tarif;
-    return resultat('calcule', null, {
-      ...base,
-      budgetCentimes,
-      budgetDisponible: true,
-      ...coutsUnitaires(budgetCentimes, participants, programme.dureeHeures),
-    });
-  }
-
-  // Intra-entreprise
-  if (sousSeuil) {
-    const plancherOk =
-      programme.petitGroupeIntraAvecPlancher &&
-      programme.minFacturationCentimes != null &&
-      programme.minFacturationCentimes > 0;
-
-    if (!plancherOk) {
-      return resultat(
-        'devis',
-        'Votre équipe compte moins de participants que le format habituel de cette formation.',
-        base,
-      );
-    }
-
-    const brut = participants * tarif;
-    const budgetCentimes = Math.max(programme.minFacturationCentimes, brut);
-    return resultat('calcule', 'Un minimum de facturation s’applique à cette session.', {
-      ...base,
-      budgetCentimes,
-      budgetDisponible: true,
-      minimumFacturationApplique: budgetCentimes > brut,
-      ...coutsUnitaires(budgetCentimes, participants, programme.dureeHeures),
-    });
-  }
-
   const budgetCentimes = participants * tarif;
-  return resultat('calcule', null, {
+  const message = sousSeuil
+    ? `Le format habituel de cette formation commence à ${programme.effectifMin} participants. Le montant affiché correspond au tarif catalogue par participant. L’organisation en intra ou en session collective se confirme sur devis.`
+    : null;
+  return resultat('calcule', message, {
     ...base,
     budgetCentimes,
     budgetDisponible: true,

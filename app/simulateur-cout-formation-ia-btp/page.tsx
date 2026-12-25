@@ -75,7 +75,7 @@ export default function SimulateurCoutFormationPage() {
           </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>{SIMULATEUR_INTRO}</p>
           <p className="mt-2 text-sm text-slate-500">{SIMULATEUR_MENTION_GRATUIT}</p>
-          <ContentUpdatedLine date="2026-12-24" />
+          <ContentUpdatedLine date="2026-12-25" />
         </div>
       </PublicHeroFrame>
 

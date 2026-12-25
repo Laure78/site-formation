@@ -4,12 +4,6 @@ import type { SimulateurResultat } from '@/lib/simulateur-cout/types';
 
 const SITE_ORIGIN = 'https://www.laureolivie.fr';
 
-export function libelleModalite(modalite: SimulateurResultat['modalite']): string {
-  if (modalite === 'intra') return 'Intra-entreprise (dans vos locaux)';
-  if (modalite === 'collective') return 'Session collective';
-  return 'Non précisée';
-}
-
 export function montantOuSurDevis(resultat: SimulateurResultat): string {
   if (resultat.budgetDisponible && resultat.budgetCentimes != null) {
     return formatEuroHtFromCentimes(resultat.budgetCentimes);
@@ -47,7 +41,7 @@ export function buildDirectionShareText(resultat: SimulateurResultat, origin = S
     `Organisme : ${SITE.raisonSociale}`,
     `Durée : ${resultat.dureeHeures != null ? `${resultat.dureeHeures} heures` : 'À préciser'}`,
     `Participants : ${resultat.participants ?? 'À préciser'}`,
-    `Modalité : ${libelleModalite(resultat.modalite)}`,
+    'Modalité : à préciser (intra-entreprise ou session collective)',
     `Budget pédagogique estimé : ${montantOuSurDevis(resultat)}`,
     `Coût effectif par participant : ${coutEffectifOuSurDevis(resultat)}`,
     '',

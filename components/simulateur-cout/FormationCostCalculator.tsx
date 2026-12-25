@@ -18,8 +18,6 @@ import {
   SIMULATEUR_INTRO,
   SIMULATEUR_MENTION_GRATUIT,
   SIMULATEUR_COUT_PATH,
-  SIMULATEUR_MODALITE_COLLECTIVE,
-  SIMULATEUR_MODALITE_INTRA,
   SIMULATEUR_TVA,
 } from '@/lib/simulateur-cout/copy';
 import { buildSimulateurDevisHref } from '@/lib/simulateur-cout/devis';
@@ -32,7 +30,6 @@ import {
 } from '@/lib/simulateur-cout/money';
 import type {
   SimulateurDureeHeures,
-  SimulateurModalite,
   SimulateurProgramme,
 } from '@/lib/simulateur-cout/types';
 
@@ -72,9 +69,6 @@ export function FormationCostCalculator({
   const [participants, setParticipants] = useState<number | null>(null);
   const [plusDeDouze, setPlusDeDouze] = useState(false);
   const [participantsSaisie, setParticipantsSaisie] = useState('');
-  const [modalite, setModalite] = useState<SimulateurModalite | null>(
-    variant === 'fiche' ? 'intra' : null,
-  );
   const [shareOpen, setShareOpen] = useState(false);
   const openedRef = useRef(false);
   const lastEstimateKeyRef = useRef<string>('');
@@ -106,7 +100,7 @@ export function FormationCostCalculator({
     programmeId,
     dureeHeures,
     participants: participantsValue === '' ? null : participantsValue,
-    modalite,
+    modalite: null,
   });
 
   useEffect(() => {
@@ -341,34 +335,6 @@ export function FormationCostCalculator({
               }}
             />
           </fieldset>
-
-          <fieldset>
-            <legend className="text-sm font-semibold text-[#0b1f4d]">Modalité</legend>
-            <div className={`${styles.modeGrid} mt-3`}>
-              <button
-                type="button"
-                className={`${styles.modeBtn} ${modalite === 'intra' ? styles.modeSelected : ''}`}
-                aria-pressed={modalite === 'intra'}
-                onClick={() => setModalite('intra')}
-              >
-                <span className="block font-semibold">{SIMULATEUR_MODALITE_INTRA.label}</span>
-                <span className="mt-1 block text-xs leading-relaxed opacity-90">
-                  {SIMULATEUR_MODALITE_INTRA.detail}
-                </span>
-              </button>
-              <button
-                type="button"
-                className={`${styles.modeBtn} ${modalite === 'collective' ? styles.modeSelected : ''}`}
-                aria-pressed={modalite === 'collective'}
-                onClick={() => setModalite('collective')}
-              >
-                <span className="block font-semibold">{SIMULATEUR_MODALITE_COLLECTIVE.label}</span>
-                <span className="mt-1 block text-xs leading-relaxed opacity-90">
-                  {SIMULATEUR_MODALITE_COLLECTIVE.detail}
-                </span>
-              </button>
-            </div>
-          </fieldset>
         </div>
 
         <div>
@@ -399,22 +365,8 @@ export function FormationCostCalculator({
                     par heure et par participant
                   </p>
                 ) : null}
-                {resultat.minimumFacturationApplique &&
-                resultat.minimumFacturationCentimes != null &&
-                resultat.coutEffectifParParticipantCentimesArrondi != null ? (
-                  <p className="mt-3 text-sm leading-relaxed text-[#0b1f4d]">
-                    {resultat.message} Minimum :{' '}
-                    {formatEuroHtFromCentimes(resultat.minimumFacturationCentimes)}. Coût effectif
-                    par participant :{' '}
-                    {formatEuroHtFromCentimesArrondis(
-                      resultat.coutEffectifParParticipantCentimesArrondi,
-                    )}
-                    . Le tarif individuel catalogue demeure{' '}
-                    {resultat.tarifParticipantCentimes != null
-                      ? formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)
-                      : ''}
-                    .
-                  </p>
+                {resultat.sousSeuilPedagogique && resultat.message ? (
+                  <p className="mt-3 text-sm leading-relaxed text-[#0b1f4d]">{resultat.message}</p>
                 ) : null}
               </>
             ) : (
@@ -423,7 +375,7 @@ export function FormationCostCalculator({
               </p>
             )}
 
-            {resultat.statut === 'devis' && resultat.sousSeuilPedagogique ? (
+            {resultat.sousSeuilPedagogique ? (
               <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#0b1f4d]">
                 <li>Étudier une formation sur mesure</li>
                 <li>
@@ -461,14 +413,6 @@ export function FormationCostCalculator({
                 </summary>
                 <ul className="mt-2 space-y-1">
                   <li>Formation : {resultat.programme.titre}</li>
-                  <li>
-                    Modalité :{' '}
-                    {resultat.modalite === 'intra'
-                      ? 'Intra-entreprise'
-                      : resultat.modalite === 'collective'
-                        ? 'Session collective'
-                        : 'À choisir'}
-                  </li>
                   <li>Durée : {resultat.dureeHeures} h</li>
                   <li>Participants : {resultat.participants ?? '—'}</li>
                   <li>
@@ -530,7 +474,7 @@ export function FormationCostCalculator({
 
           <div className={`${styles.actions} mt-4`}>
             {variant !== 'fiche' ? (
-              resultat.programme && resultat.participants != null && resultat.modalite ? (
+              resultat.programme && resultat.participants != null ? (
                 <CtaDevis
                   href={buildSimulateurDevisHref(resultat)}
                   onClick={() =>

@@ -52,8 +52,8 @@
 @media (min-width: 1024px) {
   .hero .inner { padding-block: 3rem; }
 }
-.heroGrid, .demo, .bio, .formats, .close, .cards { display: grid; gap: 1.25rem; }
-.heroGrid > *, .demo > *, .bio > *, .formats > *, .cards > *, .close > * { min-width: 0; }
+.heroGrid, .bio, .formats, .close, .cards { display: grid; gap: 1.25rem; }
+.heroGrid > *, .bio > *, .formats > *, .cards > *, .close > * { min-width: 0; }
 .heroGrid, .close { align-items: center; }
 .heroMedia { min-width: 0; }
 .heroImage {
@@ -310,85 +310,7 @@
   gap: .65rem 1rem;
   margin-top: 1.05rem;
 }
-.demo, .formats, .questions { margin-top: 1.3rem; }
-.demo { align-items: center; }
-.demo blockquote { margin: .8rem 0 0; border-left: .2rem solid #377cf3; padding-left: 1rem; }
-.exempleMention {
-  margin: .7rem 0 0;
-  max-width: 62ch;
-  font-size: .92rem;
-  font-weight: 650;
-  color: var(--ink);
-}
-.exempleTabs { position: relative; margin-top: 1.15rem; }
-.exempleRadio {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-}
-.exempleTablist {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-  padding: .3rem;
-  border: 1px solid var(--line);
-  border-radius: .7rem;
-  background: white;
-}
-.exempleTab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: .45rem .95rem;
-  border: 0;
-  border-radius: .5rem;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: .92rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-.exempleTab:hover { background: #eaf3ff; }
-.exempleRadioCr:checked ~ .exempleTablist .exempleTabCr,
-.exempleRadioDce:checked ~ .exempleTablist .exempleTabDce,
-.exempleRadioCctp:checked ~ .exempleTablist .exempleTabCctp {
-  background: var(--action);
-  color: white;
-}
-.exempleRadioCr:focus-visible ~ .exempleTablist .exempleTabCr,
-.exempleRadioDce:focus-visible ~ .exempleTablist .exempleTabDce,
-.exempleRadioCctp:focus-visible ~ .exempleTablist .exempleTabCctp {
-  outline: 3px solid currentColor;
-  outline-offset: 2px;
-}
-.exemplePanel { display: none; margin-top: 1.05rem; }
-.exempleRadioCr:checked ~ .exemplePanelCr,
-.exempleRadioDce:checked ~ .exemplePanelDce,
-.exempleRadioCctp:checked ~ .exemplePanelCctp { display: block; }
-.exempleSourceMeta {
-  margin: .45rem 0 0;
-  max-width: 54ch;
-  font-size: .88rem;
-}
-.sheet { background: white; border-radius: .65rem; border: 1px solid var(--line); padding: 1rem; }
-.sheet h3 { font-size: 1rem; }
-.sheet table { width: 100%; margin-top: .45rem; font-size: .88rem; line-height: 1.4; border-collapse: collapse; }
-.sheet :is(th,td) { text-align: left; vertical-align: top; padding: .5rem .3rem .5rem 0; }
-.sheet thead th { color: var(--ink); }
-.sheet tbody tr { border-top: 1px solid var(--line); }
-.sheet tbody th { font-weight: 500; width: 42%; }
-.sheetCr tbody tr:last-child td { font-weight: 600; color: var(--action); }
-.sheet tbody tr:last-child td[data-label='À retenir'],
-.sheet tbody tr:last-child td[data-label='Prescription proposée'] {
-  font-weight: 600;
-  color: var(--action);
-}
-.check { max-width: 88ch; margin-top: 1rem; font-size: .92rem; }
-.check strong { color: var(--ink); }
+.formats, .questions { margin-top: 1.3rem; }
 .bio img { width: 4.5rem; border-radius: .65rem; }
 .bio h2 { font-size: clamp(1.35rem, 1.02rem + 1vw, 1.75rem); max-width: 46ch; }
 .bio h2 + p { max-width: 74ch; margin-block: .7rem .4rem; }
@@ -474,7 +396,6 @@
     aspect-ratio: 1.74;
     border-radius: 12px;
   }
-  .demo { grid-template-columns: .8fr 1.2fr; gap: 2.1rem; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .zones { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .equipeFaces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -484,19 +405,7 @@
   .card { padding: .95rem; }
   .card .kicker { margin-bottom: .3rem; }
   .card p { margin: .4rem 0 .7rem; }
-  .sheet { padding: .7rem; }
-  .sheet table { font-size: .825rem; }
 }
 @media (max-width: 559px) {
   .actions > a, .equipeActions > a, .closeActions > .whiteBtn { width: 100%; }
-  .sheet :is(thead, tbody, tr, th, td) { display: block; }
-  .sheet table { display: block; }
-  .sheet thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
-  .sheet tbody th { width: 100%; font-weight: 650; color: var(--ink); }
-  .sheet tbody td { padding-top: 0; }
-  .sheet td::before {
-    content: attr(data-label) ' · ';
-    font-weight: 650;
-    color: var(--ink);
-  }
 }
