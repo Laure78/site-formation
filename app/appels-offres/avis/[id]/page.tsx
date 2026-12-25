@@ -61,6 +61,8 @@ export async function generateMetadata({ params }: Props) {
   const htmlTitle = buildAoAvisHtmlTitle({
     titre,
     departement: avis.departement,
+    acheteur: avis.acheteur,
+    reference: avis.id_source,
   });
   const description = buildAoAvisMetaDescription({
     titre,

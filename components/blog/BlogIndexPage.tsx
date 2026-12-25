@@ -9,6 +9,11 @@ import {
 import { buildBlogListingJsonLd, getBlogIndexLastModifiedIso } from '@/lib/blog-index-schema';
 import { getFAQSchema } from '@/lib/seo';
 import { FAQ_BLOG } from '@/lib/faq';
+import { BlogHero } from '@/components/blog/BlogHero';
+import {
+  BlogIndexCategoryChips,
+  BlogIndexCategoryChipsFallback,
+} from '@/components/blog/BlogIndexCategoryChips';
 import { BlogListingClient } from '@/components/blog/BlogListingClient';
 import '@/components/blog/blog-index.css';
 
@@ -56,6 +61,22 @@ export function BlogIndexPage({
     <div className={`blog-index ${poppins.variable} ${ibmPlexMono.variable}`}>
       <JsonLd id="schema-blog-listing" schema={listingLd} />
       {faqSchema ? <JsonLd id="schema-blog-faq" schema={faqSchema} /> : null}
+
+      <BlogHero>
+        <Suspense
+          fallback={
+            <BlogIndexCategoryChipsFallback
+              categories={categories}
+              initialCategory={initialCategory}
+            />
+          }
+        >
+          <BlogIndexCategoryChips
+            categories={categories}
+            initialCategory={initialCategory}
+          />
+        </Suspense>
+      </BlogHero>
 
       <Suspense
         fallback={

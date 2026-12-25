@@ -1,9 +1,13 @@
-import { BRAND_TITLE_SUFFIX, trimTitleOrphans } from '@/utils/metadata';
+import {
+  BRAND_TITLE_SUFFIX,
+  SEO_TITLE_MAX_LENGTH,
+  trimTitleOrphans,
+} from '@/utils/metadata';
 import type { AoFamille } from '@/lib/ao/constants';
 import { formatDateFr } from '@/lib/ao/display';
 
-const OBJET_TITLE_MAX = 55;
-const TITLE_TOTAL_MAX = 65;
+const TITLE_TOTAL_MAX = SEO_TITLE_MAX_LENGTH;
+const TITLE_SEP = ' · ';
 const OBJET_DESC_MAX = 90;
 
 /** Tronque au dernier mot entier (sans ellipse), sans conjonction orpheline. */
@@ -22,21 +26,110 @@ function familleMetaLabel(famille: AoFamille | null | undefined): string {
   return 'travaux';
 }
 
+function cleanTitlePart(value: string | null | undefined): string {
+  return (value || '').replace(/\s+/g, ' ').trim();
+}
+
+/** Référence courte : on conserve la fin, souvent la plus distinctive. */
+function shortenReference(reference: string): string {
+  const clean = cleanTitlePart(reference);
+  if (clean.length <= 18) return clean;
+  return clean.slice(-18);
+}
+
+function assembleAvisTitle(
+  objet: string,
+  disambiguator: string,
+  includeSuffix: boolean,
+): string {
+  const base = disambiguator ? `${objet}${TITLE_SEP}${disambiguator}` : objet;
+  return includeSuffix ? `${base}${BRAND_TITLE_SUFFIX}` : base;
+}
+
+function fitObjet(titre: string, budget: number): string {
+  if (budget <= 0) return '';
+  return truncateAtWord(titre, budget) || titre.slice(0, budget).trim();
+}
+
+const OBJET_MIN_WITH_BUYER = 20;
+
+function composeWithinBudget(
+  titre: string,
+  buyer: string,
+  uniqueRef: string,
+  budget: number,
+  includeSuffix: boolean,
+): string | null {
+  const tryTail = (tail: string, minObjet: number): string | null => {
+    const reserved = tail ? tail.length + TITLE_SEP.length : 0;
+    if (reserved >= budget) return null;
+    const objetBudget = budget - reserved;
+    if (objetBudget < minObjet) return null;
+    const objet = fitObjet(titre, objetBudget);
+    if (!objet || objet.length < Math.min(minObjet, titre.length)) return null;
+    const candidate = assembleAvisTitle(objet, tail, includeSuffix);
+    return candidate.length <= TITLE_TOTAL_MAX ? candidate : null;
+  };
+
+  if (buyer && uniqueRef && buyer !== uniqueRef && buyer.length <= 22) {
+    const withBuyer = tryTail(
+      `${buyer}${TITLE_SEP}${uniqueRef}`,
+      OBJET_MIN_WITH_BUYER,
+    );
+    if (withBuyer) return withBuyer;
+  }
+
+  if (uniqueRef) {
+    const withRef = tryTail(uniqueRef, 8);
+    if (withRef) return withRef;
+  }
+
+  if (buyer) {
+    const shortBuyer = truncateAtWord(buyer, Math.min(buyer.length, 24));
+    const withBuyer = tryTail(shortBuyer, 8);
+    if (withBuyer) return withBuyer;
+  }
+
+  return tryTail('', 8);
+}
+
 /**
- * Title fiche avis : objet (≤ 55 car., mot entier) + « – » + dép.
- * Suffixe « | Laure Olivié » seulement si le total reste ≤ 65.
+ * Title fiche avis : objet + acheteur et/ou référence, ≤ 60 caractères.
+ * La référence source reste entière : elle rend le title unique même si
+ * plusieurs avis partagent le même objet et le même acheteur.
  */
 export function buildAoAvisHtmlTitle(input: {
   titre: string;
   departement?: string | null;
+  acheteur?: string | null;
+  reference?: string | null;
 }): string {
-  const objet = truncateAtWord(input.titre, OBJET_TITLE_MAX);
-  const dept = (input.departement || '').trim();
-  const base = dept ? `${objet} – ${dept}` : objet;
-  if (base.length + BRAND_TITLE_SUFFIX.length <= TITLE_TOTAL_MAX) {
-    return `${base}${BRAND_TITLE_SUFFIX}`;
+  const titre = cleanTitlePart(input.titre) || 'Appel d’offres';
+  const buyer = cleanTitlePart(input.acheteur);
+  const uniqueRef =
+    shortenReference(input.reference || '') || cleanTitlePart(input.departement);
+
+  for (const includeSuffix of [true, false]) {
+    const budget =
+      TITLE_TOTAL_MAX - (includeSuffix ? BRAND_TITLE_SUFFIX.length : 0);
+    const candidate = composeWithinBudget(
+      titre,
+      buyer,
+      uniqueRef,
+      budget,
+      includeSuffix,
+    );
+    if (candidate) return candidate;
   }
-  return base;
+
+  if (uniqueRef) {
+    const objet = fitObjet(
+      titre,
+      Math.max(4, TITLE_TOTAL_MAX - uniqueRef.length - TITLE_SEP.length),
+    );
+    return `${objet}${TITLE_SEP}${uniqueRef}`.slice(0, TITLE_TOTAL_MAX);
+  }
+  return fitObjet(titre, TITLE_TOTAL_MAX);
 }
 
 /** Meta description fiche avis (phrase complète, sans ellipse forcée). */

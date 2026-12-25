@@ -12,10 +12,9 @@ import {
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { BlogCategoryId } from '@/lib/blog';
 import type { BlogCardData } from '@/lib/blog-index-card';
-import { CategoryChips, type CategoryChipOption } from '@/components/blog/CategoryChips';
+import { type CategoryChipOption } from '@/components/blog/CategoryChips';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { BlogCta } from '@/components/blog/BlogCta';
-import { BlogHero } from '@/components/blog/BlogHero';
 import { Marquee } from '@/components/blog/Marquee';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 
@@ -133,10 +132,6 @@ export function BlogListingClient({
 
   return (
     <>
-      <BlogHero>
-        <CategoryChips options={categories} activeId={activeId} onChange={setCategory} />
-      </BlogHero>
-
       <TrustLogosBand />
 
       <Marquee />
