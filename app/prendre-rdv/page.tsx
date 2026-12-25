@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { FAQSection } from '@/components/landing/FAQSection';
 import { RdvBookingFlowIsland } from '@/components/prendre-rendez-vous/RdvBookingFlowIsland';
 import { PrendreRdvAgenda } from '@/components/prendre-rendez-vous/PrendreRdvAgenda';
+import { BookingWidget } from '@/components/booking/BookingWidget';
+import { isNativeBookingReady } from '@/lib/booking/ready';
 import { PrendreRdvLeadTracker } from '@/components/prendre-rendez-vous/PrendreRdvLeadTracker';
 import { RdvBookingTracker } from '@/components/prendre-rendez-vous/RdvBookingTracker';
 import { TrainingDeliveryInfo } from '@/components/formations/TrainingDeliveryInfo';
@@ -52,7 +54,7 @@ import {
 } from '@/lib/prendre-rendez-vous-page-config';
 import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
 
-export const revalidate = 3600;
+export const revalidate = 0;
 
 const baseUrl = SCHEMA_PUBLIC_SITE_URL.replace(/\/$/, '');
 const pageUrl = `${baseUrl}/prendre-rdv`;
@@ -78,12 +80,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type PrendreRendezVousPageProps = {
-  searchParams: Promise<{ src?: string }>;
+  searchParams: Promise<{ src?: string; start?: string; widget?: string }>;
 };
 
 export default async function PrendreRendezVousPage({ searchParams }: PrendreRendezVousPageProps) {
   const params = await searchParams;
   const trackingSrc = params.src?.trim() || undefined;
+  const presetStartAt = params.start?.trim() || undefined;
+  const previewWidget = params.widget === '1' && process.env.NODE_ENV !== 'production';
+  const nativeReady = previewWidget || (await isNativeBookingReady());
   const calendlyBookingUrl = buildPrendreRdvCalendlyBookingUrl(trackingSrc);
   const calendlyIframeSrc = buildPrendreRdvCalendlyIframeSrc(trackingSrc);
 
@@ -159,16 +164,26 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
             {PRENDRE_RDV_SUBTITLE}
           </p>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={calendlyBookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${OFC_CTA_PRIMARY} w-full sm:w-auto`}
-              data-calendly
-              data-cta-position="hero"
-            >
-              {PRENDRE_RDV_CTA_PRIMARY}
-            </a>
+            {nativeReady ? (
+              <a
+                href={`#${PRENDRE_RDV_FORM_ANCHOR}`}
+                className={`${OFC_CTA_PRIMARY} w-full sm:w-auto`}
+                data-cta-position="hero"
+              >
+                {PRENDRE_RDV_CTA_PRIMARY}
+              </a>
+            ) : (
+              <a
+                href={calendlyBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${OFC_CTA_PRIMARY} w-full sm:w-auto`}
+                data-calendly
+                data-cta-position="hero"
+              >
+                {PRENDRE_RDV_CTA_PRIMARY}
+              </a>
+            )}
             <a
               href={`tel:${SITE.contact.telIntl}`}
               className={`${OFC_LINK} inline-flex min-h-11 items-center text-base font-semibold`}
@@ -184,12 +199,22 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
             >
               {PRENDRE_RDV_CALENDLY_SECTION_TITLE}
             </h2>
-            <PrendreRdvAgenda
-              compactFooter
-              utmContent={trackingSrc}
-              bookingUrl={calendlyBookingUrl}
-              iframeSrc={calendlyIframeSrc}
-            />
+            {nativeReady ? (
+              <BookingWidget src={trackingSrc} presetStartAt={presetStartAt} preview={previewWidget} />
+            ) : (
+              <div className="space-y-3">
+                <p className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-700">
+                  L&apos;agenda intégré sera proposé dès que la connexion Google Agenda sera active.
+                  En attendant, vous pouvez réserver via l&apos;agenda actuellement en service.
+                </p>
+                <PrendreRdvAgenda
+                  compactFooter
+                  utmContent={trackingSrc}
+                  bookingUrl={calendlyBookingUrl}
+                  iframeSrc={calendlyIframeSrc}
+                />
+              </div>
+            )}
           </div>
 
           <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 sm:mt-5">
@@ -278,27 +303,29 @@ export default async function PrendreRendezVousPage({ searchParams }: PrendreRen
         </div>
       </section>
 
-      {/* ——— Formulaire RDV natif (secondaire) ——— */}
-      <section
-        className="scroll-mt-24 border-t border-slate-100 bg-white"
-        id={PRENDRE_RDV_NATIVE_FORM_ANCHOR}
-        aria-labelledby="rdv-agenda"
-      >
-        <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-14`}>
-          <h2 id="rdv-agenda" className="font-display text-lg font-bold text-slate-900 md:text-xl">
-            {PRENDRE_RDV_FORM_TITLE}
-          </h2>
-          <p className="mt-2 max-w-prose text-sm text-slate-600">{PRENDRE_RDV_FORM_SUBTITLE}</p>
-          <p className="mt-3 text-sm">
-            <a href={`#${PRENDRE_RDV_FORM_ANCHOR}`} className={OFC_LINK}>
-              Revenir à l&apos;agenda
-            </a>
-          </p>
-          <div className="mx-auto mt-8 max-w-[720px]">
-            <RdvBookingFlowIsland />
+      {/* ——— Formulaire RDV (secours si l’agenda intégré n’est pas prêt) ——— */}
+      {!nativeReady ? (
+        <section
+          className="scroll-mt-24 border-t border-slate-100 bg-white"
+          id={PRENDRE_RDV_NATIVE_FORM_ANCHOR}
+          aria-labelledby="rdv-agenda"
+        >
+          <div className={`${OFC_SECTION_INNER} max-w-3xl py-12 md:py-14`}>
+            <h2 id="rdv-agenda" className="font-display text-lg font-bold text-slate-900 md:text-xl">
+              {PRENDRE_RDV_FORM_TITLE}
+            </h2>
+            <p className="mt-2 max-w-prose text-sm text-slate-600">{PRENDRE_RDV_FORM_SUBTITLE}</p>
+            <p className="mt-3 text-sm">
+              <a href={`#${PRENDRE_RDV_FORM_ANCHOR}`} className={OFC_LINK}>
+                Revenir à l&apos;agenda
+              </a>
+            </p>
+            <div className="mx-auto mt-8 max-w-[720px]">
+              <RdvBookingFlowIsland />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* ——— Après / secours ——— */}
       <section

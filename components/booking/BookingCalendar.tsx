@@ -344,7 +344,7 @@ export function BookingCalendar({
           ) : availableSlots.length === 0 ? (
             <p className="text-sm text-slate-500">
               {timeSlots.length === 0
-                ? 'Aucun créneau ce jour-là. Les créneaux sont ouverts le lundi, mardi et jeudi (10h–12h).'
+                ? 'Aucun créneau ce jour-là. Les créneaux sont ouverts le lundi et le jeudi (10h–12h30).'
                 : 'Tous les créneaux de ce jour sont déjà réservés.'}
             </p>
           ) : (

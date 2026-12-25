@@ -36,6 +36,7 @@ const NAV_PILOTAGE = [
 ] as const;
 
 const NAV_PLATFORM = [
+  { href: '/admin/rendez-vous', label: 'Rendez-vous', icon: CalendarDays },
   { href: '/admin/disponibilites', label: 'Disponibilités', icon: Clock },
   { href: '/admin/formations', label: 'Formations', icon: BookOpen },
   { href: LINKS.adminSessions, label: 'Sessions de formation', icon: ClipboardList },

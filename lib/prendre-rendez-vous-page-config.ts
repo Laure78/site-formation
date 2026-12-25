@@ -177,7 +177,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'Comment se déroule l’échange ?',
-    a: `Vous choisissez un créneau sur Calendly (ou via le formulaire du site), puis nous échangeons en ${SITE_RDV_MODE_LABEL} (${SITE_RDV_DUREE_LONGUE}). Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
+    a: `Vous choisissez un créneau sur l’agenda du site, puis nous échangeons en ${SITE_RDV_MODE_LABEL} (${SITE_RDV_DUREE_LONGUE}). Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
   },
   {
     q: 'Proposez-vous des formations hors Île-de-France ou à distance ?',

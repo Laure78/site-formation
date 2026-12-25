@@ -7,7 +7,7 @@ import {
 } from '@/lib/prendre-rendez-vous-page-config';
 
 /**
- * CTA sticky mobile — ancre vers l’agenda Calendly intégré (#calendly).
+ * CTA sticky mobile — ancre vers l’agenda intégré (#calendly).
  * Masqué dès que la section est visible.
  */
 export function RdvStickyMobileCta() {

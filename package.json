@@ -83,6 +83,8 @@
     "db:migrate:recruitment": "node --env-file=.env.local scripts/apply-recruitment-migration.mjs",
     "db:migrate:recruitment-profile": "node --env-file=.env.local scripts/apply-recruitment-migration.mjs 077_recruitment_candidat_profile_fields.sql",
     "db:migrate:veille-ao": "node --env-file=.env.local scripts/apply-veille-ao-migration.mjs",
+    "db:migrate:booking-v2": "node --env-file=.env.local scripts/apply-booking-v2-migration.mjs",
+    "test:booking-slots": "npx tsx scripts/assert-booking-slots.ts",
     "import:ao:7j": "npx tsx --env-file=.env.local scripts/import-ao/run-7jours.ts",
     "import:ao": "npx tsx --env-file=.env.local scripts/import-ao/run-incremental.ts",
     "import:ao:repair-ted-titres": "npx tsx --env-file=.env.local scripts/import-ao/repair-ted-titres.ts",
