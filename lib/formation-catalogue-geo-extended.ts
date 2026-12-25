@@ -159,7 +159,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     propresDossiers:
       'Oui — CCTP types, DCE, DPGF, CR, OS et réserves apportés par les participants, anonymisés si besoin.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — 5 modules (240 min), évaluations intégrées aux exercices.`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique — 6 modules (420 min), évaluations intégrées aux exercices.`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.guideMaitriseOeuvreIa, label: 'Guide maîtrise d’œuvre × IA' },
@@ -183,7 +183,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     propresDossiers:
       'Oui — CCTP types, plans, DPGF, CR et notes de chantier du cabinet, anonymisés si besoin.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique sur les dossiers du cabinet — format intra 4 h, complémentaire de la formation maîtrise d’œuvre (exécution, 4 h).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique sur les dossiers du cabinet — format intra 7 h, complémentaire de la formation maîtrise d’œuvre (7 h).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationIaMaitriseOeuvre, label: 'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF et suivi de chantier' },
@@ -210,7 +210,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     propresDossiers:
       'Oui — consultations et dossiers d’opération réels apportés par les participants, anonymisés si besoin.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique sur consultations réelles — format intra 4 h, complémentaire de la formation maîtrise d’œuvre.`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. 70 % pratique sur consultations réelles — format intra 7 h, complémentaire de la formation maîtrise d’œuvre.`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationIaAssistanceMaitriseOuvrage, label: 'Formation IA assistance à maîtrise d’ouvrage' },
@@ -239,7 +239,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Oui — jeu de données professionnelles anonymisées recommandé pour l’atelier de construction.',
     iaRemplacePro:
       'Non. Le développement assisté par l’IA aide à produire un prototype ; architecture, sécurité et maintenance peuvent nécessiter un développeur ou un DSI.',
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir NIV-10 (14 h sur 2 jours, applications métier BTP avec l’IA).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir application métier BTP (14 h sur 2 jours, applications métier BTP avec l’IA).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationApplicationMetierBtpNiveau2, label: 'Application métier BTP connectée — niveau 2' },
@@ -269,7 +269,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Oui — prototype ou socle existant recommandé ; données anonymisées pour les tests de connexion et d’automatisation.',
     iaRemplacePro:
       'Non. L’objectif est une application connectée fonctionnelle ; la sécurité avancée et la mise en production peuvent nécessiter un développeur ou un DSI.',
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir NIV-10 (14 h sur 2 jours).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir application métier BTP (14 h sur 2 jours).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationApplicationMetierBtpNiveau1, label: 'Créer sa première application métier BTP' },
@@ -298,7 +298,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Oui — documents métier anonymisés pour tester l’analyse documentaire et les workflows IA.',
     iaRemplacePro:
       'Non. La validation finale des documents et décisions métier reste sous la responsabilité de l’utilisateur — l’IA assiste, ne remplace pas le métier.',
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir NIV-10 (14 h sur 2 jours).`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Fiche retirée — voir application métier BTP (14 h sur 2 jours).`,
     clusterMaillage: [
       ...CLUSTER_BASE,
       { href: LINKS.formationApplicationMetierBtpNiveau2, label: 'Application métier BTP connectée — niveau 2' },
@@ -329,7 +329,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
     propresDossiers:
       'Oui — modèles et documents métier (anonymisés si besoin). Vérification humaine obligatoire.',
     iaRemplacePro: COMMON_IA_NON,
-    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Environ 70 % de pratique — 4 h en présentiel (${SITE_INTER_LIEU_COURT}, intra Île-de-France), 4 modules de 60 minutes de formation effective + atelier cas métier.`,
+    deroulement: `${MODALITE_PEDAGOGIQUE_CATALOGUE}. Environ 70 % de pratique — 7 h en présentiel (${SITE_INTER_LIEU_COURT}, intra Île-de-France et, sur demande, Rennes, Nantes, Lyon et Bordeaux), journée de formation effective + atelier cas métier.`,
     clusterMaillage: [
       { href: LINKS.claudeAiBtp, label: 'Guide Claude AI pour le BTP' },
       { href: LINKS.formationMaitriserClaudeAiBtp, label: 'Formation Maîtriser Claude pour le BTP' },
@@ -355,7 +355,7 @@ export const FORMATION_CATALOGUE_GEO_EXTENDED: Record<
       'Certificat de réalisation',
     ],
     debutants:
-      'Formation niveau 1 : bases IA BTP (NIV-01) ou pratique équivalente de ChatGPT / Claude. Compte Make avec AI Agents actif — non inclus dans le tarif.',
+      'Formation niveau 1 : bases IA BTP (Les bases de l’IA) ou pratique équivalente de ChatGPT / Claude. Compte Make avec AI Agents actif — non inclus dans le tarif.',
     propresDossiers:
       'Oui — données d’exemple ou documents anonymisés. Aucun envoi client automatisé sans validation explicite.',
     iaRemplacePro: COMMON_IA_NON,

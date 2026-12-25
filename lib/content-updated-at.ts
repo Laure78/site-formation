@@ -9,7 +9,7 @@ export type ContentUpdatedDate = `${number}-${string}-${string}`;
 /** Pages piliers — clé = chemin absolu du site. */
 export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/': '2026-12-25',
-  '/formation-ia-btp': '2026-12-21',
+  '/formation-ia-btp': '2026-12-25',
   '/formations': '2026-12-25',
   '/simulateur-cout-formation-ia-btp': '2026-12-25',
   '/simulateur-roi-formation-ia-btp': '2026-12-25',
@@ -23,7 +23,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/financement-constructys-formation-ia-btp': '2026-12-21',
   '/prendre-rdv': '2026-12-25',
   '/prendre-rendez-vous': '2026-09-16',
-  '/a-propos': '2026-12-21',
+  '/a-propos': '2026-12-25',
   '/formations/ia-maitrise-oeuvre': '2026-12-25',
   '/formations/parcours/maitre-oeuvre': '2026-12-21',
   '/ia-compte-rendu-chantier': '2026-12-21',
@@ -40,7 +40,7 @@ export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/formation-ia-dirigeant-pme-btp': '2026-12-25',
   '/ressources/guide-maitrise-oeuvre-ia': '2026-12-25',
   '/formateurs': '2026-12-25',
-  '/formateurs/marc-d': '2026-12-18',
+  '/formateurs/marc-d': '2026-12-25',
   '/formateurs/manuel-g': '2026-12-18',
   '/formateurs/laure-olivie': '2026-12-18',
   '/formateurs/louis-n': '2026-12-18',

@@ -1,5 +1,5 @@
 /**
- * Contenus éditoriaux — formation « Automatiser ses tâches avec l’IA dans le BTP » (NIV-14) · Make · 14 h.
+ * Contenus éditoriaux — formation « Automatiser ses tâches avec l’IA dans le BTP » (automatisation IA) · Make · 14 h.
  */
 import type { CatalogueProgramModule } from '@/lib/catalogue-formation-page-content';
 

@@ -375,7 +375,7 @@ de prescription, et rédige le courrier correspondant prêt à signer.`,
       'On construit ton skill recouvrement & RG sur tes propres contrats et dossiers',
       'On le calibre : privé / public, délais, pénalités, garantie de paiement, prescription',
       'Tu repars avec une compétence opérationnelle et des courriers prêts à signer',
-      'Format : 4 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
+      'Format : 7 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
     ],
   },
 };

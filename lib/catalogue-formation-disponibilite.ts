@@ -74,7 +74,7 @@ export function catalogueEntryTarifLines(ref: string): string | null {
     return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} — session 7 h (1 journée)`;
   }
   if (ref === 'NIV-12') {
-    return `Fiche fusionnée dans NIV-05 — session 7 h — ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}`;
+    return `Fiche fusionnée dans IA maîtrise d’œuvre — session 7 h — ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}`;
   }
 
   const participant = libellePrixSessionHt(f);

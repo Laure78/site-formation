@@ -51,7 +51,7 @@ export const PARCOURS_METIERS_SECTION = {
 /** Encart maillage — fiches catalogue MOE / AMO (sous la grille parcours). */
 export const PARCOURS_METIERS_MOE_AMO_ENCADRE = {
   title: 'Vous êtes maître d’œuvre, AMO ou maître d’ouvrage ?',
-  body: 'Sessions catalogue de 4 h en présentiel en Île-de-France — validation humaine des livrables IA sur vos documents.',
+  body: 'Sessions catalogue de 7 h en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — validation humaine des livrables IA sur vos documents.',
   moe: {
     hrefKey: 'formationIaMaitriseOeuvre' as const,
     label: 'Formation IA maîtrise d’œuvre (MOE, OPC)',
@@ -111,7 +111,7 @@ export const PARCOURS_METIERS_HUB_INDICATEURS: readonly ParcoursMetiersHubIndica
   {
     id: 'duree-modules',
     label: 'Durées',
-    sub: 'Modules de 4 h ou 14 h selon le niveau.',
+    sub: 'Modules de 4 h, 7 h ou 14 h selon le niveau.',
     Icon: Clock,
   },
   {

@@ -6,7 +6,7 @@ import { getAccueilFormationsPrioritaires } from '@/lib/accueil-config';
 import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 
-/** Formations à la une — extrait du catalogue (NIV-01 à NIV-04). */
+/** Formations à la une — extrait du catalogue (Les bases de l’IA à Maîtriser Claude AI). */
 export function AccueilFormationsPrioritairesSection() {
   const formations = getAccueilFormationsPrioritaires();
 

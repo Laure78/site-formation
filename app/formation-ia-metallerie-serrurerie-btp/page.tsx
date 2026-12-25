@@ -112,8 +112,8 @@ export default function FormationIaMetallerieSerrurerieBtpPage() {
 
         <p className="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-slate-700">
           <span className="font-medium text-slate-900">Formation sur vos documents :</span> session
-          catalogue NIV-01 (rappel Qualiopi en bas de page). Pas de programme « métallerie » catalogue
-          inventé. Usages CCTP / suivi aussi disponibles en NIV-02 et NIV-03 selon vos dossiers.
+          catalogue Les bases de l’IA (rappel Qualiopi en bas de page). Pas de programme « métallerie » catalogue
+          inventé. Usages CCTP / suivi aussi disponibles en IA appels d’offres et IA conduite de travaux selon vos dossiers.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

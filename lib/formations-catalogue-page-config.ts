@@ -12,19 +12,19 @@ import {
 import { CATALOGUE_ALL_OFFERS, type CatalogueOffer } from '@/lib/formations-catalogue-architecture';
 import { FINANCEMENT_FORMULATION_CATALOGUE } from '@/lib/financement-copy';
 import { SITE_FORMATION_MODALITE_ENCART } from '@/lib/site-config';
-/** Codes hors offre catalogue publique (remplacés par NIV-10 — création avec l’IA). */
+/** Codes hors offre catalogue publique (remplacés par application métier BTP — création avec l’IA). */
 export const CATALOGUE_APP_METIER_REFS = ['NIV-06', 'NIV-07', 'NIV-08'] as const;
 
 /** Libellés courts — alignés sur le menu Formations. */
 export const CATALOGUE_MENU_LABELS: Record<string, string> = {
-  'NIV-01': "Les bases de l'IA (NUM-01)",
-  'NIV-02': "IA et appels d'offres (NUM-02)",
-  'NIV-03': 'IA et conduite de travaux (NUM-07)',
-  'NIV-04': 'Maîtriser Claude AI (NUM-03)',
-  'NIV-05': "IA maîtrise d'œuvre : CCTP, DPGF, chantier (4 h)",
+  'NIV-01': "Les bases de l'IA",
+  'NIV-02': "IA et appels d'offres",
+  'NIV-03': 'IA et conduite de travaux',
+  'NIV-04': 'Maîtriser Claude AI',
+  'NIV-05': "IA maîtrise d'œuvre : CCTP, DPGF, chantier (7 h)",
   'NIV-11': "IA et assistance à maîtrise d'ouvrage",
   'NIV-09': 'Créer ses assistants IA BTP',
-  'NIV-10': 'Créer et héberger une application métier BTP avec l’IA (NUM-04)',
+  'NIV-10': 'Créer et héberger une application métier BTP avec l’IA',
   'NIV-13': 'Construire ses agents IA pour le BTP',
   'NIV-14': 'Automatiser ses tâches avec l’IA dans le BTP',
 };
@@ -43,7 +43,7 @@ export const CATALOGUE_PUBLIC_REFS = [
   'NIV-14',
 ] as const;
 
-/** Formations catalogue publiques (NIV-01…05 + NIV-09) — sans applications métier. */
+/** Formations catalogue publiques (niveaux 1 et 2 + assistants IA) — sans applications métier. */
 export function getCataloguePageCoreFormations(
   at: Date = new Date(),
 ): FormationCatalogueEntry[] {
@@ -58,7 +58,7 @@ export const CATALOGUE_HERO_REASSURANCE =
 
 /** Modalités communes — une seule fois au-dessus de la grille catalogue. */
 export const CATALOGUE_GRILLE_MODALITES_LIGNE =
-  'Tarifs HT par participant · sessions collectives en Île-de-France · intra dans vos locaux' as const;
+  'Tarifs HT par participant · sessions collectives au 61 rue de Lyon, 75012 Paris · intra dans vos locaux' as const;
 
 export function getCataloguePageHeroReassurance(): string {
   return CATALOGUE_HERO_REASSURANCE;
@@ -91,7 +91,7 @@ export function getCataloguePageFinancementLine(): string {
   return FINANCEMENT_FORMULATION_CATALOGUE;
 }
 
-/** Parcours applications métier — bandeau si NIV-06 publié. */
+/** Parcours applications métier — bandeau si application métier publié. */
 export function showParcoursApplicationsMetierBandeau(at: Date = new Date()): boolean {
   return getFormationsCatalogue(at).some((f) => f.ref === 'NIV-06');
 }

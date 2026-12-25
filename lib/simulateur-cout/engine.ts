@@ -38,6 +38,8 @@ const AIDE_EN_ATTENTE: SimulateurAideResultat = {
   formule: null,
   message: null,
   mentionDepot: null,
+  remunerationCentimes: null,
+  fraisAnnexesCentimes: null,
 };
 
 const RESULTAT_VIDE: Omit<SimulateurResultat, 'statut' | 'message'> = {
@@ -128,6 +130,11 @@ function attacherAide(
       activite: entree.activite ?? null,
       effectifEntreprise: entree.effectifEntreprise ?? null,
       budgetOpcoDejaUtiliseHt: entree.budgetOpcoDejaUtiliseHt,
+      dateDebutFormation: entree.dateDebutFormation ?? null,
+      apldR: entree.apldR === true,
+      horsBudgetConfirmeParConstructys: entree.horsBudgetConfirmeParConstructys ?? null,
+      opcoRegles: entree.opcoRegles,
+      opcoReglage: entree.opcoReglage,
     }),
   };
 }

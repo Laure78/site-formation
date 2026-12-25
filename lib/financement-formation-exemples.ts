@@ -66,6 +66,7 @@ export function getFinancementFormationExemplesCalcules(
       activite: exemple.activite,
       effectifEntreprise: exemple.effectifEntreprise,
       budgetOpcoDejaUtiliseHt: 0,
+      dateDebutFormation: '2027-03-10',
     }),
   }));
 }

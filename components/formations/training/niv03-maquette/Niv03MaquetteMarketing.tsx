@@ -66,7 +66,7 @@ function pickTeachingModules(modules: readonly CatalogueProgramModule[]) {
     }));
 }
 
-/** Sections marketing maquette NIV-03 — hero à CTA final. */
+/** Sections marketing maquette IA conduite de travaux — hero à CTA final. */
 export function Niv03MaquetteMarketing({
   h1Id,
   heroH1,

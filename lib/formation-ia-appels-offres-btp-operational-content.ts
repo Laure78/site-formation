@@ -1,5 +1,5 @@
 /**
- * Contenu opérationnel — formation IA appels d'offres BTP (NIV-02 + landing SEO).
+ * Contenu opérationnel — formation IA appels d'offres BTP (IA appels d’offres + landing SEO).
  * Formulations prudentes : aide / assiste / facilite — jamais de garantie d'exhaustivité ou conformité.
  */
 

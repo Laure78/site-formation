@@ -5,7 +5,7 @@ import { ChevronRight, Plus, Minus } from 'lucide-react';
 
 import { dureeCatalogueNiv01 } from '@/lib/catalogue-duree-copy';
 
-/** Programme NIV-01 — thèmes TP condensés (consultations, chantier, industrialisation). */
+/** Programme Les bases de l’IA — thèmes TP condensés (consultations, chantier, industrialisation). */
 const PROGRAMME_SECTIONS = [
   {
     id: 'session-4h',

@@ -161,7 +161,7 @@ export function FormationIaBtpDepartementLanding({ config }: { config: Formation
               <PublicHeroTitleText title={config.h1} />
             </h1>
           <p className="mt-6 text-xl leading-relaxed text-slate-600 md:text-2xl">
-            Qualiopi · sessions 4 h · vos documents réels.
+            Qualiopi · sessions 4 h, 7 h ou 14 h · vos documents réels.
           </p>
         </div>
 
@@ -238,7 +238,7 @@ export function FormationIaBtpDepartementLanding({ config }: { config: Formation
             ))}
           </div>
           <p className="mt-8 text-base text-slate-700 leading-relaxed md:text-lg">
-            Parcours NIV-01, NIV-02 et NIV-03, catalogue, Île-de-France et financement : voir le bloc « Liens utiles »
+            Parcours Les bases de l’IA, IA appels d’offres et IA conduite de travaux, catalogue, Île-de-France et financement : voir le bloc « Liens utiles »
             ci-dessous.
           </p>
         </div>

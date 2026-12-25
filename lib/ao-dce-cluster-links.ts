@@ -5,7 +5,7 @@
 import { LINKS } from '@/lib/internal-links';
 import type { ContextualLinkCard } from '@/lib/contextual-internal-links';
 
-/** Page pilier NIV-02 — cible transactionnelle (formation catalogue). */
+/** Page pilier IA appels d’offres — cible transactionnelle (formation catalogue). */
 export const AO_DCE_PILAR = LINKS.formationAO;
 
 /** Articles satellites — angles informationnels distincts. */
@@ -66,7 +66,7 @@ export function clusterMaillageHtmlSection({
   lateralDescription,
 }: ClusterMaillageOptions): string {
   return `<section class="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
-<p><strong>Aller plus loin en formation :</strong> pour ancrer DCE, mémoire technique et méthode en session certifiée Qualiopi, voir la <a href="${AO_DCE_PILAR}" class="font-medium text-[var(--accent)] underline hover:no-underline">formation IA appels d'offres BTP</a> (NIV-02, financement possible selon éligibilité Constructys).</p>
+<p><strong>Aller plus loin en formation :</strong> pour ancrer DCE, mémoire technique et méthode en session certifiée Qualiopi, voir la <a href="${AO_DCE_PILAR}" class="font-medium text-[var(--accent)] underline hover:no-underline">formation IA appels d'offres BTP</a> (IA appels d’offres, financement possible selon éligibilité Constructys).</p>
 <p class="mt-3"><strong>À lire aussi :</strong> <a href="${lateralHref}" class="font-medium text-[var(--accent)] underline hover:no-underline">${lateralTitle}</a> — ${lateralDescription}.</p>
 </section>`;
 }

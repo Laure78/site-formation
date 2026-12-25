@@ -1,5 +1,5 @@
 /**
- * Cartes « Ateliers réels » — fiches MOE (NIV-05) et conduite de travaux (NIV-03).
+ * Cartes « Ateliers réels » — fiches MOE (IA maîtrise d’œuvre) et conduite de travaux (IA conduite de travaux).
  * Une phrase + lien méthode par tâche (audit SEO CDT/MOE 01/12/2026).
  */
 import { LINKS } from '@/lib/internal-links';

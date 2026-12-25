@@ -1,6 +1,6 @@
 import { NIV10_HEBERGEMENT_ENCADRE } from '@/lib/formation-niv10';
 
-/** Encadré hébergement NIV-10 — le bloc livrables est affiché plus haut (« Vos livrables »). */
+/** Encadré hébergement application métier BTP — le bloc livrables est affiché plus haut (« Vos livrables »). */
 export function Niv10LivrablesSection() {
   return (
     <aside className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 md:p-6">

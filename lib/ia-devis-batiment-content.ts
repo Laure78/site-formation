@@ -1,6 +1,6 @@
 /**
  * Contenu éditorial — page `/ia-devis-batiment`.
- * Formation catalogue liée : NIV-01 (devis, emails, productivité).
+ * Formation catalogue liée : Les bases de l’IA (devis, emails, productivité).
  */
 import {
   FORMATION_NIV01,
@@ -16,7 +16,7 @@ import { MODALITE_FORMATIONS_PRESENTIEL } from '@/lib/tarifs-sessions';
 export const IA_DEVIS_PATH = LINKS.iaDevis;
 
 /**
- * Prérequis NIV-01 — aligné sur `lib/infos-pratiques-catalogue.ts` (PREREQUIS_NIV01).
+ * Prérequis Les bases de l’IA — aligné sur `lib/infos-pratiques-catalogue.ts` (PREREQUIS_NIV01).
  * Éviter `getInfosPratiquesForCatalogue` ici : trop lourd pour ce module de contenu.
  */
 const PREREQUIS_NIV01_IA_DEVIS =
@@ -304,7 +304,7 @@ export const IA_DEVIS_FAQ = [
   },
 ] as const;
 
-/** Max 3 cartes — URLs distinctes de la fiche NIV-01 et du catalogue (CTA final). */
+/** Max 3 cartes — URLs distinctes de la fiche Les bases de l’IA et du catalogue (CTA final). */
 export const IA_DEVIS_ALLER_PLUS_LOIN = [
   {
     href: LINKS.formationIaEtudesPrixChiffrageBtp,

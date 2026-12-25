@@ -56,7 +56,7 @@ export function DatesLieuxSessionDialog({
       ? `Demande d'inscription — ${formationTitle}${sessionDateLabel ? ` — session du ${sessionDateLabel}` : ''}.\nMerci de confirmer les places disponibles et la suite (convention, convocation).`
       : mode === 'waitlist'
         ? `Je souhaite être informé(e) si une place se libère ou pour une prochaine session : ${formationTitle}${sessionDateLabel ? ` (${sessionDateLabel})` : ''}.`
-        : `Proposition de date / période pour la formation : ${formationTitle}.\nMerci de me recontacter pour organiser une session collective ou intra en Île-de-France.`;
+        : `Proposition de date / période pour la formation : ${formationTitle}.\nMerci de me recontacter pour organiser une session collective à Paris 12e ou une intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.`;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

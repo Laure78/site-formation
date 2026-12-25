@@ -11,8 +11,8 @@ import { formationHref, getFormationByCode } from '@/data/formations';
 export { IDF_COURSE_AREA_SERVED_NAMES, IDF_DEPT_AREA_SERVED_LABELS };
 
 /**
- * Course JSON-LD aligné sur la fiche catalogue NIV-01 (landings géo / métier / département).
- * Ne jamais passer un `name` / `path` local : l’action certifiée reste NIV-01.
+ * Course JSON-LD aligné sur la fiche catalogue Les bases de l’IA (landings géo / métier / département).
+ * Ne jamais passer un `name` / `path` local : l’action certifiée reste Les bases de l’IA.
  */
 export function buildFormationIaCourseJsonLd(opts?: {
   areaServed?: string[];

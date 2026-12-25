@@ -175,7 +175,7 @@ export default function FormationIaGrosOeuvreBtpPage() {
             <p className="mt-6 text-slate-700 leading-relaxed">
               Les sessions combinent démonstration et ateliers sur vos cas anonymisés. Vous apprenez à produire des
               brouillons pour devis gros œuvre, synthèse de DCE / CCTP lot 2, CR de coordination et courriers de planning —
-              toujours avec validation métier et croisement du DTU 20.1. Présentiel uniquement en Île-de-France.
+              toujours avec validation métier et croisement du DTU 20.1. Présentiel uniquement : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
             </p>
             <ul className="mt-6 space-y-3">
               {[

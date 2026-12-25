@@ -57,6 +57,26 @@ export function opcoPourActivite(
   return null;
 }
 
-export function budgetOpcoDejaUtiliseAutorise(activite: SimulateurActivite | null): boolean {
-  return activite === 'travaux-publics' || activite === 'bureau-etudes' || activite === 'economiste';
+export function budgetOpcoDejaUtiliseAutorise(
+  activite: SimulateurActivite | 'negoce' | null,
+): boolean {
+  return (
+    activite === 'travaux-publics' ||
+    activite === 'negoce' ||
+    activite === 'bureau-etudes' ||
+    activite === 'economiste'
+  );
+}
+
+export function apldEtHorsBudgetAutorises(
+  activite: SimulateurActivite | null,
+  effectif: SimulateurEffectifEntreprise | null,
+): { apld: boolean; horsBudget: boolean } {
+  const moins50 =
+    effectif === '1-4' || effectif === '5-10' || effectif === '11-24' || effectif === '25-49';
+  const moins11 = effectif === '1-4' || effectif === '5-10';
+  return {
+    apld: activite === 'travaux-publics' && moins50,
+    horsBudget: activite === 'travaux-publics' && moins11,
+  };
 }

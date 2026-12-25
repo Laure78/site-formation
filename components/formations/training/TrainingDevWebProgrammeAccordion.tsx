@@ -16,7 +16,7 @@ import {
 } from '@/lib/formation-developpement-web-ia-content';
 import { OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 
-/** Programme NIV-10 — parcours catalogue 14 h uniquement (2 × 7 h). */
+/** Programme application métier BTP — parcours catalogue 14 h uniquement (2 × 7 h). */
 export function TrainingDevWebProgrammeAccordion() {
   const modules14 = [
     ...DEV_WEB_IA_MODULES.map(mapDevWebProgrammeModuleToCatalogue),

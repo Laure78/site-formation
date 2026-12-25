@@ -2,6 +2,7 @@
  * Libellés d’affichage parcours métiers — tarif parcours (somme modules obligatoires) + tarifs unitaires.
  */
 import {
+  getModuleByCode,
   libellePrixParticipantInter,
   type CatalogueModule,
   type ModuleCode,
@@ -98,7 +99,9 @@ export function libelleDureeModuleHeures(mod: Pick<CatalogueModule, 'dureeHeures
 export function texteVarianteSansPrix(parcours: ParcoursComputed): string | null {
   if (parcours.varianteOptionnelle) {
     const v = parcours.varianteOptionnelle;
-    const codes = v.modulesRetires.join(', ');
+    const titres = v.modulesRetires
+      .map((code) => getModuleByCode(code)?.titre ?? code)
+      .join(', ');
     const prixBase = libellePrixParcoursCompletInter(parcours);
     const prixSans =
       v.prixInterHt != null ? libellePrixParticipantInter(v.prixInterHt) : null;
@@ -106,7 +109,7 @@ export function texteVarianteSansPrix(parcours: ParcoursComputed): string | null
       prixSans != null
         ? ` Tarif parcours avec ces modules : ${prixBase}. Après retrait : ${prixSans} (hors modules retirés).`
         : '';
-    return `Après positionnement, le ou les modules suivants peuvent être retirés du parcours : ${codes}.${detailPrix} Chaque module conservé reste facturé à son tarif session collective unitaire.`;
+    return `Après positionnement, le ou les modules suivants peuvent être retirés du parcours : ${titres}.${detailPrix} Chaque module conservé reste facturé à son tarif session collective unitaire.`;
   }
   return null;
 }
@@ -114,15 +117,15 @@ export function texteVarianteSansPrix(parcours: ParcoursComputed): string | null
 export function texteInitiationSansPrix(parcours: ParcoursComputed): string | null {
   if (parcours.initiationComplementaire) {
     const i = parcours.initiationComplementaire;
-    const code = i.moduleAjoute;
+    const titre = getModuleByCode(i.moduleAjoute)?.titre ?? 'initiation IA';
     const prixBase = libellePrixParcoursCompletInter(parcours);
     const prixAvec =
       i.prixInterHt != null ? libellePrixParticipantInter(i.prixInterHt) : null;
     const detailPrix =
       prixAvec != null
-        ? ` Tarif parcours de base : ${prixBase}. Avec ${code} en complément : ${prixAvec}.`
+        ? ` Tarif parcours de base : ${prixBase}. Avec ${titre} en complément : ${prixAvec}.`
         : '';
-    return `Initiation complémentaire éventuelle : module ${code} (optionnel, non inclus dans le tarif de base).${detailPrix} Facturé au tarif unitaire du module si retenu.`;
+    return `Initiation complémentaire éventuelle : ${titre} (optionnel, non inclus dans le tarif de base).${detailPrix} Facturé au tarif unitaire du module si retenu.`;
   }
   return null;
 }

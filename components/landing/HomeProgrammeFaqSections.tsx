@@ -340,7 +340,7 @@ export function HomeProgrammeFaqSections() {
                     {
                       icon: Check,
                       title: 'Organisme certifié Qualiopi',
-                      desc: "Organisme certifié Qualiopi. Démarches administratives simplifiées. Accompagnement complet pour monter le dossier.",
+                      desc: "Organisme certifié Qualiopi. L’entreprise monte et dépose son dossier. Nous vous fournissons les pièces nécessaires à votre dossier.",
                     },
                   ].map(({ icon: Icon, title, desc }) => (
                     <div

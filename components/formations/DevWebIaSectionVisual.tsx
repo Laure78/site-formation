@@ -18,7 +18,7 @@ type DevWebIaSectionVisualProps = {
 };
 
 /**
- * Illustration NIV-10 — miniature compacte + lightbox (fichier source inchangé).
+ * Illustration application métier BTP — miniature compacte + lightbox (fichier source inchangé).
  */
 export function DevWebIaSectionVisual({
   src,

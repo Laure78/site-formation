@@ -207,6 +207,6 @@ export const CATALOGUE_THEMATIQUE_IDS = CATALOGUE_THEMATIQUES.map((t) => t.id);
 export const CATALOGUE_PROPOSITIONS_NON_PUBLIEES = [
   {
     title: 'Gagner du temps dans la gestion administrative BTP avec l’IA',
-    note: 'Couvert en partie par NIV-01 et landings administratif — pas de nouvelle fiche sans programme PDF.',
+    note: 'Couvert en partie par Les bases de l’IA et landings administratif — pas de nouvelle fiche sans programme PDF.',
   },
 ] as const;

@@ -5,7 +5,7 @@ import { FORMATION_CLAUDE_BTP_CONFIG } from '@/lib/formation-claude-btp-landing'
 const CLAUDE_LANDING = FORMATION_CLAUDE_BTP_CONFIG;
 const PRACTICE_CASES = CLAUDE_LANDING.useCases.map((u) => `${u.title} — ${u.body}`);
 
-/** Sections éditoriales spécifiques fiche NIV-04 — après objectifs. */
+/** Sections éditoriales spécifiques fiche Maîtriser Claude AI — après objectifs. */
 export function CatalogueFormationClaudeExtras() {
   return (
     <>

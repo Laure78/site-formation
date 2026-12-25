@@ -64,8 +64,8 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
       },
       {
         key: 'zone',
-        value: 'Île-de-France',
-        label: 'présentiel en session collective et intra',
+        value: 'Paris 12e · IDF · métropoles',
+        label: 'sessions collectives à Paris 12e, intra IDF et métropoles sur demande',
       },
     ],
     nav: [

@@ -394,7 +394,7 @@ export function AssistantsIaPersonnalisesBtpLanding({ h1Id }: Props) {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <CtaVisio
-                src="catalogue-fiche-NIV-09-mid"
+                src="catalogue-fiche-assistants IA personnalisés-mid"
                 variant="primary"
                 className="inline-flex min-h-11 w-full items-center justify-center px-6 py-3 sm:w-auto"
               />

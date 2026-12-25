@@ -12,7 +12,7 @@ export type ConsultantFormationIaOption = {
 };
 
 export type RecruitmentFormationFormatBucket = {
-  key: 'debutant-4h' | 'avance-4h' | 'approfondi-14h';
+  key: 'debutant-4h' | 'avance-7h' | 'approfondi-14h';
   title: string;
   dureeLabel: string;
   formations: readonly ConsultantFormationIaOption[];
@@ -20,8 +20,9 @@ export type RecruitmentFormationFormatBucket = {
 
 function formatBucketKeyForFormation(f: Formation): RecruitmentFormationFormatBucket['key'] | null {
   if (f.duree === '14 h') return 'approfondi-14h';
-  if (f.duree !== '4 h') return null;
-  return f.niveau === 1 ? 'debutant-4h' : 'avance-4h';
+  if (f.duree === '7 h') return 'avance-7h';
+  if (f.duree === '4 h') return 'debutant-4h';
+  return null;
 }
 
 const FORMAT_META: Record<
@@ -29,7 +30,7 @@ const FORMAT_META: Record<
   { title: string; dureeLabel: string }
 > = {
   'debutant-4h': { title: 'Débutant — 4 h', dureeLabel: '4 heures' },
-  'avance-4h': { title: 'Avancé — 4 h', dureeLabel: '4 heures' },
+  'avance-7h': { title: 'Avancé — 7 h', dureeLabel: '7 heures' },
   'approfondi-14h': { title: 'Approfondi — 14 h', dureeLabel: '14 heures (2 jours)' },
 };
 
@@ -55,7 +56,7 @@ export function getRecruitmentFormationFormatBuckets(): RecruitmentFormationForm
     byKey.set(key, list);
   }
 
-  return (['debutant-4h', 'avance-4h', 'approfondi-14h'] as const)
+  return (['debutant-4h', 'avance-7h', 'approfondi-14h'] as const)
     .filter((key) => (byKey.get(key)?.length ?? 0) > 0)
     .map((key) => ({
       key,

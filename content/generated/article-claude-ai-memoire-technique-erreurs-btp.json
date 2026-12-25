@@ -11,7 +11,7 @@
     "ChatGPT mémoire technique BTP",
     "rédiger mémoire technique IA",
     "mémoire technique appel offres",
-    "formation BTP-02 Constructys"
+    "formation IA appels d’offres Constructys"
   ],
   "sections": [
     {
@@ -87,7 +87,7 @@
       "content": [
         "Peut-on charger directement un PDF de CCTP dans Claude AI ? — Oui. Claude Pro et Claude.ai acceptent les PDF en pièce jointe. Vous pouvez charger plusieurs fichiers dans la même conversation — CCTP, RC, CCAP — et les interroger ensemble. La limite pratique est d'environ 200 à 300 pages par session selon la densité du texte.",
         "Claude AI peut-il rédiger l'ensemble du mémoire technique en une seule demande ? — Techniquement oui, mais ce n'est pas la bonne approche. Les mémoires rédigés section par section, avec un brief spécifique pour chaque section, sont nettement supérieurs à une seule requête générale.",
-        "Comment gérer la confidentialité des données DCE dans Claude AI ? — Claude Pro (via claude.ai) offre des paramètres similaires à ChatGPT Plus : conversations exclues de l'entraînement selon les réglages du compte. Pour une garantie contractuelle, voir les offres entreprise Anthropic. En formation BTP-02, les paramètres sont détaillés selon la sensibilité du marché.",
+        "Comment gérer la confidentialité des données DCE dans Claude AI ? — Claude Pro (via claude.ai) offre des paramètres similaires à ChatGPT Plus : conversations exclues de l'entraînement selon les réglages du compte. Pour une garantie contractuelle, voir les offres entreprise Anthropic. En formation IA appels d’offres, les paramètres sont détaillés selon la sensibilité du marché.",
         "Un mémoire rédigé avec Claude AI est-il détectable par les acheteurs publics ? — Un mémoire alimenté de vos vraies données et relu par vous ne se distingue pas d'un mémoire rédigé manuellement. Un mémoire générique sans brief se détecte à la vagueur et à l'absence de données vérifiables.",
         "Faut-il une version payante de Claude AI pour les mémoires techniques ? — La version gratuite permet de tester. Pour des DCE longs en usage professionnel, Claude Pro (environ 20 €/mois) est indispensable pour la fenêtre de contexte étendue.",
         "Ces erreurs s'appliquent-elles aussi à ChatGPT ? — Oui : les 5 erreurs tiennent à la méthode, pas à l'outil. La différence entre Claude et ChatGPT est surtout la performance sur les documents longs."
@@ -96,11 +96,11 @@
     {
       "type": "html",
       "title": "Se former avec OFC — mémoire technique et appels d'offres",
-      "content": "<p><strong>OFC Création d'Entreprise</strong> propose la formation <strong>Répondre aux appels d'offres avec l'IA (BTP-02)</strong> — 4 h, financement possible selon éligibilité (Constructys), pour chefs d'affaires, conducteurs de travaux et dirigeants BTP.</p><p>Le module mémoire technique couvre : méthode brief → section → vérification sur votre AO ; prompts par section ; croisement RC + CCTP ; cohérence mémoire / DPGF ; bibliothèque de mémoires réutilisables.</p><p><strong>Présentiel uniquement</strong> Paris et toute l'Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Financement Constructys selon éligibilité.</p><p>Références : FFB Grand Paris, FFB Île-de-France (78/91/95), FFB IDF Est, CSFE, CNAM Île-de-France — <strong>Note de satisfaction 4,45/5 (20 répondants, juillet 2025 à juin 2026).</strong></p><p><a href=\"/prendre-rdv\" class=\"text-[#377CF3] font-medium underline\" target=\"_blank\" rel=\"noopener noreferrer\">Diagnostic IA BTP gratuit</a> · <a href=\"/formations\" class=\"text-[#377CF3] font-medium underline\">Catalogue formations IA pour le BTP</a> · <a href=\"/formation-ia-appels-offres-btp\" class=\"text-[#377CF3] font-medium underline\">Formation IA appels d'offres BTP — page dédiée</a></p><p class=\"mt-8 text-sm text-slate-500\"><em>Laure Olivié — Formatrice IA pour les pros du BTP, OFC Création d'Entreprise · Qualiopi · SIRET 905 244 281 00028 · NDA 11788515078 · <a href=\"tel:+33695661818\" class=\"underline\">06 95 66 18 18</a> · <a href=\"mailto:contact@laureolivie.fr\" class=\"underline\">contact@laureolivie.fr</a> · <a href=\"/\" class=\"underline\">www.laureolivie.fr</a></em></p>"
+      "content": "<p><strong>OFC Création d'Entreprise</strong> propose la formation <strong>Répondre aux appels d'offres avec l'IA (IA appels d’offres)</strong> — 7 h, financement possible selon éligibilité (Constructys), pour chefs d'affaires, conducteurs de travaux et dirigeants BTP.</p><p>Le module mémoire technique couvre : méthode brief → section → vérification sur votre AO ; prompts par section ; croisement RC + CCTP ; cohérence mémoire / DPGF ; bibliothèque de mémoires réutilisables.</p><p><strong>Présentiel uniquement</strong> sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Financement Constructys selon éligibilité.</p><p>Références : FFB Grand Paris, FFB Île-de-France (78/91/95), FFB IDF Est, CSFE — <strong>Note de satisfaction 4,45/5 (20 répondants, juillet 2025 à juin 2026).</strong></p><p><a href=\"/prendre-rdv\" class=\"text-[#377CF3] font-medium underline\" target=\"_blank\" rel=\"noopener noreferrer\">Diagnostic IA BTP gratuit</a> · <a href=\"/formations\" class=\"text-[#377CF3] font-medium underline\">Catalogue formations IA pour le BTP</a> · <a href=\"/formation-ia-appels-offres-btp\" class=\"text-[#377CF3] font-medium underline\">Formation IA appels d'offres BTP — page dédiée</a></p><p class=\"mt-8 text-sm text-slate-500\"><em>Laure Olivié — Formatrice IA pour les pros du BTP, OFC Création d'Entreprise · Qualiopi · SIRET 905 244 281 00028 · NDA 11788515078 · <a href=\"tel:+33695661818\" class=\"underline\">06 95 66 18 18</a> · <a href=\"mailto:contact@laureolivie.fr\" class=\"underline\">contact@laureolivie.fr</a> · <a href=\"/\" class=\"underline\">www.laureolivie.fr</a></em></p>"
     },
     {
       "type": "cta",
-      "content": "BTP-02 — mémoire technique, DCE et Claude AI. Qualiopi, Constructys. Réservez un rendez-vous découverte de 15 minutes."
+      "content": "IA appels d’offres — mémoire technique, DCE et Claude AI. Qualiopi, Constructys. Réservez un rendez-vous découverte de 15 minutes."
     }
   ],
   "relatedSlugs": [

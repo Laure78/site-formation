@@ -3,9 +3,15 @@ import { FormationsCatalogueToolbar } from '@/components/formations/catalogue-20
 import { CatalogModulesLegacyAnchor } from '@/components/formations/catalogue-2027/CatalogModulesLegacyAnchor';
 import { CatalogueFiltersProvider } from '@/components/formations/catalogue-2027/CatalogueFiltersProvider';
 import { FormationsCatalogueFilteredGrid } from '@/components/formations/catalogue-2027/FormationsCatalogueFilteredGrid';
+import { getProchaineSessionParFormation } from '@/lib/dates-lieux/prochaine-session';
+import { formatSessionDateFr } from '@/lib/session-date-format';
 
-export function FormationsIaDisponibles() {
+export async function FormationsIaDisponibles() {
   const catalogueProgrammeCount = getCataloguePageCoreFormations().length;
+  const prochaines = await getProchaineSessionParFormation();
+  const prochaineDateParSlug = Object.fromEntries(
+    Object.values(prochaines).map((s) => [s.formationSlug, formatSessionDateFr(s.sessionDate)]),
+  );
 
   return (
     <section
@@ -21,7 +27,7 @@ export function FormationsIaDisponibles() {
         </h2>
         <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#377CF3]" aria-hidden />
         <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-          {catalogueProgrammeCount} programmes Qualiopi en présentiel en Île-de-France. Recherchez
+          {catalogueProgrammeCount} programmes Qualiopi en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Recherchez
           par mot-clé, puis affinez si besoin.
         </p>
       </div>
@@ -30,7 +36,7 @@ export function FormationsIaDisponibles() {
         <div className="mt-5">
           <FormationsCatalogueToolbar />
         </div>
-        <FormationsCatalogueFilteredGrid />
+        <FormationsCatalogueFilteredGrid prochaineDateParSlug={prochaineDateParSlug} />
       </CatalogueFiltersProvider>
     </section>
   );

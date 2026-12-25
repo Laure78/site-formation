@@ -68,7 +68,7 @@ function pickProgramModules(modules: readonly CatalogueProgramModule[]) {
   });
 }
 
-/** Sections marketing maquette NIV-02 — hero à CTA final. */
+/** Sections marketing maquette IA appels d’offres — hero à CTA final. */
 export function Niv02MaquetteMarketing({
   h1Id,
   heroH1,

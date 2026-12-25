@@ -11,6 +11,8 @@ import { getEquipeFormateurs } from '@/lib/formateurs';
 import { FormationCostCalculatorSection } from '@/components/simulateur-cout/FormationCostCalculatorSection';
 import { LINKS } from '@/lib/internal-links';
 import { getAccueilZonesInterventionCartes } from '@/lib/service-areas';
+import { getProchaineSessionParFormation } from '@/lib/dates-lieux/prochaine-session';
+import { formatSessionDateFr } from '@/lib/session-date-format';
 import {
   POSITIONNEMENT_EQUIPE_FORMATEURS,
   POSITIONNEMENT_EQUIPE_SECTION,
@@ -151,7 +153,12 @@ export function AccueilZones() {
   );
 }
 
-export function AccueilFormats() {
+export async function AccueilFormats() {
+  const prochaines = Object.values(await getProchaineSessionParFormation()).sort((a, b) =>
+    a.sessionDate.localeCompare(b.sessionDate),
+  );
+  const prochaine = prochaines[0];
+
   return (
     <section className={styles.inner} id="accueil-formats" aria-labelledby="titre-formats">
       <h2 id="titre-formats">Quel format convient à votre entreprise ?</h2>
@@ -170,6 +177,11 @@ export function AccueilFormats() {
           <p>
             {`Votre collaborateur rejoint un groupe en présentiel en Île-de-France, au ${SITE.adresse.rue}, ${SITE.adresse.cp} ${SITE.adresse.ville}. Des sessions sont aussi organisées avec nos partenaires FFB Artisans et ${CPB_NOM_COMPLET}.`}
           </p>
+          {prochaine ? (
+            <p>
+              Prochaine session : {prochaine.formationTitle} — {formatSessionDateFr(prochaine.sessionDate)}.
+            </p>
+          ) : null}
           <div className={styles.actions}>
             <Link className={styles.outline} href={LINKS.datesEtLieux}>Voir les dates des sessions collectives</Link>
             <Link className={styles.textLink} href={LINKS.financement}>Financement OPCO selon éligibilité</Link>

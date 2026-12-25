@@ -63,7 +63,7 @@ Session collective : 150 € HT (débutant 4 h), 310 € HT (avancé 7 h), 620 �
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : https://www.laureolivie.fr/financement-formation
-- Constructys, actions démarrant en 2027 : Bâtiment 24 € HT/h/stagiaire (moins de 11 salariés, intra 120 € HT/h/groupe) ou 19 € HT/h/stagiaire (11 à moins de 50, intra 95 € HT/h/groupe) ; Travaux Publics 32 € HT/h/stagiaire, budget annuel 3500 € HT sous 50 salariés. Dossier eGestion au moins 15 jours calendaires avant. Atlas et OPCO EP : critères 2027 non publiés au 19 décembre 2026.
+- Constructys, actions démarrant en 2027 : Bâtiment 24 € HT/h/stagiaire (moins de 11 salariés, intra 120 € HT/h/groupe) ou 19 € HT/h/stagiaire (11 à moins de 50, intra 95 € HT/h/groupe) ; Travaux Publics 32 € HT/h/stagiaire, budget annuel 3500 € HT sous 50 salariés. Dossier eGestion au moins 15 jours calendaires avant. Atlas : Critères 2027 en attente de publication ou de validation. OPCO EP : critères 2027 non publiés au 25 décembre 2026. Tarifs identiques en session collective et en intra.
 - Identifier l’OPCO d’un établissement (outil officiel France compétences, SIRET ou IDCC) : https://quel-est-mon-opco.francecompetences.fr/
 - Dossier OPCO : l’entreprise monte et dépose son dossier. OFC fournit le devis, le programme et les justificatifs. Pas de subrogation, sauf accord écrit d’OFC.
 - Modalités de paiement : Un acompte de 30 % est demandé à la commande. Le solde de 70 % est payable selon les modalités prévues au devis. Pour les formations catalogue, l’acompte est versé à la signature de la convention de formation ; la date de session est confirmée à réception de l’acompte. Le solde est réglé à réception de la facture, après la formation, par virement. Pas de subrogation de paiement par l'OPCO, sauf accord écrit d'OFC Création d'Entreprise : l'entreprise règle OFC puis se fait rembourser par son OPCO, selon éligibilité.
@@ -135,6 +135,6 @@ FFB Grand Paris · FFB Île-de-France · FFB Artisans · CSFE (FFB) · CPB (FFB)
 
 ## Contact
 Organisme de formation Laure Olivié · SIREN 905 244 281 · SIRET 905 244 281 00028 · RCS Paris 905 244 281 · NDA 11788515078 · 61 rue de Lyon, 75012 Paris · contact@laureolivie.fr · 06 95 66 18 18
-Rendez-vous découverte gratuit (15 min, visio ou téléphone) : https://www.laureolivie.fr/prendre-rdv
+Rendez-vous découverte gratuit (15 min, par téléphone) : https://www.laureolivie.fr/prendre-rdv
 
 Dernière mise à jour : 2026-12-25

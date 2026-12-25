@@ -135,12 +135,12 @@ Ne pas inventer de décisions absentes des notes : marquer [à confirmer] si bes
       a: 'En session, nous cadrons l’anonymisation et les usages autorisés par votre entreprise. Évitez les données personnelles et les pièces sensibles non contrôlées dans un compte grand public.',
     },
     {
-      q: 'Quelle différence avec la fiche catalogue BTP-01 ?',
-      a: 'BTP-01 pose le socle commun (prompts, limites, financement). Cette page hub plâtrerie approfondit le vocabulaire cloisons, faux plafonds et coordination lots pour des ateliers plus immédiats.',
+      q: 'Quelle différence avec la fiche catalogue Les bases de l’IA ?',
+      a: 'Les bases de l’IA posent le socle commun (prompts, limites, financement). Cette page hub plâtrerie approfondit le vocabulaire cloisons, faux plafonds et coordination lots pour des ateliers plus immédiats.',
     },
     {
       q: 'Intervention en Île-de-France ?',
-      a: 'Oui pour le présentiel intra ou en session collective : déplacements depuis Paris (75012). Rendez-vous découverte pour cadrer le besoin avant devis de session.',
+      a: 'Oui, en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Rendez-vous découverte pour cadrer le besoin avant devis de session.',
     },
   ],
   courseName: 'Formation IA plâtrerie, cloisons et faux plafonds BTP',

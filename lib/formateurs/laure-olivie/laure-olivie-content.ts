@@ -257,6 +257,6 @@ export const LAURE_FORMATEUR_IA_PAGE_CONTENT: FormateurIaPageContent = {
   zonesTitle: 'Les zones d’intervention de Laure Olivié',
   closingHeadingId: 'laure-closing-cta',
   audienceModaliteLine:
-    'Formations en présentiel en Île-de-France — session collective ou intra, prise en charge OPCO selon éligibilité.',
+    'Formations en présentiel — sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Prise en charge OPCO selon éligibilité.',
   getFaqItems: getLaureOlivieFaqItems,
 };

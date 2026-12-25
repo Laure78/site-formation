@@ -1,5 +1,5 @@
 /**
- * FAQ métier — fiche NIV-05 (contenu SEO docs/seo-moe-amo/02).
+ * FAQ métier — fiche IA maîtrise d’œuvre (contenu SEO docs/seo-moe-amo/02).
  */
 import type { FAQItem } from '@/lib/faq';
 import { LINKS } from '@/lib/internal-links';
@@ -10,7 +10,7 @@ import { formatFinancementFaqCatalogueMoeHtml } from '@/lib/financement-opco-ete
 export const FAQ_MOE_NIV05: FAQItem[] = [
   {
     q: 'Cette formation IA convient-elle à un MOE ?',
-    a: 'Oui : les modules couvrent la phase DET (comptes rendus, ordres de service, situations, visas et courriers aux entreprises) avec le même principe qu’en conception — l’IA prépare, le MOE valide et signe. En session, vous travaillez sur vos trames MOE et dossiers anonymisés, en présentiel en Île-de-France.',
+    a: 'Oui : les modules couvrent la phase DET (comptes rendus, ordres de service, situations, visas et courriers aux entreprises) avec le même principe qu’en conception — l’IA prépare, le MOE valide et signe. En session, vous travaillez sur vos trames MOE et dossiers anonymisés, en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
   },
   {
     q: 'L’IA peut-elle viser un plan d’exécution à ma place ?',
@@ -28,7 +28,7 @@ export const FAQ_MOE_NIV05: FAQItem[] = [
   },
   {
     q: 'Quelle formation IA pour un cabinet de maîtrise d’œuvre en Île-de-France ?',
-    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en session collective à Paris 12e ou en intra dans vos locaux en Île-de-France, construite sur vos trames MOE (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié. Satisfaction organisme : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">indicateurs de résultats</a> (ensemble des actions, pas cette fiche seule).`,
+    a: `Une session de ${dureeCatalogueParCode('NIV-05')} en présentiel, en session collective à Paris 12e ou en intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux, construite sur vos trames MOE (CCTP, DCE, CR, OS, réserves). Organisme certifié Qualiopi — Laure Olivié. Satisfaction organisme : ${formatNoteSatisfactionAffichageComplet()} — voir <a href="${LINKS.indicateursResultats}">indicateurs de résultats</a> (ensemble des actions, pas cette fiche seule).`,
   },
   {
     q: 'L’IA peut-elle contrôler une situation de travaux ?',

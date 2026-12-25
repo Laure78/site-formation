@@ -179,7 +179,7 @@ export function FinancementFormationPageView() {
               title={SITE_FINANCEMENT.opcoMoe.nom}
               subtitle="BET, ingénierie, économistes"
               href={SITE_FINANCEMENT.opcoMoe.url}
-              body={`Bureaux d’études et économistes de la construction. Critères 2027 non publiés au ${FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL} ; les critères 2026 restent affichés sur le site Atlas.`}
+              body={`Bureaux d’études et économistes de la construction. Critères 2027 en attente de publication ou de validation au ${FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}.`}
               link={{ href: LINKS.formationIaMaitriseOeuvre, label: 'Formation IA maîtrise d’œuvre' }}
               foot={
                 <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoMoe.criteresFinancementUrl}>

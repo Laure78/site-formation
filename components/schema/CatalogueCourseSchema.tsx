@@ -12,7 +12,7 @@ type CatalogueCourseSchemaProps = {
   description?: string;
 };
 
-/** Composant générique — JSON-LD `Course` catalogue (NIV-01 / NIV-02). */
+/** Composant générique — JSON-LD `Course` catalogue (Les bases de l’IA / IA appels d’offres). */
 export function CatalogueCourseSchema({ config, description }: CatalogueCourseSchemaProps) {
   const schema = buildCatalogueCourseJsonLd(config);
   if (description?.trim()) {
@@ -23,7 +23,7 @@ export function CatalogueCourseSchema({ config, description }: CatalogueCourseSc
 }
 
 /**
- * Formation NIV-01 — Les bases de l’IA pour les professionnels du BTP.
+ * Formation Les bases de l’IA — Les bases de l’IA pour les professionnels du BTP.
  * À injecter dans le layout ou la page `/formations/ia-batiment-travaux-publics`.
  */
 export function FormationIaBatimentTravauxPublicsCourseSchema({
@@ -39,7 +39,7 @@ export function FormationIaBatimentTravauxPublicsCourseSchema({
 }
 
 /**
- * Formation NIV-02 — L'IA appliquée aux appels d'offres BTP.
+ * Formation IA appels d’offres — L'IA appliquée aux appels d'offres BTP.
  * À injecter dans le layout ou la page `/formations/ia-appels-offre-btp`.
  */
 export function FormationIaAppelsOffreBtpCourseSchema({

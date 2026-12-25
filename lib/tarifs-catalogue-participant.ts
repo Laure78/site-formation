@@ -38,10 +38,10 @@ export const TARIF_JOURNEE_7H_INTER_HT = TARIF_PARTICIPANT_JOURNEE_7H_HT;
  */
 export const TARIF_SESSION_INTRA_NIV11_HT = TARIF_PARTICIPANT_NIV02_HT;
 
-/** @deprecated Alias — même tarif / participant que NIV-11. */
+/** @deprecated Alias — même tarif / participant que IA assistance à maîtrise d’ouvrage. */
 export const TARIF_SESSION_INTRA_NIV12_HT = TARIF_PARTICIPANT_NIV02_HT;
 
-/** @deprecated Référence historique — préférer TARIF_PARTICIPANT_NIV10_14H_HT pour NIV-10. */
+/** @deprecated Référence historique — préférer TARIF_PARTICIPANT_NIV10_14H_HT pour application métier BTP. */
 export const TARIF_PARTICIPANT_NIV10_HT = TARIF_PARTICIPANT_NIV02_HT;
 
 export const TARIF_NUM01_4H_INTER_HT = TARIF_PARTICIPANT_NIV01_HT;

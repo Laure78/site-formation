@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Calendar, Phone, Video } from 'lucide-react';
-import { createProspectAndAppointment, type QualificationFormData } from '@/app/actions/prospects';
+import { Calendar, Phone } from 'lucide-react';
+import { createProspectAndAppointment } from '@/app/actions/prospects';
 import { SITE_RDV_DUREE_COURTE } from '@/lib/site-config';
 
 const SECTEURS = [
@@ -58,11 +58,10 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
     setSubmitting(true);
     setError(null);
 
-    const typeRdv = (fd.get('type_rdv') as string) === 'telephone' ? 'telephone' : 'visio';
     const telephone = (fd.get('telephone') as string)?.trim() || '';
-    if (typeRdv === 'telephone' && !telephone) {
+    if (!telephone) {
       setSubmitting(false);
-      setError('Merci d’indiquer un numéro de téléphone pour un rendez-vous par téléphone.');
+      setError('Merci d’indiquer un numéro de téléphone pour le rendez-vous.');
       return;
     }
     const result = await createProspectAndAppointment({
@@ -79,7 +78,7 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
       objectif: (fd.get('objectif') as string) || undefined,
       budget: (fd.get('budget') as string) || undefined,
       projet: (fd.get('projet') as string)?.trim() || undefined,
-      type_rdv: typeRdv,
+      type_rdv: 'telephone',
     });
 
     setSubmitting(false);
@@ -105,20 +104,11 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
       )}
 
       <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h3 className="font-semibold text-slate-900">Type de rendez-vous</h3>
-        <p className="mt-1 text-sm text-slate-600">Choisissez comment vous souhaitez échanger</p>
-        <div className="mt-4 flex flex-wrap gap-4">
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-3 transition-colors has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent-soft)]">
-            <input type="radio" name="type_rdv" value="visio" defaultChecked className="sr-only" />
-            <Video size={20} strokeWidth={1.5} className="text-[var(--accent)]" />
-            <span className="font-medium">Visio Google Meet</span>
-          </label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-3 transition-colors has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent-soft)]">
-            <input type="radio" name="type_rdv" value="telephone" className="sr-only" />
-            <Phone size={20} strokeWidth={1.5} className="text-[var(--accent)]" />
-            <span className="font-medium">Téléphone</span>
-          </label>
-        </div>
+        <h3 className="font-semibold text-slate-900">Rendez-vous par téléphone</h3>
+        <p className="mt-1 flex items-center gap-2 text-sm text-slate-600">
+          <Phone size={20} strokeWidth={1.5} className="text-[var(--accent)]" />
+          L’appel se fait au numéro indiqué ci-dessous.
+        </p>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-6">
@@ -142,10 +132,10 @@ export function QualificationForm({ slotIso, endAtIso }: Props) {
               className="mt-1 w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]" />
           </div>
           <div>
-            <label htmlFor="telephone" className="block text-sm font-medium text-slate-700">Téléphone</label>
-            <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78"
+            <label htmlFor="telephone" className="block text-sm font-medium text-slate-700">Téléphone *</label>
+            <input id="telephone" name="telephone" type="tel" required placeholder="06 12 34 56 78"
               className="mt-1 w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]" />
-            <p className="mt-1 text-xs text-slate-500">Obligatoire si vous choisissez un rendez-vous par téléphone.</p>
+            <p className="mt-1 text-xs text-slate-500">Obligatoire : le rendez-vous se fait par téléphone.</p>
           </div>
         </div>
         <div className="mt-4">

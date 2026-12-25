@@ -1,4 +1,4 @@
-/** Programme NIV-13 — agents IA · 14 h sur 2 jours (840 min · 8 modules). */
+/** Programme agents IA — agents IA · 14 h sur 2 jours (840 min · 8 modules). */
 import { NIV13_PROGRAMME_MODULES } from '@/lib/formation-agents-ia-autonomes-btp-content';
 
 export const NIV13_PEDAGOGICAL_METHODS = [

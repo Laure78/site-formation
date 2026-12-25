@@ -34,7 +34,7 @@ const MISSION_PHASE_ROWS = [
   },
 ] as const;
 
-/** H2 MOE / OPC / phases mission — fiche NIV-05 (SEO exécution). */
+/** H2 MOE / OPC / phases mission — fiche IA maîtrise d’œuvre (SEO exécution). */
 export function FormationMoeMoexOpcSection() {
   return (
     <>

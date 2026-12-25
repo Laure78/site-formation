@@ -50,6 +50,8 @@ type ContactFormProps = {
   initialLocation?: string | null;
   /** Message prérempli (sélection modules parcours). */
   initialMessage?: string | null;
+  /** Date de session ISO — préremplit la période. */
+  initialPeriod?: string | null;
   initialParticipants?: string | null;
   initialFormat?: string | null;
   simulateurSlug?: string | null;
@@ -69,6 +71,7 @@ export function ContactForm({
   initialMetier,
   initialLocation,
   initialMessage,
+  initialPeriod,
   initialParticipants,
   initialFormat,
   simulateurSlug,
@@ -564,6 +567,7 @@ export function ContactForm({
                 type="text"
                 maxLength={120}
                 className={fieldClass}
+                defaultValue={initialPeriod ?? ''}
                 placeholder="Ex. T2 2027, mars…"
               />
             </div>

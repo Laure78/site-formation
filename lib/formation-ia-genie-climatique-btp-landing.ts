@@ -30,7 +30,7 @@ export const GENIE_CLIMATIQUE_SEO = {
 export const GENIE_CLIMATIQUE_EN_BREF = [
   'Page unique pour les entreprises de génie climatique, CVC et chauffage : ChatGPT et Claude pour structurer CCTP, fiches techniques, rapports d’intervention, DOE et relances clients — sans dimensionnement autonome ni conformité automatique.',
   'Public : dirigeants, chargés d’affaires, techniciens de bureau d’études, responsables maintenance et équipes administratives. Présentiel Île-de-France, Qualiopi.',
-  'Pas de programme catalogue « CVC » inventé : les ateliers s’appuient sur les sessions existantes (notamment NIV-01 bâtiment & TP ; usages CCTP/DOE aussi présents en NIV-02 / NIV-03). Pour la plomberie sanitaire et le DTU 60, voir la page plomberie.',
+  'Pas de programme catalogue « CVC » inventé : les ateliers s’appuient sur les sessions existantes (notamment Les bases de l’IA bâtiment & TP ; usages CCTP/DOE aussi présents en IA appels d’offres / IA conduite de travaux). Pour la plomberie sanitaire et le DTU 60, voir la page plomberie.',
 ] as const;
 
 export const GENIE_CLIMATIQUE_USE_CASES = [
@@ -159,7 +159,7 @@ export const GENIE_CLIMATIQUE_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Existe-t-il un programme catalogue « formation IA CVC » dédié ?',
-    a: 'Non : OFC ne publie pas de fiche catalogue spécialisée CVC. Les entreprises s’appuient sur les sessions existantes — notamment NIV-01 (bases documentaires BTP), avec des usages CCTP / DOE aussi couverts en NIV-02 et NIV-03. L’encart Qualiopi en bas de page renvoie à NIV-01.',
+    a: 'Non : OFC ne publie pas de fiche catalogue spécialisée CVC. Les entreprises s’appuient sur les sessions existantes — notamment Les bases de l’IA (bases documentaires BTP), avec des usages CCTP / DOE aussi couverts en IA appels d’offres et IA conduite de travaux. L’encart Qualiopi en bas de page renvoie à Les bases de l’IA.',
   },
   {
     q: 'Que faire des données absentes dans une fiche technique ?',
@@ -172,7 +172,7 @@ export const GENIE_CLIMATIQUE_FAQ: readonly FAQItem[] = [
 ] as const;
 
 /**
- * AllerPlusLoin — hors LiensConnexes, hors Renvoi NIV-01, hors FAQ (plombier), hors CTA.
+ * AllerPlusLoin — hors LiensConnexes, hors Renvoi Les bases de l’IA, hors FAQ (plombier), hors CTA.
  */
 export const GENIE_CLIMATIQUE_MAILLAGE = [
   {
@@ -189,7 +189,7 @@ export const GENIE_CLIMATIQUE_MAILLAGE = [
   },
   {
     href: LINKS.formationAO,
-    label: 'NIV-02 — IA appliquée aux appels d’offres BTP',
+    label: 'IA appliquée aux appels d’offres BTP',
   },
   { href: LINKS.financement, label: 'Financement Constructys formation IA BTP' },
 ] as const;

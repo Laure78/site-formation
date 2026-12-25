@@ -82,7 +82,7 @@ export const ILE_DE_FRANCE = {
     'Devis, emails, appels d’offres et organisation chantier — méthode terrain, sans jargon inutile',
   customHeroIntro: [
     'Vous perdez encore du temps sur vos devis, vos emails clients, vos mémoires techniques ou l’organisation de chantier ? L’intelligence artificielle permet aujourd’hui aux entreprises du BTP de gagner plusieurs heures par semaine sur l’administratif et les dossiers — à condition de savoir l’utiliser concrètement, sur des cas réels.',
-    'Les sessions sont animées en présentiel : session collective et intra en Île-de-France. Objectif : repartir avec des prompts, trames et habitudes directement utilisables au bureau comme sur le terrain.',
+    'Les sessions sont animées en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Objectif : repartir avec des prompts, trames et habitudes directement utilisables au bureau comme sur le terrain.',
   ],
   heroBadges: [
     'Présentiel — IDF session collective & intra',

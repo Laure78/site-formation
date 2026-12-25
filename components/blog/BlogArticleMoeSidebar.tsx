@@ -19,7 +19,7 @@ export function BlogArticleMoeSidebar({ toc }: Props) {
         <h2 id="sidebar-formation-moe" className="mt-2 font-display text-lg font-bold leading-snug">
           L&apos;IA au service des maîtres d&apos;œuvre
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-white/90">4 h · présentiel en Île-de-France</p>
+        <p className="mt-2 text-sm leading-relaxed text-white/90">7 h · présentiel, sessions collectives à Paris 12e ou intra</p>
         <Link
           href={LINKS.formationIaMaitriseOeuvre}
           className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-[8px] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#377CF3] hover:bg-slate-50"

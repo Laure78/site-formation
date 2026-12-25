@@ -33,7 +33,7 @@ export const CONSTRUCTION_PUBLICS = [
   'Chargés d’affaires et fonctions support en entreprise de construction',
 ] as const;
 
-/** Usages enseignés — PME du bâtiment (alignés programmes NIV-01 à NIV-03). */
+/** Usages enseignés — PME du bâtiment (alignés programmes Les bases de l’IA à IA conduite de travaux). */
 export const CONSTRUCTION_PME_BATIMENT_USAGES = [
   {
     title: 'Trames de devis',
@@ -58,22 +58,22 @@ export const CONSTRUCTION_PROGRAMMES_ORIENTATION = [
   {
     label: 'Premiers usages sur devis, emails et CR de chantier',
     href: LINKS.formationIaBtpNiveau1BatimentTp,
-    programme: 'NIV-01 — L’IA au service du bâtiment et des travaux publics (4 h)',
+    programme: 'L’IA au service du bâtiment et des travaux publics (4 h)',
   },
   {
     label: 'DCE, mémoire technique et appels d’offres',
     href: LINKS.formationAO,
-    programme: 'NIV-02 — IA appliquée aux appels d’offres BTP (7 h)',
+    programme: 'IA appliquée aux appels d’offres BTP (7 h)',
   },
   {
     label: 'Suivi de chantier, CR et coordination',
     href: LINKS.formationConduiteTravauxSuiviChantier,
-    programme: 'NIV-03 — IA conduite de travaux et suivi chantier (4 h)',
+    programme: 'IA conduite de travaux et suivi chantier (7 h)',
   },
   {
     label: 'Chiffrage, DPGF et quantitatifs (métreurs, économistes)',
     href: LINKS.formationIaMetreurEconomisteConstruction,
-    programme: 'Page métier + NIV-02 selon votre besoin',
+    programme: 'Page métier + IA appels d’offres selon votre besoin',
   },
 ] as const;
 

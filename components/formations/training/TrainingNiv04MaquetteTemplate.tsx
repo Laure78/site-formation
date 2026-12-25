@@ -11,7 +11,7 @@ type Props = {
   h1Id?: string;
 };
 
-/** Fiche NIV-04 — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
+/** Fiche Maîtriser Claude AI — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
 export async function TrainingNiv04MaquetteTemplate({
   content,
   faqItems,

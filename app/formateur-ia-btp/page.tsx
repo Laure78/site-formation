@@ -244,7 +244,7 @@ export default function FormateurIaBtpPage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
                 {modaliteFormationsPresentielResume()} Sessions <strong>intra</strong> (dans vos locaux) ou{' '}
-                <strong>session collective</strong> — lieu communiqué à l’inscription pour les dates collectives.
+                <strong>session collective</strong> — au 61 rue de Lyon, 75012 Paris.
               </p>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
                 Pour choisir un programme précis, parcourez les{' '}

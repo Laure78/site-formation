@@ -1,42 +1,28 @@
 /**
- * Sessions collectives publiques — source `courses` (LMS) lorsqu’une date est renseignée.
- * Aucune donnée inventée (lieu, places) : uniquement ce qui est en base.
+ * Sessions collectives publiques — dates issues de la source dates-et-lieux.
+ * Aucune donnée inventée (lieu, places) : uniquement ce qui est enregistré.
  */
-import { createClient } from '@/lib/supabase/server';
+import { loadDatesLieuxConfirmedSessions } from '@/lib/dates-lieux/public-sessions';
 
 export type CataloguePublicSession = {
   courseId: string;
   slug: string;
   title: string;
-  /** Date de fin de session telle qu’enregistrée (ISO date). */
+  /** Date de session telle qu’enregistrée (ISO date). */
   sessionEndsOn: string;
 };
 
 export async function getCataloguePublicSessionsForSlug(
   slug: string,
 ): Promise<CataloguePublicSession[]> {
-  const supabase = await createClient();
-  const today = new Date().toISOString().slice(0, 10);
-
-  const { data, error } = await supabase
-    .from('courses')
-    .select('id, slug, title, session_ends_on, session_cancelled')
-    .eq('slug', slug)
-    .eq('published', true)
-    .eq('session_cancelled', false)
-    .not('session_ends_on', 'is', null)
-    .gte('session_ends_on', today)
-    .order('session_ends_on', { ascending: true });
-
-  if (error || !data?.length) return [];
-
-  return data
-    .filter((row) => row.session_ends_on)
+  const sessions = await loadDatesLieuxConfirmedSessions();
+  return sessions
+    .filter((row) => row.formationSlug === slug)
     .map((row) => ({
-      courseId: row.id as string,
-      slug: row.slug as string,
-      title: row.title as string,
-      sessionEndsOn: row.session_ends_on as string,
+      courseId: row.id,
+      slug: row.formationSlug,
+      title: row.formationTitle,
+      sessionEndsOn: row.sessionDate,
     }));
 }
 

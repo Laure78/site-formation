@@ -27,7 +27,7 @@ export function ParcoursModuleCarteEnTete({ mod, numero, titleId }: Props) {
             {numero}
           </span>
         ) : null}
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">{mod.code}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">{mod.titre}</p>
       </div>
       <ul className="mt-2 space-y-0.5 text-xs text-slate-600">
         <li>

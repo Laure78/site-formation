@@ -59,7 +59,7 @@ export function getFaqFormationIaBtpPillar(at: Date = new Date()): FAQItem[] {
     {
       q: 'Quelle formation IA pour un conducteur de travaux ?',
       a: includeNiv03
-        ? `Priorité aux CR chantier, PPSPS, courriers de réserves et synthèse CCTP. Voir la page <a href="${LINKS.formationIaConducteurDeTravaux}">formation IA conducteur de travaux</a> et la fiche catalogue <a href="${LINKS.formationConduiteTravauxSuiviChantier}">NIV-03</a>.`
+        ? `Priorité aux CR chantier, PPSPS, courriers de réserves et synthèse CCTP. Voir la page <a href="${LINKS.formationIaConducteurDeTravaux}">formation IA conducteur de travaux</a> et la fiche catalogue <a href="${LINKS.formationConduiteTravauxSuiviChantier}">IA conduite de travaux</a>.`
         : `Priorité aux CR chantier, PPSPS, courriers de réserves et synthèse CCTP. Voir la page <a href="${LINKS.formationIaConducteurDeTravaux}">formation IA conducteur de travaux</a> et le <a href="${LINKS.formations}">catalogue</a>.`,
     },
     {
@@ -70,7 +70,7 @@ export function getFaqFormationIaBtpPillar(at: Date = new Date()): FAQItem[] {
     {
       q: 'Comment utiliser l’IA pour préparer un mémoire technique ou un appel d’offres BTP ?',
       a:
-        'L’IA aide à structurer les parties communes (présentation entreprise, moyens humains, QSE), à croiser le CCTP avec votre offre, et à produire un brouillon à retravailler. Le chiffrage et l’engagement contractuel restent sous relecture humaine. Voir aussi la fiche NIV-02 au catalogue.',
+        'L’IA aide à structurer les parties communes (présentation entreprise, moyens humains, QSE), à croiser le CCTP avec votre offre, et à produire un brouillon à retravailler. Le chiffrage et l’engagement contractuel restent sous relecture humaine. Voir aussi la fiche IA appels d’offres au catalogue.',
     },
     {
       q: 'Comment utiliser ChatGPT dans le bâtiment ?',
@@ -104,8 +104,8 @@ export function getFaqFormationIaBtpPillar(at: Date = new Date()): FAQItem[] {
     {
       q: 'Quelle formation choisir : devis, appels d’offres ou chantier ?',
       a: includeNiv03
-        ? `NIV-01 pour débuter (devis, emails, CR) ; NIV-02 pour les appels d’offres et mémoires techniques ; NIV-03 pour la conduite de travaux ; NIV-04 pour Claude AI. Comparatif sur <a href="${LINKS.formations}">le catalogue formations</a>.`
-        : `NIV-01 pour débuter (devis, emails, CR) ; NIV-02 pour les appels d’offres et mémoires techniques ; NIV-04 pour Claude AI ; NIV-05 pour la maîtrise d’œuvre. Comparatif sur <a href="${LINKS.formations}">le catalogue formations</a>.`,
+        ? `Les bases de l’IA pour débuter (devis, emails, CR) ; IA appels d’offres pour les appels d’offres et mémoires techniques ; IA conduite de travaux pour la conduite de travaux ; Maîtriser Claude AI pour Claude AI. Comparatif sur <a href="${LINKS.formations}">le catalogue formations</a>.`
+        : `Les bases de l’IA pour débuter (devis, emails, CR) ; IA appels d’offres pour les appels d’offres et mémoires techniques ; Maîtriser Claude AI pour Claude AI ; IA maîtrise d’œuvre pour la maîtrise d’œuvre. Comparatif sur <a href="${LINKS.formations}">le catalogue formations</a>.`,
     },
     {
       q: 'L’IA va-t-elle remplacer les conducteurs de travaux ou les équipes terrain ?',

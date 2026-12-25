@@ -11,7 +11,7 @@ type Props = {
   h1Id?: string;
 };
 
-/** Fiche NIV-11 — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
+/** Fiche IA assistance à maîtrise d’ouvrage — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
 export async function TrainingNiv11MaquetteTemplate({
   content,
   faqItems,

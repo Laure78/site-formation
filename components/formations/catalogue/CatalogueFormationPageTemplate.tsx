@@ -23,7 +23,7 @@ type Props = {
 
 /**
  * Facade catalogue → délègue au template de référence `TrainingPageTemplate`.
- * Conservée pour compatibilité des imports existants (NIV-02…NIV-10).
+ * Conservée pour compatibilité des imports existants (IA appels d’offres…application métier BTP).
  */
 export async function CatalogueFormationPageTemplate(props: Props) {
   return <TrainingPageTemplate {...props} />;

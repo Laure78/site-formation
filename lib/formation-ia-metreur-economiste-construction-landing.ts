@@ -156,11 +156,11 @@ export function getMetreurEconomisteRelated(at: Date = new Date()) {
     {
       href: LINKS.formationIaMaitriseOeuvre,
       title: 'Formation IA maîtrise d’œuvre (MOE)',
-      description: 'CCTP, DPGF, dépouillement, OS et réception — session 7 h (NIV-05).',
+      description: 'CCTP, DPGF, dépouillement, OS et réception — session 7 h (IA maîtrise d’œuvre).',
     },
     {
       href: LINKS.formationAO,
-      title: 'Formation NIV-02 — IA appels d’offres BTP',
+      title: 'Formation IA appels d’offres — IA appels d’offres BTP',
       description: 'DCE, mémoire technique — catalogue Qualiopi.',
     },
     {

@@ -16,18 +16,18 @@ export function buildDatesLieuxBreadcrumbJsonLd() {
   };
 }
 
-/** CourseInstance uniquement pour les sessions réellement confirmées (ops ou LMS daté). */
+/** CourseInstance uniquement pour les sessions datées (ops ou LMS). */
 export function buildDatesLieuxCourseInstancesJsonLd(sessions: readonly DatesLieuxSessionRow[]) {
-  if (!sessions.length) return null;
+  const dated = sessions.filter((s) => Boolean(s.sessionDate));
+  if (!dated.length) return null;
 
-  const instances = sessions
-    .filter((s) => !s.isFull)
+  const instances = dated
     .map((s) => {
       const location =
         s.city || s.address
           ? {
               '@type': 'Place' as const,
-              name: s.city ?? 'Île-de-France',
+              name: s.city ?? 'Paris',
               address: s.address
                 ? {
                     '@type': 'PostalAddress' as const,
@@ -40,7 +40,7 @@ export function buildDatesLieuxCourseInstancesJsonLd(sessions: readonly DatesLie
             }
           : {
               '@type': 'Place' as const,
-              name: 'Île-de-France',
+              name: 'Paris 12e',
               address: {
                 '@type': 'PostalAddress' as const,
                 streetAddress: SCHEMA_GEO.streetAddress,

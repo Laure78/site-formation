@@ -187,7 +187,7 @@ function BlocCtaMilieu() {
     <div className="not-prose rounded-2xl border-2 border-[var(--accent)] bg-white p-6 shadow-md">
       <p className="font-display text-lg font-bold text-slate-900">Pas sûr(e) du financement Constructys ?</p>
       <p className="mt-2 text-slate-700">
-        En 15 minutes, visio ou téléphone, nous vérifions votre situation et vous expliquons ce que Constructys peut prendre en
+        En 15 minutes, par téléphone, nous vérifions votre situation et vous expliquons ce que Constructys peut prendre en
         charge selon votre dossier et les barèmes en vigueur.
       </p>
       <div className="mt-4">
@@ -758,8 +758,8 @@ export default function FormationIaBtpPillarPage() {
             adaptés à votre métier que vous utilisez dès le lendemain.
           </p>
           <p>
-            <strong>Basée à Paris (75012)</strong>, elle intervient sur toute l&apos;Île-de-France (Paris, 78, 91, 92,
-            93, 94, 95) en intra entreprise, et anime des sessions intra (dans vos locaux) ou en session collective, en Île-de-France.
+            <strong>Basée à Paris (75012)</strong>, elle anime les sessions collectives au 61 rue de Lyon, 75012 Paris,
+            et intervient en intra en Île-de-France (Paris, 78, 91, 92, 93, 94, 95) et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
           </p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">
             <Link href={LINKS.aPropos} className="font-semibold text-[var(--accent)] hover:underline">
@@ -782,7 +782,7 @@ export default function FormationIaBtpPillarPage() {
           </h2>
           <p className="mx-auto max-w-2xl text-left md:text-center">
             Vous avez lu jusqu&apos;ici — c&apos;est que le sujet vous intéresse. La meilleure façon d&apos;avancer est
-            de prendre <strong>15 minutes, visio ou téléphone</strong> avec Laure.
+            de prendre <strong>15 minutes, par téléphone</strong> avec Laure.
           </p>
           <p className="mx-auto max-w-2xl text-left md:text-center">Lors de cet appel, vous obtenez :</p>
           <ul className="mx-auto max-w-xl list-inside list-disc space-y-1 text-left">
@@ -873,7 +873,7 @@ export default function FormationIaBtpPillarPage() {
             </li>
             <li>
               <Link href={LINKS.formationAO} className="text-slate-700 hover:underline">
-                Catalogue — IA &amp; Appels d&apos;offres BTP (NIV-02)
+                Catalogue — IA et appels d&apos;offres BTP
               </Link>
             </li>
             <li>
@@ -883,12 +883,12 @@ export default function FormationIaBtpPillarPage() {
             </li>
             <li>
               <Link href={LINKS.formationIaMaitriseOeuvre} className="text-slate-700 hover:underline">
-                Catalogue — IA et maîtrise d&apos;œuvre (NIV-05)
+                Catalogue — IA et maîtrise d&apos;œuvre
               </Link>
             </li>
             <li>
               <Link href={LINKS.formationIaAssistanceMaitriseOuvrage} className="text-slate-700 hover:underline">
-                Catalogue — IA et AMO bâtiment (NIV-11)
+                Catalogue — IA et AMO bâtiment
               </Link>
             </li>
           </ul>

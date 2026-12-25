@@ -1,7 +1,8 @@
 /**
- * Cas clients — hub `/cas-clients` + 9 fiches anonymisées (5 structurés résultats + 4 interventions / fédérations).
- * Structure d’analyse : Profil & Contexte · Problématique · Solution IA déployée · Résultats opérationnels.
+ * Cas clients — hub `/cas-clients` + 9 fiches anonymisées.
+ * Structure d’analyse : Profil & Contexte · Problématique · Solution IA déployée · Résultat mesuré ou Livrable obtenu.
  * Aucun nom d’entreprise cliente. Gains chiffrés → `showGainsDisclaimer` + `<DisclaimerGains />`.
+ * Citation publiable uniquement si `preuves.accordEcrit === true`.
  */
 import { formatContentUpdatedLabel } from '@/lib/content-updated-at';
 import { getCasClientPremium } from '@/lib/cas-clients-premium';
@@ -14,7 +15,25 @@ import {
   siteSiegeParis12,
 } from '@/lib/site-config';
 
-export const CAS_CLIENTS_DATE_MODIFIED = '2026-12-18' as const;
+export const CAS_CLIENTS_DATE_MODIFIED = '2026-12-25' as const;
+
+/** Nature du retour publié : gain observé, ou production de séance. */
+export type CasClientResultatKind = 'mesure' | 'livrable';
+
+/**
+ * Champs facultatifs de preuve. Un champ vide n’est pas affiché.
+ * Une citation n’est publiable que si `accordEcrit` vaut `true`.
+ */
+export type CasClientPreuvesOptionnelles = {
+  effectifForme?: string;
+  duree?: string;
+  avant?: string;
+  apres?: string;
+  methodeMesure?: string;
+  citation?: string;
+  fonctionAuteur?: string;
+  accordEcrit?: boolean;
+};
 
 export type CasClientFaqItem = {
   question: string;
@@ -125,8 +144,8 @@ export type CasClientPremium = {
   livrableCards?: readonly CasClientLivrableCard[];
   usagesMetier?: readonly CasClientUsageMetier[];
   /**
-   * Résultats effectivement documentés pour ce client uniquement.
-   * Laisser vide / omettre si non justifiés.
+   * Résultats mesurés effectivement documentés pour ce client uniquement.
+   * Laisser vide / omettre si non justifiés. Une charte ou un kit de prompts n’est pas un gain mesuré.
    */
   resultatsVerifies?: readonly string[];
   resultatsTitle?: string;
@@ -158,6 +177,10 @@ export type CasClientFiche = {
   dateModified: string;
   /** Affiche le disclaimer Qualiopi sous les résultats chiffrés. */
   showGainsDisclaimer?: boolean;
+  /** Distingue un gain observé d’un livrable de séance. */
+  resultatKind: CasClientResultatKind;
+  /** Champs facultatifs — n’afficher que les valeurs renseignées. */
+  preuves?: CasClientPreuvesOptionnelles;
   /** Colonnes tableau hub. */
   hub: Omit<CasClientHubRow, 'slug' | 'href'>;
   /**
@@ -170,6 +193,44 @@ export type CasClientFiche = {
 /** Ligne Format — présentiel IDF, siège inter depuis site-config. */
 export function casClientFormatLine(): string {
   return `formation en présentiel en ${SITE_AREA_SERVED_LABEL}, en session collective à ${siteSiegeParis12()} ou en intra dans vos locaux, avec ${SITE.marque} et l'équipe d'${SITE.raisonSociale} (certifié Qualiopi).`;
+}
+
+function hasPreuveValue(value: string | undefined): value is string {
+  return Boolean(value?.trim());
+}
+
+/** Lignes de preuve renseignées — les champs vides sont omis. */
+export function casClientPreuvesAffichees(
+  preuves?: CasClientPreuvesOptionnelles,
+): readonly { label: string; value: string }[] {
+  if (!preuves) return [];
+  const rows: { label: string; value?: string }[] = [
+    { label: 'Effectif formé', value: preuves.effectifForme },
+    { label: 'Durée', value: preuves.duree },
+    { label: 'Avant', value: preuves.avant },
+    { label: 'Après', value: preuves.apres },
+    { label: 'Méthode de mesure', value: preuves.methodeMesure },
+  ];
+  return rows
+    .filter((row): row is { label: string; value: string } => hasPreuveValue(row.value))
+    .map((row) => ({ label: row.label, value: row.value.trim() }));
+}
+
+/**
+ * Citation publiable uniquement avec accord écrit.
+ * Sans accord, la citation et la fonction de l’auteur ne sont jamais renvoyées.
+ */
+export function casClientCitationPubliee(
+  preuves?: CasClientPreuvesOptionnelles,
+): { citation: string; fonctionAuteur?: string } | null {
+  if (!preuves || preuves.accordEcrit !== true) return null;
+  if (!hasPreuveValue(preuves.citation)) return null;
+  return {
+    citation: preuves.citation.trim(),
+    fonctionAuteur: hasPreuveValue(preuves.fonctionAuteur)
+      ? preuves.fonctionAuteur.trim()
+      : undefined,
+  };
 }
 
 export function casClientByline(dateModified: string = CAS_CLIENTS_DATE_MODIFIED): string {
@@ -247,7 +308,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Résultat mesuré',
         bullets: [
           '→ Rédaction des CCTP par lot divisée par 3 (passage de 8 h à 2 h 30 par dossier).',
           '→ Diffusion des comptes rendus de chantier sous 24 h (moins de 15 minutes de mise en forme post-visite).',
@@ -284,6 +345,11 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ctaSrc: 'cas-moe-tce',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
     showGainsDisclaimer: true,
+    resultatKind: 'mesure',
+    preuves: {
+      avant: '8 h par dossier CCTP',
+      apres: '2 h 30 par dossier CCTP',
+    },
     hub: {
       metier: "Maîtrise d'œuvre TCE & agencement (75)",
       besoinPrincipal: 'CCTP, DPGF, CR, DOE/OPR',
@@ -320,7 +386,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Résultat mesuré',
         bullets: [
           '→ Analyse synthétique et repérage des 16 points critiques d’un DCE en 15 minutes.',
           '→ Génération et envoi des comptes rendus de chantier en 10 minutes grâce à la dictée vocale sur le terrain.',
@@ -357,6 +423,11 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ctaSrc: 'cas-moex-92',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
     showGainsDisclaimer: true,
+    resultatKind: 'mesure',
+    preuves: {
+      duree: '4 h',
+      apres: '16 points critiques d’un DCE repérés en 15 minutes',
+    },
     hub: {
       metier: 'MOEX logements collectifs (92)',
       besoinPrincipal: 'DCE, CR, OS, réserves VEFA',
@@ -411,7 +482,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
           'Les bénéfices attendus portent sur le gain de temps et la régularité des livrables administratifs, avec relecture humaine systématique. Aucun résultat chiffré propre à cette entreprise n’est publié ici faute de mesure documentée.',
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Livrable obtenu',
         bullets: [
           '→ Charte de confidentialité des données formalisée pour l’équipe.',
           '→ Bibliothèque de 12 compétences métiers adaptée aux tâches administratives.',
@@ -443,7 +514,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       {
         question: 'Est-il possible d’organiser une formation dans les locaux de l’entreprise ?',
         answer:
-          'Oui, en intra-entreprise en Île-de-France (présentiel). Les tarifs catalogue sont identiques en session collective et en intra. Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
+          'Oui, en intra-entreprise en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux (présentiel). Les tarifs catalogue sont identiques en session collective et en intra. Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.',
       },
     ],
     formationsLiees: [
@@ -455,8 +526,13 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       },
     ],
     ctaSrc: 'cas-etancheite-77',
-    dateModified: '2026-12-25',
+    dateModified: CAS_CLIENTS_DATE_MODIFIED,
     showGainsDisclaimer: false,
+    resultatKind: 'livrable',
+    preuves: {
+      effectifForme: '6',
+      duree: '7 h',
+    },
     hub: {
       metier: 'Étanchéité toitures-terrasses (77)',
       besoinPrincipal: 'Fonctions support, usages IA, confidentialité',
@@ -493,7 +569,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Résultat mesuré',
         bullets: [
           '→ Décision Go/No Go prise en 30 minutes, évitant des dizaines d’heures de chiffrage à fonds perdus.',
           '→ Identification systématique avant remise des offres des 5 clauses les plus pénalisantes (intempéries, pénalités, révision de prix).',
@@ -529,6 +605,12 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ctaSrc: 'cas-ao-mh',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
     showGainsDisclaimer: true,
+    resultatKind: 'mesure',
+    preuves: {
+      duree: '4 h',
+      avant: 'jusqu’à 50 h pour formaliser un mémoire technique',
+      apres: 'décision Go/No Go en 30 minutes ; mémoire technique −90 % avec relecture humaine',
+    },
     hub: {
       metier: 'Restauration patrimoine MH (75)',
       besoinPrincipal: 'Go/No Go, clauses, mémoire technique',
@@ -565,7 +647,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Résultat mesuré',
         bullets: [
           '→ Harmonisation complète du ton des courriers et réponses aux réclamations clients.',
           '→ Temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 % par les chargés d’affaires.',
@@ -602,6 +684,11 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ctaSrc: 'cas-maconnerie-91',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
     showGainsDisclaimer: true,
+    resultatKind: 'mesure',
+    preuves: {
+      duree: '2 sessions',
+      apres: 'temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 %',
+    },
     hub: {
       metier: 'Gros œuvre / maçonnerie / ravalement (91)',
       besoinPrincipal: 'Écrits, études de prix, administratif',
@@ -638,7 +725,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Livrable obtenu',
         bullets: [
           '→ 3 documents réels réécrits par participant (CR, courrier client, PV de réception).',
           '→ Top 5 des prompts de l’entreprise et guide de 10 prompts par profil.',
@@ -674,6 +761,11 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-administratif-91',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    resultatKind: 'livrable',
+    preuves: {
+      effectifForme: '7',
+      duree: '2 × 4 h',
+    },
     hub: {
       metier: 'Entreprise BTP — administratif (91)',
       besoinPrincipal: 'Administratif de chantier multi-profils',
@@ -710,7 +802,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Livrable obtenu',
         bullets: [
           '→ Premiers prompts métier rédigés par service, réutilisables dès le lendemain.',
           '→ Repères partagés de vérification et de confidentialité.',
@@ -747,6 +839,11 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-niveau1-95',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    resultatKind: 'livrable',
+    preuves: {
+      effectifForme: '≈ 10',
+      duree: '4 h',
+    },
     hub: {
       metier: "Entreprise BTP — bases IA (95)",
       besoinPrincipal: "Bases de l'IA, tous services",
@@ -783,7 +880,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Livrable obtenu',
         bullets: [
           '→ Kits de prompts devis, gestion de chantier et communication prêts à réutiliser.',
           '→ Trames DOE, PV de réception et CR adaptées aux entreprises du bois.',
@@ -817,6 +914,10 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-cpb-ffb',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    resultatKind: 'livrable',
+    preuves: {
+      duree: '2 sessions de 4 h',
+    },
     hub: {
       metier: 'Menuiserie, charpente (CPB · FFB)',
       besoinPrincipal: 'Devis DTU, DOE, communication',
@@ -853,7 +954,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         ],
       },
       {
-        title: 'Résultats opérationnels',
+        title: 'Livrable obtenu',
         bullets: [
           '→ Kits de prompts BTP (devis, chantier, réseaux sociaux) remis en fin de session.',
           '→ Trame de grille tarifaire (déboursé + frais + marge) pour structurer le chiffrage.',
@@ -888,6 +989,10 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     ctaSrc: 'cas-ffb',
     dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    resultatKind: 'livrable',
+    preuves: {
+      duree: '4 h',
+    },
     hub: {
       metier: "Tous corps d'état (FFB)",
       besoinPrincipal: 'Devis, administratif, visibilité',

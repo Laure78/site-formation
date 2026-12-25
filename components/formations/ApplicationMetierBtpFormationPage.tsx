@@ -22,7 +22,7 @@ function formationHint(config: ApplicationMetierNiveauConfig): string {
 }
 
 /**
- * Fiche parcours applications métier (NIV-06 à NIV-08) — template catalogue commun + blocs UX dédiés.
+ * Fiche parcours applications métier (application métier à application métier) — template catalogue commun + blocs UX dédiés.
  */
 export function ApplicationMetierBtpFormationPage({ config }: Props) {
   const parcoursStep = getApplicationMetierParcoursStepByRef(config.ref);

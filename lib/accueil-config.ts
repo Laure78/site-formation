@@ -80,7 +80,7 @@ export type AccueilMoeFeatured = {
   ctaLabel: string;
 };
 
-/** Mise en avant accueil — formation IA maîtrise d’œuvre (NIV-05). */
+/** Mise en avant accueil — formation IA maîtrise d’œuvre (IA maîtrise d’œuvre). */
 export function getAccueilMoeFeatured(): AccueilMoeFeatured | null {
   if (!isFormationCataloguePublished('NIV-05') || isFormationCatalogueRetired('NIV-05')) {
     return null;
@@ -157,7 +157,7 @@ export function getAccueilHeroModalitesLine(): string {
   return `${SITE_FORMATION_MODALITE_ENCART} · Vos documents réels · Organisme certifié Qualiopi`;
 }
 
-/** Ligne tarif NIV-10 accueil — source `data/formations.ts` + tarifs catalogue. */
+/** Ligne tarif application métier BTP accueil — source `data/formations.ts` + tarifs catalogue. */
 export function getAccueilDevWebIaEssentialsLine(): string {
   const f = getFormationByCode('NIV-10');
   const tarif = formatTarifHt(f?.tarifParticipantHt ?? TARIF_INTER_DEV_WEB_IA_14H_HT);
@@ -165,7 +165,7 @@ export function getAccueilDevWebIaEssentialsLine(): string {
   return `${duree} · ${tarif} € HT / participant (session collective) · Présentiel Île-de-France`;
 }
 
-/** Mise en avant accueil — formation NIV-10 (bloc compact). */
+/** Mise en avant accueil — formation application métier BTP (bloc compact). */
 export const ACCUEIL_DEV_WEB_IA_HIGHLIGHT = {
   eyebrow: 'Nouvelle formation · Création avec l’IA',
   title: DEV_WEB_IA_FORMATION_TITRE,
@@ -537,7 +537,7 @@ export const ACCUEIL_METHODE_ETAPES = [
 /**
  * Cas d’usage « résultats concrets » — liens uniques sur l’accueil
  * (jamais deux fois la même URL sur la page ; destinations déjà utilisées
- * ailleurs sur l’accueil évitées : formationAO, NIV-01, NIV-03 catalogue, iaDevis…).
+ * ailleurs sur l’accueil évitées : formationAO, Les bases de l’IA, IA conduite de travaux catalogue, iaDevis…).
  */
 export const ACCUEIL_CAS_USAGE_RESULTATS = [
   {
@@ -584,7 +584,7 @@ export const ACCUEIL_CAS_USAGE_RESULTATS = [
      * Tuto DOE dédié (200).
      * La landing `/formation-ia-conducteur-travaux` redirige en 308 vers
      * `/formation-ia-conducteur-de-travaux` (déjà utilisée par la carte CR) ;
-     * le catalogue NIV-03 est déjà lié ailleurs sur l’accueil.
+     * le catalogue IA conduite de travaux est déjà lié ailleurs sur l’accueil.
      */
     href: LINKS.tutoDoeDossierOuvragesExecutes,
     ariaLabel: 'Préparer un DOE — découvrir le tuto DOE dossier des ouvrages exécutés',
@@ -595,7 +595,7 @@ export const ACCUEIL_CAS_USAGE_RESULTATS = [
     phrase: 'Accélérer relances, courriers et échanges clients.',
     tags: ['Rédaction', 'Relance', 'Synthèse'] as const,
     /**
-     * Landing ChatGPT BTP (emails / admin) — NIV-01 déjà lié ailleurs sur l’accueil
+     * Landing ChatGPT BTP (emails / admin) — Les bases de l’IA déjà lié ailleurs sur l’accueil
      * (problèmes métier + formations prioritaires).
      */
     href: LINKS.formationChatgptBtp,

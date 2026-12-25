@@ -43,6 +43,7 @@ function calc(entree: Partial<SimulateurEntree> & { participants?: unknown }) {
     activite: entree.activite ?? null,
     effectifEntreprise: entree.effectifEntreprise ?? null,
     budgetOpcoDejaUtiliseHt: entree.budgetOpcoDejaUtiliseHt,
+    dateDebutFormation: '2027-03-10',
   });
 }
 
@@ -128,8 +129,8 @@ assertCas({
   activite: 'batiment',
   effectif: '5-10',
   tarif: 1200,
-  aide: 768,
-  reste: 432,
+  aide: 480,
+  reste: 720,
 });
 assertCas({
   label: 'Bâtiment 11-24 intra 14 h 5 pers.',
@@ -172,8 +173,8 @@ assertCas({
   activite: 'travaux-publics',
   effectif: '25-49',
   tarif: 7440,
-  aide: 4000,
-  reste: 3440,
+  aide: 3500,
+  reste: 3940,
 });
 assertCas({
   label: 'TP 25-49 intra 14 h 12 pers. déjà 3500',
@@ -183,43 +184,20 @@ assertCas({
   activite: 'travaux-publics',
   effectif: '25-49',
   tarif: 7440,
-  aide: 500,
-  reste: 6940,
+  aide: 0,
+  reste: 7440,
   dejaUtilise: 3500,
 });
-assertCas({
-  label: 'Atlas 1486 5-10 intra 14 h 5 pers.',
-  dureeHeures: 14,
-  participants: 5,
-  modalite: 'intra',
-  activite: 'bureau-etudes',
-  effectif: '5-10',
-  tarif: 3100,
-  aide: 2500,
-  reste: 600,
-});
-assertCas({
-  label: 'Atlas 3213 5-10 intra 7 h 3 pers.',
-  dureeHeures: 7,
-  participants: 3,
-  modalite: 'intra',
-  activite: 'economiste',
-  effectif: '5-10',
-  tarif: 1550,
-  aide: 1050,
-  reste: 500,
-});
-assertCas({
-  label: 'Atlas 1486 5-10 intra 7 h 5 pers.',
+
+const atlas2027 = calc({
   dureeHeures: 7,
   participants: 5,
   modalite: 'intra',
   activite: 'bureau-etudes',
-  effectif: '5-10',
-  tarif: 1550,
-  aide: 1550,
-  reste: 'a_confirmer',
+  effectifEntreprise: '5-10',
 });
+assert.equal(atlas2027.aide.aideCentimes, null);
+assert.match(atlas2027.aide.message ?? '', /Critères 2027 en attente/);
 
 const intra4hPetit = calc({
   dureeHeures: 4,
@@ -301,6 +279,7 @@ const serveur = recalculerCoutFormationServeur(programmes, {
   dureeHeures: 7,
   activite: 'batiment',
   effectifEntreprise: '11-24',
+  dateDebutFormation: '2027-03-10',
 });
 assert.equal(local.budgetCentimes, serveur.budgetCentimes);
 assert.equal(local.aide.aideCentimes, serveur.aide.aideCentimes);
@@ -322,7 +301,7 @@ assert.match(share, /Bâtiment/);
 assert.match(share, /11 à 24 salariés/);
 assert.match(share, /Prise en charge estimée/);
 assert.match(share, /Reste à charge estimé/);
-assert.match(share, /barèmes 2026/);
+assert.match(share, /sous réserve de l’accord de l’OPCO/);
 assert.doesNotMatch(share, /devis n°/i);
 
 const shareDevis = buildDirectionShareText(treize);

@@ -332,7 +332,7 @@ export default function FormationIaCouvreurBtpPage() {
             Adapter ces usages à votre entreprise de couverture
           </h2>
           <p className="mt-4 text-blue-100 leading-relaxed">
-            15 minutes, visio ou téléphone pour cadrer un devis toiture, un CR après intempéries ou un AO lot
+            15 minutes, par téléphone pour cadrer un devis toiture, un CR après intempéries ou un AO lot
             couverture. Sans engagement.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">

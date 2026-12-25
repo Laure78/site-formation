@@ -252,7 +252,7 @@ export function ParcoursMetierTemplate({ parcours: p, content }: Props) {
                     key={`${etape.moduleCode}-${index}`}
                     className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600"
                   >
-                    <p className="font-semibold text-[#377CF3]">{etape.moduleCode}</p>
+                    <p className="font-semibold text-[#377CF3]">{etape.competence}</p>
                     <p className="mt-2">Module en cours d’intégration au catalogue.</p>
                   </article>
                 );

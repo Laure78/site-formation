@@ -97,7 +97,7 @@ export const PRENDRE_RDV_CALENDLY_SECTION_TITLE = 'Réserver votre créneau';
 export const PRENDRE_RDV_CALENDLY_SECTION_SUBTITLE =
   'Accès direct à mon agenda Calendly — choisissez le jour et l’heure qui vous conviennent.';
 
-/** Bloc SSR au-dessus du widget — visio + financement (SEO / no-JS). */
+/** Bloc SSR au-dessus du widget — téléphone + financement (SEO / no-JS). */
 export const PRENDRE_RDV_CALENDLY_EN_BREF = `Rendez-vous découverte gratuit de ${SITE_RDV_DUREE_LONGUE} (${SITE_RDV_MODE_LABEL}) pour cadrer votre besoin de formation IA BTP en présentiel (Île-de-France) et les pistes de prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité.` as const;
 
 /** Conservé pour FAQ / SEO bas de page — plus affiché avant le formulaire. */
@@ -114,7 +114,7 @@ export const PRENDRE_RDV_CHECKLIST = [
 ] as const;
 
 export const PRENDRE_RDV_APRES = [
-  'Confirmation par email. En visio, le lien Google Meet est joint ; par téléphone, l’appel se fait au numéro indiqué.',
+  'Confirmation par email. L’appel se fait au numéro indiqué.',
   'Modification ou annulation via les liens de l’email.',
   'Rappel la veille à 15 h (heure de Paris), sauf réservation le jour même.',
 ] as const;
@@ -167,7 +167,7 @@ export const PRENDRE_RDV_SECOURS_ANCHOR = 'rdv-apres';
 
 /** GEO discret (bas de page) — Laure, BTP, siège Paris 12e / IDF. */
 export const PRENDRE_RDV_GEO_NOTE =
-  `Laure Olivié — formatrice IA appliquée au BTP (organisme de formation Laure Olivié, ${siteAdresseLigne()}). Catalogue IA BTP en présentiel, en groupe (intra dans vos locaux ou sessions collectives en Île-de-France). Intra sur demande à Rennes, Nantes, Lyon et Bordeaux. Aucun accompagnement individuel n’est proposé. L’échange découverte (${SITE_RDV_DUREE_LONGUE}) se fait en ${SITE_RDV_MODE_LABEL}. Satisfaction ${PREUVES.satisfaction}.`;
+  `Laure Olivié — formatrice IA appliquée au BTP (organisme de formation Laure Olivié, ${siteAdresseLigne()}). Catalogue IA BTP en présentiel, en groupe (intra dans vos locaux ou sessions collectives en Île-de-France). Intra sur demande à Rennes, Nantes, Lyon et Bordeaux. Aucun accompagnement individuel n’est proposé. L’échange découverte (${SITE_RDV_DUREE_LONGUE}) se fait ${SITE_RDV_MODE_LABEL}. Satisfaction ${PREUVES.satisfaction}.`;
 
 /** FAQ visible — sous le formulaire. */
 export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
@@ -177,7 +177,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'Comment se déroule l’échange ?',
-    a: `Vous choisissez un créneau sur l’agenda du site, puis nous échangeons en ${SITE_RDV_MODE_LABEL} (${SITE_RDV_DUREE_LONGUE}). Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
+    a: `Vous choisissez un créneau sur l’agenda du site, puis nous échangeons ${SITE_RDV_MODE_LABEL} (${SITE_RDV_DUREE_LONGUE}). Le catalogue IA BTP est en présentiel. Aucun document confidentiel n’est nécessaire.`,
   },
   {
     q: 'Proposez-vous des formations hors Île-de-France ou à distance ?',
@@ -185,7 +185,7 @@ export const FAQ_PRENDRE_RDV_PAGE: readonly PrendreRdvFaqItem[] = [
   },
   {
     q: 'Combien coûte une formation ?',
-    a: `Le Niveau 1 (4 h) coûte ${TARIF_PARTICIPANT_NIV01_HT} € HT par participant, en session collective à Paris 12e comme en intra dans vos locaux en Île-de-France (même grille tarifaire).`,
+    a: `Le Niveau 1 (4 h) coûte ${TARIF_PARTICIPANT_NIV01_HT} € HT par participant, en session collective à Paris 12e comme en intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux (même grille tarifaire).`,
   },
   {
     q: 'La formation est-elle finançable ?',

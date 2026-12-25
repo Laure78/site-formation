@@ -9,7 +9,7 @@ import type { SeoClusterPageConfig } from '@/lib/seo-cluster-landing-types';
 
 export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_PATH = '/formation-ia-conducteur-de-travaux' as const;
 
-/** Landing guide métier — intention « usages / prompts » (la fiche transactionnelle = NIV-03). */
+/** Landing guide métier — intention « usages / prompts » (la fiche transactionnelle = IA conduite de travaux). */
 export const FORMATION_IA_CONDUCTEUR_B1_H1 =
   'IA pour conducteurs de travaux. Des usages et des prompts concrets en Île-de-France.' as const;
 
@@ -51,7 +51,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
   introParagraphs: [
     'Un conducteur de travaux consacre une part importante de sa semaine à l\'administratif : comptes rendus, courriers, synthèses de documents, préparation de réunions et suivi des réserves. L\'IA ne remplace pas le jugement terrain — elle accélère la formalisation.',
     'En formation, vous travaillez sur des situations réelles : synthèse de CCTP avec renvois aux pages, comptes rendus et tableaux d\'actions, plannings à contrôler, courriers de chantier et organisation documentaire du DOE — sur dossiers anonymisés, avec relecture obligatoire. ChatGPT et Claude sont présentés selon le type de document.',
-    `organisme de formation Laure Olivié, certifié Qualiopi, dispense cette formation en présentiel en Île-de-France (intra ou en session collective). Programme catalogue ${dureeCatalogueParCode('NIV-03')} — fiche officielle NIV-03.`,
+    `organisme de formation Laure Olivié, certifié Qualiopi, dispense cette formation en présentiel en Île-de-France (intra ou en session collective). Programme catalogue ${dureeCatalogueParCode('NIV-03')} — fiche officielle IA conduite de travaux.`,
   ],
   useCasesTitle: 'Usages IA directement liés au métier de conducteur de travaux',
   useCases: [
@@ -101,7 +101,7 @@ export const FORMATION_IA_CONDUCTEUR_DE_TRAVAUX_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Quelle durée et quel format ?',
-      a: `Session catalogue ${dureeCatalogueParCode('NIV-03')} en présentiel. Voir la formation IA conducteur de travaux (fiche NIV-03) pour durée, tarif et inscription.`,
+      a: `Session catalogue ${dureeCatalogueParCode('NIV-03')} en présentiel. Voir la formation IA conducteur de travaux (fiche IA conduite de travaux) pour durée, tarif et inscription.`,
     },
     {
       q: 'Financement OPCO possible ?',

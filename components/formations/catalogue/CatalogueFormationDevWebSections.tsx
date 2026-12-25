@@ -265,7 +265,7 @@ export function CatalogueFormationDevWebTariffsSection() {
         </h2>
         <p className="mt-2 max-w-2xl text-base text-slate-600">
           Offre catalogue : 14 heures sur 2 jours (2 × 7 h par journée), tarif HT par participant en
-          sessions collectives ou sur devis en intra — présentiel en Île-de-France.
+          sessions collectives à Paris 12e ou intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
         </p>
         <DevWebIaPrixLancementCard className="mt-6" formationTitle={FORMATION.titre} showCtas={false} />
         <ul className="mt-6 list-disc space-y-1 pl-5 text-base text-slate-700">

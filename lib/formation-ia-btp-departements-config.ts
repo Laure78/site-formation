@@ -38,7 +38,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '78': [
     {
       q: 'Quelle formation IA choisir pour une PME yvelinoise qui débute ?',
-      a: `NIV-01 (4 h) pour devis, emails et CR — puis NIV-02 (7 h) si les appels d’offres dominent. Orientation : <a href="${LINKS.formations}">catalogue formations</a> ou <a href="${LINKS.prendreRdv}">rendez-vous découverte</a>.`,
+      a: `Les bases de l’IA (4 h) pour devis, emails et CR — puis IA appels d’offres (7 h) si les appels d’offres dominent. Orientation : <a href="${LINKS.formations}">catalogue formations</a> ou <a href="${LINKS.prendreRdv}">rendez-vous découverte</a>.`,
     },
     {
       q: 'Les frais de déplacement sont-ils facturés en intra dans les Yvelines ?',
@@ -48,7 +48,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '91': [
     {
       q: 'Une entreprise du plateau de Saclay peut-elle former plusieurs métiers le même jour ?',
-      a: `Les modules catalogue durent 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) selon la fiche. Deux sessions sur deux thèmes (ex. devis NIV-01 puis appels d’offres NIV-02) sont possibles la même semaine selon disponibilités — voir <a href="${LINKS.formationAO}">formation appels d’offres</a> (7 h).`,
+      a: `Les modules catalogue durent 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) selon la fiche. Deux sessions sur deux thèmes (ex. devis Les bases de l’IA puis appels d’offres IA appels d’offres) sont possibles la même semaine selon disponibilités — voir <a href="${LINKS.formationAO}">formation appels d’offres</a> (7 h).`,
     },
     {
       q: 'Combien de temps à l’avance réserver une date en Essonne ?',
@@ -58,7 +58,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '92': [
     {
       q: 'Proposez-vous des sessions pour équipes tertiaires / MOE dans le 92 ?',
-      a: `Oui — parcours MOE et NIV-02 selon le besoin : <a href="${LINKS.formationIaMaitriseOeuvre}">formation IA maîtrise d’œuvre</a>.`,
+      a: `Oui — parcours MOE et IA appels d’offres selon le besoin : <a href="${LINKS.formationIaMaitriseOeuvre}">formation IA maîtrise d’œuvre</a>.`,
     },
     {
       q: 'Peut-on travailler sur un DCE tertiaire dense pendant la session ?',
@@ -68,7 +68,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '93': [
     {
       q: 'La formation convient-elle aux marchés publics type Grand Paris ?',
-      a: `Oui pour structurer la lecture DCE et le brouillon de mémoire — pas pour chiffrer à votre place. Programme : <a href="${LINKS.formationAO}">NIV-02 appels d’offres</a>.`,
+      a: `Oui pour structurer la lecture DCE et le brouillon de mémoire — pas pour chiffrer à votre place. Programme : <a href="${LINKS.formationAO}">IA appels d’offres appels d’offres</a>.`,
     },
     {
       q: 'Peut-on former une équipe gros œuvre / TP en intra à Saint-Denis ou Montreuil ?',
@@ -78,7 +78,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '94': [
     {
       q: 'Un conducteur de travaux du Val-de-Marne peut-il cibler CR et réception ?',
-      a: `Oui — voir <a href="${LINKS.formationConducteurTravaux}">formation IA conducteur de travaux</a> et fiche <a href="${LINKS.formationConduiteTravauxSuiviChantier}">NIV-03</a>.`,
+      a: `Oui — voir <a href="${LINKS.formationConducteurTravaux}">formation IA conducteur de travaux</a> et fiche <a href="${LINKS.formationConduiteTravauxSuiviChantier}">IA conduite de travaux</a>.`,
     },
     {
       q: 'Faut-il réserver longtemps à l’avance pour une intra en 94 ?',
@@ -88,7 +88,7 @@ const DEPT_GEO_FAQ_EXTRA: Record<string, FAQItem[]> = {
   '95': [
     {
       q: 'Une TPE du Val-d’Oise sans assistant administratif peut-elle suivre la formation ?',
-      a: `Oui — NIV-01 vise devis, relances et courriers. Complément : <a href="${LINKS.iaDevis}">méthode IA devis bâtiment</a>.`,
+      a: `Oui — Les bases de l’IA vise devis, relances et courriers. Complément : <a href="${LINKS.iaDevis}">méthode IA devis bâtiment</a>.`,
     },
     {
       q: 'Interventions possibles entre Cergy et le secteur Roissy ?',
@@ -291,7 +291,7 @@ function buildDeptConfig(opts: {
     solutionBody: [
       `${MARQUE} pour ${avecArticle} (${deptCode}) : sessions catalogue (${GRILLE_DUREES_CATALOGUE}), vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons mémoires — itérations guidées.`,
       `Siège à Paris (75012) : déplacements IDF réalistes ${opts.temoignageZone}. Présentiel en intra (dans vos locaux) ou en session collective uniquement.`,
-      `Catalogue NIV-01 (bases), NIV-02 (appels d'offres), NIV-03 (conduite de travaux), NIV-04 (Maîtriser Claude AI) et NIV-05 (maîtres d'œuvre). Programmes PDF sur chaque fiche.`,
+      `Catalogue Les bases de l’IA (bases), IA appels d’offres (appels d'offres), IA conduite de travaux (conduite de travaux), Maîtriser Claude AI (Maîtriser Claude AI) et IA maîtrise d’œuvre (maîtres d'œuvre). Programmes PDF sur chaque fiche.`,
       `Repartez avec modèles réutilisables et feuille de route 15 jours — quoi tester, quoi mesurer, comment partager en équipe.`,
     ],
     villesTitle: `Villes et bassins d'emploi ${de} (${deptCode}) (indicatif)`,
@@ -337,7 +337,7 @@ function faqSeineEtMarne77(): FAQItem[] {
   }).concat([
     {
       q: 'Peut-on enchaîner devis et appels d’offres sur deux demi-journées en Seine-et-Marne ?',
-      a: `Chaque référence catalogue (${CATALOGUE_NIV_RANGE}) a sa durée (4 h, 7 h ou 14 h selon la fiche). Deux modules la même semaine sont possibles selon disponibilités — voir <a href="${LINKS.formations}">catalogue</a>.`,
+      a: `Chaque formation du catalogue a sa durée (4 h, 7 h ou 14 h selon la fiche). Deux modules la même semaine sont possibles selon disponibilités — voir <a href="${LINKS.formations}">catalogue</a>.`,
     },
     {
       q: 'Le 77 étant étendu, comment cadrer les déplacements vers l’est du département ?',
@@ -403,7 +403,7 @@ export const FORMATION_IA_BTP_SEINE_ET_MARNE_77: FormationIaBtpDeptLandingConfig
   solutionBody: [
     `${MARQUE} pour la Seine-et-Marne : sessions catalogue (${GRILLE_DUREES_CATALOGUE}), vos documents réels, zéro jargon startup. Devis, mails, synthèses, brouillons de mémoires — itérations guidées.`,
     `Siège à Paris (75012) : déplacements réalistes vers l'ouest du 77 (Marne-la-Vallée, Sénart, Melun) ; pour l'est (Provins, Coulommiers, Fontainebleau), journée bloquée ou demi-journées. Présentiel en intra (dans vos locaux) ou en session collective uniquement.`,
-    `Catalogue NIV-01 (bases), NIV-02 (appels d'offres), NIV-03 (conduite de travaux). Programmes PDF sur chaque fiche.`,
+    `Catalogue Les bases de l’IA (bases), IA appels d’offres (appels d'offres), IA conduite de travaux (conduite de travaux). Programmes PDF sur chaque fiche.`,
     `Repartez avec modèles réutilisables et feuille de route 15 jours — quoi tester, quoi mesurer, comment partager en équipe.`,
   ],
   villesTitle: "Villes et bassins d'emploi de la Seine-et-Marne (77) (indicatif)",

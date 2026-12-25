@@ -1,10 +1,9 @@
 /**
  * Page hub `/financement-formation` — métadonnées, FAQ, étapes (SSR).
- * Dernière vérification des sources officielles : 19 décembre 2026.
+ * Dernière vérification des sources officielles : 25 décembre 2026.
  */
 import type { FAQItem } from '@/lib/faq';
 import {
-  ATLAS_CRITERES_AFFICHES,
   CONSTRUCTYS_2027,
   OPCO_EP_ARCHITECTURE_2026,
 } from '@/lib/financement-formation-baremes';
@@ -110,7 +109,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Quel financement pour les bureaux d’études ?',
-    a: `Les bureaux d’études techniques et l’ingénierie (IDCC 1486) relèvent en général de l’<a href="${atlas.url}">${atlas.nom}</a>. Au 19 décembre 2026, les critères 2027 ne sont pas publiés. Les critères 2026 encore affichés indiquent, pour le plan de développement des compétences des moins de 50 salariés, ${ATLAS_CRITERES_AFFICHES.bureauxEtudes.moins11PlafondAnnuelHt} € HT/an sous 11 salariés et ${ATLAS_CRITERES_AFFICHES.bureauxEtudes.de11a49PlafondAnnuelHt} € HT/an de 11 à 49 salariés. <a href="${atlas.criteresBureauxEtudesUrl}">Critères bureaux d’études</a> · <a href="${atlas.planDevCompetencesUrl}">plan de développement des compétences</a>.`,
+    a: `Les bureaux d’études techniques et l’ingénierie (IDCC 1486) relèvent en général de l’<a href="${atlas.url}">${atlas.nom}</a>. Critères 2027 en attente de publication ou de validation. Aucun montant Atlas n’est affiché tant que ces critères ne sont pas publiés, ni les critères 2026 tant qu’ils ne sont pas validés. <a href="${atlas.criteresBureauxEtudesUrl}">Critères bureaux d’études</a> · <a href="${atlas.planDevCompetencesUrl}">plan de développement des compétences</a>.`,
   },
   {
     q: 'Quel financement pour les cabinets d’architecture ?',
@@ -118,7 +117,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Une formation IA de 4 heures peut-elle être prise en charge ?',
-    a: `Cela dépend de votre OPCO, de votre branche et des règles en vigueur. La fiche OPCO EP architecture 2026 indique une durée minimale de ${OPCO_EP_ARCHITECTURE_2026.dureeMinimaleHeures} h. Les critères économistes Atlas 2026 excluent les formations de moins de 3,5 h. Aucune prise en charge n’est garantie. Catalogue niveau 1 : 4 h, selon éligibilité.`,
+    a: `Cela dépend de votre OPCO, de votre branche et des règles en vigueur. La fiche OPCO EP architecture 2026 indique une durée minimale de ${OPCO_EP_ARCHITECTURE_2026.dureeMinimaleHeures} h. Atlas : critères 2027 en attente de publication ou de validation. Aucune prise en charge n’est garantie. Catalogue niveau 1 : 4 h, selon éligibilité.`,
   },
   {
     q: 'Le FSE+ peut-il financer une formation IA ?',

@@ -32,7 +32,10 @@ export function coutEffectifOuSurDevis(resultat: SimulateurResultat): string {
 }
 
 export function aideShareLabel(resultat: SimulateurResultat): string {
-  if (resultat.aide.statut === 'estimee' && resultat.aide.aideCentimes != null) {
+  if (
+    (resultat.aide.statut === 'estimee' || resultat.aide.statut === 'a_confirmer_delegation') &&
+    resultat.aide.aideCentimes != null
+  ) {
     const opco = resultat.aide.opco ?? 'OPCO';
     return `jusqu’à ${formatEuroHtFromCentimes(resultat.aide.aideCentimes)} (${opco})`;
   }
@@ -41,7 +44,9 @@ export function aideShareLabel(resultat: SimulateurResultat): string {
 }
 
 export function resteShareLabel(resultat: SimulateurResultat): string {
-  if (resultat.aide.statut !== 'estimee') return 'Non estimé';
+  if (resultat.aide.statut !== 'estimee' && resultat.aide.statut !== 'a_confirmer_delegation') {
+    return 'Non estimé';
+  }
   if (resultat.aide.resteAChargeAConfirmer) return SIMULATEUR_RESTE_A_CONFIRMER;
   if (resultat.aide.resteAChargeCentimes != null) {
     return formatEuroHtFromCentimes(resultat.aide.resteAChargeCentimes);

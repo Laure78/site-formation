@@ -1,6 +1,6 @@
 /**
  * Libellés durée catalogue — source unique `data/formations.ts`.
- * À utiliser à la place de « 4 h » / « 7 h » en dur hors contexte NIV-01 explicite.
+ * À utiliser à la place de « 4 h » / « 7 h » en dur hors contexte Les bases de l’IA explicite.
  */
 import {
   CATALOGUE_DUREE_BASES_IA_ONLY,

@@ -119,7 +119,7 @@ export default function FormationIaBureauEtudesBtpPage() {
           <Link href={LINKS.formationIaEtudesPrixChiffrageBtp} className="font-medium text-[#377CF3] underline">
             études de prix et chiffrage
           </Link>
-          . Action Qualiopi de référence (NIV-02) rappelée en bas de page.
+          . Action Qualiopi de référence (IA appels d’offres) rappelée en bas de page.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

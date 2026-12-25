@@ -29,7 +29,7 @@ export const BUREAU_ETUDES_SEO = {
 export const BUREAU_ETUDES_EN_BREF = [
   "Session en présentiel Île-de-France : ChatGPT et Claude pour croiser les pièces du DCE, structurer des tableaux d’exigences et préparer des demandes de clarification — sans remplacer le calcul technique ni le chiffrage définitif.",
   'Angle bureau d’études : lecture documentaire et hypothèses à valider. Les métrés / DPGF détaillés → page métreur ; le programme catalogue chiffrage → landing études de prix.',
-  'Organisme certifié Qualiopi — financement OPCO possible selon éligibilité. Prolongement catalogue fréquent : NIV-02 (appels d’offres).',
+  'Organisme certifié Qualiopi — financement OPCO possible selon éligibilité. Prolongement catalogue fréquent : IA appels d’offres (appels d’offres).',
 ] as const;
 
 export const BUREAU_ETUDES_USE_CASES = [
@@ -153,7 +153,7 @@ export const BUREAU_ETUDES_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Quelle formation catalogue suivre ?',
-    a: 'Prolongement fréquent : NIV-02 (appels d’offres) — lien en tête de page. Pour la maîtrise d’œuvre d’exécution, voir le maillage en bas de page.',
+    a: 'Prolongement fréquent : IA appels d’offres (appels d’offres) — lien en tête de page. Pour la maîtrise d’œuvre d’exécution, voir le maillage en bas de page.',
   },
   {
     q: 'Financement OPCO / Constructys ?',
@@ -167,7 +167,7 @@ export const BUREAU_ETUDES_FAQ: readonly FAQItem[] = [
 
 /**
  * Liens AllerPlusLoin — hors LiensConnexes (cluster : métreur, chargé d’affaires,
- * NIV-02, analyse DCE) et hors hero (études de prix).
+ * IA appels d’offres, analyse DCE) et hors hero (études de prix).
  */
 export const BUREAU_ETUDES_MAILLAGE = [
   {

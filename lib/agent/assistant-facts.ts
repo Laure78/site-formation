@@ -27,12 +27,12 @@ export function assistantCanonicalFacts(): string {
     `Contact : ${SITE.contact.email} · ${SITE.contact.tel}. Siège : ${siteAdresseLigne()}.`,
     `Satisfaction : ${siteSatisfactionLlmsLine()}. Détail : ${BASE}${LINKS.indicateursResultats}.`,
     `Modalités : ${SITE_FORMATION_MODALITE_DETAIL} Aucune formation catalogue à distance.`,
-    `Formats : débutant 4 h, avancé 7 h (dont conduite de travaux, maîtrise d’œuvre, AMO bâtiment), approfondi 14 h. Sessions collectives en Île-de-France (lieu communiqué pour chaque session) ou intra dans les locaux du client.`,
+    `Formats : débutant 4 h, avancé 7 h (dont conduite de travaux, maîtrise d’œuvre, AMO bâtiment), approfondi 14 h. Sessions collectives au ${siteAdresseLigne()} ; intra dans les locaux du client en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Effectif : 5 à 12 participants ; 8 à 12 pour la formation de 4 h.`,
     `Tarifs HT par participant, identiques en session collective et en intra : débutant 4 h = ${participant4hNiveau1} € ; avancé 7 h = ${participant4hNiveau2} € ; approfondi 14 h = ${participant14hApprofondi} €. TVA exonérée, article 261-4-4°-a du CGI.`,
     `Financement : ${SITE_FUNDING_COPY.opcoConstructysSelonEligibilite} ${SITE_FUNDING_COPY.cpfIneligible}. ${SITE_FUNDING_COPY.pasFormationIndividuelle}`,
     `Paiement : ${SITE_PAYMENT_COPY.acompteSoldeCourt} ${SITE_PAYMENT_COPY.financementClientRegle}`,
     `Outils enseignés : ChatGPT et Claude. Méthode de prompt CRAFT (Contexte – Rôle – Action – Format – Ton).`,
-    `Prendre rendez-vous (visio découverte) : ${BASE}${LINKS.prendreRdv}. Devis écrit : ${BASE}${LINKS.contact}. Catalogue : ${BASE}${LINKS.formations}.`,
+    `Prendre rendez-vous (téléphone découverte) : ${BASE}${LINKS.prendreRdv}. Devis écrit : ${BASE}${LINKS.contact}. Catalogue : ${BASE}${LINKS.formations}.`,
     `Public : professionnels du BTP, PME du bâtiment et des travaux publics, dirigeants, conducteurs de travaux, chargés d’affaires, maîtres d’œuvre, OPC, AMO bâtiment, bureaux d’études, économistes de la construction.`,
   ].join('\n');
 }
@@ -125,11 +125,11 @@ function fallbackRules(): FallbackRule[] {
         'appeler',
         'ecrire',
       ],
-      answer: `Vous pouvez écrire à ${SITE.contact.email} ou appeler le ${SITE.contact.tel}. Pour un échange en visio : ${BASE}${LINKS.prendreRdv}. Pour un devis écrit : ${BASE}${LINKS.contact}.`,
+      answer: `Vous pouvez écrire à ${SITE.contact.email} ou appeler le ${SITE.contact.tel}. Pour un échange par téléphone : ${BASE}${LINKS.prendreRdv}. Pour un devis écrit : ${BASE}${LINKS.contact}.`,
     },
     {
       keywords: ['rdv', 'rendez-vous', 'visio', 'calendly', 'appel'],
-      answer: `Pour réserver une visio découverte : ${BASE}${LINKS.prendreRdv}. Un devis écrit se demande sur ${BASE}${LINKS.contact}.`,
+      answer: `Pour réserver un rendez-vous téléphonique : ${BASE}${LINKS.prendreRdv}. Un devis écrit se demande sur ${BASE}${LINKS.contact}.`,
     },
     {
       keywords: ['chatgpt', 'claude', 'outil', 'craft', 'prompt'],
@@ -137,7 +137,7 @@ function fallbackRules(): FallbackRule[] {
     },
     {
       keywords: ['formation', 'catalogue', 'proposez', 'programme', 'cours'],
-      answer: `Le catalogue présente les formations IA pour le BTP, en présentiel : ${BASE}${LINKS.formations}. Débutant 4 h, avancé 7 h, approfondi 14 h. Pour choisir un format selon votre métier, vous pouvez aussi réserver une visio : ${BASE}${LINKS.prendreRdv}.`,
+      answer: `Le catalogue présente les formations IA pour le BTP, en présentiel : ${BASE}${LINKS.formations}. Débutant 4 h, avancé 7 h, approfondi 14 h. Pour choisir un format selon votre métier, vous pouvez aussi réserver un rendez-vous téléphonique : ${BASE}${LINKS.prendreRdv}.`,
     },
     {
       keywords: ['laure', 'qui etes', 'a propos', 'formatrice'],
@@ -160,7 +160,7 @@ export function buildAssistantFallbackAnswer(question: string): string {
     }
   }
   if (best) return best.answer;
-  return `Je peux vous renseigner sur les formations IA pour le BTP (formats, tarifs, présentiel en Île-de-France, financement OPCO selon éligibilité). Pour une question plus précise, écrivez à ${SITE.contact.email} ou réservez une visio : ${BASE}${LINKS.prendreRdv}.`;
+  return `Je peux vous renseigner sur les formations IA pour le BTP (formats, tarifs, présentiel en Île-de-France, financement OPCO selon éligibilité). Pour une question plus précise, écrivez à ${SITE.contact.email} ou réservez un rendez-vous téléphonique : ${BASE}${LINKS.prendreRdv}.`;
 }
 
 export function assistantSystemPrompt(): string {

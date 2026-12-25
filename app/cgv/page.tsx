@@ -178,13 +178,13 @@ export default function CGVPage() {
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
-              <strong>Sessions collectives</strong> : sessions en présentiel en Île-de-France, pour un groupe de 5 à 12
-              participants (8 à 12 participants pour la formation de niveau débutant (NIV-01)).
+              <strong>Sessions collectives</strong> : sessions en présentiel au 61 rue de Lyon, 75012 Paris, pour un groupe de 5 à 12
+              participants (8 à 12 participants pour la formation de 4 h).
             </li>
             <li>
               <strong>Intra-entreprise</strong> : en présentiel dans les locaux du Client en Île-de-France, et sur demande
               à Rennes, Nantes, Lyon et Bordeaux, pour un groupe de 5 à 12 participants (8 à 12 participants pour la
-              formation de niveau débutant (NIV-01)).
+              formation de 4 h).
             </li>
             <li>
               <strong>Sur mesure</strong> : contenu adapté aux besoins du Client, défini dans la proposition commerciale.

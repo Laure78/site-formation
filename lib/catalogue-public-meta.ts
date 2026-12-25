@@ -9,5 +9,5 @@
 /** Formations réellement publiées au catalogue public (11/12/2026). */
 export const CATALOGUE_PUBLIC_COUNT = 10 as const;
 
-/** Plage de codes catalogue (affichage chrome / libellés). */
-export const CATALOGUE_PUBLIC_NIV_RANGE = 'NIV-01 à NIV-14' as const;
+/** Libellé catalogue public (chrome / libellés) — sans codes internes. */
+export const CATALOGUE_PUBLIC_NIV_RANGE = 'IA BTP' as const;

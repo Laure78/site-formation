@@ -39,25 +39,17 @@ export function GeoLandingCasClients({ cards, showLocalisation }: Props) {
                 {card.problematique ? (
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
-                      Problématique
+                      Problème
                     </dt>
                     <dd className="mt-0.5">{card.problematique}</dd>
-                  </div>
-                ) : null}
-                {card.solution ? (
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
-                      Solution
-                    </dt>
-                    <dd className="mt-0.5">{card.solution}</dd>
                   </div>
                 ) : null}
                 {card.resultat ? (
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
-                      Résultat
+                      {card.resultatLabel}
                     </dt>
-                    <dd className="mt-0.5 font-medium text-[#0B1220]">{card.resultat}</dd>
+                    <dd className="mt-0.5 font-bold text-[#0B1220]">{card.resultat}</dd>
                   </div>
                 ) : null}
               </dl>

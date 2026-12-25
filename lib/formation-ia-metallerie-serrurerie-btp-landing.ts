@@ -44,7 +44,7 @@ export const METALLERIE_SEO = {
 export const METALLERIE_EN_BREF = [
   'Page unique pour métallerie et serrurerie du bâtiment : structurer demandes clients, désignations de devis, CCTP, consultations fournisseurs et suivi fabrication / pose — avec ChatGPT ou Claude, sous validation métier.',
   'Public : dirigeants, chargés d’affaires, responsables atelier et fonctions support. Présentiel Île-de-France, Qualiopi. Financement OPCO possible selon éligibilité.',
-  'Aucune fiche catalogue « métallerie » inventée : les ateliers s’appuient sur les programmes existants (NIV-01 ; usages CCTP / suivi aussi en NIV-02 / NIV-03). L’IA ne calcule pas la résistance ni n’affirme une conformité réglementaire.',
+  'Aucune fiche catalogue « métallerie » inventée : les ateliers s’appuient sur les programmes existants (Les bases de l’IA ; usages CCTP / suivi aussi en IA appels d’offres / IA conduite de travaux). L’IA ne calcule pas la résistance ni n’affirme une conformité réglementaire.',
 ] as const;
 
 export const METALLERIE_USE_CASES = [
@@ -171,7 +171,7 @@ export const METALLERIE_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Existe-t-il un programme catalogue « formation IA métallerie » dédié ?',
-    a: 'Non. OFC ne publie pas de fiche catalogue spécialisée métallerie. Les entreprises s’appuient sur NIV-01 (rappel Qualiopi en bas de page) et, selon les dossiers, sur les usages CCTP / suivi des NIV-02 et NIV-03.',
+    a: 'Non. OFC ne publie pas de fiche catalogue spécialisée métallerie. Les entreprises s’appuient sur Les bases de l’IA (rappel Qualiopi en bas de page) et, selon les dossiers, sur les usages CCTP / suivi des IA appels d’offres et IA conduite de travaux.',
   },
   {
     q: 'Peut-on coller un CCTP complet dans l’outil ?',
@@ -185,7 +185,7 @@ export const METALLERIE_FAQ: readonly FAQItem[] = [
 
 /**
  * AllerPlusLoin — hors LiensConnexes (chargé d’affaires, menuisier, conducteur, iaDevis),
- * hors Renvoi NIV-01, hors FAQ (clôturiste / ferrailleur), hors CTA.
+ * hors Renvoi Les bases de l’IA, hors FAQ (clôturiste / ferrailleur), hors CTA.
  */
 export const METALLERIE_MAILLAGE = [
   {
@@ -202,7 +202,7 @@ export const METALLERIE_MAILLAGE = [
   },
   {
     href: LINKS.formationAO,
-    label: 'NIV-02 — IA appliquée aux appels d’offres BTP',
+    label: 'IA appliquée aux appels d’offres BTP',
   },
   { href: LINKS.financement, label: 'Financement Constructys formation IA BTP' },
 ] as const;

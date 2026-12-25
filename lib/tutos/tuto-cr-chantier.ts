@@ -369,7 +369,7 @@ Génère le CR de chantier au format Word de mon entreprise. Marque clairement l
       'On construit ton skill CR sur tes vrais chantiers',
       'Calibrage sur ton vocabulaire et ta façon de dicter',
       'Un skill opérationnel à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

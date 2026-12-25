@@ -1,6 +1,6 @@
 /**
  * Usages IA intégrés au déroulé des fiches catalogue Qualiopi (NIV-*).
- * Progression : initiation (NIV-01) → intermédiaire → avancé (NIV-04 / apps).
+ * Progression : initiation (Les bases de l’IA) → intermédiaire → avancé (Maîtriser Claude AI / apps).
  * Pas les deux outils dans chaque module — choix selon l’objectif.
  */
 import type { FormationCode } from '@/data/formations';

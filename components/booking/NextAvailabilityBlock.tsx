@@ -42,7 +42,7 @@ export function NextAvailabilityBlock() {
           Mes prochaines disponibilités
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Réservez {SITE_RDV_DUREE_LONGUE} en {SITE_RDV_MODE_LABEL} pour échanger sur votre projet de formation IA BTP.
+          Réservez {SITE_RDV_DUREE_LONGUE} {SITE_RDV_MODE_LABEL} pour échanger sur votre projet de formation IA BTP.
         </p>
         {slots === null ? (
           <p className="mt-4 text-sm text-slate-500">Chargement des créneaux…</p>

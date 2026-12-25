@@ -103,7 +103,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
       {
         href: LINKS.formationIaBtpNiveau1BatimentTp,
         label: 'Les bases de l’IA pour les professionnels du BTP',
-        description: 'Programme NIV-01 — bases 4 h',
+        description: 'Programme bases IA — 4 h',
       },
       {
         href: LINKS.iaDevis,
@@ -133,7 +133,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
     faq: [
       {
         q: 'Où se déroulent les sessions collectives dans les Yvelines ?',
-        a: 'Les sessions collectives se déroulent en présentiel en Île-de-France (lieu précisé à l’inscription). Les intra s’organisent dans vos locaux dans tout le département.',
+        a: 'Les sessions collectives se déroulent en présentiel au 61 rue de Lyon, 75012 Paris. Les intra s’organisent dans vos locaux dans tout le département.',
       },
       {
         q: 'Peut-on faire une session intra à Versailles ou à Saint-Quentin-en-Yvelines ?',
@@ -373,7 +373,7 @@ export const DEPT_LOCAL_SEO_CONTENT: Record<string, DeptLocalSeoContent> = {
       {
         href: LINKS.formationIaBtpNiveau1BatimentTp,
         label: 'Les bases de l’IA pour les professionnels du BTP',
-        description: 'Programme NIV-01 — bases 4 h',
+        description: 'Programme bases IA — 4 h',
       },
       {
         href: LINKS.iaDevis,

@@ -399,7 +399,7 @@ const PARCOURS_PRACTICE_RESOURCES: Partial<
     {
       href: LINKS.formationConduiteTravauxSuiviChantier,
       title: 'Programme catalogue conduite de travaux (4 h)',
-      description: 'Fiche Qualiopi NIV-03 — CR, CCTP, skills Claude, DOE.',
+      description: 'Fiche Qualiopi IA conduite de travaux — CR, CCTP, skills Claude, DOE.',
     },
     {
       href: LINKS.formationConducteurTravaux,

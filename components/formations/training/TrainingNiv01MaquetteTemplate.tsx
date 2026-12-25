@@ -9,7 +9,7 @@ type Props = {
   h1Id?: string;
 };
 
-/** Fiche NIV-01 — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
+/** Fiche Les bases de l’IA — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
 export async function TrainingNiv01MaquetteTemplate({
   content,
   faqItems,

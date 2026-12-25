@@ -152,7 +152,7 @@ const FAQ = [
   },
   {
     q: 'Comment utiliser ChatGPT ou Claude pour analyser un DCE ?',
-    a: `Cadrez la question (lot, type de marché), regroupez RC/CCTP/CCAP/DPGF, demandez une synthèse avec citations de pages, croisez CCTP et DPGF, puis appliquez les six contrôles avant d’utiliser le texte dans l’offre. Détail pas à pas sur cette page ; session pratique : <a href="${LINKS.formationAO}">programme NIV-02</a> et <a href="${LINKS.tutoAnalyseDce}">tutoriel analyse DCE</a>.`,
+    a: `Cadrez la question (lot, type de marché), regroupez RC/CCTP/CCAP/DPGF, demandez une synthèse avec citations de pages, croisez CCTP et DPGF, puis appliquez les six contrôles avant d’utiliser le texte dans l’offre. Détail pas à pas sur cette page ; session pratique : <a href="${LINKS.formationAO}">programme IA appels d’offres</a> et <a href="${LINKS.tutoAnalyseDce}">tutoriel analyse DCE</a>.`,
   },
 ] as const;
 

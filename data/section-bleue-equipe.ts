@@ -16,7 +16,7 @@ export const SECTION_BLEUE_EQUIPE = {
     {
       id: '02',
       title: 'Former en présentiel',
-      body: 'Session collective à Paris 12e ou intra dans vos locaux en Île-de-France.',
+      body: 'Session collective au 61 rue de Lyon, 75012 Paris, ou intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     },
     {
       id: '03',

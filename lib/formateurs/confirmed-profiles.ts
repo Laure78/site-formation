@@ -29,11 +29,11 @@ export const FORMATEUR_LAURE_OLIVIE: FormateurProfile = {
   domaineIds: ['numerique-ia'],
   formationCodes: [...IA_FORMATION_CODES_NIV_1_2],
   interventionNiveaux: [1, 2],
-  zonesIntervention: ['idf'],
+  zonesIntervention: ['idf', 'rennes', 'nantes', 'lyon', 'bordeaux'],
   formationsHubLabel: 'Formations IA BTP animées',
   featuredOnHub: true,
   modalite:
-    'Formations en présentiel — Paris et Île-de-France, selon les programmes et disponibilités.',
+    'Formations en présentiel — sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
   portrait: {
     kind: 'photo',
     src: LAURE_PORTRAIT.src,

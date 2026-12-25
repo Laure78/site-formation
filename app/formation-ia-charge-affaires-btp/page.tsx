@@ -152,11 +152,11 @@ const FAQ_ITEMS = [
   },
   {
     q: 'La formation se fait-elle sur nos dossiers réels ?',
-    a: "Oui. En intra (dans vos locaux) ou en session collective (présentiel Île-de-France), on travaille de préférence sur vos devis, DCE et mémoires — anonymisés si besoin — pour que les gains soient immédiatement applicables.",
+    a: "Oui. En intra (dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux) ou en session collective à Paris 12e, on travaille de préférence sur vos devis, DCE et mémoires — anonymisés si besoin — pour que les gains soient immédiatement applicables.",
   },
   {
     q: 'Où intervenez-vous en Île-de-France ?',
-    a: `Présentiel uniquement : ${IDF_ZONE_INTERVENTION} — intra ou en session collective.`,
+    a: `Présentiel uniquement : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France (${IDF_ZONE_INTERVENTION}) et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.`,
   },
   {
     q: "Comment l'IA aide-t-elle un chargé d'affaires au quotidien ?",
@@ -171,7 +171,7 @@ const SOMMAIRE = [
   { href: '#usages', label: 'Les 8 usages commerciaux les plus impactants' },
   { href: '#prompts', label: '3 prompts prêts à l\'emploi' },
   { href: '#resultats', label: 'Gains mesurés : taux de transformation et temps/AO' },
-  { href: '#programme', label: 'Programme catalogue : BTP-02 (appels d\'offre, avancé)' },
+  { href: '#programme', label: 'Programme catalogue : IA appels d’offres (appels d\'offre, avancé)' },
   { href: '#financement', label: 'Financement Constructys 2026' },
   { href: '#faq', label: 'FAQ chargés d\'affaires' },
   { href: '#a-propos', label: 'Qui est Laure Olivié ?' },
@@ -352,7 +352,7 @@ export default function FormationIaChargeAffairesBtpPage() {
           </ul>
           <blockquote className="mt-8 rounded-xl border-l-4 border-[#377CF3] bg-slate-50 p-6 text-slate-700">
             <p className="font-medium text-slate-900">
-              Réservez votre diagnostic IA commercial gratuit — 15 minutes, visio ou téléphone.
+              Réservez votre diagnostic IA commercial gratuit — 15 minutes, par téléphone.
             </p>
             <RdvLink
               origin="formation-ia-charge-affaires-btp-contact-rdv-page-calendly"
@@ -469,14 +469,14 @@ export default function FormationIaChargeAffairesBtpPage() {
 
         <section id="programme" className="scroll-mt-24 mt-14">
           <h2 className={METIER_H2}>
-            Programme catalogue : formation BTP-02
+            Programme catalogue : formation IA appels d’offres
           </h2>
 
           <h3 className="mt-8 font-display text-xl font-semibold text-slate-900">
-            Formation BTP-02 — IA et appels d&apos;offres BTP : avancé
+            Formation IA appels d’offres — IA et appels d&apos;offres BTP : avancé
           </h3>
           <p className="mt-2 text-sm text-slate-600">
-            Référence : BTP-02 · Niveau 2 · {dureeCatalogueParCode('NIV-02')} · {libelleTarifsDualCourt(7)} ·{' '}
+            Niveau 2 · {dureeCatalogueParCode('NIV-02')} · {libelleTarifsDualCourt(7)} ·{' '}
             {EFFECTIF_GROUPE_MAX} participants max
           </p>
           <p className="mt-4 text-slate-600 leading-relaxed">
@@ -484,7 +484,7 @@ export default function FormationIaChargeAffairesBtpPage() {
             cohérence avec la DPGF et critères d&apos;attribution.
           </p>
 
-          <p className="mt-6 font-medium text-slate-900">Les formations se déroulent en présentiel en Île-de-France, en intra-entreprise ou en sessions collectives selon les dates programmées.</p>
+          <p className="mt-6 font-medium text-slate-900">Les formations se déroulent en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.</p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-slate-700">
             <li>
               Intra (dans vos locaux) ou en session collective ({IDF_ZONE_INTERVENTION})
@@ -579,7 +579,7 @@ export default function FormationIaChargeAffairesBtpPage() {
             Réservez votre diagnostic IA commercial gratuit
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
-            15 minutes, visio ou téléphone, pour identifier les leviers avant-vente (devis, AO, relances) qui
+            15 minutes, par téléphone, pour identifier les leviers avant-vente (devis, AO, relances) qui
             augmenteront le plus votre taux de transformation. Gratuit, sans engagement.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">

@@ -12,7 +12,7 @@ type Props = {
   h1Id?: string;
 };
 
-/** Fiche NIV-14 — lecture raccourcie. Mentions Qualiopi et sections spécifiques conservées. */
+/** Fiche automatisation IA — lecture raccourcie. Mentions Qualiopi et sections spécifiques conservées. */
 export async function TrainingNiv14MaquetteTemplate({
   content,
   faqItems,

@@ -1,5 +1,5 @@
 /**
- * Source unique NIV-10 — fiche `/formations/developpement-web-ia-sans-coder`.
+ * Source unique application métier BTP — fiche `/formations/developpement-web-ia-sans-coder`.
  * Alignée sur le programme PDF du 21/12/2026. Tarifs : `SITE_TARIFS` / `data/formations.ts`.
  */
 import { getFormationByCode, libelleEffectifFormation } from '@/data/formations';
@@ -353,7 +353,7 @@ export const NIV10_TARIFS_SECTION = {
   financement:
     'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité, sans subrogation : l’entreprise règle OFC puis se fait rembourser par son OPCO.',
   reglement: SITE_PAYMENT_COPY.acompteSolde,
-  geo: 'Présentiel en Île-de-France. Sessions collectives : lieu communiqué à la convocation. Intra dans vos locaux en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes.',
+  geo: 'Présentiel. Sessions collectives au 61 rue de Lyon, 75012 Paris. Intra dans vos locaux en Île-de-France ; intra sur demande à Rennes, Nantes, Lyon et Bordeaux.',
 } as const;
 
 export const NIV10_FAQ = [

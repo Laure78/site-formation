@@ -60,7 +60,7 @@ export function BookingModal({ open, src, presetStartAt, onClose }: Props) {
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
           <h2 id={titleId} className="font-display text-base font-bold text-slate-900">
-            Réserver une visio découverte
+            Réserver un rendez-vous téléphonique
           </h2>
           <button
             ref={closeRef}

@@ -7,6 +7,7 @@ import {
   casClientPath,
   getCasClientsOrdered,
   type CasClientFiche,
+  type CasClientResultatKind,
 } from '@/lib/cas-clients';
 import { PHOTOS } from '@/lib/photos';
 import type { SitePhotoAsset } from '@/lib/photo-seo';
@@ -54,11 +55,18 @@ export type CasClientHubCardView = {
   problematique: string;
   /** Première solution. */
   solution: string;
-  /** Premier résultat opérationnel (sans flèche). */
+  /** Premier résultat mesuré ou premier livrable (sans flèche). */
   resultat: string;
+  resultatKind: CasClientResultatKind;
+  /** Libellé carte : « Résultat mesuré » ou « Livrable obtenu ». */
+  resultatLabel: 'Résultat mesuré' | 'Livrable obtenu';
   modalite: 'Intra' | 'Session';
   /** Durée confirmée uniquement — absente si non documentée. */
   dureeLabel?: string;
+  /** Format affiché (hub.format). */
+  formatLabel: string;
+  formationHref: string;
+  formationLabel: string;
   metiers: readonly CasClientMetierFilter[];
   usages: readonly CasClientUsageFilter[];
   photo: SitePhotoAsset;
@@ -109,7 +117,17 @@ const HUB_CARD_ORDER: readonly string[] = [
 
 type CardPresentation = Omit<
   CasClientHubCardView,
-  'slug' | 'href' | 'contexte' | 'problematique' | 'solution' | 'resultat'
+  | 'slug'
+  | 'href'
+  | 'contexte'
+  | 'problematique'
+  | 'solution'
+  | 'resultat'
+  | 'resultatKind'
+  | 'resultatLabel'
+  | 'formatLabel'
+  | 'formationHref'
+  | 'formationLabel'
 >;
 
 const CARD_BY_SLUG: Record<string, CardPresentation> = {
@@ -258,11 +276,14 @@ function buildCard(fiche: CasClientFiche): CasClientHubCardView | null {
   const solution = cardExcerpt(
     sectionText(fiche, ['Solution IA déployée', 'Le programme construit'], 'any'),
   );
+  const resultatKind = fiche.resultatKind;
+  const resultatLabel = resultatKind === 'mesure' ? 'Résultat mesuré' : 'Livrable obtenu';
   const resultat = cardExcerpt(
-    sectionText(fiche, ['Résultats opérationnels'], 'bullet') ||
+    sectionText(fiche, ['Résultat mesuré', 'Livrable obtenu', 'Résultats opérationnels'], 'bullet') ||
       (fiche.livrables[0] ?? '').replace(/\*\*/g, ''),
     160,
   );
+  const formation = fiche.formationsLiees[0];
   return {
     slug: fiche.slug,
     href: casClientPath(fiche.slug),
@@ -271,6 +292,11 @@ function buildCard(fiche: CasClientFiche): CasClientHubCardView | null {
     problematique,
     solution,
     resultat,
+    resultatKind,
+    resultatLabel,
+    formatLabel: fiche.hub.format,
+    formationHref: formation?.href ?? '',
+    formationLabel: formation?.label ?? '',
   };
 }
 

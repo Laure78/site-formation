@@ -5,6 +5,8 @@ import {
   FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL,
   FINANCEMENT_SOURCES,
 } from '@/lib/financement-formation-baremes';
+import { messageCriteresEnAttente } from '@/lib/opco-pec/copy';
+import { OPCO_PEC_REGLAGE_DEFAUT } from '@/lib/opco-pec/referentiel-seed';
 import { FF_CARD, FF_H2, FF_SECTION, FF_SECTION_INNER } from '@/lib/financement-formation-ui';
 import { formatNumberFr } from '@/lib/format-number-fr';
 import { SITE_FINANCEMENT } from '@/lib/site-config';
@@ -20,7 +22,9 @@ const CARTES = [
   },
   {
     titre: 'Quels plafonds ?',
-    texte: `Constructys, barème ${CONSTRUCTYS_2027.annee} (formations démarrant dès le ${CONSTRUCTYS_2027.applicableDes}), sous réserve d’accord de votre OPCO. Bâtiment : ${euro(CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt)} HT/h/stagiaire sous 11 salariés (intra ${euro(CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt)} HT/h/groupe) ; ${euro(CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt)} HT/h/stagiaire de 11 à 49 salariés (intra ${euro(CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt)} HT/h/groupe). Travaux publics, moins de 50 salariés : ${euro(CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt)} HT/h/stagiaire, budget annuel ${euro(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht)} HT. Atlas, barème ${ATLAS_CRITERES_AFFICHES.millesime} (critères 2027 à confirmer) : bureaux d’études ${euro(ATLAS_CRITERES_AFFICHES.bureauxEtudes.moins11PlafondAnnuelHt)} HT/an sous 11 salariés, ${euro(ATLAS_CRITERES_AFFICHES.bureauxEtudes.de11a49PlafondAnnuelHt)} HT/an de 11 à 49. Économistes : ${euro(ATLAS_CRITERES_AFFICHES.economistes.plafondHoraireNonPrioritaireHt)} HT/h/stagiaire, budgets annuels selon l’effectif.`,
+    texte: OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide
+      ? `Constructys, barème ${CONSTRUCTYS_2027.annee} (formations démarrant dès le ${CONSTRUCTYS_2027.applicableDes}), sous réserve d’accord de votre OPCO. Bâtiment : ${euro(CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt)} HT/h/stagiaire sous 11 salariés (intra ${euro(CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt)} HT/h/groupe) ; ${euro(CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt)} HT/h/stagiaire de 11 à 49 salariés (intra ${euro(CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt)} HT/h/groupe). Travaux publics, moins de 50 salariés : ${euro(CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt)} HT/h/stagiaire, budget annuel ${euro(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht)} HT. Atlas, barème ${ATLAS_CRITERES_AFFICHES.millesime} (critères 2027 à confirmer) : bureaux d’études ${euro(ATLAS_CRITERES_AFFICHES.bureauxEtudes.moins11PlafondAnnuelHt)} HT/an sous 11 salariés, ${euro(ATLAS_CRITERES_AFFICHES.bureauxEtudes.de11a49PlafondAnnuelHt)} HT/an de 11 à 49. Économistes : ${euro(ATLAS_CRITERES_AFFICHES.economistes.plafondHoraireNonPrioritaireHt)} HT/h/stagiaire, budgets annuels selon l’effectif.`
+      : `Constructys, barème ${CONSTRUCTYS_2027.annee} (formations démarrant dès le ${CONSTRUCTYS_2027.applicableDes}), sous réserve d’accord de votre OPCO. Bâtiment : ${euro(CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt)} HT/h/stagiaire sous 11 salariés (intra ${euro(CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt)} HT/h/groupe) ; ${euro(CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt)} HT/h/stagiaire de 11 à 49 salariés (intra ${euro(CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt)} HT/h/groupe). Travaux publics, moins de 50 salariés : ${euro(CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt)} HT/h/stagiaire, budget annuel ${euro(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht)} HT. Atlas : ${messageCriteresEnAttente(2027)}.`,
   },
   {
     titre: 'Quel délai ?',

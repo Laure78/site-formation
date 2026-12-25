@@ -35,7 +35,7 @@ export const IA_OUTILS_BTP_CATALOGUE: readonly IaOutilBtpCatalogueRow[] = [
     resourceLabel: 'Formation ChatGPT BTP',
     taughtInFormation: true,
     formationHref: LINKS.formationIaBtpNiveau1BatimentTp,
-    formationLabel: 'NIV-01 — bases IA bâtiment & TP',
+    formationLabel: 'bases IA bâtiment & TP',
   },
   {
     id: 'claude',
@@ -50,7 +50,7 @@ export const IA_OUTILS_BTP_CATALOGUE: readonly IaOutilBtpCatalogueRow[] = [
     resourceLabel: 'Guide Claude AI BTP',
     taughtInFormation: true,
     formationHref: LINKS.formationMaitriserClaudeAiBtp,
-    formationLabel: 'NIV-04 — Maîtriser Claude AI pour le BTP',
+    formationLabel: 'Maîtriser Claude AI pour le BTP',
   },
   {
     id: 'gemini',
@@ -126,7 +126,7 @@ export const IA_OUTILS_BTP_CAS_METIER: readonly IaOutilCasMetier[] = [
     resourceHref: LINKS.tutoAnalyseDce,
     resourceLabel: 'Tutoriel PDF — analyse DCE',
     formationHref: LINKS.formationAO,
-    formationLabel: 'Formation IA appels d’offres BTP (NIV-02)',
+    formationLabel: 'Formation IA appels d’offres BTP (IA appels d’offres)',
   },
   {
     id: 'cr-chatgpt',
@@ -145,7 +145,7 @@ export const IA_OUTILS_BTP_CAS_METIER: readonly IaOutilCasMetier[] = [
     resourceHref: LINKS.iaCompteRenduChantier,
     resourceLabel: 'Méthode — comptes rendus de chantier avec l’IA',
     formationHref: LINKS.formationConduiteTravauxSuiviChantier,
-    formationLabel: 'Formation conduite de travaux & suivi chantier (NIV-03)',
+    formationLabel: 'Formation conduite de travaux & suivi chantier (IA conduite de travaux)',
   },
   {
     id: 'relance-admin',
@@ -173,14 +173,14 @@ export const ACCUEIL_OUTILS_IA_HIGHLIGHTS = [
   {
     tool: 'ChatGPT',
     editor: 'OpenAI',
-    usage: 'Devis, comptes rendus, courriers — session NIV-01.',
+    usage: 'Devis, comptes rendus, courriers — session Les bases de l’IA.',
     href: LINKS.formationChatgptBtp,
     cta: 'Formation ChatGPT BTP',
   },
   {
     tool: 'Claude',
     editor: 'Anthropic',
-    usage: 'DCE, CCTP, skills chantier — NIV-01 à NIV-04 selon programme.',
+    usage: 'DCE, CCTP, skills chantier — Les bases de l’IA à Maîtriser Claude AI selon programme.',
     href: LINKS.claudeAiBtp,
     cta: 'Guide Claude AI BTP',
   },
@@ -193,6 +193,6 @@ export const ACCUEIL_OUTILS_IA_USAGES = [
   { label: 'Devis et chiffrage bâtiment', href: LINKS.iaDevis },
 ] as const;
 
-/** Libellé formation — aligné sur `catalogue-formation-page-content` (NIV-01 : ChatGPT + Claude). */
+/** Libellé formation — aligné sur `catalogue-formation-page-content` (Les bases de l’IA : ChatGPT + Claude). */
 export const IA_OUTILS_FORMATION_OFC_COPY =
-  'Au catalogue Qualiopi OFC : NIV-01 — ChatGPT et Claude (devis, CR, emails) ; NIV-02 — appels d’offres et DCE (Claude et ChatGPT selon les ateliers) ; NIV-03 — conduite de travaux (Claude, skills chantier) ; NIV-04 — Claude AI (Projects, Skills, Cowork). Les autres outils du tableau sont présentés à titre informatif, sans session dédiée.';
+  'Au catalogue Qualiopi OFC : Les bases de l’IA — ChatGPT et Claude (devis, CR, emails) ; IA appels d’offres — appels d’offres et DCE (Claude et ChatGPT selon les ateliers) ; IA conduite de travaux — conduite de travaux (Claude, skills chantier) ; Maîtriser Claude AI — Claude AI (Projects, Skills, Cowork). Les autres outils du tableau sont présentés à titre informatif, sans session dédiée.';

@@ -23,7 +23,7 @@ function mapApplicationMetierModule(mod: ApplicationMetierModule): {
   };
 }
 
-/** Contenu fiche catalogue — parcours applications métier NIV-06 à NIV-08. */
+/** Contenu fiche catalogue — parcours applications métier application métier à application métier. */
 export function buildApplicationMetierCatalogueContent(
   config: ApplicationMetierNiveauConfig,
 ): CatalogueFormationPageContent {

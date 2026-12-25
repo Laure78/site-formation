@@ -16,7 +16,7 @@ import {
 export const metadata = createPageMetadata({
   title: 'Rendez-vous confirmé',
   description:
-    'Votre rendez-vous est enregistré. Vous recevez un email de confirmation selon le mode choisi : visio ou téléphone.',
+    'Votre rendez-vous est enregistré. Vous recevez un email de confirmation pour l’appel téléphonique.',
   path: '/merci-rdv',
   keywords: ['confirmation rendez-vous formation'],
   robots: { index: false, follow: false },

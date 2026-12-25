@@ -21,7 +21,7 @@ import { buildHomeUnifiedGraphJsonLd } from '@/lib/schema-home-unified-graph';
 const HOME_META_TITLE_ABSOLUTE =
   'Laure Olivié | Formation IA BTP et maîtrise d’œuvre';
 const HOME_META_DESCRIPTION =
-  'Formez vos équipes BTP à ChatGPT et Claude en présentiel. Sessions collectives en Île-de-France, intra à Paris, Rennes, Nantes, Lyon et Bordeaux.';
+  'Formation IA BTP en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Prenez RDV.';
 
 const HOME_FAQ_PAGE_JSON_LD = buildHomeFAQPageJsonLd();
 

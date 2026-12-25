@@ -320,7 +320,7 @@ export const GSC_EXCLUDED_SITEMAP_PATHS = new Set<string>([
   '/formation-ia-entreprise-batiment-paris',
   '/formation-ia',
   '/formation-ia/faq',
-  // Legacy NIV-06/07/08 — 301 → NIV-10 (ne pas soumettre au sitemap)
+  // Legacy NIV-06/07/08 — 301 → application métier BTP (ne pas soumettre au sitemap)
   '/formations/application-metier-btp-niveau-1',
   '/formations/application-metier-btp-niveau-2',
   '/formations/application-metier-btp-niveau-3',

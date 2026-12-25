@@ -2,7 +2,7 @@ import { buildSchemaOrganizationReference } from '@/lib/site-config';
 /**
  * Landing `/formation-ia-achats-approvisionnement-btp` — achats & approvisionnement chantier.
  * Intention distincte du chiffrage / études de prix (prix de vente) et des devis client.
- * Pas de nouvelle formation catalogue : renvoi NIV-03 (approvisionnements) + pages liées.
+ * Pas de nouvelle formation catalogue : renvoi IA conduite de travaux (approvisionnements) + pages liées.
  */
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -30,7 +30,7 @@ export const ACHATS_SEO = {
 export const ACHATS_EN_BREF = [
   'Page métier pour responsables achats, approvisionneurs, chargés d’affaires et dirigeants de PME BTP : structurer consultations fournisseurs, comparatifs d’offres et suivi des livraisons — sans laisser l’IA choisir un fournisseur ni envoyer une commande.',
   'Différence avec le chiffrage : ici on travaille les achats et l’approvisionnement (fournisseurs, délais, transport). Le chiffrage prépare le prix de vente (DPGF, métrés, offre client).',
-  'Aucune formation « achats » catalogue séparée : les usages sont travaillés notamment dans NIV-03 (conduite de travaux & suivi — module approvisionnements). Présentiel Île-de-France, Qualiopi, financement OPCO possible selon éligibilité.',
+  'Aucune formation « achats » catalogue séparée : les usages sont travaillés notamment dans IA conduite de travaux (conduite de travaux & suivi — module approvisionnements). Présentiel Île-de-France, Qualiopi, financement OPCO possible selon éligibilité.',
 ] as const;
 
 export const ACHATS_USE_CASES = [
@@ -169,7 +169,7 @@ export const ACHATS_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Quelle formation catalogue suivre ?',
-    a: 'Il n’existe pas de fiche catalogue « achats » séparée. Les usages approvisionnement figurent notamment dans NIV-03 (conduite de travaux & suivi) — rappelée en bas de page. Compléments : chargé d’affaires et études de prix selon votre rôle.',
+    a: 'Il n’existe pas de fiche catalogue « achats » séparée. Les usages approvisionnement figurent notamment dans IA conduite de travaux (conduite de travaux & suivi) — rappelée en bas de page. Compléments : chargé d’affaires et études de prix selon votre rôle.',
   },
   {
     q: 'Financement OPCO / Constructys ?',
@@ -178,8 +178,8 @@ export const ACHATS_FAQ: readonly FAQItem[] = [
 ] as const;
 
 /**
- * AllerPlusLoin — hors LiensConnexes (chargé d’affaires, chef chantier, NIV-01, guide CA),
- * hors Renvoi NIV-03, hors FAQ (études de prix), hors CTA contact.
+ * AllerPlusLoin — hors LiensConnexes (chargé d’affaires, chef chantier, Les bases de l’IA, guide CA),
+ * hors Renvoi IA conduite de travaux, hors FAQ (études de prix), hors CTA contact.
  */
 export const ACHATS_MAILLAGE = [
   {

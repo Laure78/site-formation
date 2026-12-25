@@ -1,6 +1,6 @@
 import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/ProgrammeFormationBlocs';
 
-/** Programme NIV-11 — source programme_OFC_NIV-11_IA_AMO_20261104.pdf */
+/** Programme IA assistance à maîtrise d’ouvrage — source programme_OFC_NIV-11_IA_AMO_20261104.pdf */
 export const NIV11_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
     heading: 'MODULE 1 — Confidentialité des données, risques de l’IA et charte de bonnes pratiques',

@@ -1,6 +1,6 @@
 import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/ProgrammeFormationBlocs';
 
-/** Programme NIV-03 — source programmes-ofc-2026-10-17.json */
+/** Programme IA conduite de travaux — source programmes-ofc-2026-10-17.json */
 export const NIV03_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
     heading: 'MODULE 1 — Installation et démarrage de chantier',

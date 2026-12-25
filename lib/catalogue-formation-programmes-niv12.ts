@@ -1,6 +1,6 @@
 import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/ProgrammeFormationBlocs';
 
-/** Programme NIV-12 — source programme_OFC_NIV-12_IA_MOE_CCTP_DPGF_20261104.pdf */
+/** Programme IA maîtrise d’œuvre — source programme_OFC_NIV-12_IA_MOE_CCTP_DPGF_20261104.pdf */
 export const NIV12_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
     heading: 'SÉQUENCE 1 — Cadrage, confidentialité et prise en main',

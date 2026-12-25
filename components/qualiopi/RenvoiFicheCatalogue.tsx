@@ -26,7 +26,7 @@ function resolveFormation(programmeRef: CatalogueProgrammeRef): Formation {
 /**
  * Encart Qualiopi — renvoi vers la fiche catalogue (pas de faux bloc réglementaire).
  * Les landings SEO décrivent un contexte d’intervention ; l’action de formation
- * certifiée reste la fiche NIV-xx.
+ * certifiée reste la fiche catalogue.
  */
 export function RenvoiFicheCatalogue({ programmeRef, contexte }: RenvoiFicheCatalogueProps) {
   const formation = resolveFormation(programmeRef);
@@ -66,12 +66,11 @@ export function RenvoiFicheCatalogue({ programmeRef, contexte }: RenvoiFicheCata
               délais d&apos;accès, tarifs, méthodes, évaluation, accessibilité handicap, contacts)
               figurent sur la fiche de cette action.
             </p>
-            <p className="mt-2 text-xs text-slate-500">Référence programme : {programmeRef}</p>
             <Link
               href={href}
               className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#377CF3] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2d66d6]"
             >
-              Voir la fiche catalogue — {programmeRef}
+              Voir la fiche catalogue
               <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden />
             </Link>
           </div>

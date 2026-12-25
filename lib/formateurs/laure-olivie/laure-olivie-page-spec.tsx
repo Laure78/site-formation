@@ -186,7 +186,7 @@ export function buildLaureOliviePageSpec(formateur: FormateurProfile): Formateur
       headingId: 'laure-public-heading',
       title: 'Publics accompagnés',
       items: LAURE_PUBLIC_CIBLE,
-      modaliteLine: `Formations en présentiel en Île-de-France — session collective ou intra. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
+      modaliteLine: `Formations en présentiel — sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
     },
     faq: {
       title: 'Questions fréquentes sur Laure Olivié',

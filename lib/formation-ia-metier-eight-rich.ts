@@ -30,8 +30,8 @@ function faqStandard(metierLabel: string): FAQItem[] {
       a: `Oui selon éligibilité : ${MARQUE} est certifié Qualiopi ; le financement OPCO Constructys suit les règles en vigueur pour les entreprises du BTP.`,
     },
     {
-      q: 'Quelle différence avec la formation catalogue BTP-01 ?',
-      a: `BTP-01 pose les bases communes ; cette page métier aligne exemples et prompts sur le vocabulaire ${metierLabel} pour des exercices plus immédiats sur votre quotidien.`,
+      q: 'Quelle différence avec la formation catalogue Les bases de l’IA ?',
+      a: `Les bases de l’IA posent le socle commun ; cette page métier aligne exemples et prompts sur le vocabulaire ${metierLabel} pour des exercices plus immédiats sur votre quotidien.`,
     },
   ];
 }
@@ -395,7 +395,7 @@ export const FORMATION_IA_METIER_PLAQUISTE: FormationIaMetierBtpConfig = {
   essentielItems: [
     'Angle plâtrerie entreprise : organiser les ouvrages (cloisons, doublages, plafonds), suivre les interfaces entre lots et les modifications — pas inventer des quantités ni des performances acoustiques.',
     'Public : dirigeants, chargés d’affaires et équipes. Présentiel Île-de-France, Qualiopi. Financement OPCO possible selon éligibilité.',
-    'Ateliers sur NIV-01 (catalogue) ; l’IA ne valide ni l’acoustique ni la conformité DTU 25.',
+    'Ateliers sur Les bases de l’IA (catalogue) ; l’IA ne valide ni l’acoustique ni la conformité DTU 25.',
   ],
   problemParagraphs: [
     `Les entreprises de plâtrerie pilotent cloisons, doublages, plafonds et habillages : le ${'`'}DTU 25${'`'} et les prescriptions de chantier structurent les devis, mais le vrai volume documentaire vient de l’organisation des ouvrages et des interfaces (électricité, plomberie, peinture, menuiseries).`,
@@ -643,7 +643,7 @@ export const FORMATION_IA_METIER_CARRELEUR: FormationIaMetierBtpConfig = {
   essentielItems: [
     'Angle entreprise de carrelage : structurer relevés fournis, postes de préparation, calepinage déjà établi, listes de fournitures, devis et réserves — sans inventer quantités ni taux de chute.',
     'Public : dirigeants, chargés d’affaires et équipes. Présentiel Île-de-France, Qualiopi. Financement OPCO possible selon éligibilité.',
-    'Ateliers sur NIV-01 (catalogue) ; l’IA ne tranche pas la conformité DTU 52 ni les compatibilités colle / support.',
+    'Ateliers sur Les bases de l’IA (catalogue) ; l’IA ne tranche pas la conformité DTU 52 ni les compatibilités colle / support.',
   ],
   problemParagraphs: [
     `Les entreprises de carrelage enchaînent relevés, préparations de support, calepinages validés, commandes de fournitures et réceptions : le ${'`'}DTU 52${'`'} et les notices fabricants encadrent la pose, mais le volume documentaire (devis, réserves, mails lots) pèse sur le bureau.`,

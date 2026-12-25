@@ -1,6 +1,6 @@
 import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/ProgrammeFormationBlocs';
 
-/** Programme NIV-05 — maîtrise d’œuvre conception et exécution (fusion NIV-12), 7 h · 6 modules · 420 min. */
+/** Programme IA maîtrise d’œuvre — maîtrise d’œuvre conception et exécution (fusion IA maîtrise d’œuvre), 7 h · 6 modules · 420 min. */
 export const NIV05_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
     heading: 'Module 1 — IA et maîtrise d’œuvre',

@@ -208,7 +208,7 @@ export const FORMATION_NIV02_RELATED: ContextualLinkCard[] = [
 export const CONDUCTEUR_TRAVAUX_RELATED: ContextualLinkCard[] = [
   {
     href: LINKS.formationConduiteTravauxSuiviChantier,
-    title: 'Formation catalogue NIV-03 — conduite de travaux',
+    title: 'Formation catalogue IA conduite de travaux — conduite de travaux',
     description: 'Session certifiante : CCTP, PPSPS, CR, skills Claude — fiche programme.',
   },
   {
@@ -251,7 +251,7 @@ export const FORMATION_NIV03_RELATED: ContextualLinkCard[] = [
   {
     href: LINKS.formationIaBtpNiveau1BatimentTp,
     title: `Prérequis — ${formationCatalogueLinkLabel(NIV01)}`,
-    description: 'Bases IA chantier et administratif avant le NIV-03.',
+    description: 'Bases IA chantier et administratif avant le IA conduite de travaux.',
   },
   {
     href: LINKS.formationConducteurTravaux,

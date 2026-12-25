@@ -93,7 +93,7 @@ export const blogArticleFormationIaCctpAnalyseDceBtp: BlogArticle = {
 </ul>
 <h3 class="font-display mt-8 text-lg font-semibold text-slate-900">Ce que l’IA ne fera jamais à votre place</h3>
 <p class="mt-3">Elle ne signe pas l’offre. Elle ne valide pas une solution technique contre un avis MOE. Elle peut halluciner sur un DTU : vous devez garder le réflexe « source primaire » (PDF éditeur, notice produit, extrait norme).</p>
-<p class="mt-3">La méthode d’analyse DCE/CCTP avec l’IA sert à verrouiller ce cadre. Pour passer à l’action en session encadrée, le programme catalogue est sur la page <a href="${AO_DCE_PILAR}" class="font-medium text-[var(--accent)] underline hover:no-underline">formation IA appels d'offres BTP</a> (NIV-02). Pour le contexte global de mon accompagnement, voir <a href="${LINKS.home}" class="font-medium text-[var(--accent)] underline hover:no-underline">Laure Olivié, formatrice IA pour les pros du BTP</a> sur l’accueil du site.</p>
+<p class="mt-3">La méthode d’analyse DCE/CCTP avec l’IA sert à verrouiller ce cadre. Pour passer à l’action en session encadrée, le programme catalogue est sur la page <a href="${AO_DCE_PILAR}" class="font-medium text-[var(--accent)] underline hover:no-underline">formation IA appels d'offres BTP</a> (IA appels d’offres). Pour le contexte global de mon accompagnement, voir <a href="${LINKS.home}" class="font-medium text-[var(--accent)] underline hover:no-underline">Laure Olivié, formatrice IA pour les pros du BTP</a> sur l’accueil du site.</p>
 <p class="mt-3">Sur un marché public, le CCAP fixe les règles du jeu. Le RC encadre la procédure. Le CCTP porte le technique. Le DPGF traduit le risque prix. En formation, nous faisons répéter cet ordre de lecture aux chargés d’affaires. L’IA aide à ne rien sauter.</p>
 <p class="mt-3">Sur un marché privé, la logique est proche. Les pièces portent d’autres noms. Le besoin reste identique : comprendre le périmètre avant d’écrire le mémoire. La <strong>formation IA bâtiment Constructys</strong> reste pertinente dès que vous passez par un financement OPCO.</p>
 <p class="mt-3">Je distingue trois familles d’erreurs. Première famille : oublier un lot annexe. Deuxième famille : surévaluer une exigence rare. Troisième famille : croire une norme citée par le modèle sans vérifier la référence.</p>
@@ -188,7 +188,7 @@ export const blogArticleFormationIaCctpAnalyseDceBtp: BlogArticle = {
     {
       type: 'paragraph',
       title: 'Conclusion',
-      content: `Trois enseignements : le CCTP se lit mieux avec une grille ; l’IA accélère mais n’efface pas la validation humaine ; le croisement DPGF évite les erreurs de chiffrage. Pour structurer cette méthode en session avec vos pièces réelles, la formation catalogue appels d’offres (Qualiopi, financement possible selon éligibilité Constructys) est sur la page formation dédiée. Un rendez-vous visio gratuit permet de voir si votre typologie de marchés colle à cette approche — prise de contact via ${LINKS.prendreRdv}.`,
+      content: `Trois enseignements : le CCTP se lit mieux avec une grille ; l’IA accélère mais n’efface pas la validation humaine ; le croisement DPGF évite les erreurs de chiffrage. Pour structurer cette méthode en session avec vos pièces réelles, la formation catalogue appels d’offres (Qualiopi, financement possible selon éligibilité Constructys) est sur la page formation dédiée. Un rendez-vous téléphonique gratuit permet de voir si votre typologie de marchés colle à cette approche — prise de contact via ${LINKS.prendreRdv}.`,
     },
     {
       type: 'html',
@@ -203,7 +203,7 @@ export const blogArticleFormationIaCctpAnalyseDceBtp: BlogArticle = {
       type: 'cta',
       title: 'Formation IA appels d’offres BTP',
       content:
-        'Session NIV-02 — DCE, mémoire technique, Cowork & Skills. 7 h en présentiel, Qualiopi, financement possible selon éligibilité OPCO Constructys.',
+        'Session IA appels d’offres — DCE, mémoire technique, Cowork & Skills. 7 h en présentiel, Qualiopi, financement possible selon éligibilité OPCO Constructys.',
       formationHref: AO_DCE_PILAR,
     },
   ],

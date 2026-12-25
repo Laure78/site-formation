@@ -14,8 +14,10 @@ import {
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
+  TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
 import { SITE_PAIEMENT } from '@/lib/site-config';
+import { CONSTRUCTYS_2027 } from '@/lib/financement-formation-baremes';
 
 export const FINANCEMENT_PAGE_SCHEMA_NAME =
   'Financer votre formation IA BTP avec Constructys' as const;
@@ -59,9 +61,9 @@ export const CONSTRUCTYS_PLAFOND_TPE = {
   label: 'Entreprise de moins de 11 salariés',
   labelCarte: 'Moins de 11 salariés',
   sousTitreCarte: 'Bâtiment',
-  plafondHoraireHt: 24,
-  /** Plafond intra 2027 : 120 € HT / heure / groupe. */
-  plafondGroupeHeureHt: 120,
+  plafondHoraireHt: CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt,
+  /** Plafond intra 2027 : 120 € HT / heure / groupe. Source : référentiel OPCO. */
+  plafondGroupeHeureHt: CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt,
   trancheEffectif: 'moins de 11 salariés',
 } as const;
 
@@ -70,9 +72,9 @@ export const CONSTRUCTYS_PLAFOND_PME = {
   label: 'Entreprise de 11 à moins de 50 salariés (Bâtiment)',
   labelCarte: '11 à moins de 50 salariés',
   sousTitreCarte: 'Bâtiment',
-  plafondHoraireHt: 19,
+  plafondHoraireHt: CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt,
   /** Plafond intra 2027 : 95 € HT / heure / groupe. */
-  plafondGroupeHeureHt: 95,
+  plafondGroupeHeureHt: CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt,
   trancheEffectif: '11 à moins de 50 salariés',
 } as const;
 
@@ -231,13 +233,17 @@ export const FINANCEMENT_ENTREPRISE_REALISE = [
 export const FINANCEMENT_TARIFS_BLOC = {
   bases: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT),
   metier: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT),
-  /** @deprecated Alias — sessions avancées 4 h. */
+  approfondi: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT),
+  /** @deprecated Alias — sessions avancées 7 h. */
   intra: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT),
   /** @deprecated Alias — bases. */
   inter: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT),
   tva: MENTIONS_TVA_REGIMES_COURT,
   perimetre: PERIMETRE_FORMATIONS_COURT,
   duree: `${CONSTRUCTYS_DUREE_SESSION_H} h`,
+  dureeBases: '4 h',
+  dureeMetier: '7 h',
+  dureeApprofondi: '14 h',
 } as const;
 
 export function formatMontantHt(montant: number): string {

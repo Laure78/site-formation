@@ -180,7 +180,7 @@ export const CDT_BTP_FAQ = [
   },
   {
     q: 'Peut-on créer un assistant IA interne pour les chantiers ?',
-    a: 'Oui, en posant le cadre (projets Claude, skills, documents de référence internes). La session catalogue NIV-03 approfondit ces usages sur vos dossiers.',
+    a: 'Oui, en posant le cadre (projets Claude, skills, documents de référence internes). La session catalogue IA conduite de travaux approfondit ces usages sur vos dossiers.',
   },
   {
     q: 'La formation est-elle finançable Constructys ?',

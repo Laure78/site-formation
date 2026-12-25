@@ -28,7 +28,7 @@ export const RESSOURCES_THEMATIC_BLOCKS: readonly RessourceThematicBlock[] = [
     id: 'marches-et-veille',
     title: 'Appels d’offres & veille marchés',
     description:
-      'Priorité marchés publics et privés : DCE, CCAP, mémoire technique et veille — tutos gratuits, fiche catalogue NIV-02 et méthodes blog pour PME BTP en Île-de-France.',
+      'Priorité marchés publics et privés : DCE, CCAP, mémoire technique et veille — tutos gratuits, fiche catalogue IA appels d’offres et méthodes blog pour PME BTP en Île-de-France.',
     pilier: RESSOURCES_HUB_PILIERS['marches-et-veille'],
     tutos: [
       { label: 'Lexique BTP — parcours « Décrypter le DCE »', href: BEWORK_APP_PATHS.lexique },
@@ -56,7 +56,7 @@ export const RESSOURCES_THEMATIC_BLOCKS: readonly RessourceThematicBlock[] = [
         href: LINKS.guideChargeAffairesOfc,
       },
       { label: 'Bibliothèque skills — analyse DCE, mémoire, conformité (.skill / .md)', href: LINKS.bibliothequeSkills },
-      { label: 'Fiche formation — IA appels d’offres BTP (NIV-02)', href: LINKS.formationAO },
+      { label: 'Fiche formation — IA appels d’offres BTP (IA appels d’offres)', href: LINKS.formationAO },
     ],
     articles: [
       { label: 'Guide — répondre aux AO BTP avec l’IA (5 étapes)', href: LINKS.blogIaMemoireTechniqueAppelOffresGuide2026 },

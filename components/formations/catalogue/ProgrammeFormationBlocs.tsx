@@ -21,7 +21,7 @@ type Props = {
   methodsTitle?: string;
 };
 
-/** Modules programme détaillé — style aligné fiche catalogue NIV-01. */
+/** Modules programme détaillé — style aligné fiche catalogue Les bases de l’IA. */
 export function ProgrammeFormationBlocs({
   blocs,
   pedagogicalMethods,

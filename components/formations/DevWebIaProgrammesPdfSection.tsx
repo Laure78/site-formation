@@ -6,7 +6,7 @@ import {
 } from '@/lib/formation-developpement-web-ia-content';
 
 /**
- * Téléchargement du programme officiel 14 h — fiche NIV-10 (offre catalogue inter).
+ * Téléchargement du programme officiel 14 h — fiche application métier BTP (offre catalogue inter).
  */
 export function DevWebIaProgrammesPdfSection() {
   return (

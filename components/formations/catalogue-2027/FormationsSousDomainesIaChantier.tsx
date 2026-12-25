@@ -30,7 +30,7 @@ function moduleCtaHref(code: string, titre: string): { href: string; label: stri
   }
   return {
     href: catalogueDemandeHref({
-      formationOuParcours: `${mod.code} — ${mod.titre}`,
+      formationOuParcours: mod.titre,
       nature: 'choix-formation',
     }),
     label: 'Demander le programme',
@@ -82,8 +82,8 @@ function SousDomaineCard({ sousDomaine: s }: { sousDomaine: SousDomaineIaChantie
               className="flex flex-col gap-2 rounded-lg border border-ofc-border bg-ofc-canvas/50 p-3 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
-                <p className="font-mono text-xs font-semibold tabular-nums text-ofc-ink-muted">
-                  {code} · {libelleDisponibilite(mod.disponibilite)}
+                <p className="text-xs font-semibold text-ofc-ink-muted">
+                  {libelleDisponibilite(mod.disponibilite)}
                 </p>
                 <p className="mt-1 text-sm font-medium text-ofc-ink">{mod.titre}</p>
               </div>

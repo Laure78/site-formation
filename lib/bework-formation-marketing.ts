@@ -1,6 +1,6 @@
 /**
  * Contenus marketing BeWork — alignés sur bework.fr (formation créer avec l’IA).
- * Affichés sur la fiche catalogue OFC NIV-10 (design site laureolivie.fr conservé).
+ * Affichés sur la fiche catalogue OFC application métier BTP (design site laureolivie.fr conservé).
  */
 
 export const BEWORK_HERO_PILLARS = [

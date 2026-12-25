@@ -26,6 +26,6 @@ export { TrainingPracticalInfo } from '@/components/formations/training/Training
 export { TrainingPracticalInfo as FormationPracticalInfo } from '@/components/formations/training/TrainingPracticalInfo';
 export { FormationLevelBadge } from '@/components/formations/training/FormationLevelBadge';
 export { TrainingMaquetteMarketing } from '@/components/formations/training/TrainingMaquetteMarketing';
-/** Cartes modules — rendu intégré à TrainingMaquetteMarketing (réf. NIV-02). */
+/** Cartes modules — rendu intégré à TrainingMaquetteMarketing (réf. IA appels d’offres). */
 export { TrainingMaquetteMarketing as FormationModuleProgramSection } from '@/components/formations/training/TrainingMaquetteMarketing';
 export { TrainingPageTemplate } from '@/components/formations/training/TrainingPageTemplate';

@@ -1,5 +1,5 @@
 /**
- * Contenu pédagogique — formation Cursor BTP (NIV-06).
+ * Contenu pédagogique — formation Cursor BTP (application métier).
  * Source : programme OFC « Créer ses outils métier BTP avec Cursor ».
  */
 import { LINKS } from '@/lib/internal-links';

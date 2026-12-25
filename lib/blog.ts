@@ -719,8 +719,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           '<ul class="mt-4 list-disc pl-6 text-slate-600">' +
           '<li><a href="/formations/ia-appels-offre-btp/Kit_IA_AO_BTP_7_prompts.html">Kit IA appels d\'offres BTP — 7 prompts (HTML, imprimer en PDF)</a></li>' +
           '<li><a href="/formations/ia-appels-offre-btp/Support_complementaire_AO_BTP.pdf">Support complémentaire AO BTP (PDF)</a></li>' +
-          '<li><a href="/formations/ia-appels-offre-btp/programme_OFC_NIV-02_IA_Appels_offres_20261017.pdf">Programme détaillé NIV-02 — IA et appels d&apos;offres BTP (PDF)</a></li>' +
-          '<li><a href="/formations/ia-appels-offre-btp">Page formation « L\'IA appliquée aux appels d\'offres BTP »</a> — parcours NIV-02 (7 h), financement possible selon éligibilité</li>' +
+          '<li><a href="/formations/ia-appels-offre-btp/programme_OFC_NIV-02_IA_Appels_offres_20261017.pdf">Programme détaillé — IA et appels d&apos;offres BTP (PDF)</a></li>' +
+          '<li><a href="/formations/ia-appels-offre-btp">Page formation « L\'IA appliquée aux appels d\'offres BTP »</a> — session 7 h, financement possible selon éligibilité</li>' +
           '</ul>',
       },
       {
@@ -957,7 +957,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'html',
         title: 'Quelles formations IA appliquées au bâtiment sont proposées en 2026 ?',
         content:
-          `<p class="text-slate-600 leading-relaxed">Le catalogue propose des sessions de 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) — présentiel en Île-de-France : bases IA pour devis, emails et CR ; appels d&apos;offres et analyse DCE/CCTP (7 h) ; conduite de travaux ; maîtrise d&apos;œuvre et AMO. Côté Claude AI, la fiche catalogue est <a href="${LINKS.formationMaitriserClaudeAiBtp}" class="text-[var(--accent)] font-medium underline">Maîtriser Claude AI pour le BTP</a> (NIV-04, 7 h).</p>`,
+          `<p class="text-slate-600 leading-relaxed">Le catalogue propose des sessions de 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3) — sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Bases IA pour devis, emails et CR ; appels d&apos;offres et analyse DCE/CCTP (7 h) ; conduite de travaux ; maîtrise d&apos;œuvre et AMO. Côté Claude AI, la fiche catalogue est <a href="${LINKS.formationMaitriserClaudeAiBtp}" class="text-[var(--accent)] font-medium underline">Maîtriser Claude AI pour le BTP</a> (7 h).</p>`,
       },
       {
         type: 'list',
@@ -973,7 +973,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Combien coûte une formation IA pour les pros du BTP ?',
-        content: `<p class="text-slate-600 leading-relaxed">Les sessions catalogue sont calibrées sur 4 h : bases ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}, jusqu'à 12 participants. ${FINANCEMENT_FORMULATION_PRUDENTE} Le dossier doit être soumis 15 jours avant via la plateforme eGestion. ${formatFinancementConstructysPlafondsRenvoiHtml()} Le montage OPCO est détaillé dans mon <a href="${LINKS.blogFinancerFormationIaBtpConstructys}" class="text-[var(--accent)] font-medium underline">guide Constructys pour financer une formation IA BTP</a>. L'organisme de formation Laure Olivié accompagne les entreprises dans les démarches administratives.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Les sessions catalogue sont de 4 h (${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}), 7 h ou 14 h, jusqu'à 12 participants (8 à 12 pour la formation de 4 h). ${FINANCEMENT_FORMULATION_PRUDENTE} Le dossier doit être soumis 15 jours avant via la plateforme eGestion. ${formatFinancementConstructysPlafondsRenvoiHtml()} Le montage OPCO est détaillé dans mon <a href="${LINKS.blogFinancerFormationIaBtpConstructys}" class="text-[var(--accent)] font-medium underline">guide Constructys pour financer une formation IA BTP</a>. L’entreprise monte et dépose son dossier ; OFC fournit le devis, le programme et les justificatifs.</p>`,
       },
       {
         type: 'paragraph',
@@ -995,13 +995,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         type: 'paragraph',
         title: 'Où se déroulent les formations IA pour le BTP en 2026 ?',
         content:
-          'Laure Olivié anime des formations présentiel en Île-de-France. Basée à Paris (75012), elle couvre Paris (75), Yvelines (78), Seine-et-Marne (77), Essonne (91), Hauts-de-Seine (92), Val-de-Marne (94), Seine-Saint-Denis (93), Val-d\'Oise (95) — intra ou en session collective.',
+          'Laure Olivié anime des formations en présentiel. Sessions collectives au 61 rue de Lyon, 75012 Paris. Intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
       },
       {
         type: 'faq',
         title: 'Questions fréquentes sur la formation IA pour les pros du BTP',
         content: [
-          'Combien de temps faut-il pour maîtriser ChatGPT dans le BTP ? — Les sessions catalogue sont calibrées sur 4 heures (niveau débutant ou avancé selon le programme — tarif HT / participant). Devis et emails en une journée ; programmes AO ou RH sur la même durée, avec contenus adaptés au niveau.',
+          'Combien de temps faut-il pour maîtriser ChatGPT dans le BTP ? — Les sessions catalogue durent 4 h (débutant), 7 h (avancé) ou 14 h (approfondi), selon la fiche — tarif HT par participant.',
           'Mes données BTP sont-elles sécurisées avec ChatGPT ? — Formation aux bonnes pratiques RGPD : ne jamais coller de données confidentielles dans ChatGPT public, utiliser ChatGPT Team ou Enterprise pour données sensibles.',
           `Quelle est la différence entre les formations de Laure Olivié et d'autres formations IA ? — Spécialisation BTP : ${formatAnneesExperienceBTP()} (direction d’une entreprise de travaux publics) · formatrice IA depuis 2022. Méthode 100% pratique sur vrais documents. ${formatProsFormesEtNoteQualiopi()} Certification Qualiopi.`,
           'Comment financer une formation IA pour mon équipe BTP ? — Via votre OPCO (Constructys pour le BTP) dans le cadre du plan de développement des compétences, selon éligibilité et barèmes en vigueur. Contactez organisme de formation Laure Olivié pour cadrer votre dossier.',
@@ -1100,7 +1100,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'html',
         title: 'Formation ChatGPT pour devis BTP : comment aller plus loin ?',
-        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié forme les dirigeants et équipes du BTP à automatiser leurs devis avec ChatGPT. La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (session 4 h), certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO), reprend ces prompts sur vos documents. ${formatProsFormesEtNoteQualiopi()} Présentiel : session collective et intra en Île-de-France ; intra sur demande à Bordeaux, Lyon, Nantes et Rennes. Pour la méthode pilier (5 étapes, logiciels métier), voir <a href="${LINKS.blogIaDevisBatimentChiffrageAutomatise}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment : chiffrage automatisé</a>.</p>`,
+        content: `<p class="text-slate-600 leading-relaxed">Laure Olivié forme les dirigeants et équipes du BTP à automatiser leurs devis avec ChatGPT. La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (session 4 h), certifiée Qualiopi, financement possible selon éligibilité (Constructys, OPCO), reprend ces prompts sur vos documents. ${formatProsFormesEtNoteQualiopi()} Présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Pour la méthode pilier (5 étapes, logiciels métier), voir <a href="${LINKS.blogIaDevisBatimentChiffrageAutomatise}" class="text-[var(--accent)] font-medium underline">IA devis bâtiment : chiffrage automatisé</a>.</p>`,
       },
       {
         type: 'faq',
@@ -1108,7 +1108,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         content: [
           'ChatGPT peut-il remplacer mon logiciel de devis ? — Non. ChatGPT génère le contenu (descriptifs, quantitatifs). Vous devez ensuite l\'intégrer dans votre logiciel de devis pour mise en forme, calculs automatiques, envoi client.',
           'Les prix générés par ChatGPT sont-ils fiables ? — ChatGPT donne des ordres de grandeur basés sur des moyennes. Toujours vérifier et ajuster selon votre grille tarifaire et le marché local.',
-          'Puis-je utiliser ChatGPT pour des devis marchés publics ? — Oui, mais la formation IA appels d\'offres BTP (NIV-02, 7 h) est recommandée pour maîtriser l\'analyse DCE/CCTP et la rédaction de mémoires techniques.',
+          'Puis-je utiliser ChatGPT pour des devis marchés publics ? — Oui, mais la formation IA appels d\'offres BTP (7 h) est recommandée pour maîtriser l\'analyse DCE/CCTP et la rédaction de mémoires techniques.',
           'ChatGPT gratuit ou payant pour les devis BTP ? — ChatGPT gratuit suffit pour commencer. ChatGPT Plus (20€/mois) offre des réponses plus rapides et prioritaires. ChatGPT Team recommandé pour confidentialité données clients.',
           'Combien de temps pour maîtriser ChatGPT pour mes devis ? — 4 heures de formation suffisent. Laure Olivié vous forme sur vos vrais documents. Résultat : autonomie complète dès le lendemain.',
         ],
@@ -1132,7 +1132,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     title: 'Financer une formation IA dans le BTP : guide complet Constructys (2026)',
     seoTitle: 'Financer formation IA BTP : Constructys, PDC',
     description:
-      'Plafonds, délais eGestion, PDC : cadrer une formation IA Qualiopi avec Constructys. OFC vous aide sur le dossier. Prendre rendez-vous pour avancer.',
+      'Plafonds, délais eGestion, PDC : cadrer une formation IA Qualiopi avec Constructys. OFC fournit les pièces nécessaires à votre dossier. Prendre rendez-vous pour avancer.',
     date: '2025-03-05',
     dateModified: '2026-04-10',
     keywords: [
@@ -1250,7 +1250,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: 'cta',
         content:
-          'Formation IA spécialisée BTP, cas concrets terrain, accompagnement pour le montage du dossier Constructys selon votre situation. Prenez rendez-vous pour étudier votre financement et recevoir un devis.',
+          'Formation IA spécialisée BTP, cas concrets terrain. OFC fournit le devis, le programme et les justificatifs ; l’entreprise monte et dépose son dossier Constructys. Prenez rendez-vous pour étudier votre financement et recevoir un devis.',
         formationHref: '/financement-constructys-formation-ia-btp',
       },
     ],

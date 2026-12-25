@@ -1,4 +1,5 @@
 import { FormationCostCalculator } from '@/components/simulateur-cout/FormationCostCalculator';
+import { chargerContexteOpcoPecPublic } from '@/lib/opco-pec/store';
 import { getSimulateurProgrammes } from '@/lib/simulateur-cout/catalogue';
 import type { FormationCostCalculatorVariant } from '@/components/simulateur-cout/FormationCostCalculator';
 
@@ -11,7 +12,7 @@ type Props = {
 };
 
 /** Enveloppe serveur — données catalogue publiques, interactions côté client. */
-export function FormationCostCalculatorSection({
+export async function FormationCostCalculatorSection({
   variant = 'full',
   initialSlug = null,
   headingLevel = 'h2',
@@ -19,6 +20,7 @@ export function FormationCostCalculatorSection({
   className,
 }: Props) {
   const programmes = getSimulateurProgrammes();
+  const { regles, reglage } = await chargerContexteOpcoPecPublic();
   return (
     <div className={className}>
       <FormationCostCalculator
@@ -27,6 +29,8 @@ export function FormationCostCalculatorSection({
         initialSlug={initialSlug}
         headingLevel={headingLevel}
         showTitle={showTitle}
+        opcoRegles={regles}
+        opcoReglage={reglage}
       />
     </div>
   );

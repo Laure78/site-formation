@@ -1,4 +1,4 @@
-/** Visuels maquette fiche NIV-01 — illustrations IA (pas photos de sessions réelles). */
+/** Visuels maquette fiche Les bases de l’IA — illustrations IA (pas photos de sessions réelles). */
 
 export const NIV01_MAQUETTE_HERO = {
   src: '/images/formations/formation-ia-btp-professionnels-chatgpt-claude.webp',

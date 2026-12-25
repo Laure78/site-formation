@@ -1,4 +1,4 @@
-/** Classes communes — fiches catalogue alignées sur NIV-01 / `CatalogueFormationPageTemplate`. */
+/** Classes communes — fiches catalogue alignées sur Les bases de l’IA / `CatalogueFormationPageTemplate`. */
 export const FORMATION_CATALOGUE_SECTION =
   'border-b border-slate-200 bg-white px-4 py-8 md:py-10' as const;
 

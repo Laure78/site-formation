@@ -1,6 +1,6 @@
 import { SEO_GEO_REGION } from '@/lib/seo-geo-keywords';
 
-/** Durée NIV-04 (Claude) — littéral pour éviter d’importer `data/formations` dans le chrome client. */
+/** Durée Maîtriser Claude AI (Claude) — littéral pour éviter d’importer `data/formations` dans le chrome client. */
 const DUREE_NIV04_CLAUDE = '7 h';
 
 /** Logo horizontal (header, footer, schema Organization) — WebP uniquement. */
@@ -512,7 +512,7 @@ export const PHOTOS = {
    */
   formationIABtpVisioBureau2026: {
     src: '/images/carte-catalogue-ia-batiment-btp-01.png',
-    alt: "Carte catalogue BTP-01 — IA au service du bâtiment, Laure Olivié en présentation",
+    alt: "Carte catalogue Les bases de l’IA au service du bâtiment, Laure Olivié en présentation",
     width: 1024,
     height: 682,
   },
@@ -520,7 +520,7 @@ export const PHOTOS = {
   /** Page pilier /formation-ia-btp — visuel carte catalogue BTP-01 (réf., badge débutant, titre). */
   formationIaBtpPillarCarteCatalogue2026: {
     src: '/images/formation-ia-btp-carte-catalogue-btp-01.png',
-    alt: "Carte catalogue BTP-01 débutant — salle avec professionnels aux ordinateurs",
+    alt: "Carte catalogue débutant Les bases de l’IA — salle avec professionnels aux ordinateurs",
     width: 776,
     height: 602,
   },
@@ -754,21 +754,21 @@ export const PHOTOS = {
     width: 768,
     height: 512,
   },
-  /** Carte catalogue — assistance à maîtrise d’ouvrage (NIV-11), visuel distinct NIV-12 */
+  /** Carte catalogue — assistance à maîtrise d’ouvrage (IA assistance à maîtrise d’ouvrage), visuel distinct IA maîtrise d’œuvre */
   formationsCatalogueCarteAssistanceMaitriseOuvrage2026: {
     src: '/images/formations/carte-assistance-maitrise-ouvrage-btp.webp',
     alt: 'Maître d’ouvrage et équipe avec tablette sur chantier — assistance MOA et IA',
     width: 1024,
     height: 576,
   },
-  /** Carte catalogue — CCTP, DPGF, CR et plannings (NIV-12), visuel distinct NIV-11 */
+  /** Carte catalogue — CCTP, DPGF, CR et plannings (IA maîtrise d’œuvre), visuel distinct IA assistance à maîtrise d’ouvrage */
   formationsCatalogueCarteMaitriseOeuvreCctpDpgf2026: {
     src: '/images/formations/carte-maitrise-oeuvre-cctp-dpgf-ia-btp.webp',
     alt: 'Professionnels du BTP en discussion sur chantier — CCTP, DPGF et pilotage IA',
     width: 768,
     height: 512,
   },
-  /** Visuel unique NIV-04 — catalogue, fiche, OG, maquette hero. */
+  /** Visuel unique Maîtriser Claude AI — catalogue, fiche, OG, maquette hero. */
   formationsCatalogueCarteClaudeAssistants2026: {
     src: '/images/formations/carte-claude-assistants-ia-btp.webp',
     alt: 'Casque et portable — usages IA BTP devis, appels d’offres et conduite de travaux, formation Claude',
@@ -1143,17 +1143,17 @@ export const PHOTOS = {
     src: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
     alt: 'Formation application métier BTP — créer un prototype avec le développement assisté par l’IA',
     description:
-      'Parcours applications métier BTP — remplacé par NIV-10 (14 h sur 2 jours). Laure Olivié, OFC Qualiopi.',
+      'Parcours applications métier BTP — remplacé par application métier BTP (14 h sur 2 jours). Laure Olivié, OFC Qualiopi.',
     title: 'Applications métier BTP avec l’IA — niveau 1',
     width: 1200,
     height: 800,
   },
-  /** NIV-10 — Créer et héberger une application métier BTP avec l’IA (visuel hero / catalogue / OG) */
+  /** application métier BTP — Créer et héberger une application métier BTP avec l’IA (visuel hero / catalogue / OG) */
   formationNiv10DevWebIaHero2026: {
     src: '/images/formation-developpement-web-ia-sans-coder/01-hero-applications-metier-btp-ia.webp',
     alt: 'Équipe BTP devant une application métier conçue avec l’IA, sans coder',
     description:
-      'Visuel de la formation Qualiopi « Créer et héberger une application métier BTP avec l’IA » (NIV-10) : équipe devant un outil chantier conçu avec un assistant IA, sans programmer. Présentiel Île-de-France, OFC / Laure Olivié.',
+      'Visuel de la formation Qualiopi « Créer et héberger une application métier BTP avec l’IA » (application métier BTP) : équipe devant un outil chantier conçu avec un assistant IA, sans programmer. Présentiel Île-de-France, OFC / Laure Olivié.',
     title: 'Créer et héberger une application métier BTP avec l’IA',
     width: 1024,
     height: 576,
@@ -1243,7 +1243,7 @@ export const PHOTOS = {
     src: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
     alt: 'Formation application métier BTP connectée avec l’IA — Niveau 2',
     description:
-      'Parcours applications métier BTP niveau 2 — fiche historique, voir NIV-10 (14 h).',
+      'Parcours applications métier BTP niveau 2 — fiche historique, voir application métier BTP (14 h).',
     title: 'Applications métier BTP connectée — niveau 2',
     width: 1200,
     height: 800,
@@ -1252,7 +1252,7 @@ export const PHOTOS = {
     src: '/images/formation-ia-architecture-claude-presentiel-groupe.jpg',
     alt: 'Formation application métier BTP avancée avec l’IA — Niveau 3',
     description:
-      'Parcours applications métier BTP niveau 3 — fiche historique, voir NIV-10 (14 h).',
+      'Parcours applications métier BTP niveau 3 — fiche historique, voir application métier BTP (14 h).',
     title: 'Applications métier BTP avancée — niveau 3',
     width: 1200,
     height: 800,

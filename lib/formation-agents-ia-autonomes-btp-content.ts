@@ -1,5 +1,5 @@
 /**
- * Contenus éditoriaux — formation « Construire ses agents IA pour le BTP » (NIV-13) · 14 h.
+ * Contenus éditoriaux — formation « Construire ses agents IA pour le BTP » (agents IA) · 14 h.
  */
 import type { CatalogueProgramModule } from '@/lib/catalogue-formation-page-content';
 

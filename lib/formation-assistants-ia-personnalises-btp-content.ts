@@ -1,5 +1,5 @@
 /**
- * Contenu centralisé — fiche catalogue NIV-09 assistants IA personnalisés BTP.
+ * Contenu centralisé — fiche catalogue assistants IA personnalisés assistants IA personnalisés BTP.
  *
  * Proposition pédagogique — validation Laure avant diffusion des supports PDF définitifs.
  * Référence PDF actuelle : programme_OFC_Assistants_IA_BTP_7h_20261022.pdf — à valider pédagogiquement avant republication.

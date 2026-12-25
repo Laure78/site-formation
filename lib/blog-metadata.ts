@@ -112,9 +112,9 @@ export function getBlogCategoryMetadata(
     devis:
       'IA devis et chiffrage BTP : comparer offres, structurer un devis, contrôler les totaux. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.',
     'appels-offres':
-      "IA appels d'offres BTP : mémoire technique, CCTP, plans d'exécution et DCE. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. Visio.",
+      "IA appels d'offres BTP : mémoire technique, CCTP, plans d'exécution et DCE. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France. RDV.",
     financement:
-      "Financer une formation IA : Constructys, OPCO Atlas, session collective ou intra. Étapes Laure Olivié, Qualiopi, présentiel Île-de-France. Visio.",
+      "Financer une formation IA : Constructys, OPCO Atlas, session collective ou intra. Étapes Laure Olivié, Qualiopi, présentiel Paris 12e. Prenez RDV.",
     metiers:
       'IA par métier BTP : conducteur de travaux, MOE, AMO, entreprises spécialisées. Guides Laure Olivié (OFC), Qualiopi, présentiel Île-de-France.',
     rh: 'RH et recrutement BTP avec l’IA : offres d’emploi, annonces et sourcing. Guides Laure Olivié (OFC) pour les PME du bâtiment, Qualiopi, présentiel IDF.',

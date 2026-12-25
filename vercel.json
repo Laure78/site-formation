@@ -19,6 +19,10 @@
     {
       "path": "/api/cron/training-satisfaction",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/opco-pec-veille",
+      "schedule": "0 6 * * 1"
     }
   ]
 }

@@ -310,7 +310,7 @@ export const PARCOURS_METIER_TEMPLATE_BY_ID: Record<ParcoursId, ParcoursMetierTe
     moduleIllustrations: {
       'NUM-02': {
         src: `${REFERENT_IMG_BASE}/02-ia-appels-offres-dce-btp.webp`,
-        alt: 'Illustration thématique pour le module NUM-02 — usage pédagogique',
+        alt: 'Illustration thématique pour le module appels d’offres — usage pédagogique',
       },
       'NUM-03': {
         src: PHOTOS.formationsCatalogueCarteClaudeAssistants2026.src,
@@ -318,7 +318,7 @@ export const PARCOURS_METIER_TEMPLATE_BY_ID: Record<ParcoursId, ParcoursMetierTe
       },
       'NUM-04': {
         src: `${REFERENT_IMG_BASE}/04-creer-applications-metier-btp.webp`,
-        alt: 'Illustration thématique pour le module NUM-04 — usage pédagogique',
+        alt: 'Illustration thématique pour le module application métier — usage pédagogique',
       },
       'DIR-05': {
         src: `${REFERENT_IMG_BASE}/05-piloter-ia-entreprise-btp.webp`,

@@ -3,22 +3,18 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { JsonLd } from '@/components/JsonLd';
 import { DatesLieuxHero } from '@/components/dates-lieux/DatesLieuxHero';
-import { DatesLieuxSessionsExplorer } from '@/components/dates-lieux/DatesLieuxSessionsExplorer';
-import { DatesLieuxModalityCards } from '@/components/dates-lieux/DatesLieuxModalityCards';
-import { DatesLieuxProposeBanner } from '@/components/dates-lieux/DatesLieuxProposeBanner';
+import { DatesLieuxSessionsList } from '@/components/dates-lieux/DatesLieuxSessionsList';
+import { DatesLieuxAlerteBlock } from '@/components/dates-lieux/DatesLieuxAlerteBlock';
 import { DatesLieuxFaqSection } from '@/components/dates-lieux/DatesLieuxFaqSection';
-import { formationHref } from '@/data/formations';
 import { getPublishedFormations } from '@/lib/formation-catalogue-visibility';
-import {
-  buildDatesLieuxOnDemandRows,
-  loadDatesLieuxConfirmedSessions,
-} from '@/lib/dates-lieux/public-sessions';
+import { loadDatesLieuxConfirmedSessions } from '@/lib/dates-lieux/public-sessions';
 import {
   buildDatesLieuxBreadcrumbJsonLd,
   buildDatesLieuxCourseInstancesJsonLd,
 } from '@/lib/dates-lieux/schema';
 import { LINKS } from '@/lib/internal-links';
 import { createPageMetadata, siteAbsoluteUrl } from '@/lib/seo';
+import { SESSIONS_COLLECTIVES_ADRESSE } from '@/lib/service-areas';
 
 const PAGE_PATH = LINKS.datesEtLieux;
 const TITLE = 'Dates des formations IA BTP en Île-de-France | Laure Olivié';
@@ -55,17 +51,12 @@ const breadcrumbItems = [
 
 export default async function DatesEtLieuxPage() {
   const confirmed = await loadDatesLieuxConfirmedSessions();
-  const onDemand = buildDatesLieuxOnDemandRows(confirmed);
   const published = getPublishedFormations();
   const formationOptions = published.map((f) => ({
     slug: f.slug,
     title: f.titre,
   }));
-  const formationOptionsWithHref = published.map((f) => ({
-    slug: f.slug,
-    title: f.titre,
-    href: formationHref(f),
-  }));
+  const hasSessions = confirmed.length > 0;
 
   const courseInstances = buildDatesLieuxCourseInstancesJsonLd(confirmed);
   const graph = [buildDatesLieuxBreadcrumbJsonLd(), courseInstances].filter(Boolean);
@@ -93,15 +84,20 @@ export default async function DatesEtLieuxPage() {
         <Breadcrumb items={breadcrumbItems} omitJsonLd showVisual className="text-sm" />
       </div>
 
-      <DatesLieuxHero />
-      <DatesLieuxSessionsExplorer
-        confirmed={confirmed}
-        onDemand={onDemand}
-        formationOptions={formationOptions}
-      />
-      <DatesLieuxModalityCards />
-      <DatesLieuxProposeBanner formationOptions={formationOptionsWithHref} />
-      <DatesLieuxFaqSection />
+      {hasSessions ? <DatesLieuxHero /> : (
+        <header className="mx-auto max-w-[80rem] ofc-px pb-2 pt-6">
+          <h1 className="font-display text-3xl font-bold text-[#101936] md:text-4xl">
+            Des sessions en Île-de-France. Des dates de formation IA BTP.
+          </h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+            Sessions collectives en présentiel au {SESSIONS_COLLECTIVES_ADRESSE}.
+          </p>
+        </header>
+      )}
+
+      {hasSessions ? <DatesLieuxSessionsList sessions={confirmed} /> : null}
+      <DatesLieuxAlerteBlock formationOptions={formationOptions} showDevis={!hasSessions} />
+      {hasSessions ? <DatesLieuxFaqSection /> : null}
     </>
   );
 }

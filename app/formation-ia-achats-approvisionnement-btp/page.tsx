@@ -111,7 +111,7 @@ export default function FormationIaAchatsApprovisionnementBtpPage() {
         </div>
 
         <p className="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-slate-700">
-          <span className="font-medium text-slate-900">Programme catalogue lié :</span> NIV-03 — IA
+          <span className="font-medium text-slate-900">Programme catalogue lié :</span> IA conduite de travaux — IA
           appliquée à la conduite de travaux (module approvisionnements &amp; sous-traitants). Encadré
           Qualiopi en bas de page. Aucune fiche « formation achats » séparée n&apos;est inventée.
         </p>

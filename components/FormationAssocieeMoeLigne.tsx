@@ -7,7 +7,7 @@ type Props = {
   className?: string;
 };
 
-/** Ligne standard « Formation associée » — fiche catalogue NIV-05 (MOE). */
+/** Ligne standard « Formation associée » — fiche catalogue IA maîtrise d’œuvre (MOE). */
 export function FormationAssocieeMoeLigne({ className }: Props) {
   const formation = getFormationByCode('NIV-05');
   const label = formation?.titre ?? 'Formation IA maîtrise d’œuvre BTP';

@@ -1,4 +1,4 @@
-/** Contexte atelier — exercice guidé, fil des 2 jours, 5 situations de test (NIV-14). */
+/** Contexte atelier — exercice guidé, fil des 2 jours, 5 situations de test (automatisation IA). */
 
 export function Niv14AtelierContext() {
   return (

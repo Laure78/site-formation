@@ -97,11 +97,11 @@ function slotBox(ctx: RdvEmailContext): string {
   const time = formatRdvTime(ctx.startAt);
   const duree = ctx.dureeMinutes ?? SITE_RDV_DUREE_MINUTES;
   const lieu =
-    ctx.typeRdv === 'telephone'
-      ? `Appel téléphonique${ctx.telephone ? ` — ${esc(ctx.telephone)}` : ''}`
-      : ctx.meetLink
+    ctx.typeRdv === 'visio'
+      ? ctx.meetLink
         ? `<a href="${esc(ctx.meetLink)}" style="color:${ACCENT};font-weight:600;">Rejoindre la visio</a>`
-        : 'Visio (lien dans l’invitation calendrier)';
+        : 'Visio (lien dans l’invitation calendrier)'
+      : `Appel téléphonique${ctx.telephone ? ` — ${esc(ctx.telephone)}` : ''}`;
 
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;">
     <tr><td style="padding:16px 18px;">

@@ -39,7 +39,7 @@ export const FEDERATION_PARCOURS_TROIS_NIVEAUX: readonly FederationParcoursNivea
       'Découvrir et utiliser l’IA générative dans les tâches professionnelles du BTP : mails, devis, comptes rendus, documents chantier et premiers cas d’usage métier.',
     effectifMin: SESSION_CONVOQUEE_MIN_PARTICIPANTS,
     tarifHtParParticipant: TARIF_PARTICIPANT_NIV01_HT,
-    /** Pas la fiche NIV-01 : réservée à la carte CPB sur `/partenaires` (1 URL / page). */
+    /** Pas la fiche Les bases de l’IA : réservée à la carte CPB sur `/partenaires` (1 URL / page). */
     programmeHref: LINKS.formationsCatalogueModules,
     programmeLabel: 'Catalogue — modules d’initiation IA BTP',
   },

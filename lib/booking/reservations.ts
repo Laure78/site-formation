@@ -90,7 +90,7 @@ function publicDescription(input: {
   notes?: string;
   typeRdv: 'visio' | 'telephone';
 }): string {
-  const mode = input.typeRdv === 'telephone' ? 'appel téléphonique' : 'visioconférence Google Meet';
+  const mode = input.typeRdv === 'visio' ? 'visioconférence Google Meet' : 'appel téléphonique';
   return [
     'Rendez-vous découverte — formation IA BTP',
     `Sujet : ${topicLabel(input.topic)}`,
@@ -179,15 +179,15 @@ export async function reserveDiscoveryCall(input: ReserveInput): Promise<Reserve
   const entreprise = clip(input.entreprise, FIELD_MAX.entreprise);
   const notes = clip(input.notes, FIELD_MAX.notes);
   const topic = isBookingTopic(input.topic) ? input.topic : 'autre';
-  const typeRdv = input.typeRdv === 'telephone' ? 'telephone' : 'visio';
+  const typeRdv = 'telephone' as 'visio' | 'telephone';
   const telephone = clip(input.telephone, FIELD_MAX.telephone);
 
   if (!prenom || !nom || !email || !entreprise) {
     return { ok: false, error: 'Merci de renseigner prénom, nom, email et entreprise.' };
   }
   if (!validEmail(email)) return { ok: false, error: 'Adresse email invalide.' };
-  if (typeRdv === 'telephone' && !telephone) {
-    return { ok: false, error: 'Merci d’indiquer un numéro de téléphone pour un rendez-vous par téléphone.' };
+  if (!telephone) {
+    return { ok: false, error: 'Merci d’indiquer un numéro de téléphone pour le rendez-vous.' };
   }
 
   const ip = input.ip || 'unknown';

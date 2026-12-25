@@ -13,7 +13,7 @@ type Props = {
   h1Id?: string;
 };
 
-/** Fiche NIV-13 — lecture raccourcie. Mentions Qualiopi et sections spécifiques conservées. */
+/** Fiche agents IA — lecture raccourcie. Mentions Qualiopi et sections spécifiques conservées. */
 export async function TrainingNiv13MaquetteTemplate({
   content,
   faqItems,

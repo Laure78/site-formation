@@ -18,7 +18,7 @@ type Props = {
   h1Id?: string;
 };
 
-/** Fiche NIV-10 — lecture raccourcie. Mentions Qualiopi et sections spécifiques conservées. */
+/** Fiche application métier BTP — lecture raccourcie. Mentions Qualiopi et sections spécifiques conservées. */
 export async function TrainingNiv10MaquetteTemplate({
   content,
   faqItems,

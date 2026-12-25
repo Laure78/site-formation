@@ -38,7 +38,7 @@ export const ISOLATION_SEO = {
 export const ISOLATION_EN_BREF = [
   'Page dédiée aux entreprises d’isolation (ITI, ITE, combles, planchers selon vos marchés) : synthétiser des fiches produits fournies, préparer des devis documentaires et constituer des dossiers chantier — avec ChatGPT ou Claude, sous validation métier.',
   'Public : dirigeants, chargés d’affaires et équipes. Présentiel Île-de-France, Qualiopi. Financement OPCO possible selon éligibilité.',
-  'Aucune fiche catalogue « isolation » inventée : ateliers sur les programmes existants (NIV-01 ; usages CCTP / dossiers aussi en NIV-02 / NIV-03). L’IA ne valide ni performance thermique, ni acoustique, ni incendie, ni conformité technique.',
+  'Aucune fiche catalogue « isolation » inventée : ateliers sur les programmes existants (Les bases de l’IA ; usages CCTP / dossiers aussi en IA appels d’offres / IA conduite de travaux). L’IA ne valide ni performance thermique, ni acoustique, ni incendie, ni conformité technique.',
 ] as const;
 
 export const ISOLATION_USE_CASES = [
@@ -146,7 +146,7 @@ export const ISOLATION_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Existe-t-il un programme catalogue « formation IA isolation » ?',
-    a: 'Non. OFC ne publie pas de fiche catalogue spécialisée isolation. Les entreprises s’appuient sur NIV-01 (rappel Qualiopi en bas de page) et, selon les dossiers, sur les usages CCTP / suivi des NIV-02 et NIV-03.',
+    a: 'Non. OFC ne publie pas de fiche catalogue spécialisée isolation. Les entreprises s’appuient sur Les bases de l’IA (rappel Qualiopi en bas de page) et, selon les dossiers, sur les usages CCTP / suivi des IA appels d’offres et IA conduite de travaux.',
   },
   {
     q: 'Peut-on coller des avis techniques complets ?',
@@ -159,7 +159,7 @@ export const ISOLATION_FAQ: readonly FAQItem[] = [
 ] as const;
 
 /**
- * AllerPlusLoin — hors LiensConnexes, hors FAQ (plâtrerie / carrelage), hors Renvoi NIV-01, hors CTA.
+ * AllerPlusLoin — hors LiensConnexes, hors FAQ (plâtrerie / carrelage), hors Renvoi Les bases de l’IA, hors CTA.
  */
 export const ISOLATION_MAILLAGE = [
   {

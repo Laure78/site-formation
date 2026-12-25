@@ -8,9 +8,6 @@ import { LINKS } from '@/lib/internal-links';
 import {
   siteFormationModaliteDetail,
   siteFormationModaliteEncart,
-  siteInterLieu,
-  siteInterLieuCourt,
-  siteInterLieuPrefix,
 } from '@/lib/service-areas';
 
 export type SiteQualiopi = {
@@ -149,14 +146,14 @@ export const SITE_FORMATION_MODALITE_DETAIL = siteFormationModaliteDetail();
 /** Suffixe lieu pour mini-cartes « Format · Présentiel · … ». */
 export const SITE_FORMATION_LOCATION_LABEL = SITE_FORMATION_MODALITE_ENCART;
 
-/** Libellé court sessions collectives — sans adresse fixe (lieu communiqué à l’inscription). */
-export const SITE_INTER_LIEU_COURT = siteInterLieuCourt();
+/** Libellé court sessions collectives — adresse alignée sur SITE.adresse. */
+export const SITE_INTER_LIEU_COURT = `sessions collectives au ${siteAdresseLigne()}`;
 
 /** Lieu des sessions collectives (texte complet). */
-export const SITE_INTER_LIEU = siteInterLieu();
+export const SITE_INTER_LIEU = `Sessions collectives au ${siteAdresseLigne()}`;
 
-/** Variante « Session collective : … » (catalogue Qualiopi). */
-export const SITE_INTER_LIEU_PREFIX = siteInterLieuPrefix();
+/** Variante catalogue Qualiopi. */
+export const SITE_INTER_LIEU_PREFIX = SITE_INTER_LIEU;
 
 /** Déplacement depuis le siège (pages départements). */
 export function siteDepuisSiege(): string {
@@ -228,11 +225,11 @@ export const SITE_AREA_SERVED_LABEL = 'Île-de-France' as const;
 
 /**
  * Rendez-vous découverte — durée et mode (source unique).
- * Avant réservation : visio ou téléphone. Après réservation : selon le choix.
+ * Le premier échange se fait uniquement par téléphone.
  */
 export const SITE_RDV_DECOUVERTE = {
   dureeMinutes: 15,
-  modeLabel: 'visio ou téléphone',
+  modeLabel: 'par téléphone',
 } as const;
 
 export const SITE_RDV_DUREE_MINUTES = SITE_RDV_DECOUVERTE.dureeMinutes;
@@ -241,7 +238,7 @@ export const SITE_RDV_DUREE_LONGUE = `${SITE_RDV_DUREE_MINUTES} minutes` as cons
 export const SITE_RDV_MODE_LABEL = SITE_RDV_DECOUVERTE.modeLabel;
 
 export function siteRdvChoixLabel(typeRdv: 'visio' | 'telephone'): string {
-  return typeRdv === 'telephone' ? 'téléphone' : 'visio';
+  return typeRdv === 'visio' ? 'visio' : 'téléphone';
 }
 
 /**
@@ -361,7 +358,24 @@ export const SITE_FUNDING_COPY = {
   pasSubrogation: SITE_PAYMENT_COPY.subrogationOpco,
   etudeFinancement:
     'Une prise en charge OPCO peut être étudiée selon votre situation et les critères du financeur.',
+  /** L’entreprise monte et dépose le dossier ; OFC ne le dépose pas à sa place. */
+  dossierOpcoEntreprise:
+    'L’entreprise monte et dépose son dossier OPCO. OFC fournit le devis, le programme et les justificatifs. Pas de subrogation de paiement, sauf accord écrit d’OFC.',
+  piecesNecessaires:
+    'Nous vous fournissons les pièces nécessaires à votre dossier',
 } as const;
+
+/** Effectifs catalogue — source unique (fiches, CGV, FAQ). */
+export const SITE_EFFECTIFS = {
+  min: 5,
+  max: 12,
+  debutantMin: 8,
+  debutantMax: 12,
+} as const;
+
+export function siteLibelleEffectifCatalogue(): string {
+  return `${SITE_EFFECTIFS.min} à ${SITE_EFFECTIFS.max} participants ; ${SITE_EFFECTIFS.debutantMin} à ${SITE_EFFECTIFS.debutantMax} pour la formation de 4 h`;
+}
 
 /**
  * TVA — actions de formation professionnelle continue (exonération).
@@ -387,7 +401,7 @@ export const SITE_INTRA_TARIF_IDENTIQUE_COPY =
 export const SITE_TARIFS = {
   /** Niveau 1 — Les bases de l’IA (4 h). */
   participant4hNiveau1: 150,
-  /** Niveau 2 — sessions avancées 7 h (MOE NIV-05, AMO NIV-11, etc.). */
+  /** Niveau 2 — sessions avancées 7 h (MOE, AMO bâtiment, etc.). */
   participant4hNiveau2: 310,
   /** Journée au sein d’un parcours 14 h (référence interne — pas d’offre catalogue autonome 7 h agents). */
   participant7hJournee: 310,

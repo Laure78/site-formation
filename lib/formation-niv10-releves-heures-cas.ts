@@ -1,5 +1,5 @@
 /**
- * Cas d’application commercial — relevés d’heures chantier (fiche NIV-10).
+ * Cas d’application commercial — relevés d’heures chantier (fiche application métier BTP).
  * Données de maquette : fictives, exemple pédagogique uniquement.
  */
 

@@ -36,7 +36,7 @@ export const FORMATION_CHATGPT_BTP_CONFIG: SeoClusterPageConfig = {
   subtitle:
     'Apprenez à utiliser ChatGPT sur vos documents de chantier, devis, emails et dossiers administratifs — en présentiel, avec vos cas réels.',
   shortAnswer:
-    `Formation pratique ChatGPT BTP : comptes rendus, devis, analyse CCTP/CCAP, emails et mémoires techniques. Session ${dureeCatalogueNiv01()} en présentiel Île-de-France (NIV-01), organisme Qualiopi.`,
+    `Formation pratique ChatGPT BTP : comptes rendus, devis, analyse CCTP/CCAP, emails et mémoires techniques. Session ${dureeCatalogueNiv01()} en présentiel Île-de-France (Les bases de l’IA), organisme Qualiopi.`,
   introParagraphs: [
     "ChatGPT, l’assistant d’IA d’OpenAI, devient utile dans une entreprise du bâtiment lorsqu’il est branché sur vos formats métier : compte rendu de chantier, relance client, synthèse de CCTP ou brouillon de mémoire technique. Ce n’est pas un gadget marketing — c’est un assistant de rédaction et de structuration, sous votre relecture.",
     "Un conducteur de travaux peut transformer ses notes de réunion en compte rendu structuré en quelques minutes. Un responsable administratif peut accélérer les courriers récurrents. Un chargé d'affaires peut cadrer la lecture d'un DCE avant la réunion Go/No Go.",
@@ -112,7 +112,7 @@ export const FORMATION_CHATGPT_BTP_CONFIG: SeoClusterPageConfig = {
   campaignSlug: 'formation-chatgpt-btp',
   programmeRef: 'NIV-01',
   catalogueHref: LINKS.formationIaBtpNiveau1BatimentTp,
-  catalogueLabel: 'NIV-01 — L\'IA au service du bâtiment et des travaux publics',
+  catalogueLabel: 'L\'IA au service du bâtiment et des travaux publics',
   relatedLinks: [
     { href: LINKS.formationIaBtpPillar, label: 'Formation IA pour le BTP — page pilier' },
     { href: LINKS.formationConducteurTravaux, label: 'IA pour les conducteurs de travaux' },

@@ -21,7 +21,7 @@ type Props = {
 
 /**
  * Sections opérationnelles AO — cas pratique, workflow, assistants, livrables.
- * Réutilisé sur la landing SEO et la fiche catalogue NIV-02.
+ * Réutilisé sur la landing SEO et la fiche catalogue IA appels d’offres.
  */
 export function FormationIaAppelsOffresOperationalSections({ showCatalogueLink = false }: Props) {
   return (
@@ -53,7 +53,7 @@ export function FormationIaAppelsOffresOperationalSections({ showCatalogueLink =
         {showCatalogueLink ? (
           <p className="mt-6 text-sm text-slate-600">
             <Link href={LINKS.formationAO} className={`font-semibold ${OFC_LINK}`}>
-              Voir le programme détaillé NIV-02 — formation ChatGPT appels d&apos;offres BTP
+              Voir le programme détaillé IA appels d’offres — formation ChatGPT appels d&apos;offres BTP
             </Link>
           </p>
         ) : null}

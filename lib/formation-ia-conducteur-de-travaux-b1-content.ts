@@ -110,7 +110,7 @@ const CONDUCTEUR_FORMATION_CHOIX_ALL = [
     title: 'Suivi de chantier (catalogue)',
     duree: dureeCatalogueParCode('NIV-03'),
     tarifLabel: libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV03_HT),
-    description: 'CR, CCTP, PPSPS, réserves et DOE — fiche Qualiopi NIV-03.',
+    description: 'CR, CCTP, PPSPS, réserves et DOE — fiche Qualiopi IA conduite de travaux.',
     href: LINKS.formationConduiteTravauxSuiviChantier,
     cta: 'Programme suivi de chantier',
   },
@@ -149,7 +149,7 @@ export const CONDUCTEUR_LANDING_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Faut-il un bon niveau informatique ?',
-    a: 'Savoir utiliser un ordinateur et rédiger en français suffit. Aucun prérequis de programmation. Pour la session chantier (NIV-03), une pratique déjà acquise de l’IA ou le niveau 1 est recommandé.',
+    a: 'Savoir utiliser un ordinateur et rédiger en français suffit. Aucun prérequis de programmation. Pour la session chantier (IA conduite de travaux), une pratique déjà acquise de l’IA ou le niveau 1 est recommandé.',
   },
   {
     q: 'ChatGPT ou Claude pour le chantier ?',
@@ -165,10 +165,10 @@ export const CONDUCTEUR_LANDING_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Peut-on former toute l’équipe travaux en intra ?',
-    a: `Oui. Session intra dans vos locaux en Île-de-France (${IDF_ZONE_INTERVENTION}), contenu adapté à vos trames et process. Sessions collectives au ${SITE_SIEGE_LIEU_COURT} selon calendrier. Demandez un devis via <a href="${LINKS.contact}">contact</a>.`,
+    a: `Oui. Session intra dans vos locaux en Île-de-France (${IDF_ZONE_INTERVENTION}) et, sur demande, à Rennes, Nantes, Lyon et Bordeaux, contenu adapté à vos trames et process. Sessions collectives au ${SITE_SIEGE_LIEU_COURT} selon calendrier. Demandez un devis via <a href="${LINKS.contact}">contact</a>.`,
   },
 ];
 
 export function conducteurLieuFormationParagraph(): string {
-  return `Sessions collectives au ${siteAdresseLigne()} (Paris 12e), ou intra dans vos locaux en Île-de-France : départements ${IDF_ZONE_INTERVENTION}. Présentiel uniquement — pas de formation à distance dans le catalogue IA BTP.`;
+  return `Sessions collectives au ${siteAdresseLigne()} (Paris 12e), ou intra dans vos locaux en Île-de-France : départements ${IDF_ZONE_INTERVENTION}, et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Présentiel uniquement — pas de formation à distance dans le catalogue IA BTP.`;
 }

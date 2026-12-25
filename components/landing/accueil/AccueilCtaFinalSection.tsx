@@ -37,7 +37,7 @@ export function AccueilCtaFinalSection() {
                 <span className="font-semibold text-white" aria-hidden>
                   /
                 </span>
-                Visio
+                Téléphone
               </p>
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
                 <CalendarDays className="h-5 w-5" strokeWidth={ICON_STROKE} aria-hidden />

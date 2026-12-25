@@ -1,5 +1,5 @@
 /**
- * Visuels héro et bandeau pédagogie — fiches catalogue maquette (réf. NIV-02).
+ * Visuels héro et bandeau pédagogie — fiches catalogue maquette (réf. IA appels d’offres).
  */
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
 import { NIV01_MAQUETTE_HERO } from '@/lib/formation-niv01-maquette-assets';

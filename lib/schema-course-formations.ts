@@ -41,7 +41,7 @@ function teachesFromCatalogueDisplay(ref: string): string[] {
   return [...entry.objectifs];
 }
 
-/** Données alignées sur le catalogue (NIV-01 → NIV-08). */
+/** Données alignées sur le catalogue (Les bases de l’IA → application métier). */
 export const FORMATIONS_CATALOG_SCHEMA: FormationCatalogEntry[] = [
   {
     ref: 'NIV-01',

@@ -8,7 +8,7 @@ import { OFC_CTA_PRIMARY } from '@/lib/ofc-interaction-classes';
 const H = ACCUEIL_DEV_WEB_IA_HIGHLIGHT;
 
 /**
- * Accueil — mise en avant compacte NIV-10 (complément du catalogue BTP).
+ * Accueil — mise en avant compacte application métier BTP (complément du catalogue BTP).
  */
 export function AccueilBeworkBandeau() {
   const essentials = getAccueilDevWebIaEssentialsLine();

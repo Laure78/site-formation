@@ -249,7 +249,7 @@ export default function FormationIATravauxPublicsLandingPage() {
             Programme de la formation (vision TP)
           </h2>
           <p className="mt-4 text-slate-600">
-            Le parcours catalogue détaillé (NIV-01 — 4 h, programme PDF) est rappelé en bas de page
+            Le parcours catalogue détaillé (Les bases de l’IA — 4 h, programme PDF) est rappelé en bas de page
             via l&apos;encart Qualiopi. Voici la logique en six modules, pensée pour une{' '}
             <strong>formation IA TP</strong> exigeante.
           </p>
@@ -317,7 +317,7 @@ export default function FormationIATravauxPublicsLandingPage() {
               indiquons les repères à jour sur votre <strong>devis personnalisé</strong>.
             </p>
             <p>
-              Format : <strong>présentiel</strong> intra (dans vos locaux) ou en session collective en Île-de-France.
+              Format : <strong>présentiel</strong> — sessions collectives au 61 rue de Lyon, 75012 Paris ; intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
               L&apos;objectif est que les participants repartent avec des modèles réutilisables sur leurs vrais
               dossiers — anonymisés si nécessaire.
             </p>
@@ -409,7 +409,7 @@ export default function FormationIATravauxPublicsLandingPage() {
               links={[
                 { href: LINKS.formationIaChefChantierTp, label: 'Formation IA chef de chantier TP' },
                 { href: LINKS.formationConducteurTravaux, label: 'Formation IA conducteur de travaux' },
-                { href: LINKS.formationAO, label: "IA appels d'offres BTP (NIV-02)" },
+                { href: LINKS.formationAO, label: "IA appels d'offres BTP (IA appels d’offres)" },
                 { href: LINKS.formationIaBureauEtudesBtp, label: "Formation IA bureau d'études BTP" },
                 {
                   href: LINKS.formationIaAchatsApprovisionnementBtp,

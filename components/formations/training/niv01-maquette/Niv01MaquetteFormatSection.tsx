@@ -18,7 +18,7 @@ type Props = {
 
 const ICON_STROKE = 2;
 
-/** Cartes Inter / Intra — format catalogue NIV-01. */
+/** Cartes Inter / Intra — format catalogue Les bases de l’IA. */
 export function Niv01MaquetteFormatSection({
   formationTitle,
   durationLabel,

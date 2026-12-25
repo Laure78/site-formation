@@ -1,5 +1,5 @@
 /**
- * FAQ métier — fiche NIV-11 (assistance à maîtrise d’ouvrage).
+ * FAQ métier — fiche IA assistance à maîtrise d’ouvrage (assistance à maîtrise d’ouvrage).
  */
 import { getFormationByCode } from '@/data/formations';
 import type { FAQItem } from '@/lib/faq';

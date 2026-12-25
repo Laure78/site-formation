@@ -7,6 +7,7 @@ import {
   libelleTarifParticipantCatalogue,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
+  TARIF_PARTICIPANT_NIV10_14H_HT,
 } from '@/lib/tarifs-catalogue-participant';
 
 export type CataloguePriceVariant = 'overlay' | 'pill' | 'banner' | 'hero' | 'strip';
@@ -160,7 +161,7 @@ export function CatalogueTarifStrip({
           <MentionTvaAsterisque className={onAccent ? 'text-white' : undefined} />
         </span>
         <span className={`text-sm font-medium ${label}`}>
-          {libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (avancé 7 h) · 620 € HT (approfondi 14 h)
+          {libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (avancé 7 h) · {libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} (approfondi 14 h)
         </span>
       </div>
       {showMention ? (

@@ -351,7 +351,7 @@ export function getCourseSchema({
   instructorName?: string;
   /** Compétences couvertes — utile pour réponses IA (Perplexity, SGE) */
   teaches?: string[];
-  /** Ex. réf. catalogue BTP-02 */
+  /** Ex. réf. catalogue IA appels d’offres */
   courseCode?: string;
   /** Ex. « Avancé », « Professionnel » */
   educationalLevel?: string;

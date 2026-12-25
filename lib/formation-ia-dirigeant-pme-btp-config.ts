@@ -130,7 +130,7 @@ export function getFormationIaPmeBtpFaq(): FAQItem[] {
     },
     {
       q: 'Faut-il déjà utiliser ChatGPT ou Claude ?',
-      a: `Non pour débuter : le niveau 1 (${dureeInit}, fiche <a href="${nivHref('NIV-01')}">${niv01?.titre ?? 'Les bases de l’IA'}</a>) part de zéro prérequis technique. Pour les sessions avancées (4 h), une pratique régulière ou le niveau 1 est recommandé — détail sur chaque fiche du <a href="${LINKS.formations}">catalogue</a>.`,
+      a: `Non pour débuter : le niveau 1 (${dureeInit}, fiche <a href="${nivHref('NIV-01')}">${niv01?.titre ?? 'Les bases de l’IA'}</a>) part de zéro prérequis technique. Pour les sessions avancées (7 h), une pratique régulière ou le niveau 1 est recommandé — détail sur chaque fiche du <a href="${LINKS.formations}">catalogue</a>.`,
     },
     {
       q: 'Quels documents métier peut-on travailler en formation ?',
@@ -138,11 +138,11 @@ export function getFormationIaPmeBtpFaq(): FAQItem[] {
     },
     {
       q: 'Peut-on former plusieurs collaborateurs d’une même entreprise ?',
-      a: `Oui, en <a href="${LINKS.formationIaIntraEntrepriseBtp}">intra-entreprise</a> (dans vos locaux ou un lieu convenu) ou en session collective lorsque les dates du catalogue conviennent. Effectifs typiques : 5 à 12 participants selon la session (8 à 12 pour NIV-01) — voir les fiches Qualiopi ou <a href="${LINKS.contact}">nous écrire</a> pour cadrer un groupe.`,
+      a: `Oui, en <a href="${LINKS.formationIaIntraEntrepriseBtp}">intra-entreprise</a> (dans vos locaux ou un lieu convenu) ou en session collective lorsque les dates du catalogue conviennent. Effectifs typiques : 5 à 12 participants selon la session (8 à 12 pour la formation de 4 h) — voir les fiches Qualiopi ou <a href="${LINKS.contact}">nous écrire</a> pour cadrer un groupe.`,
     },
     {
       q: 'Où se déroulrent les formations ?',
-      a: `Présentiel uniquement · Île-de-France (75, 77, 78, 91, 92, 93, 94, 95). Intra ou sessions collectives. Pas de distanciel pour les parcours catalogue — seule le rendez-vous découverte de cadrage est à distance. Détail : <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
+      a: `Présentiel uniquement. Sessions collectives au 61 rue de Lyon, 75012 Paris. Intra en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Pas de formation catalogue à distance — seul le rendez-vous découverte de cadrage est à distance. Détail : <a href="${LINKS.formationIleDeFrance}">formation IA BTP en Île-de-France</a>.`,
     },
     {
       q: 'Comment financer la formation pour mon entreprise ?',

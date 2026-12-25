@@ -90,7 +90,6 @@ export function ParcoursModuleCard({
             >
               {numero}
             </span>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">{mod.code}</p>
             <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">
               {libelleNiveauModule(mod)}
             </span>

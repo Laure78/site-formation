@@ -317,7 +317,7 @@ export async function createGoogleMeetEvent(input: CreateMeetEventInput): Promis
   if (!client) return { ok: false, meetStatus: 'failure', error: 'Agenda Google non connecté.' };
 
   try {
-    const withMeet = input.withMeet !== false;
+    const withMeet = input.withMeet === true;
     const inviteAttendee = client.mode === 'oauth';
     const res = await client.calendar.events.insert({
       calendarId: client.writeCalendarId,

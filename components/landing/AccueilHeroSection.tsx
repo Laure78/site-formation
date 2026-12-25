@@ -125,7 +125,7 @@ export function AccueilCasClientsSection() {
     (card): card is NonNullable<typeof card> => card != null,
   );
   if (cards.length === 0) return null;
-  const showGains = cards.some((card) => /\d/.test(card.resultat));
+  const showGains = cards.some((card) => card.resultatKind === 'mesure');
 
   return (
     <section

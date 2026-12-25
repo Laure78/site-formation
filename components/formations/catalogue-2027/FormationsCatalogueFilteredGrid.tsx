@@ -15,7 +15,11 @@ import { formationsIaHasActiveFilters } from '@/lib/catalogue-formations-ia-filt
 import { useCatalogueFilters } from '@/components/formations/catalogue-2027/CatalogueFiltersProvider';
 
 /** Grille catalogue filtrée côté client (évite le rendu dynamique serveur sur `/formations`). */
-export function FormationsCatalogueFilteredGrid() {
+export function FormationsCatalogueFilteredGrid({
+  prochaineDateParSlug = {},
+}: {
+  prochaineDateParSlug?: Record<string, string>;
+}) {
   const { filters } = useCatalogueFilters();
 
   const { rows, totalVisible, hasActiveFilters } = useMemo(() => {
@@ -41,6 +45,7 @@ export function FormationsCatalogueFilteredGrid() {
         rows={rows}
         totalVisible={totalVisible}
         hasActiveFilters={hasActiveFilters}
+        prochaineDateParSlug={prochaineDateParSlug}
       />
     </>
   );

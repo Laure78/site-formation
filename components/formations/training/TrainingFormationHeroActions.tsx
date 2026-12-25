@@ -16,16 +16,16 @@ type Props = {
   className?: string;
   /** Libellé court pour la barre sticky mobile. */
   programmeShortLabel?: string;
-  /** Encadré format court : bouton programme seul (réf. NIV-02). */
+  /** Encadré format court : bouton programme seul (réf. IA appels d’offres). */
   variant?: 'full' | 'programme-only';
-  /** Hero catalogue : visio + programme (défaut), programme + devis, ou devis + PDF (NIV-02). */
+  /** Hero catalogue : visio + programme (défaut), programme + devis, ou devis + PDF (IA appels d’offres). */
   ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme' | 'devis-visio';
   /** Libellé du bouton PDF — défaut : « Télécharger le programme ». */
   programmeCtaLabel?: string;
 };
 
 /**
- * CTA hero catalogue — « Prendre RDV » + « Télécharger le programme » (réf. NIV-02).
+ * CTA hero catalogue — « Prendre RDV » + « Télécharger le programme » (réf. IA appels d’offres).
  */
 export function TrainingFormationHeroActions({
   formationTitle,

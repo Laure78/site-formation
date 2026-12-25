@@ -19,13 +19,13 @@ const FORMATIONS = [
   },
   {
     titre: 'Appels d’offres et DCE',
-    badge: 'Niveau 2 · Avancé · 4 h',
+    badge: 'Niveau 2 · Avancé · 7 h',
     href: LINKS.formationIaCctpAnalyseDceBtp,
     photo: PHOTOS.constructysDceCasquePlans,
   },
   {
     titre: 'IA et conduite de travaux',
-    badge: 'Niveau 2 · Avancé · 4 h',
+    badge: 'Niveau 2 · Avancé · 7 h',
     href: LINKS.formationConduiteTravauxSuiviChantier,
     photo: PHOTOS.constructysConducteurTravaux,
   },
@@ -38,7 +38,7 @@ export function FinancementFormationsAdapteesSection() {
         Formations IA adaptées au BTP
       </h2>
       <p className={FC_SUBTITLE}>
-        Parcours présentiel en Île-de-France, certifiés Qualiopi — éligibles selon votre dossier
+        Formations en présentiel, sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — certifiées Qualiopi, éligibles selon votre dossier
         Constructys.
       </p>
       <ul className="mt-8 flex flex-col gap-4">

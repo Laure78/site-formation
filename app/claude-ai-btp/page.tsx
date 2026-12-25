@@ -502,7 +502,7 @@ export default function ClaudeAiBtpPillarPage() {
                     >
                       <span className="font-display font-bold text-[#0F172A]">Maîtriser Claude AI pour le BTP</span>
                       <span className="text-sm text-[#64748B]">
-                        Fiche produit NIV-04 — Projets, Skills, Cowork, connecteurs, Claude Code.
+                        Fiche produit Maîtriser Claude AI — Projets, Skills, Cowork, connecteurs, Claude Code.
                       </span>
                       <span className="mt-auto pt-2 text-sm font-medium text-[#377CF3]">Voir la fiche →</span>
                     </Link>

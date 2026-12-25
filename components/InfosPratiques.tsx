@@ -203,7 +203,7 @@ export function InfosPratiques({
       </dl>
 
       <p className="mt-6 text-center text-xs text-slate-500">
-        Programme mis à jour le {dateMaj} — {programmeVersion} · Référence {programmeRef}
+        Programme mis à jour le {dateMaj} — {programmeVersion}
       </p>
 
       {programmeRef === 'NIV-10' ? (
@@ -257,7 +257,7 @@ export function InfosPratiques({
                   {heading}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Référence {programmeRef} · obligations Qualiopi (information du public)
+                  Obligations Qualiopi (information du public)
                 </p>
               </div>
               <span className="mt-2 shrink-0 text-sm font-semibold text-[#377CF3] group-open:hidden">
@@ -278,7 +278,7 @@ export function InfosPratiques({
               <h2 id="infos-pratiques-heading" className="mt-2 text-2xl font-bold text-[#377CF3] md:text-2xl">
                 {heading}
               </h2>
-              <p className="mt-2 text-sm text-slate-500">Référence programme : {programmeRef}</p>
+              <p className="mt-2 text-sm text-slate-500">Programme de la formation catalogue</p>
             </header>
             {body}
           </>

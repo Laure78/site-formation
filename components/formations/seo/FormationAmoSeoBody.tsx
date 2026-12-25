@@ -47,7 +47,7 @@ export function FormationAmoSeoBody() {
           le maître d&apos;ouvrage.
         </p>
         <div className="mt-6 rounded-2xl border border-[#377CF3]/25 bg-slate-50 p-6">
-          <p className="font-medium text-slate-800">Votre équipe AMO en Île-de-France ?</p>
+          <p className="font-medium text-slate-800">Votre équipe AMO en Île-de-France, ou en intra à Rennes, Nantes, Lyon ou Bordeaux ?</p>
           <div className="mt-4">
             <CtaVisio src="fiche-amo" />
           </div>

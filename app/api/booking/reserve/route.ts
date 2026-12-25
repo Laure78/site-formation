@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     website: body.website ? String(body.website) : undefined,
     idempotencyKey: body.idempotencyKey ? String(body.idempotencyKey) : undefined,
     ip: clientIp(req),
-    typeRdv: body.typeRdv === 'telephone' ? 'telephone' : 'visio',
+    typeRdv: 'telephone',
   });
 
   return NextResponse.json(result, { status: result.ok ? 200 : 409 });

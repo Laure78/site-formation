@@ -110,5 +110,5 @@ export const SKILLS_METIERS_BENEFICES = {
   text: 'Définissez une fois les consignes, les sources, les contrôles et le format attendu. Adaptez vos Skills à vos documents et à votre charte graphique. Vérifiez chaque production avant utilisation.',
 } as const;
 
-/** Ancre carte catalogue NIV-04 (création de Skills) — évite un 2ᵉ lien vers la fiche. */
+/** Ancre carte catalogue Maîtriser Claude AI (création de Skills) — évite un 2ᵉ lien vers la fiche. */
 export const SKILLS_METIERS_CTA_FORMATION_ANCHOR = '#formation-card-NIV-04' as const;

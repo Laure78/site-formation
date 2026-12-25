@@ -186,7 +186,7 @@ export function RdvBookingFlow() {
   const [niveauIa, setNiveauIa] = useState('');
   const [echeance, setEcheance] = useState('');
   const [probleme, setProbleme] = useState('');
-  const [typeRdv, setTypeRdv] = useState<'visio' | 'telephone'>('visio');
+  const typeRdv = 'telephone' as const;
 
   useEffect(() => {
     try {
@@ -259,6 +259,9 @@ export function RdvBookingFlow() {
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return 'Indiquez un email professionnel valide.';
     }
+    if (!telephone.trim()) {
+      return 'Indiquez un numéro de téléphone pour le rendez-vous.';
+    }
     return null;
   };
 
@@ -267,9 +270,6 @@ export function RdvBookingFlow() {
     if (!taille) return 'Indiquez la taille de l’entreprise.';
     if (!niveauIa) return 'Indiquez votre niveau d’usage de l’IA.';
     if (!echeance) return 'Indiquez votre échéance.';
-    if (typeRdv === 'telephone' && !telephone.trim()) {
-      return 'Indiquez un numéro de téléphone pour un rendez-vous par téléphone.';
-    }
     return null;
   };
 
@@ -421,14 +421,13 @@ export function RdvBookingFlow() {
           <div>
             <label htmlFor="rdv-tel" className="mb-1.5 block text-sm font-semibold text-slate-900">
               Téléphone{' '}
-              <span className="font-normal text-slate-500">
-                {typeRdv === 'telephone' ? '(obligatoire)' : '(facultatif)'}
-              </span>
+              <span className="font-normal text-slate-500">(obligatoire)</span>
             </label>
             <input
               id="rdv-tel"
               type="tel"
               name="tel"
+              required
               autoComplete="tel"
               inputMode="tel"
               value={telephone}
@@ -526,27 +525,7 @@ export function RdvBookingFlow() {
             />
           </div>
 
-          <fieldset className="space-y-2">
-            <legend className="text-sm font-semibold text-slate-900">Modalité préférée</legend>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-pressed={typeRdv === 'visio'}
-                className={typeRdv === 'visio' ? chipOn : chipOff}
-                onClick={() => setTypeRdv('visio')}
-              >
-                Visio
-              </button>
-              <button
-                type="button"
-                aria-pressed={typeRdv === 'telephone'}
-                className={typeRdv === 'telephone' ? chipOn : chipOff}
-                onClick={() => setTypeRdv('telephone')}
-              >
-                Téléphone
-              </button>
-            </div>
-          </fieldset>
+          <p className="text-sm text-slate-700">Le rendez-vous se fait par téléphone, au numéro indiqué.</p>
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <button

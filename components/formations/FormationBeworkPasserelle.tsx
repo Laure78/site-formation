@@ -4,7 +4,7 @@ import { LINKS } from '@/lib/internal-links';
 import { OFC_CTA_SECONDARY, OFC_LINK } from '@/lib/ofc-interaction-classes';
 
 /**
- * Passerelle discrète — création avec l’IA sans savoir coder (fiche NIV-10).
+ * Passerelle discrète — création avec l’IA sans savoir coder (fiche application métier BTP).
  */
 export function FormationBeworkPasserelle() {
   return (

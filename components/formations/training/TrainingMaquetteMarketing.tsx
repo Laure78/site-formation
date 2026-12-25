@@ -65,14 +65,14 @@ type Props = {
   pdfHref?: string;
   programModules: readonly CatalogueProgramModule[];
   programmeHeading?: string;
-  /** Remplace la grille tarif / effectif par défaut (ex. NIV-13). */
+  /** Remplace la grille tarif / effectif par défaut (ex. agents IA). */
   indicatorItems?: readonly { icon: LucideIcon; sub: string }[];
   /** Limite les puces affichées par carte programme (fiches allégées). */
   programmeMaxBullets?: number;
   /** @deprecated Plus affiché (règle supprimer-en-bref). */
   enBref?: string;
   ctaMode?: 'visio-programme' | 'programme-devis' | 'devis-programme' | 'devis-visio';
-  /** Inséré avant le bloc programme (ex. cas métier NIV-14). */
+  /** Inséré avant le bloc programme (ex. cas métier automatisation IA). */
   slotBeforeProgramme?: ReactNode;
   /** Accroche sous le sous-titre (fiches qui le demandent). */
   heroAccroche?: string;
@@ -99,7 +99,7 @@ type Props = {
 const DEFAULT_PEDAGOGY_ICONS = [HardHat, FileText, Layers, Shield, Target] as const;
 
 /**
- * Sections marketing communes — modèle graphique NIV-02 (hero → CTA final + barre mobile).
+ * Sections marketing communes — modèle graphique IA appels d’offres (hero → CTA final + barre mobile).
  */
 export function TrainingMaquetteMarketing({
   programmeRef,

@@ -96,7 +96,7 @@ export default function SimulateurCoutFormationPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#42526b]">
             Montants HT par participant, identiques en intra-entreprise et en session collective.
-            Présentiel en Île-de-France.
+            Sessions collectives à Paris 12e ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
           </p>
           <div className="mt-4 overflow-x-auto">
             <table className="min-w-full text-left text-sm">

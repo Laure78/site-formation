@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 
 const MENTIONS = ['Accès gratuit', 'Sans inscription', 'Données fictives'] as const;
 
-/** Démos interactives de app.laureolivie.fr — accès depuis la fiche NIV-10. */
+/** Démos interactives de app.laureolivie.fr — accès depuis la fiche application métier BTP. */
 export function Niv10ApplicationsDemoSection() {
   return (
     <section

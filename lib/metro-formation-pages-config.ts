@@ -179,7 +179,7 @@ const RENNES: MetroEditorialProfile = {
   faq: [
     {
       q: 'À partir de combien de participants organisez-vous une session à Rennes ?',
-      a: 'Le catalogue prévoit des groupes (généralement 5 à 12 participants selon la formation ; 8 à 12 pour le niveau débutant NIV-01). Pour un effectif plus restreint, le cadrage se fait au devis.',
+      a: 'Le catalogue prévoit des groupes (généralement 5 à 12 participants selon la formation ; 8 à 12 pour le niveau débutant Les bases de l’IA). Pour un effectif plus restreint, le cadrage se fait au devis.',
     },
     {
       q: 'Proposez-vous le niveau approfondi (14 h) à Rennes ?',

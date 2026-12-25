@@ -48,10 +48,10 @@ export function DatesLieuxHero() {
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
             </a>
             <Link
-              href="#proposer-date"
+              href="#etre-prevenu"
               className={`${OFC_CTA_SECONDARY} inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] border-2 border-[#377CF3] px-6 py-3 text-sm font-semibold text-[#377CF3] hover:bg-[#F8FAFF] md:text-base`}
             >
-              Proposer une date
+              Être prévenu
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
             </Link>
           </div>

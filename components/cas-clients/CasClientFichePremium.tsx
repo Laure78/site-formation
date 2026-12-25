@@ -6,7 +6,9 @@ import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { HomeFaqDetailsList } from '@/components/landing/HomeFaqDetailsList';
 import {
   casClientByline,
+  casClientCitationPubliee,
   casClientPath,
+  casClientPreuvesAffichees,
   getCasClientBySlug,
   type CasClientFiche,
   type CasClientLivrableCard,
@@ -245,8 +247,13 @@ export function CasClientFichePremium({ fiche }: Props) {
   });
 
   const hasResultats =
-    premium.resultatsVerifies != null && premium.resultatsVerifies.length > 0;
+    fiche.resultatKind === 'mesure' &&
+    premium.resultatsVerifies != null &&
+    premium.resultatsVerifies.length > 0;
   const showGainsDisclaimer = Boolean(fiche.showGainsDisclaimer && hasResultats);
+  const preuvesLignes = casClientPreuvesAffichees(fiche.preuves);
+  const citation = casClientCitationPubliee(fiche.preuves);
+  const formationSuivie = fiche.formationsLiees[0];
   const catalogueHref = premium.formationCatalogue?.href;
   const formationsAside = fiche.formationsLiees.filter((lien) => lien.href !== catalogueHref);
 
@@ -293,7 +300,7 @@ export function CasClientFichePremium({ fiche }: Props) {
       {/* —— 2. Informations clés —— */}
       {premium.chiffresCles && premium.chiffresCles.length > 0 ? (
         <section
-          className="border-y border-[#DAE3F0] bg-white"
+          className="border-y border-[#DAE3F0] bg-white ofc-px"
           aria-label="Informations clés de la formation"
         >
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px] py-8 md:py-10`}>
@@ -315,6 +322,49 @@ export function CasClientFichePremium({ fiche }: Props) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {preuvesLignes.length > 0 || citation || formationSuivie ? (
+        <section className={OFC_SEC.whiteCompact} aria-labelledby="cas-preuves-titre">
+          <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
+            <h2 id="cas-preuves-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
+              {preuvesLignes.length > 0 || citation ? 'Éléments documentés' : 'Formation suivie'}
+            </h2>
+            {preuvesLignes.length > 0 ? (
+              <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {preuvesLignes.map((ligne) => (
+                  <div
+                    key={ligne.label}
+                    className="rounded-[12px] border border-[#DAE3F0] bg-white p-5"
+                  >
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-[#377CF3]">
+                      {ligne.label}
+                    </dt>
+                    <dd className="mt-2 text-base font-medium text-[#081A3D]">{ligne.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {citation ? (
+              <blockquote className="mt-8 max-w-3xl border-l-4 border-[#377CF3] pl-5">
+                <p className="text-base leading-relaxed text-[#081A3D] md:text-lg">
+                  « {citation.citation} »
+                </p>
+                {citation.fonctionAuteur ? (
+                  <footer className="mt-2 text-sm text-ofc-ink-subtle">{citation.fonctionAuteur}</footer>
+                ) : null}
+              </blockquote>
+            ) : null}
+            {formationSuivie ? (
+              <p className={`${preuvesLignes.length > 0 || citation ? 'mt-8' : 'mt-4'} text-base`}>
+                <span className="font-semibold text-[#081A3D]">Formation suivie : </span>
+                <Link href={formationSuivie.href} className={`${OFC_LINK} font-semibold`}>
+                  {formationSuivie.label}
+                </Link>
+              </p>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -408,40 +458,31 @@ export function CasClientFichePremium({ fiche }: Props) {
         </section>
       ) : null}
 
-      {/* —— 5. Résultats documentés —— */}
-      <section className={OFC_SEC.muted} aria-labelledby="cas-resultats-titre">
-        <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
-          <h2 id="cas-resultats-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
-            {premium.resultatsTitle ?? 'Résultats documentés'}
-          </h2>
-          {hasResultats ? (
-            <>
-              <ul className="mt-6 space-y-3">
-                {premium.resultatsVerifies!.map((item) => (
-                  <li key={item} className="flex gap-3 text-base leading-relaxed text-ofc-ink-muted">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#377CF3]" aria-hidden />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              {showGainsDisclaimer ? <DisclaimerGains className="mt-6" /> : null}
-            </>
-          ) : (
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-ofc-ink-muted">
-              Aucun résultat chiffré propre à cette entreprise n’est publié ici : les indicateurs
-              parfois cités ailleurs ne sont pas repris faute de mesure documentée pour ce client.
-              Les livrables ci-dessous ont été produits en séance.
-            </p>
-          )}
-        </div>
-      </section>
+      {hasResultats ? (
+        <section className={OFC_SEC.muted} aria-labelledby="cas-resultats-titre">
+          <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
+            <h2 id="cas-resultats-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
+              {premium.resultatsTitle ?? 'Résultat mesuré'}
+            </h2>
+            <ul className="mt-6 space-y-3">
+              {premium.resultatsVerifies!.map((item) => (
+                <li key={item} className="flex gap-3 text-base leading-relaxed text-ofc-ink-muted">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#377CF3]" aria-hidden />
+                  <strong className="font-semibold text-[#081A3D]">{item}</strong>
+                </li>
+              ))}
+            </ul>
+            {showGainsDisclaimer ? <DisclaimerGains className="mt-6" /> : null}
+          </div>
+        </section>
+      ) : null}
 
       {/* —— 6. Livrables opérationnels —— */}
       {premium.livrableCards && premium.livrableCards.length > 0 ? (
         <section className={OFC_SEC.white} aria-labelledby="cas-livrables-titre">
           <div className={`${OFC_SECTION_INNER_WIDE} max-w-[1280px]`}>
             <h2 id="cas-livrables-titre" className={`${OFC_TYPE_H2} text-[#081A3D]`}>
-              Les livrables opérationnels
+              Livrable obtenu
             </h2>
             <ul className="mt-8 grid gap-5 md:grid-cols-3">
               {premium.livrableCards.map((card) => (

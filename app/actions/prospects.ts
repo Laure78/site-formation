@@ -91,7 +91,7 @@ function toEmailContext(
     endAt: extras.endAt,
     dureeMinutes: SITE_RDV_DUREE_MINUTES,
     meetLink: extras.meetLink,
-    typeRdv: q.type_rdv === 'telephone' ? 'telephone' : 'visio',
+    typeRdv: 'telephone',
     manageUrl: extras.manageUrl,
     googleCalUrl: extras.googleCalUrl,
     sourcePage: q.source_page,
@@ -134,7 +134,7 @@ export async function createProspectAndAppointment(
                     ? 'regulierement'
                     : undefined,
             probleme: legacy.projet,
-            type_rdv: legacy.type_rdv,
+            type_rdv: 'telephone',
           } satisfies CreateRdvBookingInput;
         })();
 
@@ -153,8 +153,8 @@ export async function createProspectAndAppointment(
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { ok: false, error: 'Adresse email invalide.' };
   }
-  if (normalized.type_rdv === 'telephone' && !normalized.telephone?.trim()) {
-    return { ok: false, error: 'Merci d’indiquer un numéro de téléphone pour un rendez-vous par téléphone.' };
+  if (!normalized.telephone?.trim()) {
+    return { ok: false, error: 'Merci d’indiquer un numéro de téléphone pour le rendez-vous.' };
   }
   if (!normalized.besoins?.length) {
     return { ok: false, error: 'Sélectionnez au moins un besoin.' };
@@ -311,7 +311,7 @@ async function finalizeAppointment(
 > {
   const { prospectId, normalized, email, prenom, nom, score, questionnaireToken, manageToken, projet } =
     args;
-  const typeRdv = normalized.type_rdv === 'telephone' ? 'telephone' : 'visio';
+  const typeRdv = 'telephone' as const;
   const clientName = `${prenom} ${nom}`;
   const startAt = normalized.start_at;
   const endAt = new Date(new Date(startAt).getTime() + SITE_RDV_DUREE_MINUTES * 60_000).toISOString();
@@ -379,8 +379,10 @@ async function finalizeAppointment(
     title: `Rendez-vous Laure Olivié — Formation IA BTP`,
     startIso: startAt,
     endIso: endAt,
-    details: meetLink ? `Visio : ${meetLink}` : 'Rendez-vous découverte formation IA BTP',
-    location: meetLink || undefined,
+    details: normalized.telephone
+      ? `Appel téléphonique — ${normalized.telephone}`
+      : 'Rendez-vous découverte formation IA BTP',
+    location: normalized.telephone || undefined,
   });
 
   const ctx = toEmailContext(normalized, {

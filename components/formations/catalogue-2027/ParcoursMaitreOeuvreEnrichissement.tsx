@@ -289,9 +289,9 @@ export function ParcoursMaitreOeuvreApresModulesSections({ parcours: p }: Props)
           Formation IA maîtrise d’œuvre près de votre entreprise
         </h2>
         <p className="mt-3 text-sm text-slate-600">
-          Sessions collectives en Île-de-France (lieu communiqué à l’inscription) et intra-entreprise
+          Sessions collectives au 61 rue de Lyon, 75012 Paris, et intra-entreprise
           dans toute l’Île-de-France (75, 77, 78, 91, 92, 93, 94, 95), ainsi qu’en intra sur demande à
-          Bordeaux, Lyon, Nantes et Rennes. Présentiel uniquement — pas de formation catalogue à distance.
+          Rennes, Nantes, Lyon et Bordeaux. Présentiel uniquement — pas de formation catalogue à distance.
         </p>
         <p className="mt-3 text-sm">
           <Link href={LINKS.formationIaParis} className="text-[#377CF3] underline">

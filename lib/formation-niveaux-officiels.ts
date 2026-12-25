@@ -2,6 +2,7 @@
  * Appellations officielles des niveaux, durées cibles et tarifs catalogue IA BTP.
  */
 import {
+  SITE_EFFECTIFS,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV10_14H_HT,
@@ -9,8 +10,9 @@ import {
 
 type FormationNiveau = 1 | 2 | 3;
 
-export const FORMATION_EFFECTIF_MIN = 6 as const;
-export const FORMATION_EFFECTIF_MAX = 12 as const;
+export const FORMATION_EFFECTIF_MIN = SITE_EFFECTIFS.min;
+export const FORMATION_EFFECTIF_MAX = SITE_EFFECTIFS.max;
+export const FORMATION_EFFECTIF_DEBUTANT_MIN = SITE_EFFECTIFS.debutantMin;
 
 /** Durée pédagogique cible — niveau 1. */
 export const FORMATION_DUREE_NIV1_MINUTES = 240 as const;

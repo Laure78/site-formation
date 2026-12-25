@@ -141,7 +141,7 @@ export type DiagnosticTrainingMappingKey =
   | 'app_metier_3';
 
 export type DiagnosticTrainingRecommendation = {
-  /** Clé interne — distincte même si la fiche catalogue est la même (ex. NIV-10). */
+  /** Clé interne — distincte même si la fiche catalogue est la même (ex. application métier BTP). */
   key?: DiagnosticTrainingMappingKey;
   href: string;
   title: string;

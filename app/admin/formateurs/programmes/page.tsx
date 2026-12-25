@@ -41,7 +41,7 @@ export default function AdminFormateursProgrammesPage() {
           <input name="title" required className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
         </label>
         <label className="block text-sm">
-          Code catalogue (optionnel, ex. NIV-01)
+          Code catalogue (optionnel, ex. Les bases de l’IA)
           <input name="catalogue_code" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
         </label>
         <label className="block text-sm">

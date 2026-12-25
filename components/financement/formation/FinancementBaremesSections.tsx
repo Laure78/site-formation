@@ -12,6 +12,8 @@ import {
 } from '@/lib/financement-formation-baremes';
 import { FF_H2, FF_SECTION, FF_SECTION_INNER } from '@/lib/financement-formation-ui';
 import { SITE_FINANCEMENT, SITE_PAYMENT_COPY, SITE_TARIFS } from '@/lib/site-config';
+import { OPCO_PEC_REGLAGE_DEFAUT } from '@/lib/opco-pec/referentiel-seed';
+import { messageCriteresEnAttente } from '@/lib/opco-pec/copy';
 
 function euro(value: number, decimals = 0): string {
   return `${formatNumberFr(value, decimals)} €`;
@@ -234,20 +236,29 @@ export function FinancementBaremesSections() {
       <section className="bg-[#F2F2F2] py-12 md:py-14" aria-labelledby="atlas-detail-heading">
         <div className={FF_SECTION_INNER}>
           <h2 id="atlas-detail-heading" className={`${FF_H2} !text-left`}>
-            {SITE_FINANCEMENT.opcoMoe.nom} — montants affichés et modalités
+            {SITE_FINANCEMENT.opcoMoe.nom} — critères et modalités
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#64748B]">
-            Au {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}, Atlas n’a pas encore publié ses
-            critères 2027. L’agenda officiel
-            annonce la présentation des critères 2027 des bureaux d’études en janvier 2027. Les
-            montants ci-dessous sont ceux encore affichés pour 2026, mis à jour le{' '}
-            {atlasBet.miseAJour}. Ils ne doivent pas être lus comme des barèmes 2027.{' '}
+            {OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide ? (
+              <>
+                Au {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}, Atlas n’a pas encore publié ses
+                critères 2027. Les montants 2026 ci-dessous ne s’appliquent qu’aux formations
+                démarrant en 2026.{' '}
+              </>
+            ) : (
+              <>
+                {messageCriteresEnAttente(2027)}. Aucun montant Atlas n’est affiché tant que les
+                critères 2027 ne sont pas publiés, ni les critères 2026 tant qu’ils ne sont pas
+                validés.{' '}
+              </>
+            )}
             <SourceLink href={FINANCEMENT_SOURCES.atlasAgenda}>Agenda Atlas</SourceLink>
             {' · '}
             <SourceLink href={FINANCEMENT_SOURCES.atlasCriteres}>Critères de financement Atlas</SourceLink>
             .
           </p>
 
+          {OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide ? (
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             <article className="rounded-2xl border border-[#D7E5F7] bg-white p-6">
               <h3 className="font-display text-lg font-bold text-[#081943]">
@@ -313,6 +324,7 @@ export function FinancementBaremesSections() {
               </p>
             </article>
           </div>
+          ) : null}
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#64748B]">
             {FINANCEMENT_BAREMES_DISCLAIMER}
           </p>

@@ -112,7 +112,7 @@ export const INTRA_CAS_USAGE = [
   {
     title: 'Outils métier sur mesure',
     text: 'Concevoir une première version testable d’un outil de planning, de suivi ou de gestion avec l’IA.',
-    /** Parcours applications métier — distinct de la fiche NIV-03 du footer. */
+    /** Parcours applications métier — distinct de la fiche IA conduite de travaux du footer. */
     href: LINKS.formationApplicationMetierBtpNiveau1,
     linkLabel: 'Créer sa première application métier BTP',
   },
@@ -132,7 +132,7 @@ export const INTRA_PROGRESSION = [
     niveau: 2,
     title: 'Approfondir',
     text: 'Structurer les usages métier et créer des assistants.',
-    duree: 'Format cible : 4 h (sessions catalogue avancées).',
+    duree: 'Format cible : 7 h (sessions catalogue avancées).',
   },
   {
     niveau: 3,

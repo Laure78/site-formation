@@ -21,9 +21,14 @@ import { catalogueDemandeHref } from '@/lib/training-page-helpers';
 type Props = {
   entry: FormationCatalogueEntry;
   upcoming?: boolean;
+  prochaineSessionLabel?: string;
 };
 
-export function FormationsCatalogueGridCard({ entry, upcoming = false }: Props) {
+export function FormationsCatalogueGridCard({
+  entry,
+  upcoming = false,
+  prochaineSessionLabel,
+}: Props) {
   const formation = getFormationByCode(entry.ref);
   const niveauBadge = formation ? catalogueNiveauBadgeLabel(entry.ref) : 'Niveau 2 · Avancé';
   const badgeTone = formation
@@ -94,6 +99,11 @@ export function FormationsCatalogueGridCard({ entry, upcoming = false }: Props) 
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{description}</p>
+        {prochaineSessionLabel ? (
+          <p className="mt-2 text-sm font-medium text-[#101936]">
+            Prochaine session : {prochaineSessionLabel}
+          </p>
+        ) : null}
         <p className="mt-2 hidden text-xs text-slate-500 sm:block">
           {cataloguePublicOneLine(entry.comparatif.publicLabel, 2)}
         </p>

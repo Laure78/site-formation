@@ -328,7 +328,7 @@ Ré-enregistre la nouvelle version sous le même nom.`,
       'On installe Claude in Chrome sur ton poste',
       'On paramètre tes critères et tes plateformes en direct',
       'On enregistre ton raccourci de veille automatique',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

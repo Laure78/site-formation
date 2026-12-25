@@ -91,7 +91,7 @@ function RelevesHeuresMaquette() {
   );
 }
 
-/** Cas métier NIV-10 — digitalisation des relevés d’heures chantier (contenu commercial). */
+/** Cas métier application métier BTP — digitalisation des relevés d’heures chantier (contenu commercial). */
 export function Niv10RelevesHeuresCasSection() {
   const c = NIV10_RELEVES_HEURES_CAS;
 

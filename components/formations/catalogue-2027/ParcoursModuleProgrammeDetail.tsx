@@ -51,11 +51,9 @@ export function ParcoursModuleProgrammeDetail({ mod, etape }: Props) {
 
   return (
     <div className="space-y-0">
-      <DetailSection title="A. Intitulé et code">
+      <DetailSection title="A. Intitulé">
         <p>
-          <span className="font-semibold text-[#101936]">{mod.code}</span>
-          {' — '}
-          {prog?.intitule ?? mod.titre}
+          <span className="font-semibold text-[#101936]">{prog?.intitule ?? mod.titre}</span>
         </p>
       </DetailSection>
 

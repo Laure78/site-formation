@@ -7,6 +7,7 @@ import {
 } from '@/components/cas-clients/CasClientHubIcons';
 import { CasClientsFilterGrid } from '@/components/cas-clients/CasClientsFilterGrid';
 import { CtaVisio } from '@/components/CtaVisio';
+import { DisclaimerGains } from '@/components/formation/DisclaimerGains';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import { EtudeCasHubCard } from '@/components/etudes-de-cas/EtudeCasHubCard';
 import { RevealGroupShell, RevealShell } from '@/components/motion/RevealShell';
@@ -31,7 +32,7 @@ import {
 import { OFC_SEC, OFC_SECTION_INNER } from '@/lib/ofc-section-classes';
 import { PHOTOS } from '@/lib/photos';
 
-/** Conteneur hub — largeur vitrine ; les marges latérales viennent de `.ofc-section`. */
+/** Conteneur hub — largeur vitrine. Les marges latérales (`ofc-px`) sont sur le parent. */
 const HUB_INNER = OFC_SECTION_INNER;
 
 /** Maillage SEO — URLs distinctes (pas de doublon avec études / catalogue déjà liés). */
@@ -76,7 +77,7 @@ export function CasClientsHubContent() {
     <div>
       {/* ——— Hero ——— */}
       <section
-        className="relative overflow-hidden scroll-mt-[var(--site-header-height)] bg-gradient-to-br from-[#EAF3FF] via-[#F5F9FF] to-white"
+        className="relative overflow-hidden scroll-mt-[var(--site-header-height)] bg-gradient-to-br from-[#EAF3FF] via-[#F5F9FF] to-white ofc-px"
         aria-labelledby="cas-clients-h1"
       >
         <div
@@ -169,6 +170,9 @@ export function CasClientsHubContent() {
             filtersTitle={CAS_CLIENTS_HUB.filtersTitle}
             filtersTitleAccent={CAS_CLIENTS_HUB.filtersTitleAccent}
           />
+          {cards.some((card) => card.resultatKind === 'mesure') ? (
+            <DisclaimerGains className="mt-6" />
+          ) : null}
         </div>
       </section>
 
@@ -265,7 +269,7 @@ export function CasClientsHubContent() {
 
       {/* ——— CTA final ——— */}
       <section
-        className="scroll-mt-28 bg-[#081A3D]"
+        className="scroll-mt-28 bg-[#081A3D] ofc-px"
         aria-labelledby="cas-clients-cta-titre"
       >
         <div

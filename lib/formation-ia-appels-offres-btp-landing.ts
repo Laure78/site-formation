@@ -106,7 +106,7 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Quelle différence avec la formation IA marché public de travaux ?',
-      a: `Cette page couvre le <strong>processus appels d’offres / DCE</strong> (privé ou public) : analyse, chiffrage assisté, mémoire technique. Pour l’angle <a href="${LINKS.formationIaMarchePublicTravaux}">commande publique / marché public de travaux</a> (RC, CCAG-Travaux, dématérialisation, suite d’exécution), voir la page dédiée — même fiche catalogue NIV-02.`,
+      a: `Cette page couvre le <strong>processus appels d’offres / DCE</strong> (privé ou public) : analyse, chiffrage assisté, mémoire technique. Pour l’angle <a href="${LINKS.formationIaMarchePublicTravaux}">commande publique / marché public de travaux</a> (RC, CCAG-Travaux, dématérialisation, suite d’exécution), voir la page dédiée — même fiche catalogue IA appels d’offres.`,
     },
     {
       q: 'Financement Constructys possible ?',
@@ -114,7 +114,7 @@ export const FORMATION_IA_APPELS_OFFRES_BTP_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Où voir le programme détaillé ?',
-      a: 'Le bouton « Voir le programme » ouvre la fiche catalogue NIV-02 (durée, tarifs et informations réglementaires Qualiopi).',
+      a: 'Le bouton « Voir le programme » ouvre la fiche catalogue IA appels d’offres (durée, tarifs et informations réglementaires Qualiopi).',
     },
   ],
   courseName: 'Formation IA pour les appels d\'offres BTP',

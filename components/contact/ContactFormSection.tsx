@@ -8,6 +8,7 @@ type Props = {
   initialMetier?: string | null;
   initialLocation?: string | null;
   initialMessage?: string | null;
+  initialPeriod?: string | null;
   initialParticipants?: string | null;
   initialFormat?: string | null;
   simulateurSlug?: string | null;
@@ -25,6 +26,7 @@ export function ContactFormSection({
   initialMetier,
   initialLocation,
   initialMessage,
+  initialPeriod,
   initialParticipants,
   initialFormat,
   simulateurSlug,
@@ -33,7 +35,7 @@ export function ContactFormSection({
   initialSrc,
   density = 'default',
 }: Props) {
-  const key = `${initialObjet ?? 'devis'}-${formationHint ?? ''}-${initialMetier ?? ''}-${initialLocation ?? ''}-${simulateurSlug ?? ''}-${initialParticipants ?? ''}-${initialProfile ?? ''}-${initialMessage ?? ''}`;
+  const key = `${initialObjet ?? 'devis'}-${formationHint ?? ''}-${initialMetier ?? ''}-${initialLocation ?? ''}-${simulateurSlug ?? ''}-${initialParticipants ?? ''}-${initialProfile ?? ''}-${initialMessage ?? ''}-${initialPeriod ?? ''}`;
   return (
     <ContactForm
       key={key}
@@ -42,6 +44,7 @@ export function ContactFormSection({
       initialMetier={initialMetier}
       initialLocation={initialLocation}
       initialMessage={initialMessage}
+      initialPeriod={initialPeriod}
       initialParticipants={initialParticipants}
       initialFormat={initialFormat}
       simulateurSlug={simulateurSlug}

@@ -91,7 +91,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
           <p className="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-slate-700">
             <span className="font-medium text-slate-900">Session catalogue liée :</span>{' '}
             <Link href={LINKS.formationAO} className="font-medium text-[#377CF3] hover:underline">
-              Formation NIV-02 — IA appliquée aux appels d&apos;offres BTP
+              Formation IA appels d’offres — IA appliquée aux appels d&apos;offres BTP
             </Link>{' '}
             (DCE, mémoire technique, Claude AI Pro). Cette page est un guide métier ; le programme détaillé est sur le
             catalogue.
@@ -131,7 +131,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
               href={LINKS.formationAO}
               className="inline-flex items-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:border-[#377CF3] hover:text-[#377CF3]"
             >
-              Voir la formation NIV-02
+              Voir la formation IA appels d’offres
             </Link>
           </div>
         </header>
@@ -209,7 +209,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
         <section className="scroll-mt-24 mt-14 rounded-2xl border border-[#377CF3]/30 bg-[#377CF3] p-8 text-white">
           <h2 className="font-display text-xl font-bold md:text-2xl">Rendez-vous découverte gratuit — 15 minutes</h2>
           <p className="mt-3 leading-relaxed text-blue-100">
-            Cadrons vos usages IA sur DPGF, métrés, DQE et BPU : nous vous orientons vers la session catalogue adaptée (NIV-02
+            Cadrons vos usages IA sur DPGF, métrés, DQE et BPU : nous vous orientons vers la session catalogue adaptée (IA appels d’offres
             appels d&apos;offres ou parcours sur mesure intra).
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
@@ -326,7 +326,7 @@ export default function FormationIaMetreurEconomisteConstructionPage() {
           </div>
           <p className="mt-6 text-sm text-slate-600">
             <Link href={LINKS.formationAO} className="text-[#377CF3] underline">
-              Programme NIV-02 — appels d&apos;offres BTP
+              Programme IA appels d’offres — appels d&apos;offres BTP
             </Link>
             {' · '}
             <Link href={LINKS.financement} className="text-[#377CF3] underline">

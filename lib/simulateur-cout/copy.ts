@@ -34,7 +34,7 @@ export const SIMULATEUR_OPCO_AIDE_SALARIES =
   'Estimation pour des participants salariés. Les dirigeants non salariés relèvent d’un autre financeur.';
 
 export const SIMULATEUR_OPCO_MENTION =
-  'Estimation indicative selon les barèmes 2026, sous réserve d’éligibilité, de fonds disponibles et d’accord de votre OPCO. Les conditions 2027 restent à confirmer. Vous réglez la formation, puis demandez le remboursement à votre OPCO.';
+  'Estimation indicative, sous réserve de l’accord de l’OPCO et des fonds disponibles. Prise en charge OPCO/Constructys selon éligibilité. Vous réglez la formation, puis demandez le remboursement à votre OPCO.';
 
 export const SIMULATEUR_RESTE_A_CONFIRMER =
   'Selon votre budget annuel disponible, à confirmer avec votre OPCO';

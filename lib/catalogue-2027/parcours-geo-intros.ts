@@ -35,13 +35,13 @@ const PREREQUIS: Record<ParcoursId, string> = {
   'dirigeant-pme-btp':
     'Public : dirigeants, associés, repreneurs. Prérequis : responsabilité de direction ou projet de reprise en BTP. Tarif parcours complet et tarifs unitaires par module, selon la grille catalogue 2027.',
   'charge-affaires-btp':
-    'Public : chargés d’affaires, économistes, commerciaux BTP. Prérequis : pratique du chiffrage ou de la consultation. Formation en présentiel Île-de-France — modules de 4 h à 14 h selon le code catalogue.',
+    'Public : chargés d’affaires, économistes, commerciaux BTP. Prérequis : pratique du chiffrage ou de la consultation. Formation en présentiel — sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — modules de 4 h à 14 h.',
   'conducteur-de-travaux':
-    'Public : conducteurs, aides-conducteurs, chefs de chantier. Prérequis selon module (souvent NUM-01 ou niveau équivalent pour les usages IA). Tarifs unitaires visibles sur chaque carte module.',
+    'Public : conducteurs, aides-conducteurs, chefs de chantier. Prérequis selon module (souvent les bases de l’IA ou niveau équivalent). Tarifs unitaires visibles sur chaque carte module.',
   'assistant-de-gestion-btp':
     'Public : assistants de gestion, comptables, support chantier. Prérequis : gestion courante d’une PME du bâtiment. Possibilité de ne suivre qu’un module administratif ou facturation.',
   'referent-ia-btp':
-    'Public : référents IA, dirigeants, profils en charge du déploiement. Prérequis catalogue : NUM-01 ou niveau équivalent pour aborder Claude et les usages avancés.',
+    'Public : référents IA, dirigeants, profils en charge du déploiement. Prérequis catalogue : bases de l’IA ou niveau équivalent pour aborder Claude et les usages avancés.',
   'maitre-oeuvre':
     'Public : MOE, bureaux d’études, économistes, OPC. Prérequis : outils numériques et exposition aux dossiers MOE. Trois modules (4 h + 7 h + 14 h) — parcours complet 1 080 € HT / participant, identique en intra.',
   'amo-btp':
@@ -58,11 +58,11 @@ const FINANCEMENT: Record<ParcoursId, string> = {
   'assistant-de-gestion-btp':
     'Formation non certifiante : attestation de fin de formation et certificat de réalisation. Tarif parcours (somme des modules) et prix unitaires ; pas de session datée affichée sans confirmation écrite.',
   'referent-ia-btp':
-    'Le module NUM-04 (14 h) suit les règles tarifaires du niveau 3 du catalogue. Déploiement IA et gouvernance peuvent être regroupés en intra au même tarif HT / participant.',
+    'Le module application métier (14 h) suit les règles tarifaires du niveau 3 du catalogue. Déploiement IA et gouvernance peuvent être regroupés en intra au même tarif HT / participant.',
   'maitre-oeuvre':
-    'Modules initiation (NUM-01), MOE (NUM-08) et application métier (NUM-04) : prise en charge Constructys ou Atlas selon éligibilité ; tarif intra identique à la session collective en Île-de-France.',
+    'Modules initiation, maîtrise d’œuvre et application métier : prise en charge Constructys ou Atlas selon éligibilité ; tarif intra identique à la session collective.',
   'amo-btp':
-    'Modules AMO (NUM-10) et appels d’offres (NUM-02) à la carte ou parcours complet ; prise en charge Constructys possible selon éligibilité, sans garantie.',
+    'Modules AMO bâtiment et appels d’offres à la carte ou parcours complet ; prise en charge Constructys possible selon éligibilité, sans garantie.',
 };
 
 export function getParcoursGeoIntro(
@@ -79,22 +79,22 @@ export function getParcoursGeoIntro(
       .slice(0, 2)
       .map((e) => {
         const m = getModuleByCode(e.moduleCode);
-        return m ? `${m.code} (${libellePrixModuleInter(m)})` : e.moduleCode;
+        return m ? `${m.titre} (${libellePrixModuleInter(m)})` : e.competence;
       })
       .join(', ');
     const tarif = libellePrixParcoursCompletInter(computed);
-    return `${PARCOURS_DISPONIBILITE_LIBELLE}. ${computed.moduleCount} modules, ${duree}, parcours complet ${tarif} — ${PARCOURS_MODALITE_GEO}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Exemples de modules : ${sample}${computed.moduleCount > 2 ? ', etc.' : ''}. Chaque module peut être choisi indépendamment, sous réserve des prérequis.`;
+    return `${PARCOURS_DISPONIBILITE_LIBELLE}. ${computed.moduleCount} modules, ${duree}, parcours complet ${tarif} — ${PARCOURS_MODALITE_GEO}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Exemples de modules : ${sample}${computed.moduleCount > 2 ? ', etc' : ''}. Chaque module peut être choisi indépendamment, sous réserve des prérequis.`;
   }
   return APPRENDRE[parcoursId];
 }
 
 export const PARCOURS_METIERS_HUB_GEO = {
   modularite:
-    'Les parcours regroupent des modules du catalogue : durée totale, tarif session collective du parcours complet (somme des modules obligatoires) et prix unitaire par module. Vous pouvez suivre le parcours complet, un module seul ou un programme personnalisé, sous réserve des prérequis. Présentiel en Île-de-France ; ouverture commerciale des parcours en 2027, modules unitaires programmables selon calendrier.',
+    'Les parcours regroupent des modules du catalogue : durée totale, tarif session collective du parcours complet (somme des modules obligatoires) et prix unitaire par module. Vous pouvez suivre le parcours complet, un module seul ou un programme personnalisé, sous réserve des prérequis. Sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux ; ouverture commerciale des parcours en 2027, modules unitaires programmables selon calendrier.',
   grid:
     'Sept parcours métiers couvrent la direction, l’affaires, la conduite de travaux, la maîtrise d’œuvre, l’AMO, la gestion et le référent IA. Chaque fiche affiche la durée totale, le tarif session collective du parcours complet (somme des modules obligatoires) et le prix unitaire de chaque module.',
   casUsage:
     'Les exercices s’appuient sur des documents BTP courants : DCE, devis, comptes rendus, DOE. L’IA aide à structurer et synthétiser ; la validation métier reste humaine.',
   modalites:
-    'Formations en présentiel en Île-de-France, sessions collectives ou intra dans vos locaux. Ouverture commerciale des parcours et modules en 2027 ; inscription après devis ou prise de contact.',
+    'Formations en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Ouverture commerciale des parcours et modules en 2027 ; inscription après devis ou prise de contact.',
 } as const;

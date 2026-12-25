@@ -1,7 +1,7 @@
 import { TrainingSection } from '@/components/formations/training/TrainingSection';
 
 /**
- * Sections GEO dédiées — maîtrise d’œuvre (NIV-05), réponses autonomes en tête de chaque H2.
+ * Sections GEO dédiées — maîtrise d’œuvre (IA maîtrise d’œuvre), réponses autonomes en tête de chaque H2.
  */
 export function FormationMoeNiv05GeoSections() {
   return (
@@ -99,9 +99,9 @@ export function FormationMoeNiv05GeoSections() {
           contrôle humain (prompts, modèles, tableaux) utilisable dès le lendemain sur vos dossiers.
         </p>
         <p className="mt-3">
-          Le programme couvre cinq modules en 4 heures : IA et maîtrise d’œuvre, CCTP et DPGF, analyse
+          Le programme couvre six modules en 7 heures : IA et maîtrise d’œuvre, CCTP et DPGF, analyse
           du dossier de consultation des entreprises (DCE), comptes rendus et plannings, ordres de service
-          et réserves — 70 % de pratique en présentiel en Île-de-France.
+          et réserves — 70 % de pratique en présentiel (sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux).
         </p>
       </TrainingSection>
     </>

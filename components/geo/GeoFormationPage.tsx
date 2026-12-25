@@ -148,7 +148,7 @@ export function GeoFormationPage(props: GeoFormationPageProps) {
               href={LINKS.formationIaBtpNiveau1BatimentTp}
               className="inline-flex items-center justify-center rounded-xl border-2 border-[#377CF3] px-6 py-3.5 text-base font-semibold text-[#377CF3] hover:bg-blue-50"
             >
-              Programme NIV-01
+              Programme Les bases de l’IA
             </Link>
           </div>
         </div>

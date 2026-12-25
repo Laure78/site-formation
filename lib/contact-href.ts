@@ -16,6 +16,8 @@ export type ContactDevisHrefOptions = {
   location?: string | null;
   /** Identifiant de profil non personnel (`dirigeant-pme-btp`, etc.). */
   profile?: string | null;
+  /** Date de session ISO (`YYYY-MM-DD`) — préremplit l’inscription. */
+  date?: string | null;
 };
 
 function appendEncoded(parts: string[], key: string, value: string | null | undefined): void {
@@ -34,7 +36,22 @@ export function contactDevisHref(opts: ContactDevisHrefOptions = {}): string {
   appendEncoded(parts, 'src', opts.src);
   appendEncoded(parts, 'location', opts.location);
   appendEncoded(parts, 'profile', opts.profile);
+  appendEncoded(parts, 'date', opts.date);
   return `${LINKS.contact}?${parts.join('&')}#${CONTACT_FORM_ID}`;
+}
+
+/** Inscription à une session collective datée — formation + date préremplies. */
+export function contactInscriptionSessionHref(opts: {
+  formation: string;
+  date: string;
+  src?: string | null;
+}): string {
+  return contactDevisHref({
+    objet: 'choix-formation',
+    formation: opts.formation,
+    date: opts.date,
+    src: opts.src ?? 'dates-et-lieux',
+  });
 }
 
 type SearchParamsLike = {
@@ -54,5 +71,6 @@ export function contactDevisHrefFromSearchParams(
     src: overrides.src ?? searchParams.get('src'),
     location: overrides.location ?? searchParams.get('location'),
     profile: overrides.profile ?? searchParams.get('profile'),
+    date: overrides.date ?? searchParams.get('date'),
   });
 }

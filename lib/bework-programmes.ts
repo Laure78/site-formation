@@ -7,7 +7,7 @@ import { getFormationByCode } from '@/data/formations';
 
 export const BEWORK_PROGRAMME_VERSION = 'Version 1 — septembre 2026' as const;
 
-/** Titre officiel du programme (couverture PDF) — aligné NIV-10. */
+/** Titre officiel du programme (couverture PDF) — aligné application métier BTP. */
 export const BEWORK_FORMATION_TITRE = getFormationByCode('NIV-10')!.titre;
 
 export type BeworkParcoursId = '7h' | '14h';

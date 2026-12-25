@@ -9,10 +9,16 @@ type Props = {
   rows: readonly CatalogueGridRow[];
   totalVisible: number;
   hasActiveFilters: boolean;
+  prochaineDateParSlug?: Record<string, string>;
 };
 
 /** Grille catalogue — rendu serveur (cartes dans le HTML). */
-export function FormationsCatalogueGrid({ rows, totalVisible, hasActiveFilters }: Props) {
+export function FormationsCatalogueGrid({
+  rows,
+  totalVisible,
+  hasActiveFilters,
+  prochaineDateParSlug = {},
+}: Props) {
   const countLabel = formatFormationsCatalogueGridCount(totalVisible);
 
   return (
@@ -43,7 +49,11 @@ export function FormationsCatalogueGrid({ rows, totalVisible, hasActiveFilters }
           {rows.map((row) => (
             <li key={row.key} className="min-w-0">
               {row.kind === 'ia' ? (
-                <FormationsCatalogueGridCard entry={row.entry} upcoming={row.upcoming} />
+                <FormationsCatalogueGridCard
+                  entry={row.entry}
+                  upcoming={row.upcoming}
+                  prochaineSessionLabel={prochaineDateParSlug[row.entry.slug]}
+                />
               ) : (
                 <FormationsCatalogueComplementaryCard item={row.item} />
               )}

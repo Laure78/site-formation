@@ -1,7 +1,7 @@
 /**
  * Cluster SEO — Formation IA marché public de travaux (pilier + lots).
  * Angle commande publique (RC, CCAG-Travaux, BPU/DPGF, dématérialisation, pénalités, DGD).
- * Conversion catalogue : fiche NIV-02 (`LINKS.formationAO`) — ne pas dupliquer programme/tarif.
+ * Conversion catalogue : fiche IA appels d’offres (`LINKS.formationAO`) — ne pas dupliquer programme/tarif.
  */
 import { CSFE_NOM_LIBRE } from '@/lib/csfe';
 import { LINKS } from '@/lib/internal-links';
@@ -58,7 +58,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_TRAVAUX: FormationIaMarchePublicConfig =
   pageLabel: 'Marché public de travaux',
   courseName: "L'IA appliquée aux appels d'offres BTP — marché public de travaux",
   courseDescription:
-    "Formation IA pour répondre et gérer un marché public de travaux : DCE, Go-NoGo, mémoire technique, CCAG-Travaux (repères). Session 7 h présentiel Île-de-France, Qualiopi — parcours catalogue NIV-02.",
+    "Formation IA pour répondre et gérer un marché public de travaux : DCE, Go-NoGo, mémoire technique, CCAG-Travaux (repères). Session 7 h présentiel Île-de-France, Qualiopi — parcours catalogue IA appels d’offres.",
   courseTeaches: [
     'Analyse DCE et RC de marché public de travaux',
     'Go-NoGo et lecture BPU / DPGF assistée par IA',
@@ -70,7 +70,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_TRAVAUX: FormationIaMarchePublicConfig =
   essentielItems: [
     'Angle commande publique : RC, CCAG-Travaux, BPU/DPGF, dématérialisation, pénalités, DGD.',
     'Méthode en 5 étapes + prompts — relecture humaine obligatoire avant dépôt.',
-    'Conversion catalogue : fiche NIV-02 appels d’offres (tarif et programme sur la fiche).',
+    'Conversion catalogue : fiche IA appels d’offres appels d’offres (tarif et programme sur la fiche).',
     'Présentiel Île-de-France · Qualiopi · Constructys selon éligibilité.',
   ],
   problemTitle: 'Le problème : répondre et gérer un marché public de travaux sous contrainte',
@@ -79,7 +79,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_TRAVAUX: FormationIaMarchePublicConfig =
     `Le risque n’est pas seulement de « mal rédiger » : c’est de rater un Go-NoGo, d’oublier une pièce, ou de produire un mémoire technique générique qui ne répond pas aux critères notés. L’IA grand public hallucine sur les versions de CCAG et invente des références — sans cadre, elle aggrave le risque.`,
     `La charge documentaire continue après l’attribution : ordres de service, avenants, décomptes, DGD. Sans trames et sans relecture humaine, le bureau perd du temps pendant que le chantier avance.`,
   ],
-  solutionIntro: `Chez ${MARQUE}, la formation IA pour le BTP sur l’angle marché public de travaux apprend à préparer, analyser et répondre avec des prompts cadrés — toujours avec validation métier. Le parcours catalogue associé est la fiche NIV-02 (appels d’offres) : programme, durée et tarif y sont détaillés, sans doublon sur cette page.`,
+  solutionIntro: `Chez ${MARQUE}, la formation IA pour le BTP sur l’angle marché public de travaux apprend à préparer, analyser et répondre avec des prompts cadrés — toujours avec validation métier. Le parcours catalogue associé est la fiche IA appels d’offres (appels d’offres) : programme, durée et tarif y sont détaillés, sans doublon sur cette page.`,
   solutionGuards: [
     'L’IA aide à préparer, analyser et répondre — elle ne remplace ni le chiffrage, ni la validation métier, ni le conseil juridique',
     'Sources : pièces du DCE fournies par vous ; jamais de conclusion de conformité normative ou contractuelle par l’outil seul',
@@ -171,11 +171,11 @@ Propose une structure de courrier ou de DGD (titres uniquement) : faits, pièces
   faq: [
     {
       q: "Qu’est-ce qu’une formation IA marché public de travaux ?",
-      a: 'C’est une session présentielle (Île-de-France) qui apprend à utiliser l’IA pour préparer et analyser un DCE de commande publique, structurer un Go-NoGo et un mémoire technique — sans remplacer chiffrage ni validation métier. Le programme catalogue associé est la fiche NIV-02 appels d’offres BTP (lien en tête de page).',
+      a: 'C’est une session présentielle (Île-de-France) qui apprend à utiliser l’IA pour préparer et analyser un DCE de commande publique, structurer un Go-NoGo et un mémoire technique — sans remplacer chiffrage ni validation métier. Le programme catalogue associé est la fiche IA appels d’offres appels d’offres BTP (lien en tête de page).',
     },
     {
       q: 'Quelle différence avec la page formation IA appels d’offres BTP ?',
-      a: `La <a href="${LINKS.formationIaAppelsOffresBtp}">page appels d’offres</a> couvre le process DCE / mémoire (privé et public). Ici l’angle est la <strong>commande publique</strong> : RC, CCAG-Travaux, dématérialisation, suite d’exécution. Même fiche catalogue NIV-02.`,
+      a: `La <a href="${LINKS.formationIaAppelsOffresBtp}">page appels d’offres</a> couvre le process DCE / mémoire (privé et public). Ici l’angle est la <strong>commande publique</strong> : RC, CCAG-Travaux, dématérialisation, suite d’exécution. Même fiche catalogue IA appels d’offres.`,
     },
     {
       q: 'L’IA peut-elle remplacer mon chiffrage BPU ou DPGF ?',
@@ -187,7 +187,7 @@ Propose une structure de courrier ou de DGD (titres uniquement) : faits, pièces
     },
     {
       q: 'Où trouver le tarif et le programme détaillé ?',
-      a: 'Sur la fiche catalogue NIV-02 « L’IA appliquée aux appels d’offres BTP » : durée, tarif HT / participant, prérequis Claude Pro, livrables. Cette page pilier pose l’angle commande publique ; elle ne duplique pas le programme.',
+      a: 'Sur la fiche catalogue IA appels d’offres « L’IA appliquée aux appels d’offres BTP » : durée, tarif HT / participant, prérequis Claude Pro, livrables. Cette page pilier pose l’angle commande publique ; elle ne duplique pas le programme.',
     },
     {
       q: 'Le financement Constructys est-il garanti ?',
@@ -195,7 +195,7 @@ Propose une structure de courrier ou de DGD (titres uniquement) : faits, pièces
     },
     {
       q: 'Où se déroule la formation ?',
-      a: 'Catalogue OFC : présentiel en Île-de-France (intra (dans vos locaux) ou en session collective en Île-de-France).',
+      a: 'Catalogue OFC : présentiel — sessions collectives au 61 rue de Lyon, 75012 Paris ; intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     },
   ],
   inlineLinkHrefs: [
@@ -228,7 +228,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_ETANCHEITE: FormationIaMarchePublicConfi
   pageLabel: 'Marché public étanchéité',
   courseName: "L'IA appliquée aux appels d'offres BTP — lot étanchéité",
   courseDescription:
-    "Formation IA pour répondre à un marché public d’étanchéité : DCE, DTU 43.x (repères), toiture-terrasse, EPDM/bitume, note technique. 7 h présentiel Île-de-France, Qualiopi — parcours NIV-02.",
+    "Formation IA pour répondre à un marché public d’étanchéité : DCE, DTU 43.x (repères), toiture-terrasse, EPDM/bitume, note technique. 7 h présentiel Île-de-France, Qualiopi — parcours IA appels d’offres.",
   courseTeaches: [
     'Analyse CCTP étanchéité en marché public',
     'Mémoire technique lot étanchéité / enveloppe',
@@ -243,7 +243,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_ETANCHEITE: FormationIaMarchePublicConfi
     'Lot étanchéité en commande publique : CCTP, interfaces gros œuvre, avis techniques, dépôt dématérialisé.',
     'Repères DTU 43.x, relevés, EEP, systèmes bitume / EPDM — jamais de validation normative par l’IA seule.',
     'Autorité : Laure Olivié a formé des équipes du réseau CSFE à l’usage responsable de l’IA.',
-    'Conversion : fiche NIV-02 ; quotidien métier : page formation IA étancheur.',
+    'Conversion : fiche IA appels d’offres ; quotidien métier : page formation IA étancheur.',
   ],
   problemTitle: 'Le problème du lot étanchéité en marché public',
   problemParagraphs: [
@@ -251,7 +251,7 @@ export const FORMATION_IA_MARCHE_PUBLIC_ETANCHEITE: FormationIaMarchePublicConfi
     `Le mémoire technique doit parler le langage du lot : EPDM ou bitume, EEP, protections lourdes ou légères, végétalisation éventuelle, accès en hauteur. Un texte « générique enveloppe » ne convainc pas un jury de marché public.`,
     `Sans méthode, l’équipe reformule toute la nuit avant la date limite de dépôt. L’IA non cadrée invente des numéros de DTU 43.x ou des performances de système — inacceptable en commande publique.`,
   ],
-  solutionIntro: `Cette page lot complète le hub « marché public de travaux » avec le vocabulaire étanchéité. La session catalogue reste la fiche NIV-02 (appels d’offres) : ici, nous détaillons les cas d’usage DCE / mémoire pour le lot, avec les garde-fous CSFE et DTU.`,
+  solutionIntro: `Cette page lot complète le hub « marché public de travaux » avec le vocabulaire étanchéité. La session catalogue reste la fiche IA appels d’offres (appels d’offres) : ici, nous détaillons les cas d’usage DCE / mémoire pour le lot, avec les garde-fous CSFE et DTU.`,
   solutionGuards: [
     'L’IA structure brouillons et tableaux à partir de vos pièces — elle ne valide pas un système ni un avis technique',
     'Toujours croiser fascicules DTU 43.x, CCTP et notices fabricants avant envoi',
@@ -330,7 +330,7 @@ Structure CR : zones, observations factuelles, réserves, demandes de précision
       paragraphs: [
         `La note technique (ou mémoire de méthode) doit coller aux critères du RC : moyens humains, matériel, planning, contrôles qualité, sécurité en hauteur. Travaillez section par section avec vos données réelles.`,
         `${MARQUE} est partenaire de la ${CSFE_NOM_LIBRE} pour la sensibilisation et la formation. Laure Olivié a formé des équipes du réseau CSFE à l’usage responsable de l’IA — un repère E-E-A-T fort pour les entreprises d’étanchéité en Île-de-France.`,
-        `Pour le quotidien hors marché public (devis, CR, PPSPS), voir la page métier étancheur. Pour le programme et le tarif de session, voir la fiche NIV-02 appels d’offres.`,
+        `Pour le quotidien hors marché public (devis, CR, PPSPS), voir la page métier étancheur. Pour le programme et le tarif de session, voir la fiche IA appels d’offres appels d’offres.`,
       ],
     },
   ],
@@ -342,7 +342,7 @@ Structure CR : zones, observations factuelles, réserves, demandes de précision
     },
     {
       q: 'En quoi cette page diffère de la formation IA étancheur ?',
-      a: 'La page métier étancheur couvre le quotidien (devis, CR, PPSPS). Ici, l’angle est la commande publique : DCE, mémoire, note technique, dépôt. Les deux se complètent ; la conversion catalogue reste la fiche NIV-02 appels d’offres.',
+      a: 'La page métier étancheur couvre le quotidien (devis, CR, PPSPS). Ici, l’angle est la commande publique : DCE, mémoire, note technique, dépôt. Les deux se complètent ; la conversion catalogue reste la fiche IA appels d’offres appels d’offres.',
     },
     {
       q: 'Laure Olivié a-t-elle formé la CSFE ?',
@@ -354,7 +354,7 @@ Structure CR : zones, observations factuelles, réserves, demandes de précision
     },
     {
       q: 'Où se déroule la formation et comment la financer ?',
-      a: 'Présentiel uniquement en Île-de-France. Financement OPCO possible selon éligibilité — jamais « garanti ». Tarif et programme : fiche NIV-02 ; hub cluster : formation IA marché public de travaux (liens dans le corps de page).',
+      a: 'Présentiel uniquement : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Financement OPCO possible selon éligibilité — jamais « garanti ». Tarif et programme : fiche IA appels d’offres ; hub cluster : formation IA marché public de travaux (liens dans le corps de page).',
     },
   ],
   inlineLinkHrefs: [

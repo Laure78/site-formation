@@ -121,7 +121,7 @@ const FAQ_PARIS: FAQItem[] = [
   },
   {
     q: 'Comment se passe une session intra à Paris ?',
-    a: `Une demi-journée (${DUREE_NIV01}, NIV-01) sur vos documents réels, en petit groupe, avec des prompts adaptés à vos marchés parisiens (copropriété, site occupé, AO publics locaux). Les contraintes d’accès chantier et de coordination multi-intervenants sont prises en compte dans les exercices.`,
+    a: `Une demi-journée (${DUREE_NIV01}, Les bases de l’IA) sur vos documents réels, en petit groupe, avec des prompts adaptés à vos marchés parisiens (copropriété, site occupé, AO publics locaux). Les contraintes d’accès chantier et de coordination multi-intervenants sont prises en compte dans les exercices.`,
   },
   {
     q: 'Qui peut suivre une formation ChatGPT Paris avec Laure Olivié ?',
@@ -257,7 +257,7 @@ export default function FormationIaParisPage() {
               <Link href={LINKS.formations} className={OFC_LINK} title="Catalogue formations IA pour le BTP">
                 formations IA pour le BTP
               </Link>{' '}
-              décline ces usages en sessions intra ou en session collective — organisme certifié Qualiopi ({DUREE_NIV01}, NIV-01).
+              décline ces usages en sessions intra ou en session collective — organisme certifié Qualiopi ({DUREE_NIV01}, Les bases de l’IA).
               Les équipes{' '}
               <Link href={LINKS.formationIaMaitriseOeuvre} className={OFC_LINK}>
                 maîtres d&apos;œuvre et MOE

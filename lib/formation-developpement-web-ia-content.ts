@@ -1,5 +1,5 @@
 /**
- * Contenu — formation NUM-04 / NIV-10 : créer des applications métier BTP avec l’IA.
+ * Contenu — formation application métier / application métier BTP : créer des applications métier BTP avec l’IA.
  * Formation catalogue : 14 heures sur 2 jours (2 × 7 h par journée). Tarif 14 h : grille catalogue 2027.
  */
 import { getFormationByCode, libelleEffectifFormation } from '@/data/formations';
@@ -12,7 +12,7 @@ export const DEV_WEB_IA_EFFECTIF_LABEL = libelleEffectifFormation(getFormationBy
 export const DEV_WEB_IA_PATH = LINKS.formationDeveloppementWebIaSansCoder;
 export const DEV_WEB_IA_CODE = 'NIV-10' as const;
 
-/** Intitulé officiel catalogue / Qualiopi — aligné `data/formations.ts` (NIV-10 / NUM-04). */
+/** Intitulé officiel catalogue / Qualiopi — aligné `data/formations.ts` (application métier BTP / application métier). */
 export const DEV_WEB_IA_FORMATION_TITRE = 'Créer et héberger une application métier BTP avec l’IA' as const;
 
 /** Menus et libellés courts (catalogue, navigation, breadcrumb, footer). */
@@ -118,10 +118,10 @@ export const DEV_WEB_IA_HERO_FACTS = [
   'Aucune compétence en programmation requise',
 ] as const;
 
-/** Durée affichée fiche, hero et infos pratiques — alignée `data/formations.ts` (NIV-10). */
+/** Durée affichée fiche, hero et infos pratiques — alignée `data/formations.ts` (application métier BTP). */
 export const DEV_WEB_IA_DUREE_AFFICHAGE = '14 heures — 2 jours' as const;
 
-/** Durée courte catalogue / cartes — alignée `data/formations.ts` (NIV-10). */
+/** Durée courte catalogue / cartes — alignée `data/formations.ts` (application métier BTP). */
 export const DEV_WEB_IA_DUREE_COURTE = '14 h' as const;
 
 export const DEV_WEB_IA_CTA_PRIMARY_LABEL = 'Construire mon projet d’outil BTP' as const;
@@ -300,7 +300,7 @@ export const DEV_WEB_IA_OBJECTIFS = [
   'Définir une feuille de route pour poursuivre le projet après la formation',
 ] as const;
 
-/** Modules programme NIV-10 — source programmes-ofc-2026-10-17.json */
+/** Modules programme application métier BTP — source programmes-ofc-2026-10-17.json */
 export const DEV_WEB_IA_PROGRAM_MODULES = [
   {
     title: 'Module 1 — Cadrer et préparer son projet — 1 h 15',

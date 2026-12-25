@@ -34,6 +34,7 @@ import {
   libelleParticipant,
 } from '@/lib/simulateur-cout/money';
 import {
+  apldEtHorsBudgetAutorises,
   budgetOpcoDejaUtiliseAutorise,
   SIMULATEUR_ACTIVITES,
   SIMULATEUR_EFFECTIFS_ENTREPRISE,
@@ -42,6 +43,7 @@ import {
   SIMULATEUR_CAPACITE_MAX,
   tarifCentimesParticipantPourDuree,
 } from '@/lib/simulateur-cout/tarifs-format';
+import type { OpcoPecReglage, OpcoPecRegle } from '@/lib/opco-pec/types';
 import type {
   SimulateurActivite,
   SimulateurDureeHeures,
@@ -59,6 +61,8 @@ type Props = {
   initialSlug?: string | null;
   headingLevel?: 'h1' | 'h2';
   showTitle?: boolean;
+  opcoRegles?: readonly OpcoPecRegle[];
+  opcoReglage?: OpcoPecReglage;
 };
 
 function dureeLabel(heures: number | null): string {
@@ -80,7 +84,9 @@ function ResultatPanel({
   resultat: SimulateurResultat;
   liveMessage: string;
 }) {
-  const aideEstimee = resultat.aide.statut === 'estimee' && resultat.aide.aideCentimes != null;
+  const aideEstimee =
+    (resultat.aide.statut === 'estimee' || resultat.aide.statut === 'a_confirmer_delegation') &&
+    resultat.aide.aideCentimes != null;
   const montrerOpco =
     resultat.budgetDisponible &&
     resultat.activite != null &&
@@ -151,6 +157,21 @@ function ResultatPanel({
               {formatEuroHtFromCentimes(resultat.aide.resteAChargeCentimes ?? 0)}
             </p>
           )}
+          {resultat.aide.remunerationCentimes != null && resultat.aide.remunerationCentimes > 0 ? (
+            <p>
+              Participation à la rémunération (à part, ne réduit pas le reste à charge) : jusqu’à{' '}
+              {formatEuroHtFromCentimes(resultat.aide.remunerationCentimes)}
+            </p>
+          ) : null}
+          {resultat.aide.fraisAnnexesCentimes != null ? (
+            <p>
+              Frais annexes :{' '}
+              {resultat.aide.fraisAnnexesCentimes > 0
+                ? formatEuroHtFromCentimes(resultat.aide.fraisAnnexesCentimes)
+                : 'non applicables à cette action'}
+            </p>
+          ) : null}
+          {resultat.aide.message ? <p>{resultat.aide.message}</p> : null}
           {resultat.aide.formule ? (
             <details className="mt-2 text-sm text-[#334155]">
               <summary className="cursor-pointer font-semibold text-[#0b1f4d]">
@@ -238,6 +259,8 @@ export function FormationCostCalculator({
   initialSlug = null,
   headingLevel = 'h2',
   showTitle = true,
+  opcoRegles,
+  opcoReglage,
 }: Props) {
   const reactId = useId();
   const initialProgramme = initialSlug
@@ -256,6 +279,11 @@ export function FormationCostCalculator({
   const [effectifEntreprise, setEffectifEntreprise] =
     useState<SimulateurEffectifEntreprise | null>(null);
   const [budgetOpcoSaisie, setBudgetOpcoSaisie] = useState('0');
+  const [dateDebutFormation, setDateDebutFormation] = useState('2027-01-15');
+  const [apldR, setApldR] = useState(false);
+  const [horsBudgetConstructys, setHorsBudgetConstructys] = useState<'inconnu' | 'oui' | 'non'>(
+    'inconnu',
+  );
   const [shareOpen, setShareOpen] = useState(false);
   const [simulateurActif, setSimulateurActif] = useState(false);
   const [resultatVisible, setResultatVisible] = useState(false);
@@ -288,6 +316,12 @@ export function FormationCostCalculator({
     activite,
     effectifEntreprise,
     budgetOpcoDejaUtiliseHt: budgetOpcoDejaUtiliseAutorise(activite) ? budgetOpcoSaisie : 0,
+    dateDebutFormation,
+    apldR,
+    horsBudgetConfirmeParConstructys:
+      horsBudgetConstructys === 'inconnu' ? null : horsBudgetConstructys === 'oui',
+    opcoRegles,
+    opcoReglage,
   });
 
   useEffect(() => {
@@ -599,6 +633,18 @@ export function FormationCostCalculator({
                 {SIMULATEUR_OPCO_TITRE}
               </legend>
               <div className="mt-3">
+                <label htmlFor={`${reactId}-date-debut`} className="text-sm font-medium text-[#0b1f4d]">
+                  Date de début de la formation
+                </label>
+                <input
+                  id={`${reactId}-date-debut`}
+                  type="date"
+                  className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
+                  value={dateDebutFormation}
+                  onChange={(event) => setDateDebutFormation(event.target.value)}
+                />
+              </div>
+              <div className="mt-3">
                 <label htmlFor={`${reactId}-activite`} className="text-sm font-medium text-[#0b1f4d]">
                   Activité
                 </label>
@@ -660,6 +706,36 @@ export function FormationCostCalculator({
                       }
                     }}
                   />
+                </div>
+              ) : null}
+              {apldEtHorsBudgetAutorises(activite, effectifEntreprise).apld ? (
+                <label className="mt-3 flex items-start gap-2 text-sm text-[#0b1f4d]">
+                  <input
+                    type="checkbox"
+                    className="mt-1"
+                    checked={apldR}
+                    onChange={(event) => setApldR(event.target.checked)}
+                  />
+                  Accord APLD-R validé ou document unilatéral homologué
+                </label>
+              ) : null}
+              {apldEtHorsBudgetAutorises(activite, effectifEntreprise).horsBudget ? (
+                <div className="mt-3">
+                  <label htmlFor={`${reactId}-hors-budget`} className="text-sm font-medium text-[#0b1f4d]">
+                    Constructys a-t-il déjà accepté le hors budget transition numérique ?
+                  </label>
+                  <select
+                    id={`${reactId}-hors-budget`}
+                    className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
+                    value={horsBudgetConstructys}
+                    onChange={(event) =>
+                      setHorsBudgetConstructys(event.target.value as 'inconnu' | 'oui' | 'non')
+                    }
+                  >
+                    <option value="inconnu">Je ne sais pas — calcul dans le budget annuel</option>
+                    <option value="non">Non</option>
+                    <option value="oui">Oui, accord écrit Constructys</option>
+                  </select>
                 </div>
               ) : null}
               <p className="mt-3 text-xs leading-relaxed text-[#64748b]">{SIMULATEUR_OPCO_AIDE_SALARIES}</p>

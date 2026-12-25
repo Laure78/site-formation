@@ -28,7 +28,7 @@ const CATALOGUE_VISUEL = getFormationCatalogueVisuel('NIV-10');
 
 const FACT_ICONS = [Clock, MapPin, Users, Code2] as const;
 
-/** Hero NIV-10 — outil métier BTP sur mesure avec l’IA, sans coder. */
+/** Hero application métier BTP — outil métier BTP sur mesure avec l’IA, sans coder. */
 export function CatalogueFormationDevWebHero() {
   return (
     <section

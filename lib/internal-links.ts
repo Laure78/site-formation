@@ -5,7 +5,7 @@
  * @see docs/seo/netlinking-audit-2026-04-10.md
  */
 
-/** Programme PDF NIV-02 — fichier unique (alias catalogue + fiche détaillée AO). */
+/** Programme PDF IA appels d’offres — fichier unique (alias catalogue + fiche détaillée AO). */
 export const PDF_PROGRAMME_NIV02_AO_BTP =
   '/programmes/Programme_NIV-02_IA_Appels_offres_BTP_7h.pdf' as const;
 
@@ -163,67 +163,67 @@ export const LINKS = {
   formationIaBtpNiveau1BatimentTp: '/formations/ia-batiment-travaux-publics',
   /** Niveau 2 — appels d'offre BTP (programme PDF) — alias historique « AO » */
   formationAO: '/formations/ia-appels-offre-btp',
-  /** NIV-03 — conduite de travaux & suivi chantier (catalogue) */
+  /** IA conduite de travaux — conduite de travaux & suivi chantier (catalogue) */
   formationConduiteTravauxSuiviChantier: '/formations/ia-conduite-travaux-suivi-chantier',
   pdfProgrammeConduiteTravauxNiv03:
     '/programmes/Programme_NIV-03_IA_Conduite_de_travaux_7h.pdf',
   /**
-   * @deprecated Hub `/parcours/applications-metier-btp` — 301 → NIV-10.
+   * @deprecated Hub `/parcours/applications-metier-btp` — 301 → application métier BTP.
    * Préférer `formationDeveloppementWebIaSansCoder`.
    */
   parcoursApplicationsMetierBtp: '/formations/developpement-web-ia-sans-coder',
   /**
-   * @deprecated NIV-06 retiré du catalogue — 301 → NIV-10.
+   * @deprecated application métier retiré du catalogue — 301 → application métier BTP.
    * Préférer `formationDeveloppementWebIaSansCoder`.
    */
   formationApplicationMetierBtpNiveau1: '/formations/developpement-web-ia-sans-coder',
-  /** @deprecated NIV-07 — 301 → NIV-10 */
+  /** @deprecated application métier — 301 → application métier BTP */
   formationApplicationMetierBtpNiveau2: '/formations/developpement-web-ia-sans-coder',
-  /** @deprecated NIV-08 — 301 → NIV-10 */
+  /** @deprecated application métier — 301 → application métier BTP */
   formationApplicationMetierBtpNiveau3: '/formations/developpement-web-ia-sans-coder',
   /**
-   * @deprecated Ancienne fiche Cursor — 301 → NIV-10.
+   * @deprecated Ancienne fiche Cursor — 301 → application métier BTP.
    * Ne pas utiliser dans les nouveaux liens internes.
    */
   formationCursorBtp: '/formations/developpement-web-ia-sans-coder',
-  /** Landing thématique — études de prix et chiffrage (fiche catalogue : NIV-02) */
+  /** Landing thématique — études de prix et chiffrage (fiche catalogue : IA appels d’offres) */
   formationIaEtudesPrixChiffrageBtp: '/formations/ia-etudes-prix-chiffrage-btp',
-  /** NIV-04 — Maîtriser Claude AI pour le BTP (catalogue) */
+  /** Maîtriser Claude AI — Maîtriser Claude AI pour le BTP (catalogue) */
   formationMaitriserClaudeAiBtp: '/formations/maitriser-claude-ai-btp',
   pdfProgrammeMaitriserClaudeBtpNiv04:
     '/programmes/Programme_NIV-04_Maitriser_Claude_AI_BTP_7h.pdf',
-  /** NIV-05 — L'IA au service des maîtres d'œuvre (catalogue) */
+  /** IA maîtrise d’œuvre — L'IA au service des maîtres d'œuvre (catalogue) */
   formationIaMaitriseOeuvre: '/formations/ia-maitrise-oeuvre',
   pdfProgrammeIaMaitriseOeuvre:
     '/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf',
-  /** NIV-12 — IA et maîtrise d'œuvre : CCTP, DPGF, CR et plannings (catalogue, 4 h) */
+  /** IA maîtrise d’œuvre — IA et maîtrise d'œuvre : CCTP, DPGF, CR et plannings (catalogue, 7 h) */
   formationIaMaitriseOeuvreCctpDpgf: '/formations/ia-maitrise-oeuvre-cctp-dpgf',
   pdfProgrammeIaMaitriseOeuvreCctpDpgf:
     '/formations/ia-maitrise-oeuvre-cctp-dpgf/programme_OFC_NIV-12_IA_MOE_CCTP_DPGF_20261104.pdf',
-  /** NIV-11 — L'IA au service de l'assistance à maîtrise d'ouvrage (catalogue) */
+  /** IA assistance à maîtrise d’ouvrage — L'IA au service de l'assistance à maîtrise d'ouvrage (catalogue) */
   formationIaAssistanceMaitriseOuvrage: '/formations/ia-assistance-maitrise-ouvrage',
   pdfProgrammeIaAssistanceMaitriseOuvrage:
     '/programmes/Programme_NIV-11_IA_Assistance_maitrise_ouvrage_7h.pdf',
-  /** NIV-13 — Agents IA autonomes (Make) pour le BTP — approfondi 14 h */
+  /** agents IA — Agents IA autonomes (Make) pour le BTP — approfondi 14 h */
   formationAgentsIaAutonomesBtp: '/formations/agents-ia-autonomes-btp',
   pdfProgrammeAgentsIaBtpNiv13:
     '/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf',
-  /** NIV-14 — Automatiser ses tâches avec l’IA dans le BTP — Make · 14 h */
+  /** automatisation IA — Automatiser ses tâches avec l’IA dans le BTP — Make · 14 h */
   formationAutomatiserTachesIaBtp: '/formations/automatiser-ses-taches-ia-btp',
   pdfProgrammeAutomatiserTachesIaBtp:
     '/programmes/Programme_NIV-14_Automatiser_taches_IA_BTP_14h.pdf',
-  /** NIV-09 — Créer des assistants IA personnalisés pour le BTP (catalogue) */
+  /** assistants IA personnalisés — Créer des assistants IA personnalisés pour le BTP (catalogue) */
   formationAssistantsIaPersonnalisesBtp: '/formations/assistants-ia-personnalises-btp',
   pdfProgrammeAssistantsIaPersonnalisesBtp:
     '/programmes/Programme_NIV-09_Assistants_IA_entreprise_batiment_7h.pdf',
   /** @deprecated Alias — préférer formationAssistantsIaPersonnalisesBtp */
   formationAssistantsIaPersonnalisesBtpLegacy: '/formations/assistants-ia-personnalises-btp',
-  /** NIV-10 — Créer des applications métier BTP avec l’IA */
+  /** application métier BTP — Créer des applications métier BTP avec l’IA */
   formationDeveloppementWebIaSansCoder: '/formations/developpement-web-ia-sans-coder',
   /** Programme 7 h — variante / sessions confirmées / archives. */
   pdfProgrammeDeveloppementWebIaSansCoder:
     '/formations/developpement-web-ia-sans-coder/programme_OFC_NIV-10_Applications_metier_BTP_IA_20261017.pdf',
-  /** Programme 14 h — référence catalogue NIV-10 (2 × 7 h). */
+  /** Programme 14 h — référence catalogue application métier BTP (2 × 7 h). */
   pdfProgrammeDeveloppementWebIaSansCoder14h:
     '/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf',
   pdfProgrammeIaBtpNiveau1BatimentTp:
@@ -386,7 +386,7 @@ export const LINKS = {
   formationIaMaconPaysagisteBtp: '/formation-ia-macon-paysagiste-btp',
   /** Canonique SEO — formation IA conducteur de travaux */
   formationIaConducteurTravauxLanding: '/formation-ia-conducteur-de-travaux',
-  /** Landing catalogue PME (hors les sessions catalogue NIV-01 à NIV-08) */
+  /** Landing catalogue PME (hors les sessions catalogue Les bases de l’IA à application métier) */
   /** @deprecated 301 → `formationIaDirigeantPmeBtp` */
   formationPmeBtp: '/formation-ia-dirigeant-pme-btp',
 
@@ -447,6 +447,7 @@ export const LINKS = {
   adminFormateursProgrammes: '/admin/formateurs/programmes',
   adminFormateursSupports: '/admin/formateurs/supports',
   adminKitsFormateurs: '/admin/kits-formateurs',
+  adminPecOpco: '/admin/pec-opco',
   adminFormateursPlanning: '/admin/formateurs/planning',
   adminFormateursQualite: '/admin/formateurs/qualite',
   adminMonEspace: '/admin/mon-espace',
@@ -664,7 +665,7 @@ export const LINKS = {
   /** AO BTP — landing SEO cluster (fiche catalogue : `formationAO`) */
   repondreAoLanding: '/formations/ia-appels-offre-btp',
   /**
-   * Alias historique analyse CCTP/DCE → fiche catalogue NIV-02.
+   * Alias historique analyse CCTP/DCE → fiche catalogue IA appels d’offres.
    * L’ancienne URL `/formations/formation-ia-cctp-analyse-dce-btp` redirige en 308.
    */
   formationIaAnalyseCctp: '/formations/ia-appels-offre-btp',
@@ -767,7 +768,7 @@ export const LINKS = {
   /** Tuto — skill Claude pour la maîtrise d'œuvre */
   blogTutoSkillClaudeMaitriseOeuvre: '/blog/tuto-skill-claude-maitrise-oeuvre',
   /**
-   * @deprecated Alias → formationAO (NIV-02). Ancienne fiche CCTP supprimée (301/308).
+   * @deprecated Alias → formationAO (IA appels d’offres). Ancienne fiche CCTP supprimée (301/308).
    * Conservé pour éviter de casser les imports ; préférer `formationAO`.
    */
   formationIaCctpAnalyseDceBtp: '/formations/ia-appels-offre-btp',

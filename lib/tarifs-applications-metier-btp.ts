@@ -1,6 +1,6 @@
 /**
  * Tarifs — parcours « Applications métier BTP avec l’IA » (7 h / niveau).
- * Forfaits historiques (7 h / niveau) — parcours retiré ; catalogue public : NIV-10 (14 h, 620 € HT / participant).
+ * Forfaits historiques (7 h / niveau) — parcours retiré ; catalogue public : application métier BTP (14 h, 620 € HT / participant).
  */
 
 export type ApplicationMetierBtpTarifKey =

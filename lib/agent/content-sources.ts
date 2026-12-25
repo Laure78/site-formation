@@ -30,7 +30,7 @@ const BASE_URL = SITE_CONFIG.url;
 
 // Formations (données statiques du site)
 const FORMATIONS_DATA = [
-  { path: '/formations', title: 'Catalogue formations IA appliquées au bâtiment', desc: `Sessions ${SESSION_DUREE_LIBELLE} : ${libelleTarifsDualCourt(4)}. ${MODALITE_FORMATIONS_PRESENTIEL} Qualiopi. ${FINANCEMENT_FORMULATION_COURTE}` },
+  { path: '/formations', title: 'Catalogue formations IA appliquées au bâtiment', desc: `Sessions 4 h, 7 h ou 14 h : ${libelleTarifsDualCourt(4)}, ${libelleTarifsDualCourt(7)}, ${libelleTarifsDualCourt(14)}. ${MODALITE_FORMATIONS_PRESENTIEL} Qualiopi. ${FINANCEMENT_FORMULATION_COURTE}` },
   {
     path: '/formations/ia-batiment-travaux-publics',
     title: 'Les bases de l’IA pour les professionnels du BTP',
@@ -50,15 +50,15 @@ const PAGES_DATA: { path: string; title: string; content: string }[] = [
     content: `Interventions réseau FFB (Grand Paris, Île-de-France Est et Ouest) et ${CSFE_NOM_LIBRE}. Modules : prompts métier, mémoires techniques, CCTP/DCE, comptes rendus chantier, devis et mails. Objectifs : autonomie sur les prompts, RGPD, validation métier. Bénéfices : gain de temps, Constructys, Qualiopi.`,
   },
   { path: '/contact', title: 'Contact', content: `Contact : ${SITE_CONFIG.email}. Laure Olivié, ${siteAdresseLigne()}.` },
-  { path: '/prendre-rdv', title: 'Prendre rendez-vous', content: 'Réservez un échange de 15 minutes, visio ou téléphone. Créneau sur l’agenda du site (rendez-vous découverte).' },
-  { path: '/financement-constructys-formation-ia-btp', title: 'Financement formation IA OPCO Constructys', content: `Sessions ${SESSION_DUREE_LIBELLE} : ${libelleTarifsDualCourt(4)}. Prise en charge partielle OPCO Constructys selon barèmes et éligibilité. Qualiopi. eGestion, délais 15 jours.` },
+  { path: '/prendre-rdv', title: 'Prendre rendez-vous', content: 'Réservez un échange de 15 minutes, par téléphone. Créneau sur l’agenda du site (rendez-vous découverte).' },
+  { path: '/financement-constructys-formation-ia-btp', title: 'Financement formation IA OPCO Constructys', content: `Sessions 4 h, 7 h ou 14 h. L’entreprise monte et dépose son dossier. OFC fournit le devis, le programme et les justificatifs. Prise en charge partielle OPCO Constructys selon barèmes et éligibilité. Qualiopi. eGestion, délais 15 jours.` },
   { path: '/financement-constructys-formation-ia-btp', title: 'Financement Constructys', content: 'OPCO Constructys finance les formations BTP. Plan de développement des compétences. Prise en charge selon barèmes et éligibilité (plafonds détaillés sur cette page).' },
   { path: '/formations/ia-batiment-travaux-publics', title: 'ChatGPT pour entreprises BTP', content: 'Formation ChatGPT pour dirigeants et équipes du bâtiment et des travaux publics. Devis, emails, CR chantier. 4h pratiques.' },
   {
     path: '/formations/ia-appels-offre-btp',
     title: "Formation IA appels d'offres BTP — DCE et mémoire technique",
     content:
-      `Landing SEO BTP-02 : analyser un DCE avec l'IA, mémoire technique, prompts, financement Constructys, méthode en 5 étapes. Laure Olivié, Qualiopi, +$Lien vers la fiche /formations/ia-appels-offre-btp.`,
+      `Landing SEO IA appels d’offres : analyser un DCE avec l'IA, mémoire technique, prompts, financement Constructys, méthode en 5 étapes. Laure Olivié, Qualiopi, +$Lien vers la fiche /formations/ia-appels-offre-btp.`,
   },
   { path: '/ia-devis-batiment', title: 'IA devis automatique bâtiment', content: 'IA devis automatique bâtiment : prompts, trames, formation éligible à un financement OPCO, selon éligibilité. Gain de temps sur chiffrages.' },
   {

@@ -74,7 +74,7 @@ export const MAPPING_LEGACY_VERS_2027: readonly LegacyOfferMapping[] = [
     nouveauCode: 'NUM-04',
     urlRetenue: '/formations/developpement-web-ia-sans-coder',
     action: 'renommer-et-mettre-a-jour',
-    notes: 'NUM-04 · seul niveau 3 du référentiel — 14 h / 620 € HT. Effectif 6–12.',
+    notes: 'NUM-04 · seul niveau 3 du référentiel — 14 h / 620 € HT. Effectif 5–12.',
   },
   {
     legacyCode: 'NIV-06',

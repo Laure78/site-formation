@@ -116,7 +116,7 @@ export function BookingWidget({
   const [entreprise, setEntreprise] = useState('');
   const [fonction, setFonction] = useState('');
   const [telephone, setTelephone] = useState('');
-  const [typeRdv, setTypeRdv] = useState<'visio' | 'telephone'>('visio');
+  const typeRdv = 'telephone' as const;
   const [ville, setVille] = useState('');
   const [personnes, setPersonnes] = useState('');
   const [notes, setNotes] = useState('');
@@ -213,8 +213,8 @@ export function BookingWidget({
       }
       return;
     }
-    if (typeRdv === 'telephone' && !telephone.trim()) {
-      setError('Merci d’indiquer un numéro de téléphone pour un rendez-vous par téléphone.');
+    if (!telephone.trim()) {
+      setError('Merci d’indiquer un numéro de téléphone pour le rendez-vous.');
       return;
     }
     setSubmitting(true);
@@ -307,7 +307,7 @@ export function BookingWidget({
         </div>
         <div>
           <dt className="inline text-slate-500">Lieu : </dt>
-          <dd className="inline">{typeRdv === 'telephone' ? 'Téléphone' : 'Visio Google Meet'}</dd>
+          <dd className="inline">Téléphone</dd>
         </div>
         {mode === 'book' ? (
           <div>
@@ -504,39 +504,12 @@ export function BookingWidget({
         Fonction (facultatif)
         <input maxLength={80} value={fonction} onChange={(e) => setFonction(e.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-slate-200 px-3" />
       </label>
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium text-slate-900">Mode du rendez-vous</legend>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            aria-pressed={typeRdv === 'visio'}
-            onClick={() => setTypeRdv('visio')}
-            className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${
-              typeRdv === 'visio'
-                ? 'border-[#377CF3] bg-[#377CF3] text-white'
-                : 'border-slate-200 bg-white text-slate-800'
-            }`}
-          >
-            Visio
-          </button>
-          <button
-            type="button"
-            aria-pressed={typeRdv === 'telephone'}
-            onClick={() => setTypeRdv('telephone')}
-            className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${
-              typeRdv === 'telephone'
-                ? 'border-[#377CF3] bg-[#377CF3] text-white'
-                : 'border-slate-200 bg-white text-slate-800'
-            }`}
-          >
-            Téléphone
-          </button>
-        </div>
-      </fieldset>
+      <p className="text-sm text-slate-700">Le rendez-vous se fait par téléphone, au numéro indiqué.</p>
       <label className="block text-sm">
-        Téléphone {typeRdv === 'telephone' ? '(obligatoire)' : '(facultatif)'}
+        Téléphone (obligatoire)
         <input
-          required={typeRdv === 'telephone'}
+          required
+          type="tel"
           maxLength={30}
           value={telephone}
           onChange={(e) => setTelephone(e.target.value)}

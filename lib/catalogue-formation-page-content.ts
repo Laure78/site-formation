@@ -165,7 +165,7 @@ export type CatalogueFormationPageContent = {
   priceLabelOverride?: { inter: string; intra: string };
   /** Remplace la bandeau TrainingQuickFacts par défaut (tarifs 7 h / 14 h, etc.). */
   quickFactsOverride?: readonly { label: string; value: string }[];
-  /** Passerelle vers NIV-10 — masquer sur la fiche BeWork elle-même. */
+  /** Passerelle vers application métier BTP — masquer sur la fiche BeWork elle-même. */
   showBeworkPasserelle?: boolean;
   /** Lien retour vers la landing SEO associée (maillage fiche ↔ landing). */
   seoLandingLink?: { href: string; label: string };
@@ -288,7 +288,7 @@ const NIV_01: CatalogueFormationPageContent = {
 const NIV_02: CatalogueFormationPageContent = {
   programmeRef: 'NIV-02',
   parcoursKind: 'usages-ia-btp',
-  levelBadgeLabel: `NUM-02 · Appels d’offres · ${formationDureeAfficheeParNiveau(2)} (1 journée)`,
+  levelBadgeLabel: `Appels d’offres · ${formationDureeAfficheeParNiveau(2)} (1 journée)`,
   heroPublicLine:
     'Bases de l’IA générative requises. Abonnement professionnel à l’outil utilisé pendant la session (non inclus dans le tarif).',
   heroFacts: [
@@ -778,7 +778,7 @@ const NIV_10: CatalogueFormationPageContent = {
     { iaAide: 'Aider à sauvegarder et documenter', validation: 'Garder la responsabilité du projet' },
   ],
   interExtraBullets: [`Session collective — 14 heures — 2 jours, ${DEV_WEB_IA_EFFECTIF_LABEL}`],
-  intraExtraBullets: ['Session intra en présentiel dans vos locaux en Île-de-France'],
+  intraExtraBullets: ['Session intra en présentiel dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux'],
   publicPrerequisites: [
     {
       title: 'Prérequis',
@@ -803,10 +803,10 @@ const NIV_13: CatalogueFormationPageContent = {
   parcoursKind: 'usages-ia-btp',
   levelBadgeLabel: 'Niveau 3 · Approfondi',
   heroPublicLine:
-    'Présentiel en sessions collectives (Paris 12e) ou intra-entreprise dans les locaux de l’entreprise — Île-de-France · 14 h sur 2 jours, dont 10 h de pratique.',
+    'Présentiel en sessions collectives (Paris 12e) ou intra-entreprise dans les locaux de l’entreprise — Île-de-France et, sur demande, Rennes, Nantes, Lyon et Bordeaux · 14 h sur 2 jours, dont 10 h de pratique.',
   heroFacts: [
     '14 h sur 2 jours (dont 10 h de pratique)',
-    'Présentiel en session collective et intra — Île-de-France',
+    'Présentiel en session collective (Paris 12e) et intra — Île-de-France et métropoles sur demande',
     'Make · Claude Code ou Codex',
     'Prototype testé en atelier',
   ],
@@ -1024,11 +1024,11 @@ const NIV_09: CatalogueFormationPageContent = {
   programModules: programmeModulesFromOfc('NIV-09'),
   pdfHref: LINKS.pdfProgrammeAssistantsIaPersonnalisesBtp,
   interExtraBullets: [
-    'Sessions collectives en Île-de-France',
+    SITE_INTER_LIEU,
     `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV09_HT)}, sous réserve de validation fiscale (${MENTIONS_TVA_REGIMES_COURT})`,
   ],
   intraExtraBullets: [
-    'Intra-entreprise : dans vos locaux en Île-de-France',
+    'Intra-entreprise : dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux',
     `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV09_HT)}, même grille qu’en session collective (${MENTIONS_TVA_REGIMES_COURT})`,
   ],
   iaLimits: [
@@ -1051,13 +1051,13 @@ const NIV_09: CatalogueFormationPageContent = {
   ],
   instructorTitle: 'Laure Olivié — formatrice IA spécialisée BTP',
   instructorBody:
-    `${siteExperienceBtpLong()}, ancienne dirigeante d’ALIA BTP (travaux publics). Formatrice certifiée Qualiopi, instructrice LinkedIn Learning. Elle conçoit et anime cette session en présentiel en Île-de-France.`,
+    `${siteExperienceBtpLong()}, ancienne dirigeante d’ALIA BTP (travaux publics). Formatrice certifiée Qualiopi, instructrice LinkedIn Learning. Elle conçoit et anime cette session en présentiel (sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux).`,
   hideHeroEnBref: true,
   finalCta: {
     ...DEFAULT_FINAL_CTA,
     title: 'Construisons votre assistant sur mesure',
     description:
-      `${SITE_INTER_LIEU} ou format intra en Île-de-France. Prise en charge OPCO possible selon éligibilité — places limitées à 12 participants.`,
+      `${SITE_INTER_LIEU} ou format intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Prise en charge OPCO possible selon éligibilité — places limitées à 12 participants.`,
     secondaryLabel: 'Télécharger le programme',
     secondaryHref: LINKS.pdfProgrammeAssistantsIaPersonnalisesBtp,
     note: undefined,
@@ -1074,7 +1074,7 @@ const NIV_11: CatalogueFormationPageContent = {
     `${formationDureeAfficheeParNiveau(2)} (1 journée)`,
     '70 % de pratique',
     '5 modules AMO opérationnels',
-    `${SITE_INTER_LIEU_COURT} ou intra en Île-de-France`,
+    `${SITE_INTER_LIEU_COURT} ou intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux`,
   ],
   quickFactsLevel: 'Niveau 2',
   practiceShare: '70 %',
@@ -1138,7 +1138,7 @@ const NIV_11: CatalogueFormationPageContent = {
   ],
   intraExtraBullets: [
     `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} — exonération de TVA, art. 261-4-4°-a du CGI`,
-    'Journée dans vos locaux en Île-de-France, sur vos consultations',
+    'Journée dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux, sur vos consultations',
   ],
   interExtraBullets: [
     `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}, sous réserve d’une session collective ouverte`,

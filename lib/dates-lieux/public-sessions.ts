@@ -10,6 +10,8 @@ import { getPublishedFormations } from '@/lib/formation-catalogue-visibility';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { datesLieuxNiveauFilterLabel } from '@/lib/dates-lieux/niveau';
+import { calendarDateParis, isSessionDateUpcoming } from '@/lib/dates-lieux/session-calendar';
+import { SESSIONS_COLLECTIVES_ADRESSE } from '@/lib/service-areas';
 import type { DatesLieuxOnDemandRow, DatesLieuxSessionRow } from '@/lib/dates-lieux/types';
 
 type TrainingPublicRow = {
@@ -71,10 +73,14 @@ async function loadTrainingOpsPublicSessions(): Promise<DatesLieuxSessionRow[]> 
       .order('starts_on', { ascending: true });
 
     if (error) {
-      if (error.code === '42P01' || error.message.includes('does not exist')) {
-        return [];
+      const missing =
+        error.code === '42P01' ||
+        error.message.includes('does not exist') ||
+        error.message.includes('schema cache') ||
+        error.message.includes('Could not find the table');
+      if (!missing) {
+        console.error('[dates-lieux] training_sessions_catalogue_public', error.message);
       }
-      console.error('[dates-lieux] training_sessions_catalogue_public', error.message);
       return [];
     }
 
@@ -83,6 +89,7 @@ async function loadTrainingOpsPublicSessions(): Promise<DatesLieuxSessionRow[]> 
       const code = raw.catalogue_code?.trim();
       if (!code) continue;
       const dateIso = raw.starts_on;
+      if (!isSessionDateUpcoming(dateIso)) continue;
       const enrolled = raw.enrolled_count ?? 0;
       const max = raw.max_participants;
       const isFull = max != null && max > 0 && enrolled >= max;
@@ -90,9 +97,9 @@ async function loadTrainingOpsPublicSessions(): Promise<DatesLieuxSessionRow[]> 
         id: `ops-${raw.id}`,
         source: 'training_ops',
         scheduleText: raw.schedule_text,
-        city: raw.location_city,
-        departmentCode: raw.department_code,
-        address: raw.location_address,
+        city: raw.location_city ?? 'Paris',
+        departmentCode: raw.department_code ?? '75',
+        address: raw.location_address ?? SESSIONS_COLLECTIVES_ADRESSE,
         maxParticipants: max,
         enrolledCount: enrolled,
         isFull,
@@ -108,7 +115,7 @@ async function loadTrainingOpsPublicSessions(): Promise<DatesLieuxSessionRow[]> 
 }
 
 async function loadLmsCourseSessions(): Promise<DatesLieuxSessionRow[]> {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = calendarDateParis();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from('courses')
@@ -127,6 +134,7 @@ async function loadLmsCourseSessions(): Promise<DatesLieuxSessionRow[]> {
     const formation = getPublishedFormations().find((f) => f.slug === slug);
     if (!formation) continue;
     const dateIso = String(course.session_ends_on);
+    if (!isSessionDateUpcoming(dateIso)) continue;
     rows.push({
       id: `lms-${course.id}`,
       source: 'course_lms',
@@ -140,9 +148,9 @@ async function loadLmsCourseSessions(): Promise<DatesLieuxSessionRow[]> {
       tarifParticipantHt: formation.tarifParticipantHt ?? 0,
       sessionDate: dateIso,
       scheduleText: formation.horaires ?? null,
-      city: null,
-      departmentCode: null,
-      address: null,
+      city: 'Paris',
+      departmentCode: '75',
+      address: SESSIONS_COLLECTIVES_ADRESSE,
       maxParticipants: formation.effectifMax,
       enrolledCount: 0,
       isFull: false,
@@ -174,7 +182,7 @@ function dedupeSessions(rows: DatesLieuxSessionRow[]): DatesLieuxSessionRow[] {
 
 export async function loadDatesLieuxConfirmedSessions(): Promise<DatesLieuxSessionRow[]> {
   const [ops, lms] = await Promise.all([loadTrainingOpsPublicSessions(), loadLmsCourseSessions()]);
-  return dedupeSessions([...ops, ...lms]);
+  return dedupeSessions([...ops, ...lms]).filter((row) => isSessionDateUpcoming(row.sessionDate));
 }
 
 export function buildDatesLieuxOnDemandRows(

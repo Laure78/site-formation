@@ -4,6 +4,7 @@
  */
 
 import {
+  SITE_EFFECTIFS,
   TARIF_PARTICIPANT_NIV01_HT,
   TARIF_PARTICIPANT_NIV02_HT,
   TARIF_PARTICIPANT_NIV03_HT,
@@ -15,13 +16,13 @@ import {
 } from '@/lib/site-config';
 import { FORMATION_HORAIRES_JOURNEE_7H } from '@/lib/formation-niveaux-officiels';
 
-/** Effectif minimum — catalogue hors NIV-01 (débutant = 8). */
-export const CATALOGUE_EFFECTIF_MIN = 5 as const;
+/** Effectif minimum — catalogue hors débutant 4 h. */
+export const CATALOGUE_EFFECTIF_MIN = SITE_EFFECTIFS.min;
 /** Effectif minimum — Niveau 2 (sessions avancées 7 h). */
-export const CATALOGUE_EFFECTIF_MIN_NIVEAU_2 = 5 as const;
-/** Effectif minimum — NIV-01 (niveau débutant). */
-export const CATALOGUE_EFFECTIF_MIN_NIV01 = 8 as const;
-export const CATALOGUE_EFFECTIF_MAX = 12 as const;
+export const CATALOGUE_EFFECTIF_MIN_NIVEAU_2 = SITE_EFFECTIFS.min;
+/** Effectif minimum — formation débutant 4 h. */
+export const CATALOGUE_EFFECTIF_MIN_NIV01 = SITE_EFFECTIFS.debutantMin;
+export const CATALOGUE_EFFECTIF_MAX = SITE_EFFECTIFS.max;
 
 export type FormationNiveau = 1 | 2 | 3;
 
@@ -92,7 +93,7 @@ export const FORMATIONS: readonly Formation[] = [
     casUsageCourts: ['Rédiger un devis ou une désignation', 'Préparer un compte rendu', 'Structurer un DOE ou PV'],
     gamme: 'decouvrir',
     niveau: 1,
-    niveauLabel: 'NUM-01',
+    niveauLabel: 'Niveau 1 · Débutant',
     duree: '4 h',
     horaires: '9h00 – 13h00',
     effectifMin: CATALOGUE_EFFECTIF_MIN_NIV01,
@@ -112,7 +113,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Dirigeants BTP (gros œuvre, second œuvre, étanchéité, bardage, couverture, électricité, plomberie, peinture, VRD, TP), chargés d\'affaires, conducteurs de travaux, techniciens bureau d\'études, assistant(e)s administratives et fonctions support',
     casUsage: 'Devis, DOE, PV, CR, communication digitale',
     pdfProgramme: '/programmes/Programme_NIV-01_Bases_IA_BTP_4h.pdf',
-    programmeVersion: 'Référence NIV-01',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-batiment-travaux-publics.webp',
   },
@@ -150,7 +151,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Dirigeants, conducteurs de travaux, chargés d\'affaires et fonctions support des PME du bâtiment et des travaux publics',
     casUsage: 'Agents IA — relances devis, actions CR, demandes d’intervention',
     pdfProgramme: '/programmes/Programme_NIV-13_Agents_IA_BTP_14h.pdf',
-    programmeVersion: 'Référence NIV-13',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '24/12/2026',
     image: '/images/formations/carte-agents-ia-autonomes-btp.webp',
   },
@@ -168,7 +169,7 @@ export const FORMATIONS: readonly Formation[] = [
     gamme: 'appliquer-metier',
     theme: 'appels-offres-etudes',
     niveau: 2,
-    niveauLabel: 'NUM-02',
+    niveauLabel: 'Niveau 2 · Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
     effectifMin: 5,
@@ -189,7 +190,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Dirigeants de PME du BTP, responsables d\'affaires, chargés d\'études, conducteurs de travaux, responsables appels d\'offres et entreprises répondant déjà à des consultations',
     casUsage: 'DCE, checklist de chiffrage, mémoire technique',
     pdfProgramme: '/programmes/Programme_NIV-02_IA_Appels_offres_BTP_7h.pdf',
-    programmeVersion: 'Référence NIV-02',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-appels-offres-btp.webp',
   },
@@ -203,7 +204,7 @@ export const FORMATIONS: readonly Formation[] = [
     gamme: 'appliquer-metier',
     theme: 'chantier-travaux',
     niveau: 2,
-    niveauLabel: 'NUM-07',
+    niveauLabel: 'Niveau 2 · Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
     effectifMin: 5,
@@ -224,7 +225,7 @@ export const FORMATIONS: readonly Formation[] = [
     casUsage:
       'Analyse CCTP & DPGF, PPSPS, CR, sous-traitants (DC4), PV de réserves, DOE, bibliothèque de skills',
     pdfProgramme: '/programmes/Programme_NIV-03_IA_Conduite_de_travaux_7h.pdf',
-    programmeVersion: 'Référence NIV-03',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-conduite-travaux-btp.webp',
   },
@@ -238,7 +239,7 @@ export const FORMATIONS: readonly Formation[] = [
     gamme: 'deployer',
     theme: 'outils-applications',
     niveau: 2,
-    niveauLabel: 'NUM-03',
+    niveauLabel: 'Niveau 2 · Avancé',
     duree: '7 h',
     horaires: FORMATION_HORAIRES_JOURNEE_7H,
     effectifMin: 5,
@@ -260,7 +261,7 @@ export const FORMATIONS: readonly Formation[] = [
     casUsage:
       'Projets Claude, bibliothèque de skills BTP, Cowork, connecteurs messagerie/drive/agenda, Claude Code — fil rouge PME BTP',
     pdfProgramme: '/programmes/Programme_NIV-04_Maitriser_Claude_AI_BTP_7h.pdf',
-    programmeVersion: 'Référence NIV-04',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formations/carte-claude-assistants-ia-btp.webp',
   },
@@ -295,7 +296,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Maîtres d\'œuvre de conception et d\'exécution (MOE), bureaux d\'études, économistes de la construction, pilotes OPC, conducteurs de travaux MOE et assistants travaux',
     casUsage: 'CCTP, DPGF, analyse DCE, CR chantier, planning court, OS, réserves, réception et GPA',
     pdfProgramme: '/programmes/Programme_NIV-05_IA_Maitrise_oeuvre_7h.pdf',
-    programmeVersion: 'Référence NIV-05 (intègre l’ancienne réf. NIV-12)',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
@@ -330,7 +331,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Ingénieurs, chefs de projet et chargés d\'opération en assistance à maîtrise d\'ouvrage, conduite d\'opération, programmation et maîtrise d\'ouvrage déléguée',
     casUsage: 'Analyse des consultations, rapport d’analyse des offres, revue des livrables MOE, avis CT et CSPS, CR de pilotage',
     pdfProgramme: '/programmes/Programme_NIV-11_IA_Assistance_maitrise_ouvrage_7h.pdf',
-    programmeVersion: 'Référence NIV-11',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
@@ -366,7 +367,7 @@ export const FORMATIONS: readonly Formation[] = [
     casUsage: 'CCTP, descriptif, notice sécurité incendie, métré, DPGF, comparatif des offres, base de prix, CR, planning, emails',
     pdfProgramme:
       '/formations/ia-maitrise-oeuvre-cctp-dpgf/programme_OFC_NIV-12_IA_MOE_CCTP_DPGF_20261104.pdf',
-    programmeVersion: 'Référence NIV-12',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '04/11/2026',
     image: '/images/formation-ia-maitrise-oeuvre-btp.webp',
   },
@@ -524,7 +525,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Professionnels du BTP : dirigeants, conducteurs de travaux, chefs d\'équipe, chargés d\'affaires, assistant(e)s administratifs et travaux, conjoints collaborateurs, fonctions support',
     casUsage: 'Assistants devis, CR chantier, courriers, appels d’offres, administratif, communication',
     pdfProgramme: '/programmes/Programme_NIV-09_Assistants_IA_entreprise_batiment_7h.pdf',
-    programmeVersion: 'Référence NIV-09',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formation-sensibilisation-assistants-ia-btp.png',
   },
@@ -563,7 +564,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Dirigeants de TPE et PME du BTP, conducteurs et directeurs de travaux, chargés d\'affaires, assistant(e)s travaux et fonctions support',
     casUsage: 'Application métier BTP — conception, hébergement et déploiement assistés par IA',
     pdfProgramme: '/programmes/Programme_NIV-10_Outil_metier_BTP_sans_coder_14h.pdf',
-    programmeVersion: 'Référence NIV-10',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '21/12/2026',
     image: '/images/formations/carte-applications-metier-btp-ia.webp',
   },
@@ -602,7 +603,7 @@ export const FORMATIONS: readonly Formation[] = [
       'Dirigeants et chargés d\'affaires, conducteurs de travaux, assistants administratifs et fonctions support des PME du bâtiment et des travaux publics',
     casUsage: 'Automatisation Make — devis, actions chantier, demandes d’intervention',
     pdfProgramme: '/programmes/Programme_NIV-14_Automatiser_taches_IA_BTP_14h.pdf',
-    programmeVersion: 'Référence NIV-14',
+    programmeVersion: 'Version 1',
     programmeUpdatedAt: '14/12/2026',
     image: '/images/formations/carte-automatisation-ia-btp.webp',
   },
@@ -641,7 +642,8 @@ export const CATALOGUE_DUREE_NIV10 = '14 h' as const;
 export const CATALOGUE_DUREE_NIV13 = '14 h' as const;
 export const CATALOGUE_DUREE_NIV14 = CATALOGUE_DUREE_NIV10;
 
-export const CATALOGUE_NIV_RANGE = 'NIV-01 à NIV-14' as const;
+/** Libellé public du catalogue (sans codes internes). */
+export const CATALOGUE_NIV_RANGE = 'IA BTP' as const;
 
 export function getFormationByCode(code: string): Formation | undefined {
   return FORMATIONS.find((f) => f.code === code);
@@ -672,7 +674,7 @@ export function formationTimeRequiredIso(code: string): string {
   return 'PT4H';
 }
 
-/** « 4 à 12 participants » — jamais de littéral hors de cette helper. */
+/** « 5 à 12 participants » — jamais de littéral hors de cette helper. */
 export function libelleEffectifFormation(
   f: Pick<Formation, 'effectifMin' | 'effectifMax'>
 ): string {
@@ -684,7 +686,7 @@ export function libelleEffectifFormation(
 
 /** Effectifs catalogue — une ligne pour pages départements, livret, FAQ. */
 export function libelleEffectifCatalogueGrille(): string {
-  return `${CATALOGUE_EFFECTIF_MIN_NIV01} à ${CATALOGUE_EFFECTIF_MAX} participants (NIV-01), ${CATALOGUE_EFFECTIF_MIN} à ${CATALOGUE_EFFECTIF_MAX} (autres formations)`;
+  return `${CATALOGUE_EFFECTIF_MIN} à ${CATALOGUE_EFFECTIF_MAX} participants ; ${CATALOGUE_EFFECTIF_MIN_NIV01} à ${CATALOGUE_EFFECTIF_MAX} pour la formation de 4 h`;
 }
 
 /** Durées catalogue — livret et pages institutionnelles. */

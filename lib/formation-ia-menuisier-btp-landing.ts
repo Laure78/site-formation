@@ -49,7 +49,7 @@ export const MENUISERIE_SEO = {
 export const MENUISERIE_EN_BREF = [
   'Une page pour les entreprises de menuiserie intérieure, extérieure et d’agencement — avec un focus documentaire sur la menuiserie extérieure (fenêtres PVC, aluminium ou bois, portes-fenêtres, baies coulissantes, volets) : ChatGPT et Claude pour structurer devis, relevés, CCTP, comparatifs fournisseurs et suivi fabrication / pose — sur vos documents, sous validation métier.',
   'Public : dirigeants TPE/PME, chargés d’affaires, métreurs / études de prix, conducteurs de travaux, poseurs et responsables atelier, assistants admin et commerciaux. Présentiel Île-de-France, Qualiopi.',
-  'Progression catalogue : NIV-01 (bases documentaires), NIV-02 (appels d’offres, DCE / CCTP / DPGF), NIV-03 (conduite & suivi, CR et DOE) — sans inventer de programme « menuiserie » isolé. Distinct de la page charpente / ossature. Pas de validation de mesures, plans de fabrication, classements AEV / Uw ou performances par l’IA.',
+  'Progression catalogue : Les bases de l’IA (bases documentaires), IA appels d’offres (appels d’offres, DCE / CCTP / DPGF), IA conduite de travaux (conduite & suivi, CR et DOE) — sans inventer de programme « menuiserie » isolé. Distinct de la page charpente / ossature. Pas de validation de mesures, plans de fabrication, classements AEV / Uw ou performances par l’IA.',
 ] as const;
 
 export const MENUISERIE_PUBLIC = [
@@ -204,7 +204,7 @@ export const MENUISERIE_GESTION_COMMUNE = [
   },
   {
     title: 'Préparation documentaire des réponses AO',
-    body: 'Plans de mémoire et listes de pièces à partir du RC / CCTP fournis — atelier NIV-02.',
+    body: 'Plans de mémoire et listes de pièces à partir du RC / CCTP fournis — atelier IA appels d’offres.',
   },
   {
     title: 'Assistants IA sur modèles validés',
@@ -286,11 +286,11 @@ Pas de prix, pas de délais inventés, pas de cotes inventées.`;
 export const MENUISERIE_FAQ: readonly FAQItem[] = [
   {
     q: 'Quelle formation IA choisir pour une entreprise de menuiserie extérieure ?',
-    a: `Commencez par le programme catalogue NIV-01 (bases documentaires sur vos devis et relevés), puis NIV-02 si vous répondez aux appels d’offres (DCE, CCTP, DPGF) et NIV-03 pour le suivi chantier. Cette page regroupe les cas d’usage menuiserie extérieure, intérieure et agencement — présentiel Île-de-France, organisme Qualiopi. Réservez un rendez-vous découverte gratuit pour cadrer le parcours.`,
+    a: `Commencez par le programme catalogue Les bases de l’IA (bases documentaires sur vos devis et relevés), puis IA appels d’offres si vous répondez aux appels d’offres (DCE, CCTP, DPGF) et IA conduite de travaux pour le suivi chantier. Cette page regroupe les cas d’usage menuiserie extérieure, intérieure et agencement — présentiel Île-de-France, organisme Qualiopi. Réservez un rendez-vous découverte gratuit pour cadrer le parcours.`,
   },
   {
     q: 'Comment utiliser ChatGPT pour préparer un devis de menuiserie ?',
-    a: `Collez uniquement les relevés et choix déjà validés (types d’ouvrages, finitions indiquées, contraintes de pose). Demandez une structure de postes et une liste « à confirmer » — jamais de quantités, PU ou performances inventés. La formation NIV-01 cadre cette méthode sur vos trames réelles ; le chiffrage définitif reste sous votre responsabilité.`,
+    a: `Collez uniquement les relevés et choix déjà validés (types d’ouvrages, finitions indiquées, contraintes de pose). Demandez une structure de postes et une liste « à confirmer » — jamais de quantités, PU ou performances inventés. La formation Les bases de l’IA cadre cette méthode sur vos trames réelles ; le chiffrage définitif reste sous votre responsabilité.`,
   },
   {
     q: 'Comment analyser un CCTP de fenêtres avec Claude ?',
@@ -335,16 +335,16 @@ export const MENUISERIE_FAQ: readonly FAQItem[] = [
 ] as const;
 
 /**
- * AllerPlusLoin — hors LiensConnexes, hors FAQ (charpentier, claude, iaDevis), hors Renvoi NIV-01, hors CTA.
+ * AllerPlusLoin — hors LiensConnexes, hors FAQ (charpentier, claude, iaDevis), hors Renvoi Les bases de l’IA, hors CTA.
  */
 export const MENUISERIE_MAILLAGE = [
   {
     href: LINKS.formationAO,
-    label: 'NIV-02 — IA appliquée aux appels d’offres BTP',
+    label: 'IA appliquée aux appels d’offres BTP',
   },
   {
     href: LINKS.formationConducteurTravaux,
-    label: 'NIV-03 — Formation IA conducteur de travaux',
+    label: 'Formation IA conducteur de travaux',
   },
   {
     href: LINKS.bibliothequeSkills,

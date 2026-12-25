@@ -1,7 +1,9 @@
 import {
+  SITE_EFFECTIFS,
   SITE_FORMATION_MODALITE_DETAIL,
   SITE_INTER_LIEU,
   SITE_PAYMENT_COPY,
+  siteLibelleEffectifCatalogue,
 } from '@/lib/site-config';
 
 export * from './types';
@@ -32,9 +34,9 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   modalite: SITE_FORMATION_MODALITE_DETAIL,
   interLieu: SITE_INTER_LIEU,
   intraLieu: 'Intra dans les locaux de l’entreprise',
-  effectifHabituel: '5 à 12 participants (8 à 12 pour NIV-01)',
-  effectifNum04: '5 à 12 participants (NUM-04)',
-  effectifIntraMin: 'Intra à partir de 4 participants',
+  effectifHabituel: `${SITE_EFFECTIFS.min} à ${SITE_EFFECTIFS.max} participants (${SITE_EFFECTIFS.debutantMin} à ${SITE_EFFECTIFS.debutantMax} pour la formation de 4 h)`,
+  effectifNum04: `${SITE_EFFECTIFS.min} à ${SITE_EFFECTIFS.max} participants`,
+  effectifIntraMin: `Intra à partir de ${SITE_EFFECTIFS.min} participants (${SITE_EFFECTIFS.debutantMin} pour la formation de 4 h)`,
   delaiMinimum: 'Délai minimum annoncé : 15 jours',
   positionnement: 'Positionnement et évaluation des acquis',
   attestations: 'Attestation de fin de formation et certificat de réalisation',
@@ -43,6 +45,6 @@ export const CATALOGUE_2027_INFOS_PRATIQUES = {
   modalitesPaiement: SITE_PAYMENT_COPY.acompteSolde,
   subrogation: SITE_PAYMENT_COPY.subrogationOpco,
   intraTarif:
-    'Intra-entreprise : même grille tarifaire qu’en session collective (HT / participant), 5 à 12 participants en général (8 à 12 pour NIV-01)',
+    `Intra-entreprise : même grille tarifaire qu’en session collective (HT / participant), ${siteLibelleEffectifCatalogue()}`,
   pasCpf: 'Ces formations ne sont pas éligibles au CPF.',
 } as const;

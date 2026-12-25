@@ -1,5 +1,5 @@
 /**
- * SEO & GEO — fiches catalogue NIV-01 à NIV-06.
+ * SEO & GEO — fiches catalogue Les bases de l’IA à application métier.
  * Titres orientés métier (pas « niveau 1 / 2 » en H1), blocs « En bref » citables par les IA.
  */
 import type { FormationCatalogueCode } from '@/lib/formation-catalogue-visibility';
@@ -74,7 +74,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
       'Apprenez à extraire les exigences d’un DCE, préparer les points de contrôle du chiffrage et structurer un mémoire technique avec l’aide de l’IA. Atelier pratique sur un dossier réel de l’entreprise.',
     metaDescription:
       `Formation IA appels d'offres BTP (${dureeCatalogueParCode('NIV-02')}) : analyse DCE, CCTP, mémoire technique avec ChatGPT ou Claude. Présentiel IDF, Qualiopi, OPCO selon éligibilité.`,
-    enBref: `La formation IA appels d’offres BTP (NIV-02, ${dureeCatalogueParCode('NIV-02')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} en session collective) construit une méthode guidée pour analyser un DCE (RC, CCTP, CCAP, DPGF), préparer une checklist de chiffrage et structurer un mémoire technique avec ChatGPT ou Claude. Présentiel Île-de-France, dossier fil rouge — ${QUALIOPI_MENTION}. L’IA assiste l’analyse ; le chiffrage et les engagements restent à valider par le professionnel.`,
+    enBref: `La formation IA appels d’offres BTP (IA appels d’offres, ${dureeCatalogueParCode('NIV-02')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} en session collective) construit une méthode guidée pour analyser un DCE (RC, CCTP, CCAP, DPGF), préparer une checklist de chiffrage et structurer un mémoire technique avec ChatGPT ou Claude. Présentiel Île-de-France, dossier fil rouge — ${QUALIOPI_MENTION}. L’IA assiste l’analyse ; le chiffrage et les engagements restent à valider par le professionnel.`,
     publicTargets: [
       'Dirigeants de PME du BTP',
       'Responsables d’affaires et chargés d’études',
@@ -157,8 +157,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Transformer un problème métier en prototype fonctionnel avec le développement assisté par l’intelligence artificielle — sans compétence préalable en programmation.',
     metaDescription:
-      `Fiche retirée — voir NIV-10 « Créer et héberger une application métier BTP avec l’IA » (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
-    enBref: `Cette fiche historique (modules 4 h) est retirée du catalogue public. L’offre actuelle est la formation NIV-10 — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} — prototype d’application métier avec le développement assisté par l’IA. ${QUALIOPI_MENTION}.`,
+      `Fiche retirée — voir application métier BTP « Créer et héberger une application métier BTP avec l’IA » (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+    enBref: `Cette fiche historique (modules 4 h) est retirée du catalogue public. L’offre actuelle est la formation application métier BTP — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} — prototype d’application métier avec le développement assisté par l’IA. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants PME BTP et responsables méthodes',
       'Conducteurs de travaux et chargés d’affaires porteurs d’un projet d’outil',
@@ -177,8 +177,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Base de données, utilisateurs, workflows et services externes — faire évoluer un prototype vers une application métier connectée.',
     metaDescription:
-      `Fiche retirée — remplacée par NIV-10 (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
-    enBref: `Fiche historique retirée du catalogue. Voir NIV-10 : application métier BTP avec l’IA — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${QUALIOPI_MENTION}.`,
+      `Fiche retirée — remplacée par application métier BTP (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+    enBref: `Fiche historique retirée du catalogue. Voir application métier BTP : application métier BTP avec l’IA — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Participants ayant suivi le niveau 1 ou disposant d’un prototype',
       'Dirigeants et responsables digitaux PME BTP',
@@ -197,8 +197,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'Intégrer l’intelligence artificielle dans une application métier : analyse documentaire, workflows IA et déploiement.',
     metaDescription:
-      `Fiche retirée — remplacée par NIV-10 (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
-    enBref: `Fiche historique retirée du catalogue. Voir NIV-10 pour l’offre applications métier — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${QUALIOPI_MENTION}.`,
+      `Fiche retirée — remplacée par application métier BTP (${dureeCatalogueParCode('NIV-10')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}).`,
+    enBref: `Fiche historique retirée du catalogue. Voir application métier BTP pour l’offre applications métier — ${dureeCatalogueParCode('NIV-10')} sur 2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Participants autonomes sur une application simple (niveau 2 ou équivalent)',
       'Dirigeants et référents digitaux PME BTP',
@@ -217,8 +217,8 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle:
       'CCTP, descriptif, métré et DPGF, analyse des offres, CR de chantier, planning court et emails avec ChatGPT ou Claude.',
     metaDescription:
-      `Fiche fusionnée dans NIV-05 (${dureeCatalogueParCode('NIV-05')}, maîtrise d’œuvre).`,
-    enBref: `Cette fiche est fusionnée dans la formation IA maîtrise d’œuvre BTP (NIV-05, ${dureeCatalogueParCode('NIV-05')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}). ${QUALIOPI_MENTION}.`,
+      `Fiche fusionnée dans IA maîtrise d’œuvre (${dureeCatalogueParCode('NIV-05')}, maîtrise d’œuvre).`,
+    enBref: `Cette fiche est fusionnée dans la formation IA maîtrise d’œuvre BTP (IA maîtrise d’œuvre, ${dureeCatalogueParCode('NIV-05')}, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}). ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Maîtres d’œuvre de conception et d’exécution',
       'Architectes et économistes de la construction',
@@ -261,7 +261,7 @@ export const FORMATION_CATALOGUE_SEO: Record<FormationCatalogueCode, FormationCa
     subtitle: 'ChatGPT & Claude : fonctionnalités clés et assistants métier',
     metaDescription:
       `Formation ${dureeCatalogueParCode('NIV-09')} pour concevoir vos assistants IA BTP avec ChatGPT et Claude. Devis, chantier, appels d’offres. Présentiel Île-de-France, Qualiopi.`,
-    enBref: `Formation NIV-09 (${dureeCatalogueParCode('NIV-09')}, présentiel, niveau 2 · avancé) : concevoir et tester des assistants IA avec ChatGPT et Claude — projets, skills, modèles entreprise. ${SITE_INTER_LIEU}, session collective et intra en Île-de-France. Environ 70 % de pratique, bibliothèque de skills BTP, accès plateforme 1 an. Abonnement ChatGPT Plus ou Claude Pro (ou compte entreprise) requis — un des deux suffit. ${QUALIOPI_MENTION}.`,
+    enBref: `Formation assistants IA personnalisés (${dureeCatalogueParCode('NIV-09')}, présentiel, niveau 2 · avancé) : concevoir et tester des assistants IA avec ChatGPT et Claude — projets, skills, modèles entreprise. ${SITE_INTER_LIEU}, session collective et intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Environ 70 % de pratique, bibliothèque de skills BTP, accès plateforme 1 an. Abonnement ChatGPT Plus ou Claude Pro (ou compte entreprise) requis — un des deux suffit. ${QUALIOPI_MENTION}.`,
     publicTargets: [
       'Dirigeants et professionnels du BTP',
       'Conducteurs de travaux et chargés d’affaires',

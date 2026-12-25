@@ -318,8 +318,8 @@ export default function FormationIaConducteurDeTravauxPage() {
               Quelle formation choisir selon votre niveau ?
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
-              Niveau 1 pour démarrer, fiche NIV-03 pour le cœur chantier, parcours métier 2027 pour une
-              montée en compétences modulaire. Toutes les sessions sont en présentiel en Île-de-France.
+              Niveau 1 pour démarrer, fiche IA conduite de travaux pour le cœur chantier, parcours métier 2027 pour une
+              montée en compétences modulaire. Présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.
             </p>
             <ul className="mt-8 grid gap-4 lg:grid-cols-2">
               {getConducteurFormationChoix().map((item) => (

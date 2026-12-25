@@ -35,7 +35,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
   subtitle:
     'Analyse documentaire, DCE, documents longs et assistants métier avec Claude Chat, Projects et Cowork — formation pratique en présentiel.',
   shortAnswer:
-    `Formation Claude BTP : Chat, Projects, analyse PDF/DCE, mémoire technique et workflows métiers. Session ${dureeCatalogueParCode('NIV-04')} (NIV-04), Qualiopi, présentiel Île-de-France.`,
+    `Formation Claude BTP : Chat, Projects, analyse PDF/DCE, mémoire technique et workflows métiers. Session ${dureeCatalogueParCode('NIV-04')} (Maîtriser Claude AI), Qualiopi, présentiel Paris 12e et intra IDF.`,
   introParagraphs: [
     'Claude AI (Anthropic) se distingue par sa capacité à traiter des documents longs : DCE complets, CCTP, CCAP, dossiers techniques. En BTP, c\'est un outil d\'analyse et de synthèse — pas un substitut à l\'expertise métier.',
     'La formation couvre Claude Chat pour les échanges rapides, Projects pour organiser une base documentaire par client ou par marché, et Cowork pour automatiser des workflows (analyse DCE, plan mémoire). Claude Code peut être abordé pour les équipes qui souhaitent des outils internes simples.',
@@ -56,7 +56,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
     { title: 'Base documentaire', body: 'Organisation procédures, références, retours d\'expérience.' },
     { title: 'Conducteurs de travaux', body: 'CR, PPSPS, courriers — prompts métier chantier.' },
     { title: 'Appels d\'offres', body: 'Workflow Cowork analyse DCE → plan mémoire.' },
-    { title: 'Claude Code (aperçu)', body: 'Pour équipes avancées : scripts et outils internes simples — selon programme NIV-04.' },
+    { title: 'Claude Code (aperçu)', body: 'Pour équipes avancées : scripts et outils internes simples — selon programme Maîtriser Claude AI.' },
   ],
   publicTitle: 'Public concerné',
   publicTargets: [
@@ -78,7 +78,7 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
     },
     {
       q: 'Cowork et Claude Code sont-ils inclus ?',
-      a: 'Le programme NIV-04 couvre Chat, Cowork et une introduction à Claude Code selon le niveau du groupe.',
+      a: 'Le programme Maîtriser Claude AI couvre Chat, Cowork et une introduction à Claude Code selon le niveau du groupe.',
     },
     {
       q: 'Mes DCE confidentiels peuvent-ils être uploadés ?',
@@ -104,12 +104,12 @@ export const FORMATION_CLAUDE_BTP_CONFIG: SeoClusterPageConfig = {
   primaryCtaLabel: 'Découvrir la formation Claude pour le BTP',
   midCtaTitle: 'Parler de votre usage Claude BTP',
   midCtaSubtitle: 'DCE, Projects, Cowork ou conducteur de travaux — cadrons vos priorités en 15 minutes.',
-  finalCtaTitle: 'Demander le programme NIV-04',
-  finalCtaSubtitle: 'Maîtriser Claude AI pour le BTP — session catalogue 4 h.',
+  finalCtaTitle: 'Demander le programme Maîtriser Claude AI',
+  finalCtaSubtitle: 'Maîtriser Claude AI pour le BTP — session catalogue 7 h.',
   campaignSlug: 'formation-claude-btp',
   programmeRef: 'NIV-04',
   catalogueHref: LINKS.formationMaitriserClaudeAiBtp,
-  catalogueLabel: 'NIV-04 — Maîtriser Claude AI pour le BTP',
+  catalogueLabel: 'Maîtriser Claude AI pour le BTP',
   relatedLinks: [
     { href: LINKS.claudeAiBtp, label: 'Guide Claude AI BTP — Chat, Cowork, Code' },
     { href: LINKS.formationChatgptBtp, label: 'Formation ChatGPT pour le BTP' },

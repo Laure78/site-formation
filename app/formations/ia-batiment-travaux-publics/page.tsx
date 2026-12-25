@@ -40,7 +40,7 @@ const faqSchema = getFAQSchema(FAQ_NIV01);
 const courseSchema = buildCatalogueCourseIaBtpNiv01JsonLd();
 
 /**
- * Fiche NIV-01 — refonte UI maquette (contenu catalogue + Qualiopi inchangés).
+ * Fiche Les bases de l’IA — refonte UI maquette (contenu catalogue + Qualiopi inchangés).
  */
 export default async function FormationIAuServiceDuBatimentPage() {
   return (

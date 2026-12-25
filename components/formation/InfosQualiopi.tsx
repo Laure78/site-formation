@@ -91,7 +91,7 @@ export function InformationsReglementaires(props: InfosQualiopiProps) {
           <h2 id="infos-qualiopi-heading" className="mt-2 font-display text-2xl font-bold text-slate-900 md:text-2xl">
             Informations réglementaires — {validated.formationTitle}
           </h2>
-          <p className="mt-2 text-sm text-slate-500">Référence programme : {validated.programmeRef}</p>
+          <p className="mt-2 text-sm text-slate-500">Programme de la formation catalogue</p>
           <p className="mt-1 text-sm font-medium text-slate-600">
             Dernière mise à jour du programme : {validated.lastUpdated}
           </p>

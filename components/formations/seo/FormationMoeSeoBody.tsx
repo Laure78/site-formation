@@ -66,7 +66,7 @@ export function FormationMoeSeoBody() {
           </li>
         </ul>
 
-        <h3 className={sectionH3}>Niveau 2 — Créer vos Skills IA, de la consultation à la réception (4 h)</h3>
+        <h3 className={sectionH3}>Niveau 2 — Créer vos Skills IA, de la consultation à la réception (7 h)</h3>
         <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed">
           <li>
             <strong>Skills et connecteurs</strong> : différence entre prompt, Projet et Skill ; créer, tester et
@@ -134,7 +134,7 @@ export function FormationMoeSeoBody() {
                   Format
                 </th>
                 <td className="px-4 py-3">
-                  Intra-entreprise, présentiel dans vos locaux en Île-de-France — par exemple 2 sessions de 4 h
+                  Intra-entreprise, présentiel dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — session de 7 h
                 </td>
               </tr>
               <tr className="border-b border-slate-100">

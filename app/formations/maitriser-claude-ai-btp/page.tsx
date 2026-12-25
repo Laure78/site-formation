@@ -46,7 +46,7 @@ const FAQ_NIV04 = mergeCatalogueFormationFaq('NIV-04', FAQ_MAITRISER_CLAUDE_NIV0
 const faqSchema = getFAQSchema(FAQ_NIV04);
 const courseSchema = buildCatalogueCourseMaitriserClaudeNiv04JsonLd();
 
-/** Fiche NIV-04 — refonte UI maquette (contenu catalogue + Qualiopi inchangés). */
+/** Fiche Maîtriser Claude AI — refonte UI maquette (contenu catalogue + Qualiopi inchangés). */
 export default async function FormationMaitriserClaudeAiBtpPage() {
   return (
     <div>

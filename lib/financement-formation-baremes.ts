@@ -1,12 +1,14 @@
 /**
  * Barèmes et modalités OPCO affichés sur `/financement-formation`.
- * Montants repris des sources officielles vérifiées le 19 décembre 2026.
- * Constructys : modalités 2027 publiées. Atlas et OPCO EP : critères 2027 non publiés ;
- * les montants ci-dessous sont ceux encore affichés pour 2026.
+ * Montants repris des sources officielles vérifiées le 25 décembre 2026.
+ * Constructys : modalités 2027 publiées. Atlas : critères 2027 en attente.
+ * OPCO EP : critères 2027 non publiés ; montants encore affichés pour 2026.
  */
 import { formatSiteGuideDateFr, SITE_FINANCEMENT, SITE_TARIFS } from '@/lib/site-config';
+import { CONSTRUCTYS_2027_REGLES } from '@/lib/opco-pec/regles-publiques';
+import { OPCO_PEC_REGLAGE_DEFAUT } from '@/lib/opco-pec/referentiel-seed';
 
-export const FINANCEMENT_FORMATION_DATE_VERIFICATION = '2026-12-19' as const;
+export const FINANCEMENT_FORMATION_DATE_VERIFICATION = '2026-12-25' as const;
 
 export const FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL = formatSiteGuideDateFr(
   FINANCEMENT_FORMATION_DATE_VERIFICATION,
@@ -20,18 +22,19 @@ export const CONSTRUCTYS_2027 = {
   applicableDes: '1er janvier 2027',
   batiment: {
     moins11: {
-      plafondHoraireHt: 24,
-      plafondIntraGroupeHeureHt: 120,
-      salairesHeureHt: 15,
+      plafondHoraireHt: CONSTRUCTYS_2027_REGLES.batimentMoins11.plafondHoraireStagiaireHt ?? 0,
+      plafondIntraGroupeHeureHt: CONSTRUCTYS_2027_REGLES.batimentMoins11.plafondHoraireGroupeHt ?? 0,
+      salairesHeureHt: CONSTRUCTYS_2027_REGLES.batimentMoins11.plafondRemunerationHoraireHt ?? 0,
     },
     de11aMoins50: {
-      plafondHoraireHt: 19,
-      plafondIntraGroupeHeureHt: 95,
+      plafondHoraireHt: CONSTRUCTYS_2027_REGLES.batiment1149.plafondHoraireStagiaireHt ?? 0,
+      plafondIntraGroupeHeureHt: CONSTRUCTYS_2027_REGLES.batiment1149.plafondHoraireGroupeHt ?? 0,
       salairesQualifianteHeureHt: 10,
       salairesCertifiantOuAfestHeureHt: 15,
     },
-    de50aMoins300PlafondHoraireHt: 19,
-    dureeNonQualifianteHeures: 300,
+    de50aMoins300PlafondHoraireHt:
+      CONSTRUCTYS_2027_REGLES.batiment50299.plafondHoraireStagiaireHt ?? 0,
+    dureeNonQualifianteHeures: CONSTRUCTYS_2027_REGLES.batimentMoins11.dureeMaxHeures ?? 0,
     dureeGp2sHeures: 35,
     dureeQualifianteHeures: 1200,
     dossiersQualifiantsMaxParAn: 3,
@@ -39,14 +42,14 @@ export const CONSTRUCTYS_2027 = {
     fraisAnnexesQualifiantsMaxHt: 1500,
   },
   travauxPublics: {
-    plafondHoraireHt: 32,
-    budgetAnnuelMoins50Ht: 3500,
-    salairesHeureHt: 15,
+    plafondHoraireHt: CONSTRUCTYS_2027_REGLES.tpMoins50.plafondHoraireStagiaireHt ?? 0,
+    budgetAnnuelMoins50Ht: CONSTRUCTYS_2027_REGLES.tpMoins50.budgetAnnuelHt ?? 0,
+    salairesHeureHt: CONSTRUCTYS_2027_REGLES.tpMoins50.plafondRemunerationHoraireHt ?? 0,
   },
   negoce: {
-    plafondHoraireHt: 30,
-    budgetAnnuelMoins11Ht: 1300,
-    budgetAnnuel11aMoins50Ht: 4000,
+    plafondHoraireHt: CONSTRUCTYS_2027_REGLES.negoceMoins11.plafondHoraireStagiaireHt ?? 0,
+    budgetAnnuelMoins11Ht: CONSTRUCTYS_2027_REGLES.negoceMoins11.budgetAnnuelHt ?? 0,
+    budgetAnnuel11aMoins50Ht: CONSTRUCTYS_2027_REGLES.negoce1149.budgetAnnuelHt ?? 0,
   },
 } as const;
 
@@ -105,9 +108,15 @@ export function millesimeBaremeOpco(opco: 'Constructys' | 'Atlas'): {
       mentionAnnee: `barème Constructys ${CONSTRUCTYS_2027.annee}`,
     };
   }
+  if (OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide) {
+    return {
+      annee: ATLAS_CRITERES_AFFICHES.millesime,
+      mentionAnnee: `barème Atlas ${ATLAS_CRITERES_AFFICHES.millesime} (${ATLAS_CRITERES_2027_A_CONFIRMER})`,
+    };
+  }
   return {
-    annee: ATLAS_CRITERES_AFFICHES.millesime,
-    mentionAnnee: `barème Atlas ${ATLAS_CRITERES_AFFICHES.millesime} (${ATLAS_CRITERES_2027_A_CONFIRMER})`,
+    annee: 2027,
+    mentionAnnee: 'Critères 2027 en attente de publication ou de validation',
   };
 }
 

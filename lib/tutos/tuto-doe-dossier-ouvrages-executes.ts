@@ -429,7 +429,7 @@ Génère le DOE complet selon ma trame standard. Signale-moi d'abord les pièces
       'On construit ton skill DOE en direct sur tes vrais chantiers',
       "Calibrage sur tes exigences MOE habituelles",
       'Un skill opérationnel à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

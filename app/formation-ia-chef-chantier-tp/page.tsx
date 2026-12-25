@@ -126,7 +126,7 @@ export default function FormationIaChefChantierTpPage() {
             href={LINKS.formationIaBtpNiveau1BatimentTp}
             className="inline-flex items-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:border-[#377CF3] hover:text-[#377CF3]"
           >
-            Voir NIV-01 — Bâtiment &amp; TP
+            Voir Les bases de l’IA — Bâtiment &amp; TP
           </Link>
         </div>
 
@@ -415,7 +415,7 @@ export default function FormationIaChefChantierTpPage() {
 
         <AllerPlusLoin
           links={[
-            { href: LINKS.formationIaBtpNiveau1BatimentTp, label: 'NIV-01 — Bâtiment & travaux publics' },
+            { href: LINKS.formationIaBtpNiveau1BatimentTp, label: 'Bâtiment & travaux publics' },
             { href: LINKS.formationConducteurTravaux, label: 'Formation IA conducteur de travaux BTP' },
             { href: LINKS.formationIaQsePreventionBtp, label: 'Formation IA QSE & prévention BTP' },
             { href: LINKS.guideChefDeChantierOfc, label: 'Guide du chef de chantier — 6 skills Claude' },

@@ -44,6 +44,12 @@ export function CatalogueDureePillFilters({ filters, onChange }: Props) {
         count: countForFilter({ duree: 4 }),
       },
       {
+        key: '7h',
+        label: '7 h',
+        filters: { duree: 7 as const },
+        count: countForFilter({ duree: 7 }),
+      },
+      {
         key: '14h',
         label: '14 h',
         filters: { duree: 14 as const },
@@ -62,6 +68,7 @@ export function CatalogueDureePillFilters({ filters, onChange }: Props) {
   const activeKey = useMemo(() => {
     if (filters.segment === 'sur-demande') return 'sur-demande';
     if (filters.duree === 4) return '4h';
+    if (filters.duree === 7) return '7h';
     if (filters.duree === 14) return '14h';
     return 'all';
   }, [filters.duree, filters.segment]);

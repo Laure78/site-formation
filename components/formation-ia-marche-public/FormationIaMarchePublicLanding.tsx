@@ -83,7 +83,7 @@ function sommaireFor(config: FormationIaMarchePublicConfig) {
     { href: '#eeat', label: 'Références et partenaires' },
     { href: '#faq', label: 'FAQ' },
     { href: '#rdv-1', label: 'Calendly — rendez-vous (1)' },
-    { href: '#rdv-2', label: 'Calendly — visio & financement (2)' },
+    { href: '#rdv-2', label: 'Calendly — rendez-vous & financement (2)' },
     { href: '#rdv-3', label: 'Calendly — dernier rappel (3)' },
   );
   return items;
@@ -155,7 +155,7 @@ export function FormationIaMarchePublicLanding({
           <p className="mt-6 text-sm leading-relaxed text-slate-600">
             Programme, durée et tarif de la session catalogue :{' '}
             <Link href={LINKS.formationAO} className={OFC_LINK}>
-              fiche NIV-02 — L&apos;IA appliquée aux appels d&apos;offres BTP
+              fiche IA appels d’offres — L&apos;IA appliquée aux appels d&apos;offres BTP
             </Link>
             . Cette page ne duplique pas le programme.
           </p>
@@ -204,7 +204,7 @@ export function FormationIaMarchePublicLanding({
               id="rdv-1"
               campaign={`${utmBase}-rdv-1`}
               title="Premier rendez-vous — Calendly"
-              subtitle="15 minutes pour cadrer votre besoin (intra dans vos locaux ou en sessions collectives, présentiel Île-de-France) et voir si l’angle marché public de travaux correspond à votre équipe."
+              subtitle="15 minutes pour cadrer votre besoin (session collective à Paris 12e ou intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux) et voir si l’angle marché public de travaux correspond à votre équipe."
             />
           </div>
 

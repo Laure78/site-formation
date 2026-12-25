@@ -14,8 +14,8 @@ export const CATALOGUE_MAQUETTE_FORMATS = [
   {
     id: 'avance',
     titre: 'Avancé',
-    duree: '4 h',
-    description: 'Sessions métier et assistants — demi-journée pratique',
+    duree: '7 h',
+    description: 'Sessions métier et assistants — une journée pratique',
   },
   {
     id: 'approfondi',

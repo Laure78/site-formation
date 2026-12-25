@@ -24,7 +24,7 @@ const ZONE_IDF_META = 'présentiel en Île-de-France' as const;
 export const LAURE_OLIVIE_PROFILE_SEO = {
   title: 'Laure Olivié | Formatrice IA BTP – DCE et chantier',
   description:
-    'Formatrice IA bâtiment, ancienne dirigeante ALIA BTP (Yvelines). Formations ChatGPT et Claude pour PME du BTP en présentiel en Île-de-France.',
+    'Formatrice IA bâtiment, ancienne dirigeante ALIA BTP. ChatGPT et Claude pour PME du BTP, présentiel : Paris 12e et intra IDF, métropoles sur demande.',
 } as const satisfies FormateurProfileSeoMeta;
 
 export const MANUEL_GOMEZ_PROFILE_SEO = {
@@ -48,7 +48,7 @@ export const CHRISTOPHE_DELGERY_PROFILE_SEO = {
 export const MARC_DELCOURT_PROFILE_SEO = {
   title: 'Marc D. | Formateur BTP – gestion de PME',
   description:
-    `Marc D., formateur spécialisé prix de revient et trésorerie des PME du BTP. Formations en ${ZONE_IDF_META} pour les équipes, Qualiopi.`,
+    `Marc D., formateur spécialisé prix de revient et trésorerie des PME du BTP. Formations en présentiel, intra IDF et métropoles sur demande, Qualiopi.`,
 } as const satisfies FormateurProfileSeoMeta;
 
 export const FORMATEUR_PROFILE_SEO_BY_ID: Readonly<

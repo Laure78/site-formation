@@ -1,6 +1,6 @@
 import type { ProgrammeFormationBloc } from '@/components/formations/catalogue/ProgrammeFormationBlocs';
 
-/** Programme NIV-04 — source programmes-ofc-2026-10-17.json */
+/** Programme Maîtriser Claude AI — source programmes-ofc-2026-10-17.json */
 export const NIV04_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
   {
     heading: 'MODULE 1 — Projets et skills : structurer Claude pour l’entreprise',

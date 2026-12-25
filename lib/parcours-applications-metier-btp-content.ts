@@ -42,7 +42,7 @@ export type ApplicationMetierNiveauConfig = {
 };
 
 export type ApplicationMetierNiveauUx = {
-  /** Ligne facts hero : « 7 h · jusqu’à 8 participants · … » */
+  /** Ligne facts hero : « 4 h · 8 à 12 participants · … » */
   heroFacts: string;
   /** Badge hero optionnel (sinon progressionLabel). */
   heroBadge?: string;
@@ -152,7 +152,7 @@ export const PARCOURS_APPLICATIONS_METIER = {
     },
     {
       q: 'Quelle durée pour le parcours complet ?',
-      a: 'Trois sessions de 4 heures (12 heures au total), en présentiel intra-entreprise en Île-de-France. Chaque niveau peut aussi être suivi séparément.',
+      a: 'La fiche catalogue application métier dure 14 h sur 2 jours, en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     },
     {
       q: 'Le financement OPCO est-il possible ?',
@@ -267,11 +267,11 @@ export const APPLICATION_METIER_NIVEAU_1: ApplicationMetierNiveauConfig = {
     },
     {
       q: 'La formation est-elle organisée dans nos locaux ?',
-      a: 'Oui : format intra-entreprise, en présentiel en Île-de-France, pour votre équipe (jusqu’à 8 participants).',
+      a: 'Oui : format intra-entreprise, en présentiel dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux, pour votre équipe (8 à 12 participants).',
     },
   ],
   ux: {
-    heroFacts: '4 h · jusqu’à 8 participants · Intra-entreprise · Île-de-France',
+    heroFacts: '4 h · 8 à 12 participants · Intra-entreprise · Île-de-France',
     heroBadge: 'Applications métier BTP · Niveau 1 — Concevoir',
     resultatJournee: [
       'Définir votre besoin métier',
@@ -483,7 +483,7 @@ export const APPLICATION_METIER_NIVEAU_2: ApplicationMetierNiveauConfig = {
     },
   ],
   ux: {
-    heroFacts: '4 h · jusqu’à 8 participants · Intra-entreprise · Île-de-France',
+    heroFacts: '4 h · 8 à 12 participants · Intra-entreprise · Île-de-France',
     heroBadge: 'Applications métier BTP · Niveau 2 — Connecter',
     ctaHeroLabel: 'Parler de mon application',
     resultatJourneeTitle: 'Passez du prototype à une application connectée',
@@ -666,7 +666,7 @@ export const APPLICATION_METIER_NIVEAU_3: ApplicationMetierNiveauConfig = {
     'Je transforme mon application en outil avancé intégrant intelligence artificielle, automatisations et workflows métier.',
   metaTitle: 'Application métier BTP IA : niveau 3',
   metaDescription:
-    'Parcours historique retiré — voir NIV-10 : application métier BTP avec l’IA (14 h sur 2 jours, 620 € HT / participant). Qualiopi, présentiel IDF.',
+    'Parcours historique retiré — voir application métier BTP : application métier BTP avec l’IA (14 h sur 2 jours, 620 € HT / participant). Qualiopi, présentiel IDF.',
   h1: 'Développer une application métier BTP avancée. Une IA intégrée à vos processus.',
   subtitle:
     'Intégrer des fonctionnalités avancées d’intelligence artificielle dans une application métier — analyse documentaire, workflows et déploiement.',

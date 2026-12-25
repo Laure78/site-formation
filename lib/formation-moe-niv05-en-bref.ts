@@ -1,5 +1,5 @@
 /**
- * Bloc « En bref » — fiche NIV-05 / maîtrise d’œuvre (tarifs depuis le catalogue).
+ * Bloc « En bref » — fiche IA maîtrise d’œuvre / maîtrise d’œuvre (tarifs depuis le catalogue).
  */
 import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { formatOrganismeQualiopiCourt } from '@/lib/marque-identite';

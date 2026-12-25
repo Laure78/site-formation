@@ -24,7 +24,7 @@ import { dureeCatalogueParCode } from '@/lib/catalogue-duree-copy';
 import { getCatalogueFormationsCount } from '@/lib/formations-catalogue-display';
 import { isFormationCataloguePublished } from '@/lib/formation-catalogue-visibility';
 import { SOCIAL_PROOF, IDF_ZONE_INTERVENTION, CONTACT } from '@/lib/constants';
-import { SITE_RDV_DUREE_COURTE, SITE_RDV_DUREE_LONGUE, SITE_RDV_MODE_LABEL } from '@/lib/site-config';
+import { SITE_FUNDING_COPY, SITE_INTER_LIEU, SITE_PAYMENT_COPY, SITE_RDV_DUREE_COURTE, SITE_RDV_DUREE_LONGUE, SITE_RDV_MODE_LABEL, siteAdresseLigne, siteSiegeCourt } from '@/lib/site-config';
 import { getLaureOlivieSchemaPersonDescription } from '@/lib/laure-olivie-profile';
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -49,7 +49,6 @@ import {
 } from '@/lib/financement-copy';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { formatNoteSatisfactionAffichageComplet, formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
-import { SITE_FUNDING_COPY, SITE_PAYMENT_COPY, siteSiegeCourt } from '@/lib/site-config';
 
 export type FAQItem = { q: string; a: string };
 
@@ -93,7 +92,7 @@ export const FAQ_IA_BTP_METIERS_CHANTIER_SEO: readonly FAQItem[] = [
   {
     q: "La formation convient-elle aux PME du BTP et aux équipes terrain ?",
     a:
-      "Oui : c'est le cœur du public visé — professionnels du BTP, TPE, PME du bâtiment et travaux publics, sans prérequis technique. Les sessions catalogue durent 4 h (niveau 1) ou 7 h (niveau 2 · avancé), selon la fiche. " +
+      "Oui : c'est le cœur du public visé — professionnels du BTP, TPE, PME du bâtiment et travaux publics, sans prérequis technique. Les sessions catalogue durent 4 h (niveau 1), 7 h (niveau 2 · avancé) ou 14 h (niveau 3 · approfondi), selon la fiche. " +
       MODALITE_FORMATIONS_STANDARD +
       " " +
       FINANCEMENT_FORMULATION_COURTE +
@@ -121,7 +120,7 @@ export const FAQ_ITEMS_HOME: readonly FAQItem[] = [
   },
   {
     q: 'Où proposez-vous vos formations IA BTP ?',
-    a: 'Nos formations intra-entreprise sont proposées en présentiel à Paris, en Île-de-France, à Rennes, Nantes, Lyon et Bordeaux. Les sessions collectives restent programmées en Île-de-France.',
+    a: 'Les sessions collectives ont lieu au 61 rue de Lyon, 75012 Paris. L’intra se déroule en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
   },
   {
     q: 'Pouvez-vous intervenir directement dans notre entreprise ?',
@@ -216,11 +215,11 @@ export const FAQ_GEO: FAQItem[] = [
   },
   {
     q: "Qui forme les entreprises BTP à ChatGPT en Île-de-France ?",
-    a: `${MARQUE_COMMERCIALE} forme les entreprises BTP à ChatGPT en <a href="/formation-ia-btp-ile-de-france">Île-de-France</a> depuis Paris (75012). Session catalogue 4 h. ${MODALITE_FORMATIONS_STANDARD} Zone d'intervention : ${IDF_ZONE_INTERVENTION}. <a href="/financement-constructys-formation-ia-btp">Financement possible selon éligibilité</a>.`,
+    a: `${MARQUE_COMMERCIALE} forme les entreprises BTP à ChatGPT en <a href="/formation-ia-btp-ile-de-france">Île-de-France</a> depuis Paris (75012). Sessions catalogue 4 h, 7 h ou 14 h selon la fiche. ${MODALITE_FORMATIONS_STANDARD} Zone d'intervention : ${IDF_ZONE_INTERVENTION}, plus intra sur demande à Rennes, Nantes, Lyon et Bordeaux. <a href="/financement-constructys-formation-ia-btp">Financement possible selon éligibilité</a>.`,
   },
   {
     q: "Formation IA pour entreprises BTP : quelle durée et quel prix ?",
-    a: `Sessions de 4 h : bases ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}, jusqu'à ${EFFECTIF_GROUPE_MAX} participants. ${MENTIONS_TVA_REGIMES_COURT} ${FINANCEMENT_FORMULATION_PRUDENTE} Zéro prérequis technique pour le niveau débutant. Travail sur documents réels (devis, emails, CR chantier). Voir les <a href="/formations">formations IA pour les pros du BTP</a>.`,
+    a: `Sessions de 4 h (bases, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)}), 7 h (avancé, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)}) ou 14 h (approfondi), selon la fiche. Effectif 5 à 12 participants ; 8 à 12 pour la formation de 4 h. ${MENTIONS_TVA_REGIMES_COURT} ${FINANCEMENT_FORMULATION_PRUDENTE} Zéro prérequis technique pour le niveau débutant. Travail sur documents réels (devis, emails, CR chantier). Voir les <a href="/formations">formations IA pour les pros du BTP</a>.`,
   },
   {
     q: "Quels sont les prérequis pour une formation ChatGPT BTP ?",
@@ -244,7 +243,7 @@ export const FAQ_GEO: FAQItem[] = [
 export const FAQ_CATALOGUE_PAGE: readonly FAQItem[] = [
   {
     q: 'Quelles formations en intelligence artificielle pour le BTP propose Laure Olivié ?',
-    a: `Laure Olivié propose dix formations IA pour le BTP au catalogue public : niveau 1 en 4 h (bases), sessions métier en 7 h (appels d’offres, chantier, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage, assistants IA) et parcours approfondi 14 h sur 2 jours (applications métier BTP avec l’IA, agents IA Make). Toutes les actions sont en présentiel en Île-de-France — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
+    a: `Laure Olivié propose dix formations IA pour le BTP au catalogue public : niveau 1 en 4 h (bases), sessions métier en 7 h (appels d’offres, chantier, Claude, maîtrise d’œuvre, assistance à maîtrise d’ouvrage, assistants IA) et parcours approfondi 14 h sur 2 jours (applications métier BTP avec l’IA, agents IA Make). ${SITE_INTER_LIEU} ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
   },
   {
     q: 'À qui s’adressent ces formations ?',
@@ -256,7 +255,7 @@ export const FAQ_CATALOGUE_PAGE: readonly FAQItem[] = [
   },
   {
     q: 'Où se déroulent les formations ?',
-    a: `${MODALITE_FORMATIONS_PRESENTIEL} Zone d’intervention : ${IDF_ZONE_INTERVENTION}. En intra-entreprise : dans vos locaux. En session collective : dates convoquées selon calendrier (lieu précisé à l’inscription). Aucune session à distance ou e-learning dans le catalogue IA BTP.`,
+    a: `${MODALITE_FORMATIONS_PRESENTIEL} Zone d’intervention : ${IDF_ZONE_INTERVENTION}, plus intra sur demande à Rennes, Nantes, Lyon et Bordeaux. En intra-entreprise : dans vos locaux. En session collective : ${SITE_INTER_LIEU}. Aucune session à distance ou e-learning dans le catalogue IA BTP.`,
   },
   {
     q: 'Quelle est la différence entre une formation intra et une session collective ?',
@@ -283,7 +282,7 @@ export function getFaqCataloguePage(at: Date = new Date()): readonly FAQItem[] {
     if (item.q === 'Quelles formations en intelligence artificielle pour le BTP propose Laure Olivié ?') {
       return {
         ...item,
-        a: `Laure Olivié propose ${count} formations IA pour le BTP au catalogue public (niveau 1 en 4 h, sessions métier en 7 h, parcours approfondi 14 h selon les fiches). Toutes les actions sont en présentiel en Île-de-France — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
+        a: `Laure Olivié propose ${count} formations IA pour le BTP au catalogue public (niveau 1 en 4 h, sessions métier en 7 h, parcours approfondi 14 h selon les fiches). ${SITE_INTER_LIEU} ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — voir les fiches sur <a href="${LINKS.formations}">cette page</a> et le pilier <a href="${LINKS.formationIaHub}">formation IA BTP</a>.`,
       };
     }
     return item;
@@ -334,7 +333,7 @@ export const FAQ_FORMATIONS: FAQItem[] = [
   },
 ];
 
-/** FAQ catalogue `/formations` — masque NIV-03 tant que non publiée. */
+/** FAQ catalogue `/formations` — masque IA conduite de travaux tant que non publiée. */
 export function getFaqFormations(at: Date = new Date()): FAQItem[] {
   if (isFormationCataloguePublished('NIV-03', at)) {
     return FAQ_FORMATIONS;
@@ -371,7 +370,7 @@ export const FAQ_TARIFS: FAQItem[] = [
   },
   {
     q: 'Combien coûte une formation IA pour les pros du BTP ?',
-    a: `Tarifs HT / participant : débutant 4 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} · avancé 7 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} · approfondi 14 h (2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}). ${MENTIONS_TVA_REGIMES_COURT} ${FINANCEMENT_FORMULATION_PRUDENTE} — <a href="/financement-constructys-formation-ia-btp">guide financement</a> et <a href="/contact">accompagnement dossier</a>.`,
+    a: `Tarifs HT / participant : débutant 4 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} · avancé 7 h ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} · approfondi 14 h (2 jours, ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)}). ${MENTIONS_TVA_REGIMES_COURT} ${FINANCEMENT_FORMULATION_PRUDENTE} ${SITE_FUNDING_COPY.piecesNecessaires}. Guide : <a href="/financement-constructys-formation-ia-btp">financement Constructys</a>.`,
   },
   {
     q: "Comment financer ma formation IA ?",
@@ -409,7 +408,7 @@ export const FAQ_FINANCEMENT: FAQItem[] = [
   },
   {
     q: "Quels documents fournir pour le financement ?",
-    a: `Programme de formation détaillé, devis du prestataire, convention de formation, liste des participants, attestation FFB (si adhérent), justificatifs d'effectif. Nous vous accompagnons pour monter le dossier : <a href="${LINKS.contact}">contact</a> ou <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
+    a: `Programme de formation détaillé, devis du prestataire, convention de formation, liste des participants, attestation FFB (si adhérent), justificatifs d'effectif. ${SITE_FUNDING_COPY.piecesNecessaires}. ${SITE_FUNDING_COPY.dossierOpcoEntreprise} <a href="${LINKS.contact}">contact</a> ou <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
   },
 ];
 
@@ -437,7 +436,7 @@ export const FAQ_FINANCEMENT_IA_BTP: FAQItem[] = [
   },
   {
     q: "Constructys finance-t-il les formations en présentiel ?",
-    a: `Oui. Les formations catalogue OFC se déroulent en présentiel en Île-de-France, en intra-entreprise ou en sessions collectives selon les dates programmées. ${FINANCEMENT_FORMULATION_PRUDENTE} Nous vous fournissons le programme détaillé et le devis nécessaires à votre demande de prise en charge — page <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour les pros du BTP</a>.`,
+    a: `Oui. Les formations catalogue OFC se déroulent en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris ; intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. ${FINANCEMENT_FORMULATION_PRUDENTE} Nous vous fournissons le programme détaillé et le devis nécessaires à votre demande de prise en charge — page <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour les pros du BTP</a>.`,
   },
   {
     q: "Que se passe-t-il si ma demande est déposée en retard ?",
@@ -507,7 +506,7 @@ export const FAQ_PRENDRE_RDV: FAQItem[] = [
   },
   {
     q: 'Comment se déroule l’échange ?',
-    a: 'Vous choisissez un créneau, puis nous échangeons en visioconférence ou par téléphone. Nous précisons votre besoin et la suite possible. Aucun document confidentiel n’est nécessaire pour ce premier échange.',
+    a: 'Vous choisissez un créneau, puis nous échangeons par téléphone. Nous précisons votre besoin et la suite possible. Aucun document confidentiel n’est nécessaire pour ce premier échange.',
   },
   {
     q: 'Que faire si aucun créneau ne me convient ?',
@@ -528,7 +527,7 @@ export const FAQ_IA_BTP_YVELINES: FAQItem[] = [
   },
   {
     q: "Combien de temps dure la formation ?",
-    a: `Le format le plus courant est une session de 4 heures, adaptée au rythme des entreprises du BTP et aux règles de financement Constructys. Des formats de sensibilisation (2 h) ou d'approfondissement peuvent être étudiés selon votre projet — <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
+    a: `Le catalogue propose trois durées : 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3), en présentiel — <a href="${LINKS.prendreRdv}">Prenez RDV</a>.`,
   },
   {
     q: "La formation IA appliquée au bâtiment est-elle financement possible selon éligibilité (Constructys) dans les Yvelines ?",
@@ -551,7 +550,7 @@ export const FAQ_IA_BTP_YVELINES: FAQItem[] = [
 export const FAQ_IA_BTP_SAINT_QUENTIN_YVELINES: FAQItem[] = [
   {
     q: 'Intervenez-vous dans toute la communauté d’agglomération de Saint-Quentin-en-Yvelines ?',
-    a: `Oui. Sessions exclusivement en présentiel, en intra (dans vos locaux — Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux, etc.) ou en session collective (Île-de-France, lieu précisé à l’inscription). Le siège OFC est à ${siteSiegeCourt()}. Voir <a href="/formation-ia-btp-yvelines-78">formation IA pour les pros du BTP Yvelines (78)</a> et le <a href="/formations">catalogue formations</a>.`,
+    a: `Oui. Sessions exclusivement en présentiel, en intra (dans vos locaux — Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux, etc.) ou en session collective (${SITE_INTER_LIEU}). Le siège OFC est à ${siteSiegeCourt()}. Voir <a href="/formation-ia-btp-yvelines-78">formation IA pour les pros du BTP Yvelines (78)</a> et le <a href="/formations">catalogue formations</a>.`,
   },
   {
     q: "Faut-il des compétences informatiques pour suivre cette formation ?",
@@ -559,7 +558,7 @@ export const FAQ_IA_BTP_SAINT_QUENTIN_YVELINES: FAQItem[] = [
   },
   {
     q: "Combien de temps dure la formation ?",
-    a: `Le format le plus courant est une session de 4 heures, adaptée au rythme des entreprises du BTP et aux règles de financement Constructys. Des formats de sensibilisation (2 h) ou d'approfondissement peuvent être étudiés selon votre projet — <a href="${LINKS.prendreRdv}">Prendre RDV</a>.`,
+    a: `Le catalogue propose trois durées : 4 h (niveau 1), 7 h (niveau 2) ou 14 h sur 2 jours (niveau 3), en présentiel — <a href="${LINKS.prendreRdv}">Prenez RDV</a>.`,
   },
   {
     q: "La formation IA pour les pros du BTP est-elle financement possible selon éligibilité (Constructys) dans les Yvelines ?",
@@ -590,7 +589,7 @@ export const FAQ_FORMATION_IA_BTP_YVELINES_LANDING: FAQItem[] = [
   {
     q: 'Comment se déroule une session intra-entreprise à Versailles ?',
     a:
-      'Les sessions ont lieu en intra (dans vos locaux) ou en session collective en Île-de-France (Yvelines, Paris, etc.). Format : 4 h sur vos documents réels — devis, CCTP, courriers. ' +
+      'Les sessions ont lieu en intra (dans vos locaux) dans les Yvelines ou en session collective au 61 rue de Lyon, 75012 Paris. Formats catalogue : 4 h, 7 h ou 14 h selon la fiche, sur vos documents réels — devis, CCTP, courriers. ' +
       MODALITE_FORMATIONS_STANDARD +
       ' Consultez <a href="/formation-ia-btp-ile-de-france">formation IA pour les pros du BTP Île-de-France</a> et le <a href="/formations">catalogue</a>.',
   },
@@ -611,7 +610,7 @@ export const FAQ_IA_BTP_PARIS: FAQItem[] = [
   },
 ];
 
-/** FAQ Formation agents IA autonomes (Make) — NIV-13 */
+/** FAQ Formation agents IA autonomes (Make) — agents IA */
 export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
   {
     q: 'Qu’est-ce qu’un agent IA autonome par rapport à ChatGPT ou Claude ?',
@@ -647,11 +646,11 @@ export const FAQ_AGENTS_IA_NIV13: FAQItem[] = [
   },
 ];
 
-/** FAQ — Automatiser ses tâches avec l’IA dans le BTP (NIV-14) */
+/** FAQ — Automatiser ses tâches avec l’IA dans le BTP (automatisation IA) */
 export const AUTOMATISER_TACHES_IA_FAQ: FAQItem[] = [
   {
     q: 'Comment automatiser les relances de devis ou les tâches administratives BTP ?',
-    a: `ChatGPT ou Claude accélèrent surtout la rédaction (brouillon de relance, CR, courrier). Cette formation (NIV-14) relie déclencheur, outils et étape IA dans un scénario Make testé — relances de devis, actions de CR ou demandes d’intervention — avec validation avant envoi. Pour les idées d’usages bureau, voir l’article <a href="${LINKS.blog7TachesAdministrativesIaPmeBtp}">7 tâches administratives IA pour une PME BTP</a>. Les <a href="${LINKS.formationAssistantsIaPersonnalisesBtp}">assistants IA personnalisés</a> restent l’étape intermédiaire avant l’automatisation.`,
+    a: `ChatGPT ou Claude accélèrent surtout la rédaction (brouillon de relance, CR, courrier). Cette formation relie déclencheur, outils et étape IA dans un scénario Make testé — relances de devis, actions de CR ou demandes d’intervention — avec validation avant envoi. Pour les idées d’usages bureau, voir l’article <a href="${LINKS.blog7TachesAdministrativesIaPmeBtp}">7 tâches administratives IA pour une PME BTP</a>. Les <a href="${LINKS.formationAssistantsIaPersonnalisesBtp}">assistants IA personnalisés</a> restent l’étape intermédiaire avant l’automatisation.`,
   },
   {
     q: 'Puis-je participer si mes outils d’entreprise ne sont pas accessibles ?',
@@ -671,11 +670,11 @@ export const AUTOMATISER_TACHES_IA_FAQ: FAQItem[] = [
   },
   {
     q: 'Quelle différence avec la formation « Construire ses agents IA pour le BTP » ?',
-    a: `Les deux sessions durent 14 h sur 2 jours. NIV-14 cible un scénario Make documenté pour l’équipe (relances, CR ou demandes). La fiche <a href="${LINKS.formationAgentsIaAutonomesBtp}">agents IA autonomes</a> approfondit la conception de plusieurs agents Make AI Agents.`,
+    a: `Les deux sessions durent 14 h sur 2 jours. Cette formation cible un scénario Make documenté pour l’équipe (relances, CR ou demandes). La fiche <a href="${LINKS.formationAgentsIaAutonomesBtp}">agents IA autonomes</a> approfondit la conception de plusieurs agents Make AI Agents.`,
   },
 ];
 
-/** FAQ Formation assistants IA personnalisés BTP — NIV-09 */
+/** FAQ Formation assistants IA personnalisés BTP — assistants IA personnalisés */
 export const FAQ_ASSISTANTS_IA_NIV09: FAQItem[] = [
   {
     q: 'Qu’est-ce qu’un assistant IA personnalisé pour le BTP ?',
@@ -715,7 +714,7 @@ export const FAQ_ASSISTANTS_IA_NIV09: FAQItem[] = [
   },
   {
     q: 'La formation est-elle disponible en intra-entreprise ?',
-    a: 'Oui, en présentiel dans vos locaux en Île-de-France pour l’intra-entreprise. Les sessions collectives se déroulent en présentiel en Île-de-France (lieu communiqué à l’inscription).',
+    a: `Oui, en présentiel dans vos locaux en Île-de-France pour l’intra-entreprise, et sur demande à Rennes, Nantes, Lyon et Bordeaux. Les sessions collectives se déroulent en présentiel (${SITE_INTER_LIEU}).`,
   },
   {
     q: 'Une prise en charge Constructys est-elle possible ?',
@@ -731,7 +730,7 @@ export const FAQ_ASSISTANTS_IA_NIV09: FAQItem[] = [
   },
 ];
 
-/** FAQ Formation Maîtriser Claude AI — NIV-04 */
+/** FAQ Formation Maîtriser Claude AI — Maîtriser Claude AI */
 export const FAQ_MAITRISER_CLAUDE_NIV04: FAQItem[] = [
   {
     q: 'On utilise déjà Claude au bureau : cette formation m\'apporte quoi de plus ?',
@@ -763,11 +762,11 @@ export const FAQ_MAITRISER_CLAUDE_NIV04: FAQItem[] = [
   },
   {
     q: 'Quels skills Claude sont abordés pendant la formation ?',
-    a: `Selon vos besoins et dossiers réels : la session installe une bibliothèque de skills BTP réutilisables (Projet chantier, dossier d'AO, suivi de travaux, automatisation administrative). Chaque skill est créé, testé et partagé sur les postes pendant la session NIV-04.`,
+    a: `Selon vos besoins et dossiers réels : la session installe une bibliothèque de skills BTP réutilisables (Projet chantier, dossier d'AO, suivi de travaux, automatisation administrative). Chaque skill est créé, testé et partagé sur les postes pendant la session Maîtriser Claude AI.`,
   },
 ];
 
-/** FAQ Formation IA conduite de travaux — NIV-03 */
+/** FAQ Formation IA conduite de travaux — IA conduite de travaux */
 export const FAQ_CONDUITE_TRAVAUX_NIV03: FAQItem[] = [
   {
     q: 'Je suis conducteur de travaux : quels documents puis-je vraiment accélérer avec l\'IA ?',
@@ -795,7 +794,7 @@ export const FAQ_CONDUITE_TRAVAUX_NIV03: FAQItem[] = [
   },
 ];
 
-/** FAQ Formation IA Appels d'offres BTP — NIV-02 */
+/** FAQ Formation IA Appels d'offres BTP — IA appels d’offres */
 export const FAQ_APPELS_OFFRE: FAQItem[] = [
   {
     q: 'Cette formation est-elle adaptée aux débutants ?',
@@ -832,7 +831,7 @@ export const FAQ_FORMATION_IA_APPELS_OFFRES_LANDING: FAQItem[] = [
   {
     q: "L'IA peut-elle rédiger un mémoire technique de A à Z sans intervention humaine ?",
     a:
-      "Non, et ce n'est pas l'objectif. L'IA structure et rédige à partir du contenu que vous lui fournissez — vos références réelles, vos effectifs, vos moyens. Elle ne peut pas inventer vos chantiers ni connaître vos spécificités d'entreprise. En revanche, elle réduit considérablement le temps de mise en forme et de structuration. Le résultat est votre mémoire, pas celui de l'IA. Voir aussi la <a href=\"/formations/ia-appels-offre-btp\">fiche formation BTP-02</a>.",
+      "Non, et ce n'est pas l'objectif. L'IA structure et rédige à partir du contenu que vous lui fournissez — vos références réelles, vos effectifs, vos moyens. Elle ne peut pas inventer vos chantiers ni connaître vos spécificités d'entreprise. En revanche, elle réduit considérablement le temps de mise en forme et de structuration. Le résultat est votre mémoire, pas celui de l'IA. Voir aussi la <a href=\"/formations/ia-appels-offre-btp\">fiche formation IA appels d’offres</a>.",
   },
   {
     q: "Les maîtres d'ouvrage peuvent-ils détecter qu'un mémoire a été rédigé avec l'IA ?",
@@ -842,7 +841,7 @@ export const FAQ_FORMATION_IA_APPELS_OFFRES_LANDING: FAQItem[] = [
   {
     q: "Comment gérer la confidentialité des données DCE dans ChatGPT ?",
     a:
-      "Pour les marchés sensibles : (1) désactiver l'utilisation des données dans les paramètres ChatGPT, ou (2) utiliser ChatGPT Team ou Enterprise qui garantissent contractuellement la non-utilisation des données pour l'entraînement. Claude Pro (Anthropic) offre également des garanties similaires. Ces points sont traités en <a href=\"/formations/ia-appels-offre-btp\">formation BTP-02</a>.",
+      "Pour les marchés sensibles : (1) désactiver l'utilisation des données dans les paramètres ChatGPT, ou (2) utiliser ChatGPT Team ou Enterprise qui garantissent contractuellement la non-utilisation des données pour l'entraînement. Claude Pro (Anthropic) offre également des garanties similaires. Ces points sont traités en <a href=\"/formations/ia-appels-offre-btp\">formation IA appels d’offres</a>.",
   },
   {
     q: "Peut-on utiliser l'IA pour les marchés publics comme pour les marchés privés ?",
@@ -871,7 +870,7 @@ export const FAQ_FORMATION_IA_APPELS_OFFRES_LANDING: FAQItem[] = [
   },
 ];
 
-/** FAQ — formation NIV-01 (bâtiment & TP) — page pilier catalogue */
+/** FAQ — formation Les bases de l’IA (bâtiment & TP) — page pilier catalogue */
 export const FAQ_BATIMENT: FAQItem[] = [
   {
     q: 'Cette formation est-elle adaptée aux débutants ?',
@@ -904,7 +903,7 @@ export const FAQ_BATIMENT: FAQItem[] = [
 export const FAQ_FORMATION_IA_TRAVAUX_PUBLICS_LANDING: FAQItem[] = [
   {
     q: "Pourquoi une formation « IA travaux publics » plutôt qu'une formation bâtiment générique ?",
-    a: `Les enjeux TP (VRD, terrassement, enrobés, ouvrages d'art, maître d'ouvrage public, marchés publics) diffèrent du seul gros œuvre : le niveau 1 du catalogue intègre bâtiment et travaux publics dans une même session de 4 h, avec prompts et cas TP. La fiche NIV-01 est rappelée en bas de cette page (encart Qualiopi).`,
+    a: `Les enjeux TP (VRD, terrassement, enrobés, ouvrages d'art, maître d'ouvrage public, marchés publics) diffèrent du seul gros œuvre : le niveau 1 du catalogue intègre bâtiment et travaux publics dans une même session de 4 h, avec prompts et cas TP. La fiche Les bases de l’IA est rappelée en bas de cette page (encart Qualiopi).`,
   },
   {
     q: "Les entreprises de terrassement, enrobés ou VRD sont-elles financées comme le reste du BTP ?",
@@ -916,7 +915,7 @@ export const FAQ_FORMATION_IA_TRAVAUX_PUBLICS_LANDING: FAQItem[] = [
   },
   {
     q: "Quelle est la durée de la formation IA travaux publics ?",
-    a: `Le catalogue propose une session de ${SESSION_DUREE_LIBELLE} (niveau débutant, NIV-01), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (${libelleEffectifFormation(getFormationByCode('NIV-01')!)}). Le programme condense consultations / DCE, documents de chantier, situations et bases d'industrialisation — détail sur la fiche NIV-01 en bas de page.`,
+    a: `Le catalogue propose une session de ${SESSION_DUREE_LIBELLE} (niveau débutant, Les bases de l’IA), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (${libelleEffectifFormation(getFormationByCode('NIV-01')!)}). Le programme condense consultations / DCE, documents de chantier, situations et bases d'industrialisation — détail sur la fiche Les bases de l’IA en bas de page.`,
   },
 ];
 
@@ -935,15 +934,15 @@ export const FAQ_TRAVAUX_PUBLICS: FAQItem[] = [
   },
   {
     q: "La formation est-elle finançable ?",
-    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Session ${SESSION_DUREE_LIBELLE} (NIV-01), certificat de réalisation — <a href="${LINKS.financement}">financement Constructys</a>.`,
+    a: `${FINANCEMENT_FORMULATION_PRUDENTE} Session ${SESSION_DUREE_LIBELLE}, certificat de réalisation — <a href="${LINKS.financement}">financement Constructys</a>.`,
   },
 ];
 
-/** FAQ Formation ville / Île-de-France — périmètre géographique : IDF uniquement dans les réponses */
+/** FAQ Formation ville / Île-de-France — périmètre géographique des réponses */
 export const FAQ_FORMATION_VILLE: FAQItem[] = [
   {
     q: "Où se déroule la formation IA pour les pros du BTP ?",
-    a: `En présentiel uniquement, intra (dans vos locaux) ou en session collective — ${IDF_ZONE_INTERVENTION}. Sessions adaptées à votre équipe — <a href="/formations">catalogue formations IA pour les pros du BTP</a> et <a href="/formation-ia-btp-ile-de-france">Île-de-France</a>.`,
+    a: `En présentiel uniquement, intra (dans vos locaux) ou en session collective au ${siteAdresseLigne()} — ${IDF_ZONE_INTERVENTION}, plus intra sur demande à Rennes, Nantes, Lyon et Bordeaux. Sessions adaptées à votre équipe — <a href="/formations">catalogue formations IA pour les pros du BTP</a> et <a href="/formation-ia-btp-ile-de-france">Île-de-France</a>.`,
   },
   {
     q: "La formation est-elle finançable ?",
@@ -1007,7 +1006,7 @@ export const FAQ_CONTACT: FAQItem[] = [
   },
   {
     q: "Comment financer ma formation IA appliquée au bâtiment ?",
-    a: 'Éligible à une prise en charge par Constructys ou votre OPCO selon statut, branche et conditions en vigueur. Nous vous accompagnons pour monter le dossier et respecter les délais — <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a> et <a href="/formations">catalogue</a>.',
+    a: `Éligible à une prise en charge par Constructys ou votre OPCO selon statut, branche et conditions en vigueur. ${SITE_FUNDING_COPY.piecesNecessaires} — <a href="/financement-constructys-formation-ia-btp">financement Constructys formation IA pour le BTP</a> et <a href="/formations">catalogue</a>.`,
   },
 ];
 

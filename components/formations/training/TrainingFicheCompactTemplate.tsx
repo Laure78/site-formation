@@ -582,7 +582,7 @@ export async function TrainingFicheCompactTemplate({
 
           <TrainingFicheVolet id={TRAINING_ANCHOR.informationsPratiques} title="Informations pratiques et réglementaires">
             <p className="text-sm text-slate-600">
-              Référence {infos.programmeRef} · obligations Qualiopi (information du public)
+              Obligations Qualiopi (information du public)
             </p>
             <dl className="mt-4">
               <div className="border-b border-slate-200/80 py-4">
@@ -680,7 +680,7 @@ export async function TrainingFicheCompactTemplate({
               </div>
             </dl>
             <p className="mt-6 text-center text-xs text-slate-500">
-              Programme mis à jour le {infos.dateMaj} — Référence {infos.programmeRef}
+              Programme mis à jour le {infos.dateMaj}
             </p>
             <p className="mt-4 text-center text-xs leading-relaxed text-slate-600">
               Avant votre inscription : consultez le{' '}

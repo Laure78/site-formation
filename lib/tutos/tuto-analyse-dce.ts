@@ -322,7 +322,7 @@ Génère ma fiche d'analyse standardisée. Cite la page exacte du DCE pour chaqu
       'On construit ton skill analyse DCE en direct',
       'Calibrage sur tes vrais marchés et tes vrais critères',
       'Un skill opérationnel à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

@@ -354,7 +354,7 @@ pour la réunion de chantier. Ne modifie rien sans mon accord.`,
       'On construit ton skill planning sur tes propres chantiers et tes ratios',
       "On le calibre : chemin critique, cascade de recalage, notes d'impact",
       'Tu repars avec une compétence opérationnelle et un planning recalé en Excel',
-      'Format : 4 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
+      'Format : 7 h · intra-entreprise ou en session collective · Organisme certifié Qualiopi',
     ],
   },
 };

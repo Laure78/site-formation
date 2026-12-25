@@ -112,8 +112,8 @@ export default function FormationIaGenieClimatiqueBtpPage() {
 
         <p className="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-slate-700">
           <span className="font-medium text-slate-900">Formation adaptée à l&apos;entreprise :</span>{' '}
-          session catalogue NIV-01 (bases documentaires BTP) — rappel Qualiopi en bas de page. Usages
-          CCTP / DOE aussi présents en NIV-02 et NIV-03. Aucun programme « CVC spécialisé » inventé.
+          session catalogue Les bases de l’IA (bases documentaires BTP) — rappel Qualiopi en bas de page. Usages
+          CCTP / DOE aussi présents en IA appels d’offres et IA conduite de travaux. Aucun programme « CVC spécialisé » inventé.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

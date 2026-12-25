@@ -1,6 +1,6 @@
 /**
  * Contenu page `/skills-claude-btp` — Skills Claude gratuits + méthode d’import.
- * Intention distincte : exemples téléchargeables + tuto d’usage (pas la fiche formation NIV-04).
+ * Intention distincte : exemples téléchargeables + tuto d’usage (pas la fiche formation Maîtriser Claude AI).
  */
 
 import {

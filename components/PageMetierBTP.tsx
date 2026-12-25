@@ -52,7 +52,7 @@ export type PageMetierBTPProps = {
   /** Chemin canonique, ex. `/formation-ia-electricien-btp`. */
   path: string;
   h1?: string;
-  /** Liens internes uniques (hors NIV-01, /a-propos, financement déjà dans le gabarit). */
+  /** Liens internes uniques (hors Les bases de l’IA, /a-propos, financement déjà dans le gabarit). */
   maillage?: readonly VoirAussiLink[];
 };
 

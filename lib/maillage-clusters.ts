@@ -160,7 +160,7 @@ function buildGeoSatelliteLinks(slug: string): RelatedLinkItem[] {
     links.push({
       href: LINKS.formationIaParis,
       label: 'Formation IA à Paris — pilier présentiel BTP',
-      description: `${CATALOGUE_DUREE_BASES_IA_ONLY} sur devis, DCE, mémoires et comptes rendus (NIV-01).`,
+      description: `${CATALOGUE_DUREE_BASES_IA_ONLY} sur devis, DCE, mémoires et comptes rendus (Les bases de l’IA).`,
     });
   }
   for (const n of neighbors) {
@@ -218,7 +218,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationPlombierBtp, LINKS.formationChargeAffairesBtp],
     catalogue: {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
-      label: 'Catalogue NIV-01 — Les bases de l’IA pour les professionnels du BTP',
+      label: 'Catalogue Les bases de l’IA — Les bases de l’IA pour les professionnels du BTP',
       description: `Session ${CATALOGUE_DUREE_BASES_IA_ONLY} devis, CR, emails — Qualiopi.`,
     },
     blog: {
@@ -247,7 +247,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationChargeAffairesBtp, LINKS.formationIaMaconBtp],
     catalogue: {
       href: LINKS.formationConduiteTravauxSuiviChantier,
-      label: 'Fiche catalogue NIV-03 — conduite de travaux & suivi chantier',
+      label: 'Fiche catalogue IA conduite de travaux — conduite de travaux & suivi chantier',
       description: 'Skills Claude, CCTP, CR, réception.',
     },
     blog: {
@@ -261,7 +261,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationConducteurTravaux, LINKS.formationIaDirigeantPmeBtp],
     catalogue: {
       href: LINKS.formationAO,
-      label: 'Catalogue NIV-02 — IA appliquée aux appels d’offres BTP',
+      label: 'Catalogue IA appels d’offres — IA appliquée aux appels d’offres BTP',
       description: 'DCE, mémoire technique, Claude Cowork.',
     },
     blog: {
@@ -275,7 +275,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationChargeAffairesBtp, LINKS.formationConducteurTravaux],
     catalogue: {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
-      label: 'Session catalogue — Les bases de l’IA pour les professionnels du BTP (NIV-01)',
+      label: 'Session catalogue — Les bases de l’IA pour les professionnels du BTP (Les bases de l’IA)',
     },
     blog: {
       href: LINKS.blogFormationIaBtpGuide2026,
@@ -340,7 +340,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationIaMaconBtp, LINKS.formationIaCouvreurBtp],
     catalogue: {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
-      label: 'NIV-01 — formation IA appliquée au bâtiment',
+      label: 'formation IA appliquée au bâtiment',
     },
     blog: {
       href: '/blog/ia-et-charpentier-5-gains-de-temps-concrets',
@@ -353,7 +353,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationIaCharpentierMenuisierBtp, LINKS.formationConducteurTravaux],
     catalogue: {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
-      label: 'Fiche NIV-01 — IA pour gros œuvre et second œuvre',
+      label: 'Fiche Les bases de l’IA — IA pour gros œuvre et second œuvre',
     },
     blog: {
       href: '/blog/ia-et-macon-5-gains-de-temps-concrets',
@@ -380,7 +380,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationIaChefChantierTp, LINKS.formationIaAssistanteTravaux],
     catalogue: {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
-      label: 'Catalogue NIV-01 — Les bases de l’IA pour les professionnels du BTP',
+      label: 'Catalogue Les bases de l’IA — Les bases de l’IA pour les professionnels du BTP',
       description: `Session ${CATALOGUE_DUREE_BASES_IA_ONLY} — bases documentaires BTP.`,
     },
     blog: {
@@ -394,7 +394,7 @@ const METIER_CLUSTER: Record<string, MetierClusterEntry> = {
     close: [LINKS.formationChargeAffairesBtp, LINKS.formationIaChefChantierTp],
     catalogue: {
       href: LINKS.formationIaBtpNiveau1BatimentTp,
-      label: 'Catalogue NIV-01 — Les bases de l’IA pour les professionnels du BTP',
+      label: 'Catalogue Les bases de l’IA — Les bases de l’IA pour les professionnels du BTP',
       description: `Session ${CATALOGUE_DUREE_BASES_IA_ONLY} — bases documentaires BTP.`,
     },
     blog: {
@@ -687,14 +687,14 @@ function buildCatalogueSatelliteLinks(path: string): RelatedLinkItem[] | null {
 
 function buildCataloguePillarLinks(at: Date = new Date()): RelatedLinkItem[] {
   const labels: Record<string, string> = {
-    [LINKS.formationIaBtpNiveau1BatimentTp]: 'NIV-01 — Les bases de l’IA pour les professionnels du BTP',
-    [LINKS.formationAO]: 'NIV-02 — IA appliquée aux appels d’offres BTP',
-    [LINKS.formationConduiteTravauxSuiviChantier]: 'NIV-03 — Conduite de travaux & suivi chantier',
-    [LINKS.formationMaitriserClaudeAiBtp]: 'NIV-04 — Maîtriser Claude AI pour le BTP — Chat, Cowork & Code',
-    [LINKS.formationIaMaitriseOeuvre]: 'NIV-05 — IA pour la maîtrise d’œuvre',
-    [LINKS.formationIaAssistanceMaitriseOuvrage]: 'NIV-11 — IA assistance à maîtrise d’ouvrage',
+    [LINKS.formationIaBtpNiveau1BatimentTp]: 'Les bases de l’IA pour les professionnels du BTP',
+    [LINKS.formationAO]: 'IA appliquée aux appels d’offres BTP',
+    [LINKS.formationConduiteTravauxSuiviChantier]: 'Conduite de travaux & suivi chantier',
+    [LINKS.formationMaitriserClaudeAiBtp]: 'Maîtriser Claude AI pour le BTP — Chat, Cowork & Code',
+    [LINKS.formationIaMaitriseOeuvre]: 'IA pour la maîtrise d’œuvre',
+    [LINKS.formationIaAssistanceMaitriseOuvrage]: 'IA assistance à maîtrise d’ouvrage',
     [LINKS.formationDeveloppementWebIaSansCoder]:
-      'NIV-10 — Créer et héberger une application métier BTP avec l’IA',
+      'Créer et héberger une application métier BTP avec l’IA',
   };
   return CATALOGUE_CLUSTER.filter((c) => {
     if (c.path === LINKS.formationConduiteTravauxSuiviChantier) {
@@ -729,7 +729,7 @@ function buildClaudeLinks(path: string): RelatedLinkItem[] {
   } else {
     links.push({
       href: LINKS.formationMaitriserClaudeAiBtp,
-      label: 'Fiche catalogue — Maîtriser Claude AI pour le BTP (NIV-04)',
+      label: 'Fiche catalogue — Maîtriser Claude AI pour le BTP (Maîtriser Claude AI)',
     });
   }
   if (path !== LINKS.formationMaitriserClaudeAiBtp) {
@@ -782,7 +782,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
       {
         href: LINKS.parcoursMaitreOeuvre,
         label: 'Parcours IA maître d’œuvre · MOE',
-        description: 'NUM-01, MOE, Claude et assistants — 16 h.',
+        description: 'Bases IA, MOE, Claude et assistants — 16 h.',
       },
       {
         href: LINKS.blogIaMaitriseOeuvreUsages,
@@ -820,7 +820,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
     [LINKS.parcoursMaitreOeuvre]: [
       {
         href: LINKS.formationIaMaitriseOeuvre,
-        label: 'Module MOE du parcours (NIV-05)',
+        label: 'Module MOE du parcours (IA maîtrise d’œuvre)',
         description: 'Fiche catalogue Qualiopi — 7 h, 310 € HT/participant.',
       },
       {
@@ -842,7 +842,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
     [LINKS.parcoursAmoBtp]: [
       {
         href: LINKS.formationIaAssistanceMaitriseOuvrage,
-        label: 'Module AMO du parcours (NIV-11)',
+        label: 'Module AMO du parcours (IA assistance à maîtrise d’ouvrage)',
         description: 'Fiche catalogue — assistance à maîtrise d’ouvrage.',
       },
       {
@@ -858,7 +858,7 @@ function buildMoeAmoClusterLinks(path: string): ClusterPageConfig | null {
       {
         href: LINKS.iaAnalyseDce,
         label: 'Méthode — analyser un DCE avec l’IA',
-        description: 'Page transactionnelle avant la session NIV-02.',
+        description: 'Page transactionnelle avant la session IA appels d’offres.',
       },
     ],
   };
@@ -1004,7 +1004,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formations,
           label: 'Catalogue formations IA pour le BTP',
-          description: `Programmes Qualiopi ${CATALOGUE_DUREE_BASES_IA_ONLY} (NIV-01) — devis, DCE, CR.`,
+          description: `Programmes Qualiopi ${CATALOGUE_DUREE_BASES_IA_ONLY} (Les bases de l’IA) — devis, DCE, CR.`,
         },
         {
           href: LINKS.formateurIaBtp,
@@ -1072,7 +1072,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         },
         {
           href: LINKS.formationIaBtpNiveau1BatimentTp,
-          label: 'Catalogue NIV-01 — Les bases de l’IA pour les professionnels du BTP',
+          label: 'Catalogue Les bases de l’IA — Les bases de l’IA pour les professionnels du BTP',
         },
         {
           href: LINKS.blogFormationIaBtpGuide2026,
@@ -1159,7 +1159,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
         {
           href: LINKS.iaAnalyseDce,
           label: 'Analyser un DCE avec l’IA',
-          description: 'Méthode CCTP, CCAP, RC — avant la session NIV-02.',
+          description: 'Méthode CCTP, CCAP, RC — avant la session IA appels d’offres.',
         },
         {
           href: LINKS.iaCompteRenduChantier,
@@ -1255,7 +1255,7 @@ function resolveClusterRelatedLinks(path: string): ClusterPageConfig | null {
     return {
       cluster: 'marche-public',
       title: 'Cluster marché public de travaux',
-      subtitle: 'Pilier commande publique, lots, fiche NIV-02 et méthodes DCE / mémoire.',
+      subtitle: 'Pilier commande publique, lots, fiche IA appels d’offres et méthodes DCE / mémoire.',
       links: marchePublicLinks,
     };
   }
@@ -1278,7 +1278,7 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formationAO,
           label: 'Formation IA appels d’offres BTP',
-          description: 'DCE, checklist et mémoire technique — session catalogue NIV-02.',
+          description: 'DCE, checklist et mémoire technique — session catalogue IA appels d’offres.',
         },
         {
           href: LINKS.appelsOffres,
@@ -1365,7 +1365,7 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formationConduiteTravauxSuiviChantier,
           label: 'Formation IA conduite de travaux et suivi chantier',
-          description: 'CR, CCTP, PPSPS — session catalogue NIV-03.',
+          description: 'CR, CCTP, PPSPS — session catalogue IA conduite de travaux.',
         },
         {
           href: LINKS.formationIaMaitriseOeuvre,
@@ -1411,7 +1411,7 @@ function buildUsageTaskPageCluster(path: string): ClusterPageConfig | null {
         {
           href: LINKS.formationIaBtpNiveau1BatimentTp,
           label: 'Les bases de l’IA pour les professionnels du BTP',
-          description: 'Devis, emails, CR — session 4 h Qualiopi (NIV-01).',
+          description: 'Devis, emails, CR — session 4 h Qualiopi (Les bases de l’IA).',
         },
         {
           href: LINKS.parcoursDirigeantPmeBtp,

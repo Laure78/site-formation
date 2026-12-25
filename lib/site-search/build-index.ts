@@ -363,13 +363,13 @@ function collectDocuments(): SiteSearchDocument[] {
     description: 'Rendez-vous découverte pour un projet de formation IA BTP.',
     href: LINKS.prendreRdv,
     kind: 'page',
-    keywords: 'rdv visio calendly',
+    keywords: 'rdv telephone calendly',
   });
 
   pushDoc(docs, {
     id: 'page-dates',
     title: 'Dates et lieux des sessions',
-    description: 'Sessions collectives en présentiel à Paris 12e et intra en Île-de-France.',
+    description: 'Sessions collectives en présentiel à Paris 12e et intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     href: LINKS.datesEtLieux,
     kind: 'page',
     keywords: 'dates lieux sessions paris',

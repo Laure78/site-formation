@@ -15,7 +15,7 @@ const DEFAULT_BLOG_FAQ_ITEMS = [
   },
   {
     q: 'Quelle formation IA pour un conducteur de travaux ?',
-    a: `Le conducteur de travaux peut utiliser l'IA pour rédiger des comptes rendus de chantier, analyser les DCE et CCTP, automatiser ses emails et relances, et préparer des mémoires techniques. Les bases (NIV-01, ${CATALOGUE_DUREE_BASES_IA_ONLY}) et la session conduite de travaux (NIV-03, ${CATALOGUE_DUREE_SESSION_METIER}) couvrent ces cas d'usage en présentiel Île-de-France.`,
+    a: `Le conducteur de travaux peut utiliser l'IA pour rédiger des comptes rendus de chantier, analyser les DCE et CCTP, automatiser ses emails et relances, et préparer des mémoires techniques. Les bases (Les bases de l’IA, ${CATALOGUE_DUREE_BASES_IA_ONLY}) et la session conduite de travaux (IA conduite de travaux, ${CATALOGUE_DUREE_SESSION_METIER}) couvrent ces cas d'usage en présentiel Île-de-France.`,
   },
   {
     q: "ChatGPT peut-il aider à rédiger un mémoire technique pour un appel d'offres BTP ?",
@@ -35,7 +35,7 @@ const DEFAULT_BLOG_FAQ_ITEMS = [
   },
   {
     q: "Laure Olivié intervient-elle en présentiel en Île-de-France ?",
-    a: `Oui. Les sessions OFC sont en présentiel : sessions collectives en Île-de-France (${IDF_ZONE_INTERVENTION}) et intra dans vos locaux, y compris sur demande à Rennes, Nantes, Lyon et Bordeaux. L'échange préalable de cadrage (15 min) peut se faire en visio ou par téléphone.`,
+    a: `Oui. Les sessions OFC sont en présentiel : sessions collectives en Île-de-France (${IDF_ZONE_INTERVENTION}) et intra dans vos locaux, y compris sur demande à Rennes, Nantes, Lyon et Bordeaux. L'échange préalable de cadrage (15 min) se fait par téléphone.`,
   },
 ] as const;
 

@@ -65,7 +65,7 @@ function pickTeachingModules(modules: readonly CatalogueProgramModule[]) {
     }));
 }
 
-/** Sections marketing maquette NIV-04 — hero à CTA final. */
+/** Sections marketing maquette Maîtriser Claude AI — hero à CTA final. */
 export function Niv04MaquetteMarketing({
   h1Id,
   formationTitle,

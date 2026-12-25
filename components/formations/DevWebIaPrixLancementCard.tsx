@@ -26,7 +26,7 @@ type Props = {
 };
 
 /**
- * Carte tarif — parcours catalogue 14 h — NIV-10 (HT par participant).
+ * Carte tarif — parcours catalogue 14 h — application métier BTP (HT par participant).
  */
 export function DevWebIaPrixLancementCard({ className, showCtas = true }: Props) {
   const primaryHref = devWebIaPrimaryCtaHref();

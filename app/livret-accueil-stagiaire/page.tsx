@@ -241,7 +241,7 @@ export default function LivretAccueilStagiairePage() {
               sécurité du lieu d&apos;accueil.
             </p>
             <Encadre className="text-sm">
-              {/* TODO : horaires types affichés sur le livret — varient selon parcours (ex. NIV-01 : 9h00–13h00) ; confirmer la formulation unique ou renvoyer uniquement à la convocation */}
+              {/* TODO : horaires types affichés sur le livret — varient selon parcours (ex. Les bases de l’IA : 9h00–13h00) ; confirmer la formulation unique ou renvoyer uniquement à la convocation */}
               <p className="font-medium text-[#377CF3]">
                 TODO : horaires types à afficher (selon parcours catalogue ou convocation seule)
               </p>

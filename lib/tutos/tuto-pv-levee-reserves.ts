@@ -316,7 +316,7 @@ Génère le PV de levée au format Word, à ma charte, prêt à imprimer et sign
       'On construit ton skill PV de levée en direct',
       "Calibrage sur tes vrais chantiers et tes interlocuteurs MOE",
       'Un skill opérationnel à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

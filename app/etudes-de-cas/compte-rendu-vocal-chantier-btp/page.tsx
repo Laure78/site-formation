@@ -197,7 +197,7 @@ export default function EtudeDeCasCrVocalChantierPage() {
                 href={LINKS.formationConduiteTravauxSuiviChantier}
                 className="font-medium text-[var(--accent)] hover:underline"
               >
-                Formation NIV-03 — IA conduite de travaux et suivi chantier
+                Formation IA conduite de travaux — IA conduite de travaux et suivi chantier
               </Link>
             </li>
             <li>

@@ -45,8 +45,8 @@ function getCalendarClient() {
 }
 
 /**
- * Crée un événement dans Google Calendar. Pour type visio, ajoute Google Meet.
- * Retourne eventId et meetLink (si visio) pour les stocker / envoyer au client.
+ * Crée un événement dans Google Calendar pour un rendez-vous téléphonique.
+ * Retourne eventId pour le stocker / envoyer au client. Aucun lien Meet n’est créé.
  */
 export async function createCalendarEvent(params: CreateCalendarEventParams): Promise<CreateCalendarEventResult> {
   const { client, calendarId, error } = getCalendarClient();
@@ -59,7 +59,7 @@ export async function createCalendarEvent(params: CreateCalendarEventParams): Pr
     `Client : ${params.clientName}`,
     `Email : ${params.clientEmail}`,
     params.clientPhone ? `Tél : ${params.clientPhone}` : '',
-    params.typeRdv === 'telephone' ? 'RDV téléphonique — Appeler le client.' : 'RDV visio Google Meet',
+    'RDV téléphonique — Appeler le client.',
     params.clientMessage ? `\nProjet : ${params.clientMessage}` : '',
   ].filter(Boolean);
 
@@ -77,40 +77,20 @@ export async function createCalendarEvent(params: CreateCalendarEventParams): Pr
     },
   };
 
-  if (params.typeRdv === 'telephone' && params.clientPhone) {
+  if (params.clientPhone) {
     event.location = params.clientPhone;
-  }
-
-  if (params.typeRdv === 'visio') {
-    (event as { conferenceData?: { createRequest?: { requestId: string; conferenceSolutionKey?: { type: string } } } }).conferenceData = {
-      createRequest: {
-        requestId: `rdv-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-        conferenceSolutionKey: { type: 'hangoutsMeet' },
-      },
-    };
   }
 
   try {
     const res = await client.events.insert({
       calendarId,
       requestBody: event,
-      conferenceDataVersion: params.typeRdv === 'visio' ? 1 : 0,
+      conferenceDataVersion: 0,
       sendUpdates: 'all', // Envoie l'invitation par email aux participants (si on les ajoute)
     });
 
     const eventId = res.data.id ?? undefined;
-    let meetLink = params.typeRdv === 'visio'
-      ? (res.data.conferenceData?.entryPoints?.find((e) => e.entryPointType === 'video')?.uri as string | undefined)
-      : undefined;
-
-    // Fallback : si visio mais pas de lien dans la réponse, récupérer l'événement (la conf Meet peut être créée avec un léger délai)
-    if (params.typeRdv === 'visio' && eventId && !meetLink) {
-      await new Promise((r) => setTimeout(r, 1500));
-      const ev = await client.events.get({ calendarId, eventId });
-      meetLink = ev.data.conferenceData?.entryPoints?.find((e) => e.entryPointType === 'video')?.uri as string | undefined;
-    }
-
-    return { ok: true, eventId, meetLink };
+    return { ok: true, eventId };
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'Erreur inconnue';
     console.error('[Google Calendar] create event', e);

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CalendarDays } from 'lucide-react';
 import { TrainingSection } from '@/components/formations/training/TrainingSection';
 import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
-import { LINKS } from '@/lib/internal-links';
+import { contactInscriptionSessionHref } from '@/lib/contact-href';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import {
   formatSessionDateFr,
@@ -21,7 +21,11 @@ type Props = {
 };
 
 function SessionRow({ session, formationTitle }: { session: CataloguePublicSession; formationTitle: string }) {
-  const contactHref = `${LINKS.contact}?objet=inscription&formation=${encodeURIComponent(formationTitle)}&message=${encodeURIComponent(`Inscription session du ${formatSessionDateFr(session.sessionEndsOn)}`)}`;
+  const contactHref = contactInscriptionSessionHref({
+    formation: formationTitle,
+    date: session.sessionEndsOn,
+    src: 'fiche-formation',
+  });
 
   return (
     <li className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">

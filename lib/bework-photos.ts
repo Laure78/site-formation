@@ -10,7 +10,7 @@ export type BeworkPhoto = {
   caption?: string;
 };
 
-/** Section accueil « Jour 1 » — visuel pédagogique NIV-10 (petit groupe, pratique). */
+/** Section accueil « Jour 1 » — visuel pédagogique application métier BTP (petit groupe, pratique). */
 export const BEWORK_JOUR1_SECTION_PHOTO: BeworkPhoto = {
   src: '/images/formation-developpement-web-ia-sans-coder/04-formation-pratique.webp',
   alt: 'Formation pratique en petit groupe — participant au laptop, visuel pédagogique',

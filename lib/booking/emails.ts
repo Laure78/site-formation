@@ -71,7 +71,7 @@ export type BookingEmailPayload = {
 };
 
 function meetBlock(p: BookingEmailPayload): { html: string; text: string } {
-  if (p.typeRdv === 'telephone') {
+  if (p.typeRdv !== 'visio') {
     const tel = p.telephone ? ` au ${esc(p.telephone)}` : '';
     return {
       html: `<p style="margin:16px 0 0;font-size:15px;line-height:1.55;">Rendez-vous par téléphone${tel}.</p>`,
@@ -91,7 +91,7 @@ function meetBlock(p: BookingEmailPayload): { html: string; text: string } {
 }
 
 function lieuLabel(p: BookingEmailPayload): string {
-  return p.typeRdv === 'telephone' ? 'appel téléphonique' : 'visioconférence Google Meet';
+  return p.typeRdv === 'visio' ? 'visioconférence Google Meet' : 'appel téléphonique';
 }
 
 export async function sendBookingConfirmationEmail(p: BookingEmailPayload) {

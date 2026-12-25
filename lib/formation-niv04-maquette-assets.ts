@@ -1,4 +1,4 @@
-/** Visuels refonte maquette — fiche NIV-04 Maîtriser Claude AI pour le BTP. */
+/** Visuels refonte maquette — fiche Maîtriser Claude AI Maîtriser Claude AI pour le BTP. */
 import { PHOTOS } from '@/lib/photos';
 
 const NIV04_VISUEL = PHOTOS.formationsCatalogueCarteClaudeAssistants2026;

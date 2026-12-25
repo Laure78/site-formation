@@ -19,7 +19,7 @@ export const MARC_DELCOURT_PATH = `/formateurs/${MARC_DELCOURT_SLUG}` as const;
 export const MARC_DELCOURT_METADATA = MARC_DELCOURT_PROFILE_SEO;
 
 export const MARC_DELCOURT_EN_BREF =
-  'Marc D. est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel en Île-de-France.';
+  'Marc D. est formateur pour l’organisme de formation Laure Olivié, certifié Qualiopi. Ancien dirigeant de travaux publics (15 ans), il accompagne les PME du bâtiment sur le prix de revient, les marges et la trésorerie — présentiel, sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.';
 
 export const MARC_FORMATIONS_SECTION_ID = 'marc-formations' as const;
 
@@ -99,7 +99,7 @@ export function getMarcDelcourtFaqItems(): readonly FAQItem[] {
       q: 'Quelles formations propose Marc D. ?',
       a: isParcoursMetiers2027Visible()
         ? 'Deux formations sont prévues à l’ouverture 2027 : calculer ses prix de revient et fixer ses prix de vente (module DIR-01), ainsi qu’organiser sa trésorerie et anticiper ses besoins (module DIR-03).'
-        : 'Marc D. intervient sur les thématiques de gestion des PME du BTP : prix de revient, marges et trésorerie. Consultez le catalogue des formations ou échangez en visio ou par téléphone pour cadrer votre besoin.',
+        : 'Marc D. intervient sur les thématiques de gestion des PME du BTP : prix de revient, marges et trésorerie. Consultez le catalogue des formations ou échangez par téléphone pour cadrer votre besoin.',
     },
     {
       q: 'Pourquoi se former au calcul des prix de revient dans le BTP ?',
@@ -107,7 +107,7 @@ export function getMarcDelcourtFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Où se déroulent les formations ?',
-      a: 'Les formations sont prévues en présentiel en Île-de-France, en sessions collectives et en intra-entreprise dans les locaux de l’entreprise.',
+      a: 'Les formations sont prévues en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris, et intra-entreprise dans les locaux de l’entreprise en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     },
     {
       q: 'Quel organisme propose ces formations ?',

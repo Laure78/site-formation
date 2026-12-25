@@ -29,7 +29,7 @@ export function buildHomeUnifiedGraphJsonLd(): Record<string, unknown> {
   const imageHeroId = HOME_HERO_IMAGE_OBJECT_ID;
 
   const terrainImageNodes = buildHomeTerrainImageObjectNodes();
-  /** Aligné sur NIV-01 (4 h) — ne pas réutiliser le forfait 7 h. */
+  /** Aligné sur Les bases de l’IA (4 h) — ne pas réutiliser le forfait 7 h. */
   const priceStr = String(SITE_TARIFS.participant4hNiveau1);
   const niv01Objectifs = getFormationByCode('NIV-01')?.objectifs ?? [];
   const teaches =

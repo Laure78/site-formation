@@ -69,7 +69,7 @@ export default function FormationIaEtudesPrixChiffrageBtpPage() {
       </div>
 
       <FormationCourseHero
-        refLine="Études de prix · Chiffrage · Présentiel IDF · Qualiopi"
+        refLine="Études de prix · Chiffrage · Présentiel Paris 12e · Qualiopi"
         title={ETUDES_PRIX_SEO.h1}
         subtitle="DPGF, métrés, BPU et quantitatifs — l’IA assiste, le métreur valide"
         badges={['Métreurs & économistes', 'Bureaux d’études', 'Cas concrets']}
@@ -97,7 +97,7 @@ export default function FormationIaEtudesPrixChiffrageBtpPage() {
               href={LINKS.formationAO}
               className="font-medium text-slate-600 hover:text-[var(--accent)] hover:underline"
             >
-              Fiche catalogue NIV-02 (appels d&apos;offres)
+              Fiche catalogue IA appels d’offres (appels d&apos;offres)
             </Link>
             <Link
               href={LINKS.formations}

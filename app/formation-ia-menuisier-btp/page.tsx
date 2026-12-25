@@ -161,7 +161,7 @@ export default function FormationIaMenuisierBtpPage() {
 
         <p className="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-slate-700">
           <span className="font-medium text-slate-900">Formation sur vos documents :</span> ateliers
-          NIV-01, avec prolongements possibles NIV-02 (AO) et NIV-03 (suivi). Pas de programme catalogue
+          Les bases de l’IA, avec prolongements possibles IA appels d’offres (AO) et IA conduite de travaux (suivi). Pas de programme catalogue
           « menuiserie » inventé. Distinct de la page charpentier / ossature (lien en FAQ).
         </p>
 
@@ -374,7 +374,7 @@ export default function FormationIaMenuisierBtpPage() {
           </h2>
           <p className="mt-4 leading-relaxed text-blue-100">
             Apportez vos trames de devis, relevés types et modèles de CR. Proposition sur les programmes
-            catalogue existants (NIV-01 à NIV-03 selon vos besoins) — financement OPCO possible selon
+            catalogue existants (Les bases de l’IA à IA conduite de travaux selon vos besoins) — financement OPCO possible selon
             éligibilité.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">

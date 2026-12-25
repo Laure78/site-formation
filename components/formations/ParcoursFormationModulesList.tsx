@@ -32,7 +32,7 @@ export function ParcoursFormationModulesList({
           const duree = mod?.dureeHeures;
           const href = moduleCatalogueHref(etape.moduleCode);
           const hasProgramme = moduleHasProgrammePage(etape.moduleCode);
-          const label = `${etape.moduleCode} — ${etape.titre}`;
+          const label = etape.titre;
 
           return (
             <li key={`${etape.moduleCode}-${index}`} className="text-sm leading-snug">

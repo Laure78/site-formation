@@ -120,7 +120,7 @@ export function getManuelGomezFaqItems(): readonly FAQItem[] {
   return [
     {
       q: 'Qui est Manuel G. ?',
-      a: `${MANUEL_PARCOURS_VALIDE_COURT} Il intervient auprès des dirigeants et collaborateurs des PME du BTP en Île-de-France.`,
+      a: `${MANUEL_PARCOURS_VALIDE_COURT} Il intervient auprès des dirigeants et collaborateurs des PME du BTP en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.`,
     },
     {
       q: 'Quelles formations dispense Manuel G. ?',
@@ -140,7 +140,7 @@ export function getManuelGomezFaqItems(): readonly FAQItem[] {
     },
     {
       q: 'Où se déroulent ses formations ?',
-      a: 'Les formations se déroulent en présentiel en Île-de-France, en sessions collectives et en intra-entreprise dans les locaux de l’entreprise.',
+      a: 'Les formations se déroulent en présentiel : sessions collectives au 61 rue de Lyon, 75012 Paris, et intra-entreprise dans les locaux de l’entreprise en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     },
     {
       q: 'Quel est le prix des formations ?',

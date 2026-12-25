@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { CataloguePriceBadge } from '@/components/formations/CataloguePriceBadge';
-import { SESSION_DUREE_LIBELLE } from '@/lib/tarifs-sessions';
 import type { FormationCatalogueEntry } from '@/lib/formations-catalogue-display';
 import {
   catalogueNiveauLabel,
@@ -29,8 +28,8 @@ export function FormationsComparisonTable({
           Comparez les {count} formations IA pour le BTP d&apos;un coup d&apos;œil
         </h2>
         <p className="mt-3 text-base text-[#64748B] sm:text-lg">
-          Toutes — organisme certifié Qualiopi, toutes {SESSION_DUREE_LIBELLE}, intra (dans vos locaux) ou en session collective,
-          exclusivement en présentiel. Sessions collectives en Île-de-France ; intra dans vos locaux. Financement partiel possible selon éligibilité.
+          Toutes — organisme certifié Qualiopi, formats 4 h, 7 h ou 14 h, intra (dans vos locaux) ou en session collective,
+          exclusivement en présentiel. Sessions collectives au 61 rue de Lyon, 75012 Paris ; intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Financement partiel possible selon éligibilité.
         </p>
       </div>
 

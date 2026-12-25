@@ -18,7 +18,7 @@ export const VIDEOS = {
     youtubeId: 'TfSNa-4Sc5E',
     title: 'Formation IA pour le BTP — présentiel Île-de-France, Laure Olivié',
   },
-  /** Page formation NIV-10 — applications métier BTP avec l’IA. */
+  /** Page formation application métier BTP — applications métier BTP avec l’IA. */
   formationDevWebIaSansCoder2026: {
     src: 'https://youtu.be/rJyZjZPLFpE',
     youtubeId: 'rJyZjZPLFpE',

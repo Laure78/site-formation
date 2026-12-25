@@ -145,7 +145,7 @@ const PROGRAMMES_LIST: ModuleProgrammePedagogique[] = [
     niveau: 2,
     prixInterHt: TARIF_PARTICIPANT_NIV02_HT,
     publicCible: 'Dirigeants, associés et référents IA.',
-    prerequis: 'Sensibilisation aux usages IA ou équivalent (NUM-01 recommandé).',
+    prerequis: 'Sensibilisation aux usages IA ou équivalent (Les bases de l’IA recommandé).',
     objectifsMesurables: [
       'Lister les usages IA prioritaires par métier sans surpromettre l’automatisation.',
       'Rédiger une ébauche de règles d’usage (données, validation, responsabilités).',
@@ -640,7 +640,7 @@ const PROGRAMMES_LIST: ModuleProgrammePedagogique[] = [
     niveau: 2,
     prixInterHt: TARIF_PARTICIPANT_NIV02_HT,
     publicCible: 'Chargés d’affaires, responsables AO et économistes.',
-    prerequis: 'NUM-01 ou niveau équivalent recommandé.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent recommandé.',
     objectifsMesurables: [
       'Organiser les pièces d’un DCE avant analyse.',
       'Extraire exigences avec citations de sources.',
@@ -673,7 +673,7 @@ const PROGRAMMES_LIST: ModuleProgrammePedagogique[] = [
     niveau: 2,
     prixInterHt: TARIF_PARTICIPANT_NIV02_HT,
     publicCible: 'Référents IA, dirigeants et profils métier avancés.',
-    prerequis: 'NUM-01 ou pratique régulière d’un outil d’IA générative.',
+    prerequis: 'Les bases de l’IA ou pratique régulière d’un outil d’IA générative.',
     objectifsMesurables: [
       'Configurer un Project Claude sur documents BTP pédagogiques.',
       'Créer ou adapter un skill / consigne métier réutilisable.',
@@ -739,7 +739,7 @@ const PROGRAMMES_LIST: ModuleProgrammePedagogique[] = [
     niveau: 2,
     prixInterHt: TARIF_PARTICIPANT_NIV02_HT,
     publicCible: 'Conducteurs de travaux, chefs de chantier et assistants travaux.',
-    prerequis: 'NUM-01 ou niveau équivalent recommandé.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent recommandé.',
     objectifsMesurables: [
       'Analyser un CCTP pédagogique pour préparer le suivi documentaire.',
       'Transformer notes de réunion en CR et tableau d’actions.',
@@ -771,7 +771,7 @@ const PROGRAMMES_LIST: ModuleProgrammePedagogique[] = [
     intitule: 'Créer des applications métier BTP avec l’IA',
     prixInterHt: TARIF_PARTICIPANT_NIV10_14H_HT,
     publicCible: 'Dirigeants, référents IA et profils métier porteurs d’un projet d’outil interne.',
-    prerequis: 'NUM-01 ou niveau équivalent.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent.',
     objectifsMesurables: [
       'Cadrer un besoin métier BTP et définir le périmètre d’un prototype testable en 14 h.',
       'Produire une première version fonctionnelle avec l’IA (sans promesse de logiciel de production).',

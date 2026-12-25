@@ -11,7 +11,7 @@ import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classe
 
 /**
  * Exemples pédagogiques de Skills métiers — envie de formation, sans téléchargement.
- * CTA formation → ancre carte NIV-04 (Maîtriser Claude AI / Skills).
+ * CTA formation → ancre carte Maîtriser Claude AI (Maîtriser Claude AI / Skills).
  */
 export function FormationsCatalogueSkillsMetiersSection() {
   return (

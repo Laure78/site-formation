@@ -63,7 +63,7 @@ type Props = {
   scriptId?: string;
   /**
    * Si fourni : le nœud Course (name, description, url, offers) est aligné sur
-   * la fiche catalogue — évite un name local + tarif NIV-01 contradictoires.
+   * la fiche catalogue — évite un name local + tarif Les bases de l’IA contradictoires.
    */
   catalogueProgrammeRef?: CatalogueProgrammeRef;
 };

@@ -17,7 +17,7 @@ const LIVRABLES_VISIBLES = [
   'Checklist avant dépôt',
 ] as const;
 
-/** Fiche NIV-02 — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
+/** Fiche IA appels d’offres — lecture raccourcie. Mentions Qualiopi conservées dans le HTML serveur. */
 export async function TrainingNiv02MaquetteTemplate({
   content,
   faqItems,

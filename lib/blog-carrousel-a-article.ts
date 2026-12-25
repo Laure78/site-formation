@@ -41,7 +41,7 @@ export const carrouselAFormationArticle: BlogArticle = {
       type: 'paragraph',
       title: 'Modalité : présentiel uniquement',
       content:
-        'Les formations OFC (NIV-01, NIV-02) : présentiel en Île-de-France — intra (dans vos locaux) ou en session collective. Les modalités définitives figurent sur votre proposition de formation et la convention signée.',
+        'Les formations OFC (Les bases de l’IA, IA appels d’offres) : présentiel, sessions collectives au 61 rue de Lyon, 75012 Paris ; intra dans vos locaux en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Les modalités définitives figurent sur votre proposition de formation et la convention signée.',
     },
     {
       type: 'html',
@@ -116,7 +116,7 @@ export const carrouselAFormationArticle: BlogArticle = {
     {
       type: 'html',
       title: 'Lien avec le catalogue du site',
-      content: `<p class="text-slate-600 leading-relaxed">La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (NIV-01) reprend ces grands enseignements dans le cadre catalogue actuel : tarif HT / participant, session en 4 h, certification Qualiopi et financement possible via l’OPCO Constructys selon éligibilité. Pour les appels d’offres, voir la fiche NIV-02. Le panorama terrain est aussi dans mon article sur les <a href="${LINKS.blog7CasUsageIaBtp}" class="text-[var(--accent)] font-medium underline">7 cas d’usage IA dans le BTP</a>.</p>`,
+      content: `<p class="text-slate-600 leading-relaxed">La <a href="${LINKS.formationIaBtpNiveau1BatimentTp}" class="text-[var(--accent)] font-medium underline">formation IA bâtiment &amp; travaux publics</a> (Les bases de l’IA) reprend ces grands enseignements dans le cadre catalogue actuel : tarif HT / participant, session en 4 h, certification Qualiopi et financement possible via l’OPCO Constructys selon éligibilité. Pour les appels d’offres, voir la fiche IA appels d’offres. Le panorama terrain est aussi dans mon article sur les <a href="${LINKS.blog7CasUsageIaBtp}" class="text-[var(--accent)] font-medium underline">7 cas d’usage IA dans le BTP</a>.</p>`,
     },
     {
       type: 'cta',

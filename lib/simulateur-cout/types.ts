@@ -3,6 +3,8 @@
  * Montants toujours en centimes entiers.
  */
 
+import type { OpcoPecReglage, OpcoPecRegle } from '@/lib/opco-pec/types';
+
 export type SimulateurModalite = 'intra' | 'collective';
 
 export type SimulateurDureeHeures = 4 | 7 | 14;
@@ -62,6 +64,11 @@ export type SimulateurEntree = {
   readonly activite?: SimulateurActivite | null;
   readonly effectifEntreprise?: SimulateurEffectifEntreprise | null;
   readonly budgetOpcoDejaUtiliseHt?: unknown;
+  readonly dateDebutFormation?: string | null;
+  readonly apldR?: boolean;
+  readonly horsBudgetConfirmeParConstructys?: boolean | null;
+  readonly opcoRegles?: readonly OpcoPecRegle[];
+  readonly opcoReglage?: OpcoPecReglage;
 };
 
 export type SimulateurStatut =
@@ -100,6 +107,8 @@ export type SimulateurAideResultat = {
   readonly formule: string | null;
   readonly message: string | null;
   readonly mentionDepot: string | null;
+  readonly remunerationCentimes: number | null;
+  readonly fraisAnnexesCentimes: number | null;
 };
 
 export type SimulateurResultat = {

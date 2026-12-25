@@ -46,7 +46,7 @@ const courseSchema = buildCatalogueCourseConduiteTravauxNiv03JsonLd();
 
 export const revalidate = 3600;
 
-/** Fiche NIV-03 — refonte UI maquette (contenu catalogue + Qualiopi inchangés). */
+/** Fiche IA conduite de travaux — refonte UI maquette (contenu catalogue + Qualiopi inchangés). */
 export default async function FormationIaConduiteTravauxSuiviChantierPage() {
   if (!isFormationCataloguePublished('NIV-03')) notFound();
 

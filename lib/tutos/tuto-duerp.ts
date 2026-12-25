@@ -324,7 +324,7 @@ Génère le DUERP complet en Word. Inclus la table des matières, l'évaluation 
       'On construit ton skill DUERP sur ta vraie entreprise',
       'Calibrage sur tes risques métier et tes accidents passés',
       'Un skill opérationnel à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

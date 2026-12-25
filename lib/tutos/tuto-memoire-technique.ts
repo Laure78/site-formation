@@ -353,7 +353,7 @@ Et change le ton de la section "valeur ajoutée" : je ne veux pas du tout sonner
       'On construit ton skill mémoire technique en direct',
       'Calibrage sur tes vrais DCE et tes vrais mémoires',
       'Un skill opérationnel à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

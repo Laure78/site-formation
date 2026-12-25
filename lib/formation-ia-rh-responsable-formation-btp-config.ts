@@ -17,10 +17,10 @@ export const FORMATION_IA_RH_META_TITLE =
   'Formation IA responsable formation BTP | Laure Olivié' as const;
 
 export const FORMATION_IA_RH_META_DESCRIPTION =
-  'Formation IA responsable formation BTP : plan par métier, sessions intra et catalogue Qualiopi. Présentiel en Île-de-France. Demander un devis.' as const;
+  'Formation IA responsable formation BTP : plan par métier, sessions intra et catalogue Qualiopi. Présentiel Paris 12e, intra IDF et métropoles. Demander un devis.' as const;
 
 export const FORMATION_IA_RH_INTRO =
-  'Vous construisez le plan de formation d’une entreprise du bâtiment ou des travaux publics ? Cette page aide à relier les métiers, les niveaux et les fiches catalogue — bases de l’IA, usages chantier, maîtrise d’œuvre, assistants — pour une session collective ou une intra en présentiel en Île-de-France.' as const;
+  'Vous construisez le plan de formation d’une entreprise du bâtiment ou des travaux publics ? Cette page aide à relier les métiers, les niveaux et les fiches catalogue — bases de l’IA, usages chantier, maîtrise d’œuvre, assistants — pour une session collective à Paris 12e ou une intra en présentiel en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.' as const;
 
 export function formationIaRhMetadata() {
   return createPageMetadata({

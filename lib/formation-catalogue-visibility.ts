@@ -80,7 +80,7 @@ export function getCatalogueSessionsRangeDescription(at: Date = new Date()): str
   return `${count} sessions ${CATALOGUE_NIV_RANGE} — organisme Qualiopi.`;
 }
 
-/** Chemin catalogue masqué (NIV-03) — pour filtrer maillage et FAQ. */
+/** Chemin catalogue masqué (IA conduite de travaux) — pour filtrer maillage et FAQ. */
 export function isHiddenCatalogueFormationPath(path: string, at: Date = new Date()): boolean {
   return path === NIV03_FORMATION_PATH && !isFormationCataloguePublished('NIV-03', at);
 }

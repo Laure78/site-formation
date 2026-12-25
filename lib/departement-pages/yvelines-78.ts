@@ -26,7 +26,7 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
     'Saint-Germain-en-Laye',
     'Rambouillet',
   ],
-  tempsTrajetDepuisSiege: `Sessions collectives en Île-de-France (lieu communiqué à l’inscription). Les intra dans les Yvelines (Versailles, SQY, Vélizy, Poissy, Mantes, Rambouillet) se planifient au devis — déplacements depuis le siège (${siteAdresseLigne()}), temps indicatifs selon trafic.`,
+  tempsTrajetDepuisSiege: `Sessions collectives au ${siteAdresseLigne()}. Les intra dans les Yvelines (Versailles, SQY, Vélizy, Poissy, Mantes, Rambouillet) se planifient au devis — déplacements depuis le siège, temps indicatifs selon trafic.`,
   tissuLocal:
     "Les Yvelines combinent un tissu dense de PME du bâtiment et du second œuvre, des sièges et des zones d'activité importantes (Saint-Quentin-en-Yvelines), avec des bassins plus périurbains vers Rambouillet ou Mantes. Versailles, Poissy et Saint-Germain-en-Laye concentrent aussi des opérations de rénovation et de second œuvre sous forte exigence documentaire. Beaucoup de structures cumulent chantier et bureau avec peu de bande passante administrative. Les marchés y sont exigeants sur la documentation (mémoires, CR, AO) et les délais. Objectif terrain : un gain mesurable sur l'admin en 4 h, pas une transformation de trois ans — méthode courte, présentiel, documents réels.",
   casUsageLocaux: [
@@ -36,7 +36,7 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
   faqLocale: [
     {
       q: 'Où se déroulent les sessions collectives dans les Yvelines ?',
-      a: 'Les sessions collectives se déroulent en présentiel en Île-de-France (lieu précisé à l’inscription). Les sessions intra s’organisent dans vos locaux dans tout le département — délais souvent courts sans nuitée.',
+      a: 'Les sessions collectives se déroulent en présentiel au 61 rue de Lyon, 75012 Paris. Les sessions intra s’organisent dans vos locaux dans tout le département — délais souvent courts sans nuitée.',
     },
     {
       q: 'Peut-on faire une session intra à Versailles ou à Saint-Quentin-en-Yvelines ?',
@@ -44,7 +44,7 @@ export const DEPARTEMENT_YVELINES_78: DepartementPageData = {
     },
     {
       q: 'Intervenez-vous dans toute la communauté d’agglomération de Saint-Quentin-en-Yvelines ?',
-      a: `Oui. Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux et communes voisines : sessions en présentiel en intra dans vos locaux ou en session collective en Île-de-France (lieu communiqué à l’inscription). Siège OFC à ${siteSiegeCourt()}.`,
+      a: `Oui. Montigny-le-Bretonneux, Trappes, Élancourt, Maurepas, La Verrière, Coignières, Magny-les-Hameaux et communes voisines : sessions en présentiel en intra dans vos locaux ou en session collective au 61 rue de Lyon, 75012 Paris. Siège OFC à ${siteSiegeCourt()}.`,
     },
     {
       q: 'Sous quel délai peut-on organiser une session ?',

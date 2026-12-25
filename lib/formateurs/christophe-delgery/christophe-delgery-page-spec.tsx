@@ -202,7 +202,7 @@ export function buildChristopheDelgeryPageSpec(
       headingId: 'christophe-public-heading',
       title: 'À qui s’adressent ses formations ?',
       items: CHRISTOPHE_PUBLIC_CIBLE,
-      modaliteLine: `Présentiel en Île-de-France. ${CHRISTOPHE_FINANCEMENT_MENTION}`,
+      modaliteLine: `Présentiel — sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. ${CHRISTOPHE_FINANCEMENT_MENTION}`,
     },
     trustBanner: false,
     faq: {

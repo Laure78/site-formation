@@ -138,7 +138,7 @@ export const DELAI_ACCES_NIV02 = DELAI_ACCES_CATALOGUE_15_JOURS;
 export const LICENCE_IA_NIV03 =
   'Licence IA payante obligatoire, Claude (Pro ou Team) ou ChatGPT (Plus ou Business), une par participant, payée par l\'entreprise, non incluse dans le tarif.';
 
-/** Méthodes NIV-02 — moyens techniques alignés sur le prérequis d’abonnement professionnel. */
+/** Méthodes moyens techniques alignés sur le prérequis d’abonnement professionnel. */
 export const METHODES_NIV02 = [
   `Formation animée en présentiel par un membre de notre équipe de formateurs issus du BTP — ${MODALITE_FORMATIONS_PRESENTIEL}`,
   'Pédagogie active : exposés courts, démonstrations, exercices guidés et cas concrets sur documents métier.',
@@ -233,14 +233,14 @@ export const PREREQUIS_NIV05 =
 export const PREREQUIS_NIV11 =
   'Aisance avec les outils numériques courants. Avoir suivi le niveau 1 ou pratiquer déjà un outil d\'IA générative. Abonnement ChatGPT Plus ou Claude Pro (ou offre Team) actif sur le poste de chaque participant — non inclus, à la charge de l\'entreprise. Si Microsoft 365 est utilisé : connecteurs validés par l\'administrateur informatique avant la session. Chaque participant apporte des consultations et dossiers d\'opération réels, anonymisés si besoin.';
 
-/** Prérequis NIV-09 — assistants IA (lien initiation via URL interne). */
+/** Prérequis assistants IA (lien initiation via URL interne). */
 export const PREREQUIS_NIV09 =
   'Ordinateur portable avec connexion internet et abonnement actif à ChatGPT Plus ou Claude Pro (ou offre Team) — non inclus, à la charge de l\'entreprise. Savoir utiliser un ordinateur et naviguer sur internet. Utilisation courante de l\'IA (ChatGPT ou Claude).';
 
 export const DELAI_ACCES_NIV09 = DELAI_ACCES_CATALOGUE_15_JOURS;
 
 export const MODALITE_PEDAGOGIQUE_NIV09 =
-  `Action de formation — Présentiel — ${SITE_INTER_LIEU_PREFIX}, intra : locaux de l’entreprise en Île-de-France. Groupe de ${libelleEffectifFormation(getFormationByCode('NIV-09')!)}. 70 % de pratique / 30 % de théorie sur les cas réels des participants.`;
+  `Action de formation — Présentiel — ${SITE_INTER_LIEU_PREFIX}, intra : locaux de l’entreprise en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Groupe de ${libelleEffectifFormation(getFormationByCode('NIV-09')!)}. 70 % de pratique / 30 % de théorie sur les cas réels des participants.`;
 
 export const MODALITES_ACCES_NIV09 = MODALITES_ACCES_CATALOGUE;
 

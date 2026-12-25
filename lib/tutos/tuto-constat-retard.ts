@@ -317,7 +317,7 @@ Génère le courrier de constat de retard en Word A4, à ma charte, prêt à imp
       'On construit tes skills CR + Constat + Email MOE en direct',
       'Calibrage sur tes vrais chantiers et tes types de marchés',
       'Des skills opérationnels à la fin de la session',
-      'Session catalogue 4 h en groupe, présentiel Île-de-France',
+      'Session catalogue 7 h en groupe, présentiel Paris 12e, intra Île-de-France et métropoles',
     ],
   },
 };

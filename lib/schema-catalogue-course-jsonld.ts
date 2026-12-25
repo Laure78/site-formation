@@ -1,5 +1,5 @@
 /**
- * JSON-LD `Course` — catalogue officiel (NIV-01 à NIV-10).
+ * JSON-LD `Course` — catalogue officiel (Les bases de l’IA à application métier BTP).
  * Données fixes : `lib/schema-constants.ts`, `lib/internal-links.ts`, `lib/tarifs-sessions.ts`.
  * Objectifs pédagogiques (`teaches`) : source `lib/formations-catalogue-display.ts`.
  */
@@ -34,7 +34,7 @@ import {
 } from '@/lib/schema-formation-course-jsonld';
 import { SITE } from '@/lib/site-config';
 
-/** URLs legacy NIV-06/07/08 (301 → NIV-10) — distinctes des constantes `LINKS` canoniques. */
+/** URLs legacy NIV-06/07/08 (301 → application métier BTP) — distinctes des constantes `LINKS` canoniques. */
 const LEGACY_APPLICATION_METIER_PATH = {
   niveau1: '/formations/application-metier-btp-niveau-1',
   niveau2: '/formations/application-metier-btp-niveau-2',
@@ -254,7 +254,7 @@ export const CATALOGUE_COURSE_MAITRISE_OEUVRE_NIV05: CatalogueCourseJsonLdConfig
   path: LINKS.formationIaMaitriseOeuvre,
   name: 'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF et suivi de chantier',
   description:
-    'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF, DCE, comptes rendus, ordres de service et réserves. 7 h en présentiel en Île-de-France.',
+    'Formation IA maîtrise d’œuvre BTP : CCTP, DPGF, DCE, comptes rendus, ordres de service et réserves. 7 h en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
   price: prixCatalogue('NIV-05'),
   keywords: [
     'formation IA maîtrise d’œuvre BTP',
@@ -450,7 +450,7 @@ export const FORMATION_RICH_COURSE_NIV14: FormationCatalogueRichCourseConfig = {
 export const CATALOGUE_COURSE_ASSISTANCE_MAITRISE_OUVRAGE_NIV11: CatalogueCourseJsonLdConfig = {
   path: LINKS.formationIaAssistanceMaitriseOuvrage,
   name: getFormationByCode('NIV-11')!.titre,
-  description: `${getFormationByCode('NIV-11')!.accroche} Session ${getFormationByCode('NIV-11')!.duree}, présentiel en Île-de-France (session collective et intra), Qualiopi.`,
+  description: `${getFormationByCode('NIV-11')!.accroche} Session ${getFormationByCode('NIV-11')!.duree}, présentiel (sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux), Qualiopi.`,
   price: prixCatalogue('NIV-11'),
   keywords: ['AMO', 'assistance à maîtrise d’ouvrage', 'analyse des offres', 'rapport d’analyse', 'conduite d’opération', 'ChatGPT', 'Claude'],
   courseCode: 'NIV-11',
@@ -472,7 +472,7 @@ export const FORMATION_RICH_COURSE_NIV11: FormationCatalogueRichCourseConfig = {
 export const CATALOGUE_COURSE_MAITRISE_OEUVRE_CCTP_DPGF_NIV12: CatalogueCourseJsonLdConfig = {
   path: LINKS.formationIaMaitriseOeuvreCctpDpgf,
   name: getFormationByCode('NIV-12')!.titre,
-  description: `${getFormationByCode('NIV-12')!.accroche} Session ${getFormationByCode('NIV-12')!.duree}, intra en Île-de-France, Qualiopi.`,
+  description: `${getFormationByCode('NIV-12')!.accroche} Session ${getFormationByCode('NIV-12')!.duree}, sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux, Qualiopi.`,
   price: prixCatalogue('NIV-12'),
   keywords: ['maîtrise d’œuvre', 'MOE', 'CCTP', 'DPGF', 'analyse des offres', 'CR chantier', 'planning', 'ChatGPT', 'Claude'],
   courseCode: 'NIV-12',
@@ -529,7 +529,7 @@ function mapEducationalLevelSchema(
   return level === 'Fondamentaux' ? 'Beginner' : 'Advanced';
 }
 
-/** JSON-LD `Course` enrichi — fiches catalogue NIV-01 à NIV-08 (Rich Results). */
+/** JSON-LD `Course` enrichi — fiches catalogue Les bases de l’IA à application métier (Rich Results). */
 export function buildFormationCatalogueRichCourseJsonLd(
   config: FormationCatalogueRichCourseConfig
 ): Record<string, unknown> {
@@ -750,7 +750,7 @@ export function buildCatalogueCourseDeveloppementWebIaNiv10JsonLd(): Record<stri
   };
 }
 
-/** Course JSON-LD par référence catalogue NIV-01…NIV-10. */
+/** Course JSON-LD par référence catalogue Les bases de l’IA…application métier BTP. */
 export function buildCatalogueCourseJsonLdByRef(ref: FormationCode): Record<string, unknown> {
   const builders: Record<FormationCode, () => Record<string, unknown>> = {
     'NIV-01': buildCatalogueCourseIaBtpNiv01JsonLd,

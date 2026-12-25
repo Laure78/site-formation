@@ -41,7 +41,7 @@ export function libelleGrilleTarifCatalogueHtParticipant(): string {
   return `${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV01_HT)} (niveau 1 · 4 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV02_HT)} (niveau 2 · 7 h), ${libelleTarifParticipantCatalogue(TARIF_PARTICIPANT_NIV10_14H_HT)} (niveau 3 · 14 h) — ${libelleEffectifCatalogueGrille()}. Niveaux 2 et 3 : ${libelleRegleTarifJourneeNiveau23()}`;
 }
 
-/** NIV-04 — session matin uniquement */
+/** Maîtriser Claude AI — session matin uniquement */
 export const SESSION_DUREE_MATIN_NIV04 = libelleDureeFormation(getFormationByCode('NIV-04')!);
 
 /* ── Tarifs HT par participant (référence durée) ── */
@@ -135,7 +135,7 @@ export function getTarifGrille(dureeHeures: TarifDureeHeures): TarifGrille {
         interHT: TARIF_PARTICIPANT_NIV10_14H_HT,
       };
     default:
-      /** 4 h — référence débutant (NUM-01) pour les mentions génériques « session 4 h ». */
+      /** 4 h — référence débutant (bases de l’IA) pour les mentions génériques « session 4 h ». */
       return {
         dureeHeures: 4,
         participantHT: TARIF_PARTICIPANT_NIV01_HT,

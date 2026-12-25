@@ -76,7 +76,7 @@ export const FINANCEMENT_FAQ_PARTIELLE_CORPS =
 export const FINANCEMENT_FICHE_CONSTRUCTYS =
   'Prise en charge OPCO (Atlas, Constructys, OPCO EP) selon éligibilité';
 
-/** Fiches NIV-05 et NIV-11 — OPCO Atlas (bureaux d’études, ingénierie, maîtrise d’œuvre). */
+/** Fiches IA maîtrise d’œuvre et IA assistance à maîtrise d’ouvrage — OPCO Atlas (bureaux d’études, ingénierie, maîtrise d’œuvre). */
 export const FINANCEMENT_FICHE_ATLAS =
   "Prise en charge OPCO (notamment Atlas pour les bureaux d'études, l'ingénierie et la maîtrise d'œuvre) selon éligibilité";
 

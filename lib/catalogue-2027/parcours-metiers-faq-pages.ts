@@ -97,7 +97,7 @@ const METIER_FAQ: Record<ParcoursId, readonly FaqItem[]> = {
   'amo-btp': [
     {
       q: 'Quelle différence avec le parcours chargé d’affaires ?',
-      a: 'Le parcours AMO cible missions maîtrise d’ouvrage (NUM-10) puis appels d’offres ; le parcours chargé d’affaires approfondit devis, mémoire technique et suivi commercial.',
+      a: 'Le parcours AMO cible missions maîtrise d’ouvrage (AMO bâtiment) puis appels d’offres ; le parcours chargé d’affaires approfondit devis, mémoire technique et suivi commercial.',
     },
     {
       q: 'L’IA peut-elle répondre à un appel d’offres à ma place ?',

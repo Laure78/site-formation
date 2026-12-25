@@ -8,6 +8,12 @@ import type { FormateurZoneId } from '@/lib/formateurs/types';
 /** Liste départements IDF — copie locale pour éviter cycle `constants` ↔ `site-config`. */
 const IDF_DEPARTEMENTS_LISTE = '75, 77, 78, 91, 92, 93, 94, 95';
 
+/**
+ * Lieu des sessions collectives — aligné sur `SITE.adresse` (`lib/site-config.ts`).
+ * Copie locale : pas d’import de `site-config` (cycle).
+ */
+export const SESSIONS_COLLECTIVES_ADRESSE = '61 rue de Lyon, 75012 Paris';
+
 const IDF_ZONE_INTERVENTION = `Paris et toute l'Île-de-France (${IDF_DEPARTEMENTS_LISTE})`;
 
 export type ServiceAreaId =
@@ -261,28 +267,28 @@ export function siteModalitesPedagogiquesGlobales(): string {
   return `Formations en présentiel, en sessions collectives et en intra-entreprise en Île-de-France. Interventions en intra-entreprise à ${siteMetropolesIntraListe()}, sur demande.`;
 }
 
-/** Encart UI — lieu des sessions catalogue (sessions collectives limitées à l’IDF). */
+/** Encart UI — lieu des sessions catalogue. */
 export function siteFormationModaliteEncart(): string {
-  return `Présentiel — sessions collectives et intra en Île-de-France · intra sur demande à ${siteMetropolesIntraListe()}`;
+  return `Présentiel — sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE} · intra en Île-de-France · intra sur demande à ${siteMetropolesIntraListe()}`;
 }
 
 export function siteFormationModaliteDetail(): string {
   return (
-    'Les formations sont dispensées en présentiel : en Île-de-France, en sessions collectives (lieu communiqué pour chaque session) ' +
-    `ou en intra-entreprise dans les locaux de l’entreprise. À ${siteMetropolesIntraListe()}, nous intervenons en intra-entreprise sur demande, dans vos locaux ou un lieu convenu avec vous — sans calendrier de sessions collectives annoncé dans ces métropoles.`
+    `Les formations sont dispensées en présentiel : sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE} ` +
+    `ou intra-entreprise dans les locaux de l’entreprise en Île-de-France. À ${siteMetropolesIntraListe()}, nous intervenons en intra-entreprise sur demande, dans vos locaux ou un lieu convenu avec vous — sans calendrier de sessions collectives annoncé dans ces métropoles.`
   );
 }
 
 export function siteInterLieuCourt(): string {
-  return 'sessions collectives en Île-de-France';
+  return `sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE}`;
 }
 
 export function siteInterLieu(): string {
-  return 'Sessions collectives en présentiel en Île-de-France uniquement';
+  return `Sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE}`;
 }
 
 export function siteInterLieuPrefix(): string {
-  return 'Sessions collectives en Île-de-France';
+  return `Sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE}`;
 }
 
 /**
@@ -291,14 +297,14 @@ export function siteInterLieuPrefix(): string {
  */
 export function perimetreFormationsCommercialStandard(): string {
   return (
-    `Présentiel : sessions collectives et intra en Île-de-France (${IDF_ZONE_INTERVENTION}). ` +
+    `Présentiel : sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE} ; intra en Île-de-France (${IDF_ZONE_INTERVENTION}). ` +
     `Intra-entreprise sur demande à ${siteMetropolesIntraListe()} (métropoles concernées, sans session collective publiée hors IDF). ` +
     `Aucun accompagnement individuel — groupes en entreprise uniquement. Catalogue IA BTP : pas de formation à distance.`
   );
 }
 
 export function modaliteFormationsPresentielResume(): string {
-  return `Sessions en intra ou en dates programmées en Île-de-France — intra sur demande dans les métropoles de ${siteMetropolesIntraListe()}.`;
+  return `Sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE} ; intra en Île-de-France — intra sur demande à ${siteMetropolesIntraListe()}.`;
 }
 
 export function modalitePositionnementCourt(): string {
@@ -308,7 +314,7 @@ export function modalitePositionnementCourt(): string {
 /** CGV art. 6 — modalités de réalisation catalogue (source unique juridique + commercial). */
 export function siteCgvModalitesRealisationCatalogue(): string {
   return (
-    'Présentiel : en Île-de-France (Paris et départements 75, 77, 78, 91, 92, 93, 94, 95), en sessions collectives (lieu de formation communiqué à l’inscription, convocation au moins 7 jours avant la session) ou en intra-entreprise dans les locaux du client. ' +
+    `Présentiel : sessions collectives au ${SESSIONS_COLLECTIVES_ADRESSE} (convocation au moins 7 jours avant la session) ou intra-entreprise dans les locaux du client en Île-de-France (Paris et départements 75, 77, 78, 91, 92, 93, 94, 95). ` +
     `À ${siteMetropolesIntraListe()} : intra-entreprise sur demande uniquement, dans les locaux du client ou un lieu convenu — sans session collective publiée dans ces métropoles. ` +
     'Pas de formation à distance dans le catalogue IA BTP.'
   );

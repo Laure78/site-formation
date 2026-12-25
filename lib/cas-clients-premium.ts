@@ -119,7 +119,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'document',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
+    resultatsTitle: 'Résultat mesuré',
     resultatsVerifies: [
       'Analyse synthétique et repérage des 16 points critiques d’un DCE en 15 minutes.',
       'Génération et envoi des comptes rendus de chantier en 10 minutes grâce à la dictée vocale sur le terrain.',
@@ -227,7 +227,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'reperes',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
+    resultatsTitle: 'Résultat mesuré',
     resultatsVerifies: [
       'Rédaction des CCTP par lot divisée par 3 (passage de 8 h à 2 h 30 par dossier).',
       'Diffusion des comptes rendus de chantier sous 24 h (moins de 15 minutes de mise en forme post-visite).',
@@ -334,7 +334,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'reperes',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
+    resultatsTitle: 'Résultat mesuré',
     resultatsVerifies: [],
     usageResponsable: {
       title: 'Usage responsable de l’IA',
@@ -450,7 +450,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'document',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
+    resultatsTitle: 'Résultat mesuré',
     resultatsVerifies: [
       'Décision Go/No Go prise en 30 minutes, évitant des dizaines d’heures de chiffrage à fonds perdus.',
       'Identification systématique avant remise des offres des 5 clauses les plus pénalisantes (intempéries, pénalités, révision de prix).',
@@ -542,7 +542,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'layers',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
+    resultatsTitle: 'Résultat mesuré',
     resultatsVerifies: [
       'Harmonisation complète du ton des courriers et réponses aux réclamations clients.',
       'Temps d’analyse des dossiers de consultation (CCTP/CCAP) réduit de 40 % par les chargés d’affaires.',
@@ -652,12 +652,8 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'laptop',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
-    resultatsVerifies: [
-      '3 documents réels réécrits par participant (CR, courrier client, PV de réception).',
-      'Top 5 des prompts de l’entreprise et guide de 10 prompts par profil.',
-      'Assistant IA configuré avec les modèles de l’entreprise, prêt à être réutilisé en poste.',
-    ],
+    resultatsTitle: 'Résultat mesuré',
+    resultatsVerifies: [],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:
       'Deux demi-journées avec intersession pour ancrer les usages sur le terrain.',
@@ -759,12 +755,8 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'layers',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
-    resultatsVerifies: [
-      'Premiers prompts métier rédigés par service, réutilisables dès le lendemain.',
-      'Repères partagés de vérification et de confidentialité.',
-      'Plan d’action individuel et attestation de fin de formation pour chaque participant.',
-    ],
+    resultatsTitle: 'Résultat mesuré',
+    resultatsVerifies: [],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:
       'Embarquez tous vos services sur un socle commun, en présentiel en Île-de-France.',
@@ -866,12 +858,8 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'reperes',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
-    resultatsVerifies: [
-      'Kits de prompts devis, gestion de chantier et communication prêts à réutiliser.',
-      'Trames DOE, PV de réception et CR adaptées aux entreprises du bois.',
-      'Calendrier éditorial type pour la visibilité avant/après chantier.',
-    ],
+    resultatsTitle: 'Résultat mesuré',
+    resultatsVerifies: [],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:
       'Chambres syndicales et entreprises du bois : sessions collectives ou intra en présentiel.',
@@ -973,12 +961,8 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'reperes',
       },
     ],
-    resultatsTitle: 'Résultats documentés',
-    resultatsVerifies: [
-      'Kits de prompts BTP (devis, chantier, réseaux sociaux) remis en fin de session.',
-      'Trame de grille tarifaire (déboursé + frais + marge) pour structurer le chiffrage.',
-      'Plan d’action individuel à 30 jours pour ancrer les premiers usages.',
-    ],
+    resultatsTitle: 'Résultat mesuré',
+    resultatsVerifies: [],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:
       'Une personne ou toute une équipe : sessions collectives FFB ou intra sur mesure, en présentiel.',

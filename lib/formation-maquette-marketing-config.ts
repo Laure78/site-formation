@@ -1,5 +1,5 @@
 /**
- * Contenus marketing maquette (hero, bénéfices, format, CTA) — réf. fiche NIV-02.
+ * Contenus marketing maquette (hero, bénéfices, format, CTA) — réf. fiche IA appels d’offres.
  * Séparé du contenu Qualiopi (`catalogue-formation-page-content`).
  */
 import type { LucideIcon } from 'lucide-react';
@@ -43,7 +43,7 @@ export type FormationMaquetteMarketingSlice = {
   finalCtaTitle: string;
   finalCtaDescription: string;
   ctaSrcPrefix: string;
-  /** Libellés fixes pour cartes programme (NIV-02 uniquement). */
+  /** Libellés fixes pour cartes programme (IA appels d’offres uniquement). */
   programmeFixedLabels?: readonly string[];
   programmeTitleDefault: string;
   programmeFootnote4h?: string;
@@ -215,7 +215,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     keyFactsLevel: 'Niveau approfondi',
     heroLead: seoSubtitle('NIV-10'),
     heroDescription:
-      'Présentiel en Île-de-France — sessions collectives et intra.',
+      'Présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     benefitsTitle: 'Pourquoi structurer votre premier outil métier avec l’IA',
     benefits: [
       { icon: Package, titre: 'Remplacer Excel métier', texte: 'Centraliser données chantier, devis ou suivi dans un outil dédié.' },
@@ -240,7 +240,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     heroLead:
       'Un devis à relancer, des actions de chantier à reporter dans un tableau, une demande d’intervention à enregistrer. Apportez une tâche que votre équipe répète. En deux jours, vous reliez vos outils avec Make, ajoutez une étape IA et testez votre automatisation.',
     heroDescription:
-      'Présentiel en sessions collectives et en intra-entreprise dans les locaux de l’entreprise — Île-de-France.',
+      'Présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     heroRepartezAvec:
       'Un scénario Make testé sur cinq situations, sa grille de tests et une fiche de fonctionnement pour que votre équipe puisse le vérifier, l’arrêter et le reprendre.',
     benefitsTitle: 'Pourquoi automatiser une tâche métier avec Make',
@@ -289,7 +289,7 @@ export const FORMATION_MAQUETTE_MARKETING: Partial<
     heroLead:
       'Préparez vos relances de devis ou extrayez les actions de vos comptes rendus de chantier. En deux jours, vous construisez et testez un prototype d’agent IA sur un processus de votre PME. Vous choisissez les actions qui nécessitent votre validation.',
     heroDescription:
-      'Make pour relier vos outils · Claude Code ou Codex selon le prototype · présentiel en session collective ou intra en Île-de-France.',
+      'Make pour relier vos outils · Claude Code ou Codex selon le prototype · présentiel : session collective à Paris 12e ou intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux.',
     heroRepartezAvec:
       'Un prototype testé en atelier, sa fiche de mission et de validation, une grille de tests et un plan de supervision.',
     benefitsTitle: 'Ce que vous construisez en atelier',

@@ -1,4 +1,4 @@
-/** Visuels refonte maquette — fiche NIV-11 assistance à maîtrise d’ouvrage. */
+/** Visuels refonte maquette — fiche IA assistance à maîtrise d’ouvrage. */
 export const NIV11_MAQUETTE_HERO = {
   src: '/images/formations/ia-assistance-maitrise-ouvrage-hero.jpg',
   alt: 'Équipe AMO autour d’un ordinateur avec plans et chantier en arrière-plan — formation IA BTP',

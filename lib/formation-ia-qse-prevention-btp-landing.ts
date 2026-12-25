@@ -2,7 +2,7 @@ import { buildSchemaOrganizationReference } from '@/lib/site-config';
 /**
  * Landing `/formation-ia-qse-prevention-btp` — IA pour QSE & prévention documentaire BTP.
  * Intention distincte du blog PPSPS et des landings conducteur / chef de chantier.
- * Pas de nouvelle formation catalogue QSE : renvoi NIV-03 + ressources existantes.
+ * Pas de nouvelle formation catalogue QSE : renvoi IA conduite de travaux + ressources existantes.
  */
 import { LINKS } from '@/lib/internal-links';
 import {
@@ -43,7 +43,7 @@ export const QSE_PREVENTION_SEO = {
 export const QSE_PREVENTION_EN_BREF = [
   'Page métier pour responsables QSE, préventeurs et équipes travaux : utiliser ChatGPT ou Claude pour préparer des documents de prévention à partir d’informations chantier vérifiées — jamais pour remplacer l’évaluation des risques ni la conformité réglementaire.',
   'L’IA accélère la mise en forme (trames, tableaux d’actions, supports d’accueil, synthèses d’incidents). Une personne compétente valide avant diffusion ou signature.',
-  'Aucune formation QSE certifiée distincte n’est créée ici : les ateliers s’appuient sur les programmes catalogue existants (notamment NIV-03 — conduite de travaux & suivi chantier) et les ressources PPSPS / DUERP déjà publiées.',
+  'Aucune formation QSE certifiée distincte n’est créée ici : les ateliers s’appuient sur les programmes catalogue existants (notamment IA conduite de travaux — conduite de travaux & suivi chantier) et les ressources PPSPS / DUERP déjà publiées.',
 ] as const;
 
 export const QSE_PREVENTION_USE_CASES = [
@@ -181,7 +181,7 @@ export const QSE_PREVENTION_FAQ: readonly FAQItem[] = [
   },
   {
     q: 'Quelle formation catalogue suivre — y a-t-il une session « QSE » dédiée ?',
-    a: 'Non : OFC ne propose pas une formation QSE certifiée séparée. Les usages documentaires prévention (PPSPS, CR, suivi) sont travaillés notamment dans la session catalogue NIV-03 — rappelée en bas de page (encart Qualiopi). Les tutos PPSPS / DUERP et l’article PPSPS &amp; IA sont liés dans le maillage.',
+    a: 'Non : OFC ne propose pas une formation QSE certifiée séparée. Les usages documentaires prévention (PPSPS, CR, suivi) sont travaillés notamment dans la session catalogue IA conduite de travaux — rappelée en bas de page (encart Qualiopi). Les tutos PPSPS / DUERP et l’article PPSPS &amp; IA sont liés dans le maillage.',
   },
   {
     q: 'Financement OPCO / Constructys ?',
@@ -190,8 +190,8 @@ export const QSE_PREVENTION_FAQ: readonly FAQItem[] = [
 ] as const;
 
 /**
- * AllerPlusLoin — hors LiensConnexes (chef, assistante travaux, NIV-01, article PPSPS),
- * hors RenvoiFicheCatalogue (NIV-03), hors FAQ (sécurité données), hors CTA contact.
+ * AllerPlusLoin — hors LiensConnexes (chef, assistante travaux, Les bases de l’IA, article PPSPS),
+ * hors RenvoiFicheCatalogue (IA conduite de travaux), hors FAQ (sécurité données), hors CTA contact.
  */
 export const QSE_PREVENTION_MAILLAGE = [
   { href: LINKS.tutoPpsps, label: 'Tuto gratuit — skill PPSPS avec Claude' },

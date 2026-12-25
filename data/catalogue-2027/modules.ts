@@ -175,7 +175,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Préparer des règles d’usage, identifier les points à faire valider et construire un plan de déploiement.',
     publicCible: 'Dirigeants, associés et référents IA.',
-    prerequis: 'Sensibilisation aux usages IA ou équivalent (NUM-01 recommandé).',
+    prerequis: 'Sensibilisation aux usages IA ou équivalent (Les bases de l’IA recommandé).',
     programme: [
       'Identifier les usages IA prioritaires pour l’entreprise',
       'Préparer des règles d’usage (données, validation humaine, responsabilités)',
@@ -461,7 +461,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     sousDomaine: 'Réception',
     metiers: ['conducteur-travaux', 'chef-chantier'],
     objectifPrincipal:
-      'Appliquer une méthode de réception : réserves, DOE et suivi des garanties (hors usages IA documentaires — voir NUM-07).',
+      'Appliquer une méthode de réception : réserves, DOE et suivi des garanties (hors usages IA documentaires — voir le module conduite de travaux).',
     publicCible: 'Conducteurs de travaux et chefs de chantier.',
     prerequis: 'Expérience de fin de chantier ou accompagnement.',
     programme: [
@@ -804,7 +804,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Analyser un DCE, préparer le chiffrage et structurer un mémoire technique avec l’IA.',
     publicCible: 'Chargés d’affaires, responsables AO et économistes.',
-    prerequis: 'NUM-01 ou niveau équivalent recommandé.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent recommandé.',
     programme: [
       'Organiser les pièces d’un DCE avant analyse',
       'Extraire les exigences avec citation des sources',
@@ -834,7 +834,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Exploiter Claude (Projects, Cowork, Skills) pour industrialiser les usages documentaires BTP.',
     publicCible: 'Référents IA, dirigeants et profils métier avancés.',
-    prerequis: 'NUM-01 ou pratique régulière d’un outil d’IA générative.',
+    prerequis: 'Les bases de l’IA ou pratique régulière d’un outil d’IA générative.',
     programme: [
       'Structurer l’usage de Claude avec les Projets',
       'Utiliser Skills et Cowork sur des documents BTP',
@@ -864,7 +864,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Réaliser un prototype testé sur un périmètre défini — sans garantir un logiciel prêt pour la production.',
     publicCible: 'Dirigeants, référents IA et profils métier porteurs d’un projet d’outil interne.',
-    prerequis: 'NUM-01 ou niveau équivalent.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent.',
     programme: [
       'Jour 1 — Cadrer le besoin et construire une première version avec l’IA',
       'Jour 2 — Améliorer l’outil, relier les fonctionnalités et préparer le déploiement',
@@ -933,7 +933,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Utiliser l’IA dans le suivi documentaire de chantier (CCTP, CR, actions) — distinct de la méthode de réception (TRA-05).',
     publicCible: 'Conducteurs de travaux, chefs de chantier et assistants travaux.',
-    prerequis: 'NUM-01 ou niveau équivalent recommandé.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent recommandé.',
     programme: [
       'Analyser un CCTP avec l’IA pour préparer le suivi et l’organisation',
       'Produire et structurer des comptes rendus ; transformer un CR en tableau d’actions',
@@ -981,7 +981,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Utiliser l’IA côté MOE : analyse dossier, CR, ordres de service et suivi des réserves.',
     publicCible: 'Maîtres d’œuvre d’exécution, conducteurs, OPC et assistants travaux.',
-    prerequis: 'NUM-01 ou niveau équivalent recommandé.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent recommandé.',
     programme: [
       'Analyser un dossier avec l’IA',
       'Rédiger CR et actes administratifs guidés',
@@ -1011,7 +1011,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Concevoir et configurer des assistants IA métier (instructions, sources, contrôles) pour industrialiser les tâches documentaires.',
     publicCible: 'Profils MOE, conducteurs, chargés d’affaires et référents IA.',
-    prerequis: 'NUM-01 ou niveau équivalent ; maîtrise Claude ou ChatGPT recommandée (NUM-03 utile).',
+    prerequis: 'Les bases de l’IA ou niveau équivalent ; maîtrise Claude ou ChatGPT recommandée (Maîtriser Claude AI utile).',
     programme: [
       'Cadrer un cas d’usage et les données autorisées',
       'Rédiger instructions et garde-fous',
@@ -1040,7 +1040,7 @@ const MODULES_RAW: readonly ModuleRaw[] = [
     objectifPrincipal:
       'Utiliser l’IA pour synthétiser pièces, tableaux de suivi et échanges MOA — sans automatiser les validations contractuelles.',
     publicCible: 'AMO, MOA, chargés de mission et profils pilotage opération côté maîtrise d’ouvrage.',
-    prerequis: 'NUM-01 ou niveau équivalent recommandé.',
+    prerequis: 'Les bases de l’IA ou niveau équivalent recommandé.',
     programme: [
       'Lire et structurer un dossier de consultation ou de suivi MOA',
       'Produire synthèses, CR et tableaux d’actions assistés',

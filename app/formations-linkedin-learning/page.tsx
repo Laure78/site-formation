@@ -91,7 +91,7 @@ const FAQ_ITEMS = [
     aDirect:
       'Réserver un rendez-vous découverte pour une formation OFC en présentiel en Île-de-France (organisme certifié Qualiopi, finançable Constructys selon éligibilité).',
     aMore:
-      'La visio clarifie ton contexte (équipe, documents, objectifs) et propose le format présentiel adapté à ton entreprise.',
+      'L’appel clarifie ton contexte (équipe, documents, objectifs) et propose le format présentiel adapté à ton entreprise.',
   },
 ] as const;
 

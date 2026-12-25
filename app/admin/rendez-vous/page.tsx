@@ -58,7 +58,7 @@ export default async function AdminRendezVousPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">Rendez-vous</h1>
-          <p className="mt-1 text-sm text-slate-600">Pilotage des rendez-vous découverte (visio ou téléphone) et de l&apos;agenda Google.</p>
+          <p className="mt-1 text-sm text-slate-600">Pilotage des rendez-vous découverte par téléphone et de l&apos;agenda Google.</p>
         </div>
         <div className="flex gap-2">
           <Link href="/admin/rendez-vous/parametres" className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 px-4 text-sm font-semibold">

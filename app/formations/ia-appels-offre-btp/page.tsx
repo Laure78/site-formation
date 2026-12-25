@@ -43,7 +43,7 @@ const faqSchema = getFAQSchema(FAQ_NIV02);
 const courseSchema = buildCatalogueCourseIaAppelsOffreNiv02JsonLd();
 
 /**
- * Fiche NIV-02 — refonte UI maquette (contenu catalogue + Qualiopi inchangés).
+ * Fiche IA appels d’offres — refonte UI maquette (contenu catalogue + Qualiopi inchangés).
  */
 export default async function FormationIAAppelsOffreBTPPage() {
   return (

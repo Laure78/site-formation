@@ -118,8 +118,7 @@ export function TrainingFormatTabs({
           {format === 'inter' ? (
             <>
               <p className="text-sm leading-relaxed text-slate-600">
-                Session collective en présentiel en Île-de-France, selon le lieu communiqué pour la
-                session.
+                Session collective en présentiel au 61 rue de Lyon, 75012 Paris.
               </p>
               <dl className="mt-4 space-y-3 text-sm">
                 <div className="flex items-baseline justify-between gap-3">
