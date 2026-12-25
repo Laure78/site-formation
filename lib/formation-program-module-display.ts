@@ -115,6 +115,31 @@ function isMetaSessionProgrammeModule(
   return isAccueilProgrammeModule(mod) || isClotureProgrammeModule(mod);
 }
 
+/**
+ * Livrables déjà saisis dans les modules pédagogiques.
+ * Exclut l’accueil et la clôture (auto-positionnement, questionnaire).
+ */
+export function livrablesFormationDepuisModules(
+  modules: readonly CatalogueProgramModule[],
+): string[] {
+  const items: string[] = [];
+  const seen = new Set<string>();
+  for (const mod of modules) {
+    if (isMetaSessionProgrammeModule(mod)) continue;
+    const fromSections = mod.sections
+      ? splitModulePoints(mod.sections.flatMap((section) => [...section.points])).livrable
+      : undefined;
+    const livrable =
+      mod.deliverable?.trim() ||
+      splitModulePoints(mod.points).livrable ||
+      fromSections;
+    if (!livrable || seen.has(livrable)) continue;
+    seen.add(livrable);
+    items.push(livrable);
+  }
+  return items;
+}
+
 export function getTeachingModules(modules: readonly CatalogueProgramModule[]): CatalogueProgramModule[] {
   const withoutMeta = modules.filter((m) => !isMetaSessionProgrammeModule(m));
   const teaching = withoutMeta.filter(
@@ -124,7 +149,7 @@ export function getTeachingModules(modules: readonly CatalogueProgramModule[]): 
 }
 
 /**
- * Cartes programme — modules fournis sans accueil ni clôture.
+ * Cartes programme — toutes les séquences fournies, accueil et clôture inclus.
  * Titre = titre réel ; durée depuis `duration` ou le titre.
  */
 export function buildProgrammeModuleCards(
@@ -132,7 +157,7 @@ export function buildProgrammeModuleCards(
   fixedLabels?: readonly string[],
   maxPointsPerModule?: number,
 ): ProgrammeModuleCard[] {
-  const source = (modules.length > 0 ? modules : []).filter((m) => !isMetaSessionProgrammeModule(m));
+  const source = modules.length > 0 ? modules : [];
   const count = fixedLabels?.length ? Math.max(fixedLabels.length, source.length) : source.length;
 
   return Array.from({ length: count }, (_, index) => {

@@ -138,29 +138,23 @@ export function isClotureProgrammeOfcModule(
 }
 
 function modulesAffiches(ref: string): readonly ProgrammeOfcModule[] {
-  const modules = requireProgrammeOfc(ref).modules;
-  /** NIV-10 : les 11 séquences (accueil et bilan inclus) font partie du programme 14 h. */
-  if (ref === 'NIV-10') return modules;
-  return modules.filter(
-    (m) => !isAccueilProgrammeOfcModule(m) && !isClotureProgrammeOfcModule(m),
-  );
+  return requireProgrammeOfc(ref).modules;
 }
 
-/** Libellé « Contenu de la formation » — une ligne par module (sans accueil ni clôture). */
+/** Libellé « Contenu de la formation » — une ligne par séquence du programme. */
 export function programmeContenuLinesFromOfc(ref: string): readonly string[] {
   return modulesAffiches(ref).map((m) => {
     const prefix = /^MODULE\s+\d+/i.test(m.libelle)
       ? m.libelle.replace(/^MODULE\s+/i, 'Module ')
       : m.libelle;
-    const isModule = /^MODULE\s+\d+/i.test(m.libelle) || /^J\d/i.test(m.libelle);
-    if (isModule && m.titre) {
+    if (m.titre) {
       return `${prefix} — ${m.titre} (${m.duree})`;
     }
     return `${m.titre} (${m.duree})`;
   });
 }
 
-/** Modules fiche catalogue — titres réels, sous-sections, livrable, durée (sans accueil ni clôture). */
+/** Modules fiche catalogue — titres réels, sous-sections, livrable, durée. */
 export function programmeModulesFromOfc(ref: string): ProgrammeModuleDisplay[] {
   return modulesAffiches(ref).map((m) => {
     const sections = (m.sous_sections ?? [])

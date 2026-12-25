@@ -176,6 +176,21 @@
     ],
     "modules": [
       {
+        "libelle": "ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement de la session",
+            "points": [
+              "Émargement, objectifs et déroulé de la journée",
+              "Recueil des attentes et auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné par chaque participant"
+      },
+      {
         "libelle": "MODULE 1",
         "titre": "Comprendre le dossier de consultation",
         "duree": "45 min",
@@ -287,6 +302,21 @@
           }
         ],
         "livrable": "Dossier fil rouge complet : exigences sourcées, écarts, checklist chiffrage, plan de mémoire + grille d'audit"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
       }
     ],
     "evaluation": [
@@ -318,6 +348,21 @@
       "Gérer l'administratif jusqu'à la réception : situations, PV de réserves, DOE et courriers"
     ],
     "modules": [
+      {
+        "libelle": "ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement de la session",
+            "points": [
+              "Émargement, objectifs et déroulé de la journée",
+              "Recueil des attentes et auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné par chaque participant"
+      },
       {
         "libelle": "MODULE 1",
         "titre": "Installation et démarrage de chantier",
@@ -452,6 +497,21 @@
           }
         ],
         "livrable": "Dossier chantier fil rouge + 2 skills documentés + grille de contrôle avant envoi"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "10 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
       }
     ],
     "evaluation": [
@@ -484,6 +544,21 @@
       "Distinguer ce qui peut être délégué à l'IA de ce qui doit rester en validation humaine (prix, engagements, données sensibles, marchés publics)"
     ],
     "modules": [
+      {
+        "libelle": "ACCUEIL",
+        "titre": "Accueil, cadrage et positionnement",
+        "duree": "15 min",
+        "sous_sections": [
+          {
+            "titre": "Lancement de la session",
+            "points": [
+              "Émargement, objectifs et déroulé de la journée",
+              "Recueil des attentes et auto-positionnement d'entrée sur les objectifs"
+            ]
+          }
+        ],
+        "livrable": "Auto-positionnement d'entrée renseigné par chaque participant"
+      },
       {
         "libelle": "MODULE 1",
         "titre": "Projets et skills : structurer Claude pour l'entreprise",
@@ -611,6 +686,21 @@
           }
         ],
         "livrable": "Règles de gouvernance + matrice de confidentialité + feuille de route 90 jours"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "10 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
       }
     ],
     "evaluation": [
@@ -904,6 +994,21 @@
           }
         ],
         "livrable": "Assistants « Consultations » et « Pilotage » + note d'alerte MOA"
+      },
+      {
+        "libelle": "CLÔTURE",
+        "titre": "Bilan, plan d'action et évaluation",
+        "duree": "10 min",
+        "sous_sections": [
+          {
+            "titre": "Bilan de session",
+            "points": [
+              "Auto-positionnement de sortie et plan d'action individuel",
+              "Questionnaire de satisfaction à chaud et remise des attestations"
+            ]
+          }
+        ],
+        "livrable": "Plan d'action individuel + auto-positionnement de sortie"
       }
     ],
     "evaluation": [

@@ -1,5 +1,4 @@
 import {
-  TrainingDeliverables,
   TrainingFAQ,
   TrainingMethod,
   TrainingOutcomes,
@@ -172,13 +171,6 @@ export async function TrainingNiv05MaquetteTemplate({
         <FormationMoeMoexOpcSection />
 
         <FormationMoeBlogArticlesSection />
-
-        <TrainingDeliverables
-          items={content.deliverables}
-          title={content.deliverablesTitle}
-          description={content.deliverablesIntro}
-          id={TRAINING_ANCHOR.atouts}
-        />
 
         <FormateurIntervenantBlock formationCode={ref} title={content.instructorTitle ?? 'Formateur'} />
 

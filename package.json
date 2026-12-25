@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "npx tsx scripts/generate-site-search-index.ts && next dev",
-    "build": "node scripts/generate-sitemap-dates.mjs && node scripts/build-bibliotheque-skills.mjs && npx tsx scripts/generate-site-search-index.ts && NODE_OPTIONS=--max-old-space-size=4096 next build",
+    "build": "npx tsx scripts/assert-programme-durees.ts && node scripts/generate-sitemap-dates.mjs && node scripts/build-bibliotheque-skills.mjs && npx tsx scripts/generate-site-search-index.ts && NODE_OPTIONS=--max-old-space-size=4096 next build",
     "build:railway": "npm run build",
     "sitemap:dates": "node scripts/generate-sitemap-dates.mjs",
     "validate:sitemap-dates": "node scripts/generate-sitemap-dates.mjs && node scripts/validate-sitemap-dates.mjs",
@@ -54,6 +54,7 @@
     "archive:images-duplicates": "node scripts/archive-duplicate-images.mjs",
     "audit:qualiopi-fiches": "npx tsx scripts/audit-qualiopi-fiches-formations.ts",
     "audit:formation-durations": "npx tsx scripts/audit-formation-module-durations.ts",
+    "assert:programme-durees": "npx tsx scripts/assert-programme-durees.ts",
     "programmes:applications-metier": "npx tsx scripts/generate-programmes-applications-metier.ts",
     "programmes:ofc": "npx tsx scripts/generate-programmes-ofc-catalogue.ts",
     "validate:schema": "npx tsx scripts/validate-schema-jsonld.mjs && npx tsx scripts/validate-formation-course-jsonld.mjs && npx tsx scripts/assert-catalogue-formation-page-jsonld.ts && npx tsx scripts/assert-parcours-metiers-jsonld.ts && node scripts/validate-article-faq-jsonld.mjs",

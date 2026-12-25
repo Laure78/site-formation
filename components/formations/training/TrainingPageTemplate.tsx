@@ -25,6 +25,8 @@ import { FormationFormateursBtpEncart } from '@/components/formations/FormationF
 import { FormationIaApplicationsSection } from '@/components/formations/ia/FormationIaApplicationsSection';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
 import type { CatalogueFormationPageContent } from '@/lib/catalogue-formation-page-content';
+import { livrablesFormationDepuisModules } from '@/lib/formation-program-module-display';
+import { FORMATION_SECTION_VOS_LIVRABLES } from '@/lib/formation-pedagogy-sections';
 import { getFormationByCode, isFormationSurDevis } from '@/data/formations';
 import { getFormationCatalogueSeo } from '@/lib/formation-catalogue-seo';
 import { getFormationIaApplications } from '@/lib/formation-ia';
@@ -119,6 +121,9 @@ export async function TrainingPageTemplate({
   const hasProgramme = Boolean(
     programme || (content.programModules && content.programModules.length > 0),
   );
+  const moduleLivrables = livrablesFormationDepuisModules(content.programModules ?? []);
+  const vosLivrablesItems =
+    moduleLivrables.length > 0 ? moduleLivrables : [...content.deliverables];
   const showFinancementOpcoEtendu = catalogueRefShowsFinancementOpcoEtendu(ref);
   const hasPublicPrerequisSection =
     Boolean(formation.public) ||
@@ -239,6 +244,13 @@ export async function TrainingPageTemplate({
       </div>
 
       <TrainingPageLayout sidebar={null}>
+        <TrainingDeliverables
+          items={vosLivrablesItems}
+          title={FORMATION_SECTION_VOS_LIVRABLES}
+          description={moduleLivrables.length > 0 ? undefined : content.deliverablesIntro}
+          id={TRAINING_ANCHOR.atouts}
+        />
+
         <TrainingSection id={TRAINING_ANCHOR.presentation} title="Présentation" tone="white">
           <p className="mb-4 text-base leading-relaxed text-slate-700">{SITE_FORMATION_MODALITE_DETAIL}</p>
           <TrainingPresentationExpand summary={content.programIntro}>
@@ -350,13 +362,6 @@ export async function TrainingPageTemplate({
         ) : null}
 
         {afterIaLimits}
-
-        <TrainingDeliverables
-          items={content.deliverables}
-          title={content.deliverablesTitle}
-          description={content.deliverablesIntro}
-          id={TRAINING_ANCHOR.atouts}
-        />
 
         {afterDeliverables}
         {beforeTariffs}

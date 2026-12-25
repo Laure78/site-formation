@@ -1,6 +1,5 @@
 import { Clock, Coins, Layers, MapPin, Users } from 'lucide-react';
 import {
-  TrainingDeliverables,
   TrainingFAQ,
   TrainingMethod,
   TrainingOutcomes,
@@ -176,13 +175,6 @@ export async function TrainingNiv11MaquetteTemplate({
             </div>
           </TrainingSection>
         ) : null}
-
-        <TrainingDeliverables
-          items={content.deliverables}
-          title={content.deliverablesTitle}
-          description={content.deliverablesIntro}
-          id={TRAINING_ANCHOR.atouts}
-        />
 
         <FormateurIntervenantBlock
           formationCode={ref}

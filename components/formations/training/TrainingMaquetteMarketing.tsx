@@ -29,6 +29,7 @@ import {
   PUBLIC_HERO_MEDIA,
 } from '@/lib/public-hero-frame';
 import { FormationFormateursBtpEncart } from '@/components/formations/FormationFormateursBtpEncart';
+import { FormationVosLivrablesSection } from '@/components/formations/training/FormationVosLivrablesSection';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CtaDevis } from '@/components/CtaDevis';
 import { trainingDevisHref } from '@/lib/training-page-helpers';
@@ -43,7 +44,10 @@ import {
   formationNiveauOfficielLabel,
 } from '@/lib/formation-niveaux-officiels';
 import { FORMATION_SECTION_PROGRAMME } from '@/lib/formation-pedagogy-sections';
-import { buildProgrammeModuleCards } from '@/lib/formation-program-module-display';
+import {
+  buildProgrammeModuleCards,
+  livrablesFormationDepuisModules,
+} from '@/lib/formation-program-module-display';
 import { formatNumberFr } from '@/lib/format-number-fr';
 import { libelleTarifParticipantCatalogue } from '@/lib/tarifs-catalogue-participant';
 import { TRAINING_ANCHOR } from '@/lib/training-fiche-nav';
@@ -128,6 +132,7 @@ export function TrainingMaquetteMarketing({
     slice.programmeFixedLabels,
     programmeMaxBullets,
   );
+  const vosLivrables = livrablesFormationDepuisModules(programModules);
   const formationPath = `/formations/${formation.slug}`;
 
   const programmeTitle = programmeHeading ?? FORMATION_SECTION_PROGRAMME;
@@ -259,6 +264,11 @@ export function TrainingMaquetteMarketing({
           </div>
           <FormationFormateursBtpEncart className="mt-6" />
         </section>
+
+        <FormationVosLivrablesSection
+          items={vosLivrables}
+          titleId={`${programmeRef}-vos-livrables-title`}
+        />
 
         {hideMarketingSections ? null : (
         <>

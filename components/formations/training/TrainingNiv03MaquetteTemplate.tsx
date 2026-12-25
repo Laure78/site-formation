@@ -1,6 +1,5 @@
 import { ShortAnswerBlock } from '@/components/landing/ShortAnswerBlock';
 import {
-  TrainingDeliverables,
   TrainingFAQ,
   TrainingMethod,
   TrainingOutcomes,
@@ -189,13 +188,6 @@ export async function TrainingNiv03MaquetteTemplate({
         {content.ateliersReels ? (
           <FormationAteliersReelsSection config={content.ateliersReels} />
         ) : null}
-
-        <TrainingDeliverables
-          items={content.deliverables}
-          title={content.deliverablesTitle}
-          description={content.deliverablesIntro}
-          id={TRAINING_ANCHOR.atouts}
-        />
 
         <FormateurIntervenantBlock
           formationCode={ref}
