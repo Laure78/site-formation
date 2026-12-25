@@ -13,7 +13,7 @@ export const NIV11_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
       'Offres des candidats, prix, données du maître d’ouvrage : secret des affaires et confidentialité des consultations',
       'Données personnelles (RGPD) : anonymiser avant de confier un document',
       'Cadre réglementaire et charte',
-      'AI Act : obligation de maîtrise de l’IA (art. 4 du règlement UE 2024/1689)',
+      'Règlement européen sur l’IA (art. 4) : agir pour que le personnel sache se servir de l’IA',
       'Charte IA : usages autorisés, données interdites, vérification, traçabilité',
     ],
     livrable:

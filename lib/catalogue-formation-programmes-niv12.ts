@@ -7,7 +7,7 @@ export const NIV12_PROGRAMME_BLOCS: readonly ProgrammeFormationBloc[] = [
     meta: '15 min',
     objectifs: [
       'Projets partagés, connecteurs, confidentialité et RGPD',
-      'Littératie IA : obligation de maîtrise de l’IA (art. 4 du règlement UE 2024/1689)',
+      'Règlement européen sur l’IA (art. 4) : agir pour que le personnel sache se servir de l’IA',
       'Méthode de prompt CRAFT : Contexte – Rôle – Action – Format – Ton',
     ],
     livrable: 'Règles d’usage de l’IA du cabinet',

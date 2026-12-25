@@ -284,7 +284,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
           duree: '1 h 15',
           exercices: [
             'Forces, limites et hallucinations des assistants.',
-            'Données à protéger (RGPD) et obligation de littératie IA (art. 4 AI Act).',
+            'Données à protéger (RGPD). Règlement européen sur l’IA (art. 4) : agir pour que le personnel sache se servir de l’IA.',
           ],
           livrables: ['Repères d’usage responsable formalisés.'],
         },
