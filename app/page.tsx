@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { AccueilHeroSection, AccueilChoixSection } from '@/components/landing/AccueilHeroSection';
 import {
-  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilQuestions, AccueilContact,
+  AccueilExemple, AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilSimulateurSection, AccueilVeilleAoEncart, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
 import styles from '@/components/landing/accueil/AccueilVente.module.css';
 import { buildMetadata } from '@/lib/seo';
@@ -88,6 +88,8 @@ export default function HomePage() {
       <AccueilEquipe />
       <AccueilZones />
       <AccueilFormats />
+      <AccueilSimulateurSection />
+      <AccueilVeilleAoEncart />
       <AccueilQuestions />
       <AccueilContact />
 
