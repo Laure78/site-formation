@@ -22,10 +22,12 @@ assert.equal(
 );
 
 assert.equal(parisWeekday('2026-12-21'), 1); // lundi
-assert.equal(topicFromSrc('formation-cdt-conduite-travaux'), 'suivi-chantier');
-assert.equal(topicFromSrc('fiche-ao-appels'), 'appels-offres');
+assert.equal(topicFromSrc('formation-cdt-conduite-travaux'), 'former-equipes');
+assert.equal(topicFromSrc('fiche-ao-appels'), 'former-equipes');
 assert.equal(topicFromSrc('agents-ia-hero'), 'agents-ia');
-assert.ok(isBookingTopic('amo'));
+assert.equal(topicFromSrc('assistants-ia-btp'), 'assistants-metier');
+assert.ok(isBookingTopic('autre'));
+assert.equal(isBookingTopic('amo'), false);
 
 const slots: string[] = [];
 for (let m = minutesFromHm('10:00'); m + 15 <= minutesFromHm('12:30'); m += 15) {

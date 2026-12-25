@@ -4,35 +4,30 @@
 
 export const BOOKING_TOPICS = [
   { value: 'former-equipes', label: "Former mes équipes à l'intelligence artificielle" },
-  { value: 'appels-offres', label: "Répondre aux appels d'offres avec l'IA" },
-  { value: 'suivi-chantier', label: 'Améliorer le suivi de chantier' },
-  { value: 'maitrise-oeuvre', label: "Utiliser l'IA en maîtrise d'œuvre" },
-  { value: 'amo', label: "Utiliser l'IA en assistance à maîtrise d'ouvrage" },
   { value: 'assistants-metier', label: 'Créer des assistants IA métier' },
   { value: 'agents-ia', label: 'Développer des agents IA' },
-  { value: 'automatiser', label: 'Automatiser des tâches répétitives' },
-  { value: 'application-metier', label: "Développer une application métier avec l'IA" },
-  { value: 'formation-sur-mesure', label: 'Organiser une formation sur mesure' },
-  { value: 'financement', label: 'Étudier les possibilités de financement' },
-  { value: 'partenariat', label: 'Échanger sur un partenariat' },
   { value: 'autre', label: 'Autre demande' },
 ] as const;
 
 export type BookingTopic = (typeof BOOKING_TOPICS)[number]['value'];
 
+const LEGACY_TOPIC_LABELS: Record<string, string> = {
+  'appels-offres': "Répondre aux appels d'offres avec l'IA",
+  'suivi-chantier': 'Améliorer le suivi de chantier',
+  'maitrise-oeuvre': "Utiliser l'IA en maîtrise d'œuvre",
+  amo: "Utiliser l'IA en assistance à maîtrise d'ouvrage",
+  automatiser: 'Automatiser des tâches répétitives',
+  'application-metier': "Développer une application métier avec l'IA",
+  'formation-sur-mesure': 'Organiser une formation sur mesure',
+  financement: 'Étudier les possibilités de financement',
+  partenariat: 'Échanger sur un partenariat',
+};
+
 const SRC_TOPIC_RULES: { test: RegExp; topic: BookingTopic }[] = [
-  { test: /appel|dce|ao-|veille-ao|memoire-technique/, topic: 'appels-offres' },
-  { test: /conducteur|conduite-travaux|suivi-chantier|chantier|cr-chantier/, topic: 'suivi-chantier' },
-  { test: /maitrise-oeuvre|moe|opc/, topic: 'maitrise-oeuvre' },
-  { test: /assistance-maitrise|amo/, topic: 'amo' },
   { test: /agents-ia|agent/, topic: 'agents-ia' },
   { test: /assistants-ia|assistant/, topic: 'assistants-metier' },
-  { test: /automatis/, topic: 'automatiser' },
-  { test: /application-metier|developpement-web|sans-coder/, topic: 'application-metier' },
-  { test: /financement|constructys|opco/, topic: 'financement' },
-  { test: /partenariat|nous-rejoindre|recrut/, topic: 'partenariat' },
-  { test: /intra|sur-mesure/, topic: 'formation-sur-mesure' },
-  { test: /formation|catalogue|dirigeant|equipe/, topic: 'former-equipes' },
+  { test: /partenariat|nous-rejoindre|recrut|financement|constructys|opco/, topic: 'autre' },
+  { test: /formation|catalogue|dirigeant|equipe|appel|dce|chantier|moe|amo|automatis|application-metier|intra|sur-mesure/, topic: 'former-equipes' },
 ];
 
 export function isBookingTopic(value: string | null | undefined): value is BookingTopic {
@@ -40,7 +35,8 @@ export function isBookingTopic(value: string | null | undefined): value is Booki
 }
 
 export function topicLabel(value: string | null | undefined): string {
-  return BOOKING_TOPICS.find((t) => t.value === value)?.label ?? 'Autre demande';
+  if (!value) return 'Autre demande';
+  return BOOKING_TOPICS.find((t) => t.value === value)?.label ?? LEGACY_TOPIC_LABELS[value] ?? 'Autre demande';
 }
 
 /** Déduit le sujet depuis la page d'origine (`?src=`). */

@@ -35,6 +35,14 @@ function stripUnsafeText(value: string): string {
   return value.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function sanitizeContactDate(value: string | null | undefined): string | null {
+  const trimmed = value?.trim() ?? '';
+  if (!ISO_DATE.test(trimmed)) return null;
+  return trimmed;
+}
+
 export function sanitizeContactFormation(value: string | null | undefined): string | null {
   const trimmed = stripUnsafeText(value ?? '');
   if (!trimmed || trimmed.length > FORMATION_MAX) return null;

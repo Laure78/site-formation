@@ -160,7 +160,15 @@ async function oauthCalendarClient(): Promise<{
       await saveConnection({ status: 'revoked', last_error: 'Autorisation Google révoquée ou expirée.' });
       return null;
     }
-    if (token.token !== (row.access_token_encrypted ? decryptSecret(row.access_token_encrypted) : null)) {
+    let previousAccess: string | null = null;
+    if (row.access_token_encrypted) {
+      try {
+        previousAccess = decryptSecret(row.access_token_encrypted);
+      } catch {
+        previousAccess = null;
+      }
+    }
+    if (token.token !== previousAccess) {
       await saveConnection({
         access_token_encrypted: encryptSecret(token.token),
         access_token_expires_at: oauth.credentials.expiry_date
@@ -188,14 +196,35 @@ async function oauthCalendarClient(): Promise<{
   }
 }
 
+function googleApiError(e: unknown): { code?: number; message: string } {
+  const err = e as {
+    code?: number | string;
+    message?: string;
+    response?: { status?: number; data?: { error?: { message?: string } } };
+  };
+  const rawCode = err.response?.status ?? err.code;
+  const code = typeof rawCode === 'number' ? rawCode : Number(rawCode);
+  const message =
+    err.response?.data?.error?.message ||
+    err.message ||
+    'Erreur Google Agenda';
+  return { code: Number.isFinite(code) ? code : undefined, message };
+}
+
 async function calendarClient(): Promise<{
   calendar: calendar_v3.Calendar;
   writeCalendarId: string;
   busyCalendarIds: string[];
   mode: 'oauth' | 'service_account';
 } | null> {
+  const row = await loadConnection();
   const oauth = await oauthCalendarClient();
   if (oauth) return { ...oauth, mode: 'oauth' };
+  // Un compte organisateur déjà connecté doit écrire via OAuth : un compte de
+  // service Gmail ne peut ni inviter le participant ni créer de lien Meet.
+  if (row?.refresh_token_encrypted && row.status === 'connected') {
+    return null;
+  }
   const sa = serviceAccountAuth();
   if (!sa) return null;
   return {
@@ -289,10 +318,11 @@ export async function createGoogleMeetEvent(input: CreateMeetEventInput): Promis
 
   try {
     const withMeet = input.withMeet !== false;
+    const inviteAttendee = client.mode === 'oauth';
     const res = await client.calendar.events.insert({
       calendarId: client.writeCalendarId,
       conferenceDataVersion: withMeet ? 1 : 0,
-      sendUpdates: 'all',
+      sendUpdates: inviteAttendee ? 'all' : 'none',
       requestBody: {
         id: input.eventId,
         summary: `Rendez-vous découverte — ${input.attendeeName}`,
@@ -300,7 +330,9 @@ export async function createGoogleMeetEvent(input: CreateMeetEventInput): Promis
         ...(input.location ? { location: input.location } : {}),
         start: { dateTime: input.startAt, timeZone: 'Europe/Paris' },
         end: { dateTime: input.endAt, timeZone: 'Europe/Paris' },
-        attendees: [{ email: input.attendeeEmail, displayName: input.attendeeName }],
+        ...(inviteAttendee
+          ? { attendees: [{ email: input.attendeeEmail, displayName: input.attendeeName }] }
+          : {}),
         ...(withMeet
           ? {
               conferenceData: {
@@ -322,7 +354,7 @@ export async function createGoogleMeetEvent(input: CreateMeetEventInput): Promis
       meetStatus: withMeet ? (meetLink ? 'success' : 'pending') : 'success',
     };
   } catch (e: unknown) {
-    const err = e as { code?: number; message?: string };
+    const err = googleApiError(e);
     if (err.code === 409) {
       const existing = await getGoogleEvent(input.eventId);
       if (existing.ok) return existing;
@@ -331,7 +363,7 @@ export async function createGoogleMeetEvent(input: CreateMeetEventInput): Promis
     return {
       ok: false,
       meetStatus: 'failure',
-      error: err.message ?? 'Création Google Agenda impossible',
+      error: err.message || 'Création Google Agenda impossible',
       retryable,
     };
   }
