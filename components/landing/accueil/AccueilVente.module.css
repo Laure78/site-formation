@@ -313,6 +313,57 @@
 .demo, .formats, .questions { margin-top: 1.3rem; }
 .demo { align-items: center; }
 .demo blockquote { margin: .8rem 0 0; border-left: .2rem solid #377cf3; padding-left: 1rem; }
+.exempleMention {
+  margin: .7rem 0 0;
+  max-width: 62ch;
+  font-size: .92rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.exempleTabs { margin-top: 1.15rem; }
+.exempleTablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: white;
+}
+.exempleTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .45rem .95rem;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.exempleTab:hover { background: #eaf3ff; }
+.exempleTab[aria-selected='true'] {
+  background: var(--action);
+  color: white;
+}
+.exempleTab:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.exemplePanel { margin-top: 1.05rem; }
+.exemplePanel[hidden] { display: none; }
+.exempleTabs:not([data-enhanced='true']) .exemplePanel + .exemplePanel {
+  display: none;
+}
+.exempleSourceMeta {
+  margin: .45rem 0 0;
+  max-width: 54ch;
+  font-size: .88rem;
+}
 .sheet { background: white; border-radius: .65rem; border: 1px solid var(--line); padding: 1rem; }
 .sheet h3 { font-size: 1rem; }
 .sheet table { width: 100%; margin-top: .45rem; font-size: .88rem; line-height: 1.4; border-collapse: collapse; }
@@ -320,7 +371,12 @@
 .sheet thead th { color: var(--ink); }
 .sheet tbody tr { border-top: 1px solid var(--line); }
 .sheet tbody th { font-weight: 500; width: 42%; }
-.sheet tbody tr:last-child td { font-weight: 600; color: var(--action); }
+.sheetCr tbody tr:last-child td { font-weight: 600; color: var(--action); }
+.sheet tbody tr:last-child td[data-label='À retenir'],
+.sheet tbody tr:last-child td[data-label='Prescription proposée'] {
+  font-weight: 600;
+  color: var(--action);
+}
 .check { max-width: 88ch; margin-top: 1rem; font-size: .92rem; }
 .check strong { color: var(--ink); }
 .bio img { width: 4.5rem; border-radius: .65rem; }
@@ -428,6 +484,9 @@
   .sheet thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
   .sheet tbody th { width: 100%; font-weight: 650; color: var(--ink); }
   .sheet tbody td { padding-top: 0; }
-  .sheet td:first-of-type::before { content: 'Qui ? '; }
-  .sheet td:last-of-type::before { content: 'Quand ? '; }
+  .sheet td::before {
+    content: attr(data-label) ' · ';
+    font-weight: 650;
+    color: var(--ink);
+  }
 }
