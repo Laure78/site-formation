@@ -14,10 +14,7 @@ import {
   SIMULATEUR_DISCLAIMER,
   SIMULATEUR_FINANCEMENT_CTA,
   SIMULATEUR_FINANCEMENT_LIEN_AUTRE,
-  SIMULATEUR_FINANCEMENT_TEXTE,
-  SIMULATEUR_FINANCEMENT_TITRE,
   SIMULATEUR_INTRO,
-  SIMULATEUR_MENTION_GRATUIT,
   SIMULATEUR_COUT_PATH,
   SIMULATEUR_OPCO_AIDE_SALARIES,
   SIMULATEUR_OPCO_MENTION,
@@ -31,7 +28,6 @@ import {
   formatEuroHtFromCentimes,
   formatEuroHtFromCentimesArrondis,
   libelleCollaborateur,
-  libelleParticipant,
 } from '@/lib/simulateur-cout/money';
 import {
   apldAutorise,
@@ -39,6 +35,7 @@ import {
   SIMULATEUR_ACTIVITES,
   SIMULATEUR_EFFECTIFS_ENTREPRISE,
 } from '@/lib/simulateur-cout/opco-activite';
+import { SIMULATEUR_PARTICIPANTS_MAX_SAISIE } from '@/lib/simulateur-cout/participants';
 import {
   SIMULATEUR_CAPACITE_MAX,
   tarifCentimesParticipantPourDuree,
@@ -94,57 +91,58 @@ function ResultatPanel({
 
   return (
     <div className={styles.result} aria-live="polite">
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#377cf3]">
-        Votre estimation
-      </p>
-
-      {resultat.tarifParticipantCentimes != null ? (
-        <p className="mt-2 text-sm text-[#0b1f4d]">
-          Tarif par participant : {formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)}
-        </p>
-      ) : null}
+      <p className={styles.resultKicker}>Votre estimation</p>
 
       {resultat.budgetDisponible && resultat.budgetCentimes != null ? (
         <>
-          <p className="mt-3 text-sm font-semibold text-[#0b1f4d]">
-            Tarif de la formation : {formatEuroHtFromCentimes(resultat.budgetCentimes)}
-          </p>
-          <p className={`${styles.amount} mt-1`}>
-            {formatEuroHtFromCentimes(resultat.budgetCentimes)}
-          </p>
-          <p className="mt-2 text-sm text-[#0b1f4d]">
+          <p className={styles.amount}>{formatEuroHtFromCentimes(resultat.budgetCentimes)}</p>
+          <p className={styles.resultMeta}>
             {resultat.participants} {libelleCollaborateur(resultat.participants ?? 0)} ·{' '}
-            {dureeLabel(resultat.dureeHeures)} · {resultat.dureeHeures} heures
+            {dureeLabel(resultat.dureeHeures)} · {resultat.dureeHeures} h
             {resultat.modalite === 'intra'
               ? ' · intra-entreprise'
               : resultat.modalite === 'collective'
                 ? ' · session collective'
                 : ''}
           </p>
+          {resultat.tarifParticipantCentimes != null ? (
+            <p className={styles.resultNote}>
+              {formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)} / participant
+            </p>
+          ) : null}
           {resultat.minimumFacturationApplique && resultat.minimumFacturationCentimes != null ? (
-            <p className="mt-1 text-sm text-[#42526b]">
+            <p className={styles.resultNote}>
               Minimum intra appliqué : {formatEuroHtFromCentimes(resultat.minimumFacturationCentimes)}
             </p>
           ) : null}
           {resultat.coutHoraireParParticipantCentimesArrondi != null ? (
-            <p className="mt-1 text-sm text-[#42526b]">
+            <p className={styles.resultNote}>
               {formatEuroHtFromCentimesArrondis(resultat.coutHoraireParParticipantCentimesArrondi)}{' '}
               par heure et par participant
             </p>
           ) : null}
         </>
       ) : (
-        <p className="mt-3 text-sm leading-relaxed text-[#0b1f4d]">
-          {resultat.message ?? 'Complétez les choix pour afficher une estimation.'}
-        </p>
+        <>
+          {resultat.tarifParticipantCentimes != null ? (
+            <p className={styles.resultLead}>
+              Tarif par participant : {formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)}
+            </p>
+          ) : null}
+          <p className={styles.resultLead}>
+            {resultat.dureeHeures == null
+              ? 'Sélectionnez une durée pour afficher le tarif.'
+              : (resultat.message ?? 'Complétez les choix pour afficher une estimation.')}
+          </p>
+        </>
       )}
 
       {resultat.budgetDisponible && resultat.message ? (
-        <p className="mt-3 text-sm leading-relaxed text-[#0b1f4d]">{resultat.message}</p>
+        <p className={styles.resultLead}>{resultat.message}</p>
       ) : null}
 
       {montrerOpco && aideEstimee ? (
-        <div className="mt-4 space-y-1 text-sm text-[#0b1f4d]">
+        <div className={styles.opcoResult}>
           <p>
             Prise en charge estimée ({resultat.aide.opco}) : jusqu’à{' '}
             {formatEuroHtFromCentimes(resultat.aide.aideCentimes ?? 0)}
@@ -173,18 +171,16 @@ function ResultatPanel({
           ) : null}
           {resultat.aide.message ? <p>{resultat.aide.message}</p> : null}
           {resultat.aide.formule ? (
-            <details className="mt-2 text-sm text-[#334155]">
-              <summary className="cursor-pointer font-semibold text-[#0b1f4d]">
-                Détail du calcul
-              </summary>
-              <p className="mt-2 leading-relaxed">{resultat.aide.formule}</p>
+            <details className={styles.recap}>
+              <summary>Détail du calcul</summary>
+              <p className={styles.resultNote}>{resultat.aide.formule}</p>
             </details>
           ) : null}
         </div>
       ) : null}
 
       {montrerOpco && !aideEstimee && resultat.aide.message ? (
-        <div className="mt-3 space-y-1 text-sm leading-relaxed text-[#0b1f4d]">
+        <div className={styles.opcoResult}>
           <p>
             {resultat.aide.message}{' '}
             {resultat.aide.statut === 'autre' ? (
@@ -197,7 +193,7 @@ function ResultatPanel({
       ) : null}
 
       {resultat.sousSeuilPedagogique ? (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#0b1f4d]">
+        <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-[#081a3d]">
           <li>Étudier une formation sur mesure</li>
           <li>
             <Link href={LINKS.datesEtLieux} className={OFC_LINK}>
@@ -211,11 +207,9 @@ function ResultatPanel({
       <p className="sr-only">{liveMessage}</p>
 
       {resultat.budgetDisponible || resultat.programme ? (
-        <details className="mt-4 text-sm text-[#334155]">
-          <summary className="cursor-pointer font-semibold text-[#0b1f4d]">
-            Récapitulatif détaillé
-          </summary>
-          <ul className="mt-2 space-y-1">
+        <details className={styles.recap}>
+          <summary>Récapitulatif détaillé</summary>
+          <ul>
             <li>Formation : {resultat.programme?.titre ?? 'Selon le format choisi'}</li>
             <li>Durée : {resultat.dureeHeures != null ? `${resultat.dureeHeures} h` : '—'}</li>
             <li>Participants : {resultat.participants ?? '—'}</li>
@@ -244,7 +238,7 @@ function ResultatPanel({
       ) : null}
 
       {montrerOpco ? (
-        <div className="mt-4 space-y-2 text-xs leading-relaxed text-[#64748b]">
+        <div className="mt-2 space-y-1 text-xs leading-relaxed text-[#64748b]">
           <p>{resultat.aide.mentionBareme ?? SIMULATEUR_OPCO_MENTION}</p>
           {resultat.aide.mentionDepot ? <p>{resultat.aide.mentionDepot}</p> : null}
         </div>
@@ -281,6 +275,7 @@ export function FormationCostCalculator({
   const [budgetOpcoSaisie, setBudgetOpcoSaisie] = useState('0');
   const [dateDebutFormation, setDateDebutFormation] = useState('2027-01-15');
   const [apldR, setApldR] = useState(false);
+  const [opcoOpen, setOpcoOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [simulateurActif, setSimulateurActif] = useState(false);
   const [resultatVisible, setResultatVisible] = useState(false);
@@ -303,6 +298,17 @@ export function FormationCostCalculator({
     : participants != null
       ? participants
       : '';
+  const participantsAffiches =
+    participantsSaisie !== ''
+      ? participantsSaisie
+      : participants != null
+        ? String(participants)
+        : '';
+  const participantsNombreCourant = (() => {
+    if (participants != null) return participants;
+    const parsed = Number(participantsSaisie);
+    return Number.isInteger(parsed) ? parsed : null;
+  })();
 
   const resultat = calculerCoutFormation(programmes, {
     programmeId,
@@ -371,10 +377,10 @@ export function FormationCostCalculator({
   const Heading = headingLevel;
   const hideProgrammeSelect = variant === 'fiche' && selected != null;
   const hideDuree = variant === 'fiche' && selected != null;
-  const boutonsParticipants = Array.from({ length: SIMULATEUR_CAPACITE_MAX }, (_, i) => i + 1);
   const usageEnCours = dureeHeures != null || participants != null || plusDeDouze || modalite != null;
   const barreMobileVisible =
     variant !== 'compact' && simulateurActif && usageEnCours && !resultatVisible;
+  const opcoPanelId = `${reactId}-opco-panel`;
 
   function choisirFormat(heures: SimulateurDureeHeures) {
     setDureeHeures(heures);
@@ -394,10 +400,35 @@ export function FormationCostCalculator({
     if (next) setDureeHeures(next.dureeHeures);
   }
 
-  function choisirParticipants(value: number) {
-    setPlusDeDouze(false);
-    setParticipants(value);
-    setParticipantsSaisie(String(value));
+  function appliquerParticipantsSaisie(value: string) {
+    if (value !== '' && !/^\d+$/.test(value)) return;
+    setParticipantsSaisie(value);
+    if (value === '') {
+      setParticipants(null);
+      setPlusDeDouze(false);
+      return;
+    }
+    const asNumber = Number(value);
+    if (Number.isInteger(asNumber) && asNumber >= 1 && asNumber <= SIMULATEUR_CAPACITE_MAX) {
+      setPlusDeDouze(false);
+      setParticipants(asNumber);
+      return;
+    }
+    setPlusDeDouze(true);
+    setParticipants(null);
+  }
+
+  function incrementerParticipants(delta: number) {
+    const base = participantsNombreCourant;
+    if (base == null) {
+      if (delta > 0) appliquerParticipantsSaisie('1');
+      return;
+    }
+    const next = Math.min(
+      SIMULATEUR_PARTICIPANTS_MAX_SAISIE,
+      Math.max(1, base + delta),
+    );
+    appliquerParticipantsSaisie(String(next));
   }
 
   const liveMessage = (() => {
@@ -415,6 +446,9 @@ export function FormationCostCalculator({
     if (resultat.tarifParticipantCentimes != null) {
       return `Tarif par participant : ${formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)}`;
     }
+    if (resultat.dureeHeures == null) {
+      return 'Sélectionnez une durée pour afficher le tarif.';
+    }
     return resultat.message ?? 'Estimation en attente de vos choix.';
   })();
 
@@ -427,43 +461,39 @@ export function FormationCostCalculator({
     <div ref={shellRef} className={styles.shell}>
       {showTitle ? (
         variant !== 'fiche' ? (
-          <div className="mb-3">
-            <Heading className={`${styles.title} font-display font-bold tracking-tight text-[#0b1f4d]`}>
+          <div className={styles.header}>
+            <Heading className={`${styles.title} font-display`}>
               Estimez le coût de votre formation IA BTP
             </Heading>
-            <p className="mt-1.5 max-w-2xl text-sm leading-snug text-[#42526b]">
-              {SIMULATEUR_INTRO}
-            </p>
-            <p className="mt-1 text-xs font-medium text-[#64748b]">{SIMULATEUR_MENTION_GRATUIT}</p>
+            <p className={styles.subtitle}>{SIMULATEUR_INTRO}</p>
           </div>
         ) : (
-          <div className="mb-3">
-            <Heading className={`${styles.title} font-display font-bold text-[#0b1f4d]`}>
+          <div className={styles.header}>
+            <Heading className={`${styles.title} font-display`}>
               Estimez le coût de cette formation
             </Heading>
-            <p className="mt-1 text-xs text-[#42526b]">{SIMULATEUR_MENTION_GRATUIT}</p>
+            <p className={styles.subtitle}>{SIMULATEUR_INTRO}</p>
           </div>
         )
       ) : null}
 
       <div className={`${styles.layout} ${variant === 'compact' ? '' : styles.layoutSplit}`}>
-        <div className="space-y-3">
+        <div className={styles.config}>
           {!hideDuree ? (
             <fieldset>
-              <legend className="text-sm font-semibold text-[#0b1f4d]">Format</legend>
-              <div className={`${styles.formatRow} mt-2`}>
+              <legend className={styles.legend}>Durée</legend>
+              <div className={`${styles.segment} ${styles.segment3}`}>
                 {formatsDisponibles.map((format) => {
                   const selectedFormat = dureeHeures === format.heures;
                   return (
                     <button
                       key={format.heures}
                       type="button"
-                      className={`${styles.capsule} ${selectedFormat ? styles.capsuleSelected : ''}`}
+                      className={`${styles.segBtn} ${selectedFormat ? styles.segBtnSelected : ''}`}
                       aria-pressed={selectedFormat}
                       onClick={() => choisirFormat(format.heures)}
                     >
-                      <span className="block">{format.label}</span>
-                      <span className="block text-xs font-medium">{format.detail}</span>
+                      {format.detail} · {format.label}
                     </button>
                   );
                 })}
@@ -471,281 +501,244 @@ export function FormationCostCalculator({
             </fieldset>
           ) : null}
 
-          {!hideProgrammeSelect ? (
-            <div>
-              <label htmlFor={`${reactId}-programme`} className="text-sm font-semibold text-[#0b1f4d]">
-                Formation (facultatif)
-              </label>
-              <select
-                id={`${reactId}-programme`}
-                className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                value={programmeId ?? ''}
-                onChange={(event) => choisirProgramme(event.target.value)}
-                disabled={dureeHeures == null}
-              >
-                <option value="">
-                  {dureeHeures == null ? 'Choisissez d’abord un format' : 'Sans programme — tarif du format'}
-                </option>
-                {programmesCompatibles.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.titre} · {item.dureeHeures} h ·{' '}
-                    {formatEuroHtFromCentimes(tarifCentimesParticipantPourDuree(item.dureeHeures))} / participant
+          <div className={!hideProgrammeSelect ? styles.rowSplit : undefined}>
+            {!hideProgrammeSelect ? (
+              <div className={styles.field}>
+                <label htmlFor={`${reactId}-programme`} className={styles.label}>
+                  Formation (facultatif)
+                </label>
+                <select
+                  id={`${reactId}-programme`}
+                  className={styles.control}
+                  value={programmeId ?? ''}
+                  onChange={(event) => choisirProgramme(event.target.value)}
+                  disabled={dureeHeures == null}
+                >
+                  <option value="">
+                    {dureeHeures == null ? 'Choisissez d’abord une durée' : 'Sans programme — tarif du format'}
                   </option>
-                ))}
-              </select>
-              {selected ? (
-                <p className="mt-2 text-sm">
-                  <Link href={selected.ficheHref} className={OFC_LINK}>
-                    Consulter le programme
-                  </Link>
-                </p>
-              ) : null}
-            </div>
-          ) : selected ? (
-            <p className="text-sm">
-              <Link href={selected.ficheHref} className={OFC_LINK}>
-                Consulter le programme
-              </Link>
-            </p>
-          ) : null}
-
-          <fieldset>
-            <legend className="text-sm font-semibold text-[#0b1f4d]">Modalité</legend>
-            <div className={`${styles.modaliteRow} mt-2`}>
-              {(
-                [
-                  { id: 'intra', label: 'Intra-entreprise' },
-                  { id: 'collective', label: 'Session collective' },
-                ] as const
-              ).map((item) => {
-                const selectedModalite = modalite === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`${styles.capsule} ${selectedModalite ? styles.capsuleSelected : ''}`}
-                    aria-pressed={selectedModalite}
-                    onClick={() => setModalite(item.id)}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className="text-sm font-semibold text-[#0b1f4d]">Nombre de participants</legend>
-            <div className={`${styles.circleRow} mt-2`}>
-              {boutonsParticipants.map((value) => {
-                const selectedCircle = !plusDeDouze && participants === value;
-                return (
-                  <button
-                    key={value}
-                    type="button"
-                    className={`${styles.circle} ${selectedCircle ? styles.circleSelected : ''}`}
-                    aria-pressed={selectedCircle}
-                    aria-label={`${value} ${libelleParticipant(value)}`}
-                    onClick={() => choisirParticipants(value)}
-                  >
-                    {value}
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                className={`${styles.plusBtn} ${plusDeDouze ? styles.capsuleSelected : ''}`}
-                aria-pressed={plusDeDouze}
-                onClick={() => {
-                  setPlusDeDouze(true);
-                  setParticipants(null);
-                  setParticipantsSaisie('');
-                }}
-              >
-                Plus de {SIMULATEUR_CAPACITE_MAX}
-              </button>
-            </div>
-
-            <div className={styles.gauge} aria-hidden="true">
-              {Array.from({ length: SIMULATEUR_CAPACITE_MAX }, (_, index) => {
-                const filled =
-                  !plusDeDouze && participants != null && index < Math.min(participants, SIMULATEUR_CAPACITE_MAX);
-                return (
-                  <span
-                    key={index}
-                    className={`${styles.gaugeDot} ${filled ? styles.gaugeDotOn : ''}`}
-                  />
-                );
-              })}
-            </div>
-
-            <p className="mt-2 text-sm text-[#0b1f4d]">
-              {plusDeDouze
-                ? participantsSaisie
-                  ? `${participantsSaisie} participants sélectionnés`
-                  : 'Indiquez un effectif supérieur à 12'
-                : participants != null
-                  ? `${participants} ${libelleParticipant(participants)} sélectionné${participants > 1 ? 's' : ''}`
-                  : 'Aucun participant sélectionné'}
-            </p>
-            {selected ? (
-              <p className="mt-1 text-sm text-[#42526b]">
-                Groupe habituel de {selected.effectifMin} à {selected.effectifMax} participants
+                  {programmesCompatibles.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.titre} · {item.dureeHeures} h ·{' '}
+                      {formatEuroHtFromCentimes(tarifCentimesParticipantPourDuree(item.dureeHeures))} / participant
+                    </option>
+                  ))}
+                </select>
+                {selected ? (
+                  <p className={styles.programLink}>
+                    <Link href={selected.ficheHref} className={OFC_LINK}>
+                      Consulter le programme
+                    </Link>
+                  </p>
+                ) : null}
+              </div>
+            ) : selected ? (
+              <p className={styles.programLink}>
+                <Link href={selected.ficheHref} className={OFC_LINK}>
+                  Consulter le programme
+                </Link>
               </p>
             ) : null}
 
-            <label htmlFor={`${reactId}-manuel`} className="mt-3 block text-sm font-medium text-[#0b1f4d]">
-              Ou saisissez un nombre
-            </label>
-            <input
-              id={`${reactId}-manuel`}
-              className={`${styles.manual} mt-1 min-h-11 w-full max-w-[12rem] rounded-lg border border-[#0b1f4d] px-3`}
-              inputMode="numeric"
-              value={plusDeDouze ? participantsSaisie : participants != null ? String(participants) : participantsSaisie}
-              onChange={(event) => {
-                const value = event.target.value;
-                setParticipantsSaisie(value);
-                const asNumber = Number(value);
-                if (value === '') {
-                  setParticipants(null);
-                  setPlusDeDouze(false);
-                  return;
-                }
-                if (Number.isInteger(asNumber) && asNumber >= 1 && asNumber <= SIMULATEUR_CAPACITE_MAX) {
-                  setPlusDeDouze(false);
-                  setParticipants(asNumber);
-                } else {
-                  setPlusDeDouze(true);
-                  setParticipants(null);
-                }
-              }}
-            />
-          </fieldset>
+            <fieldset className={styles.field}>
+              <legend className={styles.legend}>Modalité</legend>
+              <div className={`${styles.segment} ${styles.segment2}`}>
+                {(
+                  [
+                    { id: 'intra', label: 'Intra-entreprise' },
+                    { id: 'collective', label: 'Session collective' },
+                  ] as const
+                ).map((item) => {
+                  const selectedModalite = modalite === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`${styles.segBtn} ${selectedModalite ? styles.segBtnSelected : ''}`}
+                      aria-pressed={selectedModalite}
+                      onClick={() => setModalite(item.id)}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          </div>
+
+          <div>
+            <div className={styles.participantsRow}>
+              <label htmlFor={`${reactId}-participants`} className={styles.participantsLabel}>
+                Nombre de participants
+              </label>
+              <div className={styles.stepper}>
+                <button
+                  type="button"
+                  className={styles.stepBtn}
+                  aria-label="Diminuer le nombre de participants"
+                  disabled={participantsNombreCourant == null || participantsNombreCourant <= 1}
+                  onClick={() => incrementerParticipants(-1)}
+                >
+                  −
+                </button>
+                <input
+                  id={`${reactId}-participants`}
+                  className={styles.stepInput}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  aria-label="Nombre de participants"
+                  placeholder="—"
+                  value={participantsAffiches}
+                  onChange={(event) => appliquerParticipantsSaisie(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className={styles.stepBtn}
+                  aria-label="Augmenter le nombre de participants"
+                  disabled={
+                    participantsNombreCourant != null &&
+                    participantsNombreCourant >= SIMULATEUR_PARTICIPANTS_MAX_SAISIE
+                  }
+                  onClick={() => incrementerParticipants(1)}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            {selected ? (
+              <p className={styles.hint}>
+                Groupe habituel de {selected.effectifMin} à {selected.effectifMax} participants
+              </p>
+            ) : null}
+            {participantsNombreCourant != null && participantsNombreCourant > SIMULATEUR_CAPACITE_MAX ? (
+              <p className={styles.hint}>
+                Au-delà de {SIMULATEUR_CAPACITE_MAX} participants, le budget se précise sur devis.
+              </p>
+            ) : null}
+          </div>
 
           {variant !== 'compact' ? (
-            <fieldset className="rounded-xl border border-[#d7e5f7] bg-white p-3">
-              <legend className="px-1 text-sm font-semibold text-[#0b1f4d]">
-                {SIMULATEUR_OPCO_TITRE}
-              </legend>
-              <div className={`${styles.opcoGrid} mt-2`}>
-                <div>
-                  <label htmlFor={`${reactId}-date-debut`} className="text-sm font-medium text-[#0b1f4d]">
-                    Date de début de la formation
-                  </label>
-                  <input
-                    id={`${reactId}-date-debut`}
-                    type="date"
-                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                    value={dateDebutFormation}
-                    onChange={(event) => setDateDebutFormation(event.target.value)}
-                  />
+            <div>
+              <button
+                type="button"
+                className={styles.opcoToggle}
+                aria-expanded={opcoOpen}
+                aria-controls={opcoPanelId}
+                onClick={() => setOpcoOpen((open) => !open)}
+              >
+                <span>{SIMULATEUR_OPCO_TITRE}</span>
+                <span className={styles.opcoChevron} aria-hidden="true" />
+              </button>
+              <div id={opcoPanelId} className={styles.opcoPanel} hidden={!opcoOpen}>
+                <div className={styles.opcoGrid}>
+                  <div>
+                    <label htmlFor={`${reactId}-date-debut`} className={styles.label}>
+                      Date de début de la formation
+                    </label>
+                    <input
+                      id={`${reactId}-date-debut`}
+                      type="date"
+                      className={styles.control}
+                      value={dateDebutFormation}
+                      onChange={(event) => setDateDebutFormation(event.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor={`${reactId}-activite`} className={styles.label}>
+                      Activité
+                    </label>
+                    <select
+                      id={`${reactId}-activite`}
+                      className={styles.control}
+                      value={activite ?? ''}
+                      onChange={(event) => {
+                        const next = event.target.value as SimulateurActivite | '';
+                        setActivite(next === '' ? null : next);
+                        if (!budgetOpcoDejaUtiliseAutorise(next === '' ? null : next)) {
+                          setBudgetOpcoSaisie('0');
+                        }
+                      }}
+                    >
+                      <option value="">Choisir une activité</option>
+                      {SIMULATEUR_ACTIVITES.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor={`${reactId}-effectif`} className={styles.label}>
+                      Effectif de l’entreprise
+                    </label>
+                    <select
+                      id={`${reactId}-effectif`}
+                      className={styles.control}
+                      value={effectifEntreprise ?? ''}
+                      onChange={(event) => {
+                        const next = event.target.value as SimulateurEffectifEntreprise | '';
+                        setEffectifEntreprise(next === '' ? null : next);
+                      }}
+                    >
+                      <option value="">Choisir une tranche</option>
+                      {SIMULATEUR_EFFECTIFS_ENTREPRISE.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {budgetOpcoDejaUtiliseAutorise(activite) ? (
+                    <div>
+                      <label htmlFor={`${reactId}-budget-opco`} className={styles.label}>
+                        Budget OPCO déjà utilisé cette année (€ HT)
+                      </label>
+                      <input
+                        id={`${reactId}-budget-opco`}
+                        className={styles.control}
+                        inputMode="decimal"
+                        value={budgetOpcoSaisie}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          if (value === '' || /^\d+([.,]\d{0,2})?$/.test(value)) {
+                            setBudgetOpcoSaisie(value === '' ? '0' : value);
+                          }
+                        }}
+                      />
+                    </div>
+                  ) : null}
                 </div>
-                <div>
-                  <label htmlFor={`${reactId}-activite`} className="text-sm font-medium text-[#0b1f4d]">
-                    Activité
+                {apldAutorise(activite, effectifEntreprise) ? (
+                  <label className={styles.opcoCheck}>
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={apldR}
+                      onChange={(event) => setApldR(event.target.checked)}
+                    />
+                    Accord APLD-R validé ou document unilatéral homologué
                   </label>
-                  <select
-                    id={`${reactId}-activite`}
-                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                    value={activite ?? ''}
-                    onChange={(event) => {
-                      const next = event.target.value as SimulateurActivite | '';
-                      setActivite(next === '' ? null : next);
-                      if (!budgetOpcoDejaUtiliseAutorise(next === '' ? null : next)) {
-                        setBudgetOpcoSaisie('0');
-                      }
-                    }}
-                  >
-                    <option value="">Choisir une activité</option>
-                    {SIMULATEUR_ACTIVITES.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor={`${reactId}-effectif`} className="text-sm font-medium text-[#0b1f4d]">
-                    Effectif de l’entreprise
-                  </label>
-                  <select
-                    id={`${reactId}-effectif`}
-                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                    value={effectifEntreprise ?? ''}
-                    onChange={(event) => {
-                      const next = event.target.value as SimulateurEffectifEntreprise | '';
-                      setEffectifEntreprise(next === '' ? null : next);
-                    }}
-                  >
-                    <option value="">Choisir une tranche</option>
-                    {SIMULATEUR_EFFECTIFS_ENTREPRISE.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                ) : null}
+                <p className={styles.opcoNote}>{SIMULATEUR_OPCO_AIDE_SALARIES}</p>
               </div>
-              {budgetOpcoDejaUtiliseAutorise(activite) ? (
-                <div className="mt-2">
-                  <label htmlFor={`${reactId}-budget-opco`} className="text-sm font-medium text-[#0b1f4d]">
-                    Budget OPCO déjà utilisé cette année (€ HT)
-                  </label>
-                  <input
-                    id={`${reactId}-budget-opco`}
-                    className={`${styles.manual} mt-1 min-h-11 w-full max-w-[12rem] rounded-lg border border-[#0b1f4d] px-3`}
-                    inputMode="decimal"
-                    value={budgetOpcoSaisie}
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      if (value === '' || /^\d+([.,]\d{0,2})?$/.test(value)) {
-                        setBudgetOpcoSaisie(value === '' ? '0' : value);
-                      }
-                    }}
-                  />
-                </div>
-              ) : null}
-              {apldAutorise(activite, effectifEntreprise) ? (
-                <label className="mt-3 flex items-start gap-2 text-sm text-[#0b1f4d]">
-                  <input
-                    type="checkbox"
-                    className="mt-1"
-                    checked={apldR}
-                    onChange={(event) => setApldR(event.target.checked)}
-                  />
-                  Accord APLD-R validé ou document unilatéral homologué
-                </label>
-              ) : null}
-              <p className="mt-2 text-xs leading-relaxed text-[#64748b]">{SIMULATEUR_OPCO_AIDE_SALARIES}</p>
-            </fieldset>
+            </div>
           ) : null}
         </div>
 
         <div ref={resultRef} className={styles.resultSticky}>
           <ResultatPanel resultat={resultat} liveMessage={liveMessage} />
 
-          <p className="mt-3 text-xs leading-relaxed text-[#64748b]">{SIMULATEUR_DISCLAIMER}</p>
-          <p className="mt-1 text-xs text-[#64748b]">{SIMULATEUR_TVA}</p>
+          <p className={styles.disclaimer}>{SIMULATEUR_DISCLAIMER}</p>
 
-          {variant !== 'compact' ? (
-            <div className="mt-3 rounded-xl border border-[#d7e5f7] bg-white p-3">
-              <p className="text-sm font-semibold text-[#0b1f4d]">{SIMULATEUR_FINANCEMENT_TITRE}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#42526b]">{SIMULATEUR_FINANCEMENT_TEXTE}</p>
-              <p className="mt-3">
-                <Link href={LINKS.financement} className={OFC_LINK}>
-                  {SIMULATEUR_FINANCEMENT_CTA}
-                </Link>
-              </p>
-            </div>
-          ) : (
-            <p className="mt-3">
+          {variant === 'compact' ? (
+            <p className="mt-2">
               <Link href={SIMULATEUR_COUT_PATH} className={OFC_LINK}>
                 Ouvrir le simulateur de tarif
               </Link>
             </p>
-          )}
+          ) : null}
 
-          <div className={`${styles.actions} mt-3`}>
+          <div className={styles.actions}>
             {variant !== 'fiche' ? (
               <CtaDevis
                 href={devisHref}
@@ -757,45 +750,58 @@ export function FormationCostCalculator({
               />
             ) : null}
             {variant !== 'compact' ? (
-              <button
-                type="button"
-                className="inline-flex min-h-11 items-center justify-center rounded-[8px] border border-[#0b1f4d] px-4 text-sm font-semibold text-[#0b1f4d]"
-                onClick={() => {
-                  setShareOpen(true);
-                  sendGa4Event('simulateur_share_click', {
-                    page_path: window.location.pathname,
-                  });
-                }}
-              >
-                Transmettre à ma direction
-              </button>
-            ) : null}
-            {variant === 'full' ? (
-              <CtaVisio
-                src="simulateur-cout"
-                variant="secondary"
-                onClick={() =>
-                  sendGa4Event('simulateur_rdv_click', {
-                    page_path: window.location.pathname,
-                  })
-                }
-              />
+              <div className={styles.secondaryRow}>
+                <button
+                  type="button"
+                  className={styles.shareBtn}
+                  onClick={() => {
+                    setShareOpen(true);
+                    sendGa4Event('simulateur_share_click', {
+                      page_path: window.location.pathname,
+                    });
+                  }}
+                >
+                  Transmettre à ma direction
+                </button>
+                {variant === 'full' ? (
+                  <CtaVisio
+                    src="simulateur-cout"
+                    variant="secondary"
+                    onClick={() =>
+                      sendGa4Event('simulateur_rdv_click', {
+                        page_path: window.location.pathname,
+                      })
+                    }
+                  />
+                ) : null}
+              </div>
             ) : null}
             {variant === 'fiche' ? (
-              <p className="w-full">
+              <p>
                 <Link href={SIMULATEUR_COUT_PATH} className={OFC_LINK}>
                   Ouvrir le simulateur de tarif
                 </Link>
               </p>
             ) : null}
             {resultat.plusDeCapaciteMax ? (
-              <p className="text-sm text-[#0b1f4d]">
+              <p className="text-sm text-[#081a3d]">
                 Organiser une formation pour mes équipes : le devis précisera le budget.
               </p>
             ) : null}
           </div>
         </div>
       </div>
+
+      {variant !== 'compact' ? (
+        <div className={styles.footer}>
+          <p>{SIMULATEUR_TVA}</p>
+          <Link href={LINKS.financement} className={OFC_LINK}>
+            {SIMULATEUR_FINANCEMENT_CTA}
+          </Link>
+        </div>
+      ) : (
+        <p className={`${styles.disclaimer} mt-3`}>{SIMULATEUR_TVA}</p>
+      )}
 
       {barreMobileVisible ? (
         <div className={styles.mobileBar} role="status" aria-live="polite">

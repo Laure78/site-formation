@@ -12,7 +12,6 @@ import {
   SIMULATEUR_FAQ,
   SIMULATEUR_FAQ_SCHEMA,
   SIMULATEUR_INTRO,
-  SIMULATEUR_MENTION_GRATUIT,
 } from '@/lib/simulateur-cout/copy';
 import { getSimulateurProgrammes } from '@/lib/simulateur-cout/catalogue';
 import { formatEuroHtFromCentimes } from '@/lib/simulateur-cout/money';
@@ -75,7 +74,6 @@ export default function SimulateurCoutFormationPage() {
             <PublicHeroTitleText title={SIMULATEUR_COUT_H1} />
           </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>{SIMULATEUR_INTRO}</p>
-          <p className="mt-2 text-sm text-slate-500">{SIMULATEUR_MENTION_GRATUIT}</p>
           <ContentUpdatedLine date={getPillarPageContentUpdatedAt('/simulateur-cout-formation-ia-btp')} />
         </div>
       </PublicHeroFrame>

@@ -20,7 +20,7 @@ export const SIMULATEUR_COUT_META_DESCRIPTION =
   'Estimez le budget de votre formation IA BTP selon le programme, la durée et le nombre de participants. Simulation gratuite, sans inscription, en présentiel.';
 
 export const SIMULATEUR_INTRO =
-  'Choisissez le format, le nombre de collaborateurs et, si vous le souhaitez, une formation. Votre estimation s’affiche immédiatement.';
+  'Obtenez une estimation immédiate, gratuite et sans engagement.';
 
 export const SIMULATEUR_MENTION_GRATUIT = 'Gratuit · Sans inscription · Sans engagement';
 
@@ -47,7 +47,7 @@ export const SIMULATEUR_FINANCEMENT_TITRE = 'Une prise en charge est-elle possib
 export const SIMULATEUR_FINANCEMENT_TEXTE =
   'Selon votre entreprise, votre branche et les critères de votre OPCO, une prise en charge peut être envisagée sous réserve d’éligibilité et d’accord.';
 
-export const SIMULATEUR_FINANCEMENT_CTA = 'Découvrir les possibilités de financement';
+export const SIMULATEUR_FINANCEMENT_CTA = 'Découvrir les financements';
 
 export const SIMULATEUR_FAQ = [
   {

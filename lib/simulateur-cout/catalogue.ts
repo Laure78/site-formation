@@ -92,6 +92,6 @@ export const SIMULATEUR_FORMATS: readonly {
   detail: string;
 }[] = [
   { heures: 4, label: 'Demi-journée', detail: '4 h' },
-  { heures: 7, label: 'Une journée', detail: '7 h' },
+  { heures: 7, label: 'Journée', detail: '7 h' },
   { heures: 14, label: 'Deux jours', detail: '14 h' },
 ];
