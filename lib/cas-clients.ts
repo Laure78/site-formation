@@ -85,6 +85,8 @@ export type CasClientUsageMetier = {
 };
 
 /** Module du programme sur mesure (durée confirmée + exercices + livrables). */
+export type CasClientModuleIcon = 'dce' | 'micro' | 'acte' | 'reserves';
+
 export type CasClientModule = {
   title: string;
   /** Durée confirmée (ex. « 60 min », « 2 h »). */
@@ -95,6 +97,25 @@ export type CasClientModule = {
   livrables: readonly string[];
   /** Lien optionnel vers une ressource (fiche, guide) — une seule URL distincte. */
   ressource?: CasClientLien;
+  /** Icône de module — variante éditoriale uniquement. */
+  icon?: CasClientModuleIcon;
+};
+
+export type CasClientAnimationContent = {
+  src: string;
+  poster: string;
+  alt: string;
+  width: number;
+  height: number;
+  ariaLabel: string;
+  title: string;
+  items: readonly string[];
+  note: string;
+};
+
+export type CasClientResultatCarte = {
+  value: string;
+  text: string;
 };
 
 /**
@@ -161,6 +182,15 @@ export type CasClientPremium = {
   ctaDescription?: string;
   /** Slugs de cas complémentaires (sinon auto : 2–3 autres fiches). */
   relatedCasSlugs?: readonly string[];
+  /**
+   * Variante de mise en page. Absente = rendu actuel des fiches.
+   * `editorial` n’est activée que sur la fiche qui la déclare.
+   */
+  layout?: 'editorial';
+  /** Définition affichée à la première mention de « skill ». */
+  skillDefinition?: string;
+  animation?: CasClientAnimationContent;
+  resultatsCartes?: readonly CasClientResultatCarte[];
 };
 
 export type CasClientFiche = {
@@ -363,7 +393,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       "MOEX logements collectifs (Hauts-de-Seine) : formation Claude 4 h pour DCE, CR vocaux, réserves VEFA et OS. Présentiel Qualiopi en Île-de-France.",
     h1: "Maîtrise d'œuvre d'exécution (MOEX) : DCE, CR de chantier et réserves VEFA accélérés avec l'IA",
     enBref:
-      "Une société de maîtrise d'œuvre d'exécution pilotant des programmes neufs de logements collectifs dans les Hauts-de-Seine (92) a suivi une formation intra de 4 h sur Claude avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Un projet par opération et des compétences dédiées couvrent l'analyse de DCE, les CR, les OS et le traitement des réserves acquéreurs.",
+      "Une société de maîtrise d'œuvre d'exécution pilotant des programmes neufs de logements collectifs dans les Hauts-de-Seine (92) a suivi une formation intra de 4 h sur Claude avec Laure Olivié (OFC Création d'Entreprise, certifié Qualiopi). Un projet par opération et des skills dédiés couvrent l'analyse de DCE, les CR, les OS et le traitement des réserves acquéreurs.",
     sections: [
       {
         title: 'Profil & Contexte',
@@ -382,7 +412,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
         title: 'Solution IA déployée',
         bullets: [
           'Formation intra-entreprise de 4 h sur Claude (Chat, Cowork, Projets) et création d’un projet par opération.',
-          'Intégration de compétences dédiées à l’analyse de DCE, au traitement des réserves et à la rédaction des ordres de service (OS).',
+          'Intégration de skills dédiés à l’analyse de DCE, au traitement des réserves et à la rédaction des ordres de service (OS).',
         ],
       },
       {
@@ -396,7 +426,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
     ],
     livrables: [
       'Projet Claude par opération (instructions et documents de référence).',
-      'Compétences dédiées : analyse de DCE, traitement des réserves, rédaction des OS.',
+      'Skills dédiés : analyse de DCE, traitement des réserves, rédaction des OS.',
       'Trame de CR MOEX compatible avec la dictée vocale sur le terrain.',
     ],
     faq: [
@@ -421,7 +451,7 @@ export const CAS_CLIENTS: readonly CasClientFiche[] = [
       { href: LINKS.iaCompteRenduChantier, label: "CR de chantier avec l'IA" },
     ],
     ctaSrc: 'cas-moex-92',
-    dateModified: CAS_CLIENTS_DATE_MODIFIED,
+    dateModified: '2026-12-26',
     showGainsDisclaimer: true,
     resultatKind: 'mesure',
     preuves: {

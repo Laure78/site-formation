@@ -10,15 +10,15 @@ const PROGRAMME_ANCHOR = '#programme-sur-mesure' as const;
 
 export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremium>> = {
   'ia-moex-logements-collectifs': {
+    layout: 'editorial',
     eyebrow: 'CAS CLIENT • MOEX',
     lead:
-      'Formation intra de 4 h pour accélérer l’analyse de DCE, les comptes rendus de chantier et le suivi des réserves VEFA — sur les dossiers réels de l’équipe.',
+      'Une formation intra de 4 h pour préparer l’analyse de DCE, les comptes rendus de chantier et le suivi des réserves VEFA, sur les dossiers réels de l’équipe.',
     breadcrumbLabel: 'MOEX',
     heroPhotoKey: 'casClientMoexLogements2026',
-    heroCaption: 'Illustration',
     chiffresCles: [
       { value: '4 h', label: 'Formation en présentiel' },
-      { value: '4 modules', label: 'Ateliers métier' },
+      { value: '4', label: 'Modules métier' },
       { value: '15', label: 'Modèles d’actes MOEX' },
     ],
     enjeuxTitle: 'Les enjeux métier',
@@ -28,11 +28,30 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
       'Gestion complexe et litigieuse des réserves acquéreurs en livraison VEFA.',
     ],
     reponseTitle: 'La solution déployée',
+    skillDefinition:
+      'Un skill est une procédure enregistrée dans l’IA, avec des documents d’entrée, des consignes et un résultat attendu.',
     reponse: [
       'Formation intra-entreprise de 4 h sur Claude (Chat, Cowork, Projets).',
       'Un projet Claude par opération, avec documents de référence.',
-      'Compétences dédiées : analyse de DCE, CR, OS et traitement des réserves.',
+      'Skills dédiés : analyse de DCE, CR, OS et traitement des réserves.',
     ],
+    animation: {
+      src: '/images/cas-clients/cas-moex-logements.mp4',
+      poster: '/images/cas-clients/cas-moex-logements-poster.webp',
+      alt: 'Schéma animé du suivi MOEX, de la visite de chantier au tableau des actions',
+      width: 1080,
+      height: 740,
+      ariaLabel:
+        'Schéma animé : autour du MOEX, huit étapes de suivi : DCE, dictée terrain, comptes rendus, ordres de service, réserves VEFA, échéances, tableau de suivi et validation par le MOEX.',
+      title: 'De la visite de chantier au suivi des actions',
+      items: [
+        'DCE : analyser les pièces et repérer les obligations.',
+        'Comptes rendus : transformer une dictée terrain en projet de compte rendu.',
+        'Ordres de service : préparer un projet à partir du contexte du chantier.',
+        'Réserves VEFA : classer par logement et par échéance.',
+      ],
+      note: 'Le MOEX vérifie les informations dans les pièces du marché et sur le terrain.',
+    },
     programmeSurMesureHref: PROGRAMME_ANCHOR,
     formationCatalogue: {
       href: LINKS.formationIaMaitriseOeuvre,
@@ -45,8 +64,9 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         'Programme sur mesure réalisé chez le client (4 modules MOEX). La formation catalogue « IA et maîtrise d’œuvre » propose un format standard (7 h) et une option intra 4 h — contenus proches, dossiers et rythme adaptés à chaque cabinet.',
       modules: [
         {
-          title: 'Analyse des offres et conformité avec l’IA',
+          title: 'Analyse de DCE et contrôle de cohérence',
           duree: '60 min',
+          icon: 'dce',
           exercices: [
             'Cartographie d’un DCE logements collectifs (CCTP, CCAP, bordereaux).',
             'Détection des incohérences entre pièces (CCTP / plans / DPGF).',
@@ -61,6 +81,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         {
           title: 'Comptes rendus de chantier en 10 minutes',
           duree: '60 min',
+          icon: 'micro',
           exercices: [
             'Structuration d’une trame MOEX par corps d’état.',
             'Dictée vocale → transcription → mise en forme automatique.',
@@ -75,6 +96,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         {
           title: 'Courriers, ordres de service et actes',
           duree: '60 min',
+          icon: 'acte',
           exercices: [
             'Bibliothèque d’OS (démarrage, arrêt, reprise) et courriers types.',
             'Production d’un OS complet à partir d’un contexte chantier.',
@@ -88,6 +110,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         {
           title: 'Réserves, réception et suivi acquéreurs',
           duree: '60 min',
+          icon: 'reserves',
           exercices: [
             'Fiche de réserve structurée (photo + dictée).',
             'Préparation d’un pré-PV de réception.',
@@ -109,7 +132,7 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'laptop',
       },
       {
-        title: 'Compétences métier',
+        title: 'Skills métier',
         description: 'Analyse de DCE, traitement des réserves et rédaction des OS.',
         icon: 'layers',
       },
@@ -119,11 +142,25 @@ export const CAS_CLIENT_PREMIUM_BY_SLUG: Readonly<Record<string, CasClientPremiu
         icon: 'document',
       },
     ],
-    resultatsTitle: 'Résultat mesuré',
+    resultatsTitle: 'Résultats observés',
     resultatsVerifies: [
       'Analyse synthétique et repérage des 16 points critiques d’un DCE en 15 minutes.',
       'Génération et envoi des comptes rendus de chantier en 10 minutes grâce à la dictée vocale sur le terrain.',
       'Traitement et traçabilité des réserves acquéreurs VEFA accélérés de 50 %.',
+    ],
+    resultatsCartes: [
+      {
+        value: '15 min',
+        text: 'Analyse synthétique et repérage des 16 points critiques d’un DCE en 15 minutes.',
+      },
+      {
+        value: '10 min',
+        text: 'Génération et envoi des comptes rendus de chantier en 10 minutes grâce à la dictée vocale sur le terrain.',
+      },
+      {
+        value: '50 %',
+        text: 'Traitement et traçabilité des réserves acquéreurs VEFA accélérés de 50 %.',
+      },
     ],
     ctaTitle: 'Construisons votre formation IA sur mesure',
     ctaDescription:

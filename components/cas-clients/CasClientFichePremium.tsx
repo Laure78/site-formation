@@ -36,6 +36,7 @@ import {
   PUBLIC_HERO_META,
 } from '@/lib/public-hero-frame';
 import { PHOTOS } from '@/lib/photos';
+import { CasClientFicheEditorial } from '@/components/cas-clients/CasClientFicheEditorial';
 
 type Props = {
   fiche: CasClientFiche;
@@ -231,6 +232,9 @@ function ModuleCard({
 export function CasClientFichePremium({ fiche }: Props) {
   const premium = fiche.premium;
   if (!premium) return null;
+  if (premium.layout === 'editorial') {
+    return <CasClientFicheEditorial fiche={fiche} />;
+  }
 
   const photoKey = premium.heroPhotoKey ?? 'casClientsHubHero2026';
   const photo = PHOTOS[photoKey];
