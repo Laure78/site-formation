@@ -44,6 +44,13 @@ function defaultsSorted(): MesOutilIa[] {
   return [...MES_OUTILS_IA_DEFAULTS].sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
+/** Ajoute les fiches catalogue absentes de la base, sans réactiver un outil désactivé. */
+function withMissingDefaults(outils: MesOutilIa[], knownIds: Iterable<string>): MesOutilIa[] {
+  const ids = new Set(knownIds);
+  const missing = defaultsSorted().filter((outil) => outil.isActive && !ids.has(outil.id));
+  return [...outils, ...missing].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, 'fr'));
+}
+
 async function fetchRows(): Promise<MesOutilIaRow[] | null> {
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL) {
     return null;
@@ -70,17 +77,20 @@ export async function listActiveMesOutilsIa(): Promise<MesOutilIa[]> {
   if (!rows || rows.length === 0) {
     return defaultsSorted().filter((outil) => outil.isActive);
   }
-  return rows
-    .map(mapRow)
-    .filter((outil) => outil.isActive)
-    .map((outil) => ({
-      ...outil,
-      secondaryLinks: outil.secondaryLinks.filter(
-        (link) =>
-          !link.href.includes('/acces-admin') &&
-          !link.href.includes('/espace-formateurs/connexion')
-      ),
-    }));
+  const mapped = rows.map(mapRow);
+  return withMissingDefaults(
+    mapped
+      .filter((outil) => outil.isActive)
+      .map((outil) => ({
+        ...outil,
+        secondaryLinks: outil.secondaryLinks.filter(
+          (link) =>
+            !link.href.includes('/acces-admin') &&
+            !link.href.includes('/espace-formateurs/connexion')
+        ),
+      })),
+    mapped.map((outil) => outil.id),
+  );
 }
 
 /** Catalogue complet pour l’administration propriétaire. */
@@ -95,7 +105,11 @@ export async function listAllMesOutilsIa(): Promise<{
   if (rows.length === 0) {
     return { outils: defaultsSorted(), source: 'defaults' };
   }
-  return { outils: rows.map(mapRow), source: 'database' };
+  const mapped = rows.map(mapRow);
+  return {
+    outils: withMissingDefaults(mapped, mapped.map((outil) => outil.id)),
+    source: 'database',
+  };
 }
 
 export async function isMesOutilsIaTableReady(): Promise<boolean> {

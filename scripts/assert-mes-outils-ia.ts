@@ -34,7 +34,13 @@ assert.doesNotMatch(robots, /Disallow: \/mes-outils-ia/, 'ne pas bloquer uniquem
 assert.equal((PRIVATE_DISALLOW as readonly string[]).includes('/mes-outils-ia'), false);
 
 assert.equal(canonicalizePublicHref('/mes-outils-ia'), null);
-assert.equal(MES_OUTILS_IA_DEFAULTS.length, 3);
+assert.equal(MES_OUTILS_IA_DEFAULTS.length, 4);
+assert.equal(
+  MES_OUTILS_IA_DEFAULTS.some(
+    (outil) => outil.id === 'diagnostic-ia-btp' && outil.url === 'https://www.laureolivie.fr/diagnostic-ia-btp',
+  ),
+  true,
+);
 assert.equal(isSafeOutilUrl('https://app.laureolivie.fr/'), true);
 assert.equal(isSafeOutilUrl('javascript:alert(1)'), false);
 

@@ -36,6 +36,27 @@ export type MesOutilIa = {
 
 export const MES_OUTILS_IA_DEFAULTS: readonly MesOutilIa[] = [
   {
+    id: 'diagnostic-ia-btp',
+    name: 'Diagnostic IA BTP',
+    category: 'Diagnostic',
+    description:
+      'Neuf questions pour identifier les tâches à fort potentiel : devis, DCE, chantier, administratif et appels d’offres.',
+    url: 'https://www.laureolivie.fr/diagnostic-ia-btp',
+    imageSrc: '/images/mes-outils-ia/apercu-diagnostic-ia-btp.webp',
+    imageAlt: 'Diagnostic IA BTP : questionnaire pour identifier les tâches prioritaires',
+    icon: 'scan-text',
+    features: [
+      'Neuf questions métier',
+      'Tâches prioritaires',
+      'Parcours de formation adapté',
+      'Gratuit, sans e-mail obligatoire',
+    ],
+    sortOrder: 5,
+    isActive: true,
+    ctaLabel: 'Ouvrir le diagnostic',
+    secondaryLinks: [],
+  },
+  {
     id: 'appels-offres-btp',
     name: 'Moteur de recherche AO BTP',
     category: 'Marchés publics',

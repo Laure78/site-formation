@@ -38,6 +38,12 @@ const EN_BREF =
 
 const ARTICLES_OUTILS = [
   {
+    titre: 'Diagnostic IA BTP gratuit',
+    href: LINKS.diagnostic,
+    badge: 'Outil interactif',
+    linkLabel: 'Ouvrir l’outil',
+  },
+  {
     titre: 'Sélecteur IA par métier BTP (conducteur, chargé d\'affaires, dirigeant)',
     href: LINKS.casUsageIaMetierBtp,
     badge: 'Outil interactif',
