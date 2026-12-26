@@ -17,6 +17,7 @@ import {
 import { getCatalogueFormationCardVisual } from '@/lib/catalogue-formation-card-visuals';
 import { catalogueCardAnchorId } from '@/lib/formations-catalogue-page-config';
 import { catalogueDemandeHref } from '@/lib/training-page-helpers';
+import { EstimerCoutFormationLien } from '@/components/simulateur-cout/EstimerCoutFormationLien';
 
 type Props = {
   entry: FormationCatalogueEntry;
@@ -140,6 +141,13 @@ export function FormationsCatalogueGridCard({
           {ctaLabel}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
+        {!upcoming ? (
+          <EstimerCoutFormationLien
+            slug={entry.slug}
+            formationRef={entry.ref}
+            className="mt-2 inline-flex min-h-10 w-full items-center justify-center text-sm font-medium text-[#377CF3] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+          />
+        ) : null}
       </div>
     </article>
   );

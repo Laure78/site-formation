@@ -22,10 +22,24 @@ export const SIMULATEUR_COUT_META_DESCRIPTION =
 export const SIMULATEUR_INTRO =
   'Obtenez une estimation immédiate, gratuite et sans engagement.';
 
+export const SIMULATEUR_CATALOGUE_H2 = 'Estimez votre budget de formation IA BTP';
+
+export const SIMULATEUR_CATALOGUE_SOUS_TITRE =
+  'Calculez le coût de la formation de vos collaborateurs.';
+
+export const SIMULATEUR_EXEMPLE =
+  'Exemple de simulation : 7 h, 8 participants. Modifiez les paramètres pour votre besoin.';
+
+export const SIMULATEUR_RESULTAT_KICKER = 'Budget pédagogique estimé';
+
+export const SIMULATEUR_OPCO_CTA_RESULTAT = 'Estimer mon financement OPCO';
+
+export const SIMULATEUR_COMPLET_LIEN = 'Accéder au simulateur complet';
+
 export const SIMULATEUR_MENTION_GRATUIT = 'Gratuit · Sans inscription · Sans engagement';
 
 export const SIMULATEUR_DISCLAIMER =
-  'Estimation indicative, hors éventuels frais de déplacement. Le montant définitif sera précisé dans votre devis.';
+  'Estimation indicative du budget pédagogique, hors éventuels frais de déplacement et hors abonnements logiciels. Le montant définitif sera précisé dans votre devis.';
 
 export const SIMULATEUR_TVA = `TVA exonérée, ${SITE_TVA_FORMATION.articleLabel}.`;
 

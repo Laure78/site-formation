@@ -25,6 +25,7 @@ import {
   trackContactFormStart,
   trackContactFormSuccess,
   trackContactCtaClick,
+  sendGa4Event,
 } from '@/lib/ga4-analytics';
 import { ContactFormationHint } from '@/components/landing/ContactFormationHint';
 import { FORMATION_FORMAT_OPTIONS } from '@/lib/business-delivery';
@@ -195,6 +196,9 @@ export function ContactForm({
 
     if (result.ok) {
       trackContactFormSuccess(subject);
+      if (initialSrc === 'simulateur-cout') {
+        sendGa4Event('simulateur_devis_confirmed', { page_path: window.location.pathname });
+      }
       setSuccess(true);
       formRef.current?.reset();
       return;
@@ -474,13 +478,25 @@ export function ContactForm({
               inputMode="numeric"
               className={fieldClass}
               placeholder="Ex. 6"
+              defaultValue={
+                initialParticipants && /^\d+$/.test(initialParticipants) ? initialParticipants : undefined
+              }
             />
           </div>
           <div className="sm:col-span-2">
             <label htmlFor={`${formId}-format`} className="block text-sm font-medium text-[#0F172A]">
               Format
             </label>
-            <select id={`${formId}-format`} name="format" className={fieldClass} defaultValue="">
+            <select
+              id={`${formId}-format`}
+              name="format"
+              className={fieldClass}
+              defaultValue={
+                initialFormat === 'intra' || initialFormat === 'inter' || initialFormat === 'indetermine'
+                  ? initialFormat
+                  : ''
+              }
+            >
               <option value="">Choisir…</option>
               {FORMATION_FORMAT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>

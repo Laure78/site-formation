@@ -11,17 +11,26 @@ import { LINKS } from '@/lib/internal-links';
 import { OFC_LINK } from '@/lib/ofc-interaction-classes';
 import { SIMULATEUR_FORMATS } from '@/lib/simulateur-cout/catalogue';
 import {
+  SIMULATEUR_COMPLET_LIEN,
   SIMULATEUR_DISCLAIMER,
+  SIMULATEUR_EXEMPLE,
   SIMULATEUR_FINANCEMENT_CTA,
   SIMULATEUR_FINANCEMENT_LIEN_AUTRE,
   SIMULATEUR_INTRO,
   SIMULATEUR_COUT_PATH,
   SIMULATEUR_OPCO_AIDE_SALARIES,
+  SIMULATEUR_OPCO_CTA_RESULTAT,
   SIMULATEUR_OPCO_MENTION,
   SIMULATEUR_OPCO_TITRE,
   SIMULATEUR_RESTE_A_CONFIRMER,
+  SIMULATEUR_RESULTAT_KICKER,
   SIMULATEUR_TVA,
 } from '@/lib/simulateur-cout/copy';
+import {
+  consumeSimulateurPrefillSlug,
+  SIMULATEUR_COUT_PREFILL_EVENT,
+  type SimulateurCoutPrefillDetail,
+} from '@/lib/simulateur-cout/prefill';
 import { buildSimulateurDevisHref } from '@/lib/simulateur-cout/devis';
 import { calculerCoutFormation } from '@/lib/simulateur-cout/engine';
 import {
@@ -77,9 +86,11 @@ function montantCompact(centimes: number | null, fallback: string): string {
 function ResultatPanel({
   resultat,
   liveMessage,
+  compact = false,
 }: {
   resultat: SimulateurResultat;
   liveMessage: string;
+  compact?: boolean;
 }) {
   const aideEstimee =
     (resultat.aide.statut === 'estimee' || resultat.aide.statut === 'a_confirmer_delegation') &&
@@ -90,8 +101,10 @@ function ResultatPanel({
     resultat.effectifEntreprise != null;
 
   return (
-    <div className={styles.result} aria-live="polite">
-      <p className={styles.resultKicker}>Votre estimation</p>
+    <div className={`${styles.result} ${compact ? styles.resultNavy : ''}`} aria-live="polite">
+      <p className={styles.resultKicker}>
+        {compact ? SIMULATEUR_RESULTAT_KICKER : 'Votre estimation'}
+      </p>
 
       {resultat.budgetDisponible && resultat.budgetCentimes != null ? (
         <>
@@ -115,7 +128,7 @@ function ResultatPanel({
               Minimum intra appliqué : {formatEuroHtFromCentimes(resultat.minimumFacturationCentimes)}
             </p>
           ) : null}
-          {resultat.coutHoraireParParticipantCentimesArrondi != null ? (
+          {!compact && resultat.coutHoraireParParticipantCentimesArrondi != null ? (
             <p className={styles.resultNote}>
               {formatEuroHtFromCentimesArrondis(resultat.coutHoraireParParticipantCentimesArrondi)}{' '}
               par heure et par participant
@@ -124,16 +137,25 @@ function ResultatPanel({
         </>
       ) : (
         <>
-          {resultat.tarifParticipantCentimes != null ? (
+          {resultat.statut === 'devis' || resultat.statut === 'sur_mesure' ? (
             <p className={styles.resultLead}>
-              Tarif par participant : {formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)}
+              {resultat.message ??
+                'Un devis personnalisé est nécessaire pour cet effectif ou cette organisation.'}
             </p>
-          ) : null}
-          <p className={styles.resultLead}>
-            {resultat.dureeHeures == null
-              ? 'Sélectionnez une durée pour afficher le tarif.'
-              : (resultat.message ?? 'Complétez les choix pour afficher une estimation.')}
-          </p>
+          ) : (
+            <>
+              {resultat.tarifParticipantCentimes != null ? (
+                <p className={styles.resultLead}>
+                  Tarif par participant : {formatEuroHtFromCentimes(resultat.tarifParticipantCentimes)}
+                </p>
+              ) : null}
+              <p className={styles.resultLead}>
+                {resultat.dureeHeures == null
+                  ? 'Sélectionnez une durée pour afficher le tarif.'
+                  : (resultat.message ?? 'Complétez les choix pour afficher une estimation.')}
+              </p>
+            </>
+          )}
         </>
       )}
 
@@ -206,7 +228,7 @@ function ResultatPanel({
 
       <p className="sr-only">{liveMessage}</p>
 
-      {resultat.budgetDisponible || resultat.programme ? (
+      {!compact && (resultat.budgetDisponible || resultat.programme) ? (
         <details className={styles.recap}>
           <summary>Récapitulatif détaillé</summary>
           <ul>
@@ -238,7 +260,7 @@ function ResultatPanel({
       ) : null}
 
       {montrerOpco ? (
-        <div className="mt-2 space-y-1 text-xs leading-relaxed text-[#64748b]">
+        <div className={`${styles.opcoMentions} ${compact ? styles.opcoMentionsNavy : ''}`}>
           <p>{resultat.aide.mentionBareme ?? SIMULATEUR_OPCO_MENTION}</p>
           {resultat.aide.mentionDepot ? <p>{resultat.aide.mentionDepot}</p> : null}
         </div>
@@ -260,15 +282,19 @@ export function FormationCostCalculator({
   const initialProgramme = initialSlug
     ? programmes.find((item) => item.slug === initialSlug) ?? null
     : null;
+  const exempleInitial = variant === 'compact' && initialProgramme == null;
 
   const [dureeHeures, setDureeHeures] = useState<SimulateurDureeHeures | null>(
-    initialProgramme?.dureeHeures ?? null,
+    initialProgramme?.dureeHeures ?? (exempleInitial ? 7 : null),
   );
   const [programmeId, setProgrammeId] = useState<string | null>(initialProgramme?.id ?? null);
-  const [participants, setParticipants] = useState<number | null>(null);
+  const [participants, setParticipants] = useState<number | null>(exempleInitial ? 8 : null);
   const [plusDeDouze, setPlusDeDouze] = useState(false);
   const [participantsSaisie, setParticipantsSaisie] = useState('');
-  const [modalite, setModalite] = useState<SimulateurModalite | null>(null);
+  const [modalite, setModalite] = useState<SimulateurModalite | null>(
+    exempleInitial ? 'intra' : null,
+  );
+  const [exempleActif, setExempleActif] = useState(exempleInitial);
   const [activite, setActivite] = useState<SimulateurActivite | null>(null);
   const [effectifEntreprise, setEffectifEntreprise] =
     useState<SimulateurEffectifEntreprise | null>(null);
@@ -280,9 +306,12 @@ export function FormationCostCalculator({
   const [simulateurActif, setSimulateurActif] = useState(false);
   const [resultatVisible, setResultatVisible] = useState(false);
   const openedRef = useRef(false);
+  const interactedRef = useRef(false);
   const lastEstimateKeyRef = useRef<string>('');
+  const exempleActifRef = useRef(exempleActif);
   const shellRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  exempleActifRef.current = exempleActif;
 
   const selected = programmes.find((item) => item.id === programmeId) ?? null;
   const formatsDisponibles = SIMULATEUR_FORMATS;
@@ -316,9 +345,10 @@ export function FormationCostCalculator({
     participants: participantsValue === '' ? null : participantsValue,
     modalite,
     attenteSaisieParticipants,
-    activite,
-    effectifEntreprise,
-    budgetOpcoDejaUtiliseHt: budgetOpcoDejaUtiliseAutorise(activite) ? budgetOpcoSaisie : 0,
+    activite: opcoOpen ? activite : null,
+    effectifEntreprise: opcoOpen ? effectifEntreprise : null,
+    budgetOpcoDejaUtiliseHt:
+      opcoOpen && budgetOpcoDejaUtiliseAutorise(activite) ? budgetOpcoSaisie : 0,
     dateDebutFormation,
     apldR,
     opcoRegles,
@@ -330,6 +360,28 @@ export function FormationCostCalculator({
     openedRef.current = true;
     sendGa4Event('simulateur_open', { variant, page_path: window.location.pathname });
   }, [variant]);
+
+  useEffect(() => {
+    if (variant !== 'compact') return;
+
+    function appliquerSlug(slug: string | null) {
+      if (!slug) return;
+      const next = programmes.find((item) => item.slug === slug) ?? null;
+      if (!next) return;
+      appliquerProgramme(next, !exempleActifRef.current);
+    }
+
+    appliquerSlug(consumeSimulateurPrefillSlug());
+
+    function onPrefill(event: Event) {
+      const detail = (event as CustomEvent<SimulateurCoutPrefillDetail>).detail;
+      consumeSimulateurPrefillSlug();
+      appliquerSlug(detail?.slug ?? null);
+    }
+
+    window.addEventListener(SIMULATEUR_COUT_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(SIMULATEUR_COUT_PREFILL_EVENT, onPrefill);
+  }, [programmes, variant]);
 
   useEffect(() => {
     if (resultat.statut !== 'calcule' && resultat.statut !== 'devis' && resultat.statut !== 'sur_mesure') {
@@ -382,7 +434,34 @@ export function FormationCostCalculator({
     variant !== 'compact' && simulateurActif && usageEnCours && !resultatVisible;
   const opcoPanelId = `${reactId}-opco-panel`;
 
+  function marquerInteraction() {
+    setExempleActif(false);
+    if (interactedRef.current) return;
+    interactedRef.current = true;
+    sendGa4Event('simulateur_interaction', {
+      variant,
+      page_path: window.location.pathname,
+    });
+  }
+
+  function appliquerProgramme(next: SimulateurProgramme | null, conserverParametres: boolean) {
+    if (!next) {
+      setProgrammeId(null);
+      return;
+    }
+    setProgrammeId(next.id);
+    setDureeHeures(next.dureeHeures);
+    setExempleActif(false);
+    if (!conserverParametres) {
+      setParticipants(null);
+      setParticipantsSaisie('');
+      setPlusDeDouze(false);
+      setModalite(null);
+    }
+  }
+
   function choisirFormat(heures: SimulateurDureeHeures) {
+    marquerInteraction();
     setDureeHeures(heures);
     const current = programmes.find((item) => item.id === programmeId) ?? null;
     if (current && current.dureeHeures !== heures) {
@@ -391,16 +470,17 @@ export function FormationCostCalculator({
   }
 
   function choisirProgramme(id: string) {
+    marquerInteraction();
     if (!id) {
       setProgrammeId(null);
       return;
     }
     const next = programmes.find((item) => item.id === id) ?? null;
-    setProgrammeId(id);
-    if (next) setDureeHeures(next.dureeHeures);
+    appliquerProgramme(next, true);
   }
 
   function appliquerParticipantsSaisie(value: string) {
+    marquerInteraction();
     if (value !== '' && !/^\d+$/.test(value)) return;
     setParticipantsSaisie(value);
     if (value === '') {
@@ -457,8 +537,10 @@ export function FormationCostCalculator({
       ? buildSimulateurDevisHref(resultat)
       : LINKS.contact;
 
+  const compact = variant === 'compact';
+
   return (
-    <div ref={shellRef} className={styles.shell}>
+    <div ref={shellRef} className={`${styles.shell} ${compact ? styles.shellFlush : ''}`}>
       {showTitle ? (
         variant !== 'fiche' ? (
           <div className={styles.header}>
@@ -477,8 +559,43 @@ export function FormationCostCalculator({
         )
       ) : null}
 
-      <div className={`${styles.layout} ${variant === 'compact' ? '' : styles.layoutSplit}`}>
+      {compact && exempleActif ? (
+        <p className={styles.exemple} role="status">
+          {SIMULATEUR_EXEMPLE}
+        </p>
+      ) : null}
+
+      <div className={`${styles.layout} ${styles.layoutSplit}`}>
         <div className={styles.config}>
+          {compact && !hideProgrammeSelect ? (
+            <div className={styles.field}>
+              <label htmlFor={`${reactId}-programme`} className={styles.label}>
+                Formation (facultatif)
+              </label>
+              <select
+                id={`${reactId}-programme`}
+                className={styles.control}
+                value={programmeId ?? ''}
+                onChange={(event) => choisirProgramme(event.target.value)}
+              >
+                <option value="">Sans programme — tarif du format</option>
+                {programmes.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.titre} · {item.dureeHeures} h ·{' '}
+                    {formatEuroHtFromCentimes(tarifCentimesParticipantPourDuree(item.dureeHeures))} / participant
+                  </option>
+                ))}
+              </select>
+              {selected ? (
+                <p className={styles.programLink}>
+                  <Link href={selected.ficheHref} className={OFC_LINK}>
+                    Consulter le programme
+                  </Link>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
           {!hideDuree ? (
             <fieldset>
               <legend className={styles.legend}>Durée</legend>
@@ -493,7 +610,7 @@ export function FormationCostCalculator({
                       aria-pressed={selectedFormat}
                       onClick={() => choisirFormat(format.heures)}
                     >
-                      {format.detail} · {format.label}
+                      {compact ? format.detail : `${format.detail} · ${format.label}`}
                     </button>
                   );
                 })}
@@ -501,8 +618,8 @@ export function FormationCostCalculator({
             </fieldset>
           ) : null}
 
-          <div className={!hideProgrammeSelect ? styles.rowSplit : undefined}>
-            {!hideProgrammeSelect ? (
+          <div className={!hideProgrammeSelect && !compact ? styles.rowSplit : undefined}>
+            {!hideProgrammeSelect && !compact ? (
               <div className={styles.field}>
                 <label htmlFor={`${reactId}-programme`} className={styles.label}>
                   Formation (facultatif)
@@ -532,7 +649,7 @@ export function FormationCostCalculator({
                   </p>
                 ) : null}
               </div>
-            ) : selected ? (
+            ) : selected && !compact ? (
               <p className={styles.programLink}>
                 <Link href={selected.ficheHref} className={OFC_LINK}>
                   Consulter le programme
@@ -556,7 +673,10 @@ export function FormationCostCalculator({
                       type="button"
                       className={`${styles.segBtn} ${selectedModalite ? styles.segBtnSelected : ''}`}
                       aria-pressed={selectedModalite}
-                      onClick={() => setModalite(item.id)}
+                      onClick={() => {
+                        marquerInteraction();
+                        setModalite(item.id);
+                      }}
                     >
                       {item.label}
                     </button>
@@ -617,19 +737,34 @@ export function FormationCostCalculator({
             ) : null}
           </div>
 
-          {variant !== 'compact' ? (
-            <div>
+          <div>
+              {!compact ? (
               <button
                 type="button"
                 className={styles.opcoToggle}
                 aria-expanded={opcoOpen}
                 aria-controls={opcoPanelId}
-                onClick={() => setOpcoOpen((open) => !open)}
+                onClick={() => {
+                  setOpcoOpen((open) => {
+                    const next = !open;
+                    if (next) {
+                      sendGa4Event('simulateur_opco_open', {
+                        variant,
+                        page_path: window.location.pathname,
+                      });
+                    }
+                    return next;
+                  });
+                }}
               >
                 <span>{SIMULATEUR_OPCO_TITRE}</span>
                 <span className={styles.opcoChevron} aria-hidden="true" />
               </button>
+              ) : null}
               <div id={opcoPanelId} className={styles.opcoPanel} hidden={!opcoOpen}>
+                {compact ? (
+                  <p className={styles.legend}>{SIMULATEUR_OPCO_TITRE}</p>
+                ) : null}
                 <div className={styles.opcoGrid}>
                   <div>
                     <label htmlFor={`${reactId}-date-debut`} className={styles.label}>
@@ -722,21 +857,12 @@ export function FormationCostCalculator({
                 <p className={styles.opcoNote}>{SIMULATEUR_OPCO_AIDE_SALARIES}</p>
               </div>
             </div>
-          ) : null}
         </div>
 
         <div ref={resultRef} className={styles.resultSticky}>
-          <ResultatPanel resultat={resultat} liveMessage={liveMessage} />
+          <ResultatPanel resultat={resultat} liveMessage={liveMessage} compact={compact} />
 
           <p className={styles.disclaimer}>{SIMULATEUR_DISCLAIMER}</p>
-
-          {variant === 'compact' ? (
-            <p className="mt-2">
-              <Link href={SIMULATEUR_COUT_PATH} className={OFC_LINK}>
-                Ouvrir le simulateur de tarif
-              </Link>
-            </p>
-          ) : null}
 
           <div className={styles.actions}>
             {variant !== 'fiche' ? (
@@ -748,6 +874,43 @@ export function FormationCostCalculator({
                   })
                 }
               />
+            ) : null}
+            {compact ? (
+              <>
+                <button
+                  type="button"
+                  className={styles.shareBtn}
+                  aria-expanded={opcoOpen}
+                  aria-controls={opcoPanelId}
+                  onClick={() => {
+                    setOpcoOpen((open) => {
+                      const next = !open;
+                      if (next) {
+                        sendGa4Event('simulateur_opco_open', {
+                          variant,
+                          page_path: window.location.pathname,
+                        });
+                      }
+                      return next;
+                    });
+                  }}
+                >
+                  {SIMULATEUR_OPCO_CTA_RESULTAT}
+                </button>
+                <p className={styles.compactLinks}>
+                  <Link href={SIMULATEUR_COUT_PATH} className={OFC_LINK}>
+                    {SIMULATEUR_COMPLET_LIEN}
+                  </Link>
+                  {' · '}
+                  <Link href={LINKS.financement} className={OFC_LINK}>
+                    Financement OPCO
+                  </Link>
+                  {' · '}
+                  <Link href={LINKS.simulateurRoiFormationIaBtp} className={OFC_LINK}>
+                    Simulateur ROI
+                  </Link>
+                </p>
+              </>
             ) : null}
             {variant !== 'compact' ? (
               <div className={styles.secondaryRow}>

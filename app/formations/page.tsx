@@ -4,6 +4,7 @@ import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { PHOTOS } from '@/lib/photos';
 import { FormationsCatalogueMaquetteHero } from '@/components/formations/catalogue-2027/FormationsCatalogueMaquetteHero';
 import { FormationsIaDisponibles } from '@/components/formations/catalogue-2027/FormationsIaDisponibles';
+import { FormationsCatalogueSimulateurSection } from '@/components/formations/catalogue-2027/FormationsCatalogueSimulateurSection';
 import { FormationsCatalogueMenuiserieBanner } from '@/components/formations/catalogue-2027/FormationsCatalogueMenuiserieBanner';
 import { FormationsCatalogueMethodePedagogique } from '@/components/formations/catalogue-2027/FormationsCatalogueMethodePedagogique';
 import { FormationsCatalogueModalitesBar } from '@/components/formations/catalogue-2027/FormationsCatalogueModalitesBar';
@@ -66,6 +67,7 @@ export default function FormationsPage() {
 
       <div className="mx-auto max-w-[80rem] space-y-12 ofc-px pb-10 pt-8 md:space-y-14 lg:pb-12">
         <FormationsIaDisponibles />
+        <FormationsCatalogueSimulateurSection />
         <TrustLogosBand />
         <FormationsCatalogueTerrainBar />
 

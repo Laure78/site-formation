@@ -99,6 +99,40 @@ const sansProgramme = calc({
 assert.equal(sansProgramme.statut, 'calcule');
 assert.equal(euros(sansProgramme.budgetCentimes), 2480);
 
+const huitFois150 = calc({ dureeHeures: 4, participants: 8, modalite: 'collective' });
+assert.equal(huitFois150.statut, 'calcule');
+assert.equal(euros(huitFois150.budgetCentimes), 1200);
+assert.equal(huitFois150.budgetCentimes, 8 * 15000);
+
+const huitFois310 = calc({ dureeHeures: 7, participants: 8, modalite: 'intra' });
+assert.equal(euros(huitFois310.budgetCentimes), 2480);
+assert.equal(huitFois310.budgetCentimes, 8 * 31000);
+
+const huitFois620 = calc({ dureeHeures: 14, participants: 8, modalite: 'collective' });
+assert.equal(euros(huitFois620.budgetCentimes), 4960);
+assert.equal(huitFois620.budgetCentimes, 8 * 62000);
+
+const inscriptionIndividuelle = calc({
+  dureeHeures: 7,
+  participants: 1,
+  modalite: 'collective',
+});
+assert.equal(inscriptionIndividuelle.statut, 'calcule');
+assert.equal(euros(inscriptionIndividuelle.budgetCentimes), 310);
+assert.equal(inscriptionIndividuelle.minimumFacturationApplique, false);
+
+const atlas2026 = calculerCoutFormation(programmes, {
+  programmeId: null,
+  participants: 8,
+  modalite: 'intra',
+  dureeHeures: 7,
+  activite: 'bureau-etudes',
+  effectifEntreprise: '5-10',
+  dateDebutFormation: '2026-06-10',
+});
+assert.equal(atlas2026.aide.aideCentimes, null);
+assert.match(atlas2026.aide.message ?? '', /Critères 2026 en attente|en attente/);
+
 assertCas({
   label: 'Bâtiment 5-10 intra 7 h 5 pers.',
   dureeHeures: 7,

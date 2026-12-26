@@ -8,6 +8,20 @@
   margin-inline: auto;
 }
 
+.shellFlush {
+  max-width: none;
+  background: #f7f9fc;
+  padding: 0.95rem 1rem 0.85rem;
+}
+
+.shellFlush .config {
+  gap: 0.65rem;
+}
+
+.shellFlush .exemple {
+  margin-bottom: 0.65rem;
+}
+
 @media (min-width: 768px) {
   .shell {
     padding: 1.25rem 1.35rem 1.1rem;
@@ -324,6 +338,32 @@
   padding: 0.85rem 0.9rem 0.8rem;
 }
 
+.resultNavy {
+  background: #081a3d;
+  border-color: #081a3d;
+  color: #fff;
+}
+
+.resultNavy .resultKicker,
+.resultNavy .resultLead,
+.resultNavy .resultMeta,
+.resultNavy .amount,
+.resultNavy .opcoResult,
+.resultNavy .opcoResult p,
+.resultNavy .recap,
+.resultNavy .recap summary {
+  color: #fff;
+}
+
+.resultNavy .resultNote,
+.resultNavy .resultKicker {
+  color: #c5d4ee;
+}
+
+.resultNavy .resultKicker {
+  color: #9ec0ff;
+}
+
 .resultKicker {
   margin: 0;
   font-size: 0.8125rem;
@@ -346,11 +386,27 @@
 
 .amount {
   margin: 0.2rem 0 0;
-  font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.7rem, 2.8vw, 2.15rem);
   font-weight: 700;
   color: #081a3d;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+
+.exemple {
+  margin: 0 0 0.85rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #081a3d;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.compactLinks {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .disclaimer {
@@ -455,13 +511,26 @@
 }
 
 @media (max-width: 719px) {
-  .segment3 {
-    grid-template-columns: 1fr;
-  }
-
   .segBtn {
     white-space: normal;
   }
+}
+
+.resultNavy :global(a) {
+  color: #9ec0ff;
+}
+
+.opcoMentions {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.opcoMentionsNavy {
+  color: #c5d4ee;
 }
 
 @media (max-width: 1023px) {

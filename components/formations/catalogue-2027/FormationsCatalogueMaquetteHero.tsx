@@ -2,6 +2,7 @@ import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { CtaVisio } from '@/components/CtaVisio';
+import { EstimerBudgetHeroLien } from '@/components/simulateur-cout/EstimerBudgetHeroLien';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
 import {
   PUBLIC_HERO_ACTIONS,
@@ -33,6 +34,7 @@ export function FormationsCatalogueMaquetteHero() {
               Découvrir les formations
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
             </a>
+            <EstimerBudgetHeroLien />
             <CtaVisio
               src="formations-catalogue-hero"
               variant="secondary"

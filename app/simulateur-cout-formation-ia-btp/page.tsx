@@ -16,6 +16,7 @@ import {
 import { getSimulateurProgrammes } from '@/lib/simulateur-cout/catalogue';
 import { formatEuroHtFromCentimes } from '@/lib/simulateur-cout/money';
 import { LINKS } from '@/lib/internal-links';
+import { SIMULATEUR_COUT_ANCHOR_ID } from '@/lib/simulateur-cout/prefill';
 import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
 import { createPageMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import {
@@ -85,6 +86,10 @@ export default function SimulateurCoutFormationPage() {
           indicative du temps dans le{' '}
           <Link href={LINKS.simulateurRoiFormationIaBtp} className={OFC_LINK}>
             simulateur ROI
+          </Link>
+          , ou revenir au{' '}
+          <Link href={`${LINKS.formations}#${SIMULATEUR_COUT_ANCHOR_ID}`} className={OFC_LINK}>
+            catalogue des formations
           </Link>
           . Aucun montant n’est transmis dans l’adresse de la page.
         </p>
