@@ -87,7 +87,7 @@ export function MesOutilsIaFooter({ presentation }: { presentation: boolean }) {
               className="inline-flex items-center gap-2"
               title={QUALIOPI_LEGAL.certificatPdfLabel}
             >
-              <QualiopiBadge className="h-8 w-auto max-w-[7.5rem]" />
+              <QualiopiBadge className="h-auto w-56 max-w-full" />
               <span className="sr-only">Certificat Qualiopi</span>
             </a>
           </nav>

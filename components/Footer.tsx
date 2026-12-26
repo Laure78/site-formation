@@ -161,10 +161,10 @@ function FooterIdentity() {
       </ul>
       <a
         href={QUALIOPI_LEGAL.certificatPdfHref}
-        className="mt-3 inline-block w-[7.25rem] overflow-hidden rounded-md bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8BB4F8]"
+        className="site-footer-qualiopi focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8BB4F8]"
         title={QUALIOPI_LEGAL.certificatPdfLabel}
       >
-        <QualiopiBadge size="default" className="w-full max-w-[7.25rem] bg-transparent p-0" />
+        <QualiopiBadge size="lg" className="block w-full max-w-full" />
       </a>
     </div>
   );

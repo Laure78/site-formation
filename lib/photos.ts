@@ -815,6 +815,15 @@ export const PHOTOS = {
     height: 768,
   },
 
+  /** Hub `/financement-formation` — hero (dossier, plans, professionnels BTP). */
+  financementFormationHero2026: {
+    src: '/images/financement-formation-hero-dossier-opco.webp',
+    alt: 'Deux professionnels du BTP examinent des plans au bureau, casques et chantier en fond — formation IA BTP',
+    title: 'Financement formation IA BTP — dossier OPCO, devis et programme selon éligibilité',
+    width: 1152,
+    height: 864,
+  },
+
   /** Page financement Constructys — hero (session présentiel, même famille visuelle que l’accueil) */
   financementConstructysHero2026: {
     src: '/images/financement-constructys-session-formation-ia-btp.webp',

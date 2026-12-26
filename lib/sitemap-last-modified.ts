@@ -131,6 +131,7 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
     'lib/financement-formation-page-config.ts',
     'lib/site-config.ts',
     'components/financement/formation/FinancementFormationPageView.tsx',
+    'lib/photos.ts',
     'components/financement/formation/FinancementBaremesSections.tsx',
     'components/financement/formation/OpcoFranceCompetencesEmbed.tsx',
     'lib/financement-formation-baremes.ts',

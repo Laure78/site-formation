@@ -4,7 +4,7 @@ import { useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { TrustLogosBand } from '@/components/landing/TrustLogosBand';
-import { shouldShowPublicSiteChrome } from '@/lib/public-site-chrome';
+import { isTrustLogosAfterHeroRoute } from '@/lib/trust-logos-placement';
 import {
   findTrustLogosHeroAnchor,
   pageAlreadyHasTrustLogos,
@@ -18,7 +18,7 @@ import {
 export function TrustLogosAfterHero() {
   const pathname = usePathname();
   const [slot, setSlot] = useState<HTMLElement | null>(null);
-  const show = shouldShowPublicSiteChrome(pathname);
+  const show = isTrustLogosAfterHeroRoute(pathname);
 
   useLayoutEffect(() => {
     if (!show) {
