@@ -129,24 +129,27 @@ function HeaderNavFormationsByLevel({
           <ul className={isStack ? 'mt-1 space-y-0' : 'header-nav-dropdown-formations-links'}>
             {column.links.map((link) => {
               const active = headerNavLinkIsActive(link.href, pathname);
+              const featured = Boolean(link.featured);
               return (
                 <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
-                    title={link.title}
                     onClick={onNavigate}
                     className={
                       isStack
                         ? `header-mobile-submenu-link header-mobile-submenu-link--nested ${
+                            featured ? 'header-mobile-submenu-link--featured' : ''
+                          } ${
                             active
                               ? 'header-mobile-submenu-link--active'
                               : 'header-mobile-submenu-link--idle'
                           }`
                         : `header-nav-dropdown-link header-nav-dropdown-link--formation ${
-                            active ? 'header-nav-dropdown-link--active' : ''
-                          }`
+                            featured ? 'header-nav-dropdown-link--featured' : ''
+                          } ${active ? 'header-nav-dropdown-link--active' : ''}`
                     }
                   >
+                    <HeaderNavLinkIcon icon={link.icon} />
                     <span
                       className={
                         isStack
@@ -240,7 +243,6 @@ function HeaderNavDropdownLinks({
           <li key={`${child.href}-${child.label}`}>
             <Link
               href={child.href}
-              title={child.title}
               onClick={onNavigate}
               className={`header-nav-dropdown-link ${
                 nested ? 'header-nav-dropdown-link--nested' : ''
@@ -292,7 +294,6 @@ function HeaderMobileNavLinks({
           <li key={`${child.href}-${child.label}`}>
             <Link
               href={child.href}
-              title={child.title}
               onClick={onNavigate}
               className={`header-mobile-submenu-link ${
                 nested ? 'header-mobile-submenu-link--nested' : ''
@@ -518,7 +519,6 @@ export function HeaderNavDropdown({
                   <Link
                     key={`${link.href}-${link.label}`}
                     href={link.href}
-                    title={link.title}
                     onClick={onNavigate}
                     className="header-nav-dropdown-footer"
                   >
@@ -745,11 +745,18 @@ export function HeaderMobileNavSection({
           aria-labelledby={buttonId}
         >
           {dualGroups ? (
-            <HeaderMobileFormationsDualGroups
-              groups={children}
-              pathname={pathname}
-              onNavigate={onNavigate}
-            />
+            <>
+              <HeaderMobileFormationsDualGroups
+                groups={children}
+                pathname={pathname}
+                onNavigate={onNavigate}
+              />
+              {item.footer ? (
+                <div className="mt-2">
+                  <HeaderNavFormationsFooter footer={item.footer} onNavigate={onNavigate} />
+                </div>
+              ) : null}
+            </>
           ) : hasFormationsMega ? (
             <>
               {megaQuickLinks.length > 0 ? (
@@ -758,7 +765,6 @@ export function HeaderMobileNavSection({
                     <Link
                       key={`${link.href}-${link.label}`}
                       href={link.href}
-                      title={link.title}
                       onClick={onNavigate}
                       className="header-nav-dropdown-footer"
                     >

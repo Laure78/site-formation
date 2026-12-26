@@ -2082,6 +2082,20 @@
     @apply bg-[#EFF6FF] font-semibold text-[#155EDD];
   }
 
+  .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
+    .header-nav-dropdown-link--featured {
+    @apply border-0 bg-[#EFF6FF] font-semibold text-[#155EDD];
+  }
+
+  .header-nav-dropdown-menu--dual:not(.header-nav-dropdown-menu--formations)
+    .header-nav-dropdown-link--featured:hover {
+    @apply bg-[#DBEAFE]/70 text-[#155EDD];
+  }
+
+  .header-nav-dropdown-menu--dual .header-nav-dropdown-formations-col__head {
+    @apply mb-1.5 px-1;
+  }
+
   /* Formations dual sans titres de colonnes — densifié, wrap conservé */
   .header-nav-dropdown-menu--dual.header-nav-dropdown-menu--no-col-titles.header-nav-dropdown-menu--formations
     .header-nav-dropdown-link--formation {

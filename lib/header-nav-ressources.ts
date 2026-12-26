@@ -1,44 +1,53 @@
 /**
- * Sous-menu « Ressources » — guides, prompts, skills, tutoriels, blog, outils et charte IA.
+ * Sous-menu « Ressources » — guides métiers, bibliothèques et veille.
  */
-import type { HeaderNavLink } from '@/lib/header-nav';
+import type { HeaderMegaColumn, HeaderNavLink } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
 
-/** Entrées du menu déroulant Ressources (ordre d’affichage desktop + mobile). */
-export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
+/** Guides prioritaires + accès à la bibliothèque complète. */
+export const RESSOURCES_GUIDE_NAV_LINKS: readonly HeaderNavLink[] = [
   {
     href: LINKS.guideConducteurTravauxIaBtp,
-    label: 'Le guide du conducteur de travaux',
+    label: 'Conducteur de travaux',
     title: 'Guide IA conducteur de travaux — skills Claude et tutoriels chantier',
   },
   {
     href: LINKS.guideMaitriseOeuvreIa,
-    label: 'Le guide du maître d’œuvre',
+    label: 'Maître d’œuvre',
     title: 'Guide maîtrise d’œuvre × IA — 12 missions classées IA, mixte ou humain',
   },
   {
+    href: LINKS.guideRepondreAoBtpOfc2026,
+    label: 'Appels d’offres',
+    title: 'Répondre à un appel d’offres BTP avec l’IA — méthode en 5 étapes',
+  },
+  {
     href: LINKS.guideChatgptBtpConducteur,
-    label: 'Le guide ChatGPT BTP',
+    label: 'ChatGPT BTP',
     title: 'Le guide ChatGPT BTP — V9, 24 pages, prompts chantier',
   },
   {
     href: LINKS.guideClaudeBtpConducteur,
-    label: 'Le guide Claude BTP',
+    label: 'Claude BTP',
     title: 'Le guide Claude BTP — V9, 25 pages, CR, CCTP et skills',
   },
   {
-    href: LINKS.ressourcesGuidesMetiers,
-    label: 'Guides métier',
-    title: 'Guides PDF et outils — section Tous les guides et outils',
-  },
-  {
     href: LINKS.guideIaBtp,
-    label: 'Guide IA BTP (gratuit)',
+    label: 'Guide IA BTP',
     title: 'Guide IA BTP gratuit — 9 cas pratiques et 31 prompts ChatGPT et Claude',
   },
   {
+    href: LINKS.ressourcesGuidesMetiers,
+    label: 'Tous les guides métier',
+    title: 'Guides PDF et outils — section Tous les guides et outils',
+  },
+] as const;
+
+/** Bibliothèques, contenus et outils transverses. */
+export const RESSOURCES_OUTILS_NAV_LINKS: readonly HeaderNavLink[] = [
+  {
     href: LINKS.bibliothequePromptsBtpParMetier,
-    label: 'Prompts',
+    label: 'Prompts par métier',
     title: 'Bibliothèque de prompts IA BTP par métier',
   },
   {
@@ -52,11 +61,6 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
     title: 'Tutoriels IA BTP pas à pas',
   },
   {
-    href: LINKS.blog,
-    label: 'Blog',
-    title: 'Articles IA BTP — méthodes et cas d’usage',
-  },
-  {
     href: LINKS.outilsIaBtp,
     label: 'Outils',
     title: 'Outils interactifs IA BTP',
@@ -67,11 +71,15 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
     title: 'Charte IA BTP — usages maîtrisés et validation humaine',
   },
   {
+    href: LINKS.blog,
+    label: 'Blog',
+    title: 'Articles IA BTP — méthodes et cas d’usage',
+  },
+  {
     href: LINKS.appelsOffres,
     label: 'Veille des appels d’offres',
     title: 'Veille gratuite — marchés publics travaux et maîtrise d’œuvre',
     featured: true,
-    icon: 'search',
   },
   {
     href: LINKS.diagnostic,
@@ -80,7 +88,40 @@ export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
   },
 ] as const;
 
-/** Alias stable pour le menu mobile (même liste plate). */
+export const RESSOURCES_NAV_FOOTER: HeaderNavLink = {
+  href: LINKS.ressources,
+  label: 'Toutes les ressources',
+  title: 'Guides, tutoriels, prompts et modèles IA BTP gratuits',
+};
+
+/** Liste plate — exports, audits et état actif. */
+export const RESSOURCES_NAV_CHILDREN: readonly HeaderNavLink[] = [
+  ...RESSOURCES_GUIDE_NAV_LINKS,
+  ...RESSOURCES_OUTILS_NAV_LINKS,
+];
+
+/** Desktop — deux colonnes. */
+export function buildRessourcesNavMegaColumns(): readonly HeaderMegaColumn[] {
+  return [
+    { title: 'Guides', links: RESSOURCES_GUIDE_NAV_LINKS },
+    { title: 'Bibliothèques', links: RESSOURCES_OUTILS_NAV_LINKS },
+  ];
+}
+
+/** Mobile — groupes repliables. */
 export function buildRessourcesMobileNavGroups(): readonly HeaderNavLink[] {
-  return RESSOURCES_NAV_CHILDREN;
+  return [
+    {
+      href: LINKS.ressources,
+      label: 'Guides',
+      description: 'Conducteur de travaux, MOE, appels d’offres',
+      children: RESSOURCES_GUIDE_NAV_LINKS,
+    },
+    {
+      href: LINKS.bibliothequePromptsBtpParMetier,
+      label: 'Bibliothèques',
+      description: 'Prompts, skills, tutoriels et veille',
+      children: RESSOURCES_OUTILS_NAV_LINKS,
+    },
+  ];
 }

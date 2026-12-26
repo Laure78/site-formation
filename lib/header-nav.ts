@@ -13,7 +13,11 @@ import {
   buildOrganismeNavMegaColumns,
   utilityOrganismeNavActive,
 } from '@/lib/header-nav-organisme-links';
-import { RESSOURCES_NAV_CHILDREN } from '@/lib/header-nav-ressources';
+import {
+  buildRessourcesMobileNavGroups,
+  buildRessourcesNavMegaColumns,
+  RESSOURCES_NAV_FOOTER,
+} from '@/lib/header-nav-ressources';
 import { LINKS } from '@/lib/internal-links';
 
 export type HeaderNavLink = {
@@ -167,8 +171,11 @@ function buildHeaderNavItems(at: Date = new Date()): readonly HeaderNavItem[] {
       label: 'Ressources',
       href: LINKS.ressources,
       isActive: ressourcesNavActive,
-      children: RESSOURCES_NAV_CHILDREN,
+      megaColumns: buildRessourcesNavMegaColumns(),
+      children: buildRessourcesMobileNavGroups(),
+      footer: RESSOURCES_NAV_FOOTER,
       hideDropdownHeading: true,
+      dropdownPanelFormationsDual: true,
       dropdownAlign: 'end',
     },
     {
@@ -199,6 +206,8 @@ export function headerNavItemIsActive(item: HeaderNavItem, pathname: string): bo
 }
 
 export function headerNavLinkIsActive(href: string, pathname: string): boolean {
+  /** Une ancre (`/ressources#guides-metiers`) ne désigne pas la page hub entière. */
+  if (href.includes('#')) return false;
   return pathMatches(pathname, href);
 }
 
