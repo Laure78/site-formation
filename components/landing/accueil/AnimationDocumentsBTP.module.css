@@ -303,9 +303,9 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 8px 14px;
   border: 1.5px solid #377cf3;
-  border-radius: 999px;
+  border-radius: 22px;
   background: #ffffff;
   color: #20262e;
   pointer-events: none;
@@ -319,13 +319,11 @@
 
 .searchText {
   min-width: 0;
-  overflow: hidden;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.3;
   color: #20262e;
-  white-space: nowrap;
-  text-overflow: clip;
+  white-space: normal;
 }
 
 .caret {
@@ -352,6 +350,7 @@
 
   .searchText {
     font-size: 0.84rem;
+    white-space: nowrap;
   }
 }
 
@@ -377,6 +376,7 @@
     left: 16px;
     right: 16px;
     bottom: 16px;
+    border-radius: 999px;
   }
 }
 

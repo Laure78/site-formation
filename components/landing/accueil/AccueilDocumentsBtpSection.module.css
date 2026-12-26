@@ -2,6 +2,21 @@
   background: #ffffff;
 }
 
+.inner {
+  padding-block: clamp(1.35rem, 3.2vw, 2.35rem);
+}
+
+.title {
+  margin: 0;
+  color: #081a3d;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.47rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
 .grid {
   display: grid;
   gap: 1.25rem;
@@ -33,6 +48,13 @@
 
 .visual {
   min-width: 0;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .visual {
+    padding-bottom: 0;
+  }
 }
 
 .note {

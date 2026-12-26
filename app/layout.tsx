@@ -5,6 +5,8 @@ import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { TrustLogosAfterHero } from '@/components/landing/TrustLogosAfterHero';
+import { AccueilDocumentsBtpSection } from '@/components/landing/accueil/AccueilDocumentsBtpSection';
+import { DocumentsBtpSectionGate } from '@/components/landing/DocumentsBtpSectionGate';
 import { GlobalRecruitmentBanner } from '@/components/layout/GlobalRecruitmentBanner';
 import { ChatWidget } from '@/components/ChatWidget';
 import { DeferredLayoutWidgets } from '@/components/layout/DeferredLayoutWidgets';
@@ -186,6 +188,9 @@ export default function RootLayout({
         <main className="min-w-0 w-full flex-1" id="main-content">
           <GlobalBreadcrumbs />
           {children}
+          <DocumentsBtpSectionGate>
+            <AccueilDocumentsBtpSection />
+          </DocumentsBtpSectionGate>
           <TrustLogosAfterHero />
           <FormationCalendlyInlineGate />
         </main>
