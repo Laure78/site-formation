@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Building2, HardHat, Users } from 'lucide-react';
 import {
   CONSTRUCTYS_BAREMES_MENTION,
@@ -14,6 +15,7 @@ import {
   FC_SUBTITLE,
   FC_TITLE,
 } from '@/lib/financement-constructys-ui';
+import { LINKS } from '@/lib/internal-links';
 import { OPCO_PEC_TP_IA_A_CONFIRMER } from '@/lib/opco-pec/copy';
 
 const BAREMES = [
@@ -98,6 +100,14 @@ export function FinancementBaremesSection() {
       </div>
       <p className="mt-5 text-center text-xs font-medium text-[#64748B] md:text-sm">
         {CONSTRUCTYS_BAREMES_MENTION}
+      </p>
+      <p className="mt-3 text-center text-sm">
+        <Link
+          href={LINKS.blogConstructys2027PlafondsResteACharge}
+          className="font-medium text-[#377CF3] underline underline-offset-2"
+        >
+          plafonds et reste à charge Constructys 2027
+        </Link>
       </p>
     </section>
   );

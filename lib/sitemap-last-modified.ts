@@ -432,6 +432,9 @@ const ROUTE_SOURCE_FILES: Record<string, readonly string[]> = {
   '/blog/financer-formation-ia-constructys': [
     'content/blog/financer-formation-ia-constructys.mdx',
   ],
+  '/blog/constructys-2027-plafonds-reste-a-charge': [
+    'content/blog/constructys-2027-plafonds-reste-a-charge.mdx',
+  ],
   '/blog/ia-cctp-plans-execution': ['content/blog/ia-cctp-plans-execution.mdx'],
   '/blog/ia-comparer-devis-offres': ['content/blog/ia-comparer-devis-offres.mdx'],
   '/blog/ia-courriers-mails-chantier': ['content/blog/ia-courriers-mails-chantier.mdx'],

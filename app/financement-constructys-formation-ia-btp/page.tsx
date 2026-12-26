@@ -96,6 +96,10 @@ export default function FinancementConstructysPage() {
                   label: 'Article — financer une formation IA (Constructys ou Atlas)',
                 },
                 {
+                  href: LINKS.blogConstructys2027PlafondsResteACharge,
+                  label: 'plafonds et reste à charge Constructys 2027',
+                },
+                {
                   href: LINKS.blogFormationIaInterIntraBtp,
                   label: 'Article — formation IA session collective ou intra BTP',
                 },

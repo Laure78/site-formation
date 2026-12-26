@@ -346,6 +346,7 @@ export function FinancementFormationPageView() {
             <AllerPlusLoin
               links={[
                 { href: LINKS.blogFinancerFormationIaConstructys, label: 'Étapes Constructys ou Atlas (blog)' },
+                { href: LINKS.blogConstructys2027PlafondsResteACharge, label: 'plafonds et reste à charge Constructys 2027' },
                 { href: LINKS.blogFormationIaInterIntraBtp, label: 'Formation IA session collective ou intra BTP' },
                 { href: LINKS.simulateurCoutFormation, label: 'Simulateur de coût formation IA BTP' },
               ]}

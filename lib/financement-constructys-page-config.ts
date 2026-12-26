@@ -87,11 +87,11 @@ export const CONSTRUCTYS_DELAI_DEPOT_JOURS = 15;
 export const FINANCEMENT_ESTIMATION_DISCLAIMER =
   'Exemple indicatif non contractuel — seul l’accord Constructys confirme le montant.' as const;
 
-/** Exemple maquette — intra 4 h, 6 participants, tarif débutant catalogue. */
+/** Exemple maquette — intra 4 h, 8 participants, tarif débutant catalogue. */
 export const FINANCEMENT_ESTIMATION_INTRA_4H = {
   dureeHeures: 4,
-  participants: 6,
-  coutPedagogiqueFactureHt: 6 * TARIF_PARTICIPANT_NIV01_HT,
+  participants: 8,
+  coutPedagogiqueFactureHt: 8 * TARIF_PARTICIPANT_NIV01_HT,
 } as const;
 
 /** Travaux publics, moins de 50 salariés — modalités 2027. */

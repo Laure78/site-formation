@@ -220,9 +220,6 @@ export function ChatWidget() {
 
   if (hidden) return null;
 
-  const spacerStyle = {
-    height: bottomInset > 0 ? `calc(${bottomInset}px + 5.75rem)` : '5.75rem',
-  } as const;
   const dockStyle = {
     bottom:
       bottomInset > 0
@@ -231,30 +228,25 @@ export function ChatWidget() {
   } as const;
 
   return (
-    <>
-    <div aria-hidden style={spacerStyle} />
     <div
-      className="pointer-events-none fixed left-0 right-0 z-[70] flex justify-center px-3"
+      className="pointer-events-none fixed inset-x-0 z-[70] flex justify-end px-3 sm:right-0 sm:px-4"
       style={dockStyle}
     >
-      <div className="pointer-events-auto w-full max-w-[560px]">
+      <div className={`pointer-events-auto ${open ? 'w-[min(100%,22.5rem)]' : ''}`}>
         {!open ? (
           <button
             ref={launcherRef}
             type="button"
             onClick={() => setOpen(true)}
-            className="flex h-14 w-full items-center gap-3 rounded-[22px] border border-[#DAE3F0] bg-white px-3 text-left shadow-[0_10px_32px_rgba(15,23,42,0.14)] transition hover:border-[#377CF3]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            className="flex h-11 items-center gap-2 rounded-full border border-[#DAE3F0] bg-white py-1 pl-1 pr-3 text-left shadow-[0_8px_24px_rgba(15,23,42,0.14)] transition hover:border-[#377CF3]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
             aria-haspopup="dialog"
             aria-expanded={false}
             aria-label="Ouvrir l’assistant IA de Laure Olivié"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#377CF3] text-xs font-bold tracking-tight text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#377CF3] text-[11px] font-bold tracking-tight text-white">
               LO
             </span>
-            <span className="min-w-0 flex-1 truncate text-sm text-slate-500">Écrivez votre question...</span>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#0B1220] text-white">
-              <ArrowUp size={18} strokeWidth={2.25} aria-hidden />
-            </span>
+            <span className="text-sm text-slate-600">Une question&nbsp;?</span>
           </button>
         ) : (
           <div
@@ -262,7 +254,7 @@ export function ChatWidget() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="flex max-h-[min(68dvh,560px)] flex-col overflow-hidden rounded-[24px] border border-[#E6EAF0] bg-white shadow-[0_18px_50px_rgba(15,23,42,0.18)]"
+            className="flex max-h-[min(62dvh,520px)] flex-col overflow-hidden rounded-[20px] border border-[#E6EAF0] bg-white shadow-[0_18px_50px_rgba(15,23,42,0.18)]"
           >
             <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-4">
               <div className="flex min-w-0 items-center gap-2.5">
@@ -403,6 +395,5 @@ export function ChatWidget() {
         )}
       </div>
     </div>
-    </>
   );
 }

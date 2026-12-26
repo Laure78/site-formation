@@ -4,7 +4,7 @@
   "seoTitle": "Constructys 2026 : monter son dossier de formation en 20 min | Laure Olivié",
   "description": "Dossier Constructys 2026 pour financer une formation IA bâtiment : six étapes, plafonds PDC et eGestion. PME BTP — prise en charge selon éligibilité, Qualiopi.",
   "date": "2026-05-07",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-26",
   "keywords": [
     "constructys dossier 2026",
     "financement formation IA pour le BTP",
@@ -25,6 +25,11 @@
         "Ce guide couvre les 6 étapes du dossier, les plafonds selon la taille de votre entreprise, et les erreurs à éviter.",
         "OFC Création d'Entreprise est certifié Qualiopi et accompagne chaque client dans la constitution du dossier."
       ]
+    },
+    {
+      "type": "html",
+      "title": "Plafonds 2026 et 2027",
+      "content": "<p>Ces plafonds concernent 2026. Pour une formation qui démarre en 2027, consultez les <a href=\"/blog/constructys-2027-plafonds-reste-a-charge\" class=\"text-[#377CF3] font-medium underline\">plafonds et reste à charge Constructys 2027</a>.</p>"
     },
     {
       "type": "html",
@@ -72,11 +77,16 @@
     }
   ],
   "relatedSlugs": [
+    "constructys-2027-plafonds-reste-a-charge",
     "financer-formation-ia-constructys",
     "formation-ia-intra-btp-constructys-2026",
     "financement-constructys-mode-d-emploi"
   ],
   "internalLinks": [
+    {
+      "path": "/blog/constructys-2027-plafonds-reste-a-charge",
+      "anchor": "plafonds et reste à charge Constructys 2027"
+    },
     {
       "path": "/financement-constructys-formation-ia-btp",
       "anchor": "guide financement Constructys"

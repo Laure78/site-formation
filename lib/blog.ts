@@ -2191,6 +2191,8 @@ const BLOG_ARTICLE_CATEGORY_BY_SLUG: Partial<Record<string, BlogCategoryId>> = {
   'ia-cctp-plans-execution': 'appels-offres',
   'financer-formation-ia-constructys': 'financement',
   'formation-ia-inter-intra-btp': 'financement',
+  'constructys-2027-plafonds-reste-a-charge': 'financement',
+  'dossier-constructys-2026-etapes': 'financement',
   'ia-comparer-devis-offres': 'devis',
   'ia-courriers-mails-chantier': 'productivite',
   'ia-excel-btp': 'productivite',
@@ -2216,6 +2218,7 @@ export function getArticleCategory(slug: string): BlogCategoryId {
     s.includes('formation-ia-inter-intra') ||
     s.includes('intra-btp-constructys') ||
     s.includes('dossier-constructys') ||
+    s.includes('constructys-2027') ||
     s.includes('fse-2026')
   )
     return 'financement';

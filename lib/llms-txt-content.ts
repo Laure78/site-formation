@@ -156,6 +156,7 @@ Hub : ${BASE}/blog
   - [Méthode ChatGPT devis BTP 2026](${BASE}/blog/chatgpt-devis-btp-methode-2026)
 - Financement OPCO → ${BASE}/blog/categorie/financement-opco
   - [Financer une formation IA (Constructys / Atlas)](${BASE}/blog/financer-formation-ia-constructys)
+  - [Constructys 2027 : plafonds et reste à charge](${BASE}/blog/constructys-2027-plafonds-reste-a-charge)
   - [Formation IA session collective ou intra BTP](${BASE}/blog/formation-ia-inter-intra-btp)
   - [Formation IA BTP et Constructys : avancer les frais, puis se faire rembourser](${BASE}/blog/subrogation-constructys-financement-formation-ia-btp-2026)
 - Productivité & emails → ${BASE}/blog/categorie/productivite-emails
