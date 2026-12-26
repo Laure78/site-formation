@@ -427,31 +427,31 @@ export function FormationCostCalculator({
     <div ref={shellRef} className={styles.shell}>
       {showTitle ? (
         variant !== 'fiche' ? (
-          <div className="mb-5">
-            <Heading className="font-display text-2xl font-bold tracking-tight text-[#0b1f4d] md:text-[1.75rem]">
+          <div className="mb-3">
+            <Heading className={`${styles.title} font-display font-bold tracking-tight text-[#0b1f4d]`}>
               Estimez le coût de votre formation IA BTP
             </Heading>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#42526b] md:text-base">
+            <p className="mt-1.5 max-w-2xl text-sm leading-snug text-[#42526b]">
               {SIMULATEUR_INTRO}
             </p>
-            <p className="mt-2 text-xs font-medium text-[#64748b]">{SIMULATEUR_MENTION_GRATUIT}</p>
+            <p className="mt-1 text-xs font-medium text-[#64748b]">{SIMULATEUR_MENTION_GRATUIT}</p>
           </div>
         ) : (
-          <div className="mb-5">
-            <Heading className="font-display text-xl font-bold text-[#0b1f4d]">
+          <div className="mb-3">
+            <Heading className={`${styles.title} font-display font-bold text-[#0b1f4d]`}>
               Estimez le coût de cette formation
             </Heading>
-            <p className="mt-2 text-sm text-[#42526b]">{SIMULATEUR_MENTION_GRATUIT}</p>
+            <p className="mt-1 text-xs text-[#42526b]">{SIMULATEUR_MENTION_GRATUIT}</p>
           </div>
         )
       ) : null}
 
       <div className={`${styles.layout} ${variant === 'compact' ? '' : styles.layoutSplit}`}>
-        <div className="space-y-6">
+        <div className="space-y-3">
           {!hideDuree ? (
             <fieldset>
               <legend className="text-sm font-semibold text-[#0b1f4d]">Format</legend>
-              <div className={`${styles.formatRow} mt-3`}>
+              <div className={`${styles.formatRow} mt-2`}>
                 {formatsDisponibles.map((format) => {
                   const selectedFormat = dureeHeures === format.heures;
                   return (
@@ -478,7 +478,7 @@ export function FormationCostCalculator({
               </label>
               <select
                 id={`${reactId}-programme`}
-                className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
+                className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
                 value={programmeId ?? ''}
                 onChange={(event) => choisirProgramme(event.target.value)}
                 disabled={dureeHeures == null}
@@ -511,7 +511,7 @@ export function FormationCostCalculator({
 
           <fieldset>
             <legend className="text-sm font-semibold text-[#0b1f4d]">Modalité</legend>
-            <div className={`${styles.formatRow} mt-3`}>
+            <div className={`${styles.modaliteRow} mt-2`}>
               {(
                 [
                   { id: 'intra', label: 'Intra-entreprise' },
@@ -536,7 +536,7 @@ export function FormationCostCalculator({
 
           <fieldset>
             <legend className="text-sm font-semibold text-[#0b1f4d]">Nombre de participants</legend>
-            <div className={`${styles.circleRow} mt-3`}>
+            <div className={`${styles.circleRow} mt-2`}>
               {boutonsParticipants.map((value) => {
                 const selectedCircle = !plusDeDouze && participants === value;
                 return (
@@ -623,69 +623,71 @@ export function FormationCostCalculator({
           </fieldset>
 
           {variant !== 'compact' ? (
-            <fieldset className="rounded-xl border border-[#d7e5f7] bg-white p-4">
+            <fieldset className="rounded-xl border border-[#d7e5f7] bg-white p-3">
               <legend className="px-1 text-sm font-semibold text-[#0b1f4d]">
                 {SIMULATEUR_OPCO_TITRE}
               </legend>
-              <div className="mt-3">
-                <label htmlFor={`${reactId}-date-debut`} className="text-sm font-medium text-[#0b1f4d]">
-                  Date de début de la formation
-                </label>
-                <input
-                  id={`${reactId}-date-debut`}
-                  type="date"
-                  className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                  value={dateDebutFormation}
-                  onChange={(event) => setDateDebutFormation(event.target.value)}
-                />
-              </div>
-              <div className="mt-3">
-                <label htmlFor={`${reactId}-activite`} className="text-sm font-medium text-[#0b1f4d]">
-                  Activité
-                </label>
-                <select
-                  id={`${reactId}-activite`}
-                  className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                  value={activite ?? ''}
-                  onChange={(event) => {
-                    const next = event.target.value as SimulateurActivite | '';
-                    setActivite(next === '' ? null : next);
-                    if (!budgetOpcoDejaUtiliseAutorise(next === '' ? null : next)) {
-                      setBudgetOpcoSaisie('0');
-                    }
-                  }}
-                >
-                  <option value="">Choisir une activité</option>
-                  {SIMULATEUR_ACTIVITES.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="mt-3">
-                <label htmlFor={`${reactId}-effectif`} className="text-sm font-medium text-[#0b1f4d]">
-                  Effectif de l’entreprise
-                </label>
-                <select
-                  id={`${reactId}-effectif`}
-                  className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                  value={effectifEntreprise ?? ''}
-                  onChange={(event) => {
-                    const next = event.target.value as SimulateurEffectifEntreprise | '';
-                    setEffectifEntreprise(next === '' ? null : next);
-                  }}
-                >
-                  <option value="">Choisir une tranche</option>
-                  {SIMULATEUR_EFFECTIFS_ENTREPRISE.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
+              <div className={`${styles.opcoGrid} mt-2`}>
+                <div>
+                  <label htmlFor={`${reactId}-date-debut`} className="text-sm font-medium text-[#0b1f4d]">
+                    Date de début de la formation
+                  </label>
+                  <input
+                    id={`${reactId}-date-debut`}
+                    type="date"
+                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
+                    value={dateDebutFormation}
+                    onChange={(event) => setDateDebutFormation(event.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor={`${reactId}-activite`} className="text-sm font-medium text-[#0b1f4d]">
+                    Activité
+                  </label>
+                  <select
+                    id={`${reactId}-activite`}
+                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
+                    value={activite ?? ''}
+                    onChange={(event) => {
+                      const next = event.target.value as SimulateurActivite | '';
+                      setActivite(next === '' ? null : next);
+                      if (!budgetOpcoDejaUtiliseAutorise(next === '' ? null : next)) {
+                        setBudgetOpcoSaisie('0');
+                      }
+                    }}
+                  >
+                    <option value="">Choisir une activité</option>
+                    {SIMULATEUR_ACTIVITES.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor={`${reactId}-effectif`} className="text-sm font-medium text-[#0b1f4d]">
+                    Effectif de l’entreprise
+                  </label>
+                  <select
+                    id={`${reactId}-effectif`}
+                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
+                    value={effectifEntreprise ?? ''}
+                    onChange={(event) => {
+                      const next = event.target.value as SimulateurEffectifEntreprise | '';
+                      setEffectifEntreprise(next === '' ? null : next);
+                    }}
+                  >
+                    <option value="">Choisir une tranche</option>
+                    {SIMULATEUR_EFFECTIFS_ENTREPRISE.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
               {budgetOpcoDejaUtiliseAutorise(activite) ? (
-                <div className="mt-3">
+                <div className="mt-2">
                   <label htmlFor={`${reactId}-budget-opco`} className="text-sm font-medium text-[#0b1f4d]">
                     Budget OPCO déjà utilisé cette année (€ HT)
                   </label>
@@ -714,7 +716,7 @@ export function FormationCostCalculator({
                   Accord APLD-R validé ou document unilatéral homologué
                 </label>
               ) : null}
-              <p className="mt-3 text-xs leading-relaxed text-[#64748b]">{SIMULATEUR_OPCO_AIDE_SALARIES}</p>
+              <p className="mt-2 text-xs leading-relaxed text-[#64748b]">{SIMULATEUR_OPCO_AIDE_SALARIES}</p>
             </fieldset>
           ) : null}
         </div>
@@ -726,7 +728,7 @@ export function FormationCostCalculator({
           <p className="mt-1 text-xs text-[#64748b]">{SIMULATEUR_TVA}</p>
 
           {variant !== 'compact' ? (
-            <div className="mt-4 rounded-xl border border-[#d7e5f7] bg-white p-4">
+            <div className="mt-3 rounded-xl border border-[#d7e5f7] bg-white p-3">
               <p className="text-sm font-semibold text-[#0b1f4d]">{SIMULATEUR_FINANCEMENT_TITRE}</p>
               <p className="mt-2 text-sm leading-relaxed text-[#42526b]">{SIMULATEUR_FINANCEMENT_TEXTE}</p>
               <p className="mt-3">
@@ -743,7 +745,7 @@ export function FormationCostCalculator({
             </p>
           )}
 
-          <div className={`${styles.actions} mt-4`}>
+          <div className={`${styles.actions} mt-3`}>
             {variant !== 'fiche' ? (
               <CtaDevis
                 href={devisHref}

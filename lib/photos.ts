@@ -21,10 +21,10 @@ export const SITE_BRAND_LOGO_IMAGE_CLASS =
 
 /** Logo horizontal — fond sombre (footer #101936), tagline FORMATION IA • BTP incluse. */
 export const SITE_BRAND_LOGO_FOOTER = {
-  src: '/images/logo-laure-olivie-formation-ia-btp-footer.png',
+  src: '/images/logo-laure-olivie-formation-ia-btp-footer-transparent.png',
   alt: SITE_LOGO_ALT,
-  width: 1024,
-  height: 576,
+  width: 888,
+  height: 185,
 } as const;
 
 export const SITE_BRAND_LOGO_FOOTER_IMAGE_CLASS =

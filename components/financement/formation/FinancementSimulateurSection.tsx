@@ -15,7 +15,7 @@ export function FinancementSimulateurSection() {
         <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-[#64748B] md:text-base">
           {SIMULATEUR_OPCO_MENTION}
         </p>
-        <div className="mt-8">
+        <div className="mt-5">
           <FormationCostCalculatorSection variant="full" headingLevel="h2" showTitle={false} />
         </div>
         <p className="mt-4 text-center text-sm text-[#64748B]">

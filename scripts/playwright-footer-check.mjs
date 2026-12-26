@@ -18,11 +18,11 @@ const VIEWPORTS = [
 ];
 
 const FOOTER_CHECKS = [
-  { role: 'link', name: /^Formations$/i },
-  { role: 'link', name: /Dispositifs et OPCO/i },
-  { role: 'link', name: /Qui sommes-nous \?/i },
-  { role: 'link', name: /Consulter nos avis/i },
-  { role: 'link', name: /Politique de confidentialité/i },
+  { role: 'link', name: /Toutes les formations/i },
+  { role: 'link', name: /Financement OPCO/i },
+  { role: 'link', name: /À propos/i },
+  { role: 'link', name: /Appels d’offres/i },
+  { role: 'link', name: /^Confidentialité$/i },
   { role: 'button', name: /Gestion des cookies/i },
 ];
 

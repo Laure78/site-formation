@@ -8,6 +8,7 @@ import { isFormationCataloguePublished } from '@/lib/formation-catalogue-publish
 import { LINKS } from '@/lib/internal-links';
 import {
   filterLinksWhenParcoursMetiersHidden,
+  isParcoursMetiers2027Visible,
 } from '@/lib/parcours-metiers-2027-visibility';
 
 export type NavFooterItem = {
@@ -302,5 +303,117 @@ export const NAV_FOOTER_COL_FINANCEMENT_CONTACT: readonly NavFooterItem[] = [
     href: LINKS.prendreRdv,
     label: CTA_RDV_LABEL,
     title: 'Rendez-vous découverte gratuit',
+  },
+];
+
+/**
+ * Footer compact — 4 colonnes.
+ * « Formations par métier » pointe vers le hub `/parcours-metiers` s’il est publié,
+ * sinon vers la fiche conducteur de travaux (aucune route fictive).
+ */
+export function getNavFooterCompactFormations(): readonly NavFooterItem[] {
+  const metierItem: NavFooterItem = isParcoursMetiers2027Visible()
+    ? {
+        href: LINKS.parcoursMetiers,
+        label: 'Formations par métier',
+        title: 'Parcours et formations IA BTP par métier',
+      }
+    : {
+        href: LINKS.formationConduiteTravauxSuiviChantier,
+        label: 'Conducteur de travaux',
+        title: 'Formation IA conducteur de travaux',
+      };
+
+  return filterLinksWhenParcoursMetiersHidden([
+    {
+      href: LINKS.formations,
+      label: 'Toutes les formations',
+      title: 'Catalogue des formations IA BTP',
+    },
+    metierItem,
+    {
+      href: LINKS.formationAgentsIaAutonomesBtp,
+      label: 'Agents IA BTP',
+      title: 'Formation agents IA autonomes pour le BTP',
+    },
+    {
+      href: LINKS.financement,
+      label: 'Financement OPCO',
+      title: 'Financement OPCO selon éligibilité',
+    },
+  ]);
+}
+
+export const NAV_FOOTER_COMPACT_RESSOURCES: readonly NavFooterItem[] = [
+  {
+    href: `${LINKS.ressources}#guides-pdf`,
+    label: 'Guides gratuits',
+    title: 'Guides PDF IA BTP',
+  },
+  {
+    href: LINKS.bibliothequeSkills,
+    label: 'Skills IA BTP',
+    title: 'Bibliothèque de skills IA pour le BTP',
+  },
+  {
+    href: LINKS.appelsOffres,
+    label: 'Appels d’offres',
+    title: 'Veille des consultations BTP — marchés publics travaux et maîtrise d’œuvre',
+  },
+  {
+    href: LINKS.blog,
+    label: 'Blog',
+    title: 'Articles IA BTP',
+  },
+];
+
+export const NAV_FOOTER_COMPACT_ORGANISME: readonly NavFooterItem[] = [
+  {
+    href: LINKS.aPropos,
+    label: 'À propos',
+    title: 'Laure Olivié — organisme de formation IA BTP',
+  },
+  {
+    href: LINKS.casClients,
+    label: 'Cas clients',
+    title: 'Cas clients formation IA BTP',
+  },
+  {
+    href: LINKS.avisClients,
+    label: 'Avis clients',
+    title: 'Avis clients et témoignages',
+  },
+  {
+    href: LINKS.qualiopi,
+    label: 'Certificat Qualiopi',
+    title: 'Certification Qualiopi — actions de formation',
+  },
+];
+
+export const NAV_FOOTER_COMPACT_LEGAL: readonly NavFooterItem[] = [
+  {
+    href: LINKS.mentionsLegales,
+    label: 'Mentions légales',
+    title: 'Mentions légales du site laureolivie.fr',
+  },
+  {
+    href: LINKS.politiqueConfidentialite,
+    label: 'Confidentialité',
+    title: 'Politique de confidentialité et protection des données',
+  },
+  {
+    href: LINKS.cgv,
+    label: 'CGV',
+    title: 'Conditions générales de vente',
+  },
+  {
+    href: LINKS.accessibiliteHandicap,
+    label: 'Accessibilité',
+    title: 'Accessibilité des formations et référente handicap',
+  },
+  {
+    href: LINKS.reclamations,
+    label: 'Réclamations',
+    title: 'Procédure de réclamation OFC',
   },
 ];

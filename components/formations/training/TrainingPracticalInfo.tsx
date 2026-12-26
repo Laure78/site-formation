@@ -24,7 +24,7 @@ export function TrainingPracticalInfo({
   return (
     <>
       {formation ? (
-        <section className="border-b border-slate-200 bg-white px-4 py-10" aria-label="Simulateur de tarif">
+        <section className="border-b border-slate-200 bg-white px-4 py-6" aria-label="Simulateur de tarif">
           <div className="mx-auto max-w-6xl">
             <FormationCostCalculatorSection
               variant="fiche"
