@@ -220,6 +220,12 @@ export function ChatWidget() {
 
   if (hidden) return null;
 
+  const spacerStyle = {
+    height:
+      bottomInset > 0
+        ? `calc(${bottomInset}px + 4.25rem)`
+        : 'calc(4.25rem + env(safe-area-inset-bottom, 0px))',
+  } as const;
   const dockStyle = {
     bottom:
       bottomInset > 0
@@ -228,6 +234,8 @@ export function ChatWidget() {
   } as const;
 
   return (
+    <>
+    <div aria-hidden style={spacerStyle} />
     <div
       className="pointer-events-none fixed inset-x-0 z-[70] flex justify-end px-3 sm:right-0 sm:px-4"
       style={dockStyle}
@@ -395,5 +403,6 @@ export function ChatWidget() {
         )}
       </div>
     </div>
+    </>
   );
 }
