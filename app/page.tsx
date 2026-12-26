@@ -7,6 +7,7 @@ import {
   AccueilChoixSection,
   AccueilCasClientsSection,
 } from '@/components/landing/AccueilHeroSection';
+import { AccueilDocumentsBtpSection } from '@/components/landing/accueil/AccueilDocumentsBtpSection';
 import {
   AccueilTerrain, AccueilEquipe, AccueilZones, AccueilFormats, AccueilSimulateurSection, AccueilVeilleAoEncart, AccueilQuestions, AccueilContact,
 } from '@/components/landing/accueil/AccueilVente';
@@ -93,6 +94,7 @@ export default function HomePage() {
       <NextAvailabilityBlock />
       <ProfileSelector />
       <AccueilChoixSection />
+      <AccueilDocumentsBtpSection />
       <AccueilCasClientsSection />
       <AccueilTerrain />
       <AccueilEquipe />

@@ -1,0 +1,407 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f2f2f2;
+  isolation: isolate;
+}
+
+.pauseBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid #377cf3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #20262e;
+  cursor: pointer;
+}
+
+.pauseBtn:hover {
+  background: #ffffff;
+}
+
+.pauseBtn:focus-visible {
+  outline: 3px solid #20262e;
+  outline-offset: 3px;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  height: 100%;
+  padding: 12px 10px 8px;
+  opacity: 0.45;
+}
+
+.col {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.colThird {
+  display: none;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  will-change: transform;
+  transform: translateY(0);
+}
+
+.live .trackUp {
+  animation: adb-scroll-up 48s linear infinite;
+}
+
+.live .trackDown {
+  animation: adb-scroll-down 54s linear infinite;
+}
+
+.paused .trackUp,
+.paused .trackDown {
+  animation-play-state: paused;
+}
+
+@keyframes adb-scroll-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes adb-scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fadeTop,
+.fadeBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 72px;
+  pointer-events: none;
+}
+
+.fadeTop {
+  top: 0;
+  background: linear-gradient(to bottom, #f2f2f2 8%, rgba(242, 242, 242, 0));
+}
+
+.fadeBottom {
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to top, #f2f2f2 18%, rgba(242, 242, 242, 0));
+}
+
+.decorCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #20262e;
+}
+
+.decorTitle {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #20262e;
+}
+
+.line {
+  display: block;
+  height: 5px;
+  border-radius: 99px;
+  background: #d7dee8;
+  transform-origin: left center;
+}
+
+.lineShort {
+  width: 62%;
+}
+
+.lineMid {
+  width: 82%;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: 1.1fr 0.7fr 0.7fr;
+  gap: 3px;
+}
+
+.cell {
+  height: 10px;
+  border-radius: 3px;
+  background: #e4eaf2;
+}
+
+.cellHead {
+  background: #cfd8e6;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.box {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #9aabc2;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.boxOn {
+  background: #377cf3;
+  border-color: #377cf3;
+}
+
+.checkLine {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: #d7dee8;
+}
+
+.foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 14px 68px;
+  pointer-events: none;
+}
+
+.heroCard {
+  width: min(100%, 17.5rem);
+  padding: 12px 13px 14px;
+  border: 3px solid #377cf3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+  transform: scale(1);
+  opacity: 1;
+  transform-origin: center center;
+}
+
+.heroTitle {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #20262e;
+}
+
+.heroLines {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.heroLine {
+  display: block;
+  height: 7px;
+  border-radius: 99px;
+  background: #c5d0de;
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.badge {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 2rem;
+  margin-top: 10px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #20262e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  max-width: calc(100% - 8px);
+  opacity: 1;
+}
+
+.badgeSizer,
+.badgeLabel {
+  grid-area: 1 / 1;
+}
+
+.badgeSizer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  visibility: hidden;
+}
+
+.badgeLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #20262e;
+}
+
+.checkIcon {
+  flex: none;
+  color: #377cf3;
+}
+
+.search {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #377cf3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #20262e;
+  pointer-events: none;
+  user-select: none;
+}
+
+.searchIcon {
+  flex: none;
+  color: #377cf3;
+}
+
+.searchText {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #20262e;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+.caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 0.9em;
+  margin-left: 1px;
+  background: #20262e;
+  vertical-align: -0.08em;
+}
+
+@media (min-width: 640px) {
+  .columns {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .colThird {
+    display: block;
+  }
+
+  .heroCard {
+    width: min(100%, 19rem);
+  }
+
+  .searchText {
+    font-size: 0.84rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    height: 480px;
+  }
+
+  .foreground {
+    padding: 56px 18px 76px;
+  }
+
+  .heroCard {
+    width: min(100%, 20.5rem);
+    padding: 14px 16px 16px;
+  }
+
+  .heroTitle {
+    font-size: 0.95rem;
+  }
+
+  .search {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackUp,
+  .trackDown {
+    animation: none !important;
+    transform: translateY(0);
+  }
+
+  .heroCard {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+
+  .heroLine {
+    transform: scaleX(1) !important;
+  }
+
+  .badge,
+  .searchText {
+    opacity: 1 !important;
+  }
+
+  .caret {
+    display: none;
+  }
+}

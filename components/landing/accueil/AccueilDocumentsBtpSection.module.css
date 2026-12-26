@@ -1,0 +1,50 @@
+.section {
+  background: #ffffff;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.list {
+  margin: 1rem 0 0;
+  padding: 0 0 0 1.35rem;
+  color: #20262e;
+  font-size: 1rem;
+  line-height: 1.55;
+  list-style: decimal;
+  list-style-position: outside;
+}
+
+.list li {
+  display: list-item;
+  list-style: decimal;
+}
+
+.list li + li {
+  margin-top: 0.45rem;
+}
+
+.visual {
+  min-width: 0;
+}
+
+.note {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #20262e;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 2rem;
+  }
+}
