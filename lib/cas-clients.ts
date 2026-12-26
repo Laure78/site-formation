@@ -288,12 +288,6 @@ export const CAS_CLIENTS_HUB = {
     "Découvrez comment les entreprises du BTP et de la maîtrise d'œuvre intègrent l'intelligence artificielle dans leur quotidien professionnel grâce à des formations adaptées à leurs métiers.",
   enBref:
     "Laure Olivié et l'équipe d'OFC Création d'Entreprise, organisme de formation certifié Qualiopi, forment les PME du BTP à ChatGPT et Claude, en présentiel en Île-de-France. Chaque cas anonymisé détaille le profil, la problématique, la solution IA déployée et les résultats opérationnels observés.",
-  pointsCommuns: [
-    "Des documents réels : les ateliers s'appuient sur les devis, CR, DCE ou courriers des participants, complétés si besoin par des dossiers d'exercice.",
-    "Une règle d'or : l'IA prépare, le professionnel vérifie et signe.",
-    'Une méthode de prompt unique : CRAFT (Contexte – Rôle – Action – Format – Ton).',
-    'Un livrable par module : prompts, gabarits ou assistant IA réutilisables dès le lendemain.',
-  ] as const,
   filtersTitle: 'Identifiez les usages adaptés à votre métier',
   filtersTitleAccent: 'votre métier',
   pedagogyTitle: 'Une pédagogie ancrée dans vos métiers',
@@ -305,7 +299,7 @@ export const CAS_CLIENTS_HUB = {
   finalCtaFinancement:
     "Formations en présentiel. Prise en charge possible selon l'éligibilité de l'entreprise et l'accord du financeur.",
   ctaSrc: 'cas-clients-hub',
-  dateModified: '2026-12-25',
+  dateModified: '2026-12-26',
 } as const;
 
 export const CAS_CLIENTS: readonly CasClientFiche[] = [

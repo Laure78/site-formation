@@ -3,15 +3,12 @@
 import { useId, useMemo, useState } from 'react';
 import { CasClientHubCard } from '@/components/cas-clients/CasClientHubCard';
 import {
-  CAS_CLIENT_METIER_FILTERS,
   CAS_CLIENT_USAGE_FILTERS,
   filterCasClientHubCards,
   type CasClientHubCardView,
-  type CasClientMetierFilter,
   type CasClientUsageFilter,
 } from '@/lib/cas-clients-hub-presentation';
 
-type MetierValue = CasClientMetierFilter | 'tous';
 type UsageValue = CasClientUsageFilter | 'tous';
 
 type Props = {
@@ -55,20 +52,18 @@ function FilterPill({
 export function CasClientsFilterGrid({ cards, filtersTitle, filtersTitleAccent }: Props) {
   const gridId = useId();
   const statusId = useId();
-  const [metier, setMetier] = useState<MetierValue>('tous');
   const [usage, setUsage] = useState<UsageValue>('tous');
 
   const filtered = useMemo(
-    () => filterCasClientHubCards(cards, metier, usage),
-    [cards, metier, usage],
+    () => filterCasClientHubCards(cards, 'tous', usage),
+    [cards, usage],
   );
 
   const filteredSlugs = useMemo(() => new Set(filtered.map((c) => c.slug)), [filtered]);
-  const filtersActive = metier !== 'tous' || usage !== 'tous';
+  const filtersActive = usage !== 'tous';
   const titleParts = filtersTitle.split(filtersTitleAccent);
 
   const resetFilters = () => {
-    setMetier('tous');
     setUsage('tous');
   };
 
@@ -92,27 +87,6 @@ export function CasClientsFilterGrid({ cards, filtersTitle, filtersTitleAccent }
       </div>
 
       <div className="mt-8 space-y-5">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#475569]">
-            Par métier
-          </p>
-          <div
-            className="mt-3 flex flex-wrap gap-2"
-            role="group"
-            aria-label="Filtrer les cas clients par métier"
-          >
-            {CAS_CLIENT_METIER_FILTERS.map((item) => (
-              <FilterPill
-                key={item.id}
-                label={item.label}
-                active={metier === item.id}
-                controlsId={gridId}
-                onClick={() => setMetier(item.id)}
-              />
-            ))}
-          </div>
-        </div>
-
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#475569]">
             Par usage
@@ -175,7 +149,7 @@ export function CasClientsFilterGrid({ cards, filtersTitle, filtersTitleAccent }
             >
               <CasClientHubCard
                 card={card}
-                priority={metier === 'tous' && usage === 'tous' && index === 0}
+                priority={usage === 'tous' && index === 0}
               />
             </div>
           );

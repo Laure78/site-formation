@@ -10,10 +10,10 @@ export type ContentUpdatedDate = `${number}-${string}-${string}`;
 export const PILLAR_PAGE_CONTENT_UPDATED_AT = {
   '/': '2026-12-25',
   '/formation-ia-btp': '2026-12-25',
-  '/formations': '2026-12-25',
+  '/formations': '2026-12-26',
   '/simulateur-cout-formation-ia-btp': '2026-12-26',
   '/simulateur-roi-formation-ia-btp': '2026-12-25',
-  '/ressources/bibliotheque-skills': '2026-12-25',
+  '/ressources/bibliotheque-skills': '2026-12-26',
   '/formations/ia-batiment-travaux-publics': '2026-12-25',
   '/formation-ia-btp-ile-de-france': '2026-12-21',
   '/formation-ia-construction': '2026-12-21',

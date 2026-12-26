@@ -1,5 +1,5 @@
 import { PublicHeroTitleText } from '@/components/layout/PublicHeroTitle';
-import { ArrowRight, BarChart3, CalendarDays, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CalendarDays } from 'lucide-react';
 import { OFC_CTA_PRIMARY, OFC_CTA_SECONDARY } from '@/lib/ofc-interaction-classes';
 import { CtaVisio } from '@/components/CtaVisio';
 import { PublicHeroFrame } from '@/components/layout/PublicHeroFrame';
@@ -11,24 +11,6 @@ import {
   PUBLIC_HERO_INNER_COMPACT,
   PUBLIC_HERO_LEAD,
 } from '@/lib/public-hero-frame';
-
-const REASSURANCE = [
-  {
-    id: 'qualiopi',
-    label: 'Certifié Qualiopi',
-    Icon: ShieldCheck,
-  },
-  {
-    id: 'idf',
-    label: 'Présentiel · intra en entreprise',
-    Icon: MapPin,
-  },
-  {
-    id: 'pratique',
-    label: '70 % de pratique',
-    Icon: BarChart3,
-  },
-] as const;
 
 export function FormationsCatalogueMaquetteHero() {
   return (
@@ -58,20 +40,6 @@ export function FormationsCatalogueMaquetteHero() {
               className={`${OFC_CTA_SECONDARY} rounded-[8px] border-2 border-[#377CF3] px-6 py-3 text-sm font-semibold text-[#377CF3] shadow-sm hover:bg-[#F8FAFF] md:text-base`}
             />
           </div>
-          <ul
-            className="mt-6 grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:max-w-none"
-            aria-label="Informations clés"
-          >
-            {REASSURANCE.map(({ id, label, Icon }) => (
-              <li
-                key={id}
-                className="flex items-center gap-2.5 rounded-lg border border-[#E2E8F0]/80 bg-[#FAFBFC] px-3 py-2.5 text-xs font-semibold text-[#101936] sm:flex-col sm:items-start sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm"
-              >
-                <Icon className="h-5 w-5 shrink-0 text-[#101936] opacity-90" strokeWidth={1.75} aria-hidden />
-                <span className="leading-snug">{label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </PublicHeroFrame>

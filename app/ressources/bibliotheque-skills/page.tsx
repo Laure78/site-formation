@@ -20,12 +20,7 @@ import {
 } from '@/lib/public-hero-frame';
 import { createPageMetadata, SITE_CONFIG } from '@/lib/seo';
 import { LINKS } from '@/lib/internal-links';
-import {
-  BIBLIOTHEQUE_DISTINCT_SKILLS_COUNT,
-  BIBLIOTHEQUE_DOWNLOADABLE_COUNT,
-  BIBLIOTHEQUE_TUTORIALS_COUNT,
-  LIBRARY_SKILLS,
-} from '@/lib/bibliotheque-skills';
+import { LIBRARY_SKILLS } from '@/lib/bibliotheque-skills';
 import { BIBLIOTHEQUE_SKILLS_FAQ } from '@/lib/bibliotheque-skills/faq';
 import { SKILLS_DOCS_VERIFIED_LABEL } from '@/lib/bibliotheque-skills/verification';
 const PATH = LINKS.bibliothequeSkills;
@@ -88,12 +83,6 @@ const collectionJsonLd = {
   ],
 };
 
-const HERO_STATS = [
-  { value: String(BIBLIOTHEQUE_DISTINCT_SKILLS_COUNT), label: 'Skills métier distincts' },
-  { value: String(BIBLIOTHEQUE_TUTORIALS_COUNT), label: 'Tutoriels disponibles' },
-  { value: String(BIBLIOTHEQUE_DOWNLOADABLE_COUNT), label: 'Fichiers téléchargeables' },
-] as const;
-
 export default function BibliothequeSkillsPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -123,19 +112,6 @@ export default function BibliothequeSkillsPage() {
               Voir les tutoriels Claude et ChatGPT
             </a>
           </div>
-
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-            {HERO_STATS.map(({ value, label }) => (
-              <li key={label} className="rounded-xl border border-slate-100 bg-white px-4 py-3">
-                <p className="font-display text-2xl font-bold text-slate-900">{value}</p>
-                <p className="text-xs text-slate-500">{label}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-xs text-slate-500">
-            Les ressources de cette page sont gratuites. L’utilisation de Claude ou ChatGPT peut
-            dépendre des fonctionnalités de votre abonnement.
-          </p>
         </div>
       </PublicHeroFrame>
 

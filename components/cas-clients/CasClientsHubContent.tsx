@@ -216,12 +216,6 @@ export function CasClientsHubContent() {
               </article>
             ))}
           </RevealGroupShell>
-
-          <ul className="mx-auto mt-10 max-w-3xl list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-slate-700 md:text-base">
-            {CAS_CLIENTS_HUB.pointsCommuns.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
