@@ -10,10 +10,11 @@ export function normalizeTrustLogosPath(pathname: string | null | undefined): st
   return pathname.replace(/\/$/, '') || '/';
 }
 
-/** Pages publiques : le bandeau suit le hero, sauf la veille d’appels d’offres. */
+/** Pages publiques : le bandeau suit le hero, sauf la veille AO et le diagnostic. */
 export function isTrustLogosAfterHeroRoute(pathname: string | null | undefined): boolean {
   if (!shouldShowPublicSiteChrome(pathname)) return false;
   const path = normalizeTrustLogosPath(pathname);
+  if (path === '/diagnostic-ia-btp') return false;
   return path !== '/appels-offres' && !path.startsWith('/appels-offres/');
 }
 

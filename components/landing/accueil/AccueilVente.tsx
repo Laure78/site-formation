@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { CtaDevis } from '@/components/CtaDevis';
 import { CtaVisio } from '@/components/CtaVisio';
 import { AccueilFaqMaquetteList } from './AccueilFaqMaquetteList';
@@ -203,23 +203,44 @@ export function AccueilSimulateurSection() {
 export function AccueilVeilleAoEncart() {
   return (
     <section className={styles.inner} id="accueil-veille-ao" aria-labelledby="accueil-veille-ao-title">
-      <Link href={LINKS.appelsOffres} className={styles.simulateurEncart}>
-        <div>
-          <p className={styles.kicker}>Veille appels d’offres</p>
-          <h2 id="accueil-veille-ao-title">Des appels d’offres BTP. Une veille à partir des avis officiels.</h2>
-          <p>
-            Identifiez les marchés publics de travaux et d’architecture / ingénierie, en Île-de-France
-            et partout en France. Informations indicatives : seul l’avis officiel fait foi.
-          </p>
+      <div className={styles.veilleEncart}>
+        <p className={styles.veilleKicker}>
+          <Search aria-hidden="true" size={16} />
+          Veille appels d’offres
+        </p>
+        <h2 id="accueil-veille-ao-title">Repérez les marchés publics du BTP à partir des avis officiels</h2>
+        <p className={styles.veilleLead}>
+          Travaux, architecture et ingénierie, en Île-de-France et partout en France.
+        </p>
+        <Link
+          href={LINKS.appelsOffres}
+          className={styles.veilleBtn}
+          aria-label="Consulter la veille des appels d'offres BTP"
+        >
+          Consulter la veille
+          <ArrowRight aria-hidden="true" size={18} className={styles.veilleArrow} />
+        </Link>
+        <div className={styles.veillePanel}>
+          <p>Sources officielles</p>
+          <ul>
+            <li>
+              <strong>BOAMP</strong>
+              <span>annonces des marchés publics français</span>
+            </li>
+            <li>
+              <strong>TED</strong>
+              <span>marchés publics européens</span>
+            </li>
+            <li>
+              <strong>DECP</strong>
+              <span>données des marchés déjà attribués</span>
+            </li>
+          </ul>
         </div>
-        <span className={styles.simulateurEncartCta}>
-          <span>Sources : BOAMP, TED, DECP</span>
-          <span className={styles.featuredCta}>
-            Consulter la veille
-            <ArrowRight aria-hidden size={18} />
-          </span>
-        </span>
-      </Link>
+        <p className={styles.veilleMention}>
+          Informations indicatives : seul l’avis officiel fait foi.
+        </p>
+      </div>
     </section>
   );
 }
