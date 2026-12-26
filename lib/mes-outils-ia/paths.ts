@@ -1,10 +1,11 @@
 /**
- * Chemins de la plateforme privée de présentation des outils IA BTP.
+ * Chemins de la page de présentation des outils IA BTP.
  * Module sans dépendance serveur — utilisable côté client.
  */
 
 export const MES_OUTILS_IA_PATH = '/mes-outils-ia' as const;
 export const MES_OUTILS_IA_ADMIN_PATH = '/admin/mes-outils-ia' as const;
+export const MES_OUTILS_IA_PUBLIC_URL = 'https://www.laureolivie.fr/mes-outils-ia' as const;
 
 export function normalizePathname(pathname: string): string {
   const path = pathname.split('?')[0]?.split('#')[0] ?? pathname;
@@ -23,20 +24,6 @@ export function isMesOutilsIaAdminPath(pathname: string | null | undefined): boo
   const path = normalizePathname(pathname);
   return path === MES_OUTILS_IA_ADMIN_PATH || path.startsWith(`${MES_OUTILS_IA_ADMIN_PATH}/`);
 }
-
-/** Intention de connexion propriétaire (page privée ou admin). */
-export function isOwnerPrivateNextPath(next: string | null | undefined): boolean {
-  if (!next) return false;
-  const pathname = normalizePathname(next);
-  return (
-    isMesOutilsIaPath(pathname) ||
-    pathname === '/admin' ||
-    pathname.startsWith('/admin/')
-  );
-}
-
-export const MES_OUTILS_IA_LOGIN_HREF =
-  `/auth/connexion?portal=admin&next=${encodeURIComponent(MES_OUTILS_IA_PATH)}` as const;
 
 export const MES_OUTILS_IA_PRIVACY_HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow, nosnippet',

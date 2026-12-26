@@ -8,7 +8,7 @@ export const fetchCache = 'force-no-store';
 export const metadata: Metadata = {
   title: 'Mes outils IA pour le BTP',
   description:
-    'Plateforme privée de présentation des outils numériques et applications IA BTP de Laure Olivié.',
+    'Page de présentation non indexée des outils numériques et applications IA BTP de Laure Olivié.',
   robots: {
     index: false,
     follow: false,

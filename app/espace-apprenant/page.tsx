@@ -12,7 +12,7 @@ import { lmsSupportsLibraryHref } from '@/lib/lms-supports-display';
 export default async function EspaceApprenantPage({
   searchParams,
 }: {
-  searchParams: Promise<{ admin?: string; outils?: string }>;
+  searchParams: Promise<{ admin?: string }>;
 }) {
   const supabase = await createClient();
   const {
@@ -23,7 +23,6 @@ export default async function EspaceApprenantPage({
 
   const params = await searchParams;
   const adminDenied = params.admin === 'denied';
-  const outilsDenied = params.outils === 'denied';
 
   const profile = await getProfile(user.id);
   const formations = await getApprenantFormations(user.id);
@@ -47,14 +46,6 @@ export default async function EspaceApprenantPage({
           role="status"
         >
           Accès administrateur refusé pour ce compte. Vous êtes sur l’espace apprenant.
-        </div>
-      ) : null}
-      {outilsDenied ? (
-        <div
-          className="mx-auto mb-6 max-w-4xl rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-          role="status"
-        >
-          Cette plateforme privée est réservée au compte propriétaire.
         </div>
       ) : null}
       <div className="mx-auto mb-5 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">

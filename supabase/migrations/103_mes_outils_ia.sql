@@ -58,7 +58,7 @@ insert into public.mes_outils_ia (
   'Connexion à la plateforme de formation IA BTP, espace apprenant',
   'graduation-cap',
   '["Espace apprenant","Espace formateur","Supports pédagogiques","Exercices pratiques","Suivi des formations"]'::jsonb,
-  '[{"label":"Connexion formateur","href":"https://www.laureolivie.fr/espace-formateurs/connexion"},{"label":"Connexion administrateur","href":"https://www.laureolivie.fr/acces-admin"}]'::jsonb,
+  '[]'::jsonb,
   20,
   true,
   'Accéder à la plateforme'

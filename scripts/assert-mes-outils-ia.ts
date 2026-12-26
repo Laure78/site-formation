@@ -1,11 +1,11 @@
 /**
- * Contrôles bloquants — plateforme privée /mes-outils-ia
+ * Contrôles bloquants — page partageable /mes-outils-ia
  * Usage : npx tsx scripts/assert-mes-outils-ia.ts
  */
 import assert from 'node:assert/strict';
-import { canAccessAdmin, canAccessOrganisation, resolvePostAuthPath } from '../lib/admin-access';
+import { resolvePostAuthPath } from '../lib/admin-access';
 import { MES_OUTILS_IA_DEFAULTS } from '../lib/mes-outils-ia/catalog';
-import { isMesOutilsIaPath, isOwnerPrivateNextPath } from '../lib/mes-outils-ia/paths';
+import { isMesOutilsIaPath, MES_OUTILS_IA_PUBLIC_URL } from '../lib/mes-outils-ia/paths';
 import { isSafeOutilUrl, validateOutilInput } from '../lib/mes-outils-ia/validate';
 import { PRIVATE_DISALLOW, buildRobotsTxt } from '../lib/robots-txt';
 import { canonicalizePublicHref } from '../lib/site-search/href';
@@ -14,23 +14,19 @@ import { needsSupabaseSession } from '../lib/middleware/public-marketing-paths';
 
 assert.equal(isMesOutilsIaPath('/mes-outils-ia'), true);
 assert.equal(isMesOutilsIaPath('/mes-outils-ia/'), true);
-assert.equal(isOwnerPrivateNextPath('/mes-outils-ia'), true);
+assert.equal(MES_OUTILS_IA_PUBLIC_URL, 'https://www.laureolivie.fr/mes-outils-ia');
 assert.equal(shouldShowPublicSiteChrome('/mes-outils-ia'), false);
-assert.equal(needsSupabaseSession('/mes-outils-ia'), true);
-
-assert.equal(canAccessOrganisation({ role: 'apprenant' }, 'contact@laureolivie.fr'), false);
-assert.equal(canAccessOrganisation({ role: 'formateur' }, 'formateur@example.com'), false);
-assert.equal(canAccessAdmin({ role: 'formateur' }, 'formateur@example.com'), true);
+assert.equal(needsSupabaseSession('/mes-outils-ia'), false);
 
 assert.equal(
   resolvePostAuthPath('/mes-outils-ia', { role: 'apprenant' }, 'stagiaire@example.com'),
-  '/espace-apprenant',
-  'apprenant next=/mes-outils-ia → espace apprenant'
+  '/mes-outils-ia',
+  'apprenant next=/mes-outils-ia → page partageable'
 );
 assert.equal(
   resolvePostAuthPath('/mes-outils-ia', { role: 'formateur' }, 'formateur@example.com'),
-  '/admin',
-  'formateur next=/mes-outils-ia → /admin (accès plateforme refusé ensuite)'
+  '/mes-outils-ia',
+  'formateur next=/mes-outils-ia → page partageable'
 );
 
 const robots = buildRobotsTxt();

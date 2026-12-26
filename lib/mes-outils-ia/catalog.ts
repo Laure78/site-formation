@@ -76,16 +76,7 @@ export const MES_OUTILS_IA_DEFAULTS: readonly MesOutilIa[] = [
     sortOrder: 20,
     isActive: true,
     ctaLabel: 'Accéder à la plateforme',
-    secondaryLinks: [
-      {
-        label: 'Connexion formateur',
-        href: 'https://www.laureolivie.fr/espace-formateurs/connexion',
-      },
-      {
-        label: 'Connexion administrateur',
-        href: 'https://www.laureolivie.fr/acces-admin',
-      },
-    ],
+    secondaryLinks: [],
   },
   {
     id: 'applications-metier-btp',

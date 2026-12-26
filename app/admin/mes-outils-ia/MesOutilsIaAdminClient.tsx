@@ -111,7 +111,7 @@ export function MesOutilsIaAdminClient({
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">Mes outils IA</h1>
           <p className="mt-1 text-slate-600">
-            Catalogue privé de présentation — visible uniquement après connexion propriétaire.
+            Catalogue de la page partageable — hors indexation, accessible via le lien direct.
           </p>
         </div>
         <Link

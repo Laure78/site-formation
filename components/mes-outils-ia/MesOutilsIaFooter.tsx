@@ -40,7 +40,7 @@ export function MesOutilsIaFooter({ presentation }: { presentation: boolean }) {
               <a
                 href={SITE.social.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 aria-label={LINKEDIN_PROFILE_ARIA.footer}
                 className="hover:underline"
               >

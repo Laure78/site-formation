@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Lock, Maximize2, Minimize2, Presentation } from 'lucide-react';
+import { Maximize2, Minimize2, Presentation } from 'lucide-react';
+import { CopyLinkButton } from '@/components/mes-outils-ia/CopyLinkButton';
 import { MesOutilsIaCard } from '@/components/mes-outils-ia/MesOutilsIaCard';
 import { MesOutilsIaFooter } from '@/components/mes-outils-ia/MesOutilsIaFooter';
 import type { MesOutilIa } from '@/lib/mes-outils-ia/catalog';
-import { MES_OUTILS_IA_ADMIN_PATH } from '@/lib/mes-outils-ia/paths';
+import { MES_OUTILS_IA_PUBLIC_URL } from '@/lib/mes-outils-ia/paths';
 import { SITE_BRAND_LOGO, SITE_BRAND_LOGO_IMAGE_CLASS, SITE_LOGO_TITLE } from '@/lib/photos';
 
 export function MesOutilsIaShell({ outils }: { outils: MesOutilIa[] }) {
@@ -57,7 +58,7 @@ export function MesOutilsIaShell({ outils }: { outils: MesOutilIa[] }) {
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#21252C]">
       <header className="border-b border-[#F2F2F2] bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/" className="shrink-0" title={SITE_LOGO_TITLE}>
             <Image
               src={SITE_BRAND_LOGO.src}
@@ -71,9 +72,8 @@ export function MesOutilsIaShell({ outils }: { outils: MesOutilIa[] }) {
 
           <div className="flex items-center gap-2 sm:gap-3">
             {presentation ? null : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F2F2] px-3 py-1.5 text-xs font-semibold text-[#21252C]">
-                <Lock size={14} strokeWidth={1.75} aria-hidden />
-                Accès privé
+              <span className="hidden rounded-full bg-[#F2F2F2] px-3 py-1.5 text-xs font-semibold text-[#21252C] sm:inline-flex">
+                Lien non public
               </span>
             )}
             {presentation ? (
@@ -100,12 +100,7 @@ export function MesOutilsIaShell({ outils }: { outils: MesOutilIa[] }) {
               </>
             ) : (
               <>
-                <Link
-                  href={MES_OUTILS_IA_ADMIN_PATH}
-                  className="hidden min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-[#565B62] hover:text-[#377CF3] sm:inline-flex"
-                >
-                  Gérer les outils
-                </Link>
+                <CopyLinkButton url={MES_OUTILS_IA_PUBLIC_URL} label="cette page" />
                 <button
                   type="button"
                   onClick={enterPresentation}

@@ -52,7 +52,7 @@ export function MesOutilsIaCard({
                 <a
                   href={link.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="font-medium text-[#377CF3] underline-offset-2 hover:underline"
                 >
                   {link.label}
@@ -66,7 +66,7 @@ export function MesOutilsIaCard({
           <a
             href={outil.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2D66D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
           >
             {outil.ctaLabel}

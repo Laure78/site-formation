@@ -1,7 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getProfile, isAdmin, type Profile, type UserRole } from '@/lib/auth';
-import { isMesOutilsIaPath } from '@/lib/mes-outils-ia/paths';
 import { sanitizeInternalPath } from '@/lib/sanitize-internal-path';
 
 export { sanitizeInternalPath };
@@ -120,8 +119,6 @@ export function resolvePostAuthPath(
       if (extranetOk || adminOk) return safeNext;
     } else if (isEspaceApprenantPath(pathname)) {
       return safeNext;
-    } else if (isMesOutilsIaPath(pathname)) {
-      if (canAccessOrganisation(profile, email)) return safeNext;
     } else {
       return safeNext;
     }

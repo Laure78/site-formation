@@ -6,11 +6,10 @@ import { DashboardCharts } from './DashboardCharts';
 export default async function AdminDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ organisation?: string; outils?: string }>;
+  searchParams: Promise<{ organisation?: string }>;
 }) {
   const params = await searchParams;
   const organisationDenied = params.organisation === 'denied';
-  const outilsDenied = params.outils === 'denied';
   const supabase = await createClient();
 
   const [
@@ -100,14 +99,6 @@ export default async function AdminDashboardPage({
         >
           Accès à <strong>Organisation</strong> réservé aux administrateurs (rôle admin + email
           autorisé). Les comptes formateur n’y ont pas accès.
-        </div>
-      ) : null}
-      {outilsDenied ? (
-        <div
-          className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-          role="status"
-        >
-          La plateforme privée <strong>Mes outils IA</strong> est réservée au compte propriétaire.
         </div>
       ) : null}
       <h1 className="font-display text-2xl font-bold text-slate-900">Dashboard</h1>

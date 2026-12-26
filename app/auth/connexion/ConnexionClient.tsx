@@ -21,9 +21,7 @@ function isAdminNextPath(next: string | null | undefined): boolean {
   const pathname = next.split('?')[0] ?? next;
   return (
     pathname === '/admin' ||
-    pathname.startsWith('/admin/') ||
-    pathname === '/mes-outils-ia' ||
-    pathname.startsWith('/mes-outils-ia/')
+    pathname.startsWith('/admin/')
   );
 }
 

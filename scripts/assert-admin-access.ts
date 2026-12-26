@@ -90,13 +90,13 @@ assert.equal(isAdminOnlyPath('/api/admin/apprenants'), true);
 assert.equal(isAdminOnlyPath('/espace-apprenant'), false);
 assert.equal(
   resolvePostAuthPath('/mes-outils-ia', { role: 'apprenant' }, 'stagiaire@example.com'),
-  '/espace-apprenant',
-  'apprenant next=/mes-outils-ia → espace apprenant'
+  '/mes-outils-ia',
+  'apprenant next=/mes-outils-ia → page partageable'
 );
 assert.equal(
   resolvePostAuthPath('/mes-outils-ia', { role: 'admin' }, adminEmail),
   '/mes-outils-ia',
-  'propriétaire next=/mes-outils-ia → plateforme privée'
+  'admin next=/mes-outils-ia → page partageable'
 );
 
 // --- Redirections selon rôle ---

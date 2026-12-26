@@ -64,13 +64,23 @@ async function fetchRows(): Promise<MesOutilIaRow[] | null> {
   }
 }
 
-/** Catalogue affiché sur la plateforme privée (outils actifs uniquement). */
+/** Catalogue affiché sur la page partageable (outils actifs uniquement). */
 export async function listActiveMesOutilsIa(): Promise<MesOutilIa[]> {
   const rows = await fetchRows();
   if (!rows || rows.length === 0) {
     return defaultsSorted().filter((outil) => outil.isActive);
   }
-  return rows.map(mapRow).filter((outil) => outil.isActive);
+  return rows
+    .map(mapRow)
+    .filter((outil) => outil.isActive)
+    .map((outil) => ({
+      ...outil,
+      secondaryLinks: outil.secondaryLinks.filter(
+        (link) =>
+          !link.href.includes('/acces-admin') &&
+          !link.href.includes('/espace-formateurs/connexion')
+      ),
+    }));
 }
 
 /** Catalogue complet pour l’administration propriétaire. */

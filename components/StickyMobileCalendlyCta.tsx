@@ -5,12 +5,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { CtaVisio } from '@/components/CtaVisio';
 import { CONTACT } from '@/lib/constants';
 import { LINKS } from '@/lib/internal-links';
+import { isMesOutilsIaPath } from '@/lib/mes-outils-ia/paths';
 import { shouldShowStickyMobileCalendlyBar } from '@/lib/sticky-mobile-calendly-path';
 
 /** Bandeau fixe mobile — Appeler + rendez-vous découverte (après le hero). */
 export function StickyMobileCalendlyCta() {
   const pathname = usePathname();
-  const eligible = useMemo(() => shouldShowStickyMobileCalendlyBar(pathname), [pathname]);
+  const eligible = useMemo(
+    () => shouldShowStickyMobileCalendlyBar(pathname) && !isMesOutilsIaPath(pathname),
+    [pathname]
+  );
   const isHome = pathname === '/';
   const isFormateurs = pathname === LINKS.formateurs;
   const visioSrc = isFormateurs ? 'formateurs-sticky-mobile' : 'sticky-mobile-bar';
