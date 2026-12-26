@@ -4,8 +4,10 @@ import { ExternalLinkAnchor } from '@/components/ExternalLink';
 import { FooterCookieButton } from '@/components/FooterCookieButton';
 import { FooterVisibility } from '@/components/FooterVisibility';
 import { QualiopiBadge } from '@/components/QualiopiLogo';
+import { LOGO_ACTIVATEUR_FRANCE_NUM } from '@/lib/client-logos';
 import { QUALIOPI_LEGAL } from '@/lib/qualiopi-legal';
 import { SITE } from '@/lib/site';
+import { SITE_FRANCE_NUM_ACTIVATEUR_URL } from '@/lib/site-config';
 import {
   PHOTOS,
   SITE_LOGO_ALT,
@@ -159,13 +161,32 @@ function FooterIdentity() {
           </ExternalLinkAnchor>
         </li>
       </ul>
-      <a
-        href={QUALIOPI_LEGAL.certificatPdfHref}
-        className="site-footer-qualiopi focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8BB4F8]"
-        title={QUALIOPI_LEGAL.certificatPdfLabel}
-      >
-        <QualiopiBadge size="lg" className="block w-full max-w-full" />
-      </a>
+      <div className="site-footer-badges">
+        <a
+          href={QUALIOPI_LEGAL.certificatPdfHref}
+          className="site-footer-qualiopi focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8BB4F8]"
+          title={QUALIOPI_LEGAL.certificatPdfLabel}
+        >
+          <QualiopiBadge size="lg" className="block w-full max-w-full" />
+        </a>
+        <ExternalLinkAnchor
+          href={SITE_FRANCE_NUM_ACTIVATEUR_URL}
+          className="site-footer-france-num focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8BB4F8]"
+          title="Fiche Activateur France Num — Laure Olivié"
+          aria-label="Fiche Activateur France Num — Laure Olivié"
+        >
+          <Image
+            src={LOGO_ACTIVATEUR_FRANCE_NUM.src}
+            alt={LOGO_ACTIVATEUR_FRANCE_NUM.alt}
+            width={LOGO_ACTIVATEUR_FRANCE_NUM.width}
+            height={LOGO_ACTIVATEUR_FRANCE_NUM.height}
+            className="h-auto w-auto object-contain"
+            sizes="132px"
+            loading="lazy"
+          />
+          <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
+        </ExternalLinkAnchor>
+      </div>
     </div>
   );
 }
