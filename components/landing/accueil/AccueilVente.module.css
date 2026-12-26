@@ -74,15 +74,6 @@
   text-transform: uppercase;
   margin: 0 0 .65rem;
 }
-.accroche {
-  margin: 0 0 .55rem;
-  max-width: 36ch;
-  font-size: 1.05rem;
-  font-weight: 650;
-  line-height: 1.35;
-  color: var(--ink);
-  text-wrap: balance;
-}
 .casIntro { margin: .55rem 0 0; max-width: 62ch; }
 .casResultat {
   margin: 0 0 .85rem;

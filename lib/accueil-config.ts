@@ -48,9 +48,6 @@ export const ACCUEIL_HERO_EYEBROW = 'En présentiel · BTP et maîtrise d’œuv
 
 export const ACCUEIL_HERO_GEO = siteMentionGeographiqueIntra();
 
-/** Accroche au-dessus du H1 — ancien titre de l’accueil. */
-export const ACCUEIL_HERO_ACCROCHE = 'Des équipes du BTP. Une formation IA concrète.' as const;
-
 export const ACCUEIL_HERO_H1 =
   'La formation IA des équipes du BTP et de la maîtrise d’œuvre' as const;
 

@@ -8,7 +8,6 @@ import { HeroReassuranceBanner } from '@/components/landing/HeroReassuranceBanne
 import { LINKS } from '@/lib/internal-links';
 import {
   ACCUEIL_CAS_CLIENT_SLUGS,
-  ACCUEIL_HERO_ACCROCHE,
   ACCUEIL_HERO_EYEBROW,
   ACCUEIL_HERO_GEO,
   ACCUEIL_HERO_H1,
@@ -34,7 +33,6 @@ export function AccueilHeroSection() {
         <div className={styles.heroGrid}>
           <div>
             <p className={styles.kicker}>{ACCUEIL_HERO_EYEBROW}</p>
-            <p className={styles.accroche}>{ACCUEIL_HERO_ACCROCHE}</p>
             <h1 id="titre-accueil">
               <PublicHeroTitleText title={ACCUEIL_HERO_H1} />
             </h1>
