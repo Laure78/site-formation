@@ -13,8 +13,9 @@ function applyPrivacyHeaders(response: NextResponse): NextResponse {
 }
 
 /**
- * Page partageable `/mes-outils-ia` : accessible sans compte,
+ * Page partageable `/mes-outils-ia-btp` : accessible sans compte,
  * mais non indexée (noindex, nofollow, no-store).
+ * L’ancien chemin `/mes-outils-ia` reste couvert pendant la redirection 301.
  */
 export function applyMesOutilsIaPrivacyHeaders(
   request: NextRequest

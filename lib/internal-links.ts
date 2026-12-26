@@ -480,7 +480,8 @@ export const LINKS = {
   diagnostic: '/diagnostic-ia-btp',
   outilsIaBtp: '/outils-ia-btp',
   /** Page de présentation des outils IA — hors SEO, lien partageable non indexé */
-  mesOutilsIa: '/mes-outils-ia',
+  mesOutilsIa: '/mes-outils-ia-btp',
+  mesOutilsIaDiagnostic: '/mes-outils-ia-btp/diagnostic',
   adminMesOutilsIa: '/admin/mes-outils-ia',
   /** Sélecteur interactif — cas d'usage IA par métier BTP */
   casUsageIaMetierBtp: '/outils/cas-usage-ia-btp',

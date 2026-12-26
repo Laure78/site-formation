@@ -99,7 +99,7 @@ function isStepValid(step: number, answers: DiagnosticAnswers): boolean {
   }
 }
 
-export function DiagnosticIABTPWizard() {
+export function DiagnosticIABTPWizard({ embedded = false }: { embedded?: boolean }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<DiagnosticAnswers>({ tasks: [] });
   const [phase, setPhase] = useState<'questions' | 'results' | 'submitted'>('questions');
@@ -467,18 +467,26 @@ export function DiagnosticIABTPWizard() {
   );
 
   return (
-    <div className="py-8 md:py-12">
+    <div className={embedded ? 'py-2 md:py-4' : 'py-8 md:py-12'}>
       <div className="text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#377CF3]">
           Diagnostic IA BTP gratuit
         </p>
-        <h1 className={PUBLIC_HERO_H1}>
-          {phase === 'questions' ? (
-            <PublicHeroTitleText title="Un diagnostic IA BTP. Des tâches prioritaires à identifier." />
-          ) : (
-            <PublicHeroTitleText title="Votre diagnostic IA BTP. Des pistes concrètes pour votre entreprise." />
-          )}
-        </h1>
+        {embedded ? (
+          <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#21252C] sm:text-4xl">
+            {phase === 'questions'
+              ? 'Un diagnostic IA BTP. Des tâches prioritaires à identifier.'
+              : 'Votre diagnostic IA BTP. Des pistes concrètes pour votre entreprise.'}
+          </h1>
+        ) : (
+          <h1 className={PUBLIC_HERO_H1}>
+            {phase === 'questions' ? (
+              <PublicHeroTitleText title="Un diagnostic IA BTP. Des tâches prioritaires à identifier." />
+            ) : (
+              <PublicHeroTitleText title="Votre diagnostic IA BTP. Des pistes concrètes pour votre entreprise." />
+            )}
+          </h1>
+        )}
         {phase === 'questions' ? (
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 md:text-base">
             Neuf questions pour identifier les tâches à fort potentiel : devis, DCE, chantier,

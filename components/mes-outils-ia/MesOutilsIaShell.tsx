@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Maximize2, Minimize2, Presentation } from 'lucide-react';
@@ -8,10 +8,16 @@ import { CopyLinkButton } from '@/components/mes-outils-ia/CopyLinkButton';
 import { MesOutilsIaCard } from '@/components/mes-outils-ia/MesOutilsIaCard';
 import { MesOutilsIaFooter } from '@/components/mes-outils-ia/MesOutilsIaFooter';
 import type { MesOutilIa } from '@/lib/mes-outils-ia/catalog';
-import { MES_OUTILS_IA_PUBLIC_URL } from '@/lib/mes-outils-ia/paths';
+import { MES_OUTILS_IA_PATH, MES_OUTILS_IA_PUBLIC_URL } from '@/lib/mes-outils-ia/paths';
 import { SITE_BRAND_LOGO, SITE_BRAND_LOGO_IMAGE_CLASS, SITE_LOGO_TITLE } from '@/lib/photos';
 
-export function MesOutilsIaShell({ outils }: { outils: MesOutilIa[] }) {
+export function MesOutilsIaShell({
+  outils,
+  children,
+}: {
+  outils?: MesOutilIa[];
+  children?: ReactNode;
+}) {
   const [presentation, setPresentation] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -116,25 +122,44 @@ export function MesOutilsIaShell({ outils }: { outils: MesOutilIa[] }) {
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div className={presentation ? 'mb-8 max-w-3xl' : 'mb-8 max-w-3xl lg:mb-10'}>
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[#21252C] sm:text-4xl lg:text-[2.75rem]">
-            Mes <span className="text-[#377CF3]">outils IA</span> pour le BTP
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#565B62] sm:text-lg">
-            Des applications concrètes pour rechercher des marchés, se former et gérer ses chantiers.
-          </p>
-        </div>
-
-        {outils.length === 0 ? (
-          <p className="rounded-[24px] bg-[#F2F2F2] px-6 py-10 text-[#565B62]">
-            Aucun outil actif pour le moment.
-          </p>
+        {children ? (
+          <>
+            {presentation ? null : (
+              <p className="mb-4">
+                <Link
+                  href={MES_OUTILS_IA_PATH}
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[#377CF3] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                >
+                  ← Retour aux outils IA BTP
+                </Link>
+              </p>
+            )}
+            {children}
+          </>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {outils.map((outil) => (
-              <MesOutilsIaCard key={outil.id} outil={outil} presentation={presentation} />
-            ))}
-          </div>
+          <>
+            <div className={presentation ? 'mb-8 max-w-3xl' : 'mb-8 max-w-3xl lg:mb-10'}>
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[#21252C] sm:text-4xl lg:text-[2.75rem]">
+                Mes <span className="text-[#377CF3]">outils IA</span> pour le BTP
+              </h1>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#565B62] sm:text-lg">
+                Un diagnostic pour identifier vos tâches prioritaires, puis des applications pour
+                rechercher des marchés, se former et gérer ses chantiers.
+              </p>
+            </div>
+
+            {!outils || outils.length === 0 ? (
+              <p className="rounded-[24px] bg-[#F2F2F2] px-6 py-10 text-[#565B62]">
+                Aucun outil actif pour le moment.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {outils.map((outil) => (
+                  <MesOutilsIaCard key={outil.id} outil={outil} presentation={presentation} />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </main>
 

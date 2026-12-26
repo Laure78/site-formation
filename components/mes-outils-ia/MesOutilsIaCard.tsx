@@ -1,8 +1,14 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { CopyLinkButton } from '@/components/mes-outils-ia/CopyLinkButton';
 import { MesOutilsIaIconMark } from '@/components/mes-outils-ia/MesOutilsIaIcons';
 import type { MesOutilIa } from '@/lib/mes-outils-ia/catalog';
+import {
+  MES_OUTILS_IA_DIAGNOSTIC_PATH,
+  MES_OUTILS_IA_DIAGNOSTIC_PUBLIC_URL,
+  isMesOutilsIaDiagnosticTool,
+} from '@/lib/mes-outils-ia/paths';
 
 export function MesOutilsIaCard({
   outil,
@@ -63,15 +69,33 @@ export function MesOutilsIaCard({
         ) : null}
 
         <div className="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
-          <a
-            href={outil.url}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2D66D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
-          >
-            {outil.ctaLabel}
-          </a>
-          {presentation ? null : <CopyLinkButton url={outil.url} label={outil.name} />}
+          {isMesOutilsIaDiagnosticTool(outil) ? (
+            <Link
+              href={MES_OUTILS_IA_DIAGNOSTIC_PATH}
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2D66D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            >
+              {outil.ctaLabel}
+            </Link>
+          ) : (
+            <a
+              href={outil.url}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[#377CF3] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2D66D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+            >
+              {outil.ctaLabel}
+            </a>
+          )}
+          {presentation ? null : (
+            <CopyLinkButton
+              url={
+                isMesOutilsIaDiagnosticTool(outil)
+                  ? MES_OUTILS_IA_DIAGNOSTIC_PUBLIC_URL
+                  : outil.url
+              }
+              label={outil.name}
+            />
+          )}
         </div>
       </div>
     </article>

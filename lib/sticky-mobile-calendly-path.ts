@@ -9,6 +9,7 @@ const HIDDEN_PREFIXES = [
   '/espace-formateurs',
   '/acces-admin',
   '/invitation',
+  '/mes-outils-ia-btp',
   '/mes-outils-ia',
 ] as const;
 

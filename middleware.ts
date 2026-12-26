@@ -5,6 +5,7 @@ import { nextWithPathname, withPathnameHeader } from '@/lib/middleware/pathname-
 import { needsSupabaseSession } from '@/lib/middleware/public-marketing-paths';
 import { blockDevApiInProduction, enforceAdminAccess } from '@/lib/middleware/admin-guard';
 import { applyMesOutilsIaPrivacyHeaders } from '@/lib/middleware/mes-outils-ia-guard';
+import { MES_OUTILS_IA_LEGACY_PATH, MES_OUTILS_IA_PATH } from '@/lib/mes-outils-ia/paths';
 import { isFormationPathPublished } from '@/lib/formation-catalogue-visibility';
 import { LINKS } from '@/lib/internal-links';
 import { formationsCatalogueHasNonIndexableQuery } from '@/lib/catalogue-filter-url';
@@ -32,7 +33,16 @@ export async function middleware(request: NextRequest) {
     if (adminGuard) return adminGuard;
   }
 
-  if (pathname === '/mes-outils-ia' || pathname.startsWith('/mes-outils-ia/')) {
+  if (
+    pathname === MES_OUTILS_IA_LEGACY_PATH ||
+    pathname.startsWith(`${MES_OUTILS_IA_LEGACY_PATH}/`)
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.replace(MES_OUTILS_IA_LEGACY_PATH, MES_OUTILS_IA_PATH);
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (pathname === MES_OUTILS_IA_PATH || pathname.startsWith(`${MES_OUTILS_IA_PATH}/`)) {
     const outilsPrivacy = applyMesOutilsIaPrivacyHeaders(request);
     if (outilsPrivacy) return outilsPrivacy;
   }

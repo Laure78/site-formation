@@ -187,6 +187,26 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/mes-outils-ia-btp',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, no-cache, must-revalidate' },
+          { key: 'Pragma', value: 'no-cache' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, nosnippet' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
+      {
+        source: '/mes-outils-ia-btp/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, no-cache, must-revalidate' },
+          { key: 'Pragma', value: 'no-cache' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, nosnippet' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
+      {
         source: '/mes-outils-ia',
         headers: [
           { key: 'Cache-Control', value: 'private, no-store, no-cache, must-revalidate' },
@@ -265,6 +285,16 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         has: [{ type: 'host', value: 'laureolivie.fr' }],
         destination: 'https://www.laureolivie.fr/:path*',
+        permanent: true,
+      },
+      {
+        source: '/mes-outils-ia',
+        destination: '/mes-outils-ia-btp',
+        permanent: true,
+      },
+      {
+        source: '/mes-outils-ia/:path*',
+        destination: '/mes-outils-ia-btp/:path*',
         permanent: true,
       },
       {

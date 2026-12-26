@@ -221,12 +221,13 @@ const SITEMAP_EXCLUDED_LOW_VALUE_PATHS = new Set<string>([
  * Préfixes exclus du sitemap : toute URL commençant par l'un de ces préfixes
  * est filtrée (ex. /cours/* — canonical redirigé vers les fiches catalogue).
  */
-const SITEMAP_EXCLUDED_PREFIXES = ['/cours/', '/mes-outils-ia'] as const;
+const SITEMAP_EXCLUDED_PREFIXES = ['/cours/', '/mes-outils-ia-btp', '/mes-outils-ia'] as const;
 
 /** Pages noindex exclues du sitemap. */
 const SITEMAP_NOINDEX_PATHS = new Set<string>([
   '/communaute-formateurs',
   '/formations/plateforme',
+  '/mes-outils-ia-btp',
   '/mes-outils-ia',
 ]);
 

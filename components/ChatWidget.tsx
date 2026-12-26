@@ -10,7 +10,7 @@ import { SUGGESTED_QUESTIONS } from '@/lib/agent/suggestions';
 import { LINKS } from '@/lib/internal-links';
 import { SITE_CONFIG } from '@/lib/seo';
 
-const HIDDEN_PREFIXES = ['/admin', '/auth', '/acces-admin', '/mes-outils-ia'] as const;
+const HIDDEN_PREFIXES = ['/admin', '/auth', '/acces-admin', '/mes-outils-ia-btp', '/mes-outils-ia'] as const;
 
 const BOTTOM_OVERLAY_LABELS = [
   'Contact rapide',
