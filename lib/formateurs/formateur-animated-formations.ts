@@ -37,7 +37,7 @@ export function getFormateurFormationsSectionAnchor(
   return FORMATIONS_SECTION_ANCHOR[formateurId];
 }
 
-/** Modules explicitement affectés (`moduleCodes`) — inclut ouverture 2027. */
+/** Modules explicitement affectés (`moduleCodes`) — inclut modules sur programmation. */
 export function getFormateurExplicitModuleLinks(
   formateur: FormateurProfile,
 ): readonly FormateurModuleLink[] {

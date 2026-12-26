@@ -119,7 +119,7 @@ export function AccueilDeuxOffresSection() {
                 <h3 className="font-display text-lg font-bold text-[#081A3D]">
                   Parcours métiers BTP avec l&apos;IA
                 </h3>
-                <AccueilMaquettePill variant="violet">Ouverture 2027</AccueilMaquettePill>
+                <AccueilMaquettePill variant="violet">Sur programmation</AccueilMaquettePill>
               </div>
               <div className="mt-3 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
                 <div className="min-w-0">

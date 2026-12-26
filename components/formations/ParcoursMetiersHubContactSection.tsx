@@ -6,10 +6,10 @@ import { PARCOURS_CONTACT_HEADINGS } from '@/lib/catalogue-2027/parcours-contact
 import { useParcoursHubContact } from './parcours-hub-contact-context';
 
 const HUB_PROGRAMME_MESSAGE =
-  'Demande : programme d’un ou plusieurs parcours métiers du catalogue 2027.\nMerci de préciser le métier visé (dirigeant, affaires, conduite de travaux, gestion, référent IA) et les modules ou parcours complets concernés.';
+  'Demande : programme d’un ou plusieurs parcours métiers.\nMerci de préciser le métier visé (dirigeant, affaires, conduite de travaux, gestion, référent IA) et les modules ou parcours complets concernés.';
 
 const HUB_DEVIS_MESSAGE =
-  'Demande de devis — parcours métiers BTP.\nMerci de préciser le parcours, les modules retenus, l’effectif, le format session collective ou intra et la période souhaitée (2027 ou ultérieure).';
+  'Demande de devis — parcours métiers BTP.\nMerci de préciser le parcours, les modules retenus, l’effectif, le format session collective ou intra et la période souhaitée.';
 
 export function ParcoursMetiersHubContactSection() {
   const { formIntent, contactObjet } = useParcoursHubContact();
@@ -19,7 +19,7 @@ export function ParcoursMetiersHubContactSection() {
   return (
     <FormationsContact2027
       key={formIntent}
-      formationHint="Parcours métiers BTP — catalogue 2027"
+      formationHint="Parcours métiers BTP"
       initialObjet={contactObjet}
       initialMetier={PARCOURS_HUB_CONTACT_COPY.participantRoleDefault}
       initialMessage={initialMessage}

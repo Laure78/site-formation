@@ -462,7 +462,7 @@ export const CATALOGUE_POSITIONNEMENT = {
   differentiators: [
     'Parcours par métier pour les PME du BTP',
     'Présentiel en Île-de-France',
-    'Modules disponibles et ouverture 2027 explicites',
+    'Modules et parcours sur programmation, selon calendrier',
     'Tarifs session collective et intra identiques (HT / participant)',
     'Organisme certifié Qualiopi',
   ] as const,

@@ -23,7 +23,7 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
   const parcoursVisible = isParcoursMetiers2027Visible();
   const informHref = contactDevisHref({
     src: 'formateur-marc-delcourt',
-    objet: 'alerte-ouverture-2027',
+    objet: 'devis',
   });
   const programmeHref = contactDevisHref({
     src: 'formateur-marc-delcourt',
@@ -59,7 +59,7 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
         key: 'modules',
         value: '2 modules',
         label: parcoursVisible
-          ? 'annoncés pour 2027 (DIR-01, DIR-03)'
+          ? 'sur programmation (DIR-01, DIR-03)'
           : 'gestion économique BTP',
       },
       {
@@ -123,7 +123,7 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
       headingId: 'marc-formations-heading',
       title: 'Les formations en gestion BTP de Marc D.',
       introNote: parcoursVisible
-        ? 'Modules du parcours métiers — ouverture prévue en 2027. Pas d’inscription ouverte à ce stade.'
+        ? 'Modules du parcours métiers — sur programmation. Demandez le programme pour cadrer votre besoin.'
         : 'Thématiques de gestion des PME du BTP. Demandez le programme pour cadrer votre besoin.',
       cardContentByCode: MARC_MODULE_FORMATION_CARDS,
     },
@@ -143,9 +143,10 @@ export function buildMarcDelcourtPageSpec(formateur: FormateurProfile): Formateu
     },
     closing: {
       kind: 'announced',
-      title: 'Modules annoncés — soyez informé de l’ouverture',
+      title: 'Modules — demandez le programme',
       body: `Équipe pédagogique de l’organisme de formation Laure Olivié, certifié Qualiopi au titre des actions de formation. ${FINANCEMENT_FORMULATION_PRUDENTE}`,
       informHref,
+      informLabel: 'Demander un devis',
       programmeHref,
     },
     maillage: MARC_MAILLAGE,

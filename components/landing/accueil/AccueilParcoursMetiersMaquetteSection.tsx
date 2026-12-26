@@ -23,7 +23,7 @@ import { AccueilParcoursMetiersAlerteTally } from '@/components/landing/accueil/
 import { LINKS } from '@/lib/internal-links';
 import { PHOTOS } from '@/lib/photos';
 
-/** Parcours métiers — ouverture 2027 (maquette). */
+/** Parcours métiers — maquette accueil. */
 export function AccueilParcoursMetiersMaquetteSection() {
   if (!isParcoursMetiers2027Visible()) return null;
 
@@ -46,10 +46,10 @@ export function AccueilParcoursMetiersMaquetteSection() {
           id="accueil-parcours-metiers-title"
           align="start"
           eyebrow="Parcours"
-          title="Parcours métiers 2027"
+          title="Parcours métiers"
         />
         <AccueilMaquettePill variant="violet">
-          Ouverture des parcours et modules en 2027
+          Parcours et modules sur programmation
         </AccueilMaquettePill>
       </div>
 
@@ -72,7 +72,7 @@ export function AccueilParcoursMetiersMaquetteSection() {
               />
             </div>
             <div className="flex flex-col justify-center gap-3 p-5 md:p-7">
-              <AccueilMaquettePill variant="accent">À venir · 2027</AccueilMaquettePill>
+              <AccueilMaquettePill variant="accent">Sur programmation</AccueilMaquettePill>
               <h3 className="font-display text-xl font-extrabold text-[#081A3D] md:text-2xl">
                 {featured.titre}
               </h3>

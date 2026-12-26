@@ -20,7 +20,6 @@ export function buildParcoursNavChildren(): readonly HeaderNavLink[] {
       href: parcoursHref(parcours.id),
       label,
       title: `Parcours ${parcours.titre}`,
-      badge: parcours.disponibilite === 'ouverture-2027' ? 'Ouverture 2027' : undefined,
     };
   });
   return [

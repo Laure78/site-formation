@@ -43,7 +43,7 @@ export const PARCOURS_SEO_BY_ID: Record<ParcoursId, ParcoursSeoPack> = {
   'conducteur-de-travaux': {
     titleSegment: 'Parcours IA conducteur de travaux 24 h',
     description:
-      'Parcours IA conducteur de travaux : 6 modules, 24 h en présentiel Île-de-France. Planning, CR, réception. Ouverture 2027. Rendez-vous découverte gratuit.',
+      'Parcours IA conducteur de travaux : 6 modules, 24 h en présentiel Île-de-France. Planning, comptes rendus, réception. Rendez-vous découverte gratuit.',
     keywords:
       'parcours IA conducteur de travaux, planning chantier IA, compte rendu chantier, réception travaux, BTP',
     schemaDescription:
@@ -111,7 +111,7 @@ export function parcoursMetierPageTitle(id: ParcoursId): string {
 export const PARCOURS_METIER_PAGE_H1: Record<ParcoursId, string> = {
   'dirigeant-pme-btp': 'Formation IA dirigeant PME BTP. Des usages concrets pour piloter l’entreprise.',
   'charge-affaires-btp': 'Formation IA chargé d’affaires BTP. Des usages concrets du DCE au solde.',
-  'conducteur-de-travaux': 'Parcours IA conducteur de travaux. Six modules, ouverture 2027.',
+  'conducteur-de-travaux': 'Parcours IA conducteur de travaux. Six modules.',
   'assistant-de-gestion-btp': 'Formation IA assistant de gestion BTP. Des usages concrets au quotidien.',
   'referent-ia-btp': 'Formation référent IA BTP. Un cadre pour déployer les usages.',
   'maitre-oeuvre': 'Parcours MOE. Une progression IA des niveaux 1 à 3.',
@@ -134,6 +134,6 @@ export function parcoursMetierPageDescription(p: ParcoursComputed): string {
     return clampMetaDescription(pack.description);
   }
   const duree = libelleDureeParcoursHeures(p.dureeHeures);
-  const withFacts = `${pack.description} ${duree}, ${p.prixInterHt} € HT le parcours — ouverture 2027.`;
+  const withFacts = `${pack.description} ${duree}, ${p.prixInterHt} € HT le parcours, sur programmation.`;
   return clampMetaDescription(withFacts);
 }

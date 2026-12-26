@@ -28,7 +28,7 @@ export function ParcoursIndicateursCles({ parcours: p, className = '' }: Props) 
       note: PARCOURS_TARIF_INTER_CALCULE_MENTION,
     },
     { icon: LayoutGrid, label: 'Format', sub: PARCOURS_MODULARITE_LIBELLE },
-    { icon: Calendar, label: 'Ouverture', sub: PARCOURS_COMPLET_DISPONIBILITE_LIBELLE },
+    { icon: Calendar, label: 'Disponibilité', sub: PARCOURS_COMPLET_DISPONIBILITE_LIBELLE },
   ] as const;
 
   return (

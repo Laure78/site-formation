@@ -98,7 +98,7 @@ export function getMarcDelcourtFaqItems(): readonly FAQItem[] {
     {
       q: 'Quelles formations propose Marc D. ?',
       a: isParcoursMetiers2027Visible()
-        ? 'Deux formations sont prévues à l’ouverture 2027 : calculer ses prix de revient et fixer ses prix de vente (module DIR-01), ainsi qu’organiser sa trésorerie et anticiper ses besoins (module DIR-03).'
+        ? 'Deux formations sont prévues : calculer ses prix de revient et fixer ses prix de vente (module DIR-01), ainsi qu’organiser sa trésorerie et anticiper ses besoins (module DIR-03). Demandez le programme pour cadrer votre besoin.'
         : 'Marc D. intervient sur les thématiques de gestion des PME du BTP : prix de revient, marges et trésorerie. Consultez le catalogue des formations ou échangez par téléphone pour cadrer votre besoin.',
     },
     {

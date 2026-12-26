@@ -10,7 +10,6 @@ import {
   parcoursMoeFaqTarifPhrase,
 } from '@/lib/catalogue-2027/parcours-affichage';
 import {
-  PARCOURS_COMPLET_DISPONIBILITE_LIBELLE,
   PARCOURS_DISPONIBILITE_LIBELLE,
   PARCOURS_MODALITE_GEO,
 } from '@/lib/catalogue-2027/parcours-commercial-copy';
@@ -23,7 +22,7 @@ type FaqItem = { q: string; a: string };
 const CORE: FaqItem[] = [
   {
     q: 'Quand ce parcours est-il disponible ?',
-    a: `${PARCOURS_COMPLET_DISPONIBILITE_LIBELLE} ${PARCOURS_DISPONIBILITE_LIBELLE}`,
+    a: PARCOURS_DISPONIBILITE_LIBELLE,
   },
   { q: 'Faut-il suivre tous les modules ?', a: PARCOURS_MODULARITE_DETAIL },
   { q: 'Où a lieu la formation ?', a: PARCOURS_MODALITE_GEO },

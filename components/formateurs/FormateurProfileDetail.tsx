@@ -20,7 +20,7 @@ function DisponibiliteBadge({ kind }: { kind: 'disponible' | 'ouverture-2027' })
   }
   return (
     <span className="inline-flex rounded-md bg-[#F2F2F2] px-2 py-0.5 text-xs font-semibold text-ofc-ink">
-      Ouverture 2027
+      Sur programmation
     </span>
   );
 }
@@ -156,7 +156,7 @@ export function FormateurProfileDetail({
       {isParcoursMetiers2027Visible() && modules2027.length > 0 ? (
         <section aria-labelledby={`${formateur.id}-2027-title`}>
           <h2 id={`${formateur.id}-2027-title`} className="text-lg font-semibold text-ofc-ink">
-            Ouverture 2027
+            Sur programmation
           </h2>
           <ul className="mt-3 space-y-4">
             {modules2027.map((m) => (

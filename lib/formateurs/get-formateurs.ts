@@ -232,7 +232,7 @@ export function getFormateurFormationLinks(
 }
 
 type FormateurModuleLinksOptions = {
-  /** Inclure les modules « ouverture 2027 » — ex. affectations hub /formateurs. */
+  /** Inclure les modules sur programmation — ex. affectations hub /formateurs. */
   includeOuverture2027?: boolean;
 };
 
@@ -254,27 +254,18 @@ export function getFormateurModuleLinks(
       continue;
     }
     const formationHint = `${mod.code} — ${mod.titre}`;
-    const ouverture2027 = mod.disponibilite === 'ouverture-2027';
-    const href = ouverture2027
-      ? catalogueDemandeHref({
-          formationOuParcours: `${formationHint} — alerte ouverture`,
-          nature: 'choix-formation',
-        })
-      : (mod.href ??
-        catalogueDemandeHref({
-          formationOuParcours: formationHint,
-          nature: 'choix-formation',
-        }));
+    const href =
+      mod.href ??
+      catalogueDemandeHref({
+        formationOuParcours: formationHint,
+        nature: 'choix-formation',
+      });
     links.push({
       code: mod.code,
       titre: mod.titre,
       href,
       disponibilite: mod.disponibilite,
-      ctaLabel: ouverture2027
-        ? 'Être prévenu de l\'ouverture'
-        : mod.href
-          ? 'Voir le programme'
-          : 'Demander le programme',
+      ctaLabel: mod.href ? 'Voir le programme' : 'Demander le programme',
       disponibiliteLabel: libelleDisponibilite(mod.disponibilite),
       dureeLabel: `${mod.dureeHeures} h`,
     });

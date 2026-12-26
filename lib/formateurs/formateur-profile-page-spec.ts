@@ -102,7 +102,7 @@ export type FormateurProfileClosingMode =
       visioSrc: string;
     }
   | {
-      /** Modules annoncés (ex. ouverture 2027). */
+      /** Modules annoncés (sur programmation). */
       kind: 'announced';
       title: string;
       body: string;

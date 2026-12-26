@@ -327,7 +327,7 @@ export function buildFormationPageMaillageBlocks(
     blocks.push({
       id: 'parcours-metier',
       title: 'Dans quel parcours s’inscrit cette formation ?',
-      subtitle: 'Parcours métiers 2027 — modules métier + usages IA encadrés.',
+      subtitle: 'Parcours métiers — modules métier + usages IA encadrés.',
       links: parcours,
     });
   }

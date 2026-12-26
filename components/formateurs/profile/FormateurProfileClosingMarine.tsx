@@ -45,7 +45,7 @@ export function FormateurProfileClosingMarine({ headingId, closing }: Props) {
                 href={closing.informHref}
                 className={FORMATEUR_PROFILE_CLOSING_CTA_PRIMARY}
               >
-                {closing.informLabel ?? "Être informé de l'ouverture"}
+                {closing.informLabel ?? 'Demander le programme'}
               </Link>
               <Link
                 href={closing.programmeHref}

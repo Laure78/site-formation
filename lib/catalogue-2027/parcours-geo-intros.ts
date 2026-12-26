@@ -33,7 +33,7 @@ const APPRENDRE: Record<ParcoursId, string> = {
 
 const PREREQUIS: Record<ParcoursId, string> = {
   'dirigeant-pme-btp':
-    'Public : dirigeants, associés, repreneurs. Prérequis : responsabilité de direction ou projet de reprise en BTP. Tarif parcours complet et tarifs unitaires par module, selon la grille catalogue 2027.',
+    'Public : dirigeants, associés, repreneurs. Prérequis : responsabilité de direction ou projet de reprise en BTP. Tarif parcours complet et tarifs unitaires par module, selon la grille catalogue.',
   'charge-affaires-btp':
     'Public : chargés d’affaires, économistes, commerciaux BTP. Prérequis : pratique du chiffrage ou de la consultation. Formation en présentiel — sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux — modules de 4 h à 14 h.',
   'conducteur-de-travaux':
@@ -83,18 +83,18 @@ export function getParcoursGeoIntro(
       })
       .join(', ');
     const tarif = libellePrixParcoursCompletInter(computed);
-    return `${PARCOURS_DISPONIBILITE_LIBELLE}. ${computed.moduleCount} modules, ${duree}, parcours complet ${tarif} — ${PARCOURS_MODALITE_GEO}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Exemples de modules : ${sample}${computed.moduleCount > 2 ? ', etc' : ''}. Chaque module peut être choisi indépendamment, sous réserve des prérequis.`;
+    return `${PARCOURS_DISPONIBILITE_LIBELLE} ${computed.moduleCount} modules, ${duree}, parcours complet ${tarif} — ${PARCOURS_MODALITE_GEO}. ${PARCOURS_TARIF_INTER_CALCULE_MENTION} Exemples de modules : ${sample}${computed.moduleCount > 2 ? ', etc' : ''}. Chaque module peut être choisi indépendamment, sous réserve des prérequis.`;
   }
   return APPRENDRE[parcoursId];
 }
 
 export const PARCOURS_METIERS_HUB_GEO = {
   modularite:
-    'Les parcours regroupent des modules du catalogue : durée totale, tarif session collective du parcours complet (somme des modules obligatoires) et prix unitaire par module. Vous pouvez suivre le parcours complet, un module seul ou un programme personnalisé, sous réserve des prérequis. Sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux ; ouverture commerciale des parcours en 2027, modules unitaires programmables selon calendrier.',
+    'Les parcours regroupent des modules du catalogue : durée totale, tarif session collective du parcours complet (somme des modules obligatoires) et prix unitaire par module. Vous pouvez suivre le parcours complet, un module seul ou un programme personnalisé, sous réserve des prérequis. Sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux ; parcours et modules unitaires sur programmation, selon calendrier.',
   grid:
     'Sept parcours métiers couvrent la direction, l’affaires, la conduite de travaux, la maîtrise d’œuvre, l’AMO, la gestion et le référent IA. Chaque fiche affiche la durée totale, le tarif session collective du parcours complet (somme des modules obligatoires) et le prix unitaire de chaque module.',
   casUsage:
     'Les exercices s’appuient sur des documents BTP courants : DCE, devis, comptes rendus, DOE. L’IA aide à structurer et synthétiser ; la validation métier reste humaine.',
   modalites:
-    'Formations en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Ouverture commerciale des parcours et modules en 2027 ; inscription après devis ou prise de contact.',
+    'Formations en présentiel : sessions collectives à Paris 12e, intra en Île-de-France et, sur demande, à Rennes, Nantes, Lyon et Bordeaux. Parcours et modules sur programmation ; inscription après devis ou prise de contact.',
 } as const;

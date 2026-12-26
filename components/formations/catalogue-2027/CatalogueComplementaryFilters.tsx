@@ -107,7 +107,7 @@ export function CatalogueComplementaryFilters({ filters, onChange, hideSearch = 
           >
             <option value="">Toutes</option>
             <option value="disponible">Disponibles maintenant</option>
-            <option value="ouverture-2027">Ouvertures à venir</option>
+            <option value="ouverture-2027">Sur programmation</option>
           </select>
         </div>
 

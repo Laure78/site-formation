@@ -16,7 +16,7 @@ type Props = {
   messagePlaceholder?: string | null;
   needExample?: string | null;
   sectionId?: string;
-  /** Contexte parcours métiers — rappel ouverture 2027 + Qualiopi. */
+  /** Contexte parcours métiers — rappel disponibilité + Qualiopi. */
   parcoursMetiersContext?: boolean;
   sectionTitle?: string;
   sectionLead?: string;
@@ -51,7 +51,7 @@ export function FormationsContact2027({
           {parcoursMetiersContext ? (
             <>
               {' '}
-              {PARCOURS_DISPONIBILITE_LIBELLE}. Aucune date de session n’est confirmée sans réponse écrite de
+              {PARCOURS_DISPONIBILITE_LIBELLE} Aucune date de session n’est confirmée sans réponse écrite de
               l’organisme.
             </>
           ) : null}

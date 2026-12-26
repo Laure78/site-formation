@@ -20,7 +20,7 @@ type Props = {
   cardContentByCode: Record<string, FormateurProfileModuleCardContent | undefined>;
   /** Libellé sous la durée — défaut dérivé du lien module. */
   availabilityNote?: string;
-  /** Sous le H2 — ex. ouverture 2027. */
+  /** Sous le H2 — ex. sur programmation. */
   introNote?: string;
   /** Entre durée et disponibilité — ex. modalité / zone. */
   extraMetaLines?: readonly string[];
@@ -28,7 +28,7 @@ type Props = {
 
 function defaultCtaLabel(link: FormateurModuleLink): string {
   if (link.disponibilite === 'ouverture-2027') {
-    return "Être informé de l'ouverture";
+    return 'Demander le programme';
   }
   return link.ctaLabel;
 }
@@ -36,7 +36,7 @@ function defaultCtaLabel(link: FormateurModuleLink): string {
 function availabilityLine(link: FormateurModuleLink, override?: string): string {
   if (override) return override;
   if (link.disponibilite === 'ouverture-2027') {
-    return 'Disponibilité : ouverture prévue en 2027.';
+    return 'Disponibilité : sur programmation.';
   }
   return `Disponibilité : ${link.disponibiliteLabel.toLowerCase()}.`;
 }

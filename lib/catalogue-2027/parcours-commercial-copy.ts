@@ -8,10 +8,10 @@ import { SITE_FORMATION_MODALITE_ENCART, SITE_FORMATION_MODALITE_DETAIL } from '
 
 /** Parcours métier complet (séquence ordonnée) — pas les modules à la carte. */
 export const PARCOURS_COMPLET_DISPONIBILITE_LIBELLE =
-  'Parcours complet : ouverture en 2027' as const;
+  'Parcours complet : sur programmation' as const;
 
 export const PARCOURS_DISPONIBILITE_LIBELLE =
-  'Parcours complets : ouverture en 2027. Les modules unitaires déjà au catalogue peuvent être programmés à la carte, sous réserve des prérequis et du calendrier.' as const;
+  'Parcours complets : sur programmation. Les modules unitaires déjà au catalogue peuvent être programmés à la carte, sous réserve des prérequis et du calendrier.' as const;
 
 /** Libellé calendrier hub / cartes parcours (parcours complet). */
 export function libelleDisponibiliteParcoursMetier(): string {
@@ -25,7 +25,7 @@ export function libelleDisponibiliteModuleUnitaire(
   if (mod.disponibilite === 'disponible') {
     return 'Module unitaire : sur programmation (fiche catalogue)';
   }
-  return 'Module : ouverture en 2027';
+  return 'Module : sur programmation';
 }
 
 /** @deprecated Préférer `libelleDisponibiliteModuleUnitaire(mod)`. */

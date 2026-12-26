@@ -137,7 +137,7 @@ export type FormateurModuleLink = {
   code: string;
   titre: string;
   href: string;
-  ctaLabel: 'Demander le programme' | 'Voir le programme' | 'Être prévenu de l\'ouverture';
+  ctaLabel: 'Demander le programme' | 'Voir le programme';
   disponibilite: 'disponible' | 'ouverture-2027';
   disponibiliteLabel: string;
   dureeLabel: string;

@@ -24,7 +24,7 @@ type Props = {
 };
 
 /**
- * Bloc informations pratiques harmonisé — 5 parcours métiers (Qualiopi, modalités, ouverture 2027).
+ * Bloc informations pratiques harmonisé — 5 parcours métiers (Qualiopi, modalités, disponibilité).
  */
 export function ParcoursInfosPratiquesSection({ parcours: p }: Props) {
   const id = `parcours-infos-pratiques-${p.id}`;

@@ -23,7 +23,7 @@ type AccueilParcoursMetiersAlerteTallyProps = {
   className: string;
 };
 
-/** Bouton alerte ouverture parcours métiers — modal Tally, repli URL si embed indisponible. */
+/** Bouton alerte parcours métiers — modal Tally, repli URL si embed indisponible. */
 export function AccueilParcoursMetiersAlerteTally({ className }: AccueilParcoursMetiersAlerteTallyProps) {
   const fallbackUrl = EXTERNAL_SITE_URLS.parcoursMetiersAlerteOuverture;
 
@@ -45,7 +45,7 @@ export function AccueilParcoursMetiersAlerteTally({ className }: AccueilParcours
         data-tally-emoji-animation="none"
         onClick={handleClick}
       >
-        Être prévenu de l&apos;ouverture
+        Être informé des prochaines sessions
         <ArrowRight className="h-4 w-4" strokeWidth={ACCUEIL_MAQUETTE_ICON_STROKE} aria-hidden />
       </button>
     </>

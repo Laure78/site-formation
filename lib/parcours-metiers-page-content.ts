@@ -32,7 +32,7 @@ import {
 import { TARIF_INTRA_LIBELLE } from '@/data/catalogue-2027/tarifs';
 
 export const PARCOURS_METIERS_HERO = {
-  badge: 'PARCOURS MÉTIERS · 2027',
+  badge: 'PARCOURS MÉTIERS',
   h1: 'Des parcours métiers pour le BTP. Une montée en compétences avec l’IA.',
   lead: 'Des parcours complets et modulables pour chaque métier du BTP.',
   intro:
@@ -129,7 +129,7 @@ export const PARCOURS_METIERS_HUB_INDICATEURS: readonly ParcoursMetiersHubIndica
   {
     id: 'calendrier',
     label: 'Calendrier',
-    sub: `${PARCOURS_COMPLET_DISPONIBILITE_LIBELLE}. Modules unitaires : sur programmation dès maintenant.`,
+    sub: `${PARCOURS_COMPLET_DISPONIBILITE_LIBELLE}. Modules unitaires : sur programmation, selon calendrier.`,
     Icon: Calendar,
   },
 ] as const;

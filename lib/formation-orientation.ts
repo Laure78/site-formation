@@ -285,7 +285,7 @@ function buildParcoursComplement(
     titre: `Parcours métier — ${ORIENTATION_METIER_OPTIONS.find((m) => m.id === metier)?.label ?? ''}`.trim(),
     href: parcoursHref(parcoursId),
     justification:
-      'Parcours progressif du catalogue 2027 — modules détaillés sur la page parcours.',
+      'Parcours progressif du catalogue — modules détaillés sur la page parcours.',
   };
 }
 

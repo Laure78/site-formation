@@ -11,7 +11,7 @@ const BANNER_TITLE_ID = 'catalogue-parcours-metiers-2027-banner-title';
 const visual = PHOTOS.accueilIaAppliqueeChantierBtp2026;
 
 /**
- * Bandeau catalogue — annonce des parcours métiers BTP 2027 (ouverture future, pas de vente immédiate).
+ * Bandeau catalogue — parcours métiers BTP, sur programmation.
  */
 export function FormationsCatalogueParcoursMetiers2027Banner() {
   if (!isParcoursMetiers2027Visible()) return null;
@@ -28,10 +28,6 @@ export function FormationsCatalogueParcoursMetiers2027Banner() {
           <div className="min-w-0">
             <p className="inline-flex rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white md:text-[11px]">
               Nouveauté
-              <span className="mx-1.5 text-white/50" aria-hidden>
-                •
-              </span>
-              2027
             </p>
 
             <h2
@@ -42,7 +38,7 @@ export function FormationsCatalogueParcoursMetiers2027Banner() {
             </h2>
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/90 md:text-[15px]">
-              En 2027, découvrez nos nouveaux parcours de formation dédiés aux métiers du BTP : direction
+              Découvrez nos parcours de formation dédiés aux métiers du BTP : direction
               d&apos;entreprise, conduite de travaux, chiffrage, gestion de chantier et fonctions support.
             </p>
 
@@ -55,9 +51,9 @@ export function FormationsCatalogueParcoursMetiers2027Banner() {
                 href={LINKS.parcoursMetiers}
                 className={`${OFC_CTA_ON_ACCENT} inline-flex min-h-11 w-full items-center justify-center px-6 py-3 text-sm font-semibold sm:w-auto`}
               >
-                Découvrir les parcours 2027 →
+                Découvrir les parcours métiers →
               </Link>
-              <p className="text-xs font-medium text-white/75 md:text-sm">Ouverture prévue en 2027.</p>
+              <p className="text-xs font-medium text-white/75 md:text-sm">Sur programmation.</p>
             </div>
           </div>
 

@@ -110,5 +110,5 @@ export function filterCatalogueModules(filters: ModuleSearchFilters = {}): Catal
 }
 
 export function libelleDisponibilite(d: DisponibiliteCommerciale): string {
-  return d === 'disponible' ? 'Disponible' : 'Ouverture prévue en 2027';
+  return d === 'disponible' ? 'Disponible' : 'Sur programmation';
 }

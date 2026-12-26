@@ -65,7 +65,7 @@ for (const raw of PARCOURS_CATALOGUE_2027) {
   assert.equal(
     offers!.availability,
     'https://schema.org/PreOrder',
-    `${label}: ouverture 2027 → PreOrder`,
+    `${label}: parcours sur programmation → PreOrder`,
   );
   assert.equal(offers!.url, pageUrl, `${label}: offers.url`);
 
