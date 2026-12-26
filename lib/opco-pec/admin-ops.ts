@@ -84,10 +84,13 @@ export async function validerRegleOpcoPec(id: string, auteur: string): Promise<O
   const regles = await chargerReglesOpcoPec();
   const actuelle = regles.find((item) => item.id === id);
   if (!actuelle) throw new Error('Règle introuvable');
+  if (actuelle.dispositif !== 'pdc') {
+    throw new Error('Seules les règles du plan de développement des compétences peuvent être validées.');
+  }
   if (
     actuelle.plafondHoraireStagiaireHt == null &&
     actuelle.budgetAnnuelHt == null &&
-    actuelle.tauxFinancement == null
+    actuelle.plafondJournalierHt == null
   ) {
     throw new Error('Impossible de valider une règle sans montant.');
   }
@@ -110,7 +113,7 @@ export async function enregistrerReglageOpcoPec(
   const supabase = createAdminClient();
   const { error } = await supabase.from('opco_pec_reglages').upsert({
     id: 'default',
-    ofc_subrogation_fse: reglage.ofcSubrogationFse,
+    ofc_subrogation_fse: false,
     atlas_2026_valide: reglage.atlas2026Valide,
     updated_at: new Date().toISOString(),
     updated_by: auteur,
@@ -125,6 +128,7 @@ export async function dupliquerStructure2028(auteur: string): Promise<number> {
   let creees = 0;
   for (const regle of regles) {
     if (regle.annee !== 2027) continue;
+    if (regle.dispositif !== 'pdc') continue;
     const id = regle.id.replaceAll('2027', '2028');
     if (existants.has(id)) continue;
     const clone: OpcoPecRegle = {
@@ -162,7 +166,6 @@ export async function previsualiserPecOpco(entree: {
   stagiaires: number;
   modalite: 'intra' | 'collective';
   coutPedagogiqueHt: number;
-  dispositif?: 'pdc' | 'fse-plus';
 }) {
   const [regles, reglage] = await Promise.all([
     chargerReglesOpcoPec(),

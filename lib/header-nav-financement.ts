@@ -1,5 +1,5 @@
 /**
- * Sous-menu « Financement » — hub et ancres OPCO / FSE+.
+ * Sous-menu « Financement » — hub, Constructys, Atlas et simulateur.
  */
 import type { HeaderNavLink } from '@/lib/header-nav';
 import { LINKS } from '@/lib/internal-links';
@@ -21,8 +21,8 @@ export const FINANCEMENT_NAV_CHILDREN: readonly HeaderNavLink[] = [
     title: 'Atlas — bureaux d’études, ingénierie, MOE',
   },
   {
-    href: `${LINKS.financement}#fse-heading`,
-    label: 'Financement FSE+',
-    title: 'FSE+ selon éligibilité — Atlas et dispositifs publics',
+    href: LINKS.simulateurCoutFormation,
+    label: 'Simulateur de coût',
+    title: 'Estimer le tarif et le reste à charge OPCO selon éligibilité',
   },
 ] as const;

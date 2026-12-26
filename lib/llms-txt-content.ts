@@ -25,7 +25,9 @@ import {
   PARCOURS_METIERS_PUBLISHED_IDS,
 } from '@/lib/parcours-metiers-2027-visibility';
 import { GUIDE_REPONDRE_AO_BTP_OFC_2026 } from '@/lib/data/guide-repondre-ao-btp-ofc-2026';
+import { formatNumberFr } from '@/lib/format-number-fr';
 import { CONSTRUCTYS_2027 } from '@/lib/financement-formation-baremes';
+import { OPCO_PEC_TP_IA_A_CONFIRMER } from '@/lib/opco-pec/copy';
 import { GUIDE_IA_BTP } from '@/lib/guide-ia-btp';
 import { LINKS } from '@/lib/internal-links';
 
@@ -114,7 +116,7 @@ ${parcoursGeoLine}${parcoursPagesLines}
 
 ## Financement
 - Financement et prise en charge (Constructys, OPCO Atlas, OPCO EP — selon éligibilité) : ${BASE}/financement-formation
-- Constructys, actions démarrant en 2027 : Bâtiment ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire (moins de 11 salariés, intra ${CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt} € HT/h/groupe) ou ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire (11 à moins de 50, intra ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt} € HT/h/groupe) ; Travaux Publics ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, budget annuel ${CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht} € HT sous 50 salariés. Dossier eGestion au moins 15 jours calendaires avant. Atlas : Critères 2027 en attente de publication ou de validation. OPCO EP : critères 2027 non publiés au 25 décembre 2026. Tarifs identiques en session collective et en intra.
+- Constructys, actions démarrant en 2027 : Bâtiment ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire (moins de 11 salariés, intra ${CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt} € HT/h/groupe) ou ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire (11 à moins de 50, intra ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt} € HT/h/groupe) ; Travaux Publics ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, budget annuel ${formatNumberFr(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht)} € HT sous 50 salariés, ${formatNumberFr(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelApldHt)} € HT si APLD-R. ${OPCO_PEC_TP_IA_A_CONFIRMER} Dossier eGestion au moins 15 jours calendaires avant. Atlas : Critères 2027 en attente de publication ou de validation. OPCO EP : critères 2027 non publiés au 25 décembre 2026. Tarifs identiques en session collective et en intra.
 - Identifier l’OPCO d’un établissement (outil officiel France compétences, SIRET ou IDCC) : ${SITE_FINANCEMENT.franceCompetencesOpcoRechercheUrl}
 - Dossier OPCO : l’entreprise monte et dépose son dossier. OFC fournit le devis, le programme et les justificatifs. Pas de subrogation, sauf accord écrit d’OFC.
 - Modalités de paiement : ${SITE_PAYMENT_COPY.acompteSolde} ${SITE_PAYMENT_COPY.subrogationOpco}

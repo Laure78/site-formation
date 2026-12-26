@@ -89,7 +89,7 @@ export const LINKS = {
   candidaturesSpontanees: '/nous-rejoindre#candidature-spontanee',
   /** @deprecated 301 → `nousRejoindre`. */
   rejoindreEquipe: '/nous-rejoindre#rejoindre-equipe',
-  /** Hub financement — Constructys, OPCO Atlas, FSE+ (selon éligibilité). */
+  /** Hub financement — Constructys, OPCO Atlas (selon éligibilité). */
   financement: '/financement-formation',
   /** Guide détaillé Constructys — barèmes, eGestion, estimations. */
   financementConstructys: '/financement-constructys-formation-ia-btp',

@@ -9,6 +9,7 @@ export const SIMULATEUR_ACTIVITES: readonly {
 }[] = [
   { id: 'batiment', label: 'Bâtiment' },
   { id: 'travaux-publics', label: 'Travaux publics' },
+  { id: 'negoce', label: 'Négoce de matériaux' },
   { id: 'bureau-etudes', label: 'Bureau d’études / ingénierie (IDCC 1486)' },
   { id: 'economiste', label: 'Économiste de la construction (IDCC 3213)' },
   { id: 'autre', label: 'Autre / je ne sais pas' },
@@ -52,13 +53,15 @@ export function libelleSimulateurEffectifEntreprise(id: SimulateurEffectifEntrep
 export function opcoPourActivite(
   activite: SimulateurActivite | null,
 ): 'Constructys' | 'Atlas' | null {
-  if (activite === 'batiment' || activite === 'travaux-publics') return 'Constructys';
+  if (activite === 'batiment' || activite === 'travaux-publics' || activite === 'negoce') {
+    return 'Constructys';
+  }
   if (activite === 'bureau-etudes' || activite === 'economiste') return 'Atlas';
   return null;
 }
 
 export function budgetOpcoDejaUtiliseAutorise(
-  activite: SimulateurActivite | 'negoce' | null,
+  activite: SimulateurActivite | null,
 ): boolean {
   return (
     activite === 'travaux-publics' ||
@@ -68,15 +71,11 @@ export function budgetOpcoDejaUtiliseAutorise(
   );
 }
 
-export function apldEtHorsBudgetAutorises(
+export function apldAutorise(
   activite: SimulateurActivite | null,
   effectif: SimulateurEffectifEntreprise | null,
-): { apld: boolean; horsBudget: boolean } {
+): boolean {
   const moins50 =
     effectif === '1-4' || effectif === '5-10' || effectif === '11-24' || effectif === '25-49';
-  const moins11 = effectif === '1-4' || effectif === '5-10';
-  return {
-    apld: activite === 'travaux-publics' && moins50,
-    horsBudget: activite === 'travaux-publics' && moins11,
-  };
+  return activite === 'travaux-publics' && moins50;
 }

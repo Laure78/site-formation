@@ -93,7 +93,7 @@ export async function validerReglePecOpcoAction(formData: FormData) {
 export async function sauverReglagePecOpcoAction(formData: FormData) {
   const auteur = await auteurAdmin();
   const reglage: OpcoPecReglage = {
-    ofcSubrogationFse: formData.get('ofcSubrogationFse') === 'on',
+    ofcSubrogationFse: false,
     atlas2026Valide: formData.get('atlas2026Valide') === 'on',
   };
   await enregistrerReglageOpcoPec(reglage, auteur);
@@ -121,7 +121,6 @@ export async function previsualiserPecOpcoAction(formData: FormData) {
     stagiaires: Number(formData.get('stagiaires') ?? 5),
     modalite: String(formData.get('modalite') ?? 'intra') as 'intra' | 'collective',
     coutPedagogiqueHt: Number(formData.get('coutPedagogiqueHt') ?? 1550),
-    dispositif: formData.get('dispositif') === 'fse-plus' ? 'fse-plus' : 'pdc',
   });
 }
 

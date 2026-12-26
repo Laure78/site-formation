@@ -132,7 +132,6 @@ function attacherAide(
       budgetOpcoDejaUtiliseHt: entree.budgetOpcoDejaUtiliseHt,
       dateDebutFormation: entree.dateDebutFormation ?? null,
       apldR: entree.apldR === true,
-      horsBudgetConfirmeParConstructys: entree.horsBudgetConfirmeParConstructys ?? null,
       opcoRegles: entree.opcoRegles,
       opcoReglage: entree.opcoReglage,
     }),

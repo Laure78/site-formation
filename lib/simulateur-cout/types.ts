@@ -12,6 +12,7 @@ export type SimulateurDureeHeures = 4 | 7 | 14;
 export type SimulateurActivite =
   | 'batiment'
   | 'travaux-publics'
+  | 'negoce'
   | 'bureau-etudes'
   | 'economiste'
   | 'autre';
@@ -66,7 +67,6 @@ export type SimulateurEntree = {
   readonly budgetOpcoDejaUtiliseHt?: unknown;
   readonly dateDebutFormation?: string | null;
   readonly apldR?: boolean;
-  readonly horsBudgetConfirmeParConstructys?: boolean | null;
   readonly opcoRegles?: readonly OpcoPecRegle[];
   readonly opcoReglage?: OpcoPecReglage;
 };

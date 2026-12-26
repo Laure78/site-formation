@@ -7,8 +7,10 @@ import {
   CONSTRUCTYS_2027,
   OPCO_EP_ARCHITECTURE_2026,
 } from '@/lib/financement-formation-baremes';
+import { formatNumberFr } from '@/lib/format-number-fr';
 import { LINKS } from '@/lib/internal-links';
 import { SITE, SITE_FINANCEMENT, SITE_PAIEMENT, SITE_PAYMENT_COPY } from '@/lib/site-config';
+import { OPCO_PEC_TP_IA_A_CONFIRMER } from '@/lib/opco-pec/copy';
 
 export const FINANCEMENT_FORMATION_PATH = '/financement-formation' as const;
 
@@ -19,10 +21,10 @@ export const FINANCEMENT_FORMATION_PAGE_H1 =
 export const FINANCEMENT_FORMATION_META_TITLE = 'Financement formation IA BTP : OPCO';
 
 export const FINANCEMENT_FORMATION_META_DESCRIPTION =
-  'Barème Constructys 2027 et critères Atlas 2026. Simulateur et exemples de reste à charge. Prise en charge selon éligibilité, formation IA BTP en présentiel.';
+  'Barème Constructys 2027. Critères Atlas 2027 en attente de publication. Simulateur et exemples de reste à charge. Prise en charge OPCO selon éligibilité.';
 
 /** Date de dernière vérification des informations (affichage + sitemap). */
-export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-25';
+export const FINANCEMENT_FORMATION_DATE_MODIFIED = '2026-12-26';
 
 export const FINANCEMENT_FORMATION_HERO_SUBTITLE =
   'PME du bâtiment et des travaux publics, maîtrise d’œuvre, ingénierie, bureaux d’études et cabinets d’architecture : nous vous fournissons le devis, le programme et les justificatifs ; votre entreprise dépose sa demande auprès de son OPCO. Prise en charge selon éligibilité — sans garantie.';
@@ -105,7 +107,7 @@ const jours = SITE_FINANCEMENT.constructysDepotJoursCalendairesAvant;
 export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   {
     q: 'Quel OPCO finance les formations IA dans le BTP ?',
-    a: `Les entreprises du bâtiment et des travaux publics relèvent en principe de <a href="${btp.url}">${btp.nom}</a>, au titre du plan de développement des compétences, selon éligibilité et convention collective. Barème Constructys 2027, valable pour les formations démarrant dès le 1er janvier 2027 : le Bâtiment indique ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire sous 11 salariés (plafond intra ${CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt} € HT/h/groupe) et ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire de 11 à 49 salariés (plafond intra ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt} € HT/h/groupe). Les Travaux Publics indiquent ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, dans la limite d’un budget annuel de ${CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht} € HT. Sous réserve d’accord de votre OPCO. <a href="${btp.conditionsPriseEnChargeUrl}">Conditions Constructys</a>. Dossier complet via eGestion au moins ${jours} jours calendaires avant la formation.`,
+    a: `Les entreprises du bâtiment et des travaux publics relèvent en principe de <a href="${btp.url}">${btp.nom}</a>, au titre du plan de développement des compétences, selon éligibilité et convention collective. Barème Constructys 2027, valable pour les formations démarrant dès le 1er janvier 2027 : le Bâtiment indique ${CONSTRUCTYS_2027.batiment.moins11.plafondHoraireHt} € HT/h/stagiaire sous 11 salariés (plafond intra ${CONSTRUCTYS_2027.batiment.moins11.plafondIntraGroupeHeureHt} € HT/h/groupe) et ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondHoraireHt} € HT/h/stagiaire de 11 à 49 salariés (plafond intra ${CONSTRUCTYS_2027.batiment.de11aMoins50.plafondIntraGroupeHeureHt} € HT/h/groupe). Les Travaux Publics indiquent ${CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt} € HT/h/stagiaire, dans la limite d’un budget annuel de ${formatNumberFr(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht)} € HT, ${formatNumberFr(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelApldHt)} € HT si APLD-R. ${OPCO_PEC_TP_IA_A_CONFIRMER} Sous réserve d’accord de votre OPCO. <a href="${btp.conditionsPriseEnChargeUrl}">Conditions Constructys</a>. Dossier complet via eGestion au moins ${jours} jours calendaires avant la formation.`,
   },
   {
     q: 'Quel financement pour les bureaux d’études ?',
@@ -120,10 +122,6 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
     a: `Cela dépend de votre OPCO, de votre branche et des règles en vigueur. La fiche OPCO EP architecture 2026 indique une durée minimale de ${OPCO_EP_ARCHITECTURE_2026.dureeMinimaleHeures} h. Atlas : critères 2027 en attente de publication ou de validation. Aucune prise en charge n’est garantie. Catalogue niveau 1 : 4 h, selon éligibilité.`,
   },
   {
-    q: 'Le FSE+ peut-il financer une formation IA ?',
-    a: `${FINANCEMENT_FORMATION_FSE_DISCLAIMER} Pour l’${atlas.nom}, les campagnes FSE+ 2026-2027 sur l’intelligence artificielle relèvent de critères publics (durée minimale 3 h 30, Qualiopi, dépôt avant engagement, subrogation sur ce dispositif) — <a href="${atlas.fseBeneficierUrl}">bénéficier du FSE+ (Atlas)</a> · <a href="${atlas.fseFaqUrl}">FAQ FSE+ Atlas</a>. ${SITE.raisonSociale} ne pratique pas la subrogation : le FSE+ Atlas ne doit pas être considéré comme un financement automatique de nos sessions tant que les circuits ne sont pas compatibles.`,
-  },
-  {
     q: `Quel est le délai de dépôt d’un dossier ${btp.nom} ?`,
     a: `Pour les actions qui démarrent à partir du 1er janvier 2027, le dossier complet doit parvenir à Constructys au moins ${jours} jours calendaires avant le début de la formation, via eGestion. Un dossier hors délai n’est pas financé. <a href="${btp.conditionsPriseEnChargeUrl}">Conditions officielles</a>.`,
   },
@@ -133,7 +131,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Pratiquez-vous la subrogation ?',
-    a: `Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % à la commande, solde de ${SITE_PAIEMENT.tauxSoldePourcent} % selon le devis) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. ${SITE_PAYMENT_COPY.acompteSoldeCourt} Certains dispositifs européens (FSE+) peuvent imposer d’autres circuits côté OPCO : vérifiez avec votre financeur. Voir aussi les <a href="${LINKS.cgv}">CGV</a>.`,
+    a: `Non, sauf accord écrit d’OFC. L’entreprise règle OFC (acompte de ${SITE_PAIEMENT.tauxAcomptePourcent} % à la commande, solde de ${SITE_PAIEMENT.tauxSoldePourcent} % selon le devis) puis peut se faire rembourser par son OPCO selon l’accord de financement et l’éligibilité. ${SITE_PAYMENT_COPY.acompteSoldeCourt} Voir aussi les <a href="${LINKS.cgv}">CGV</a>.`,
   },
   {
     q: 'Vos formations sont-elles éligibles au CPF ?',
@@ -141,7 +139,7 @@ export const FAQ_FINANCEMENT_FORMATION_PAGE: FAQItem[] = [
   },
   {
     q: 'Comment connaître le reste à charge de mon entreprise ?',
-    a: `Le reste à charge dépend des plafonds publiés, de votre effectif, du tarif de la formation et de l’accord du financeur. Le barème Constructys 2027 et les critères Atlas et OPCO EP encore affichés pour 2026 sont détaillés plus haut sur cette page. Sous réserve d’accord de votre OPCO. Votre conseiller ${btp.nom}, ${atlas.nom} ou ${ep.nom} reste référent. Nous préparons le devis et les pièces pédagogiques.`,
+    a: `Le reste à charge dépend des plafonds publiés, de votre effectif, du tarif de la formation et de l’accord du financeur. Le barème Constructys 2027 est détaillé plus haut. Les critères Atlas 2027 sont en attente de publication ou de validation. Les critères OPCO EP encore affichés pour 2026 concernent les cabinets d’architecture. Sous réserve d’accord de votre OPCO. Votre conseiller ${btp.nom}, ${atlas.nom} ou ${ep.nom} reste référent. Nous préparons le devis et les pièces pédagogiques.`,
   },
 ];
 

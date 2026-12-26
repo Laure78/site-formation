@@ -44,6 +44,7 @@ export const CONSTRUCTYS_2027 = {
   travauxPublics: {
     plafondHoraireHt: CONSTRUCTYS_2027_REGLES.tpMoins50.plafondHoraireStagiaireHt ?? 0,
     budgetAnnuelMoins50Ht: CONSTRUCTYS_2027_REGLES.tpMoins50.budgetAnnuelHt ?? 0,
+    budgetAnnuelApldHt: CONSTRUCTYS_2027_REGLES.tpMoins50.budgetAnnuelApldHt ?? 0,
     salairesHeureHt: CONSTRUCTYS_2027_REGLES.tpMoins50.plafondRemunerationHoraireHt ?? 0,
   },
   negoce: {
@@ -98,7 +99,10 @@ export const ATLAS_CRITERES_2027_A_CONFIRMER = 'critères 2027 à confirmer' as 
  * Année du barème selon l’OPCO — même source que `/financement-formation`.
  * Constructys : 2027. Atlas : 2026, critères 2027 à confirmer.
  */
-export function millesimeBaremeOpco(opco: 'Constructys' | 'Atlas'): {
+export function millesimeBaremeOpco(
+  opco: 'Constructys' | 'Atlas',
+  atlas2026Valide: boolean = OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide,
+): {
   readonly annee: number;
   readonly mentionAnnee: string;
 } {
@@ -108,7 +112,7 @@ export function millesimeBaremeOpco(opco: 'Constructys' | 'Atlas'): {
       mentionAnnee: `barème Constructys ${CONSTRUCTYS_2027.annee}`,
     };
   }
-  if (OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide) {
+  if (atlas2026Valide) {
     return {
       annee: ATLAS_CRITERES_AFFICHES.millesime,
       mentionAnnee: `barème Atlas ${ATLAS_CRITERES_AFFICHES.millesime} (${ATLAS_CRITERES_2027_A_CONFIRMER})`,

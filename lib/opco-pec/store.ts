@@ -45,8 +45,18 @@ export async function chargerReglesOpcoPec(): Promise<readonly OpcoPecRegle[]> {
     if (error || !data || data.length === 0) return OPCO_PEC_REGLES_SEED;
     const parsed = data
       .map((row) => asRegle(row.payload, row.statut))
-      .filter((row): row is OpcoPecRegle => row != null);
-    return parsed.length > 0 ? parsed : OPCO_PEC_REGLES_SEED;
+      .filter((row): row is OpcoPecRegle => row != null)
+      .filter((row) => row.dispositif !== 'fse-plus');
+    if (parsed.length === 0) return OPCO_PEC_REGLES_SEED;
+    const ids = new Set(parsed.map((row) => row.id));
+    const manquants = OPCO_PEC_REGLES_SEED.filter(
+      (regle) =>
+        !ids.has(regle.id) &&
+        regle.opco === 'Constructys' &&
+        regle.annee === 2027 &&
+        regle.statut === 'validee',
+    );
+    return [...parsed, ...manquants];
   } catch {
     return OPCO_PEC_REGLES_SEED;
   }

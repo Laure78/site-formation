@@ -1,10 +1,12 @@
 import { getFinancementFormationExemplesCalcules } from '@/lib/financement-formation-exemples';
+import { chargerContexteOpcoPecPublic } from '@/lib/opco-pec/store';
 import { FF_CARD, FF_H2, FF_SECTION, FF_SECTION_INNER } from '@/lib/financement-formation-ui';
 import { formatEuroHtFromCentimes } from '@/lib/simulateur-cout/money';
 import { SIMULATEUR_OPCO_MENTION } from '@/lib/simulateur-cout/copy';
 
-export function FinancementExemplesSection() {
-  const exemples = getFinancementFormationExemplesCalcules();
+export async function FinancementExemplesSection() {
+  const contexte = await chargerContexteOpcoPecPublic();
+  const exemples = getFinancementFormationExemplesCalcules(new Date(), contexte);
 
   return (
     <section className={FF_SECTION} aria-labelledby="exemples-financement-heading">

@@ -67,7 +67,6 @@ export function estimerAideOpco(entree: {
   budgetOpcoDejaUtiliseHt?: unknown;
   dateDebutFormation?: string | null;
   apldR?: boolean;
-  horsBudgetConfirmeParConstructys?: boolean | null;
   opcoRegles?: readonly OpcoPecRegle[];
   opcoReglage?: OpcoPecReglage;
 }): SimulateurAideResultat {
@@ -94,7 +93,6 @@ export function estimerAideOpco(entree: {
     coutPedagogiqueHt: entree.budgetCentimes / 100,
     budgetAnnuelDejaConsommeHt: deja,
     apldR: entree.apldR === true,
-    horsBudgetConfirmeParConstructys: entree.horsBudgetConfirmeParConstructys ?? null,
     usagePublic: true,
     regles: entree.opcoRegles,
     reglage: entree.opcoReglage,

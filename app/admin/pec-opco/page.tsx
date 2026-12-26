@@ -20,8 +20,8 @@ export default async function AdminPecOpcoPage() {
       <h1 className="font-display text-2xl font-bold text-slate-900">PEC OPCO</h1>
       <p className="mt-2 max-w-3xl text-sm text-slate-600">
         Référentiel de prise en charge. Une règle n’est publique qu’après validation. La veille
-        crée une alerte et un brouillon, jamais une activation automatique. Les montants FSE+
-        restent réservés à cet espace tant que la subrogation OFC n’est pas validée.
+        crée une alerte et un brouillon, jamais une activation automatique. Le FSE+ n’est pas
+        estimé.
       </p>
       <div className="mt-6">
         <OpcoPecAdminClient

@@ -1,6 +1,7 @@
 import { formatNumberFr } from '@/lib/format-number-fr';
 import { LINKS } from '@/lib/internal-links';
 import { SITE_TARIFS, SITE_TVA_FORMATION } from '@/lib/site-config';
+import { OPCO_PEC_TP_IA_A_CONFIRMER } from '@/lib/opco-pec/copy';
 
 const TARIF_4H = SITE_TARIFS.participant4hNiveau1;
 const TARIF_7H = SITE_TARIFS.participant7hJournee;
@@ -71,7 +72,7 @@ export const SIMULATEUR_FAQ = [
   },
   {
     q: 'Une prise en charge OPCO est-elle possible ?',
-    a: 'Une prise en charge OPCO (Atlas, Constructys, OPCO EP) peut être envisagée selon éligibilité. Elle n’est pas automatique. Le simulateur peut estimer une prise en charge à partir des barèmes publiés, sous réserve d’accord de l’OPCO. Non éligible au CPF.',
+    a: `Une prise en charge OPCO (Atlas, Constructys, OPCO EP) peut être envisagée selon éligibilité. Elle n’est pas automatique. Le simulateur peut estimer une prise en charge à partir des barèmes publiés, sous réserve d’accord de l’OPCO. ${OPCO_PEC_TP_IA_A_CONFIRMER} Non éligible au CPF.`,
   },
 ] as const;
 

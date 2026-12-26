@@ -34,7 +34,7 @@ import {
   libelleParticipant,
 } from '@/lib/simulateur-cout/money';
 import {
-  apldEtHorsBudgetAutorises,
+  apldAutorise,
   budgetOpcoDejaUtiliseAutorise,
   SIMULATEUR_ACTIVITES,
   SIMULATEUR_EFFECTIFS_ENTREPRISE,
@@ -281,9 +281,6 @@ export function FormationCostCalculator({
   const [budgetOpcoSaisie, setBudgetOpcoSaisie] = useState('0');
   const [dateDebutFormation, setDateDebutFormation] = useState('2027-01-15');
   const [apldR, setApldR] = useState(false);
-  const [horsBudgetConstructys, setHorsBudgetConstructys] = useState<'inconnu' | 'oui' | 'non'>(
-    'inconnu',
-  );
   const [shareOpen, setShareOpen] = useState(false);
   const [simulateurActif, setSimulateurActif] = useState(false);
   const [resultatVisible, setResultatVisible] = useState(false);
@@ -318,8 +315,6 @@ export function FormationCostCalculator({
     budgetOpcoDejaUtiliseHt: budgetOpcoDejaUtiliseAutorise(activite) ? budgetOpcoSaisie : 0,
     dateDebutFormation,
     apldR,
-    horsBudgetConfirmeParConstructys:
-      horsBudgetConstructys === 'inconnu' ? null : horsBudgetConstructys === 'oui',
     opcoRegles,
     opcoReglage,
   });
@@ -708,7 +703,7 @@ export function FormationCostCalculator({
                   />
                 </div>
               ) : null}
-              {apldEtHorsBudgetAutorises(activite, effectifEntreprise).apld ? (
+              {apldAutorise(activite, effectifEntreprise) ? (
                 <label className="mt-3 flex items-start gap-2 text-sm text-[#0b1f4d]">
                   <input
                     type="checkbox"
@@ -718,25 +713,6 @@ export function FormationCostCalculator({
                   />
                   Accord APLD-R validé ou document unilatéral homologué
                 </label>
-              ) : null}
-              {apldEtHorsBudgetAutorises(activite, effectifEntreprise).horsBudget ? (
-                <div className="mt-3">
-                  <label htmlFor={`${reactId}-hors-budget`} className="text-sm font-medium text-[#0b1f4d]">
-                    Constructys a-t-il déjà accepté le hors budget transition numérique ?
-                  </label>
-                  <select
-                    id={`${reactId}-hors-budget`}
-                    className="mt-2 min-h-11 w-full rounded-lg border border-[#0b1f4d] bg-white px-3 text-sm text-[#0b1f4d]"
-                    value={horsBudgetConstructys}
-                    onChange={(event) =>
-                      setHorsBudgetConstructys(event.target.value as 'inconnu' | 'oui' | 'non')
-                    }
-                  >
-                    <option value="inconnu">Je ne sais pas — calcul dans le budget annuel</option>
-                    <option value="non">Non</option>
-                    <option value="oui">Oui, accord écrit Constructys</option>
-                  </select>
-                </div>
               ) : null}
               <p className="mt-3 text-xs leading-relaxed text-[#64748b]">{SIMULATEUR_OPCO_AIDE_SALARIES}</p>
             </fieldset>

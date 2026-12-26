@@ -5,6 +5,7 @@
 
 import { getSimulateurProgrammes } from '@/lib/simulateur-cout/catalogue';
 import { calculerCoutFormation } from '@/lib/simulateur-cout/engine';
+import type { OpcoPecReglage, OpcoPecRegle } from '@/lib/opco-pec/types';
 import type {
   SimulateurActivite,
   SimulateurDureeHeures,
@@ -54,6 +55,7 @@ export type FinancementFormationExempleCalcule = FinancementFormationExempleDef 
 
 export function getFinancementFormationExemplesCalcules(
   at: Date = new Date(),
+  opco?: { readonly regles: readonly OpcoPecRegle[]; readonly reglage: OpcoPecReglage },
 ): readonly FinancementFormationExempleCalcule[] {
   const programmes = getSimulateurProgrammes(at);
   return FINANCEMENT_FORMATION_EXEMPLES.map((exemple) => ({
@@ -67,6 +69,8 @@ export function getFinancementFormationExemplesCalcules(
       effectifEntreprise: exemple.effectifEntreprise,
       budgetOpcoDejaUtiliseHt: 0,
       dateDebutFormation: '2027-03-10',
+      opcoRegles: opco?.regles,
+      opcoReglage: opco?.reglage,
     }),
   }));
 }

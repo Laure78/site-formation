@@ -17,6 +17,7 @@ import {
 import { getSimulateurProgrammes } from '@/lib/simulateur-cout/catalogue';
 import { formatEuroHtFromCentimes } from '@/lib/simulateur-cout/money';
 import { LINKS } from '@/lib/internal-links';
+import { getPillarPageContentUpdatedAt } from '@/lib/content-updated-at';
 import { createPageMetadata, getFAQSchema, SITE_CONFIG } from '@/lib/seo';
 import {
   PUBLIC_HERO_H1,
@@ -75,7 +76,7 @@ export default function SimulateurCoutFormationPage() {
           </h1>
           <p className={PUBLIC_HERO_LEAD_WIDE}>{SIMULATEUR_INTRO}</p>
           <p className="mt-2 text-sm text-slate-500">{SIMULATEUR_MENTION_GRATUIT}</p>
-          <ContentUpdatedLine date="2026-12-25" />
+          <ContentUpdatedLine date={getPillarPageContentUpdatedAt('/simulateur-cout-formation-ia-btp')} />
         </div>
       </PublicHeroFrame>
 

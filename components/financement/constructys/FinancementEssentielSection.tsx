@@ -26,7 +26,7 @@ const ESSENTIEL = [
   },
   {
     titre: 'Connaître les plafonds',
-    texte: 'Barèmes 2027 : 24 € ou 19 € HT/h/stagiaire selon l’effectif (Bâtiment, sous validation Constructys).',
+    texte: 'Barèmes 2027 : 24 € ou 19 € HT/h/stagiaire selon l’effectif (Bâtiment), sous réserve d’accord de Constructys.',
     href: '#baremes-constructys',
     icon: Scale,
   },

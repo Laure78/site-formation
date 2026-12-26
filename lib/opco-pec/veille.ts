@@ -11,8 +11,6 @@ export const OPCO_PEC_VEILLE_URLS = [
   'https://www.opco-atlas.fr/criteres-financement',
   'https://www.opco-atlas.fr/criteres-financement/bureaux-detudes-techniques-ingenieurs-et-conseils',
   'https://www.opco-atlas.fr/criteres-financement/economistes-de-la-construction',
-  'https://www.opco-atlas.fr/entreprise/beneficier-fse.html',
-  'https://www.opco-atlas.fr/faq/fse.html',
 ] as const;
 
 function hashBuffer(buffer: ArrayBuffer): string {

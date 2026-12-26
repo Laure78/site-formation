@@ -49,6 +49,7 @@ import {
 } from '@/lib/financement-copy';
 import { formatProsFormesEtNoteQualiopi } from '@/lib/data/indicateurs-resultats-helpers';
 import { formatNoteSatisfactionAffichageComplet, formatAnneesExperienceBTP } from '@/lib/data/indicateurs-resultats';
+import { OPCO_PEC_TP_IA_A_CONFIRMER } from '@/lib/opco-pec/copy';
 
 export type FAQItem = { q: string; a: string };
 
@@ -468,7 +469,7 @@ export const FAQ_FINANCEMENT_CONSTRUCTYS_PAGE: FAQItem[] = [
   },
   {
     q: 'Quel montant peut être pris en charge ?',
-    a: 'Pour une action démarrant en 2027, montants indicatifs Bâtiment : 24 € HT/h/stagiaire sous 11 salariés (plafond intra 120 € HT/h/groupe) ou 19 € HT/h/stagiaire de 11 à moins de 50 salariés (plafond intra 95 € HT/h/groupe). La prise en charge retenue est le minimum entre plafond horaire × durée × stagiaires, plafond intra × durée et coût pédagogique facturé. Reste à charge possible.',
+    a: `Pour une action démarrant en 2027, montants indicatifs : Bâtiment 24 € HT/h/stagiaire sous 11 salariés (plafond intra 120 € HT/h/groupe) ou 19 € HT/h/stagiaire de 11 à moins de 50 salariés (plafond intra 95 € HT/h/groupe) ; Travaux publics, moins de 50 salariés, 32 € HT/h/stagiaire, budget annuel 3 500 € HT, 7 000 € HT si APLD-R. ${OPCO_PEC_TP_IA_A_CONFIRMER} La prise en charge retenue est le minimum entre plafond horaire × durée × stagiaires, plafond intra le cas échéant, budget annuel le cas échéant et coût pédagogique facturé. Reste à charge possible.`,
   },
   {
     q: 'Qui règle la formation dans le circuit transitoire ?',

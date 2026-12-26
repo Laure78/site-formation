@@ -58,14 +58,6 @@ export function OpcoPecAdminClient({
             <input type="checkbox" name="atlas2026Valide" defaultChecked={reglage.atlas2026Valide} />
             Critères Atlas 2026 validés (affichage public uniquement pour un début en 2026)
           </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              name="ofcSubrogationFse"
-              defaultChecked={reglage.ofcSubrogationFse}
-            />
-            Subrogation FSE+ OFC validée (sinon scénario théorique, admin uniquement)
-          </label>
           <button className="rounded-lg bg-slate-900 px-3 py-2 text-white" type="submit">
             Enregistrer les réglages
           </button>
@@ -191,10 +183,6 @@ export function OpcoPecAdminClient({
             <option value="negoce">Négoce</option>
             <option value="bureau-etudes">Bureau d’études</option>
             <option value="economiste">Économiste</option>
-          </select>
-          <select name="dispositif" className="rounded-lg border px-3 py-2" defaultValue="pdc">
-            <option value="pdc">PDC</option>
-            <option value="fse-plus">FSE+</option>
           </select>
           <input name="effectifSalaries" type="number" defaultValue={8} className="rounded-lg border px-3 py-2" />
           <input name="dureeHeures" type="number" defaultValue={7} className="rounded-lg border px-3 py-2" />

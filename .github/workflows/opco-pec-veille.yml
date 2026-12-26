@@ -1,0 +1,28 @@
+# Veille hebdomadaire des pages officielles Constructys et Atlas.
+# N’active jamais une règle : alerte + brouillon uniquement.
+name: Veille PEC OPCO
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    # Lundi 06:00 UTC ≈ 07:00 Paris en hiver
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Appeler la veille PEC OPCO
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "CRON_SECRET manquant"
+            exit 1
+          fi
+          curl -fsS -H "Authorization: Bearer ${CRON_SECRET}" \
+            "https://laureolivie.fr/api/cron/opco-pec-veille"

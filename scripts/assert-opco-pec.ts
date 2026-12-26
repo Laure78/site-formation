@@ -3,8 +3,9 @@
  * Usage : npx tsx scripts/assert-opco-pec.ts
  */
 import assert from 'node:assert/strict';
-import { calculerFsePlus, calculerPecOpco } from '../lib/opco-pec/calcul';
+import { calculerPecOpco } from '../lib/opco-pec/calcul';
 import { messageCriteresEnAttente } from '../lib/opco-pec/copy';
+import { OPCO_PEC_REGLES_SEED } from '../lib/opco-pec/referentiel-seed';
 import { SITE_TARIFS } from '../lib/site-config';
 
 const TARIF_7H = SITE_TARIFS.participant4hNiveau2;
@@ -15,6 +16,12 @@ assert.equal(TARIF_14H, 620);
 function pec(partial: Parameters<typeof calculerPecOpco>[0]) {
   return calculerPecOpco({ usagePublic: true, ...partial });
 }
+
+assert.equal(
+  OPCO_PEC_REGLES_SEED.some((regle) => regle.dispositif === 'fse-plus'),
+  false,
+  'aucune règle FSE+ dans le seed',
+);
 
 const cas1 = pec({
   dateDebut: '2027-03-10',
@@ -83,51 +90,35 @@ const cas5 = pec({
 assert.equal(cas5.priseEnChargePedagogiqueHt, 1300);
 assert.match(cas5.formule ?? '', /1[\s\u00a0\u202f]?470/);
 
-const fse = calculerFsePlus({
-  coutHt: 10000,
-  tauxFse: 0.5,
-  tauxComplement: 0.2,
-  tauxFraisGestion: 0.04,
-  tauxTvaFormation: 0,
-  tauxTvaFrais: 0.2,
-  ofcSubrogationFse: false,
-});
-assert.equal(fse.subventionHt, 5000);
-assert.equal(fse.complementHt, 2000);
-assert.equal(fse.versementVolontaireHt, 3000);
-assert.equal(fse.fraisGestionHt, 120);
-assert.equal(fse.tvaFraisGestionHt, 24);
-assert.equal(fse.coutFinalEntrepriseHt, 3144);
-assert.equal(fse.theorique, true);
-
-const cas6Public = pec({
+const cas6 = pec({
   dateDebut: '2027-03-10',
-  activite: 'bureau-etudes',
+  activite: 'travaux-publics',
   effectifSalaries: 8,
   dureeHeures: 7,
   stagiaires: 5,
   modalite: 'intra',
-  coutPedagogiqueHt: 10000,
-  dispositif: 'fse-plus',
+  coutPedagogiqueHt: 5 * TARIF_7H,
+  budgetAnnuelDejaConsommeHt: 0,
 });
-assert.equal(cas6Public.priseEnChargePedagogiqueHt, null);
-assert.match(cas6Public.message ?? '', /théorique|non mobilisable/i);
+assert.equal(cas6.coutPedagogiqueHt, 1550);
+assert.equal(cas6.priseEnChargePedagogiqueHt, 1120);
+assert.equal(cas6.resteAChargeHt, 430);
+assert.match(cas6.message ?? '', /à confirmer auprès de Constructys/);
+assert.match(cas6.message ?? '', /budget annuel/);
 
-const cas6Admin = calculerPecOpco({
+const cas6b = pec({
   dateDebut: '2027-03-10',
-  activite: 'bureau-etudes',
-  effectifSalaries: 8,
+  activite: 'travaux-publics',
+  effectifSalaries: 30,
   dureeHeures: 7,
   stagiaires: 5,
   modalite: 'intra',
-  coutPedagogiqueHt: 10000,
-  dispositif: 'fse-plus',
-  usagePublic: false,
-  tauxTvaFormation: 0,
-  tauxTvaFraisGestion: 0.2,
+  coutPedagogiqueHt: 5 * TARIF_7H,
+  budgetAnnuelDejaConsommeHt: 0,
 });
-assert.equal(cas6Admin.statut, 'theorique');
-assert.equal(cas6Admin.fse?.coutFinalEntrepriseHt, 3144);
+assert.equal(cas6b.priseEnChargePedagogiqueHt, 1120);
+assert.equal(cas6b.resteAChargeHt, 430);
+assert.match(cas6b.message ?? '', /à confirmer auprès de Constructys/);
 
 const cas7 = pec({
   dateDebut: '2027-03-10',
@@ -183,6 +174,7 @@ for (const effectif of [10, 11, 49, 50, 299, 300]) {
   } else if (effectif === 50 || effectif === 299) {
     assert.equal(result.priseEnChargePedagogiqueHt, 665, `effectif ${effectif}`);
     assert.equal(result.resteAChargeAConfirmer, true, `effectif ${effectif} reste`);
+    assert.equal(result.resteAChargeHt, null, `effectif ${effectif} reste null`);
   } else {
     assert.equal(result.priseEnChargePedagogiqueHt, null, `effectif ${effectif}`);
     assert.equal(result.message, messageCriteresEnAttente(2027));

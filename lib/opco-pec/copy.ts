@@ -11,8 +11,5 @@ export function messageCriteresEnAttente(annee: number): string {
   return `Critères ${annee} en attente de publication ou de validation`;
 }
 
-export const OPCO_PEC_FSE_THEORIQUE =
-  'Scénario théorique, non mobilisable en l’état' as const;
-
 export const OPCO_PEC_TP_IA_A_CONFIRMER =
   'Formation IA et transition numérique TP : à confirmer auprès de Constructys. Le calcul par défaut reste dans le budget annuel.' as const;

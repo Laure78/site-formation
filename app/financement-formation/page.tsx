@@ -22,7 +22,6 @@ export const metadata = createPageMetadata({
     'formation IA OPCO Atlas',
     'formation IA bureau d’études financement',
     'formation IA maîtrise d’œuvre financement',
-    'FSE+ formation',
     'Constructys formation IA',
     'plafonds Constructys 2027',
     'financement formation architecture OPCO EP',

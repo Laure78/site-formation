@@ -155,6 +155,17 @@ assertCas({
   reste: 284,
 });
 assertCas({
+  label: 'Négoce 5-10 collective 7 h 7 pers.',
+  dureeHeures: 7,
+  participants: 7,
+  modalite: 'collective',
+  activite: 'negoce',
+  effectif: '5-10',
+  tarif: 2170,
+  aide: 1300,
+  reste: 870,
+});
+assertCas({
   label: 'TP 11-24 intra 7 h 5 pers.',
   dureeHeures: 7,
   participants: 5,
@@ -165,6 +176,16 @@ assertCas({
   aide: 1120,
   reste: 430,
 });
+{
+  const tpIa = calc({
+    dureeHeures: 7,
+    participants: 5,
+    modalite: 'intra',
+    activite: 'travaux-publics',
+    effectifEntreprise: '11-24',
+  });
+  assert.match(tpIa.aide.message ?? '', /à confirmer auprès de Constructys/);
+}
 assertCas({
   label: 'TP 25-49 intra 14 h 12 pers.',
   dureeHeures: 14,

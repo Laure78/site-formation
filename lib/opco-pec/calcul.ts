@@ -2,11 +2,11 @@
  * Moteur PEC OPCO — fonctions pures.
  * Seules les règles `validee` produisent un montant.
  * Un barème expiré n’est jamais reconduit.
+ * Le catalogue IA OFC reste dans le budget annuel (hors budget TP : IA non nommée).
  */
 
 import {
   messageCriteresEnAttente,
-  OPCO_PEC_FSE_THEORIQUE,
   OPCO_PEC_MENTION_RESULTAT,
   OPCO_PEC_TP_IA_A_CONFIRMER,
 } from '@/lib/opco-pec/copy';
@@ -31,18 +31,14 @@ export type OpcoPecCalculEntree = {
   readonly coutPedagogiqueHt: number;
   readonly budgetAnnuelDejaConsommeHt?: number | null;
   readonly apldR?: boolean;
-  readonly horsBudgetConfirmeParConstructys?: boolean | null;
   readonly remunerationHoraireChargeeHt?: number | null;
-  readonly dispositif?: 'pdc' | 'fse-plus';
-  readonly tauxTvaFormation?: number;
-  readonly tauxTvaFraisGestion?: number;
   readonly regles?: readonly OpcoPecRegle[];
   readonly reglage?: OpcoPecReglage;
   readonly usagePublic?: boolean;
 };
 
 export type OpcoPecCalculResultat = {
-  readonly statut: 'estimee' | 'en_attente' | 'a_confirmer' | 'pas_estimation' | 'theorique';
+  readonly statut: 'estimee' | 'en_attente' | 'a_confirmer' | 'pas_estimation';
   readonly anneeBareme: number | null;
   readonly opco: 'Constructys' | 'Atlas' | null;
   readonly regleId: string | null;
@@ -56,15 +52,6 @@ export type OpcoPecCalculResultat = {
   readonly formule: string | null;
   readonly message: string | null;
   readonly mention: string;
-  readonly fse?: {
-    readonly subventionHt: number;
-    readonly complementHt: number;
-    readonly versementVolontaireHt: number;
-    readonly fraisGestionHt: number;
-    readonly tvaFraisGestionHt: number;
-    readonly coutFinalEntrepriseHt: number;
-    readonly theorique: boolean;
-  };
 };
 
 function euros(value: number): number {
@@ -105,14 +92,13 @@ function trouverRegle(
     dateDebut: string;
     branche: OpcoPecBranche;
     effectif: number;
-    dispositif: 'pdc' | 'fse-plus';
     atlas2026Valide: boolean;
   },
 ): OpcoPecRegle | null {
   const annee = Number(opts.dateDebut.slice(0, 4));
   const candidates = regles.filter((regle) => {
+    if (regle.dispositif !== 'pdc') return false;
     if (regle.branche !== opts.branche) return false;
-    if (regle.dispositif !== opts.dispositif) return false;
     if (opts.effectif < regle.effectifMin || opts.effectif > regle.effectifMax) return false;
     if (!dansValidite(regle, opts.dateDebut)) return false;
     if (regle.statut === 'expiree') return false;
@@ -153,36 +139,6 @@ function vide(
     formule: extra.formule ?? null,
     message: extra.message ?? null,
     mention: OPCO_PEC_MENTION_RESULTAT,
-    fse: extra.fse,
-  };
-}
-
-export function calculerFsePlus(opts: {
-  readonly coutHt: number;
-  readonly tauxFse: number;
-  readonly tauxComplement: number;
-  readonly tauxFraisGestion: number;
-  readonly tauxTvaFormation: number;
-  readonly tauxTvaFrais: number;
-  readonly ofcSubrogationFse: boolean;
-}): NonNullable<OpcoPecCalculResultat['fse']> {
-  const subventionHt = euros(opts.coutHt * opts.tauxFse);
-  const complementHt = euros(opts.coutHt * opts.tauxComplement);
-  const tvaFormation = euros(opts.coutHt * opts.tauxTvaFormation);
-  const versementVolontaireHt = euros(opts.coutHt - subventionHt - complementHt + tvaFormation);
-  const fraisGestionHt = euros(versementVolontaireHt * opts.tauxFraisGestion);
-  const tvaFraisGestionHt = euros(fraisGestionHt * opts.tauxTvaFrais);
-  const coutFinalEntrepriseHt = euros(
-    versementVolontaireHt + fraisGestionHt + tvaFraisGestionHt,
-  );
-  return {
-    subventionHt,
-    complementHt,
-    versementVolontaireHt,
-    fraisGestionHt,
-    tvaFraisGestionHt,
-    coutFinalEntrepriseHt,
-    theorique: !opts.ofcSubrogationFse,
   };
 }
 
@@ -190,8 +146,6 @@ export function calculerPecOpco(entree: OpcoPecCalculEntree): OpcoPecCalculResul
   const cout = euros(entree.coutPedagogiqueHt);
   const regles = entree.regles ?? OPCO_PEC_REGLES_SEED;
   const reglage = entree.reglage ?? OPCO_PEC_REGLAGE_DEFAUT;
-  const usagePublic = entree.usagePublic !== false;
-  const dispositif = entree.dispositif ?? 'pdc';
 
   if (!entree.activite || entree.activite === 'autre') {
     return vide('pas_estimation', cout, {
@@ -216,53 +170,10 @@ export function calculerPecOpco(entree: OpcoPecCalculEntree): OpcoPecCalculResul
   }
   const opco = opcoDepuisBranche(branche);
 
-  if (dispositif === 'fse-plus') {
-    if (usagePublic) {
-      return vide('pas_estimation', cout, {
-        anneeBareme: annee,
-        opco: 'Atlas',
-        message: OPCO_PEC_FSE_THEORIQUE,
-      });
-    }
-    const regleFse = trouverRegle(regles, {
-      dateDebut: entree.dateDebut,
-      branche,
-      effectif: entree.effectifSalaries,
-      dispositif: 'fse-plus',
-      atlas2026Valide: false,
-    });
-    if (!regleFse || regleFse.tauxFinancement == null || regleFse.fraisGestionPourcent == null) {
-      return vide('en_attente', cout, {
-        anneeBareme: annee,
-        opco: 'Atlas',
-        message: messageCriteresEnAttente(annee),
-      });
-    }
-    const fse = calculerFsePlus({
-      coutHt: cout,
-      tauxFse: regleFse.tauxFinancement,
-      tauxComplement: regleFse.tauxComplementBranche ?? 0,
-      tauxFraisGestion: regleFse.fraisGestionPourcent,
-      tauxTvaFormation: entree.tauxTvaFormation ?? 0,
-      tauxTvaFrais: entree.tauxTvaFraisGestion ?? 0.2,
-      ofcSubrogationFse: reglage.ofcSubrogationFse,
-    });
-    return vide(fse.theorique ? 'theorique' : 'estimee', cout, {
-      anneeBareme: annee,
-      opco: 'Atlas',
-      regleId: regleFse.id,
-      priseEnChargePedagogiqueHt: euros(fse.subventionHt + fse.complementHt),
-      resteAChargeHt: fse.coutFinalEntrepriseHt,
-      message: fse.theorique ? OPCO_PEC_FSE_THEORIQUE : null,
-      fse,
-    });
-  }
-
   const regle = trouverRegle(regles, {
     dateDebut: entree.dateDebut,
     branche,
     effectif: entree.effectifSalaries,
-    dispositif: 'pdc',
     atlas2026Valide: reglage.atlas2026Valide,
   });
 
@@ -319,16 +230,11 @@ export function calculerPecOpco(entree: OpcoPecCalculEntree): OpcoPecCalculResul
     });
   }
 
-  const horsBudget =
-    regle.horsBudgetPossible &&
-    entree.effectifSalaries <= 10 &&
-    entree.horsBudgetConfirmeParConstructys === true;
-
   let budgetAnnuel = regle.budgetAnnuelHt;
   if (entree.apldR && regle.budgetAnnuelApldHt != null) {
     budgetAnnuel = regle.budgetAnnuelApldHt;
   }
-  if (budgetAnnuel != null && !horsBudget) {
+  if (budgetAnnuel != null) {
     const deja = entree.budgetAnnuelDejaConsommeHt ?? 0;
     if (deja < 0 || !Number.isFinite(deja)) {
       return vide('en_attente', cout, {
@@ -371,12 +277,7 @@ export function calculerPecOpco(entree: OpcoPecCalculEntree): OpcoPecCalculResul
   }
 
   const messages: string[] = [];
-  if (horsBudget) messages.push(OPCO_PEC_TP_IA_A_CONFIRMER);
-  if (
-    regle.branche === 'travaux-publics' &&
-    entree.effectifSalaries <= 10 &&
-    entree.horsBudgetConfirmeParConstructys !== true
-  ) {
+  if (regle.branche === 'travaux-publics' && entree.effectifSalaries < 50) {
     messages.push(OPCO_PEC_TP_IA_A_CONFIRMER);
   }
   if (budgetRegionalInconnu) {

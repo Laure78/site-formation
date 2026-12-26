@@ -87,11 +87,21 @@ export const CONSTRUCTYS_DELAI_DEPOT_JOURS = 15;
 export const FINANCEMENT_ESTIMATION_DISCLAIMER =
   'Exemple indicatif non contractuel — seul l’accord Constructys confirme le montant.' as const;
 
-/** Exemple maquette — intra 4 h, 6 participants, coût pédagogique facturé OFC. */
+/** Exemple maquette — intra 4 h, 6 participants, tarif débutant catalogue. */
 export const FINANCEMENT_ESTIMATION_INTRA_4H = {
   dureeHeures: 4,
   participants: 6,
-  coutPedagogiqueFactureHt: 1860,
+  coutPedagogiqueFactureHt: 6 * TARIF_PARTICIPANT_NIV01_HT,
+} as const;
+
+/** Travaux publics, moins de 50 salariés — modalités 2027. */
+export const CONSTRUCTYS_PLAFOND_TP = {
+  label: 'Entreprise de travaux publics de moins de 50 salariés',
+  labelCarte: 'Moins de 50 salariés',
+  sousTitreCarte: 'Travaux publics',
+  plafondHoraireHt: CONSTRUCTYS_2027.travauxPublics.plafondHoraireHt,
+  budgetAnnuelHt: CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht,
+  budgetAnnuelApldHt: CONSTRUCTYS_2027.travauxPublics.budgetAnnuelApldHt,
 } as const;
 
 export const FINANCEMENT_BAREMES_NOTE =
@@ -124,8 +134,8 @@ export type FinancementEstimationExemple = {
 
 export function getFinancementEstimationExemples(): FinancementEstimationExemple[] {
   const duree = CONSTRUCTYS_DUREE_SESSION_H;
-  /** Tarif catalogue avancé 4 h × participants = coût pédagogique facturé (exemple). */
-  const tarifParParticipant = TARIF_PARTICIPANT_NIV02_HT;
+  /** Tarif catalogue débutant 4 h × participants = coût pédagogique facturé (exemple). */
+  const tarifParParticipant = TARIF_PARTICIPANT_NIV01_HT;
 
   const cas = [
     { id: 'tpe-6', tranche: CONSTRUCTYS_PLAFOND_TPE.label, ...CONSTRUCTYS_PLAFOND_TPE, participants: 6 },

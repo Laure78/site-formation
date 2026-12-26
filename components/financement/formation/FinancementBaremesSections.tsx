@@ -12,8 +12,8 @@ import {
 } from '@/lib/financement-formation-baremes';
 import { FF_H2, FF_SECTION, FF_SECTION_INNER } from '@/lib/financement-formation-ui';
 import { SITE_FINANCEMENT, SITE_PAYMENT_COPY, SITE_TARIFS } from '@/lib/site-config';
-import { OPCO_PEC_REGLAGE_DEFAUT } from '@/lib/opco-pec/referentiel-seed';
-import { messageCriteresEnAttente } from '@/lib/opco-pec/copy';
+import { chargerContexteOpcoPecPublic } from '@/lib/opco-pec/store';
+import { messageCriteresEnAttente, OPCO_PEC_TP_IA_A_CONFIRMER } from '@/lib/opco-pec/copy';
 
 function euro(value: number, decimals = 0): string {
   return `${formatNumberFr(value, decimals)} €`;
@@ -27,7 +27,9 @@ function SourceLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-export function FinancementBaremesSections() {
+export async function FinancementBaremesSections() {
+  const { reglage } = await chargerContexteOpcoPecPublic();
+  const atlas2026Valide = reglage.atlas2026Valide;
   const batiment = CONSTRUCTYS_2027.batiment;
   const atlasBet = ATLAS_CRITERES_AFFICHES.bureauxEtudes;
   const atlasEco = ATLAS_CRITERES_AFFICHES.economistes;
@@ -127,6 +129,7 @@ export function FinancementBaremesSections() {
                   </td>
                   <td className="px-4 py-3">
                     Budget annuel {euro(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelMoins50Ht)} HT
+                    , {euro(CONSTRUCTYS_2027.travauxPublics.budgetAnnuelApldHt)} HT si APLD-R
                   </td>
                 </tr>
                 <tr>
@@ -141,6 +144,9 @@ export function FinancementBaremesSections() {
               </tbody>
             </table>
           </div>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#64748B]">
+            {OPCO_PEC_TP_IA_A_CONFIRMER}
+          </p>
 
           <div className="mt-6 space-y-3">
             <FinancementCasParticulierDetails id="cas-negoce" title="Négoce des matériaux">
@@ -239,7 +245,7 @@ export function FinancementBaremesSections() {
             {SITE_FINANCEMENT.opcoMoe.nom} — critères et modalités
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#64748B]">
-            {OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide ? (
+            {atlas2026Valide ? (
               <>
                 Au {FINANCEMENT_FORMATION_DATE_VERIFICATION_LABEL}, Atlas n’a pas encore publié ses
                 critères 2027. Les montants 2026 ci-dessous ne s’appliquent qu’aux formations
@@ -258,7 +264,7 @@ export function FinancementBaremesSections() {
             .
           </p>
 
-          {OPCO_PEC_REGLAGE_DEFAUT.atlas2026Valide ? (
+          {atlas2026Valide ? (
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             <article className="rounded-2xl border border-[#D7E5F7] bg-white p-6">
               <h3 className="font-display text-lg font-bold text-[#081943]">

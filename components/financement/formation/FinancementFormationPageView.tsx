@@ -17,11 +17,8 @@ import { OpcoFranceCompetencesEmbed } from '@/components/financement/formation/O
 import { LINKS } from '@/lib/internal-links';
 import {
   FAQ_FINANCEMENT_FORMATION_PAGE,
-  FINANCEMENT_FORMATION_BLOG_FSE,
   FINANCEMENT_FORMATION_DATE_MODIFIED,
   FINANCEMENT_FORMATION_ETAPES,
-  FINANCEMENT_FORMATION_FSE_ATLAS_OFC,
-  FINANCEMENT_FORMATION_FSE_DISCLAIMER,
   FINANCEMENT_FORMATION_HERO_SUBTITLE,
   FINANCEMENT_FORMATION_OPCO_ROWS,
   FINANCEMENT_FORMATION_PAGE_H1,
@@ -208,47 +205,6 @@ export function FinancementFormationPageView() {
 
       <FinancementBaremesSections />
 
-      {/* FSE+ */}
-      <section className={FF_SECTION} aria-labelledby="fse-heading">
-        <div className={FF_SECTION_INNER}>
-          <p className="text-center">
-            <span className="inline-flex rounded-full bg-[#F2F2F2] px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-[#377CF3]">
-              Information — pas de promesse commerciale
-            </span>
-          </p>
-          <h2 id="fse-heading" className={`${FF_H2} mt-4`}>
-            {SITE_FINANCEMENT.fse.nom} — {SITE_FINANCEMENT.fse.label}
-          </h2>
-
-          <blockquote className="mx-auto mt-6 max-w-3xl border-l-4 border-[#377CF3] bg-[#F2F2F2]/80 px-5 py-4 text-sm leading-relaxed text-[#334155] md:text-base">
-            {FINANCEMENT_FORMATION_FSE_DISCLAIMER}
-          </blockquote>
-
-          <div className="mx-auto mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-[#475569] md:text-base">
-            <p className="rounded-xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-[#78350f]">
-              {FINANCEMENT_FORMATION_FSE_ATLAS_OFC}
-            </p>
-            <p>
-              <strong>Références Atlas (vérifiées au 1<sup>er</sup> décembre 2026) :</strong>{' '}
-              campagne 2026-2027 sur l’intelligence artificielle (transition numérique) ; durée
-              minimale 3 h 30 ; organisme Qualiopi ; salariés d’entreprises éligibles ; dépôt avant
-              engagement contractuel ; convention signée au plus tôt le lendemain du dépôt ;
-              subrogation obligatoire sur ce dispositif ; soumis aux fonds disponibles.{' '}
-              <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoMoe.fseBeneficierUrl}>
-                Bénéficier du FSE+ (Atlas)
-              </ExternalLinkAnchor>
-              {' · '}
-              <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoMoe.fseFaqUrl}>FAQ FSE+ Atlas</ExternalLinkAnchor>
-            </p>
-            <p className="text-sm text-[#64748B]">
-              Pour {SITE_FINANCEMENT.opcoBtp.nom}, consultez la page officielle{' '}
-              <ExternalLinkAnchor href={SITE_FINANCEMENT.opcoBtp.fseUrl}>FSE+</ExternalLinkAnchor> —
-              sans annoncer d’ouverture de campagne 2027 tant qu’elle n’est pas publiée officiellement.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Parcours 6 étapes */}
       <section className={`${FF_SECTION} border-t border-[#D7E5F7]`} aria-labelledby="etapes-heading">
         <div className={FF_SECTION_INNER}>
@@ -391,7 +347,7 @@ export function FinancementFormationPageView() {
               links={[
                 { href: LINKS.blogFinancerFormationIaConstructys, label: 'Étapes Constructys ou Atlas (blog)' },
                 { href: LINKS.blogFormationIaInterIntraBtp, label: 'Formation IA session collective ou intra BTP' },
-                { href: FINANCEMENT_FORMATION_BLOG_FSE, label: 'Article d’information FSE+ (blog)' },
+                { href: LINKS.simulateurCoutFormation, label: 'Simulateur de coût formation IA BTP' },
               ]}
             />
           </div>
