@@ -11,7 +11,6 @@ import { FormationsFaqSection } from '@/components/formations/FormationsFaqSecti
 import { ContentUpdatedLine } from '@/components/seo/ContentUpdatedLine';
 import { AllerPlusLoin } from '@/components/AllerPlusLoin';
 import { FinancementBaremesSections } from '@/components/financement/formation/FinancementBaremesSections';
-import { FinancementEssentiel30sSection } from '@/components/financement/formation/FinancementEssentiel30sSection';
 import { FinancementExemplesSection } from '@/components/financement/formation/FinancementExemplesSection';
 import { FinancementSimulateurSection } from '@/components/financement/formation/FinancementSimulateurSection';
 import { OpcoFranceCompetencesEmbed } from '@/components/financement/formation/OpcoFranceCompetencesEmbed';
@@ -127,7 +126,6 @@ export function FinancementFormationPageView() {
         </div>
       </PublicHeroFrame>
 
-      <FinancementEssentiel30sSection />
       <FinancementSimulateurSection />
       <FinancementExemplesSection />
 
