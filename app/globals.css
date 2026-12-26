@@ -3464,21 +3464,21 @@
 
 .site-footer-france-num {
   display: inline-flex;
-  width: 18rem;
+  width: auto;
   max-width: 100%;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   border-radius: 0.5rem;
   background: #fff;
-  padding: 0.7rem 1rem;
+  padding: 0.4rem 0.65rem;
 }
 
 .site-footer-france-num img {
   width: auto;
-  max-width: 8.25rem;
+  max-width: 4.5rem;
   height: auto;
-  max-height: 7.5rem;
+  max-height: 4.1rem;
   object-fit: contain;
 }
 

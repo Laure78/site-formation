@@ -49,8 +49,8 @@ export function AProposCertificationCards() {
                 alt={LOGO_ACTIVATEUR_FRANCE_NUM.alt}
                 width={LOGO_ACTIVATEUR_FRANCE_NUM.width}
                 height={LOGO_ACTIVATEUR_FRANCE_NUM.height}
-                className="h-14 w-auto max-w-[140px] object-contain"
-                sizes="140px"
+                className="h-10 w-auto max-w-[100px] object-contain"
+                sizes="100px"
                 loading="lazy"
                 quality={85}
               />

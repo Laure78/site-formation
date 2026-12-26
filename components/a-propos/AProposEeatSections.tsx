@@ -130,15 +130,15 @@ export function AProposEeatSections({ hideTimeline = false }: AProposEeatSection
               <ExternalLinkAnchor
                 href={EXTERNAL_AUTHORITY_LINKS.franceNumActivateur.href}
                 title={EXTERNAL_AUTHORITY_LINKS.franceNumActivateur.title}
-                className="flex h-20 w-full max-w-[200px] items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
+                className="flex h-14 w-full max-w-[140px] items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#377CF3]"
               >
                 <Image
                   src={LOGO_ACTIVATEUR_FRANCE_NUM.src}
                   alt={LOGO_ACTIVATEUR_FRANCE_NUM.alt}
                   width={LOGO_ACTIVATEUR_FRANCE_NUM.width}
                   height={LOGO_ACTIVATEUR_FRANCE_NUM.height}
-                  className="h-auto max-h-16 w-auto max-w-full object-contain object-center"
-                  sizes="200px"
+                  className="h-auto max-h-11 w-auto max-w-full object-contain object-center"
+                  sizes="112px"
                   loading="lazy"
                   quality={85}
                 />

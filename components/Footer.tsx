@@ -181,7 +181,7 @@ function FooterIdentity() {
             width={LOGO_ACTIVATEUR_FRANCE_NUM.width}
             height={LOGO_ACTIVATEUR_FRANCE_NUM.height}
             className="h-auto w-auto object-contain"
-            sizes="132px"
+            sizes="72px"
             loading="lazy"
           />
           <span className="sr-only"> (ouvre dans une nouvelle fenêtre)</span>
