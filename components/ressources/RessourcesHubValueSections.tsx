@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BarChart3, ClipboardCheck, Layers, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, BarChart3, Layers, Sparkles } from 'lucide-react';
 import {
   OFC_CARD_ARROW,
   OFC_CARD_DESC,
@@ -43,7 +43,7 @@ const NAV_CARDS = [
   },
 ] as const;
 
-/** Blocs « prêtes à l'emploi » + bandeau bleu clair. */
+/** Blocs « prêtes à l'emploi » + retours de formation. */
 export function RessourcesHubValueSections() {
   return (
     <div className="mx-auto max-w-[80rem] space-y-14 ofc-px py-12 sm:py-14">
@@ -112,59 +112,6 @@ export function RessourcesHubValueSections() {
             className={`${OFC_CTA_PRIMARY} ${OFC_CTA_WITH_ARROW} inline-flex min-h-11 shrink-0 items-center justify-center gap-2 px-6 py-3`}
           >
             Voir les retours
-            <ArrowRight className={`${OFC_CTA_ARROW} h-4 w-4 shrink-0`} aria-hidden />
-          </Link>
-        </section>
-      </RevealShell>
-
-      <RevealShell distance={12}>
-        <section
-          aria-labelledby="ressources-diagnostic-title"
-          className="group flex flex-col gap-5 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 md:flex-row md:items-center md:justify-between md:gap-8"
-        >
-          <div className="flex min-w-0 gap-4 md:max-w-[62%]">
-            <ClipboardCheck className={`${OFC_ICON_HOVER} mt-0.5 h-8 w-8 shrink-0 text-[#1D4ED8]`} aria-hidden />
-            <div>
-              <h2 id="ressources-diagnostic-title" className="font-display text-lg font-semibold text-[#101936]">
-                Diagnostic IA BTP gratuit
-              </h2>
-              <p className={`${OFC_CARD_DESC} mt-2 text-sm leading-relaxed text-slate-700`}>
-                En quelques minutes, identifiez les tâches à fort potentiel dans votre entreprise : devis, DCE,
-                chantier et administratif. Synthèse indicative, sans engagement.
-              </p>
-            </div>
-          </div>
-          <Link
-            href={LINKS.diagnostic}
-            className={`${OFC_CTA_PRIMARY} ${OFC_CTA_WITH_ARROW} inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start px-6 py-3 md:self-center`}
-          >
-            Faire le diagnostic IA
-            <ArrowRight className={`${OFC_CTA_ARROW} h-4 w-4 shrink-0`} aria-hidden />
-          </Link>
-        </section>
-      </RevealShell>
-
-      <RevealShell distance={12}>
-        <section
-          aria-labelledby="ressources-packs-title"
-          className="group flex flex-col gap-5 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 md:flex-row md:items-center md:justify-between md:gap-8"
-        >
-          <div className="flex min-w-0 gap-4 md:max-w-[58%]">
-            <Shield className={`${OFC_ICON_HOVER} mt-0.5 h-8 w-8 shrink-0 text-[#1D4ED8]`} aria-hidden />
-            <div>
-              <h2 id="ressources-packs-title" className="font-display text-lg font-semibold text-[#101936]">
-                Guides complets, tutoriels PDF et packs à télécharger
-              </h2>
-              <p className={`${OFC_CARD_DESC} mt-2 text-sm leading-relaxed text-slate-700`}>
-                Consultez en ligne ou téléchargez directement les ressources adaptées à votre métier.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="#guides-metiers"
-            className={`${OFC_CTA_PRIMARY} ${OFC_CTA_WITH_ARROW} inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start px-6 py-3 md:self-center`}
-          >
-            Voir tous les contenus
             <ArrowRight className={`${OFC_CTA_ARROW} h-4 w-4 shrink-0`} aria-hidden />
           </Link>
         </section>

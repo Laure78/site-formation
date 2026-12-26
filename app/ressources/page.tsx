@@ -83,7 +83,6 @@ export default async function RessourcesIndexPage({ searchParams }: PageProps) {
 
         <RessourcesHubHero />
         <TrustLogosBand />
-        <RessourcesHubValueSections />
 
         <div
           id="catalogue-ressources"
@@ -107,6 +106,8 @@ export default async function RessourcesIndexPage({ searchParams }: PageProps) {
             initialSearch={initialSearch}
           />
         </div>
+
+        <RessourcesHubValueSections />
 
         <RessourcesHubComplementary />
 
