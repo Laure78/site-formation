@@ -23,6 +23,7 @@ import {
   UserSearch,
   Library,
   Banknote,
+  Wrench,
 } from 'lucide-react';
 import { LINKS } from '@/lib/internal-links';
 import { adminSignOutAction } from '@/app/admin/actions';
@@ -32,6 +33,7 @@ const NAV_PILOTAGE = [
   { href: LINKS.adminMonEspace, label: 'Organisation', icon: CalendarDays, exact: false },
   { href: LINKS.adminProspection, label: 'Prospection', icon: Target, exact: false },
   { href: LINKS.adminCandidatures, label: 'Candidatures', icon: UserPlus, exact: false },
+  { href: LINKS.adminMesOutilsIa, label: 'Mes outils IA', icon: Wrench, exact: false },
   { href: LINKS.adminRecrutementCandidats, label: 'Recrutement formateurs', icon: UserSearch, exact: false },
   { href: LINKS.adminFormateurs, label: 'Formateurs extranet', icon: ShieldCheck, exact: false },
 ] as const;
@@ -107,7 +109,8 @@ export function AdminSidebar({
         (item) =>
           item.href !== LINKS.adminMonEspace &&
           item.href !== LINKS.adminProspection &&
-          item.href !== LINKS.adminCandidatures
+          item.href !== LINKS.adminCandidatures &&
+          item.href !== LINKS.adminMesOutilsIa
       );
 
   return (

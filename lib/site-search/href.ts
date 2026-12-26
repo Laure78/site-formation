@@ -10,6 +10,7 @@ const DENY_PREFIXES = [
   '/api',
   '/demo',
   '/outils/demo',
+  '/mes-outils-ia',
 ] as const;
 
 const DENY_EXACT = new Set([

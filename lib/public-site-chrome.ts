@@ -10,6 +10,7 @@ const HIDDEN_CHROME_PREFIXES = [
   '/cours/',
   '/demo/',
   '/outils/demo-',
+  '/mes-outils-ia',
 ] as const;
 
 /**

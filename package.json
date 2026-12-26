@@ -73,6 +73,7 @@
     "test:ressources": "npx tsx scripts/assert-ressources-catalog.ts",
     "linkedin:catalogue": "npx tsx scripts/export-catalogue-linkedin.ts",
     "test:auth-access": "npx tsx scripts/assert-admin-access.ts",
+    "test:mes-outils-ia": "npx tsx scripts/assert-mes-outils-ia.ts",
     "admin:promote": "node --env-file=.env.local scripts/promote-admin-email.mjs",
     "admin:formateur": "node --env-file=.env.local scripts/ensure-formateur-access.mjs",
     "admin:invite-formateurs": "npx tsx --env-file=.env.local scripts/invite-formateurs.ts",

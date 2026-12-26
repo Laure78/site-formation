@@ -9,6 +9,7 @@ const HIDDEN_PREFIXES = [
   '/espace-formateurs',
   '/acces-admin',
   '/invitation',
+  '/mes-outils-ia',
 ] as const;
 
 export function shouldShowStickyMobileCalendlyBar(pathname: string | null): boolean {

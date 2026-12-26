@@ -19,7 +19,12 @@ function parsePortalParam(raw: string | null): PostAuthPortal | undefined {
 function isAdminNextPath(next: string | null | undefined): boolean {
   if (!next) return false;
   const pathname = next.split('?')[0] ?? next;
-  return pathname === '/admin' || pathname.startsWith('/admin/');
+  return (
+    pathname === '/admin' ||
+    pathname.startsWith('/admin/') ||
+    pathname === '/mes-outils-ia' ||
+    pathname.startsWith('/mes-outils-ia/')
+  );
 }
 
 const inputClassName =

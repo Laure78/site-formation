@@ -14,6 +14,7 @@ const SUPABASE_SESSION_PREFIXES = [
   '/cours/',
   '/invitation/',
   '/questionnaire/',
+  '/mes-outils-ia',
 ] as const;
 
 export function needsSupabaseSession(pathname: string): boolean {

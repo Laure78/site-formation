@@ -4,6 +4,7 @@ import { isMiddlewareBypassPath, redirectApexToWww } from '@/lib/middleware/cano
 import { nextWithPathname, withPathnameHeader } from '@/lib/middleware/pathname-header';
 import { needsSupabaseSession } from '@/lib/middleware/public-marketing-paths';
 import { blockDevApiInProduction, enforceAdminAccess } from '@/lib/middleware/admin-guard';
+import { enforceMesOutilsIaOwnerAccess } from '@/lib/middleware/mes-outils-ia-guard';
 import { isFormationPathPublished } from '@/lib/formation-catalogue-visibility';
 import { LINKS } from '@/lib/internal-links';
 import { formationsCatalogueHasNonIndexableQuery } from '@/lib/catalogue-filter-url';
@@ -29,6 +30,11 @@ export async function middleware(request: NextRequest) {
   if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
     const adminGuard = await enforceAdminAccess(request);
     if (adminGuard) return adminGuard;
+  }
+
+  if (pathname === '/mes-outils-ia' || pathname.startsWith('/mes-outils-ia/')) {
+    const outilsGuard = await enforceMesOutilsIaOwnerAccess(request);
+    if (outilsGuard) return outilsGuard;
   }
 
   if (isMiddlewareBypassPath(pathname)) {

@@ -479,6 +479,9 @@ export const LINKS = {
   adminSatisfaction: '/admin/satisfaction',
   diagnostic: '/diagnostic-ia-btp',
   outilsIaBtp: '/outils-ia-btp',
+  /** Plateforme privée de présentation des outils IA — hors SEO, propriétaire uniquement */
+  mesOutilsIa: '/mes-outils-ia',
+  adminMesOutilsIa: '/admin/mes-outils-ia',
   /** Sélecteur interactif — cas d'usage IA par métier BTP */
   casUsageIaMetierBtp: '/outils/cas-usage-ia-btp',
   /** Prototype noindex — test rapprochement devis / DTU (charte rapport BeWork) */
